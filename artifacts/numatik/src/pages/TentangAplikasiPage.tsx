@@ -6,13 +6,18 @@ import PageNavigation from "@/components/PageNavigation";
 import { useLocation, useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
+import { privacyPolicyTranslations } from "@/data/privacyPolicy";
 
 const TentangAplikasiPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
   const { isDark } = useTheme();
+  const { language } = useLanguage();
   const { t } = useTranslation();
+  const privacyPolicyLabel = pickLang(privacyPolicyTranslations, language).linkLabel;
   const skipIntroAnimation = location.state?.skipIntroAnimation === true;
 
   useEffect(() => {
@@ -151,6 +156,13 @@ const TentangAplikasiPage = () => {
             {t("tentang.copyright")}
           </p>
         </div>
+
+        <button
+          onClick={() => { playPopSound(); navigate("/kebijakan-privasi"); }}
+          className="mt-5 block mx-auto text-sm text-cyan-300 hover:text-cyan-100 transition-colors cursor-pointer font-body underline underline-offset-2"
+        >
+          {privacyPolicyLabel}
+        </button>
 
         <button
           onClick={() => { playPopSound(); navigate("/menu"); }}

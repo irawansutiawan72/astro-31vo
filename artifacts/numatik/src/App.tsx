@@ -39,6 +39,7 @@ import PetunjukPage from "./pages/PetunjukPage";
 import ReferensiPage from "./pages/ReferensiPage";
 import RuangUntukGuruPage from "./pages/RuangUntukGuruPage";
 import TentangAplikasiPage from "./pages/TentangAplikasiPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import TugasLatihanMandiriPage from "./pages/TugasLatihanMandiriPage";
 import UjiMandiriPage from "./pages/UjiMandiriPage";
 import UcapanTerimaKasihPage from "./pages/UcapanTerimaKasihPage";
@@ -1771,6 +1772,7 @@ const AppInner = () => {
           <Route path="/chat-ai" element={<ChatAIPage />} />
           <Route path="/pengaturan" element={<PengaturanPage />} />
           <Route path="/tentang-aplikasi" element={<TentangAplikasiPage />} />
+          <Route path="/kebijakan-privasi" element={<PrivacyPolicyPage />} />
           <Route path="/coming-soon" element={<ComingSoonPage />} />
           <Route path="/intensif-utbk" element={<IntensifUtbkPage />} />
           <Route path="/intensif-utbk/:topicSlug" element={<IntensifUtbkPage />} />
