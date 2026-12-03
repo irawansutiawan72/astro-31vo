@@ -10,12 +10,12 @@ const id = {
     {
       title: "Data teknis dan analitik",
       body:
-        "NUMATIK menggunakan Google Analytics 4 untuk mencatat kunjungan halaman dan platform (web atau aplikasi Android). Vercel Analytics juga digunakan pada versi web. Layanan ini dapat memproses informasi penggunaan dan perangkat sesuai kebijakan masing-masing penyedia.",
+        "NUMATIK menggunakan Google Analytics 4 untuk mencatat kunjungan halaman dan platform (web atau aplikasi Android). Layanan ini dapat memproses informasi penggunaan dan perangkat sesuai kebijakan Google.",
     },
     {
       title: "Chat AI",
       body:
-        "Saat Anda memakai Chat AI, teks percakapan dan bahasa yang dipilih dikirim ke server NUMATIK dan diteruskan ke Groq untuk menghasilkan jawaban. Integrasi saat ini meneruskan teks, bukan isi berkas atau gambar yang dilampirkan. Jangan masukkan kata sandi, data keuangan, atau informasi pribadi sensitif ke dalam chat.",
+        "Saat Anda memakai Chat AI, riwayat percakapan dan bahasa yang dipilih dikirim ke fungsi Chat AI NUMATIK yang berjalan di Cloudflare. Jika Anda melampirkan gambar, data gambar juga ikut dikirim ke server tersebut. Fungsi ini hanya meneruskan teks pesan ke Groq; data gambar tidak diteruskan ke Groq. Jangan masukkan kata sandi, data keuangan, atau informasi pribadi sensitif ke dalam chat.",
     },
     {
       title: "Try Out TKA",
@@ -25,12 +25,12 @@ const id = {
     {
       title: "Penyimpanan di browser",
       body:
-        "NUMATIK menyimpan beberapa pilihan dan data fitur di penyimpanan lokal browser, seperti bahasa, tema, preferensi aplikasi, draf, progres, dan skor. ID perangkat Try Out juga disimpan di sana. Data lokal tetap berada di browser sampai Anda menghapusnya melalui pengaturan browser; fitur tertentu mengirim data ke server sebagaimana dijelaskan di atas.",
+        "NUMATIK menyimpan beberapa pilihan dan data fitur di penyimpanan lokal browser, seperti bahasa, tema, preferensi aplikasi, draf, progres, dan skor. Formulir serta draf fitur Pesan dan Kesan juga hanya disimpan di browser; pengiriman formulir tidak mengirimkannya ke server NUMATIK. ID perangkat Try Out juga disimpan di sana. Data lokal tetap berada di browser sampai Anda menghapusnya melalui pengaturan browser; fitur tertentu mengirim data ke server sebagaimana dijelaskan di atas.",
     },
     {
       title: "Penyedia layanan",
       body:
-        "Data hanya diteruskan ke penyedia yang diperlukan oleh fitur yang Anda gunakan: Google untuk login, email, dan spreadsheet Try Out; Groq untuk Chat AI; serta Google Analytics dan Vercel untuk analitik. Penyedia tersebut memproses data berdasarkan layanan dan kebijakan privasi mereka sendiri.",
+        "NUMATIK di-host di Cloudflare, yang juga menjalankan fungsi server Chat AI; permintaan ke situs dan fungsi tersebut dapat menyertakan alamat IP dan informasi browser. Bergantung pada halaman dan fitur yang Anda gunakan, browser juga dapat meminta konten dari layanan pihak ketiga—misalnya Google (login, email, spreadsheet Try Out, Google Drive, dan Google Fonts), Cloudinary, YouTube, serta Vercel Blob—dan penyedia konten lain yang dapat berubah. Saat browser memuat konten langsung dari layanan tersebut, penyedianya dapat menerima alamat IP dan informasi browser/perangkat. Chat AI meneruskan teks pesan ke Groq; Try Out menggunakan Google untuk verifikasi, email, dan spreadsheet. Google Analytics memproses analitik penggunaan. Daftar ini adalah contoh, bukan daftar lengkap; setiap penyedia memproses data berdasarkan layanan dan kebijakan privasinya.",
     },
     {
       title: "Iklan, cookie, dan teknologi serupa",
@@ -67,12 +67,12 @@ const en: T = {
     {
       title: "Technical data and analytics",
       body:
-        "NUMATIK uses Google Analytics 4 to record page visits and platform (web or Android app). Vercel Analytics is also used on the web version. These services may process usage and device information under each provider's policies.",
+        "NUMATIK uses Google Analytics 4 to record page visits and platform (web or Android app). Google may process usage and device information under its policies.",
     },
     {
       title: "AI Chat",
       body:
-        "When you use AI Chat, conversation text and your selected language are sent to NUMATIK's server and forwarded to Groq to generate a response. The current integration forwards text, not the contents of attached files or images. Do not enter passwords, financial data, or sensitive personal information in chat.",
+        "When you use AI Chat, your conversation history and selected language are sent to NUMATIK's Chat AI function running on Cloudflare. If you attach an image, its image data is also sent to that server. The function forwards only message text to Groq; image data is not forwarded to Groq. Do not enter passwords, financial data, or sensitive personal information in chat.",
     },
     {
       title: "TKA Try Out",
@@ -82,12 +82,12 @@ const en: T = {
     {
       title: "Browser storage",
       body:
-        "NUMATIK stores some choices and feature data in your browser's local storage, such as language, theme, app preferences, drafts, progress, and scores. The Try Out device ID is also stored there. Local data stays in your browser until you remove it through browser settings; certain features send data to the server as described above.",
+        "NUMATIK stores some choices and feature data in your browser's local storage, such as language, theme, app preferences, drafts, progress, and scores. The Messages and Impressions form and its draft are also stored only in your browser; submitting that form does not send it to NUMATIK's server. The Try Out device ID is also stored there. Local data stays in your browser until you remove it through browser settings; certain features send data to the server as described above.",
     },
     {
       title: "Service providers",
       body:
-        "Data is sent only to providers needed for the features you use: Google for sign-in, email, and Try Out spreadsheets; Groq for AI Chat; and Google Analytics and Vercel for analytics. Those providers process data under their own services and privacy policies.",
+        "NUMATIK is hosted on Cloudflare, which also runs the Chat AI server function; requests to the site and function may include your IP address and browser information. Depending on the page and feature, your browser may also request content from third-party services—for example Google (sign-in, email, Try Out spreadsheets, Google Drive, and Google Fonts), Cloudinary, YouTube, and Vercel Blob—as well as other providers that may change. When your browser loads content directly from these services, they may receive your IP address and browser/device information. AI Chat forwards message text to Groq; Try Out uses Google for verification, email, and spreadsheets. Google Analytics processes usage analytics. This is an example list, not an exhaustive list; each provider processes data under its own services and privacy policy.",
     },
     {
       title: "Ads, cookies, and similar technologies",
@@ -122,12 +122,12 @@ const msMY: T = {
     {
       title: "Data teknikal dan analitik",
       body:
-        "NUMATIK menggunakan Google Analytics 4 untuk merekod lawatan halaman dan platform (web atau aplikasi Android). Vercel Analytics turut digunakan pada versi web. Perkhidmatan ini mungkin memproses maklumat penggunaan dan peranti mengikut dasar penyedia masing-masing.",
+        "NUMATIK menggunakan Google Analytics 4 untuk merekod lawatan halaman dan platform (web atau aplikasi Android). Google mungkin memproses maklumat penggunaan dan peranti mengikut dasarnya.",
     },
     {
       title: "Chat AI",
       body:
-        "Apabila menggunakan Chat AI, teks perbualan dan bahasa pilihan anda dihantar ke pelayan NUMATIK dan diteruskan kepada Groq untuk menghasilkan jawapan. Integrasi semasa menghantar teks, bukan kandungan fail atau imej yang dilampirkan. Jangan masukkan kata laluan, data kewangan atau maklumat peribadi sensitif dalam chat.",
+        "Apabila menggunakan Chat AI, sejarah perbualan dan bahasa pilihan anda dihantar kepada fungsi Chat AI NUMATIK yang berjalan di Cloudflare. Jika anda melampirkan imej, data imej itu turut dihantar ke pelayan tersebut. Fungsi ini hanya meneruskan teks mesej kepada Groq; data imej tidak diteruskan kepada Groq. Jangan masukkan kata laluan, data kewangan atau maklumat peribadi sensitif dalam chat.",
     },
     {
       title: "Try Out TKA",
@@ -137,12 +137,12 @@ const msMY: T = {
     {
       title: "Storan dalam pelayar",
       body:
-        "NUMATIK menyimpan beberapa pilihan dan data ciri dalam storan setempat pelayar, seperti bahasa, tema, pilihan aplikasi, draf, kemajuan dan skor. ID peranti Try Out juga disimpan di situ. Data setempat kekal dalam pelayar sehingga anda memadamkannya melalui tetapan pelayar; ciri tertentu menghantar data ke pelayan seperti yang diterangkan di atas.",
+        "NUMATIK menyimpan beberapa pilihan dan data ciri dalam storan setempat pelayar, seperti bahasa, tema, pilihan aplikasi, draf, kemajuan dan skor. Borang serta draf ciri Pesan dan Kesan juga hanya disimpan dalam pelayar; penghantaran borang itu tidak menghantarnya ke pelayan NUMATIK. ID peranti Try Out juga disimpan di situ. Data setempat kekal dalam pelayar sehingga anda memadamkannya melalui tetapan pelayar; ciri tertentu menghantar data ke pelayan seperti yang diterangkan di atas.",
     },
     {
       title: "Penyedia perkhidmatan",
       body:
-        "Data dihantar hanya kepada penyedia yang diperlukan oleh ciri yang anda gunakan: Google untuk log masuk, e-mel dan hamparan Try Out; Groq untuk Chat AI; serta Google Analytics dan Vercel untuk analitik. Penyedia tersebut memproses data mengikut perkhidmatan dan dasar privasi masing-masing.",
+        "NUMATIK dihoskan di Cloudflare, yang turut menjalankan fungsi pelayan Chat AI; permintaan ke laman dan fungsi tersebut mungkin menyertakan alamat IP dan maklumat pelayar. Bergantung pada halaman dan ciri yang digunakan, pelayar juga mungkin meminta kandungan daripada perkhidmatan pihak ketiga—contohnya Google (log masuk, e-mel, hamparan Try Out, Google Drive dan Google Fonts), Cloudinary, YouTube serta Vercel Blob—dan penyedia lain yang boleh berubah. Apabila pelayar memuatkan kandungan terus daripada perkhidmatan ini, penyedianya mungkin menerima alamat IP dan maklumat pelayar/peranti anda. Chat AI menghantar teks mesej kepada Groq; Try Out menggunakan Google untuk pengesahan, e-mel dan hamparan. Google Analytics memproses analitik penggunaan. Ini ialah senarai contoh, bukan senarai lengkap; setiap penyedia memproses data mengikut perkhidmatan dan dasar privasinya sendiri.",
     },
     {
       title: "Iklan, kuki dan teknologi serupa",
@@ -177,12 +177,12 @@ const ja: T = {
     {
       title: "技術データと分析",
       body:
-        "NUMATIKはGoogle Analytics 4を使用して、ページ閲覧とプラットフォーム（ウェブまたはAndroidアプリ）を記録します。ウェブ版ではVercel Analyticsも使用します。これらのサービスは、各提供元のポリシーに従って利用状況や端末情報を処理する場合があります。",
+        "NUMATIKはGoogle Analytics 4を使用して、ページ閲覧とプラットフォーム（ウェブまたはAndroidアプリ）を記録します。Googleはそのポリシーに従って利用状況や端末情報を処理する場合があります。",
     },
     {
       title: "AIチャット",
       body:
-        "AIチャットを利用すると、会話のテキストと選択した言語がNUMATIKのサーバーに送信され、回答生成のためGroqに転送されます。現在の連携ではテキストのみを転送し、添付ファイルや画像の内容は転送しません。パスワード、金融情報、機微な個人情報を入力しないでください。",
+        "AIチャットを利用すると、会話履歴と選択した言語がCloudflare上で動作するNUMATIKのChat AI機能に送信されます。画像を添付した場合、その画像データもサーバーに送信されます。この機能からGroqに転送されるのはメッセージのテキストのみで、画像データはGroqに転送されません。パスワード、金融情報、機微な個人情報を入力しないでください。",
     },
     {
       title: "TKA模擬試験",
@@ -192,12 +192,12 @@ const ja: T = {
     {
       title: "ブラウザー内の保存",
       body:
-        "NUMATIKは言語、テーマ、アプリ設定、下書き、進捗、スコアなど、一部の設定や機能データをブラウザーのローカルストレージに保存します。模擬試験の端末IDも保存されます。ローカルデータはブラウザー設定から削除するまで残ります。特定の機能では上記のとおりデータをサーバーに送信します。",
+        "NUMATIKは言語、テーマ、アプリ設定、下書き、進捗、スコアなど、一部の設定や機能データをブラウザーのローカルストレージに保存します。「メッセージと感想」フォームと下書きもブラウザー内だけに保存され、送信操作でNUMATIKのサーバーに送られることはありません。模擬試験の端末IDも保存されます。ローカルデータはブラウザー設定から削除するまで残ります。特定の機能では上記のとおりデータをサーバーに送信します。",
     },
     {
       title: "サービス提供者",
       body:
-        "データは利用する機能に必要な提供者にのみ送信されます。Googleはログイン、メール、模擬試験のスプレッドシート、GroqはAIチャット、Google AnalyticsとVercelは分析に使用されます。各提供者はそれぞれのサービスおよびプライバシーポリシーに従ってデータを処理します。",
+        "NUMATIKはCloudflareでホストされ、Chat AIのサーバー機能もCloudflare上で動作します。サイトや機能へのリクエストにはIPアドレスやブラウザー情報が含まれる場合があります。ページや機能に応じて、ブラウザーはGoogle（ログイン、メール、模擬試験のスプレッドシート、Google Drive、Google Fonts）、Cloudinary、YouTube、Vercel Blobなど、その他変更される可能性のある第三者サービスからコンテンツを取得する場合があります。ブラウザーがこれらのサービスから直接コンテンツを読み込むと、提供元にIPアドレスやブラウザー／端末情報が伝わる場合があります。AIチャットはメッセージのテキストをGroqに転送し、模擬試験は認証、メール、スプレッドシートにGoogleを使用します。Google Analyticsは利用状況を分析します。これは例示であり、完全な一覧ではありません。各提供者はそれぞれのサービスとプライバシーポリシーに従ってデータを処理します。",
     },
     {
       title: "広告、Cookie、類似技術",
@@ -226,17 +226,18 @@ const zhCN: T = {
   linkLabel: "隐私政策",
   title: "隐私政策",
   effectiveSince: "自 2026 年 12 月 3 日起生效",
-  intro: "本政策说明您使用 NUMATIK 时会处理哪些数据，以及特定功能使用的第三方服务。",
+  intro:
+    "本政策说明您使用 NUMATIK 时会处理哪些数据，以及特定功能使用的第三方服务。",
   sections: [
     {
       title: "技术数据与分析",
       body:
-        "NUMATIK 使用 Google Analytics 4 记录页面访问和平台类型（网页或 Android 应用）。网页版本还使用 Vercel Analytics。这些服务可能依据各自的政策处理使用情况和设备信息。",
+        "NUMATIK 使用 Google Analytics 4 记录页面访问和平台类型（网页或 Android 应用）。Google 可能依据其政策处理使用情况和设备信息。",
     },
     {
       title: "AI 聊天",
       body:
-        "使用 AI 聊天时，对话文本和您选择的语言会发送到 NUMATIK 服务器，并转发给 Groq 以生成回复。目前的集成只转发文本，不转发附件或图片内容。请勿在聊天中输入密码、财务数据或敏感个人信息。",
+        "使用 AI 聊天时，您的对话历史和所选语言会发送到运行在 Cloudflare 上的 NUMATIK 聊天功能。如果您附加图片，图片数据也会发送到该服务器。该功能只向 Groq 转发消息文本，不会向 Groq 转发图片数据。请勿在聊天中输入密码、财务数据或敏感个人信息。",
     },
     {
       title: "TKA 模拟考试",
@@ -246,12 +247,12 @@ const zhCN: T = {
     {
       title: "浏览器存储",
       body:
-        "NUMATIK 会在浏览器本地存储部分选项和功能数据，例如语言、主题、应用偏好、草稿、进度和分数。模拟考试设备 ID 也会保存在此处。本地数据会保留到您通过浏览器设置删除为止；某些功能会按上述说明将数据发送到服务器。",
+        "NUMATIK 会在浏览器本地存储部分选项和功能数据，例如语言、主题、应用偏好、草稿、进度和分数。“留言与感想”表单及其草稿也只保存在浏览器中；提交表单不会将其发送到 NUMATIK 服务器。模拟考试设备 ID 也会保存在此处。本地数据会保留到您通过浏览器设置删除为止；某些功能会按上述说明将数据发送到服务器。",
     },
     {
       title: "服务提供商",
       body:
-        "数据只会发送给您所使用功能所需的服务提供商：Google 用于登录、电子邮件和模拟考试表格；Groq 用于 AI 聊天；Google Analytics 和 Vercel 用于分析。这些提供商依据各自的服务和隐私政策处理数据。",
+        "NUMATIK 托管在 Cloudflare，AI 聊天服务器功能也由 Cloudflare 运行；发送到网站或该功能的请求可能包含 IP 地址和浏览器信息。根据您访问的页面和功能，浏览器还可能向第三方服务请求内容，例如 Google（登录、电子邮件、模拟考试表格、Google Drive 和 Google Fonts）、Cloudinary、YouTube、Vercel Blob，以及其他可能变化的提供商。浏览器直接加载这些服务的内容时，服务提供商可能收到您的 IP 地址及浏览器/设备信息。AI 聊天会将消息文本转发给 Groq；模拟考试使用 Google 进行验证、电子邮件和表格处理。Google Analytics 用于使用情况分析。此列表仅为示例，并不完整；各提供商依据其服务和隐私政策处理数据。",
     },
     {
       title: "广告、Cookie 和类似技术",
@@ -286,12 +287,12 @@ const ru: T = {
     {
       title: "Технические данные и аналитика",
       body:
-        "NUMATIK использует Google Analytics 4 для записи посещений страниц и платформы (веб-версия или приложение Android). В веб-версии также используется Vercel Analytics. Эти сервисы могут обрабатывать сведения об использовании и устройстве согласно политикам своих поставщиков.",
+        "NUMATIK использует Google Analytics 4 для записи посещений страниц и платформы (веб-версия или приложение Android). Google может обрабатывать сведения об использовании и устройстве согласно своей политике.",
     },
     {
       title: "Чат с ИИ",
       body:
-        "При использовании чата текст переписки и выбранный язык отправляются на сервер NUMATIK и передаются Groq для подготовки ответа. Текущая интеграция передаёт текст, но не содержимое приложенных файлов или изображений. Не вводите в чат пароли, финансовые данные и чувствительную личную информацию.",
+        "При использовании чата история переписки и выбранный язык отправляются в функцию чата NUMATIK, работающую на Cloudflare. Если вы прикрепляете изображение, его данные также отправляются на этот сервер. В Groq функция передаёт только текст сообщений; данные изображений в Groq не передаются. Не вводите в чат пароли, финансовые данные и чувствительную личную информацию.",
     },
     {
       title: "Пробный экзамен TKA",
@@ -301,12 +302,12 @@ const ru: T = {
     {
       title: "Хранение в браузере",
       body:
-        "NUMATIK хранит некоторые настройки и данные функций в локальном хранилище браузера: например, язык, тему, предпочтения приложения, черновики, прогресс и результаты. Там же хранится идентификатор устройства для экзамена. Локальные данные остаются в браузере, пока вы не удалите их в его настройках; отдельные функции отправляют данные на сервер, как описано выше.",
+        "NUMATIK хранит некоторые настройки и данные функций в локальном хранилище браузера: например, язык, тему, предпочтения приложения, черновики, прогресс и результаты. Форма «Сообщения и впечатления» и её черновик также хранятся только в браузере; отправка формы не передаёт её на сервер NUMATIK. Там же хранится идентификатор устройства для экзамена. Локальные данные остаются в браузере, пока вы не удалите их в его настройках; отдельные функции отправляют данные на сервер, как описано выше.",
     },
     {
       title: "Поставщики услуг",
       body:
-        "Данные передаются только поставщикам, необходимым для используемых функций: Google — для входа, почты и таблиц с результатами экзамена; Groq — для чата с ИИ; Google Analytics и Vercel — для аналитики. Поставщики обрабатывают данные согласно своим услугам и политикам конфиденциальности.",
+        "NUMATIK размещён на Cloudflare; там же работает серверная функция чата с ИИ. Запросы к сайту и этой функции могут содержать IP-адрес и сведения о браузере. В зависимости от страницы и функции браузер также может запрашивать контент у сторонних сервисов, например Google (вход, почта, таблицы экзамена, Google Drive и Google Fonts), Cloudinary, YouTube, Vercel Blob и других поставщиков, перечень которых может меняться. При прямой загрузке контента браузером такие поставщики могут получать ваш IP-адрес и сведения о браузере/устройстве. Чат с ИИ передаёт текст сообщений в Groq; для проверки, почты и таблиц пробного экзамена используется Google. Google Analytics обрабатывает аналитику использования. Это примеры, а не полный список; каждый поставщик обрабатывает данные согласно своим услугам и политике конфиденциальности.",
     },
     {
       title: "Реклама, файлы cookie и похожие технологии",

@@ -1,7 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import MenuPage from "./pages/MenuPage";
-import { Analytics } from '@vercel/analytics/react';
-import { Capacitor } from '@capacitor/core';
 import { initGA, trackPageView } from '@/lib/analytics';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -2329,7 +2327,6 @@ const App = () => (
                 <TooltipProvider>
                   <Toaster />
                   <Sonner />
-                  {!Capacitor.isNativePlatform() && <Analytics />}
                   <BrowserRouter>
                     <AppInner />
                   </BrowserRouter>
