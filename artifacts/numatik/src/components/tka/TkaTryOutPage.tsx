@@ -137,6 +137,7 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   const [email, setEmail] = useState("");
   const [idToken, setIdToken] = useState("");
   const [starting, setStarting] = useState(false);
+  const [resuming, setResuming] = useState(false);
   const [restoring, setRestoring] = useState(true);
   const [restoreError, setRestoreError] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
@@ -152,6 +153,9 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   const failedAnswersRef = useRef(new Set<number>());
   const onlineHandlerRef = useRef<() => void>(() => undefined);
   const finishingRef = useRef(false);
+  const resultRef = useRef(false);
+  const resumingRef = useRef(false);
+  const serverViolationsRef = useRef(0);
   const timeSubmitAttemptedRef = useRef(false);
   const restoreAttemptedRef = useRef(false);
 
@@ -183,6 +187,7 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   };
 
   const applyResult = (nextResult: TkaExamResult) => {
+    resultRef.current = true;
     setResult(nextResult);
     setStage("submitted");
     setShowSubmitDialog(false);
@@ -192,12 +197,13 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   const syncStatus = async (
     session: TkaSessionCredentials,
     restore = false,
-  ) => {
+  ): Promise<boolean> => {
     const status = await getTkaExamStatus(session);
+    serverViolationsRef.current = status.pelanggaran;
     setServerViolations(status.pelanggaran);
     if (status.sudahSubmit && status.hasil) {
       applyResult(status.hasil);
-      return;
+      return false;
     }
     clockDeadlineRef.current = performance.now() + status.sisaMs;
     setRemainingMs(status.sisaMs);
@@ -232,6 +238,24 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
       );
       setStage("resume");
     }
+    return true;
+  };
+
+  const clearInvalidStoredSession = () => {
+    try {
+      sessionStorage.removeItem(sessionStorageKey);
+      if (sessionRef.current) {
+        sessionStorage.removeItem(
+          `numatik_tka_violations_${sessionRef.current.sesiId}`,
+        );
+      }
+    } catch (error) {
+      console.error("[TKA] Sesi tidak dapat dihapus dari browser.", error);
+    }
+    sessionRef.current = null;
+    setIdToken("");
+    setRestoreError(false);
+    setStage("profile");
   };
 
   const restoreSession = async () => {
@@ -256,8 +280,12 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
       setEmail(parsed.email);
       await syncStatus(parsed, true);
     } catch (error) {
-      console.error("[TKA] Pemulihan sesi ujian gagal.", error);
-      setRestoreError(true);
+      if (error instanceof TkaExamApiError && error.status === 401) {
+        clearInvalidStoredSession();
+      } else {
+        console.error("[TKA] Pemulihan sesi ujian gagal.", error);
+        setRestoreError(true);
+      }
     } finally {
       setRestoring(false);
     }
@@ -271,10 +299,30 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
     active: stage === "exam",
     submitted: stage === "submitted",
     initialViolations: serverViolations,
+    getSessionId: () => sessionRef.current?.sesiId ?? null,
     onViolation: async (kind) => {
       const session = sessionRef.current;
       if (!session) throw new Error("Sesi ujian tidak tersedia.");
-      return reportTkaExamViolation(session, kind);
+      const previousCount = serverViolationsRef.current;
+      try {
+        const response = await reportTkaExamViolation(session, kind);
+        if ("pelanggaran" in response) {
+          serverViolationsRef.current = response.pelanggaran;
+        }
+        return response;
+      } catch (error) {
+        const status = await getTkaExamStatus(session);
+        serverViolationsRef.current = status.pelanggaran;
+        setServerViolations(status.pelanggaran);
+        if (status.sudahSubmit && status.hasil) return status.hasil;
+        if (status.pelanggaran > previousCount) {
+          return {
+            pelanggaran: status.pelanggaran,
+            tercatat: true,
+          };
+        }
+        throw error;
+      }
     },
     onViolationError: (error) => {
       console.error("[TKA] Pelanggaran gagal dicatat.", error);
@@ -282,6 +330,23 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
     },
     onAutoSubmit: applyResult,
   });
+
+  useEffect(() => {
+    if (
+      !sessionRef.current ||
+      (stage !== "resume" && stage !== "exam")
+    ) {
+      return;
+    }
+    const retry = () => security.retryPendingViolations();
+    retry();
+    window.addEventListener("online", retry);
+    const interval = window.setInterval(retry, 5_000);
+    return () => {
+      window.removeEventListener("online", retry);
+      window.clearInterval(interval);
+    };
+  }, [security.retryPendingViolations, stage]);
 
   const startExam = async () => {
     if (!idToken || !fullName.trim() || !school.trim() || !className.trim()) {
@@ -323,14 +388,27 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
         ),
       );
       setServerViolations(session.pelanggaran);
+      serverViolationsRef.current = session.pelanggaran;
       setStage("exam");
       try {
-        await syncStatus(savedSession);
+        const stillActive = await syncStatus(savedSession);
+        if (stillActive && session.dilanjutkan) {
+          security.reportViolation(
+            "lanjut_sesi",
+            serverViolationsRef.current,
+          );
+        }
       } catch (error) {
         console.error("[TKA] Sinkronisasi awal sesi gagal.", error);
         clockDeadlineRef.current =
           performance.now() + Math.max(0, session.batas - Date.now());
         setRemainingMs(Math.max(0, session.batas - Date.now()));
+        if (session.dilanjutkan) {
+          security.reportViolation(
+            "lanjut_sesi",
+            serverViolationsRef.current,
+          );
+        }
       }
     } catch (error) {
       setSubmissionError(translateError(error));
@@ -343,20 +421,32 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   };
 
   const resumeExam = async () => {
+    if (resumingRef.current) return;
     const session = sessionRef.current;
     if (!session) return;
+    resumingRef.current = true;
+    setResuming(true);
     setSubmissionError("");
     try {
+      const stillActive = await syncStatus(session);
+      if (!stillActive) return;
+      security.reportViolation("lanjut_sesi", serverViolationsRef.current);
       if (!(await security.requestExamFullscreen())) {
         setSubmissionError(copy.fullscreenRequired);
         return;
       }
-      await syncStatus(session);
       setStage((currentStage) =>
         currentStage === "submitted" ? currentStage : "exam",
       );
     } catch (error) {
-      setSubmissionError(translateError(error));
+      if (error instanceof TkaExamApiError && error.status === 401) {
+        clearInvalidStoredSession();
+      } else {
+        setSubmissionError(translateError(error));
+      }
+    } finally {
+      resumingRef.current = false;
+      setResuming(false);
     }
   };
 
@@ -417,6 +507,8 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
     setSubmissionError("");
     setShowSubmitDialog(false);
     try {
+      await security.waitForViolations();
+      if (resultRef.current) return;
       await answerQueueRef.current;
       if (failedAnswersRef.current.size > 0) {
         await retryFailedAnswers();
@@ -606,9 +698,10 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
             )}
             <button
               onClick={() => void resumeExam()}
-              className="mt-6 w-full rounded-xl bg-primary px-4 py-3.5 text-sm font-bold text-primary-foreground"
+              disabled={resuming}
+              className="mt-6 w-full rounded-xl bg-primary px-4 py-3.5 text-sm font-bold text-primary-foreground disabled:opacity-50"
             >
-              {copy.continueSession}
+              {resuming ? copy.starting : copy.continueSession}
             </button>
           </section>
         </main>
@@ -748,7 +841,7 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   return (
     <div className="tka-exam-page relative min-h-screen overflow-x-hidden gradient-space">
       <Starfield />
-      <PageNavigation hidden={stage === "exam"} />
+      <PageNavigation hidden={stage === "exam" || submitted} />
       {stage === "exam" && (
         <div
           aria-hidden="true"
@@ -857,7 +950,15 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
               ))}
             </div>
             <button
-              onClick={() => navigate("/tka")}
+              onClick={() => {
+                try {
+                  sessionStorage.removeItem(sessionStorageKey);
+                } catch (error) {
+                  console.error("[TKA] Sesi tidak dapat dihapus dari browser.", error);
+                }
+                security.clearPendingViolations();
+                navigate("/tka");
+              }}
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -1065,6 +1166,23 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
           </section>
         </div>
       )}
+
+      {stage === "exam" &&
+        security.requiresFullscreen &&
+        !security.isFullscreen && (
+          <div className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-slate-950 p-6 text-center text-white">
+            <ShieldCheck className="mb-4 h-12 w-12 text-amber-400" />
+            <p className="max-w-md text-sm font-semibold">
+              {security.fullscreenWarning || copy.fullscreenWarning}
+            </p>
+            <button
+              onClick={() => void security.returnToExam()}
+              className="mt-6 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+            >
+              {copy.returnToFullscreen}
+            </button>
+          </div>
+        )}
     </div>
   );
 };

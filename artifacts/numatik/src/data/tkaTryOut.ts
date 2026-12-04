@@ -5,7 +5,7 @@ const id = {
   package: (number: number) => `Paket ${number}`,
   notice: "Sebelum memulai",
   instructions:
-    "Ujian berlangsung maksimal 75 menit. Layar penuh wajib digunakan jika perangkat mendukungnya. Pindah tab/aplikasi atau keluar dari layar penuh akan dicatat sebagai pelanggaran. Pelanggaran ketiga mengumpulkan ujian secara otomatis.",
+    "Ujian berlangsung maksimal 75 menit. Layar penuh wajib digunakan jika perangkat mendukungnya. Pindah tab/aplikasi atau keluar dari layar penuh akan dicatat sebagai pelanggaran. Pelanggaran ketiga mengumpulkan ujian secara otomatis. Melanjutkan sesi yang sudah berjalan, termasuk setelah halaman dimuat ulang, dihitung sebagai satu pelanggaran.",
   continue: "Lanjutkan",
   continueSession: "Lanjutkan sesi ujian",
   participant: "Data peserta",
@@ -58,6 +58,7 @@ const id = {
   warningBody: (count: number) =>
     `Pelanggaran ke-${count} dari 3. Pelanggaran ketiga akan mengumpulkan ujian otomatis.`,
   returnToExam: "Kembali ke ujian",
+  returnToFullscreen: "Kembali ke layar penuh",
   blurNotice: "Layar soal dikaburkan sampai fokus kembali.",
 };
 type T = typeof id;
@@ -67,7 +68,7 @@ const en: T = {
   package: (number) => `Package ${number}`,
   notice: "Before you begin",
   instructions:
-    "The exam lasts up to 75 minutes. Full screen is required when supported. Leaving the tab/app or exiting full screen is recorded as a violation. The third violation submits the exam automatically.",
+    "The exam lasts up to 75 minutes. Full screen is required when supported. Leaving the tab/app or exiting full screen is recorded as a violation. The third violation submits the exam automatically. Resuming an existing session, including after reloading the page, counts as one violation.",
   continue: "Continue",
   continueSession: "Resume exam session",
   participant: "Participant details",
@@ -119,6 +120,7 @@ const en: T = {
   warningBody: (count) =>
     `Violation ${count} of 3. The third violation automatically submits the exam.`,
   returnToExam: "Return to exam",
+  returnToFullscreen: "Return to full screen",
   blurNotice: "Questions are blurred until focus returns.",
 };
 
@@ -127,7 +129,7 @@ const msMY: T = {
   package: (number) => `Pakej ${number}`,
   notice: "Sebelum bermula",
   instructions:
-    "Peperiksaan berlangsung sehingga 75 minit. Skrin penuh wajib digunakan jika peranti menyokongnya. Keluar daripada tab/aplikasi atau skrin penuh direkodkan sebagai pelanggaran. Pelanggaran ketiga akan menghantar peperiksaan secara automatik.",
+    "Peperiksaan berlangsung sehingga 75 minit. Skrin penuh wajib digunakan jika peranti menyokongnya. Keluar daripada tab/aplikasi atau skrin penuh direkodkan sebagai pelanggaran. Pelanggaran ketiga akan menghantar peperiksaan secara automatik. Menyambung sesi yang telah bermula, termasuk selepas memuat semula halaman, dikira sebagai satu pelanggaran.",
   continue: "Teruskan",
   continueSession: "Sambung sesi peperiksaan",
   participant: "Maklumat peserta",
@@ -180,6 +182,7 @@ const msMY: T = {
   warningBody: (count) =>
     `Pelanggaran ke-${count} daripada 3. Pelanggaran ketiga akan menghantar peperiksaan secara automatik.`,
   returnToExam: "Kembali ke peperiksaan",
+  returnToFullscreen: "Kembali ke skrin penuh",
   blurNotice: "Soalan dikaburkan sehingga fokus kembali.",
 };
 
@@ -188,7 +191,7 @@ const ja: T = {
   package: (number) => `パッケージ ${number}`,
   notice: "開始前に",
   instructions:
-    "試験時間は最大75分です。対応端末では全画面表示が必須です。タブ／アプリの切り替えや全画面の終了は違反として記録されます。3回目の違反で試験は自動提出されます。",
+    "試験時間は最大75分です。対応端末では全画面表示が必須です。タブ／アプリの切り替えや全画面の終了は違反として記録されます。3回目の違反で試験は自動提出されます。ページの再読み込み後を含め、開始済みのセッションを再開すると違反1回として記録されます。",
   continue: "続行",
   continueSession: "試験セッションを再開",
   participant: "受験者情報",
@@ -241,6 +244,7 @@ const ja: T = {
   warningBody: (count) =>
     `違反 ${count} 回目（全3回）。3回目で試験が自動提出されます。`,
   returnToExam: "試験に戻る",
+  returnToFullscreen: "全画面表示に戻る",
   blurNotice: "フォーカスが戻るまで問題をぼかします。",
 };
 
@@ -249,7 +253,7 @@ const zhCN: T = {
   package: (number) => `第 ${number} 套`,
   notice: "开始前须知",
   instructions:
-    "考试时长最多 75 分钟。设备支持时必须使用全屏。切换标签页/应用或退出全屏会记为违规。第 3 次违规将自动提交考试。",
+    "考试时长最多 75 分钟。设备支持时必须使用全屏。切换标签页/应用或退出全屏会记为违规。第 3 次违规将自动提交考试。继续已开始的考试会话（包括重新加载页面后）将记为一次违规。",
   continue: "继续",
   continueSession: "继续考试",
   participant: "考生信息",
@@ -300,6 +304,7 @@ const zhCN: T = {
   warningBody: (count) =>
     `第 ${count} 次违规，共 3 次。第 3 次违规将自动提交考试。`,
   returnToExam: "返回考试",
+  returnToFullscreen: "返回全屏",
   blurNotice: "焦点恢复前题目将保持模糊。",
 };
 
@@ -308,7 +313,7 @@ const ru: T = {
   package: (number) => `Пакет ${number}`,
   notice: "Перед началом",
   instructions:
-    "Продолжительность экзамена — до 75 минут. На устройствах с поддержкой обязательно используйте полноэкранный режим. Переключение вкладки/приложения или выход из полноэкранного режима считается нарушением. Третье нарушение автоматически отправит работу.",
+    "Продолжительность экзамена — до 75 минут. На устройствах с поддержкой обязательно используйте полноэкранный режим. Переключение вкладки/приложения или выход из полноэкранного режима считается нарушением. Третье нарушение автоматически отправит работу. Продолжение уже начатой сессии, в том числе после перезагрузки страницы, считается одним нарушением.",
   continue: "Продолжить",
   continueSession: "Продолжить экзамен",
   participant: "Данные участника",
@@ -362,6 +367,7 @@ const ru: T = {
   warningBody: (count) =>
     `Нарушение ${count} из 3. Третье нарушение автоматически отправит работу.`,
   returnToExam: "Вернуться к экзамену",
+  returnToFullscreen: "Вернуться в полноэкранный режим",
   blurNotice: "Вопросы размыты, пока фокус не вернётся.",
 };
 

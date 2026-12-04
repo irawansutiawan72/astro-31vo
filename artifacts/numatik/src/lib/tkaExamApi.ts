@@ -87,6 +87,7 @@ export const startTkaExamSession = (input: {
     TkaSessionCredentials & {
       jawaban: Record<string, number>;
       pelanggaran: number;
+      dilanjutkan: boolean;
     }
   >("mulai", input);
 

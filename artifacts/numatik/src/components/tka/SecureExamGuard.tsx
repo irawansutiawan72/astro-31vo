@@ -113,6 +113,7 @@ type UseSecureExamOptions = {
   active: boolean;
   submitted: boolean;
   initialViolations?: number;
+  getSessionId: () => string | null;
   onViolation: (
     kind: string,
   ) => Promise<
@@ -128,10 +129,19 @@ type UseSecureExamOptions = {
   }) => void;
 };
 
+type PendingViolation = {
+  id: string;
+  kind: string;
+  baselineCount?: number;
+};
+const VIOLATION_QUEUE_PREFIX = "numatik_tka_violations_";
+const VIOLATION_RETRY_INTERVAL = 3_500;
+
 export const useSecureExam = ({
   active,
   submitted,
   initialViolations = 0,
+  getSessionId,
   onViolation,
   onViolationError,
   onAutoSubmit,
@@ -149,14 +159,21 @@ export const useSecureExam = ({
     () => typeof document === "undefined" || document.hasFocus(),
   );
   const violationRef = useRef(0);
+  const knownServerCountRef = useRef(initialViolations);
+  const initialViolationsRef = useRef(initialViolations);
   const autoSubmittedRef = useRef(false);
   const lastViolationAtRef = useRef(0);
-  const violationQueueRef = useRef(Promise.resolve());
+  const lastViolationRequestAtRef = useRef(0);
+  const pendingViolationsRef = useRef<PendingViolation[]>([]);
+  const queueSessionIdRef = useRef<string | null>(null);
+  const processingViolationsRef = useRef(false);
+  const processViolationsRef = useRef<() => Promise<void>>(async () => {});
   const blurTimerRef = useRef<number | null>(null);
   const wasFullscreenRef = useRef(Boolean(document.fullscreenElement));
   const callbacksRef = useRef({
     active,
     submitted,
+    getSessionId,
     onViolation,
     onViolationError,
     onAutoSubmit,
@@ -164,10 +181,206 @@ export const useSecureExam = ({
   callbacksRef.current = {
     active,
     submitted,
+    getSessionId,
     onViolation,
     onViolationError,
     onAutoSubmit,
   };
+  knownServerCountRef.current = Math.max(
+    knownServerCountRef.current,
+    initialViolations,
+  );
+  initialViolationsRef.current = initialViolations;
+
+  const isIPhone =
+    typeof navigator !== "undefined" && /iPhone|iPod/.test(navigator.userAgent);
+  const requiresFullscreen =
+    !nativeMode &&
+    !isIPhone &&
+    document.fullscreenEnabled &&
+    typeof document.documentElement.requestFullscreen === "function";
+
+  const persistViolations = useCallback(() => {
+    const sessionId = queueSessionIdRef.current;
+    if (!sessionId) return;
+    try {
+      const key = `${VIOLATION_QUEUE_PREFIX}${sessionId}`;
+      if (pendingViolationsRef.current.length === 0) {
+        sessionStorage.removeItem(key);
+      } else {
+        sessionStorage.setItem(
+          key,
+          JSON.stringify(pendingViolationsRef.current),
+        );
+      }
+    } catch (error) {
+      callbacksRef.current.onViolationError(error);
+    }
+  }, []);
+
+  const loadViolations = useCallback((sessionId: string) => {
+    if (queueSessionIdRef.current === sessionId) return;
+    queueSessionIdRef.current = sessionId;
+    pendingViolationsRef.current = [];
+    knownServerCountRef.current = initialViolationsRef.current;
+    violationRef.current = initialViolationsRef.current;
+    try {
+      const stored = sessionStorage.getItem(
+        `${VIOLATION_QUEUE_PREFIX}${sessionId}`,
+      );
+      if (stored) {
+        const parsed: unknown = JSON.parse(stored);
+        if (
+          !Array.isArray(parsed) ||
+          parsed.some(
+            (item) =>
+              !item ||
+              typeof item !== "object" ||
+              typeof item.id !== "string" ||
+              typeof item.kind !== "string" ||
+              (item.baselineCount !== undefined &&
+                (!Number.isInteger(item.baselineCount) ||
+                  item.baselineCount < 0)),
+          )
+        ) {
+          throw new Error("Antrean pelanggaran tersimpan tidak valid.");
+        }
+        pendingViolationsRef.current = parsed as PendingViolation[];
+      }
+    } catch (error) {
+      callbacksRef.current.onViolationError(error);
+    }
+    violationRef.current = Math.min(
+      3,
+      knownServerCountRef.current + pendingViolationsRef.current.length,
+    );
+    setViolations(violationRef.current);
+  }, []);
+
+  const processViolations = useCallback(async () => {
+    if (processingViolationsRef.current) return;
+    const sessionId = callbacksRef.current.getSessionId();
+    if (!sessionId) return;
+    loadViolations(sessionId);
+    processingViolationsRef.current = true;
+    try {
+      while (
+        pendingViolationsRef.current.length > 0 &&
+        queueSessionIdRef.current === sessionId &&
+        !callbacksRef.current.submitted &&
+        !autoSubmittedRef.current
+      ) {
+        const delay = Math.max(
+          0,
+          VIOLATION_RETRY_INTERVAL -
+            (Date.now() - lastViolationRequestAtRef.current),
+        );
+        if (delay > 0)
+          await new Promise((resolve) => window.setTimeout(resolve, delay));
+        if (
+          queueSessionIdRef.current !== sessionId ||
+          callbacksRef.current.getSessionId() !== sessionId
+        ) {
+          return;
+        }
+
+        const pending = pendingViolationsRef.current[0];
+        if (pending.baselineCount === undefined) {
+          pending.baselineCount = knownServerCountRef.current;
+          persistViolations();
+        }
+        lastViolationRequestAtRef.current = Date.now();
+        try {
+          const response = await callbacksRef.current.onViolation(pending.kind);
+          if (
+            queueSessionIdRef.current !== sessionId ||
+            callbacksRef.current.getSessionId() !== sessionId ||
+            pendingViolationsRef.current[0]?.id !== pending.id
+          ) {
+            return;
+          }
+          if ("skor" in response) {
+            pendingViolationsRef.current = [];
+            persistViolations();
+            knownServerCountRef.current = 3;
+            violationRef.current = 3;
+            setViolations(3);
+            autoSubmittedRef.current = true;
+            callbacksRef.current.onAutoSubmit(response);
+            return;
+          }
+          knownServerCountRef.current = Math.max(
+            knownServerCountRef.current,
+            response.pelanggaran,
+          );
+          if (!response.tercatat) {
+            if (response.pelanggaran > (pending.baselineCount ?? 0)) {
+              pendingViolationsRef.current.shift();
+              persistViolations();
+            }
+            violationRef.current = Math.max(
+              violationRef.current,
+              knownServerCountRef.current + pendingViolationsRef.current.length,
+            );
+            setViolations(violationRef.current);
+            continue;
+          }
+          pendingViolationsRef.current.shift();
+          persistViolations();
+          violationRef.current = Math.max(
+            violationRef.current,
+            knownServerCountRef.current + pendingViolationsRef.current.length,
+          );
+          setViolations(violationRef.current);
+        } catch (error) {
+          if (
+            queueSessionIdRef.current !== sessionId ||
+            callbacksRef.current.getSessionId() !== sessionId
+          ) {
+            return;
+          }
+          callbacksRef.current.onViolationError(error);
+        }
+      }
+    } finally {
+      processingViolationsRef.current = false;
+    }
+  }, [loadViolations, persistViolations]);
+  processViolationsRef.current = processViolations;
+
+  const reportViolation = useCallback(
+    (kind: string, knownServerCount = knownServerCountRef.current) => {
+      const sessionId = callbacksRef.current.getSessionId();
+      if (callbacksRef.current.submitted) return;
+      if (!sessionId) {
+        callbacksRef.current.onViolationError(
+          new Error("Sesi ujian tidak tersedia untuk mencatat pelanggaran."),
+        );
+        return;
+      }
+      loadViolations(sessionId);
+      pendingViolationsRef.current.push({
+        id: crypto.randomUUID(),
+        kind,
+      });
+      persistViolations();
+      knownServerCountRef.current = Math.max(
+        knownServerCountRef.current,
+        knownServerCount,
+      );
+      violationRef.current = Math.min(
+        3,
+        Math.max(
+          violationRef.current,
+          knownServerCountRef.current + pendingViolationsRef.current.length,
+        ),
+      );
+      setViolations(violationRef.current);
+      setDialogOpen(true);
+      void processViolationsRef.current();
+    },
+    [loadViolations, persistViolations],
+  );
 
   const requestExamFullscreen = useCallback(async () => {
     if (nativeMode) {
@@ -176,12 +389,7 @@ export const useSecureExam = ({
       return true;
     }
 
-    const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent);
-    if (
-      isAppleMobile ||
-      !document.fullscreenEnabled ||
-      typeof document.documentElement.requestFullscreen !== "function"
-    ) {
+    if (!requiresFullscreen) {
       setIsFullscreen(false);
       setFullscreenWarning(copy.fullscreenUnavailable);
       return true;
@@ -189,16 +397,19 @@ export const useSecureExam = ({
 
     try {
       await document.documentElement.requestFullscreen();
-      setIsFullscreen(true);
-      wasFullscreenRef.current = true;
-      setFullscreenWarning("");
-      return true;
+      const fullscreen = Boolean(document.fullscreenElement);
+      setIsFullscreen(fullscreen);
+      if (fullscreen) {
+        wasFullscreenRef.current = true;
+        setFullscreenWarning("");
+      }
+      return fullscreen;
     } catch {
       setIsFullscreen(false);
       setFullscreenWarning(copy.fullscreenUnavailable);
       return false;
     }
-  }, [copy.fullscreenUnavailable, nativeMode]);
+  }, [copy.fullscreenUnavailable, nativeMode, requiresFullscreen]);
 
   const recordViolation = useCallback((kind: string) => {
     const callbacks = callbacksRef.current;
@@ -208,28 +419,8 @@ export const useSecureExam = ({
     if (now - lastViolationAtRef.current < 3_000) return;
     lastViolationAtRef.current = now;
 
-    const nextCount = Math.min(3, violationRef.current + 1);
-    violationRef.current = nextCount;
-    setViolations(nextCount);
-    setDialogOpen(true);
-
-    violationQueueRef.current = violationQueueRef.current
-      .then(async () => {
-        const currentCallbacks = callbacksRef.current;
-        const result = await currentCallbacks.onViolation(kind);
-        if ("skor" in result) {
-          violationRef.current = 3;
-          setViolations(3);
-          autoSubmittedRef.current = true;
-          currentCallbacks.onAutoSubmit(result);
-          return;
-        }
-        const authoritativeCount = Math.min(3, result.pelanggaran);
-        violationRef.current = authoritativeCount;
-        setViolations(authoritativeCount);
-      })
-      .catch((error: unknown) => callbacksRef.current.onViolationError(error));
-  }, []);
+    reportViolation(kind);
+  }, [reportViolation]);
 
   useEffect(() => {
     if (!active || submitted) return;
@@ -238,7 +429,7 @@ export const useSecureExam = ({
     const examHistoryState = window.history.state;
     window.history.pushState(examHistoryState, "", examUrl);
     if (
-      !nativeMode &&
+      requiresFullscreen &&
       wasFullscreenRef.current &&
       !document.fullscreenElement
     ) {
@@ -257,7 +448,8 @@ export const useSecureExam = ({
       setIsFullscreen(fullscreen);
       if (fullscreen) {
         wasFullscreenRef.current = true;
-      } else if (wasFullscreenRef.current && !nativeMode) {
+        setDialogOpen(false);
+      } else if (wasFullscreenRef.current && requiresFullscreen) {
         wasFullscreenRef.current = false;
         recordViolation("fullscreen_exit");
       }
@@ -358,14 +550,31 @@ export const useSecureExam = ({
         window.clearTimeout(blurTimerRef.current);
       blurTimerRef.current = null;
     };
-  }, [active, nativeMode, recordViolation, submitted]);
+  }, [active, nativeMode, recordViolation, requiresFullscreen, submitted]);
 
   useEffect(() => {
     if (!active) return;
+    const sessionId = callbacksRef.current.getSessionId();
+    if (sessionId) {
+      loadViolations(sessionId);
+      void processViolationsRef.current();
+    }
     const count = Math.min(3, Math.max(0, initialViolations));
-    violationRef.current = count;
-    setViolations(count);
-  }, [active, initialViolations]);
+    knownServerCountRef.current = Math.max(
+      knownServerCountRef.current,
+      count,
+    );
+    const reconciledCount =
+      pendingViolationsRef.current.length > 0
+        ? Math.max(
+            count,
+            violationRef.current,
+            knownServerCountRef.current + pendingViolationsRef.current.length,
+          )
+        : count;
+    violationRef.current = reconciledCount;
+    setViolations(reconciledCount);
+  }, [active, initialViolations, loadViolations]);
 
   useEffect(() => {
     if (!active) setDialogOpen(false);
@@ -381,7 +590,6 @@ export const useSecureExam = ({
     violationRef.current = 0;
     autoSubmittedRef.current = false;
     lastViolationAtRef.current = 0;
-    violationQueueRef.current = Promise.resolve();
     setViolations(0);
     setDialogOpen(false);
     setFullscreenWarning("");
@@ -391,9 +599,43 @@ export const useSecureExam = ({
   }, [nativeMode]);
 
   const returnToExam = useCallback(async () => {
-    setDialogOpen(false);
     await requestExamFullscreen();
-  }, [requestExamFullscreen]);
+    if (!requiresFullscreen || document.fullscreenElement) {
+      setDialogOpen(false);
+    }
+  }, [requestExamFullscreen, requiresFullscreen]);
+
+  const waitForViolations = useCallback(async () => {
+    while (
+      pendingViolationsRef.current.length > 0 &&
+      !callbacksRef.current.submitted &&
+      !autoSubmittedRef.current
+    ) {
+      await processViolationsRef.current();
+      if (pendingViolationsRef.current.length > 0) {
+        await new Promise((resolve) => window.setTimeout(resolve, 100));
+      }
+    }
+  }, []);
+
+  const retryPendingViolations = useCallback(() => {
+    const sessionId = callbacksRef.current.getSessionId();
+    if (!sessionId) return;
+    loadViolations(sessionId);
+    void processViolationsRef.current();
+  }, [loadViolations]);
+
+  const clearPendingViolations = useCallback(() => {
+    const sessionId = callbacksRef.current.getSessionId();
+    if (sessionId) {
+      try {
+        sessionStorage.removeItem(`${VIOLATION_QUEUE_PREFIX}${sessionId}`);
+      } catch (error) {
+        callbacksRef.current.onViolationError(error);
+      }
+    }
+    pendingViolationsRef.current = [];
+  }, []);
 
   const blockQuestionInteraction = useCallback((event: SyntheticEvent) => {
     event.preventDefault();
@@ -406,11 +648,16 @@ export const useSecureExam = ({
     isFullscreen,
     nativeMode,
     violations,
+    requiresFullscreen,
     blockQuestionInteraction,
     hasFocus,
     requestExamFullscreen,
     resetSecurity,
     returnToExam,
+    reportViolation,
+    waitForViolations,
+    retryPendingViolations,
+    clearPendingViolations,
   };
 };
 

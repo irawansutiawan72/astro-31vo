@@ -19,13 +19,18 @@ import {
   type TkaContext,
 } from "./_shared.ts";
 
-const sessionResponse = (session: Session, token: string) => ({
+const sessionResponse = (
+  session: Session,
+  token: string,
+  dilanjutkan = false,
+) => ({
   sesiId: session.id,
   token,
   mulai: session.mulai,
   batas: session.batas,
   jawaban: parseSessionAnswers(session.jawaban),
   pelanggaran: session.pelanggaran,
+  dilanjutkan,
 });
 
 export const onRequestPost = async (context: TkaContext) => {
@@ -68,7 +73,7 @@ export const onRequestPost = async (context: TkaContext) => {
           409,
           "Sesi sedang diperbarui; silakan mulai kembali.",
         );
-      return jsonResponse(sessionResponse(resumed, token));
+      return jsonResponse(sessionResponse(resumed, token, true));
     }
 
     const now = getCurrentTime();

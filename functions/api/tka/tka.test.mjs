@@ -229,6 +229,7 @@ test("mulai membuat sesi dengan token yang tidak disimpan mentah", async () => {
       .bind(session.sesiId)
       .first();
     assert.equal(session.batas - session.mulai, 75 * 60 * 1000);
+    assert.equal(session.dilanjutkan, false);
     assert.equal(stored.token_hash.length, 64);
     assert.notEqual(stored.token_hash, session.token);
     assert.equal(session.pelanggaran, 0);
@@ -251,6 +252,7 @@ test("mulai melanjutkan sesi dan mengganti token tanpa menghapus jawaban", async
 
     const resumed = await startSession(harness);
     assert.equal(resumed.sesiId, first.sesiId);
+    assert.equal(resumed.dilanjutkan, true);
     assert.notEqual(resumed.token, first.token);
     assert.deepEqual(resumed.jawaban, { 3: 2 });
     const stale = await call(status, harness, {
@@ -258,6 +260,31 @@ test("mulai melanjutkan sesi dan mengganti token tanpa menghapus jawaban", async
       token: first.token,
     });
     assert.equal(stale.response.status, 401);
+  } finally {
+    close(harness);
+  }
+});
+
+test("melanjutkan sesi dicatat sebagai pelanggaran khusus", async () => {
+  const harness = createHarness();
+  try {
+    const session = await startSession(harness);
+    now += 3_500;
+    const resumedViolation = await call(violation, harness, {
+      sesiId: session.sesiId,
+      token: session.token,
+      jenis: "lanjut_sesi",
+    });
+    assert.equal(resumedViolation.response.status, 200);
+    assert.deepEqual(resumedViolation.body, {
+      pelanggaran: 1,
+      tercatat: true,
+    });
+    const log = await harness.db
+      .prepare("SELECT jenis FROM log_pelanggaran WHERE sesi_id = ?")
+      .bind(session.sesiId)
+      .first();
+    assert.equal(log.jenis, "lanjut_sesi");
   } finally {
     close(harness);
   }

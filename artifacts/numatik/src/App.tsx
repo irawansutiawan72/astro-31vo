@@ -1141,10 +1141,13 @@ const AppInner = () => {
     if (!window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches) setIsSidebarVisible(false);
   }, [pathname, setIsSidebarVisible]);
   const sidebarMenuItems = MENU_ITEMS.filter((item) => item.group !== "featured");
-  const activeMenuItem = sidebarMenuItems.find((item) => pathname === item.path)
-    ?? sidebarMenuItems
-      .filter((item) => pathname.startsWith(`${item.path}/`))
-      .sort((left, right) => right.path.length - left.path.length)[0];
+  const isTkaTryOutRoute = /^\/tka\/try-out-[12]\/?$/.test(pathname);
+  const activeMenuItem = isTkaTryOutRoute
+    ? undefined
+    : sidebarMenuItems.find((item) => pathname === item.path) ??
+      sidebarMenuItems
+        .filter((item) => pathname.startsWith(`${item.path}/`))
+        .sort((left, right) => right.path.length - left.path.length)[0];
 
   useEffect(() => {
     trackPageView(pathname);
