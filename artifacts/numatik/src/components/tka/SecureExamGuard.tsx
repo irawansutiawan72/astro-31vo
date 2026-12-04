@@ -1,7 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type SyntheticEvent,
+} from "react";
 import { Capacitor } from "@capacitor/core";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,7 +28,7 @@ export type SecureExamLanguageCopy = {
   autoSubmitNote: string;
 };
 
-export const SECURE_EXAM_COPY: Record<"id" | "en" | "ja", SecureExamLanguageCopy> = {
+const baseSecureExamCopy: Record<"id" | "en" | "ja", SecureExamLanguageCopy> = {
   id: {
     badge: "Mode Ujian Aman Aktif",
     nativeBadge: "Mode Ujian Aman Aktif (Aplikasi)",
@@ -30,8 +36,10 @@ export const SECURE_EXAM_COPY: Record<"id" | "en" | "ja", SecureExamLanguageCopy
     violationDescription: (count) =>
       `Anda terdeteksi keluar dari layar ujian. Pelanggaran ke-${count} dari maksimal 3. Kuis akan otomatis dikumpulkan jika pelanggaran mencapai batas.`,
     returnToExam: "Kembali ke Mode Ujian",
-    fullscreenUnavailable: "Fullscreen tidak tersedia atau ditolak browser. Mode aman tetap berjalan, tetapi pengawasan perangkat diperlukan.",
-    autoSubmitNote: "Ujian telah dikumpulkan otomatis karena mendeteksi 3 kali keluar dari mode ujian aman.",
+    fullscreenUnavailable:
+      "Fullscreen tidak tersedia atau ditolak browser. Mode aman tetap berjalan, tetapi pengawasan perangkat diperlukan.",
+    autoSubmitNote:
+      "Ujian telah dikumpulkan otomatis karena mendeteksi 3 kali keluar dari mode ujian aman.",
   },
   en: {
     badge: "Secure Exam Mode Active",
@@ -40,8 +48,10 @@ export const SECURE_EXAM_COPY: Record<"id" | "en" | "ja", SecureExamLanguageCopy
     violationDescription: (count) =>
       `You were detected leaving the exam screen. Violation ${count} of a maximum of 3. The quiz will be submitted automatically when the limit is reached.`,
     returnToExam: "Return to Exam Mode",
-    fullscreenUnavailable: "Fullscreen is unavailable or was denied by the browser. Secure mode is still running, but device supervision is required.",
-    autoSubmitNote: "The exam was submitted automatically after detecting 3 exits from secure exam mode.",
+    fullscreenUnavailable:
+      "Fullscreen is unavailable or was denied by the browser. Secure mode is still running, but device supervision is required.",
+    autoSubmitNote:
+      "The exam was submitted automatically after detecting 3 exits from secure exam mode.",
   },
   ja: {
     badge: "安全な試験モード 有効",
@@ -50,34 +60,78 @@ export const SECURE_EXAM_COPY: Record<"id" | "en" | "ja", SecureExamLanguageCopy
     violationDescription: (count) =>
       `試験画面から離れたことが検出されました。違反 ${count} 回目（最大 3 回）。上限に達すると解答が自動提出されます。`,
     returnToExam: "試験モードに戻る",
-    fullscreenUnavailable: "フルスクリーンを利用できないか、ブラウザに拒否されました。安全モードは継続しますが、端末の監督が必要です。",
-    autoSubmitNote: "安全な試験モードから3回退出したため、試験は自動的に提出されました。",
+    fullscreenUnavailable:
+      "フルスクリーンを利用できないか、ブラウザに拒否されました。安全モードは継続しますが、端末の監督が必要です。",
+    autoSubmitNote:
+      "安全な試験モードから3回退出したため、試験は自動的に提出されました。",
   },
+};
+
+const msMY: SecureExamLanguageCopy = {
+  badge: "Mod Peperiksaan Selamat Aktif",
+  nativeBadge: "Mod Peperiksaan Selamat Aktif (Aplikasi)",
+  violationTitle: "Amaran Mod Peperiksaan Selamat",
+  violationDescription: (count) =>
+    `Anda meninggalkan skrin peperiksaan. Pelanggaran ke-${count} daripada 3. Peperiksaan dihantar secara automatik pada pelanggaran ketiga.`,
+  returnToExam: "Kembali ke peperiksaan",
+  fullscreenUnavailable:
+    "Skrin penuh tidak tersedia. Pastikan halaman kekal terbuka; pertukaran aplikasi tetap direkodkan.",
+  autoSubmitNote:
+    "Peperiksaan dihantar secara automatik selepas 3 pelanggaran.",
+};
+const zhCN: SecureExamLanguageCopy = {
+  badge: "安全考试模式已启用",
+  nativeBadge: "安全考试模式已启用（应用）",
+  violationTitle: "安全考试模式提醒",
+  violationDescription: (count) =>
+    `检测到您离开考试界面。这是第 ${count} 次违规，共 3 次；第 3 次将自动提交考试。`,
+  returnToExam: "返回考试",
+  fullscreenUnavailable:
+    "当前设备不支持全屏。请保持页面打开；切换应用仍会被记录。",
+  autoSubmitNote: "检测到 3 次违规，考试已自动提交。",
+};
+const ru: SecureExamLanguageCopy = {
+  badge: "Безопасный режим включён",
+  nativeBadge: "Безопасный режим включён (приложение)",
+  violationTitle: "Предупреждение безопасного режима",
+  violationDescription: (count) =>
+    `Обнаружен выход с экрана экзамена. Нарушение ${count} из 3; третье нарушение автоматически отправит работу.`,
+  returnToExam: "Вернуться к экзамену",
+  fullscreenUnavailable:
+    "Полноэкранный режим недоступен. Не закрывайте страницу; переключение приложений записывается.",
+  autoSubmitNote: "Работа отправлена автоматически после 3 нарушений.",
+};
+
+export const SECURE_EXAM_COPY: Record<Language, SecureExamLanguageCopy> = {
+  ...baseSecureExamCopy,
+  "ms-MY": msMY,
+  "zh-CN": zhCN,
+  ru,
 };
 
 type UseSecureExamOptions = {
   active: boolean;
   submitted: boolean;
-  onViolation: (eventId: string) => Promise<{
-    violations: number;
-    autoSubmitted: boolean;
-    score?: number;
-    percentage?: number;
-    answeredCount?: number;
-    emailSent?: boolean;
-  }>;
+  initialViolations?: number;
+  onViolation: (
+    kind: string,
+  ) => Promise<
+    | { pelanggaran: number; tercatat: boolean }
+    | { skor: number; benar: number; salah: number; kosong: number }
+  >;
   onViolationError: (error: unknown) => void;
   onAutoSubmit: (result: {
-    score?: number;
-    percentage?: number;
-    answeredCount?: number;
-    emailSent?: boolean;
+    skor: number;
+    benar: number;
+    salah: number;
+    kosong: number;
   }) => void;
 };
 
 export const useSecureExam = ({
   active,
   submitted,
+  initialViolations = 0,
   onViolation,
   onViolationError,
   onAutoSubmit,
@@ -88,11 +142,32 @@ export const useSecureExam = ({
   const [violations, setViolations] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [fullscreenWarning, setFullscreenWarning] = useState("");
-  const [isFullscreen, setIsFullscreen] = useState(() => nativeMode || Boolean(document.fullscreenElement));
+  const [isFullscreen, setIsFullscreen] = useState(
+    () => nativeMode || Boolean(document.fullscreenElement),
+  );
+  const [hasFocus, setHasFocus] = useState(
+    () => typeof document === "undefined" || document.hasFocus(),
+  );
   const violationRef = useRef(0);
   const autoSubmittedRef = useRef(false);
   const lastViolationAtRef = useRef(0);
   const violationQueueRef = useRef(Promise.resolve());
+  const blurTimerRef = useRef<number | null>(null);
+  const wasFullscreenRef = useRef(Boolean(document.fullscreenElement));
+  const callbacksRef = useRef({
+    active,
+    submitted,
+    onViolation,
+    onViolationError,
+    onAutoSubmit,
+  });
+  callbacksRef.current = {
+    active,
+    submitted,
+    onViolation,
+    onViolationError,
+    onAutoSubmit,
+  };
 
   const requestExamFullscreen = useCallback(async () => {
     if (nativeMode) {
@@ -101,15 +176,21 @@ export const useSecureExam = ({
       return true;
     }
 
-    if (!document.fullscreenEnabled || typeof document.documentElement.requestFullscreen !== "function") {
+    const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (
+      isAppleMobile ||
+      !document.fullscreenEnabled ||
+      typeof document.documentElement.requestFullscreen !== "function"
+    ) {
       setIsFullscreen(false);
       setFullscreenWarning(copy.fullscreenUnavailable);
-      return false;
+      return true;
     }
 
     try {
       await document.documentElement.requestFullscreen();
       setIsFullscreen(true);
+      wasFullscreenRef.current = true;
       setFullscreenWarning("");
       return true;
     } catch {
@@ -119,36 +200,36 @@ export const useSecureExam = ({
     }
   }, [copy.fullscreenUnavailable, nativeMode]);
 
-  const recordViolation = useCallback(() => {
-      if (!active || submitted || autoSubmittedRef.current) return;
-      const now = Date.now();
-      if (now - lastViolationAtRef.current < 1_000) return;
-      lastViolationAtRef.current = now;
+  const recordViolation = useCallback((kind: string) => {
+    const callbacks = callbacksRef.current;
+    if (!callbacks.active || callbacks.submitted || autoSubmittedRef.current)
+      return;
+    const now = Date.now();
+    if (now - lastViolationAtRef.current < 3_000) return;
+    lastViolationAtRef.current = now;
 
-      const nextCount = Math.min(3, violationRef.current + 1);
-      violationRef.current = nextCount;
-      setViolations(nextCount);
-      setDialogOpen(true);
+    const nextCount = Math.min(3, violationRef.current + 1);
+    violationRef.current = nextCount;
+    setViolations(nextCount);
+    setDialogOpen(true);
 
-      const eventId = globalThis.crypto?.randomUUID?.();
-      if (!eventId) {
-        onViolationError(new Error("Secure random IDs are unavailable in this browser."));
-        return;
-      }
-
-      violationQueueRef.current = violationQueueRef.current
-        .then(async () => {
-          const result = await onViolation(eventId);
-          const authoritativeCount = Math.min(3, result.violations);
-          violationRef.current = authoritativeCount;
-          setViolations(authoritativeCount);
-          if (result.autoSubmitted && !autoSubmittedRef.current) {
-            autoSubmittedRef.current = true;
-            onAutoSubmit(result);
-          }
-        })
-        .catch(onViolationError);
-    }, [active, onAutoSubmit, onViolation, onViolationError, submitted]);
+    violationQueueRef.current = violationQueueRef.current
+      .then(async () => {
+        const currentCallbacks = callbacksRef.current;
+        const result = await currentCallbacks.onViolation(kind);
+        if ("skor" in result) {
+          violationRef.current = 3;
+          setViolations(3);
+          autoSubmittedRef.current = true;
+          currentCallbacks.onAutoSubmit(result);
+          return;
+        }
+        const authoritativeCount = Math.min(3, result.pelanggaran);
+        violationRef.current = authoritativeCount;
+        setViolations(authoritativeCount);
+      })
+      .catch((error: unknown) => callbacksRef.current.onViolationError(error));
+  }, []);
 
   useEffect(() => {
     if (!active || submitted) return;
@@ -156,33 +237,59 @@ export const useSecureExam = ({
     const examUrl = window.location.href;
     const examHistoryState = window.history.state;
     window.history.pushState(examHistoryState, "", examUrl);
+    if (
+      !nativeMode &&
+      wasFullscreenRef.current &&
+      !document.fullscreenElement
+    ) {
+      wasFullscreenRef.current = false;
+      recordViolation("fullscreen_exit");
+    }
 
     const handlePopState = (event: PopStateEvent) => {
       event.stopImmediatePropagation();
       window.history.pushState(examHistoryState, "", examUrl);
-      recordViolation();
+      recordViolation("navigation");
     };
 
     const handleFullscreenChange = () => {
       const fullscreen = Boolean(document.fullscreenElement);
       setIsFullscreen(fullscreen);
-      if (!fullscreen && !nativeMode) {
-        recordViolation();
+      if (fullscreen) {
+        wasFullscreenRef.current = true;
+      } else if (wasFullscreenRef.current && !nativeMode) {
+        wasFullscreenRef.current = false;
+        recordViolation("fullscreen_exit");
       }
     };
 
     const handleVisibilityChange = () => {
-      if (document.hidden) recordViolation();
+      if (document.hidden) {
+        setHasFocus(false);
+        recordViolation("app_switch");
+      } else if (document.hasFocus()) {
+        setHasFocus(true);
+        if (blurTimerRef.current !== null)
+          window.clearTimeout(blurTimerRef.current);
+        blurTimerRef.current = null;
+      }
     };
 
     const handleBlur = () => {
-      recordViolation();
+      setHasFocus(false);
+      if (document.hidden || blurTimerRef.current !== null) return;
+      blurTimerRef.current = window.setTimeout(() => {
+        blurTimerRef.current = null;
+        if (!document.hasFocus() && !document.hidden)
+          recordViolation("focus_lost");
+      }, 1_500);
     };
 
     const handleFocus = () => {
-      if (!document.hasFocus()) {
-        recordViolation();
-      }
+      setHasFocus(true);
+      if (blurTimerRef.current !== null)
+        window.clearTimeout(blurTimerRef.current);
+      blurTimerRef.current = null;
     };
 
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -208,18 +315,14 @@ export const useSecureExam = ({
         key === "f12" ||
         key === "printscreen";
 
-      if (blocked) {
-        event.preventDefault();
-        recordViolation();
-      }
+      if (blocked) event.preventDefault();
     };
 
     const blockClipboard = (event: ClipboardEvent) => {
-      if (event.clipboardData) {
-        event.preventDefault();
-        recordViolation();
-      }
+      event.preventDefault();
     };
+
+    const blockPrint = (event: Event) => event.preventDefault();
 
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     window.addEventListener("popstate", handlePopState, true);
@@ -234,6 +337,7 @@ export const useSecureExam = ({
     document.addEventListener("cut", blockClipboard);
     document.addEventListener("paste", blockClipboard);
     document.addEventListener("keydown", blockKeyboardShortcuts);
+    window.addEventListener("beforeprint", blockPrint);
 
     return () => {
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
@@ -249,8 +353,19 @@ export const useSecureExam = ({
       document.removeEventListener("cut", blockClipboard);
       document.removeEventListener("paste", blockClipboard);
       document.removeEventListener("keydown", blockKeyboardShortcuts);
+      window.removeEventListener("beforeprint", blockPrint);
+      if (blurTimerRef.current !== null)
+        window.clearTimeout(blurTimerRef.current);
+      blurTimerRef.current = null;
     };
   }, [active, nativeMode, recordViolation, submitted]);
+
+  useEffect(() => {
+    if (!active) return;
+    const count = Math.min(3, Math.max(0, initialViolations));
+    violationRef.current = count;
+    setViolations(count);
+  }, [active, initialViolations]);
 
   useEffect(() => {
     if (!active) setDialogOpen(false);
@@ -271,6 +386,8 @@ export const useSecureExam = ({
     setDialogOpen(false);
     setFullscreenWarning("");
     setIsFullscreen(nativeMode || Boolean(document.fullscreenElement));
+    setHasFocus(document.hasFocus());
+    wasFullscreenRef.current = Boolean(document.fullscreenElement);
   }, [nativeMode]);
 
   const returnToExam = useCallback(async () => {
@@ -290,6 +407,7 @@ export const useSecureExam = ({
     nativeMode,
     violations,
     blockQuestionInteraction,
+    hasFocus,
     requestExamFullscreen,
     resetSecurity,
     returnToExam,
@@ -303,7 +421,12 @@ type SecureExamBadgeProps = {
   violations: number;
 };
 
-export const SecureExamBadge = ({ active, isFullscreen, nativeMode, violations }: SecureExamBadgeProps) => {
+export const SecureExamBadge = ({
+  active,
+  isFullscreen,
+  nativeMode,
+  violations,
+}: SecureExamBadgeProps) => {
   const { language } = useLanguage();
   const copy = SECURE_EXAM_COPY[language];
   if (!active) return null;
@@ -317,7 +440,11 @@ export const SecureExamBadge = ({ active, isFullscreen, nativeMode, violations }
       }`}
       title={nativeMode ? copy.nativeBadge : copy.badge}
     >
-      {isFullscreen || nativeMode ? <ShieldCheck className="h-3.5 w-3.5" /> : <ShieldAlert className="h-3.5 w-3.5" />}
+      {isFullscreen || nativeMode ? (
+        <ShieldCheck className="h-3.5 w-3.5" />
+      ) : (
+        <ShieldAlert className="h-3.5 w-3.5" />
+      )}
       <span>{nativeMode ? copy.nativeBadge : copy.badge}</span>
       {violations > 0 && <span className="opacity-80">· {violations}/3</span>}
     </div>
@@ -332,7 +459,13 @@ type SecureExamDialogProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-export const SecureExamDialog = ({ open, violations, copy, onReturn, onOpenChange }: SecureExamDialogProps) => (
+export const SecureExamDialog = ({
+  open,
+  violations,
+  copy,
+  onReturn,
+  onOpenChange,
+}: SecureExamDialogProps) => (
   <AlertDialog open={open} onOpenChange={onOpenChange}>
     <AlertDialogContent className="border-amber-300/35 bg-background text-foreground">
       <AlertDialogHeader>
@@ -345,7 +478,9 @@ export const SecureExamDialog = ({ open, violations, copy, onReturn, onOpenChang
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogAction onClick={onReturn}>{copy.returnToExam}</AlertDialogAction>
+        <AlertDialogAction onClick={onReturn}>
+          {copy.returnToExam}
+        </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>

@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Language } from "@/contexts/LanguageContext";
 
 const GOOGLE_CLIENT_ID =
@@ -22,32 +22,18 @@ type GoogleAccountsId = {
       type: "standard";
       theme: "outline" | "filled_blue" | "filled_black";
       size: "large" | "medium" | "small";
-      text: "signin_with" | "signup_with" | "continue_with" | "signup_with";
-      shape: "rectangular" | "pill" | "circle" | "square";
+      text: "signin_with";
+      shape: "rectangular";
       width?: number;
       logo_alignment?: "left" | "center";
       locale?: string;
     },
   ) => void;
-  prompt: (listener?: (notification: GooglePromptNotification) => void) => void;
-  cancel: () => void;
-};
-
-type GooglePromptNotification = {
-  isNotDisplayed: () => boolean;
-  isSkippedMoment: () => boolean;
-  isDismissedMoment: () => boolean;
-};
-
-type GoogleNamespace = {
-  accounts: {
-    id: GoogleAccountsId;
-  };
 };
 
 declare global {
   interface Window {
-    google?: GoogleNamespace;
+    google?: { accounts: { id: GoogleAccountsId } };
     __numatikGoogleScriptPromise?: Promise<void>;
   }
 }
@@ -55,22 +41,89 @@ declare global {
 const languageLocale: Record<Language, string> = {
   id: "id",
   en: "en",
+  "ms-MY": "ms",
   ja: "ja",
+  "zh-CN": "zh-CN",
+  ru: "ru",
 };
+
+const copy = {
+  id: {
+    heading: "Verifikasi akun Google",
+    instruction: "Masuk dengan akun Google sebelum memulai try out.",
+    ready: "Akun Google terverifikasi siap digunakan.",
+    signIn: "Masuk dengan Google",
+    loading: "Memuat tombol login Google…",
+    error: "Login Google tidak dapat dimuat. Periksa koneksi lalu coba lagi.",
+  },
+  en: {
+    heading: "Google account verification",
+    instruction: "Sign in with Google before starting the try out.",
+    ready: "Your verified Google account is ready.",
+    signIn: "Sign in with Google",
+    loading: "Loading Google sign-in…",
+    error: "Google sign-in could not load. Check your connection and try again.",
+  },
+  "ms-MY": {
+    heading: "Pengesahan akaun Google",
+    instruction: "Log masuk dengan Google sebelum memulakan try out.",
+    ready: "Akaun Google yang disahkan sedia digunakan.",
+    signIn: "Log masuk dengan Google",
+    loading: "Memuatkan log masuk Google…",
+    error: "Log masuk Google tidak dapat dimuatkan. Periksa sambungan dan cuba lagi.",
+  },
+  ja: {
+    heading: "Googleアカウント認証",
+    instruction: "試験を始める前にGoogleでログインしてください。",
+    ready: "認証済みのGoogleアカウントを使用できます。",
+    signIn: "Googleでログイン",
+    loading: "Googleログインを読み込んでいます…",
+    error: "Googleログインを読み込めません。接続を確認して再試行してください。",
+  },
+  "zh-CN": {
+    heading: "Google 账号验证",
+    instruction: "开始考试前请使用 Google 登录。",
+    ready: "已验证的 Google 账号可以使用。",
+    signIn: "使用 Google 登录",
+    loading: "正在加载 Google 登录…",
+    error: "无法加载 Google 登录。请检查网络后重试。",
+  },
+  ru: {
+    heading: "Проверка аккаунта Google",
+    instruction: "Войдите через Google перед началом экзамена.",
+    ready: "Подтверждённый аккаунт Google готов к использованию.",
+    signIn: "Войти через Google",
+    loading: "Загрузка входа через Google…",
+    error: "Не удалось загрузить вход через Google. Проверьте подключение и повторите попытку.",
+  },
+} satisfies Record<
+  Language,
+  {
+    heading: string;
+    instruction: string;
+    ready: string;
+    signIn: string;
+    loading: string;
+    error: string;
+  }
+>;
 
 const loadGoogleScript = () => {
   if (window.google?.accounts?.id) return Promise.resolve();
-  if (window.__numatikGoogleScriptPromise) return window.__numatikGoogleScriptPromise;
+  if (window.__numatikGoogleScriptPromise)
+    return window.__numatikGoogleScriptPromise;
 
-  window.__numatikGoogleScriptPromise = new Promise<void>((resolve, reject) => {
+  const promise = new Promise<void>((resolve, reject) => {
     const existingScript = document.querySelector<HTMLScriptElement>(
       `script[src="${GOOGLE_SCRIPT_URL}"]`,
     );
     if (existingScript) {
       existingScript.addEventListener("load", () => resolve(), { once: true });
-      existingScript.addEventListener("error", () => reject(new Error("google-script")), {
-        once: true,
-      });
+      existingScript.addEventListener(
+        "error",
+        () => reject(new Error("Google sign-in script failed to load.")),
+        { once: true },
+      );
       return;
     }
 
@@ -79,100 +132,59 @@ const loadGoogleScript = () => {
     script.async = true;
     script.defer = true;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error("google-script"));
+    script.onerror = () => {
+      script.remove();
+      reject(new Error("Google sign-in script failed to load."));
+    };
     document.head.appendChild(script);
   });
-
-  return window.__numatikGoogleScriptPromise;
-};
-
-export type GoogleSignInButtonHandle = {
-  requestFreshCredential: () => Promise<string>;
+  window.__numatikGoogleScriptPromise = promise;
+  void promise.catch(() => {
+    if (window.__numatikGoogleScriptPromise === promise) {
+      window.__numatikGoogleScriptPromise = undefined;
+    }
+  });
+  return promise;
 };
 
 type GoogleSignInButtonProps = {
   language: Language;
   signedIn: boolean;
   onCredential: (credential: string) => void;
-  onError: (errorCode: "google-script" | "google-init") => void;
+  onError: (error: Error) => void;
 };
 
-export const GoogleSignInButton = forwardRef<GoogleSignInButtonHandle, GoogleSignInButtonProps>(
-  ({ language, signedIn, onCredential, onError }, ref) => {
+export const GoogleSignInButton = ({
+  language,
+  signedIn,
+  onCredential,
+  onError,
+}: GoogleSignInButtonProps) => {
   const buttonRef = useRef<HTMLDivElement>(null);
   const credentialHandlerRef = useRef(onCredential);
   const errorHandlerRef = useRef(onError);
-  const pendingCredentialRef = useRef<{
-    resolve: (credential: string) => void;
-    reject: (error: Error) => void;
-    timeoutId: number;
-  } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     credentialHandlerRef.current = onCredential;
     errorHandlerRef.current = onError;
   }, [onCredential, onError]);
 
-  const handleCredential = (credential: string) => {
-    const pendingCredential = pendingCredentialRef.current;
-    if (pendingCredential) {
-      window.clearTimeout(pendingCredential.timeoutId);
-      pendingCredentialRef.current = null;
-      pendingCredential.resolve(credential);
-    }
-    credentialHandlerRef.current(credential);
-  };
-
-  useImperativeHandle(ref, () => ({
-    requestFreshCredential: async () => {
-      await loadGoogleScript();
-      if (!window.google?.accounts?.id) {
-        throw new Error("google-init");
-      }
-
-      return new Promise<string>((resolve, reject) => {
-        if (pendingCredentialRef.current) {
-          window.clearTimeout(pendingCredentialRef.current.timeoutId);
-          pendingCredentialRef.current.reject(new Error("google-refresh-replaced"));
-        }
-
-        const timeoutId = window.setTimeout(() => {
-          pendingCredentialRef.current = null;
-          reject(new Error("google-refresh-timeout"));
-        }, 8000);
-        pendingCredentialRef.current = { resolve, reject, timeoutId };
-
-        window.google?.accounts.id.prompt((notification) => {
-          if (
-            notification.isNotDisplayed() ||
-            notification.isSkippedMoment() ||
-            notification.isDismissedMoment()
-          ) {
-            const pending = pendingCredentialRef.current;
-            if (!pending) return;
-            window.clearTimeout(pending.timeoutId);
-            pendingCredentialRef.current = null;
-            reject(new Error("google-refresh-unavailable"));
-          }
-        });
-      });
-    },
-  }), []);
-
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setLoadError(false);
 
     void loadGoogleScript()
       .then(() => {
-        if (cancelled || !buttonRef.current || !window.google?.accounts?.id) return;
-
+        if (cancelled || !buttonRef.current || !window.google?.accounts?.id)
+          return;
         buttonRef.current.replaceChildren();
         window.google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: ({ credential }) => {
-             if (credential) handleCredential(credential);
+            if (credential) credentialHandlerRef.current(credential);
           },
           auto_select: false,
           cancel_on_tap_outside: true,
@@ -189,75 +201,42 @@ export const GoogleSignInButton = forwardRef<GoogleSignInButtonHandle, GoogleSig
         });
         setLoading(false);
       })
-      .catch(() => {
-        if (!cancelled) {
-          setLoading(false);
-          errorHandlerRef.current("google-script");
-        }
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setLoading(false);
+        setLoadError(true);
+        errorHandlerRef.current(
+          error instanceof Error ? error : new Error("Google sign-in failed."),
+        );
       });
 
     return () => {
       cancelled = true;
-      const pendingCredential = pendingCredentialRef.current;
-      if (pendingCredential) {
-        window.clearTimeout(pendingCredential.timeoutId);
-        pendingCredentialRef.current = null;
-        pendingCredential.reject(new Error("google-button-unmounted"));
-      }
-      window.google?.accounts?.id.cancel();
     };
   }, [language]);
 
+  const labels = copy[language];
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-bold text-cyan-100/85">
-            {language === "en"
-              ? "Google account verification"
-              : language === "ja"
-                ? "Googleアカウント認証"
-                : "Verifikasi akun Google"}
-          </p>
-          <p className="mt-1 text-[11px] leading-5 text-white/45">
-            {signedIn
-              ? language === "en"
-                ? "Your verified Google account is ready."
-                : language === "ja"
-                  ? "認証済みのGoogleアカウントを使用できます。"
-                  : "Akun Google terverifikasi siap digunakan."
-              : language === "en"
-                ? "Sign in before starting the try out."
-                : language === "ja"
-                  ? "試験を始める前にログインしてください。"
-                  : "Masuk sebelum memulai try out."}
-          </p>
-        </div>
-        {signedIn && <span className="text-lg text-emerald-300">✓</span>}
+    <div className="rounded-2xl border border-border bg-background/50 p-4">
+      <div className="mb-3">
+        <p className="text-xs font-bold">{labels.heading}</p>
+        <p className="mt-1 text-[11px] leading-5 opacity-70">
+          {signedIn ? labels.ready : labels.instruction}
+        </p>
       </div>
       <div
         ref={buttonRef}
-        aria-label={
-          language === "en"
-            ? "Sign in with Google"
-            : language === "ja"
-              ? "Googleでログイン"
-              : "Masuk dengan Google"
-        }
+        aria-label={labels.signIn}
         className={signedIn ? "pointer-events-none opacity-60" : "min-h-10"}
       />
       {loading && !signedIn && (
-        <p className="mt-2 text-[11px] text-white/40">
-          {language === "en"
-            ? "Loading Google sign-in…"
-            : language === "ja"
-              ? "Googleログインを読み込んでいます…"
-              : "Memuat tombol login Google…"}
+        <p className="mt-2 text-[11px] opacity-60">{labels.loading}</p>
+      )}
+      {loadError && (
+        <p role="alert" className="mt-2 text-[11px] text-destructive">
+          {labels.error}
         </p>
       )}
     </div>
   );
-  },
-);
-
-GoogleSignInButton.displayName = "GoogleSignInButton";
+};

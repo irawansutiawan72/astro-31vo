@@ -1,107 +1,125 @@
-import { getTkaDeviceId } from "@/lib/tkaDeviceId";
+export type TkaPackage = 1 | 2;
 
 export type TkaSessionCredentials = {
-  sessionId: string;
-  sessionToken: string;
-  startedAt: string;
+  sesiId: string;
+  token: string;
+  mulai: number;
+  batas: number;
 };
 
 export type TkaExamResult = {
-  sessionId: string;
-  score: number;
-  percentage: number;
-  answeredCount: number;
-  durationSeconds: number;
-  submittedAt: string;
-  submitReason: string;
-  violations: number;
-  spreadsheetSaved: boolean;
-  emailSent: boolean;
-  spreadsheetUrl: string;
+  skor: number;
+  benar: number;
+  salah: number;
+  kosong: number;
 };
 
-export type TkaViolationResponse = {
-  ok: true;
-  violations: number;
-  autoSubmitted: boolean;
-} & Partial<TkaExamResult>;
+export type TkaSessionStatus = {
+  sisaMs: number;
+  jawaban: Record<string, number>;
+  pelanggaran: number;
+  sudahSubmit: boolean;
+  hasil: TkaExamResult | null;
+};
+
+export type TkaViolationResponse =
+  { pelanggaran: number; tercatat: boolean } | TkaExamResult;
 
 export class TkaExamApiError extends Error {
   constructor(
     message: string,
-    public readonly code?: string,
+    public readonly status: number,
   ) {
     super(message);
     this.name = "TkaExamApiError";
   }
 }
 
-const post = async <T>(url: string, body: Record<string, unknown>): Promise<T> => {
+const post = async <T>(endpoint: string, body: Record<string, unknown>) => {
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await fetch(`/api/tka/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
   } catch {
-    throw new TkaExamApiError("Koneksi ke server ujian gagal.");
+    throw new TkaExamApiError("Tidak dapat terhubung ke server ujian.", 0);
   }
 
-  const data = (await response.json().catch(() => ({}))) as {
-    message?: string;
-    code?: string;
-  };
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    throw new TkaExamApiError(
+      "Server ujian mengirim respons yang tidak valid.",
+      response.status,
+    );
+  }
+
   if (!response.ok) {
-    throw new TkaExamApiError(data.message ?? "Permintaan ke server ujian gagal.", data.code);
+    const message =
+      data &&
+      typeof data === "object" &&
+      "error" in data &&
+      typeof data.error === "string"
+        ? data.error
+        : "Permintaan ke server ujian gagal.";
+    throw new TkaExamApiError(message, response.status);
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new TkaExamApiError(
+      "Server ujian mengirim respons yang tidak valid.",
+      response.status,
+    );
   }
   return data as T;
 };
 
-export const startTkaExamSession = async (
-  packageNumber: 1 | 2,
-  preAuthToken: string,
-  name: string,
-  school: string,
-) => {
-  const deviceId = await getTkaDeviceId();
-  return post<TkaSessionCredentials>(
-    `/api/tka/tryout/${packageNumber}/session/start`,
-    { preAuthToken, name, school, deviceId },
-  );
-};
+export const startTkaExamSession = (input: {
+  idToken: string;
+  nama: string;
+  sekolah: string;
+  kelas: string;
+  paket: TkaPackage;
+}) =>
+  post<
+    TkaSessionCredentials & {
+      jawaban: Record<string, number>;
+      pelanggaran: number;
+    }
+  >("mulai", input);
 
 export const saveTkaExamAnswer = (
-  packageNumber: 1 | 2,
   session: TkaSessionCredentials,
   questionNumber: number,
   answerIndex: number,
 ) =>
-  post<{ ok: true }>(
-    `/api/tka/tryout/${packageNumber}/session/${session.sessionId}/answer`,
-    {
-      sessionToken: session.sessionToken,
-      questionNumber,
-      answerIndex,
-    },
-  );
+  post<{ tersimpan: true }>("jawab", {
+    sesiId: session.sesiId,
+    token: session.token,
+    nomor: questionNumber,
+    jawaban: answerIndex,
+  });
 
 export const reportTkaExamViolation = (
-  packageNumber: 1 | 2,
   session: TkaSessionCredentials,
-  eventId: string,
+  kind: string,
 ) =>
-  post<TkaViolationResponse>(
-    `/api/tka/tryout/${packageNumber}/session/${session.sessionId}/violation`,
-    { sessionToken: session.sessionToken, eventId },
-  );
+  post<TkaViolationResponse>("pelanggaran", {
+    sesiId: session.sesiId,
+    token: session.token,
+    jenis: kind,
+  });
 
-export const submitTkaExamSession = (
-  packageNumber: 1 | 2,
-  session: TkaSessionCredentials,
-  reason: "manual" | "time-up",
-) =>
-  post<TkaExamResult>(
-    `/api/tka/tryout/${packageNumber}/session/${session.sessionId}/submit`,
-    { sessionToken: session.sessionToken, reason },
-  );
+export const submitTkaExamSession = (session: TkaSessionCredentials) =>
+  post<TkaExamResult>("submit", {
+    sesiId: session.sesiId,
+    token: session.token,
+  });
+
+export const getTkaExamStatus = (session: TkaSessionCredentials) =>
+  post<TkaSessionStatus>("status", {
+    sesiId: session.sesiId,
+    token: session.token,
+  });

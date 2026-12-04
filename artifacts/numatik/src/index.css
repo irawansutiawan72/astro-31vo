@@ -6467,6 +6467,7 @@ html.light-mode .division-zero-calculator-copy {
 
 /* ── RPP Print Styles ── */
 @media print {
+  .tka-exam-page { display: none !important; }
   .no-print { display: none !important; }
   .gradient-space { background: white !important; min-height: auto !important; }
   body { background: white !important; }
