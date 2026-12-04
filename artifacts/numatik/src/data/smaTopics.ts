@@ -302,13 +302,47 @@ const PERSAMAAN_LINGKARAN_SUBTOPICS: SmaSubtopic[] = [
   },
 ];
 
+const GEOMETRI_RUANG_SUBTOPICS: SmaSubtopic[] = [
+  {
+    title: "Kedudukan Titik, Garis dan Bidang Dalam Ruang",
+    slug: "kedudukan-titik-garis-dan-bidang-dalam-ruang",
+  },
+  {
+    title: "Jarak Pada Bangun Ruang 1 (Jarak titik ke titik, titik ke garis dan titik ke bidang)",
+    slug: "jarak-pada-bangun-ruang-1",
+  },
+  {
+    title: "Jarak Pada Bangun Ruang 2 (Jarak Garis ke Garis dan Garis ke Bidang)",
+    slug: "jarak-pada-bangun-ruang-2",
+  },
+  {
+    title: "Proyeksi Pada Bidang",
+    slug: "proyeksi-pada-bidang",
+  },
+  {
+    title: "Sudut Pada Bangun Ruang (Sudut antara Garis dan Garis, Garis dan Bidang, Bidang dan Bidang)",
+    slug: "sudut-pada-bangun-ruang",
+  },
+  {
+    title: "Masalah yang Melibatkan Geometri Ruang",
+    slug: "masalah-yang-melibatkan-geometri-ruang",
+  },
+];
+
 export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] =>
   SMA_TOPICS.map((topic) =>
-    mode === "buku-animasi" && topic.slug === "lingkaran"
-      ? {
-          ...topic,
-          title: "PERSAMAAN LINGKARAN",
-          subtopics: PERSAMAAN_LINGKARAN_SUBTOPICS,
-        }
+    mode === "buku-animasi"
+      ? topic.slug === "lingkaran"
+        ? {
+            ...topic,
+            title: "PERSAMAAN LINGKARAN",
+            subtopics: PERSAMAAN_LINGKARAN_SUBTOPICS,
+          }
+        : topic.slug === "geometri-ruang"
+          ? {
+              ...topic,
+              subtopics: GEOMETRI_RUANG_SUBTOPICS,
+            }
+          : topic
       : topic,
   );

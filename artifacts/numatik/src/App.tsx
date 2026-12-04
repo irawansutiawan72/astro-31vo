@@ -222,6 +222,10 @@ const IntensifUtbkPage = lazy(() => import("./pages/ruang-untuk-guru/IntensifUtb
 const SmaComingSoonPage = lazy(() => import("./pages/ruang-untuk-guru/SmaComingSoonPage"));
 const SmaTopicMenuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTopicMenuPage"));
 const SmaSubtopicComingSoonPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSubtopicComingSoonPage"));
+const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaGeometriRuangKedudukanPage"));
+const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
+const SmaJarakGarisBidangBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakGarisBidangBangunRuangPage"));
+const SmaSudutBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSudutBangunRuangPage"));
 const SmaRelasiDanFungsiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaRelasiDanFungsiPage"));
 const SmaFungsiInversPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiInversPage"));
 const SmaFungsiKomposisiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiKomposisiPage"));
@@ -1623,6 +1627,22 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/menyelesaikan-permasalahan-operasi-invers-komposisi-fungsi"
               element={<SmaPenerapanOperasiInversKomposisiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/kedudukan-titik-garis-dan-bidang-dalam-ruang"
+              element={<SmaGeometriRuangKedudukanPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/jarak-pada-bangun-ruang-1"
+              element={<SmaJarakPadaBangunRuangPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/jarak-pada-bangun-ruang-2"
+              element={<SmaJarakGarisBidangBangunRuangPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/sudut-pada-bangun-ruang"
+              element={<SmaSudutBangunRuangPage />}
             />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />
