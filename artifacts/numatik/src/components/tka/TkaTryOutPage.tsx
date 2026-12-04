@@ -138,6 +138,7 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
   const [idToken, setIdToken] = useState("");
   const [starting, setStarting] = useState(false);
   const [resuming, setResuming] = useState(false);
+  const [waitingForViolations, setWaitingForViolations] = useState(false);
   const [restoring, setRestoring] = useState(true);
   const [restoreError, setRestoreError] = useState(false);
   const [submissionError, setSubmissionError] = useState("");
@@ -389,25 +390,35 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
       );
       setServerViolations(session.pelanggaran);
       serverViolationsRef.current = session.pelanggaran;
-      setStage("exam");
       try {
         const stillActive = await syncStatus(savedSession);
-        if (stillActive && session.dilanjutkan) {
-          security.reportViolation(
-            "lanjut_sesi",
-            serverViolationsRef.current,
-          );
+        if (!stillActive) {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen().catch(() => undefined);
+          }
+          return;
         }
-      } catch (error) {
-        console.error("[TKA] Sinkronisasi awal sesi gagal.", error);
-        clockDeadlineRef.current =
-          performance.now() + Math.max(0, session.batas - Date.now());
-        setRemainingMs(Math.max(0, session.batas - Date.now()));
         if (session.dilanjutkan) {
           security.reportViolation(
             "lanjut_sesi",
             serverViolationsRef.current,
           );
+        }
+        setStage("exam");
+      } catch (error) {
+        if (session.dilanjutkan) {
+          console.error("[TKA] Sinkronisasi sesi lanjutan gagal.", error);
+          if (document.fullscreenElement) {
+            await document.exitFullscreen().catch(() => undefined);
+          }
+          setSubmissionError(translateError(error));
+          setStage("resume");
+        } else {
+          console.error("[TKA] Sinkronisasi awal sesi gagal.", error);
+          clockDeadlineRef.current =
+            performance.now() + Math.max(0, session.batas - Date.now());
+          setRemainingMs(Math.max(0, session.batas - Date.now()));
+          setStage("exam");
         }
       }
     } catch (error) {
@@ -428,17 +439,24 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
     setResuming(true);
     setSubmissionError("");
     try {
-      const stillActive = await syncStatus(session);
-      if (!stillActive) return;
-      security.reportViolation("lanjut_sesi", serverViolationsRef.current);
-      if (!(await security.requestExamFullscreen())) {
+      const fullscreenReady = await security.requestExamFullscreen();
+      if (!fullscreenReady) {
         setSubmissionError(copy.fullscreenRequired);
         return;
       }
-      setStage((currentStage) =>
-        currentStage === "submitted" ? currentStage : "exam",
-      );
+      const stillActive = await syncStatus(session);
+      if (!stillActive) {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen().catch(() => undefined);
+        }
+        return;
+      }
+      security.reportViolation("lanjut_sesi", serverViolationsRef.current);
+      setStage("exam");
     } catch (error) {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => undefined);
+      }
       if (error instanceof TkaExamApiError && error.status === 401) {
         clearInvalidStoredSession();
       } else {
@@ -507,6 +525,7 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
     setSubmissionError("");
     setShowSubmitDialog(false);
     try {
+      setWaitingForViolations(security.hasPendingViolations());
       await security.waitForViolations();
       if (resultRef.current) return;
       await answerQueueRef.current;
@@ -523,6 +542,8 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
       finishingRef.current = false;
       setSubmissionError(translateError(error));
       setShowSubmitDialog(true);
+    } finally {
+      setWaitingForViolations(false);
     }
   };
 
@@ -684,7 +705,9 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
           <section
             className={`w-full rounded-3xl border p-6 text-center shadow-2xl ${surfaceClass}`}
           >
-            <h1 className="font-display text-2xl font-bold">{copy.resume}</h1>
+            <h1 className="font-display text-2xl font-bold">
+              {copy.resumeFound}
+            </h1>
             <p className="mt-3 text-sm opacity-75">
               {fullName} · {school} · {className}
             </p>
@@ -917,6 +940,15 @@ const TkaTryOutPage = ({ packageNumber, questions, contexts = [] }: Props) => {
           >
             {submissionError}
           </div>
+        )}
+
+        {waitingForViolations && stage === "exam" && (
+          <p
+            role="status"
+            className="mb-4 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-xs font-medium"
+          >
+            {copy.waitingViolations}
+          </p>
         )}
 
         {submitted && result && (

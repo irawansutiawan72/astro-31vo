@@ -625,6 +625,11 @@ export const useSecureExam = ({
     void processViolationsRef.current();
   }, [loadViolations]);
 
+  const hasPendingViolations = useCallback(
+    () => pendingViolationsRef.current.length > 0,
+    [],
+  );
+
   const clearPendingViolations = useCallback(() => {
     const sessionId = callbacksRef.current.getSessionId();
     if (sessionId) {
@@ -657,6 +662,7 @@ export const useSecureExam = ({
     reportViolation,
     waitForViolations,
     retryPendingViolations,
+    hasPendingViolations,
     clearPendingViolations,
   };
 };
