@@ -33,7 +33,10 @@ let originalFetch;
 let originalDateNow;
 let now;
 let appsScriptSucceeds = true;
+let appsScriptNetworkError = false;
 let appsScriptCalls = 0;
+let appsScriptSubmissions = [];
+let appsScriptRows;
 
 before(() => {
   originalFetch = globalThis.fetch;
@@ -71,7 +74,10 @@ const createHarness = () => {
   now = originalDateNow();
   Date.now = () => now;
   appsScriptSucceeds = true;
+  appsScriptNetworkError = false;
   appsScriptCalls = 0;
+  appsScriptSubmissions = [];
+  appsScriptRows = new Map();
 
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(`
@@ -153,7 +159,7 @@ const createHarness = () => {
     },
   };
 
-  globalThis.fetch = async (input) => {
+  globalThis.fetch = async (input, init) => {
     const url = String(input);
     if (url === "https://www.googleapis.com/oauth2/v3/certs") {
       return Response.json(
@@ -165,9 +171,19 @@ const createHarness = () => {
     }
     if (url === "https://apps-script.example/submit") {
       appsScriptCalls += 1;
-      return appsScriptSucceeds
-        ? Response.json({ ok: true })
-        : Response.json({ ok: false }, { status: 503 });
+      const payload = JSON.parse(init.body);
+      appsScriptSubmissions.push({
+        submissionId: payload.submissionId,
+        idempotencyKey: init.headers["Idempotency-Key"],
+      });
+      if (appsScriptNetworkError)
+        throw new TypeError(
+          "fetch failed for https://apps-script.example/submit with test-secret",
+        );
+      appsScriptRows.set(payload.submissionId, payload);
+      if (!appsScriptSucceeds)
+        return Response.json({ ok: false }, { status: 503 });
+      return Response.json({ ok: true });
     }
     throw new Error(`Unexpected fetch URL: ${url}`);
   };
@@ -371,6 +387,68 @@ test("pelanggaran beruntun dalam tiga detik tidak dihitung dua kali", async () =
   }
 });
 
+test("lanjut_sesi diabaikan jika ada pelanggaran dalam 30 detik", async () => {
+  const harness = createHarness();
+  try {
+    const session = await startSession(harness);
+    const initial = await call(violation, harness, {
+      sesiId: session.sesiId,
+      token: session.token,
+      jenis: "fullscreen_exit",
+    });
+    assert.equal(initial.body.pelanggaran, 1);
+
+    now += 29_999;
+    const resumed = await call(violation, harness, {
+      sesiId: session.sesiId,
+      token: session.token,
+      jenis: "lanjut_sesi",
+    });
+    assert.deepEqual(resumed.body, {
+      pelanggaran: 1,
+      tercatat: false,
+      diabaikan: true,
+    });
+    const count = await harness.db
+      .prepare("SELECT COUNT(*) AS count FROM log_pelanggaran WHERE sesi_id = ?")
+      .bind(session.sesiId)
+      .first();
+    assert.equal(count.count, 1);
+  } finally {
+    close(harness);
+  }
+});
+
+test("lanjut_sesi dicatat setelah jendela 30 detik", async () => {
+  const harness = createHarness();
+  try {
+    const session = await startSession(harness);
+    await call(violation, harness, {
+      sesiId: session.sesiId,
+      token: session.token,
+      jenis: "fullscreen_exit",
+    });
+
+    now += 30_000;
+    const resumed = await call(violation, harness, {
+      sesiId: session.sesiId,
+      token: session.token,
+      jenis: "lanjut_sesi",
+    });
+    assert.deepEqual(resumed.body, {
+      pelanggaran: 2,
+      tercatat: true,
+    });
+    const count = await harness.db
+      .prepare("SELECT COUNT(*) AS count FROM log_pelanggaran WHERE sesi_id = ?")
+      .bind(session.sesiId)
+      .first();
+    assert.equal(count.count, 2);
+  } finally {
+    close(harness);
+  }
+});
+
 test("submit berulang idempoten dan tidak mengungkapkan kunci jawaban", async () => {
   const harness = createHarness();
   try {
@@ -459,6 +537,8 @@ test("Apps Script gagal tidak menandai hasil terkirim dan dicoba ulang", async (
       pending,
     );
     await drain(pending);
+    assert.equal(appsScriptRows.size, 1);
+    assert.equal(appsScriptRows.has(session.sesiId), true);
     let stored = await harness.db
       .prepare("SELECT terkirim FROM sesi WHERE id = ?")
       .bind(session.sesiId)
@@ -469,14 +549,11 @@ test("Apps Script gagal tidak menandai hasil terkirim dan dicoba ulang", async (
     appsScriptSucceeds = true;
     const retryPending = [];
     await call(
-      start,
+      status,
       harness,
       {
-        idToken: await signInToken(),
-        nama: "Siswa",
-        sekolah: "Sekolah",
-        kelas: "12",
-        paket: 2,
+        sesiId: session.sesiId,
+        token: session.token,
       },
       retryPending,
     );
@@ -486,7 +563,43 @@ test("Apps Script gagal tidak menandai hasil terkirim dan dicoba ulang", async (
       .bind(session.sesiId)
       .first();
     assert.equal(stored.terkirim, 1);
+    assert.equal(appsScriptRows.size, 1);
+    assert.equal(appsScriptRows.has(session.sesiId), true);
+    assert.ok(appsScriptSubmissions.length >= 2);
+    assert.ok(
+      appsScriptSubmissions.every(
+        ({ submissionId, idempotencyKey }) =>
+          submissionId === session.sesiId &&
+          idempotencyKey === session.sesiId,
+      ),
+    );
   } finally {
+    close(harness);
+  }
+});
+
+test("alasan gagal Apps Script dicatat tanpa URL atau secret", async () => {
+  const harness = createHarness();
+  const originalConsoleError = console.error;
+  const logs = [];
+  try {
+    const session = await startSession(harness);
+    appsScriptNetworkError = true;
+    console.error = (...args) => logs.push(args.join(" "));
+    const pending = [];
+    await call(
+      submit,
+      harness,
+      { sesiId: session.sesiId, token: session.token },
+      pending,
+    );
+    await drain(pending);
+    const log = logs.join("\n");
+    assert.match(log, /fetch failed/);
+    assert.doesNotMatch(log, /https:\/\/apps-script\.example/);
+    assert.doesNotMatch(log, /test-secret/);
+  } finally {
+    console.error = originalConsoleError;
     close(harness);
   }
 });

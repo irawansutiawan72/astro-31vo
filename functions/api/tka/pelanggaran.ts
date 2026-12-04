@@ -46,6 +46,13 @@ export const onRequestPost = async (context: TkaContext) => {
              SELECT 1 FROM log_pelanggaran
              WHERE sesi_id = ? AND waktu > ?
            )
+           AND (
+             ? != 'lanjut_sesi'
+             OR NOT EXISTS (
+               SELECT 1 FROM log_pelanggaran
+               WHERE sesi_id = ? AND waktu > ?
+             )
+           )
            RETURNING id`,
         )
         .bind(
@@ -57,6 +64,9 @@ export const onRequestPost = async (context: TkaContext) => {
           now,
           session.id,
           now - 3_000,
+          kind,
+          session.id,
+          now - 30_000,
         ),
       db
         .prepare(
@@ -107,6 +117,21 @@ export const onRequestPost = async (context: TkaContext) => {
     }
 
     const wasRecorded = (batch[0]?.meta.changes ?? 0) > 0;
+    if (!wasRecorded && kind === "lanjut_sesi") {
+      const recentViolation = await db
+        .prepare(
+          "SELECT 1 AS found FROM log_pelanggaran WHERE sesi_id = ? AND waktu > ? LIMIT 1",
+        )
+        .bind(session.id, now - 30_000)
+        .first<{ found: number }>();
+      if (recentViolation) {
+        return jsonResponse({
+          pelanggaran: current.pelanggaran,
+          tercatat: false,
+          diabaikan: true,
+        });
+      }
+    }
     return jsonResponse({
       pelanggaran: current.pelanggaran,
       tercatat: wasRecorded,

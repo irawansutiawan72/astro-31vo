@@ -17,6 +17,7 @@ import {
 } from "./_shared.ts";
 
 export const onRequestPost = async (context: TkaContext) => {
+  scheduleMaintenance(context);
   try {
     const db = requireDatabase(context.env);
     const body = await readJson(context.request);

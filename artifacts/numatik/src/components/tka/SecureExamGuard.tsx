@@ -117,7 +117,11 @@ type UseSecureExamOptions = {
   onViolation: (
     kind: string,
   ) => Promise<
-    | { pelanggaran: number; tercatat: boolean }
+    | {
+        pelanggaran: number;
+        tercatat: boolean;
+        diabaikan?: boolean;
+      }
     | { skor: number; benar: number; salah: number; kosong: number }
   >;
   onViolationError: (error: unknown) => void;
@@ -136,6 +140,8 @@ type PendingViolation = {
 };
 const VIOLATION_QUEUE_PREFIX = "numatik_tka_violations_";
 const VIOLATION_RETRY_INTERVAL = 3_500;
+const optimisticViolationCount = (pending: PendingViolation[]) =>
+  pending.filter(({ kind }) => kind !== "lanjut_sesi").length;
 
 export const useSecureExam = ({
   active,
@@ -252,7 +258,8 @@ export const useSecureExam = ({
     }
     violationRef.current = Math.min(
       3,
-      knownServerCountRef.current + pendingViolationsRef.current.length,
+      knownServerCountRef.current +
+        optimisticViolationCount(pendingViolationsRef.current),
     );
     setViolations(violationRef.current);
   }, []);
@@ -309,29 +316,43 @@ export const useSecureExam = ({
             callbacksRef.current.onAutoSubmit(response);
             return;
           }
+          if (response.diabaikan) {
+            pendingViolationsRef.current.shift();
+            persistViolations();
+            continue;
+          }
           knownServerCountRef.current = Math.max(
             knownServerCountRef.current,
             response.pelanggaran,
           );
           if (!response.tercatat) {
-            if (response.pelanggaran > (pending.baselineCount ?? 0)) {
+            const serverCountAdvanced =
+              response.pelanggaran > (pending.baselineCount ?? 0);
+            if (serverCountAdvanced) {
               pendingViolationsRef.current.shift();
               persistViolations();
             }
+            if (pending.kind === "lanjut_sesi" && !serverCountAdvanced) {
+              continue;
+            }
             violationRef.current = Math.max(
               violationRef.current,
-              knownServerCountRef.current + pendingViolationsRef.current.length,
+              knownServerCountRef.current +
+                optimisticViolationCount(pendingViolationsRef.current),
             );
             setViolations(violationRef.current);
+            if (pending.kind === "lanjut_sesi") setDialogOpen(true);
             continue;
           }
           pendingViolationsRef.current.shift();
           persistViolations();
           violationRef.current = Math.max(
             violationRef.current,
-            knownServerCountRef.current + pendingViolationsRef.current.length,
+            knownServerCountRef.current +
+              optimisticViolationCount(pendingViolationsRef.current),
           );
           setViolations(violationRef.current);
+          if (pending.kind === "lanjut_sesi") setDialogOpen(true);
         } catch (error) {
           if (
             queueSessionIdRef.current !== sessionId ||
@@ -372,11 +393,14 @@ export const useSecureExam = ({
         3,
         Math.max(
           violationRef.current,
-          knownServerCountRef.current + pendingViolationsRef.current.length,
+          knownServerCountRef.current +
+            (kind === "lanjut_sesi"
+              ? 0
+              : optimisticViolationCount(pendingViolationsRef.current)),
         ),
       );
       setViolations(violationRef.current);
-      setDialogOpen(true);
+      if (kind !== "lanjut_sesi") setDialogOpen(true);
       void processViolationsRef.current();
     },
     [loadViolations, persistViolations],
@@ -569,7 +593,8 @@ export const useSecureExam = ({
         ? Math.max(
             count,
             violationRef.current,
-            knownServerCountRef.current + pendingViolationsRef.current.length,
+            knownServerCountRef.current +
+             optimisticViolationCount(pendingViolationsRef.current),
           )
         : count;
     violationRef.current = reconciledCount;

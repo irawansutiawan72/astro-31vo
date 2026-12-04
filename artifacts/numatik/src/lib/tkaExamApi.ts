@@ -23,7 +23,8 @@ export type TkaSessionStatus = {
 };
 
 export type TkaViolationResponse =
-  { pelanggaran: number; tercatat: boolean } | TkaExamResult;
+  | { pelanggaran: number; tercatat: boolean; diabaikan?: boolean }
+  | TkaExamResult;
 
 export class TkaExamApiError extends Error {
   constructor(

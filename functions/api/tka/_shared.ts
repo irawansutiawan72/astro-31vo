@@ -445,7 +445,23 @@ export const finishSession = async (
   throw new HttpError(503, "Hasil ujian sedang diproses; silakan coba lagi.");
 };
 
-export const sendResultToAppsScript = async (
+const activeResultDeliveries = new Map<string, Promise<boolean>>();
+
+const safeFailureReason = (
+  error: unknown,
+  configuredUrl: string,
+  secret: string,
+) => {
+  const reason =
+    error instanceof Error ? `${error.name}: ${error.message}` : "Unknown error";
+  return reason
+    .replaceAll(configuredUrl, "[URL]")
+    .replaceAll(secret, "[REDACTED]")
+    .replace(/https?:\/\/[^\s"'<>]+/gi, "[URL]")
+    .slice(0, 240);
+};
+
+const deliverResultToAppsScript = async (
   db: D1Database,
   env: TkaEnv,
   sessionId: string,
@@ -478,7 +494,10 @@ export const sendResultToAppsScript = async (
     response = await fetch(url, {
       method: "POST",
       redirect: "follow",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": session.id,
+      },
       body: JSON.stringify({
         secret: env.APPS_SCRIPT_SECRET,
         submissionId: session.id,
@@ -496,10 +515,13 @@ export const sendResultToAppsScript = async (
         pelanggaran: session.pelanggaran,
         alasan: session.alasan,
       }),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(25_000),
     });
-  } catch {
-    console.error("[TKA] Permintaan hasil ke Apps Script gagal.");
+  } catch (error) {
+    console.error(
+      "[TKA] Permintaan hasil ke Apps Script gagal:",
+      safeFailureReason(error, env.APPS_SCRIPT_URL, env.APPS_SCRIPT_SECRET),
+    );
     return false;
   }
   if (!response.ok) {
@@ -529,6 +551,29 @@ export const sendResultToAppsScript = async (
     .bind(session.id)
     .run();
   return true;
+};
+
+export const sendResultToAppsScript = (
+  db: D1Database,
+  env: TkaEnv,
+  sessionId: string,
+) => {
+  const activeDelivery = activeResultDeliveries.get(sessionId);
+  if (activeDelivery) return activeDelivery;
+
+  const delivery = deliverResultToAppsScript(db, env, sessionId);
+  activeResultDeliveries.set(sessionId, delivery);
+  void delivery.then(
+    () => {
+      if (activeResultDeliveries.get(sessionId) === delivery)
+        activeResultDeliveries.delete(sessionId);
+    },
+    () => {
+      if (activeResultDeliveries.get(sessionId) === delivery)
+        activeResultDeliveries.delete(sessionId);
+    },
+  );
+  return delivery;
 };
 
 export const scheduleMaintenance = (context: TkaContext) => {
