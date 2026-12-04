@@ -175,6 +175,7 @@ export const useSecureExam = ({
   const processingViolationsRef = useRef(false);
   const processViolationsRef = useRef<() => Promise<void>>(async () => {});
   const blurTimerRef = useRef<number | null>(null);
+  const pageUnloadingRef = useRef(false);
   const wasFullscreenRef = useRef(Boolean(document.fullscreenElement));
   const callbacksRef = useRef({
     active,
@@ -437,7 +438,12 @@ export const useSecureExam = ({
 
   const recordViolation = useCallback((kind: string) => {
     const callbacks = callbacksRef.current;
-    if (!callbacks.active || callbacks.submitted || autoSubmittedRef.current)
+    if (
+      pageUnloadingRef.current ||
+      !callbacks.active ||
+      callbacks.submitted ||
+      autoSubmittedRef.current
+    )
       return;
     const now = Date.now();
     if (now - lastViolationAtRef.current < 3_000) return;
@@ -468,6 +474,7 @@ export const useSecureExam = ({
     };
 
     const handleFullscreenChange = () => {
+      if (pageUnloadingRef.current) return;
       const fullscreen = Boolean(document.fullscreenElement);
       setIsFullscreen(fullscreen);
       if (fullscreen) {
@@ -480,6 +487,7 @@ export const useSecureExam = ({
     };
 
     const handleVisibilityChange = () => {
+      if (pageUnloadingRef.current) return;
       if (document.hidden) {
         setHasFocus(false);
         recordViolation("app_switch");
@@ -492,20 +500,38 @@ export const useSecureExam = ({
     };
 
     const handleBlur = () => {
+      if (pageUnloadingRef.current) return;
       setHasFocus(false);
       if (document.hidden || blurTimerRef.current !== null) return;
       blurTimerRef.current = window.setTimeout(() => {
         blurTimerRef.current = null;
-        if (!document.hasFocus() && !document.hidden)
+        if (
+          !pageUnloadingRef.current &&
+          !document.hasFocus() &&
+          !document.hidden
+        )
           recordViolation("focus_lost");
       }, 1_500);
     };
 
     const handleFocus = () => {
+      if (pageUnloadingRef.current) return;
       setHasFocus(true);
       if (blurTimerRef.current !== null)
         window.clearTimeout(blurTimerRef.current);
       blurTimerRef.current = null;
+    };
+
+    const handlePageHide = () => {
+      pageUnloadingRef.current = true;
+      if (blurTimerRef.current !== null)
+        window.clearTimeout(blurTimerRef.current);
+      blurTimerRef.current = null;
+    };
+
+    const handlePageShow = () => {
+      pageUnloadingRef.current = false;
+      setHasFocus(document.hasFocus());
     };
 
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -545,6 +571,8 @@ export const useSecureExam = ({
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("blur", handleBlur);
     window.addEventListener("focus", handleFocus);
+    window.addEventListener("pagehide", handlePageHide);
+    window.addEventListener("pageshow", handlePageShow);
     window.addEventListener("beforeunload", handleBeforeUnload);
     document.addEventListener("contextmenu", blockContextMenu);
     document.addEventListener("dragstart", blockSelection);
@@ -561,6 +589,8 @@ export const useSecureExam = ({
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("blur", handleBlur);
       window.removeEventListener("focus", handleFocus);
+      window.removeEventListener("pagehide", handlePageHide);
+      window.removeEventListener("pageshow", handlePageShow);
       window.removeEventListener("beforeunload", handleBeforeUnload);
       document.removeEventListener("contextmenu", blockContextMenu);
       document.removeEventListener("dragstart", blockSelection);
