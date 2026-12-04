@@ -61,7 +61,7 @@ const id = {
     `Pelanggaran ke-${count} dari 3. Pelanggaran ketiga akan mengumpulkan ujian otomatis.`,
   returnToExam: "Kembali ke ujian",
   returnToFullscreen: "Kembali ke layar penuh",
-  blurNotice: "Layar soal dikaburkan sampai fokus kembali.",
+  blurNotice: "Ketuk layar untuk kembali ke ujian.",
 };
 type T = typeof id;
 
@@ -125,7 +125,7 @@ const en: T = {
     `Violation ${count} of 3. The third violation automatically submits the exam.`,
   returnToExam: "Return to exam",
   returnToFullscreen: "Return to full screen",
-  blurNotice: "Questions are blurred until focus returns.",
+  blurNotice: "Tap the screen to return to the exam.",
 };
 
 const msMY: T = {
@@ -189,7 +189,7 @@ const msMY: T = {
     `Pelanggaran ke-${count} daripada 3. Pelanggaran ketiga akan menghantar peperiksaan secara automatik.`,
   returnToExam: "Kembali ke peperiksaan",
   returnToFullscreen: "Kembali ke skrin penuh",
-  blurNotice: "Soalan dikaburkan sehingga fokus kembali.",
+  blurNotice: "Ketik skrin untuk kembali ke peperiksaan.",
 };
 
 const ja: T = {
@@ -253,7 +253,7 @@ const ja: T = {
     `違反 ${count} 回目（全3回）。3回目で試験が自動提出されます。`,
   returnToExam: "試験に戻る",
   returnToFullscreen: "全画面表示に戻る",
-  blurNotice: "フォーカスが戻るまで問題をぼかします。",
+  blurNotice: "画面をタップして試験に戻ってください。",
 };
 
 const zhCN: T = {
@@ -315,7 +315,7 @@ const zhCN: T = {
     `第 ${count} 次违规，共 3 次。第 3 次违规将自动提交考试。`,
   returnToExam: "返回考试",
   returnToFullscreen: "返回全屏",
-  blurNotice: "焦点恢复前题目将保持模糊。",
+  blurNotice: "点击屏幕以返回考试。",
 };
 
 const ru: T = {
@@ -380,7 +380,7 @@ const ru: T = {
     `Нарушение ${count} из 3. Третье нарушение автоматически отправит работу.`,
   returnToExam: "Вернуться к экзамену",
   returnToFullscreen: "Вернуться в полноэкранный режим",
-  blurNotice: "Вопросы размыты, пока фокус не вернётся.",
+  blurNotice: "Нажмите на экран, чтобы вернуться к экзамену.",
 };
 
 export const tkaTryOutTranslations = {

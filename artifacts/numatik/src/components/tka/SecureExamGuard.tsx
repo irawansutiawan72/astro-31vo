@@ -455,6 +455,8 @@ export const useSecureExam = ({
   useEffect(() => {
     if (!active || submitted) return;
 
+    setHasFocus(!document.hidden && document.hasFocus());
+
     const examUrl = window.location.href;
     const examHistoryState = window.history.state;
     window.history.pushState(examHistoryState, "", examUrl);
@@ -516,10 +518,21 @@ export const useSecureExam = ({
 
     const handleFocus = () => {
       if (pageUnloadingRef.current) return;
-      setHasFocus(true);
-      if (blurTimerRef.current !== null)
+      syncPageFocus();
+    };
+
+    const syncPageFocus = () => {
+      if (pageUnloadingRef.current) return;
+      const focused = !document.hidden && document.hasFocus();
+      setHasFocus(focused);
+      if (focused && blurTimerRef.current !== null) {
         window.clearTimeout(blurTimerRef.current);
-      blurTimerRef.current = null;
+        blurTimerRef.current = null;
+      }
+    };
+
+    const handleInteractionWhileBlurred = () => {
+      if (!document.hidden && document.hasFocus()) syncPageFocus();
     };
 
     const handlePageHide = () => {
@@ -531,7 +544,7 @@ export const useSecureExam = ({
 
     const handlePageShow = () => {
       pageUnloadingRef.current = false;
-      setHasFocus(document.hasFocus());
+      syncPageFocus();
     };
 
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -574,6 +587,9 @@ export const useSecureExam = ({
     window.addEventListener("pagehide", handlePageHide);
     window.addEventListener("pageshow", handlePageShow);
     window.addEventListener("beforeunload", handleBeforeUnload);
+    document.addEventListener("pointerdown", handleInteractionWhileBlurred, true);
+    document.addEventListener("touchstart", handleInteractionWhileBlurred, true);
+    document.addEventListener("keydown", handleInteractionWhileBlurred, true);
     document.addEventListener("contextmenu", blockContextMenu);
     document.addEventListener("dragstart", blockSelection);
     document.addEventListener("selectstart", blockSelection);
@@ -592,6 +608,9 @@ export const useSecureExam = ({
       window.removeEventListener("pagehide", handlePageHide);
       window.removeEventListener("pageshow", handlePageShow);
       window.removeEventListener("beforeunload", handleBeforeUnload);
+      document.removeEventListener("pointerdown", handleInteractionWhileBlurred, true);
+      document.removeEventListener("touchstart", handleInteractionWhileBlurred, true);
+      document.removeEventListener("keydown", handleInteractionWhileBlurred, true);
       document.removeEventListener("contextmenu", blockContextMenu);
       document.removeEventListener("dragstart", blockSelection);
       document.removeEventListener("selectstart", blockSelection);
