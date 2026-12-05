@@ -246,6 +246,7 @@ const SmaPolinomialKonsepPage = lazy(() => import("./pages/ruang-untuk-guru/SmaP
 const SmaKonsepSifatLimitAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatLimitAljabarPage"));
 const SmaNilaiLimitTakTentuAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiLimitTakTentuAljabarPage"));
 const SmaLimitTakHinggaAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTakHinggaAljabarPage"));
+const SmaKonsepSifatTurunanAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatTurunanAljabarPage"));
 const SmaNilaiPolinomialHornerPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiPolinomialHornerPage"));
 const SmaPembagianPolinomialPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPembagianPolinomialPage"));
 const SmaPolinomialTeoremaFaktorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPolinomialTeoremaFaktorPage.tsx"));
@@ -1668,6 +1669,10 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/limit-fungsi-tak-hingga"
               element={<SmaLimitTakHinggaAljabarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/konsep-dan-sifat-turunan-fungsi-aljabar"
+              element={<SmaKonsepSifatTurunanAljabarPage />}
             />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />

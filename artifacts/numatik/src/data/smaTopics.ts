@@ -285,19 +285,19 @@ export const getSmaTopic = (slug: string | undefined) =>
 
 const PERSAMAAN_LINGKARAN_SUBTOPICS: SmaSubtopic[] = [
   {
-    title: "DEFINISI DAN BENTUK UMUM PERSAMAAN LINGKARAN",
+    title: "Definisi dan Bentuk Umum Persamaan Lingkaran",
     slug: "definisi-dan-bentuk-umum-persamaan-lingkaran",
   },
   {
-    title: "KUASA TITIK TERHADAP LINGKARAN DAN LINGKARAN DAN GARIS",
+    title: "Kuasa Titik terhadap Lingkaran dan Garis",
     slug: "kuasa-titik-terhadap-lingkaran-dan-garis",
   },
   {
-    title: "PERSAMAAN GARIS SINGGUNG LINGKARAN",
+    title: "Persamaan Garis Singgung Lingkaran",
     slug: "persamaan-garis-singgung-lingkaran",
   },
   {
-    title: "HUBUNGAN DUA LINGKARAN",
+    title: "Hubungan Dua Lingkaran",
     slug: "hubungan-dua-lingkaran",
   },
 ];
@@ -335,7 +335,7 @@ export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] =>
       ? topic.slug === "lingkaran"
         ? {
             ...topic,
-            title: "PERSAMAAN LINGKARAN",
+            title: "Persamaan Lingkaran",
             subtopics: PERSAMAAN_LINGKARAN_SUBTOPICS,
           }
         : topic.slug === "geometri-ruang"
