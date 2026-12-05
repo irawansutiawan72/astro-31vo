@@ -2857,7 +2857,7 @@
     overflow: auto;
   }
 
-  .menu-route-layout > .menu-sidebar {
+  .menu-route-layout > .menu-sidebar:not(.is-hidden) {
     position: relative;
     inset: auto;
     display: flex;
