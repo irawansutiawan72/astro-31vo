@@ -2839,18 +2839,21 @@
 
 @media (orientation: landscape) and (max-height: 800px) and (hover: none) and (pointer: coarse) {
   .menu-route-layout {
-    display: flex;
+    display: grid;
     width: 100%;
     height: 100dvh;
     min-height: 0;
+    grid-template-columns: clamp(150px, 28vw, 450px) minmax(0, 1fr);
     overflow: hidden;
   }
 
   .menu-route-layout .menu-route-content {
     min-width: 0;
     min-height: 0;
-    width: 0;
-    flex: 1 1 0%;
+    width: auto;
+    height: 100%;
+    grid-column: 2;
+    grid-row: 1;
     overflow: auto;
   }
 
@@ -2858,9 +2861,12 @@
     position: relative;
     inset: auto;
     display: flex;
-    width: clamp(150px, 28vw, 450px);
-    flex: 0 0 clamp(150px, 28vw, 450px);
+    width: 100%;
+    min-width: 0;
+    flex: none;
     height: 100dvh;
+    grid-column: 1;
+    grid-row: 1;
     z-index: 1;
     box-shadow: none;
   }
@@ -2869,9 +2875,12 @@
     display: none;
   }
 
-  .menu-route-layout.menu-sidebar-visible .menu-route-content {
-    width: 0;
-    flex: 1 1 0%;
+  .menu-route-layout:not(.menu-sidebar-visible) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-route-layout:not(.menu-sidebar-visible) .menu-route-content {
+    grid-column: 1;
   }
 
   .menu-route-layout.menu-sidebar-visible .menu-route-sidebar-backdrop,

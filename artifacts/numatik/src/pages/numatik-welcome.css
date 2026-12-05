@@ -108,6 +108,7 @@
 .nmw .ticker{position:fixed;bottom:0;left:0;right:0;flex:0 0 auto;margin:0;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:859px) and (orientation:portrait){
+.nmw .close,.nmw .mute{display:none}
 .nmw .stage{display:grid;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch;align-items:center;justify-items:center;gap:clamp(8px,1.4vh,14px);padding-top:clamp(68px,10svh,88px);padding-bottom:8px}
 .nmw .head{grid-row:1}
 .nmw .dock{grid-row:2}
