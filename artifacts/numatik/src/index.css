@@ -2817,6 +2817,173 @@
 
 }
 
+@media (orientation: landscape) and (max-width: 1023px) and (max-height: 700px) {
+  .menu-app-root .menu-mobile-layout,
+  .menu-app-root .menu-mobile-sidebar-layer {
+    display: none;
+  }
+
+  .menu-app-root .menu-desktop-layout {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .menu-app-root .menu-sidebar {
+    display: flex;
+    width: clamp(150px, 26vw, 210px);
+    flex: 0 0 clamp(150px, 26vw, 210px);
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    border-right: 1px solid var(--menu-sidebar-border, var(--menu-border));
+    padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px));
+    background: var(--menu-sidebar-bg, var(--menu-surface));
+  }
+
+  .menu-app-root .menu-sidebar.is-hidden {
+    display: none;
+  }
+
+  .menu-app-root .menu-sidebar-brand {
+    padding: 0 4px 4px;
+  }
+
+  .menu-app-root .menu-sidebar-brand-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .menu-app-root .menu-sidebar-brand h1 {
+    font-size: 15px;
+  }
+
+  .menu-app-root .menu-sidebar-brand > p {
+    display: none;
+  }
+
+  .menu-app-root .menu-sidebar-primary {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+  }
+
+  .menu-app-root .menu-sidebar-link {
+    min-width: 0;
+    min-height: 32px;
+    gap: 6px;
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+
+  .menu-app-root .menu-sidebar-link > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu-app-root .menu-sidebar-link > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .menu-app-root .menu-desktop-main {
+    display: flex;
+    min-width: 0;
+    width: 0;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px 8px;
+  }
+
+  .menu-app-root .menu-desktop-header {
+    display: flex;
+    min-width: 0;
+    min-height: 34px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .menu-app-root .menu-desktop-header .menu-search-box {
+    min-width: 0;
+    height: 34px;
+    flex: 1 1 auto;
+  }
+
+  .menu-app-root .menu-desktop-header .menu-control-button {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .menu-app-root .menu-desktop-header .menu-control-button > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .menu-app-root .menu-desktop-content {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 6px;
+  }
+
+  .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-desktop-content {
+    align-items: center;
+  }
+
+  .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-desktop-content > * {
+    width: 100%;
+  }
+
+  .menu-app-root .menu-primary-home {
+    gap: 8px;
+  }
+
+  .menu-app-root .menu-primary-section .menu-section-title {
+    margin: 4px 0;
+    font-size: 11px;
+  }
+
+  .menu-app-root .menu-app-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
+    gap: 6px;
+  }
+
+  .menu-app-root .menu-app-card {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .menu-app-root .menu-app-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+    border-radius: 10px;
+  }
+
+  .menu-app-root .menu-app-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .menu-app-root .menu-app-title {
+    font-size: 10px;
+  }
+}
+
 [data-theme="ocean"] .menu-page > canvas {
   z-index: -1;
   opacity: 0.35;

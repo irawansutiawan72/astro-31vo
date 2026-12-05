@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, Home, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, Home } from "lucide-react";
 import ExitDialog from "./ExitDialog";
 import MenuHeaderControls from "./MenuHeaderControls";
 import { playPopSound } from "@/hooks/useAudio";
@@ -76,15 +76,6 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
           }}
         >
           <MenuHeaderControls />
-          <button
-            type="button"
-            onClick={() => { playPopSound(); navigate("/menu"); }}
-            className="menu-control-button menu-focusable flex items-center justify-center"
-            aria-label={t("menu.searchAriaLabel")}
-            title={t("menu.searchAriaLabel")}
-          >
-            <Search className="h-5 w-5" />
-          </button>
           <button
             onClick={() => { playPopSound(); navigate("/menu"); }}
             className="page-navigation-home-button w-11 h-11 rounded-full bg-card/80 backdrop-blur border border-border

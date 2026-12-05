@@ -210,7 +210,10 @@ const MenuPage = () => {
     setSearchQuery("");
     document.getElementById("menu-mobile-main")?.scrollTo({ top: 0, behavior: "smooth" });
     document.getElementById("menu-desktop-content")?.scrollTo({ top: 0, behavior: "smooth" });
-    if (window.matchMedia("(max-width: 1023px), (hover: none)").matches) {
+    const persistentLandscapeSidebar = window.matchMedia(
+      "(orientation: landscape) and (max-width: 1023px) and (max-height: 700px)",
+    ).matches;
+    if (!persistentLandscapeSidebar && window.matchMedia("(max-width: 1023px), (hover: none)").matches) {
       setIsSidebarVisible(false);
     }
   };
