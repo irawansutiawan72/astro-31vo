@@ -100,12 +100,12 @@
 .nmw .ticker div{font-size:clamp(10px,1.6vw,12px)}
 }
 @media (orientation:landscape) and (max-width:859px){
-.nmw{top:0;right:0;bottom:auto;left:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
+.nmw{top:0;right:0;bottom:auto;left:0;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
 .nmw::-webkit-scrollbar{display:none}
 .nmw .mute{display:none}
-.nmw .app{height:100vh;height:100dvh;min-height:100%;display:flex;flex-direction:column;overflow:hidden}
-.nmw .stage{flex:1 1 auto;min-height:0}
-.nmw .ticker{position:sticky;bottom:0;left:0;right:0;flex:0 0 auto;margin:0 -14px}
+.nmw .app{height:auto;min-height:calc(100vh + 72px);min-height:calc(100dvh + 72px);display:flex;flex-direction:column;overflow:visible;padding-bottom:42px}
+.nmw .stage{flex:1 0 auto;min-height:calc(100vh + 12px);min-height:calc(100dvh + 12px)}
+.nmw .ticker{position:fixed;bottom:0;left:0;right:0;flex:0 0 auto;margin:0;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:859px) and (orientation:portrait){
 .nmw .stage{display:grid;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch;align-items:center;justify-items:center;gap:clamp(8px,1.4vh,14px);padding-top:clamp(68px,10svh,88px);padding-bottom:8px}

@@ -9,7 +9,11 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useNa
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { startGlobalAmbient } from "@/hooks/useAudio";
-import { DESKTOP_SIDEBAR_QUERY, useResponsiveSidebarVisibility } from "@/hooks/useResponsiveSidebarVisibility";
+import {
+  DESKTOP_SIDEBAR_QUERY,
+  LANDSCAPE_MOBILE_SIDEBAR_QUERY,
+  useResponsiveSidebarVisibility,
+} from "@/hooks/useResponsiveSidebarVisibility";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SoundProvider } from "@/contexts/SoundContext";
@@ -1162,11 +1166,10 @@ const AppInner = () => {
   // GA4: track route changes
   const { pathname } = useLocation();
   useEffect(() => {
-    const landscapeMobileSidebar = window.matchMedia(
-      "(orientation: landscape) and (max-height: 800px) and (hover: none) and (pointer: coarse)",
-    ).matches;
-    if (landscapeMobileSidebar) setIsSidebarVisible(true);
-    else if (!window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches) setIsSidebarVisible(false);
+    if (
+      !window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches &&
+      !window.matchMedia(LANDSCAPE_MOBILE_SIDEBAR_QUERY).matches
+    ) setIsSidebarVisible(false);
   }, [pathname, setIsSidebarVisible]);
   const sidebarMenuItems = MENU_ITEMS.filter((item) => item.group !== "featured");
   const isTkaTryOutRoute = /^\/tka\/try-out-[12]\/?$/.test(pathname);
