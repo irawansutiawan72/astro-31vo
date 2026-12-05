@@ -219,8 +219,7 @@ export const SMA_TOPICS: SmaTopic[] = [
     slug: "turunan-fungsi",
     subtopics: [
       { title: "Konsep Turunan dan Sifat-Sifat Turunan Fungsi Aljabar", slug: "konsep-dan-sifat-turunan-fungsi-aljabar" },
-      { title: "Penerapan Turunan: Persamaan Garis Singgung Kurva", slug: "penerapan-turunan-garis-singgung" },
-      { title: "Fungsi Naik, Fungsi Turun, dan Nilai Stasioner (Maksimum/Minimum)", slug: "fungsi-naik-turun-dan-nilai-stasioner" },
+      { title: "Penerapan Turunan: Persamaan Garis Singgung dan Normal Kurva, Fungsi Naik dan Turun, Nilai Stasioner, Masalah Optimasi, Kecepatan dan Percepatan, Menggambar Sketsa Grafik Fungsi", slug: "penerapan-turunan-garis-singgung" },
     ],
   },
   {

@@ -452,7 +452,7 @@ const SmaKonsepSifatTurunanAljabarPage = () => {
     setRevealed((current) => current.includes(index) ? current.filter((item) => item !== index) : [...current, index]);
   };
 
-  const slope = 2 * (2 - h);
+  const slope = 4 + h;
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#070d1a] text-slate-100">
@@ -536,7 +536,7 @@ const SmaKonsepSifatTurunanAljabarPage = () => {
               <button type="button" onClick={() => { playPopSound(); setH(0.72); setPlaying((current) => !current); }} className="mt-4 rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-sm font-bold text-amber-100">
                 {playing ? <Pause className="mr-1 inline h-4 w-4" /> : <Play className="mr-1 inline h-4 w-4" />}{playing ? t.pause : t.play}
               </button>
-              <p className="mt-3 text-sm text-cyan-100">{t.slope}: <InlineMath math={String.raw`\frac{f(2+h)-f(2)}h\approx${slope.toFixed(2)}`} /></p>
+              <p className="mt-3 text-sm text-cyan-100">{t.slope}: <InlineMath math={`\\frac{f(2+h)-f(2)}h\\approx${slope.toFixed(2)}`} /></p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-3"><SecantDiagram h={h} labels={t} /></div>
           </div>
