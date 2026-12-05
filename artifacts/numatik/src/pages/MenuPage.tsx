@@ -211,7 +211,7 @@ const MenuPage = () => {
     document.getElementById("menu-mobile-main")?.scrollTo({ top: 0, behavior: "smooth" });
     document.getElementById("menu-desktop-content")?.scrollTo({ top: 0, behavior: "smooth" });
     const persistentLandscapeSidebar = window.matchMedia(
-      "(orientation: landscape) and (max-width: 1023px) and (max-height: 700px)",
+      "(orientation: landscape) and (max-height: 800px) and (hover: none) and (pointer: coarse)",
     ).matches;
     if (!persistentLandscapeSidebar && window.matchMedia("(max-width: 1023px), (hover: none)").matches) {
       setIsSidebarVisible(false);
@@ -472,6 +472,21 @@ const MenuPage = () => {
 
         <main className="menu-desktop-main">
           <header className="menu-desktop-header">
+            <div className="menu-landscape-brand">
+              <h1 className="menu-page-title menu-brand-title">
+                <button
+                  type="button"
+                  onClick={() => navigate("/")}
+                  aria-label={t("nav.backToHome")}
+                  className="menu-brand-home-button menu-focusable"
+                >
+                  NUMATIK
+                </button>
+              </h1>
+            </div>
+            <MenuHeaderControls />
+          </header>
+          <div className="menu-desktop-search-row">
             {!isSidebarVisible && (
               <button
                 type="button"
@@ -507,8 +522,7 @@ const MenuPage = () => {
                 </button>
               )}
             </div>
-            <MenuHeaderControls />
-          </header>
+          </div>
 
           {renderRecentItems()}
           {renderDesktopAnnouncement()}

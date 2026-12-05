@@ -2313,6 +2313,14 @@
     gap: 12px;
   }
 
+  .menu-landscape-brand {
+    display: none;
+  }
+
+  .menu-desktop-search-row {
+    display: contents;
+  }
+
   .menu-desktop-header .menu-search-box {
     flex: 1 1 auto;
   }
@@ -2817,7 +2825,7 @@
 
 }
 
-@media (orientation: landscape) and (max-width: 1023px) and (max-height: 700px) {
+@media (orientation: landscape) and (max-height: 800px) and (hover: none) and (pointer: coarse) {
   .menu-app-root .menu-mobile-layout,
   .menu-app-root .menu-mobile-sidebar-layer {
     display: none;
@@ -2830,13 +2838,16 @@
 
   .menu-app-root .menu-sidebar {
     display: flex;
-    width: clamp(150px, 26vw, 210px);
-    flex: 0 0 clamp(150px, 26vw, 210px);
+    width: clamp(150px, 28vw, 450px);
+    flex: 0 0 clamp(150px, 28vw, 450px);
     flex-direction: column;
-    gap: 8px;
+    gap: clamp(4px, 0.6vw, 10px);
     overflow-y: auto;
     border-right: 1px solid var(--menu-sidebar-border, var(--menu-border));
-    padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px));
+    padding:
+      max(8px, env(safe-area-inset-top, 0px))
+      clamp(8px, 1vw, 16px)
+      max(8px, env(safe-area-inset-bottom, 0px));
     background: var(--menu-sidebar-bg, var(--menu-surface));
   }
 
@@ -2845,22 +2856,24 @@
   }
 
   .menu-app-root .menu-sidebar-brand {
-    padding: 0 4px 4px;
+    padding: 0 clamp(4px, 0.5vw, 8px) clamp(4px, 0.5vw, 8px);
   }
 
   .menu-app-root .menu-sidebar-brand-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 4px;
+    gap: clamp(4px, 0.5vw, 8px);
   }
 
   .menu-app-root .menu-sidebar-brand h1 {
-    font-size: 15px;
+    font-size: clamp(16px, 1.8vw, 28px);
   }
 
   .menu-app-root .menu-sidebar-brand > p {
-    display: none;
+    display: block;
+    margin-top: clamp(3px, 0.4vw, 7px);
+    font-size: clamp(10px, 1vw, 15px);
   }
 
   .menu-app-root .menu-sidebar-primary {
@@ -2868,16 +2881,16 @@
     min-height: 0;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 4px;
+    gap: clamp(4px, 0.6vw, 10px);
     overflow-y: auto;
   }
 
   .menu-app-root .menu-sidebar-link {
     min-width: 0;
-    min-height: 32px;
-    gap: 6px;
-    padding: 5px 6px;
-    font-size: 10px;
+    min-height: clamp(34px, 3.2vw, 52px);
+    gap: clamp(6px, 0.8vw, 12px);
+    padding: clamp(5px, 0.8vw, 12px);
+    font-size: clamp(11px, 1.3vw, 20px);
   }
 
   .menu-app-root .menu-sidebar-link > span {
@@ -2888,8 +2901,8 @@
   }
 
   .menu-app-root .menu-sidebar-link > svg {
-    width: 16px;
-    height: 16px;
+    width: clamp(16px, 1.8vw, 28px);
+    height: clamp(16px, 1.8vw, 28px);
   }
 
   .menu-app-root .menu-desktop-main {
@@ -2898,34 +2911,86 @@
     width: 0;
     flex: 1 1 0%;
     flex-direction: column;
-    gap: 4px;
-    padding: 6px 8px 8px;
+    gap: clamp(4px, 0.7vw, 12px);
+    padding: clamp(6px, 0.8vw, 14px) clamp(8px, 1.2vw, 24px);
   }
 
   .menu-app-root .menu-desktop-header {
-    display: flex;
+    display: grid;
     min-width: 0;
-    min-height: 34px;
+    min-height: 0;
     flex: 0 0 auto;
     align-items: center;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: clamp(8px, 1vw, 16px);
+    row-gap: clamp(4px, 0.7vw, 12px);
   }
 
-  .menu-app-root .menu-desktop-header .menu-search-box {
+  .menu-app-root .menu-landscape-brand {
+    display: flex;
     min-width: 0;
-    height: 34px;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+  }
+
+  .menu-app-root .menu-landscape-brand .menu-page-title {
+    font-size: clamp(16px, 1.8vw, 28px);
+  }
+
+  .menu-app-root .menu-desktop-header > .menu-header-controls {
+    grid-column: 2;
+    grid-row: 1;
+    gap: clamp(2px, 0.5vw, 8px);
+  }
+
+  .menu-app-root .menu-desktop-search-row {
+    display: flex;
+    min-width: 0;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: center;
+    gap: clamp(6px, 1vw, 16px);
+  }
+
+  .menu-app-root .menu-desktop-search-row .menu-search-box {
+    min-width: 0;
+    height: clamp(36px, 4vw, 64px);
     flex: 1 1 auto;
   }
 
   .menu-app-root .menu-desktop-header .menu-control-button {
-    width: 32px;
-    height: 32px;
-    flex-basis: 32px;
+    width: clamp(36px, 4.5vw, 72px);
+    height: clamp(36px, 4.5vw, 72px);
+    flex-basis: clamp(36px, 4.5vw, 72px);
   }
 
   .menu-app-root .menu-desktop-header .menu-control-button > svg {
-    width: 16px;
-    height: 16px;
+    width: clamp(18px, 2.1vw, 30px);
+    height: clamp(18px, 2.1vw, 30px);
+  }
+
+  .menu-app-root .menu-desktop-search-row .menu-sidebar-toggle {
+    width: clamp(36px, 4.5vw, 72px);
+    height: clamp(36px, 4.5vw, 72px);
+    flex-basis: clamp(36px, 4.5vw, 72px);
+  }
+
+  .menu-app-root .menu-desktop-search-row .menu-sidebar-toggle > svg {
+    width: clamp(18px, 2.1vw, 30px);
+    height: clamp(18px, 2.1vw, 30px);
+  }
+
+  .menu-app-root .menu-desktop-search-row .menu-search-icon {
+    left: clamp(8px, 1vw, 16px);
+    width: clamp(18px, 1.6vw, 26px);
+    height: clamp(18px, 1.6vw, 26px);
+  }
+
+  .menu-app-root .menu-desktop-search-row .menu-search-input {
+    padding-left: clamp(36px, 3vw, 56px);
+    font-size: clamp(13px, 1.2vw, 20px);
   }
 
   .menu-app-root .menu-desktop-content {
@@ -2933,54 +2998,88 @@
     min-height: 0;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 6px;
+    gap: clamp(6px, 0.8vw, 14px);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-bottom: 6px;
+    padding-bottom: clamp(6px, 0.8vw, 14px);
   }
 
   .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-desktop-content {
-    align-items: center;
+    align-items: stretch;
   }
 
   .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-desktop-content > * {
     width: 100%;
+    max-width: none;
+    margin-inline: 0;
   }
 
   .menu-app-root .menu-primary-home {
-    gap: 8px;
+    gap: clamp(8px, 1vw, 16px);
   }
 
   .menu-app-root .menu-primary-section .menu-section-title {
-    margin: 4px 0;
-    font-size: 11px;
+    margin: clamp(4px, 0.5vw, 8px) 0;
+    font-size: clamp(11px, 1.2vw, 18px);
   }
 
   .menu-app-root .menu-app-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 112px), 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(104px, 9.5vw, 160px)), 1fr));
+    justify-content: space-between;
+    gap: clamp(6px, 1vw, 16px);
   }
 
   .menu-app-root .menu-app-card {
-    gap: 4px;
-    padding: 6px;
+    width: 100%;
+    max-width: clamp(104px, 10vw, 170px);
+    justify-self: center;
+    gap: clamp(4px, 0.6vw, 10px);
+    padding: clamp(6px, 0.8vw, 12px);
   }
 
   .menu-app-root .menu-app-icon {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
-    border-radius: 10px;
+    width: clamp(28px, 4.2vw, 72px);
+    height: clamp(28px, 4.2vw, 72px);
+    flex-basis: clamp(28px, 4.2vw, 72px);
+    border-radius: clamp(10px, 1vw, 16px);
   }
 
   .menu-app-root .menu-app-icon svg {
-    width: 16px;
-    height: 16px;
+    width: clamp(16px, 2.1vw, 32px);
+    height: clamp(16px, 2.1vw, 32px);
   }
 
   .menu-app-root .menu-app-title {
-    font-size: 10px;
+    font-size: clamp(10px, 1.2vw, 18px);
+  }
+
+  .menu-app-root .menu-app-description {
+    display: none;
+  }
+
+  .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-app-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(140px, 17vw, 290px)), 1fr));
+    gap: clamp(8px, 1.2vw, 20px);
+  }
+
+  .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-app-card {
+    max-width: clamp(140px, 18vw, 300px);
+  }
+
+  .menu-app-root .menu-desktop-layout:not(.is-sidebar-hidden) .menu-app-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(104px, 9.5vw, 160px)), 1fr));
+  }
+
+  .menu-app-root .menu-recent-strip {
+    min-height: clamp(32px, 3.8vw, 60px);
+    gap: clamp(6px, 0.8vw, 14px);
+  }
+
+  .menu-app-root .menu-recent-chip {
+    min-height: clamp(28px, 3.5vw, 56px);
+    padding: 3px clamp(9px, 1vw, 16px);
+    font-size: clamp(10px, 1.1vw, 16px);
   }
 }
 
