@@ -2377,6 +2377,18 @@
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
+  .menu-header-controls .menu-popover {
+    position: fixed;
+    right: max(8px, env(safe-area-inset-right, 0px));
+    left: auto;
+    top: calc(max(8px, env(safe-area-inset-top, 0px)) + 44px);
+    max-width: calc(100vw - 16px);
+  }
+
+  .menu-header-controls .menu-popover[id$="music-picker"] {
+    width: min(256px, calc(100vw - 16px));
+  }
+
   .page-navigation-top {
     gap: 4px;
     padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 8px 8px !important;
@@ -2826,6 +2838,39 @@
 }
 
 @media (orientation: landscape) and (max-height: 800px) and (hover: none) and (pointer: coarse) {
+  .menu-route-layout {
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .menu-route-layout > .menu-sidebar {
+    display: flex;
+    width: clamp(150px, 28vw, 450px);
+    flex: 0 0 clamp(150px, 28vw, 450px);
+    height: 100dvh;
+  }
+
+  .menu-route-layout > .menu-sidebar.is-hidden {
+    display: none;
+  }
+
+  .menu-route-layout.menu-sidebar-visible .menu-route-content {
+    width: 0;
+    flex: 1 1 0%;
+  }
+
+  .menu-route-layout.menu-sidebar-visible .menu-route-sidebar-backdrop,
+  .menu-route-layout .menu-sidebar-mobile-backdrop,
+  .menu-route-layout > .menu-sidebar + .menu-sidebar-toggle-floating {
+    display: none;
+  }
+
+  .menu-route-layout.menu-sidebar-visible .page-navigation-bottom {
+    left: clamp(150px, 28vw, 450px);
+  }
+
   .menu-app-root .menu-mobile-layout,
   .menu-app-root .menu-mobile-sidebar-layer {
     display: none;
@@ -3025,7 +3070,7 @@
   }
 
   .menu-app-root .menu-app-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(104px, 9.5vw, 160px)), 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     justify-content: space-between;
     gap: clamp(6px, 1vw, 16px);
   }
@@ -3059,16 +3104,16 @@
   }
 
   .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-app-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(140px, 17vw, 290px)), 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(8px, 1.2vw, 20px);
   }
 
   .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-app-card {
-    max-width: clamp(140px, 18vw, 300px);
+    max-width: none;
   }
 
   .menu-app-root .menu-desktop-layout:not(.is-sidebar-hidden) .menu-app-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(104px, 9.5vw, 160px)), 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .menu-app-root .menu-recent-strip {

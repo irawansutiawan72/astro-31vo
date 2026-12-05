@@ -1162,7 +1162,11 @@ const AppInner = () => {
   // GA4: track route changes
   const { pathname } = useLocation();
   useEffect(() => {
-    if (!window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches) setIsSidebarVisible(false);
+    const landscapeMobileSidebar = window.matchMedia(
+      "(orientation: landscape) and (max-height: 800px) and (hover: none) and (pointer: coarse)",
+    ).matches;
+    if (landscapeMobileSidebar) setIsSidebarVisible(true);
+    else if (!window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches) setIsSidebarVisible(false);
   }, [pathname, setIsSidebarVisible]);
   const sidebarMenuItems = MENU_ITEMS.filter((item) => item.group !== "featured");
   const isTkaTryOutRoute = /^\/tka\/try-out-[12]\/?$/.test(pathname);

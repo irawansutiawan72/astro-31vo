@@ -93,18 +93,19 @@
 .nmw .dock{width:100%;min-width:0;align-items:flex-start;gap:clamp(4px,1.2vh,8px)}
 .nmw .sub{max-width:100%;font-size:clamp(10px,1.7vw,14px);line-height:1.25}
 .nmw .year{font-size:11px;padding:6px 12px}
-.nmw .go{width:clamp(56px,15vh,68px);height:clamp(56px,15vh,68px);padding:0;display:grid;place-items:center;font-size:clamp(11px,1.8vw,14px);letter-spacing:.1em;border-radius:14px}
+.nmw .go{width:auto;height:auto;min-height:56px;padding:12px clamp(30px,8vw,44px);display:inline-grid;place-items:center;font-size:clamp(15px,2.2vw,20px);letter-spacing:.12em;border-radius:18px}
 .nmw .space{grid-column:2;grid-row:1;height:100%}
 .nmw .sun-image{width:min(42vw,320px);max-height:100%;filter:drop-shadow(0 0 14px rgba(255,170,40,.55))}
 .nmw .ticker{margin:0 -14px;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
 .nmw .ticker div{font-size:clamp(10px,1.6vw,12px)}
 }
 @media (orientation:landscape) and (max-width:859px){
-.nmw{top:0;right:0;bottom:auto;left:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+.nmw{top:0;right:0;bottom:auto;left:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 .nmw::-webkit-scrollbar{display:none}
 .nmw .mute{display:none}
-.nmw .app{height:auto;min-height:100%;display:flex;flex-direction:column;overflow:visible}
-.nmw .stage{flex:1 0 auto;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px)}
+.nmw .app{height:100vh;height:100dvh;min-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.nmw .stage{flex:1 1 auto;min-height:0}
+.nmw .ticker{position:sticky;bottom:0;left:0;right:0;flex:0 0 auto;margin:0 -14px}
 }
 @media (max-width:859px) and (orientation:portrait){
 .nmw .stage{display:grid;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch;align-items:center;justify-items:center;gap:clamp(8px,1.4vh,14px);padding-top:clamp(68px,10svh,88px);padding-bottom:8px}
