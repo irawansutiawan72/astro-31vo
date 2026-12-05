@@ -87,9 +87,12 @@ export const SMA_TOPICS: SmaTopic[] = [
     title: "Fungsi Kuadrat",
     slug: "fungsi-kuadrat",
     subtopics: [
-      { title: "Karakteristik dan Unsur Grafik Fungsi Kuadrat", slug: "karakteristik-dan-unsur-grafik-fungsi-kuadrat" },
-      { title: "Mengkonstruksi/Membentuk Persamaan Fungsi Kuadrat", slug: "mengkonstruksi-persamaan-fungsi-kuadrat" },
-      { title: "Pemecahan Masalah Nyata dengan Fungsi Kuadrat", slug: "pemecahan-masalah-nyata-dengan-fungsi-kuadrat" },
+      { title: "BENTUK UMUM & KARAKTERISTIK GRAFIK", slug: "bentuk-umum-karakteristik-grafik-fungsi-kuadrat" },
+      { title: "TITIK POTONG TERHADAP SUMBU-SUMBU", slug: "titik-potong-terhadap-sumbu-sumbu" },
+      { title: "SUMBU SIMETRI & TITIK PUNCAK (OPTIMUM)", slug: "sumbu-simetri-titik-puncak-optimum" },
+      { title: "MENGGAMBAR GRAFIK FUNGSI KUADRAT", slug: "menggambar-grafik-fungsi-kuadrat" },
+      { title: "MENYUSUN FUNGSI KUADRAT", slug: "menyusun-fungsi-kuadrat" },
+      { title: "PENERAPAN FUNGSI KUADRAT", slug: "penerapan-fungsi-kuadrat" },
     ],
   },
   {

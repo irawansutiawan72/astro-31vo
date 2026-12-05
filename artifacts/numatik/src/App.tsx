@@ -247,6 +247,20 @@ const SmaKonsepSifatLimitAljabarPage = lazy(() => import("./pages/ruang-untuk-gu
 const SmaNilaiLimitTakTentuAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiLimitTakTentuAljabarPage"));
 const SmaLimitTakHinggaAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTakHinggaAljabarPage"));
 const SmaKonsepSifatTurunanAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatTurunanAljabarPage"));
+const SmaPenerapanTurunanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanTurunanPage"));
+const SmaBentukUmumPersamaanKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBentukUmumPersamaanKuadratPage"));
+const SmaAkarPersamaanKuadratPemfaktoranPage = lazy(() => import("./pages/ruang-untuk-guru/SmaAkarPersamaanKuadratPemfaktoranPage"));
+const SmaRumusKuadratikPersamaanKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaRumusKuadratikPersamaanKuadratPage"));
+const SmaPelengkapKuadratPersamaanKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPelengkapKuadratPersamaanKuadratPage"));
+const SmaDiskriminanPersamaanKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaDiskriminanPersamaanKuadratPage"));
+const SmaMenyusunPersamaanKuadratBaruPage = lazy(() => import("./pages/ruang-untuk-guru/SmaMenyusunPersamaanKuadratBaruPage"));
+const SmaPenerapanPersamaanKuadratKontekstualPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanPersamaanKuadratKontekstualPage"));
+const SmaBentukUmumKarakteristikFungsiKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBentukUmumKarakteristikFungsiKuadratPage"));
+const SmaTitikPotongFungsiKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTitikPotongFungsiKuadratPage"));
+const SmaSumbuSimetriTitikPuncakFungsiKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSumbuSimetriTitikPuncakFungsiKuadratPage"));
+const SmaMenggambarGrafikFungsiKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaMenggambarGrafikFungsiKuadratPage"));
+const SmaMenyusunFungsiKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaMenyusunFungsiKuadratPage"));
+const SmaPenerapanFungsiKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanFungsiKuadratPage"));
 const SmaNilaiPolinomialHornerPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiPolinomialHornerPage"));
 const SmaPembagianPolinomialPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPembagianPolinomialPage"));
 const SmaPolinomialTeoremaFaktorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPolinomialTeoremaFaktorPage.tsx"));
@@ -1673,6 +1687,62 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/konsep-dan-sifat-turunan-fungsi-aljabar"
               element={<SmaKonsepSifatTurunanAljabarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/penerapan-turunan-garis-singgung"
+              element={<SmaPenerapanTurunanPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/bentuk-umum-persamaan-kuadrat"
+              element={<SmaBentukUmumPersamaanKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-pemfaktoran"
+              element={<SmaAkarPersamaanKuadratPemfaktoranPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-rumus-kuadratik"
+              element={<SmaRumusKuadratikPersamaanKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-pelengkap-kuadrat"
+              element={<SmaPelengkapKuadratPersamaanKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/diskriminan"
+              element={<SmaDiskriminanPersamaanKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/menyusun-persamaan-kuadrat-baru"
+              element={<SmaMenyusunPersamaanKuadratBaruPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/penerapan-persamaan-kuadrat-pada-permasalahan-kontekstual"
+              element={<SmaPenerapanPersamaanKuadratKontekstualPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/bentuk-umum-karakteristik-grafik-fungsi-kuadrat"
+              element={<SmaBentukUmumKarakteristikFungsiKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/titik-potong-terhadap-sumbu-sumbu"
+              element={<SmaTitikPotongFungsiKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/sumbu-simetri-titik-puncak-optimum"
+              element={<SmaSumbuSimetriTitikPuncakFungsiKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/menggambar-grafik-fungsi-kuadrat"
+              element={<SmaMenggambarGrafikFungsiKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/menyusun-fungsi-kuadrat"
+              element={<SmaMenyusunFungsiKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/penerapan-fungsi-kuadrat"
+              element={<SmaPenerapanFungsiKuadratPage />}
             />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />

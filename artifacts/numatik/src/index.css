@@ -2339,14 +2339,13 @@
   }
 
   .menu-desktop-layout.is-sidebar-hidden .menu-app-grid {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 170px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 220px));
     justify-content: center;
     gap: 12px;
   }
 
   .menu-desktop-layout:not(.is-sidebar-hidden) .menu-app-grid {
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 168px));
     justify-content: center;
     gap: 10px;
   }
@@ -2366,6 +2365,33 @@
 
   .menu-recent-strip {
     min-height: 32px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .page-navigation-top {
+    gap: 4px;
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 8px 8px !important;
+  }
+
+  .page-navigation-top .menu-header-controls {
+    gap: 3px;
+  }
+
+  .page-navigation-top .menu-control-button,
+  .page-navigation-top .page-navigation-home-button,
+  .page-navigation-top .page-navigation-exit-button {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+  }
+
+  .page-navigation-top .menu-control-button > svg,
+  .page-navigation-top .page-navigation-home-button > svg,
+  .page-navigation-top .page-navigation-exit-button > svg {
+    width: 16px;
+    height: 16px;
   }
 
   .menu-recent-chip {

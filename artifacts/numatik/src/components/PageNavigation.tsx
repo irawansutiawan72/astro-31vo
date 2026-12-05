@@ -69,7 +69,7 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
 
       {!hideTopControls && (
         <div
-          className="fixed right-0 top-0 z-50 flex items-center gap-1.5 p-4"
+          className="page-navigation-top fixed right-0 top-0 z-50 flex items-center gap-1.5 p-4"
           style={{
             paddingRight: "max(1rem, env(safe-area-inset-right, 0px))",
             paddingTop: "max(1rem, env(safe-area-inset-top, 0px))",
@@ -85,10 +85,9 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
           >
             <Search className="h-5 w-5" />
           </button>
-          <ExitDialog />
           <button
             onClick={() => { playPopSound(); navigate("/menu"); }}
-            className="w-11 h-11 rounded-full bg-card/80 backdrop-blur border border-border 
+            className="page-navigation-home-button w-11 h-11 rounded-full bg-card/80 backdrop-blur border border-border
               flex items-center justify-center text-primary hover:border-primary/60 
               hover:box-glow-cyan transition-all duration-300 cursor-pointer"
             aria-label={t("nav.home")}
@@ -96,6 +95,7 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
           >
             <Home className="w-5 h-5" />
           </button>
+          <ExitDialog className="page-navigation-exit-button" />
         </div>
       )}
     </>
