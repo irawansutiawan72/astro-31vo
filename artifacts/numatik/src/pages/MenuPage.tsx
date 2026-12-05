@@ -485,49 +485,57 @@ const MenuPage = () => {
               </h1>
             </div>
             <MenuHeaderControls />
+            <button
+              type="button"
+              onClick={() => { playPopSound(); navigate("/"); }}
+              aria-label={t("nav.backToHome")}
+              title={t("nav.backToHome")}
+              className="menu-control-button menu-focusable menu-landscape-exit"
+            >
+              <X aria-hidden="true" className="h-5 w-5" />
+            </button>
           </header>
-          <div className="menu-desktop-search-row">
-            {!isSidebarVisible && (
-              <button
-                type="button"
-                onClick={() => setIsSidebarVisible(true)}
-                aria-label={t("menu.showSidebar")}
-                aria-expanded={isSidebarVisible}
-                title={t("menu.showSidebar")}
-                className="menu-sidebar-toggle menu-focusable"
-              >
-                <Menu aria-hidden="true" className="h-5 w-5" />
-              </button>
-            )}
-            <div className="menu-search-box">
-              <Search aria-hidden="true" className="menu-search-icon" />
-              <label htmlFor="desktop-menu-search" className="sr-only">{t("menu.searchAriaLabel")}</label>
-              <input
-                id="desktop-menu-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder={t("menu.searchPlaceholder")}
-                className="menu-search-field menu-search-input menu-focusable"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  aria-label={t("menu.clearSearch")}
-                  title={t("menu.clearSearch")}
-                  onClick={() => setSearchQuery("")}
-                  className="menu-search-clear menu-focusable"
-                >
-                  <X aria-hidden="true" className="h-4 w-4" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {renderRecentItems()}
-          {renderDesktopAnnouncement()}
 
           <div id="menu-desktop-content" className={`menu-desktop-content${normalizedQuery ? " menu-desktop-search-content" : ""}`}>
+            <div className="menu-desktop-search-row">
+              {!isSidebarVisible && (
+                <button
+                  type="button"
+                  onClick={() => setIsSidebarVisible(true)}
+                  aria-label={t("menu.showSidebar")}
+                  aria-expanded={isSidebarVisible}
+                  title={t("menu.showSidebar")}
+                  className="menu-sidebar-toggle menu-focusable"
+                >
+                  <Menu aria-hidden="true" className="h-5 w-5" />
+                </button>
+              )}
+              <div className="menu-search-box">
+                <Search aria-hidden="true" className="menu-search-icon" />
+                <label htmlFor="desktop-menu-search" className="sr-only">{t("menu.searchAriaLabel")}</label>
+                <input
+                  id="desktop-menu-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder={t("menu.searchPlaceholder")}
+                  className="menu-search-field menu-search-input menu-focusable"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label={t("menu.clearSearch")}
+                    title={t("menu.clearSearch")}
+                    onClick={() => setSearchQuery("")}
+                    className="menu-search-clear menu-focusable"
+                  >
+                    <X aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+            </div>
+            {renderRecentItems()}
+            {renderDesktopAnnouncement()}
             {normalizedQuery
               ? renderSearchResults(true)
               : renderPrimaryMenu()}
