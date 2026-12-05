@@ -210,7 +210,7 @@ export const SMA_TOPICS: SmaTopic[] = [
     slug: "limit-fungsi",
     subtopics: [
       { title: "Konsep dan Sifat-Sifat Limit Fungsi Aljabar", slug: "konsep-dan-sifat-limit-fungsi-aljabar" },
-      { title: "Menentukan Nilai Limit Fungsi Aljabar (Metode Subtitusi, Pemfaktoran, Merasionalkan)", slug: "menentukan-nilai-limit-fungsi-aljabar" },
+      { title: "Menentukan Nilai Limit Aljabar Bentuk Tak tentu (0/0)", slug: "menentukan-nilai-limit-fungsi-aljabar" },
       { title: "Limit Fungsi Tak Hingga (x → ∞)", slug: "limit-fungsi-tak-hingga" },
     ],
   },

@@ -226,6 +226,8 @@ const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-gur
 const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
 const SmaJarakGarisBidangBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakGarisBidangBangunRuangPage"));
 const SmaSudutBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSudutBangunRuangPage"));
+const SmaProyeksiPadaBidangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaProyeksiPadaBidangPage"));
+const SmaMasalahGeometriRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaMasalahGeometriRuangPage"));
 const SmaRelasiDanFungsiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaRelasiDanFungsiPage"));
 const SmaFungsiInversPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiInversPage"));
 const SmaFungsiKomposisiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiKomposisiPage"));
@@ -241,6 +243,9 @@ const SmaOperasiAljabarMatriksPage = lazy(() => import("./pages/ruang-untuk-guru
 const SmaDeterminanInversMatriksPage = lazy(() => import("./pages/ruang-untuk-guru/SmaDeterminanInversMatriksPage"));
 const SmaPenerapanMatriksPadaSPLPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanMatriksPadaSPLPage"));
 const SmaPolinomialKonsepPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPolinomialKonsepPage"));
+const SmaKonsepSifatLimitAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatLimitAljabarPage"));
+const SmaNilaiLimitTakTentuAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiLimitTakTentuAljabarPage"));
+const SmaLimitTakHinggaAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTakHinggaAljabarPage"));
 const SmaNilaiPolinomialHornerPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiPolinomialHornerPage"));
 const SmaPembagianPolinomialPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPembagianPolinomialPage"));
 const SmaPolinomialTeoremaFaktorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPolinomialTeoremaFaktorPage.tsx"));
@@ -1643,6 +1648,26 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/sudut-pada-bangun-ruang"
               element={<SmaSudutBangunRuangPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/proyeksi-pada-bidang"
+              element={<SmaProyeksiPadaBidangPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/masalah-yang-melibatkan-geometri-ruang"
+              element={<SmaMasalahGeometriRuangPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/konsep-dan-sifat-limit-fungsi-aljabar"
+              element={<SmaKonsepSifatLimitAljabarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/menentukan-nilai-limit-fungsi-aljabar"
+              element={<SmaNilaiLimitTakTentuAljabarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/limit-fungsi-tak-hingga"
+              element={<SmaLimitTakHinggaAljabarPage />}
             />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />
