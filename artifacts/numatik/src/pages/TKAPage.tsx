@@ -18,11 +18,21 @@ const packages = [
   { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-5", soal: 30 },
   { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-6", soal: 30 },
   { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-7", soal: 30 },
+  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-8", soal: 30 },
+  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-9", soal: 30 },
+  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-10", soal: 30 },
+  { id: 11, label: "Prediksi TKA Matematika 11", path: "/tka/paket-11", soal: 30 },
+  { id: 12, label: "Prediksi TKA Matematika 12", path: "/tka/paket-12", soal: 30 },
+  { id: 13, label: "Prediksi TKA Matematika 13", path: "/tka/paket-13", soal: 30 },
+  { id: 14, label: "Prediksi TKA Matematika 14", path: "/tka/paket-14", soal: 30 },
+  { id: 15, label: "Prediksi TKA Matematika 15", path: "/tka/paket-15", soal: 30 },
 ];
 
 const tryOutPackages = [
   { id: 1, label: "Try Out TKA Matematika Paket 1", path: "/tka/try-out-1", soal: 30, waktu: "75 menit" },
   { id: 2, label: "Try Out TKA Matematika Paket 2", path: "/tka/try-out-2", soal: 30, waktu: "75 menit" },
+  { id: 3, label: "Try Out TKA Matematika Paket 3", path: "/tka/try-out-3", soal: 30, waktu: "75 menit" },
+  { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
 ];
 
 const routes: Record<string, string> = {
@@ -131,12 +141,12 @@ const TKAPage = () => {
           <div className="mt-4 flex gap-5 items-center">
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <FileText className="w-3.5 h-3.5" />
-               <span>7 Prediksi</span>
+               <span>13 Prediksi</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <Target className="w-3.5 h-3.5" />
-               <span>210 Soal Total</span>
+               <span>390 Soal Total</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
@@ -234,7 +244,7 @@ const TKAPage = () => {
                 <FileText className="w-4 h-4 text-cyan-300" />
               </div>
                <span className="font-display text-sm font-bold text-cyan-200 tracking-wide uppercase">PREDIKSI TKA MATEMATIKA 2026 - 2027</span>
-               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">7 Paket</span>
+               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">13 Paket</span>
             </div>
             {showPaket
               ? <ChevronUp className="w-4 h-4 text-cyan-300" />
@@ -292,7 +302,7 @@ const TKAPage = () => {
                 TRY OUT MATEMATIKA 2026 - 2027
               </span>
               <span className="text-[10px] font-body text-emerald-400/70 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                2 Paket
+                3 Paket
               </span>
             </div>
             {showTryOut

@@ -21,15 +21,25 @@ const TKALatihan5Page = () => {
   };
 
   const selectAnswer = (qn: number, idx: number) => {
-    if (selectedAnswers[qn] !== undefined) return;
     playPopSound();
-    setSelectedAnswers(prev => ({ ...prev, [qn]: idx }));
+    setSelectedAnswers(prev => {
+      if (prev[qn] === idx) {
+        const next = { ...prev };
+        delete next[qn];
+        return next;
+      }
+      return { ...prev, [qn]: idx };
+    });
   };
 
   const selectTrueFalse = (key: string, choice: 'benar' | 'salah') => {
-    if (selectedTrueFalse[key] !== undefined) return;
     playPopSound();
-    setSelectedTrueFalse(prev => ({ ...prev, [key]: choice }));
+    setSelectedTrueFalse(prev => {
+      const next = { ...prev };
+      if (prev[key] === choice) delete next[key];
+      else next[key] = choice;
+      return next;
+    });
   };
 
   const MCQ = ({ qn, options, correct, cols = 2 }: {
@@ -45,17 +55,17 @@ const TKALatihan5Page = () => {
           let cls = "border rounded-lg px-3 py-2 text-xs font-body transition-all flex items-center justify-between ";
           if (!answered) {
             cls += "bg-white/5 border-white/10 text-white/80 cursor-pointer hover:bg-white/10 hover:border-cyan-500/40 active:scale-95";
-          } else if (isCorrect) {
+          } else if (isSelected && isCorrect) {
             cls += "bg-green-900/30 border-green-500/50 text-green-300 font-bold";
           } else if (isSelected) {
             cls += "bg-red-900/30 border-red-500/50 text-red-300";
           } else {
-            cls += "bg-white/5 border-white/10 text-white/30";
+            cls += "bg-white/5 border-white/10 text-white/80 cursor-pointer hover:bg-white/10 hover:border-cyan-500/40";
           }
           return (
             <div key={i} className={cls} onClick={() => selectAnswer(qn, i)}>
               <span>{opt}</span>
-              {answered && isCorrect && <span className="ml-2 text-green-400 font-bold shrink-0">✓ Benar!</span>}
+              {answered && isSelected && isCorrect && <span className="ml-2 text-green-400 font-bold shrink-0">✓ Benar!</span>}
               {answered && isSelected && !isCorrect && <span className="ml-2 text-red-400 font-bold shrink-0">✗ Salah</span>}
             </div>
           );
@@ -151,7 +161,7 @@ const TKALatihan5Page = () => {
           <div className="grid grid-cols-2 gap-2 text-left text-xs font-body">
             <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Mata Pelajaran:</span><span className="text-white ml-1">Matematika</span></div>
             <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Kelas:</span><span className="text-white ml-1">VI SD</span></div>
-            <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Paket:</span><span className="text-accent ml-1 font-bold">PAKET 5</span></div>
+            <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Paket:</span><span className="text-accent ml-1 font-bold">PAKET 13</span></div>
             <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Jumlah Soal:</span><span className="text-white ml-1">30 Soal</span></div>
           </div>
         </div>

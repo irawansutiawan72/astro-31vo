@@ -1,0 +1,532 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
+import Starfield from "@/components/Starfield";
+import PageNavigation from "@/components/PageNavigation";
+import { playPopSound } from "@/hooks/useAudio";
+import { tkaPrediksiMatematika2026Questions } from "@/data/tka/prediksiMatematika2026";
+import type { TkaPredictionQuestion } from "@/data/tka/prediksiMatematika2026";
+import { tkaPrediksiMatematika2026Pembahasan } from "@/data/tka/prediksiMatematika2026Pembahasan";
+
+type PredictionPageProps = {
+  packageNumber?: number;
+  questions?: TkaPredictionQuestion[];
+  discussions?: typeof tkaPrediksiMatematika2026Pembahasan;
+  imagePrefix?: string;
+};
+
+export const TKAPrediksiMatematikaPage = ({
+  packageNumber = 1,
+  questions = tkaPrediksiMatematika2026Questions,
+  discussions = tkaPrediksiMatematika2026Pembahasan,
+  imagePrefix = "/tka-prediksi-2026-2027",
+}: PredictionPageProps) => {
+  const navigate = useNavigate();
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number[]>>({});
+  const [expandedPembahasan, setExpandedPembahasan] = useState<Set<number>>(new Set());
+
+  const togglePembahasan = (questionNumber: number) => {
+    playPopSound();
+    setExpandedPembahasan((current) => {
+      const next = new Set(current);
+      next.has(questionNumber) ? next.delete(questionNumber) : next.add(questionNumber);
+      return next;
+    });
+  };
+
+  const selectSingle = (questionNumber: number, optionIndex: number) => {
+    playPopSound();
+    setSelectedAnswers((current) => {
+      const selected = current[questionNumber] ?? [];
+      return {
+        ...current,
+        [questionNumber]:
+          selected[0] === optionIndex ? [] : [optionIndex],
+      };
+    });
+  };
+
+  const selectMultiple = (questionNumber: number, optionIndex: number) => {
+    playPopSound();
+    setSelectedAnswers((current) => {
+      const selected = current[questionNumber] ?? [];
+      return {
+        ...current,
+        [questionNumber]: selected.includes(optionIndex)
+          ? selected.filter((choice) => choice !== optionIndex)
+          : [...selected, optionIndex],
+      };
+    });
+  };
+
+  const selectTrueFalse = (
+    questionNumber: number,
+    statementIndex: number,
+    value: boolean,
+  ) => {
+    playPopSound();
+    const encodedChoice = statementIndex * 2 + (value ? 0 : 1);
+    setSelectedAnswers((current) => {
+      const selected = current[questionNumber] ?? [];
+      const currentChoice = selected.find(
+        (choice) => Math.floor(choice / 2) === statementIndex,
+      );
+      const remainingChoices = selected.filter(
+        (choice) => Math.floor(choice / 2) !== statementIndex,
+      );
+      return {
+        ...current,
+        [questionNumber]:
+          currentChoice === encodedChoice
+            ? remainingChoices
+            : [...remainingChoices, encodedChoice],
+      };
+    });
+  };
+
+  const answerText = (question: TkaPredictionQuestion) => {
+    if (question.kind === "single") {
+      return `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+    }
+    if (question.kind === "multiple") {
+      return question.answers
+        .map((index) => `${String.fromCharCode(65 + index)}. ${question.options[index]}`)
+        .join(" · ");
+    }
+    return question.answers
+      .map((answer, index) => `Pernyataan ${index + 1}: ${answer ? "Benar" : "Salah"}`)
+      .join(" · ");
+  };
+
+  const choiceClass = (
+    selected: boolean,
+    result?: boolean,
+    answered = false,
+  ) => {
+    const base =
+      "w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left text-sm font-body transition-colors ";
+    if (!answered) {
+      return `${base} cursor-pointer bg-white/5 border-white/10 text-white/80 hover:bg-white/10 hover:border-cyan-500/40 active:scale-95`;
+    }
+    if (result === true) return `${base} border-green-500/50 bg-green-900/30 text-green-300 font-bold`;
+    if (result === false) return `${base} border-red-500/50 bg-red-900/30 text-red-300`;
+    if (selected) return `${base} border-cyan-400/60 bg-cyan-500/15 text-cyan-100`;
+    return `${base} border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:border-cyan-500/40`;
+  };
+
+  const PBJawaban = ({ children }: { children: React.ReactNode }) => (
+    <div className="flex items-center gap-3 rounded-xl border border-green-500/60 bg-gradient-to-r from-green-900/60 to-emerald-900/30 px-4 py-3">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 text-base">
+        ✅
+      </div>
+      <div>
+        <p className="mb-0.5 text-[9px] font-bold uppercase tracking-widest text-green-400">
+          ① Jawaban
+        </p>
+        <p className="text-xs font-bold leading-snug text-green-200">{children}</p>
+      </div>
+    </div>
+  );
+
+  const PBKonsep = ({ children }: { children: React.ReactNode }) => (
+    <div className="rounded-xl border border-violet-500/50 bg-gradient-to-r from-violet-900/50 to-purple-900/25 px-4 py-3">
+      <p className="mb-2 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-violet-300">
+        🧠 ② Konsep &amp; Trik
+      </p>
+      <div className="space-y-1.5 text-xs text-white/80">{children}</div>
+    </div>
+  );
+
+  const PBSteps = ({ children }: { children: React.ReactNode }) => (
+    <div className="rounded-xl border border-cyan-500/40 bg-gradient-to-r from-cyan-900/40 to-sky-900/20 px-4 py-3">
+      <p className="mb-2 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-cyan-300">
+        📐 ③ Step by Step
+      </p>
+      <div className="space-y-2 text-xs text-white/80">{children}</div>
+    </div>
+  );
+
+  const PembahasanBtn = ({ questionNumber }: { questionNumber: number }) => (
+    <button
+      type="button"
+      onClick={() => togglePembahasan(questionNumber)}
+      className="mt-3 w-full rounded-lg border border-amber-500/40 py-2 text-xs font-body font-semibold text-amber-300 transition-all hover:bg-amber-500/10"
+    >
+      {expandedPembahasan.has(questionNumber)
+        ? "▲ Tutup Pembahasan"
+        : "▼ Lihat Pembahasan"}
+    </button>
+  );
+
+  const Step = ({ number, children }: { number: number; children: React.ReactNode }) => (
+    <div className="flex items-start gap-2">
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/30 text-[10px] font-bold text-cyan-300">
+        {number}
+      </span>
+      <div className="flex-1">{children}</div>
+    </div>
+  );
+
+  return (
+    <div className="relative flex min-h-screen flex-col items-center overflow-hidden gradient-space">
+      <Starfield />
+      <PageNavigation />
+      <main className="relative z-10 w-full max-w-3xl px-4 py-10">
+        <div className="mb-6 rounded-2xl border border-accent/30 bg-card/80 p-5 backdrop-blur">
+          <div className="text-center">
+            <img
+              src="/logo-numatik.png"
+              alt="NUMATIK"
+              className="mx-auto mb-2 h-12 w-12 object-contain drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]"
+            />
+            <p className="mb-1 text-xs font-body text-white/60">
+              PEMANTAPAN DAN PERSIAPAN
+            </p>
+            <h1 className="mb-1 font-display text-lg font-bold text-primary text-glow-cyan">
+              TES KEMAMPUAN AKADEMIK (TKA)
+            </h1>
+            <p className="mb-3 text-xs font-body text-white/60">
+              TAHUN PELAJARAN 2026/2027
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-left text-xs font-body">
+            <div className="rounded-lg bg-white/5 p-2">
+              <span className="text-white/40">Mata Pelajaran:</span>
+              <span className="ml-1 text-white">Matematika</span>
+            </div>
+            <div className="rounded-lg bg-white/5 p-2">
+              <span className="text-white/40">Kelas:</span>
+              <span className="ml-1 text-white">IX (Sembilan)</span>
+            </div>
+            <div className="rounded-lg bg-white/5 p-2">
+              <span className="text-white/40">Paket:</span>
+              <span className="ml-1 font-bold text-accent">PAKET {packageNumber}</span>
+            </div>
+            <div className="rounded-lg bg-white/5 p-2">
+              <span className="text-white/40">Waktu:</span>
+              <span className="ml-1 text-white">60 Menit</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mb-6 rounded-xl border border-blue-500/30 bg-blue-900/20 p-4">
+          <p className="mb-2 text-xs font-bold font-body text-blue-300">PETUNJUK UMUM</p>
+          <ol className="list-inside list-decimal space-y-1 text-xs font-body text-white/70">
+            <li>Berdoalah sebelum dan sesudah mengerjakan test!</li>
+            <li>Isikan identitas Anda dengan benar!</li>
+            <li>Jumlah soal sebanyak {questions.length} butir soal.</li>
+            <li>Periksa dan bacalah soal-soal dengan cermat sebelum Anda menjawabnya!</li>
+            <li>Periksalah pekerjaan Anda sebelum dikirim atau submit!</li>
+          </ol>
+          <p className="mb-1 mt-3 text-xs font-bold font-body text-yellow-300">
+            PETUNJUK KHUSUS
+          </p>
+          <p className="text-xs font-body text-white/70">
+            Pilihlah salah satu jawaban yang paling benar. Untuk soal tipe Benar/Salah
+            dan jawaban lebih dari satu, ikuti petunjuk pada soal.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-5">
+          {questions.map((question) => {
+            const selected = selectedAnswers[question.number] ?? [];
+            const discussion = discussions[question.number];
+
+            return (
+              <section
+                key={question.number}
+                className="rounded-xl border border-border bg-card/70 p-5 backdrop-blur"
+              >
+                <div className="mb-3 flex gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/20 font-display text-sm font-bold text-accent">
+                    {question.number}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="mb-3 whitespace-pre-line font-body text-sm leading-relaxed text-white/90">
+                      {question.prompt}
+                    </p>
+                    {question.table && (
+                      <div className="mb-3 overflow-x-auto rounded-lg border border-white/10 bg-white/5 p-3">
+                        <table className="w-full min-w-[400px] border-collapse text-xs font-body text-white/80">
+                          <thead>
+                            <tr className="bg-white/10">
+                              {question.table.headers.map((header) => (
+                                <th
+                                  key={header}
+                                  className="border border-white/15 px-3 py-2 text-left text-cyan-200"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {question.table.rows.map((row, rowIndex) => (
+                              <tr key={`${question.number}-${rowIndex}`}>
+                                {row.map((cell, cellIndex) => (
+                                  <td
+                                    key={`${question.number}-${rowIndex}-${cellIndex}`}
+                                    className={`whitespace-pre-line border border-white/10 px-3 py-2 ${
+                                      cellIndex === 0 ? "font-bold text-cyan-300" : ""
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {question.images?.map((src, index) => (
+                  packageNumber === 1 && question.number === 18 ? (
+                    <div
+                      key={src}
+                      className="mx-auto mb-4 w-full overflow-hidden rounded-xl border border-border bg-white"
+                    >
+                      <div className="aspect-[1280/375] overflow-hidden">
+                        <img
+                          src={src}
+                          alt={`Ilustrasi pola persegi soal ${question.number}`}
+                          loading="lazy"
+                          className="block h-auto w-full"
+                        />
+                      </div>
+                      <p className="px-2 pb-2 text-center text-xs text-black">
+                        Setiap persegi berukuran 5 cm × 5 cm
+                      </p>
+                    </div>
+                  ) : (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`Ilustrasi soal ${question.number}, gambar ${index + 1}`}
+                      loading="lazy"
+                      className="mx-auto mb-4 max-h-[28rem] w-full rounded-lg border border-border bg-white p-2 object-contain"
+                    />
+                  )
+                ))}
+
+                {question.kind === "single" && (
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {question.options.map((option, index) => {
+                      const chosen = selected[0] === index;
+                      const answered = selected.length > 0;
+                      const result =
+                        answered && chosen ? index === question.answer : undefined;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          aria-pressed={chosen}
+                          onClick={() => selectSingle(question.number, index)}
+                          className={choiceClass(chosen, result, answered)}
+                        >
+                          <span className="mr-2 font-bold text-cyan-300">
+                            {String.fromCharCode(65 + index)}.
+                          </span>
+                          {question.optionImages?.[index] ? (
+                            <img
+                              src={question.optionImages[index]}
+                              alt={`${String.fromCharCode(65 + index)}. ${option}`}
+                              className="mx-auto max-h-14 max-w-full object-contain"
+                            />
+                          ) : (
+                            option
+                          )}
+                          {chosen && index === question.answer && (
+                            <span className="ml-2 shrink-0 font-bold text-green-400">✓ Benar!</span>
+                          )}
+                          {chosen && index !== question.answer && (
+                            <span className="ml-2 shrink-0 font-bold text-red-400">✗ Salah</span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {question.kind === "multiple" && (
+                  <>
+                    <p className="mb-2 text-xs text-cyan-200/80">
+                      Pilih semua jawaban yang benar.
+                    </p>
+                    <div className="flex flex-col gap-2">
+                      {question.options.map((option, index) => {
+                        const chosen = selected.includes(index);
+                        const correctSelection = chosen
+                          ? question.answers.includes(index)
+                          : undefined;
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            aria-pressed={chosen}
+                            onClick={() => selectMultiple(question.number, index)}
+                            className={choiceClass(chosen, correctSelection, chosen)}
+                          >
+                            <span className="mr-2 text-cyan-300">
+                              {chosen ? "☑" : "☐"}
+                            </span>
+                            {question.optionImages?.[index] ? (
+                              <img
+                                src={question.optionImages[index]}
+                                alt={`${String.fromCharCode(65 + index)}. ${option}`}
+                                className="mx-auto max-h-14 max-w-full object-contain"
+                              />
+                            ) : (
+                              option
+                            )}
+                            {chosen && correctSelection && (
+                              <span className="ml-2 shrink-0 font-bold text-green-400">✓ Benar!</span>
+                            )}
+                            {chosen && !correctSelection && (
+                              <span className="ml-2 shrink-0 font-bold text-red-400">✗ Salah</span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+
+                {question.kind === "true-false" && (
+                  <>
+                    <div className="overflow-x-auto">
+                      <table className="w-full border-collapse text-sm">
+                        <thead>
+                          <tr className="bg-white/10 text-xs text-white/80">
+                            <th className="border border-white/10 px-3 py-2 text-left">
+                              Pernyataan
+                            </th>
+                            <th className="border border-white/10 px-2 py-2">Benar</th>
+                            <th className="border border-white/10 px-2 py-2">Salah</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {question.statements.map((statement, index) => {
+                            const selectedChoice = selected.find(
+                              (choice) => Math.floor(choice / 2) === index,
+                            );
+                            const rowAnswered = selectedChoice !== undefined;
+                            const chosenValue =
+                              selectedChoice !== undefined && selectedChoice % 2 === 0;
+                            const rowCorrect =
+                              rowAnswered && chosenValue === question.answers[index];
+                            return (
+                            <tr
+                              key={statement}
+                              className={
+                                rowAnswered
+                                  ? rowCorrect
+                                    ? "bg-green-900/20"
+                                    : "bg-red-900/20"
+                                  : ""
+                              }
+                            >
+                              <td className="border border-white/10 px-3 py-2 text-white/80">
+                                {statement}
+                              </td>
+                              {[true, false].map((value) => {
+                                const encodedChoice = index * 2 + (value ? 0 : 1);
+                                const chosen = selectedChoice === encodedChoice;
+                                const isCorrectCell =
+                                  rowAnswered && question.answers[index] === value;
+                                const result = isCorrectCell
+                                  ? true
+                                  : chosen
+                                    ? false
+                                    : undefined;
+                                return (
+                                  <td
+                                    key={String(value)}
+                                    className="border border-white/10 px-2 py-2 text-center"
+                                  >
+                                    <button
+                                      type="button"
+                                      aria-label={`${value ? "Benar" : "Salah"}: ${statement}`}
+                                      aria-pressed={chosen}
+                                      onClick={() =>
+                                        selectTrueFalse(question.number, index, value)
+                                      }
+                                      className={`w-full rounded px-2 py-1 text-xs font-bold ${
+                                        !rowAnswered
+                                          ? "cursor-pointer bg-white/5 text-white/50 hover:bg-cyan-500/20 hover:text-cyan-300"
+                                          : result === true
+                                            ? "bg-green-700/50 text-green-300"
+                                            : result === false
+                                              ? "bg-red-700/50 text-red-300"
+                                              : "bg-white/5 text-white/20"
+                                      }`}
+                                    >
+                                      ○
+                                      {chosen && result === true && " ✓"}
+                                      {chosen && result === false && " ✗"}
+                                    </button>
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
+
+                <PembahasanBtn questionNumber={question.number} />
+                {expandedPembahasan.has(question.number) && (
+                  <div className="mt-3 flex flex-col gap-3">
+                    <PBJawaban>{answerText(question)}</PBJawaban>
+                    <PBKonsep>
+                      <p>{discussion.concept}</p>
+                      <p className="text-yellow-300/80">
+                        🔑 Trik: {discussion.trick}
+                      </p>
+                    </PBKonsep>
+                    <PBSteps>
+                      {discussion.steps.map((step, index) => (
+                        <Step key={`${question.number}-${index}`} number={index + 1}>
+                          <p>{step}</p>
+                        </Step>
+                      ))}
+                      <p className="border-t border-white/10 pt-2 text-white/60">
+                        Ringkasan: {question.explanation}
+                      </p>
+                    </PBSteps>
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            playPopSound();
+            navigate("/tka");
+          }}
+          className="mx-auto mt-8 flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+        >
+          Kembali ke TKA <ChevronRight className="h-4 w-4 rotate-180" />
+        </button>
+      </main>
+    </div>
+  );
+};
+
+const TKAPrediksiMatematika2026Page = () => (
+  <TKAPrediksiMatematikaPage
+    packageNumber={1}
+    questions={tkaPrediksiMatematika2026Questions}
+    discussions={tkaPrediksiMatematika2026Pembahasan}
+  />
+);
+
+export default TKAPrediksiMatematika2026Page;

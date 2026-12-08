@@ -22,26 +22,35 @@ const TKALatihan6Page = () => {
   };
 
   const selectAnswer = (qn: number, idx: number) => {
-    if (selectedAnswers[qn] !== undefined) return;
     playPopSound();
-    setSelectedAnswers(prev => ({ ...prev, [qn]: idx }));
+    setSelectedAnswers(prev => {
+      if (prev[qn] === idx) {
+        const next = { ...prev };
+        delete next[qn];
+        return next;
+      }
+      return { ...prev, [qn]: idx };
+    });
   };
 
   const selectComplexAnswer = (qn: number, idx: number) => {
-    const existing = selectedComplexAnswers[qn] ?? new Set<number>();
-    if (existing.has(idx)) return;
     playPopSound();
     setSelectedComplexAnswers(prev => {
       const next = new Set(prev[qn] ?? []);
-      next.add(idx);
+      if (next.has(idx)) next.delete(idx);
+      else next.add(idx);
       return { ...prev, [qn]: next };
     });
   };
 
   const selectTrueFalse = (key: string, choice: 'benar' | 'salah') => {
-    if (selectedTrueFalse[key] !== undefined) return;
     playPopSound();
-    setSelectedTrueFalse(prev => ({ ...prev, [key]: choice }));
+    setSelectedTrueFalse(prev => {
+      const next = { ...prev };
+      if (prev[key] === choice) delete next[key];
+      else next[key] = choice;
+      return next;
+    });
   };
 
   const ComplexMCQ = ({ qn, items }: {
@@ -86,17 +95,17 @@ const TKALatihan6Page = () => {
           let cls = "border rounded-lg px-3 py-2 text-xs font-body transition-all flex items-center justify-between ";
           if (!answered) {
             cls += "bg-white/5 border-white/10 text-white/80 cursor-pointer hover:bg-white/10 hover:border-cyan-500/40 active:scale-95";
-          } else if (isCorrect) {
+          } else if (isSelected && isCorrect) {
             cls += "bg-green-900/30 border-green-500/50 text-green-300 font-bold";
           } else if (isSelected) {
             cls += "bg-red-900/30 border-red-500/50 text-red-300";
           } else {
-            cls += "bg-white/5 border-white/10 text-white/30";
+            cls += "bg-white/5 border-white/10 text-white/80 cursor-pointer hover:bg-white/10 hover:border-cyan-500/40";
           }
           return (
             <div key={i} className={cls} onClick={() => selectAnswer(qn, i)}>
               <span>{opt}</span>
-              {answered && isCorrect && <span className="ml-2 text-green-400 font-bold shrink-0">✓ Benar!</span>}
+              {answered && isSelected && isCorrect && <span className="ml-2 text-green-400 font-bold shrink-0">✓ Benar!</span>}
               {answered && isSelected && !isCorrect && <span className="ml-2 text-red-400 font-bold shrink-0">✗ Salah</span>}
             </div>
           );
@@ -187,7 +196,7 @@ const TKALatihan6Page = () => {
           <div className="grid grid-cols-2 gap-2 text-left text-xs font-body">
             <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Mata Pelajaran:</span><span className="text-white ml-1">Matematika</span></div>
             <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Kelas:</span><span className="text-white ml-1">IX (Sembilan)</span></div>
-            <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Paket:</span><span className="text-accent ml-1 font-bold">PAKET 6</span></div>
+            <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Paket:</span><span className="text-accent ml-1 font-bold">PAKET 14</span></div>
             <div className="bg-white/5 rounded-lg p-2"><span className="text-white/40">Jumlah Soal:</span><span className="text-white ml-1">30 Soal</span></div>
           </div>
         </div>
@@ -277,18 +286,18 @@ const TKALatihan6Page = () => {
               let rowCls = "flex items-center gap-3 mb-2 rounded-lg px-2 py-1 border transition-all ";
               if (!answered) {
                 rowCls += "border-transparent cursor-pointer hover:bg-white/5 hover:border-cyan-500/30 active:scale-95";
-              } else if (isCorrect) {
+              } else if (isSelected && isCorrect) {
                 rowCls += "bg-green-900/20 border-green-500/30";
               } else if (isSelected) {
                 rowCls += "bg-red-900/20 border-red-500/30";
               } else {
-                rowCls += "border-transparent opacity-40";
+                rowCls += "border-transparent cursor-pointer hover:bg-white/5 hover:border-cyan-500/30 active:scale-95";
               }
               return (
                 <div key={opt} className={rowCls} onClick={() => selectAnswer(2, idx)}>
-                  <span className={`font-body text-xs w-4 shrink-0 ${isCorrect && answered ? "text-green-300 font-bold" : isSelected && answered ? "text-red-300" : "text-white/60"}`}>{opt}.</span>
+                  <span className={`font-body text-xs w-4 shrink-0 ${isSelected && isCorrect ? "text-green-300 font-bold" : isSelected && answered ? "text-red-300" : "text-white/60"}`}>{opt}.</span>
                   <img src={images[idx]} alt={`Opsi ${opt}`} className="rounded-lg bg-white p-1 max-w-[270px]" />
-                  {answered && isCorrect && <span className="ml-1 text-green-400 font-bold text-xs shrink-0">✓ Benar!</span>}
+                  {answered && isSelected && isCorrect && <span className="ml-1 text-green-400 font-bold text-xs shrink-0">✓ Benar!</span>}
                   {answered && isSelected && !isCorrect && <span className="ml-1 text-red-400 font-bold text-xs shrink-0">✗ Salah</span>}
                 </div>
               );
@@ -561,14 +570,14 @@ const TKALatihan6Page = () => {
                       <tr key={row.key}>
                         <td className="border border-white/10 px-3 py-2 text-white/80">{row.label}</td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'benar')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'benar')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
                             {benarPicked ? (benarCorrect ? "✓ Benar!" : "✗ Salah") : "Benar"}
                           </button>
                         </td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'salah')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'salah')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
                             {salahPicked ? (!benarCorrect ? "✓ Benar!" : "✗ Salah") : "Salah"}
                           </button>
                         </td>
@@ -807,14 +816,14 @@ const TKALatihan6Page = () => {
                       <tr key={row.key}>
                         <td className="border border-white/10 px-3 py-2 text-white/80">{row.label}</td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'benar')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'benar')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
                             {benarPicked ? (benarCorrect ? "✓ Benar!" : "✗ Salah") : "Benar"}
                           </button>
                         </td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'salah')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'salah')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
                             {salahPicked ? (!benarCorrect ? "✓ Benar!" : "✗ Salah") : "Salah"}
                           </button>
                         </td>
@@ -938,14 +947,14 @@ const TKALatihan6Page = () => {
                       <tr key={row.key}>
                         <td className="border border-white/10 px-3 py-2 text-white/80">{row.label}</td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'benar')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'benar')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
                             {benarPicked ? (benarCorrect ? "✓ Benar!" : "✗ Salah") : "Benar"}
                           </button>
                         </td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'salah')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'salah')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
                             {salahPicked ? (!benarCorrect ? "✓ Benar!" : "✗ Salah") : "Salah"}
                           </button>
                         </td>
@@ -1009,14 +1018,14 @@ const TKALatihan6Page = () => {
                       <tr key={row.key}>
                         <td className="border border-white/10 px-3 py-2 text-white/80">{row.label}</td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'benar')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'benar')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${benarPicked ? benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"}`}>
                             {benarPicked ? (benarCorrect ? "✓ Benar!" : "✗ Salah") : "Benar"}
                           </button>
                         </td>
                         <td className="border border-white/10 px-2 py-2 text-center">
-                          <button onClick={() => selectTrueFalse(row.key, 'salah')} disabled={picked !== undefined}
-                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : picked !== undefined ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
+                          <button onClick={() => selectTrueFalse(row.key, 'salah')}
+                            className={`w-full rounded px-2 py-1 font-bold transition-all text-xs ${salahPicked ? !benarCorrect ? "bg-green-900/50 border border-green-500/50 text-green-300" : "bg-red-900/50 border border-red-500/50 text-red-300" : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"}`}>
                             {salahPicked ? (!benarCorrect ? "✓ Benar!" : "✗ Salah") : "Salah"}
                           </button>
                         </td>
@@ -1273,15 +1282,12 @@ const TKALatihan6Page = () => {
                         <td className="border border-white/10 px-2 py-2 text-center">
                           <button
                             onClick={() => selectTrueFalse(row.key, 'benar')}
-                            disabled={picked !== undefined}
                             className={`w-full rounded px-2 py-1 font-bold transition-all text-xs
                               ${benarPicked
                                 ? benarCorrect
                                   ? "bg-green-900/50 border border-green-500/50 text-green-300"
                                   : "bg-red-900/50 border border-red-500/50 text-red-300"
-                                : picked !== undefined
-                                  ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50"
-                                  : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"
+                                : "bg-white/5 border border-white/10 text-white/70 hover:bg-green-900/20 hover:border-green-500/30 hover:text-green-300 cursor-pointer"
                               }`}
                           >
                             {benarPicked ? (benarCorrect ? "✓ Benar!" : "✗ Salah") : "Benar"}
@@ -1290,15 +1296,12 @@ const TKALatihan6Page = () => {
                         <td className="border border-white/10 px-2 py-2 text-center">
                           <button
                             onClick={() => selectTrueFalse(row.key, 'salah')}
-                            disabled={picked !== undefined}
                             className={`w-full rounded px-2 py-1 font-bold transition-all text-xs
                               ${salahPicked
                                 ? !benarCorrect
                                   ? "bg-green-900/50 border border-green-500/50 text-green-300"
                                   : "bg-red-900/50 border border-red-500/50 text-red-300"
-                                : picked !== undefined
-                                  ? "opacity-30 cursor-default bg-white/5 border border-white/10 text-white/50"
-                                  : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"
+                                : "bg-white/5 border border-white/10 text-white/70 hover:bg-red-900/20 hover:border-red-500/30 hover:text-red-300 cursor-pointer"
                               }`}
                           >
                             {salahPicked ? (!benarCorrect ? "✓ Benar!" : "✗ Salah") : "Salah"}

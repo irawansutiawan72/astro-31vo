@@ -23,14 +23,24 @@ const OTP_LIFETIME_MS = 10 * 60 * 1000;
 const PRE_AUTH_LIFETIME_MS = 5 * 60 * 1000;
 const CORRECT_ANSWERS: Record<number, number[]> = {
   1: [
-    1, 0, 1, 0, 0, 0, 2, 0, 1, 1,
-    0, 1, 0, 0, 1, 2, 0, 1, 0, 1,
-    1, 2, 1, 2, 1, 1, 0, 1, 2, 1,
+    1, 0, 23, 5, 23, 2, 2, 5, 23, 25,
+    2, 1, 5, 1, 23, 2, 5, 2, 5, 13,
+    25, 0, 3, 2, 23, 23, 23, 5, 11, 25,
   ],
   2: [
-    2, 1, 0, 1, 2, 2, 1, 3, 2, 2,
-    1, 2, 2, 0, 2, 2, 2, 1, 2, 0,
+    1, 0, 1, 0, 0, 0, 2, 0, 2, 2,
+    1, 2, 2, 0, 1, 2, 2, 1, 0, 1,
+    1, 1, 0, 2, 0, 1, 3, 1, 2, 1,
+  ],
+  3: [
+    2, 1, 1, 1, 2, 2, 1, 3, 2, 2,
+    1, 2, 1, 0, 2, 2, 2, 1, 2, 0,
     2, 0, 1, 2, 2, 2, 2, 2, 1, 2,
+  ],
+  4: [
+    1, 2, 23, 11, 17, 1, 11, 17, 1, 7,
+    17, 0, 1, 23, 1, 1, 0, 7, 7, 3,
+    7, 11, 13, 22, 7, 7, 17, 23, 23, 26,
   ],
 };
 
@@ -97,7 +107,12 @@ const connectorResponseBody = async (response: Response) =>
 
 const packageNumberFrom = (value: unknown) => {
   const packageNumber = Number(value);
-  return packageNumber === 1 || packageNumber === 2 ? packageNumber : null;
+  return packageNumber === 1 ||
+    packageNumber === 2 ||
+    packageNumber === 3 ||
+    packageNumber === 4
+    ? packageNumber
+    : null;
 };
 
 const findExistingSubmission = async ({
@@ -846,7 +861,7 @@ router.post("/tka/tryout/:packageNumber/session/:sessionId/answer", async (req, 
     questionNumber > QUESTION_COUNT ||
     !Number.isInteger(answerIndex) ||
     answerIndex < 0 ||
-    answerIndex > 3
+    answerIndex > (packageNumber === 2 ? 3 : 26)
   ) {
     res.status(400).json({ message: "Jawaban tidak valid." });
     return;
