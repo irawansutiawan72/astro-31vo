@@ -5160,7 +5160,7 @@ const GamePage = ({
          .strike-back{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(144,203,218,.24);background:rgba(5,16,28,.68);color:#c6e2ea;padding:9px 12px;font:600 9px var(--font-display,'Orbitron'),sans-serif;letter-spacing:.08em;cursor:pointer}
          .strike-back:hover{border-color:rgba(60,220,233,.55);color:#e9fbff}
          .strike-phase-layer{position:absolute;z-index:6;inset:0;display:grid;place-items:center;padding:16px;background:rgba(3,10,18,.78);backdrop-filter:blur(7px);pointer-events:auto}
-         .strike-phase-card{width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(22px,5vw,38px);border:1px solid rgba(92,220,230,.38);background:linear-gradient(145deg,rgba(9,28,42,.98),rgba(6,14,27,.98));box-shadow:0 24px 90px rgba(0,0,0,.42);text-align:center}
+         .strike-phase-card{width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:clamp(22px,5vw,38px);border:1px solid rgba(92,220,230,.38);background:linear-gradient(145deg,rgba(9,28,42,.98),rgba(6,14,27,.98));box-shadow:0 24px 90px rgba(0,0,0,.42);text-align:center}
          .strike-phase-card.is-treasure-results{position:relative;border-color:rgba(255,215,112,.7);background:radial-gradient(ellipse at 50% -10%,rgba(211,151,60,.2),transparent 48%),linear-gradient(150deg,rgba(13,31,45,.99),rgba(6,14,27,.99));box-shadow:0 0 0 1px rgba(255,215,112,.12),0 0 48px rgba(225,166,63,.13),0 24px 90px rgba(0,0,0,.58);animation:str-result-arrive .55s cubic-bezier(.18,.8,.24,1) both}
          @keyframes str-result-arrive{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
          .strike-result-sparkles{margin:0 0 8px;color:#ffd77c;font-size:16px;letter-spacing:.55em}
@@ -5240,7 +5240,7 @@ const GamePage = ({
          .strike-phase-kicker{color:#73d9df;font:600 9px var(--font-display,'Orbitron'),sans-serif;letter-spacing:.2em;text-transform:uppercase}
          .strike-phase-title{margin:10px 0 8px;color:#effcff;font:700 clamp(22px,5vw,30px) var(--font-display,'Orbitron'),sans-serif;letter-spacing:.09em}
          .strike-phase-copy{margin:0 auto 20px;max-width:420px;color:#a8c5d0;font-size:14px;line-height:1.6}
-         .strike-math-question{margin:18px 0 22px;color:#fff;font:700 clamp(32px,8vw,52px) var(--font-display,'Orbitron'),sans-serif;letter-spacing:.06em}
+         .strike-math-question{margin:18px 0 22px;color:#fff;font:700 clamp(32px,8vw,52px) var(--font-display,'Orbitron'),sans-serif;letter-spacing:.06em;overflow-wrap:anywhere}
          .strike-answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
          .strike-answer-button,.strike-phase-button{min-height:58px;border:1px solid rgba(91,210,220,.45);background:rgba(15,45,60,.82);color:#effcff;font:700 17px var(--font-display,'Orbitron'),sans-serif;cursor:pointer;touch-action:manipulation}
          .strike-answer-button:hover,.strike-phase-button:hover{border-color:#82f3eb;background:rgba(21,82,91,.88)}
@@ -5318,6 +5318,16 @@ const GamePage = ({
          }
          @media(orientation:landscape) and (max-height:500px){
            .strike-stick{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:100px;height:100px}
+         }
+         @media(orientation:landscape) and (max-height:600px){
+           .strike-phase-layer{padding:8px;overflow-y:auto}
+           .strike-phase-card{max-height:calc(100dvh - 16px);padding:14px}
+           .strike-phase-title{margin:8px 0 6px}
+           .strike-phase-copy{margin-bottom:10px;font-size:12px}
+           .strike-math-question{margin:10px 0;font-size:clamp(24px,8vh,40px)}
+           .strike-answer-grid{gap:7px}
+           .strike-answer-button{min-height:44px}
+           .strike-supply-result{min-height:20px;margin:8px 0 4px;font-size:12px}
          }
         @media(prefers-reduced-motion:reduce){.strike-lock{transition:none}.strike-phase-card.is-treasure-results,.strike-result-chest.is-earned{animation:none}}
       `}</style>
