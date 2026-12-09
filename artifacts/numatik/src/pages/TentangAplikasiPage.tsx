@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Monitor } from "lucide-react";
+import { ArrowUpRight, Monitor, Smartphone } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -19,6 +19,7 @@ const TentangAplikasiPage = () => {
   const { t } = useTranslation();
   const privacyPolicyLabel = pickLang(privacyPolicyTranslations, language).linkLabel;
   const skipIntroAnimation = location.state?.skipIntroAnimation === true;
+  const androidAppUrl = "https://play.google.com/store/apps/details?id=com.numatik.official";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -147,6 +148,43 @@ const TentangAplikasiPage = () => {
                   />
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="animate-slide-up mb-6" style={{ animationDelay: '0.39s' }}>
+          <div className="relative rounded-2xl p-[1.5px] bg-gradient-to-br from-green-400 via-emerald-500 to-teal-500 shadow-[0_0_24px_rgba(16,185,129,0.18)]">
+            <div className={`rounded-2xl px-6 py-5 flex flex-wrap items-center gap-4 ${isDark ? "bg-[#0a1f2e]" : "bg-white/90"}`}>
+              <div
+                className="shrink-0 flex items-center justify-center w-12 h-12 rounded-xl border"
+                style={{
+                  background: "linear-gradient(135deg, rgba(16,185,129,0.25), rgba(20,184,166,0.20))",
+                  borderColor: "rgba(52,211,153,0.45)",
+                  boxShadow: "0 0 14px rgba(16,185,129,0.2)",
+                }}
+              >
+                <Smartphone className="w-6 h-6 text-emerald-300" strokeWidth={1.75} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-display text-xs font-bold tracking-widest uppercase text-emerald-400 mb-0.5">
+                  {t("tentang.androidLabel")}
+                </p>
+                <p className="font-display text-base font-black text-white leading-snug">
+                  {t("tentang.androidTitle")}
+                </p>
+                <p className="font-body text-xs text-white/60 mt-1 leading-relaxed">
+                  {t("tentang.androidDesc")}
+                </p>
+              </div>
+              <a
+                href={androidAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-400/15 px-4 py-2 font-display text-[10px] font-bold tracking-wide text-emerald-200 transition-colors hover:bg-emerald-400/25"
+              >
+                {t("tentang.androidButton")}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>

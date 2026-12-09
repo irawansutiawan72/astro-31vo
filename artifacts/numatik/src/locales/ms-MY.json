@@ -6884,9 +6884,9 @@
   },
   "tentang": {
     "subtitle": "Numerasi Aktif melalui Teknologi Maklumat dan Komunikasi",
-    "desc1": "<boldPrimary>NUMATIK</boldPrimary> merupakan singkatan bagi <boldAccent>Numerasi Aktif melalui Teknologi Maklumat dan Komunikasi</boldAccent> — aplikasi pendidikan matematik yang direka untuk mengatasi cabaran pembelajaran di era digital. Aplikasi ini lahir daripada semangat menghadirkan pembelajaran yang bukan sahaja informatif, tetapi juga <boldAccent>bermakna dan menyeronokkan</boldAccent>.",
-    "desc2": "Dilancarkan pada tahun <boldPrimary>2026</boldPrimary>, NUMATIK dibangunkan selaras dengan <boldAccent>Kurikulum Merdeka</boldAccent>. Aplikasi ini menggabungkan pendekatan <boldSecondary>Pembelajaran Mendalam</boldSecondary> supaya pelajar tidak sekadar menghafal formula, tetapi memahami konsep secara mendalam, kritis dan kontekstual.",
-    "desc3": "NUMATIK disediakan sebagai sahabat pembelajaran bagi murid sekolah rendah, menengah dan prauniversiti di seluruh dunia.",
+    "desc1": "<boldPrimary>NUMATIK</boldPrimary> ialah ruang pembelajaran matematik digital yang menukar rasa ingin tahu menjadi pengalaman belajar yang <boldAccent>bermakna, menyeronokkan dan mudah diterokai</boldAccent>.",
+    "desc2": "Pilih pengalaman yang sesuai dengan <boldPrimary>6 tema paparan</boldPrimary> dan <boldAccent>6 pilihan bahasa</boldAccent>. Buku Animasi Matematik menerangkan konsep langkah demi langkah, manakala pembelajaran <boldSecondary>3D interaktif</boldSecondary> mengajak anda melihat dan mencuba matematik dengan lebih dekat. Belajar bukan sekadar membaca formula — mari meneroka, bermain dan menemui jawapannya!",
+    "desc3": "Daripada bahan pembelajaran dan buku animasi hingga permainan pendidikan, NUMATIK menemani murid sekolah rendah, menengah dan prauniversiti belajar mengikut cara mereka — pada bila-bila masa melalui pelayar web atau aplikasi Android.",
     "versionLabel": "Versi Aplikasi",
     "versionText": "Numatik v2.6",
     "versionUpdateNote": "Kemas kini kandungan, ciri dan antara muka",
@@ -6894,6 +6894,10 @@
     "desktopLabel": "Versi Desktop",
     "desktopTitle": "Turut Tersedia dalam Pelayar! 🌐",
     "desktopDesc": "Buka <link>www.numatik.app</link> pada komputer riba atau PC untuk paparan lebih luas dan pengalaman pembelajaran yang lebih optimum.",
+    "androidLabel": "Aplikasi Android",
+    "androidTitle": "Belajar dengan seronok, terus dari telefon anda! 📱",
+    "androidDesc": "Bawa NUMATIK ke mana-mana dan teruskan pengembaraan pembelajaran pada peranti Android anda.",
+    "androidButton": "DAPATKAN DI GOOGLE PLAY",
     "copyright": "Edisi Ketujuhbelas · © 2026 NUMATIK. All rights reserved.",
     "backToMenu": "← Kembali ke Menu"
   },

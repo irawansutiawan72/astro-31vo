@@ -59,7 +59,7 @@ const BiografiPage = () => {
                 <p className="font-body text-sm text-white">Instagram : @irawansutiawan.one</p>
                 <p className="font-body text-sm text-white">Instagram : @numatik_official</p>
                 <p className="font-body text-sm text-white">Youtube : @numatik_official</p>
-                <p className="font-body text-sm text-white">Tiktok : Pojok_Matematika</p>
+                <p className="font-body text-sm text-white">Tiktok : @numatik_official</p>
               </div>
             </div>
             <div>

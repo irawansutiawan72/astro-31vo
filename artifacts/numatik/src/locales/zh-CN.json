@@ -6884,9 +6884,9 @@
   },
   "tentang": {
     "subtitle": "借助信息与通信技术培养主动数学素养",
-    "desc1": "<boldPrimary>NUMATIK</boldPrimary>是<boldAccent>借助信息与通信技术培养主动数学素养</boldAccent>的缩写，是一款专为弥合数字时代学习挑战而设计的数学教育应用。它秉持提供既有信息量、又有<boldAccent>意义且趣味</boldAccent>的学习体验这一理念而诞生。",
-    "desc2": "NUMATIK 于 <boldPrimary>2026</boldPrimary> 年首次发布，并完全按照<boldAccent>自主课程</boldAccent>开发。应用整合了<boldSecondary>深度学习</boldSecondary>方法，确保学生不仅记住公式，还能深刻、批判且联系实际地理解概念。",
-    "desc3": "NUMATIK 将成为世界各地小学、初中和高中学生的学习伙伴。",
+    "desc1": "<boldPrimary>NUMATIK</boldPrimary>是一个数字数学学习空间，让好奇心开启<boldAccent>有意义、有趣、自由探索</boldAccent>的学习体验。",
+    "desc2": "通过<boldPrimary>6种界面主题</boldPrimary>和<boldAccent>6种语言</boldAccent>，选择适合自己的学习方式。数学动画书将知识点分步讲解，<boldSecondary>互动式3D学习</boldSecondary>则让你观察、尝试数学概念。学习不只是阅读公式——一起探索、体验并找到答案吧！",
+    "desc3": "从学习资料、动画书到教育游戏，NUMATIK陪伴小学、初中和高中学生找到适合自己的学习节奏。无论使用浏览器还是Android应用，都可以随时继续学习。",
     "versionLabel": "应用版本",
     "versionText": "Numatik v2.6",
     "versionUpdateNote": "内容、功能和界面更新",
@@ -6894,6 +6894,10 @@
     "desktopLabel": "桌面版",
     "desktopTitle": "浏览器中也可使用！🌐",
     "desktopDesc": "在笔记本电脑或台式机上打开 <link>www.numatik.app</link>，即可获得更宽广的显示和更佳的学习体验。",
+    "androidLabel": "Android应用",
+    "androidTitle": "把有趣的学习装进口袋！📱",
+    "androidDesc": "随身携带NUMATIK，在Android设备上继续你的学习探索之旅。",
+    "androidButton": "前往Google Play下载",
     "copyright": "第17版 · © 2026 NUMATIK. All rights reserved.",
     "backToMenu": "← 返回菜单"
   },

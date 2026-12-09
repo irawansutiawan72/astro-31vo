@@ -6815,9 +6815,9 @@
   },
   "tentang": {
     "subtitle": "Active Numeracy with Information and Communication Technology",
-    "desc1": "<boldPrimary>NUMATIK</boldPrimary> stands for <boldAccent>Nu</boldAccent>meracy <boldAccent>A</boldAccent>ctively with <boldAccent>T</boldAccent>echnology of <boldAccent>I</boldAccent>nformation and <boldAccent>K</boldAccent>nowledge — a mathematics education application specifically designed to bridge learning challenges in the digital era. Born from a passion for delivering learning that is not only informative, but also <boldAccent>meaningful and enjoyable</boldAccent>.",
-    "desc2": "First launched in <boldPrimary>2026</boldPrimary>, Numatik was developed fully aligned with the <boldAccent>Merdeka Curriculum</boldAccent>. The app integrates a <boldSecondary>Deep Learning</boldSecondary> approach to ensure students don't merely memorize formulas, but understand concepts deeply, critically, and contextually.",
-    "desc3": "Numatik is designed to be a learning companion for elementary, junior high, and senior high school students around the world.",
+    "desc1": "<boldPrimary>NUMATIK</boldPrimary> stands for <boldAccent>Nu</boldAccent>meracy <boldAccent>A</boldAccent>ctively with <boldAccent>T</boldAccent>echnology of <boldAccent>I</boldAccent>nformation and <boldAccent>K</boldAccent>nowledge — a digital mathematics learning space that turns curiosity into an experience that is <boldAccent>meaningful, fun, and easy to explore</boldAccent>.",
+    "desc2": "Make learning your own with <boldPrimary>6 visual themes</boldPrimary> and <boldAccent>6 language options</boldAccent>. Animated Math Books explain ideas step by step, while <boldSecondary>interactive 3D learning</boldSecondary> lets you see and explore mathematics in a more hands-on way. Learning is more than reading formulas — it is time to explore, play, and discover!",
+    "desc3": "From learning materials and animated books to educational games, NUMATIK helps elementary, middle, and high school students learn in a way that suits them — anytime in a browser or through the Android app.",
     "versionLabel": "App Version",
     "versionText": "Numatik v2.6",
     "versionUpdateNote": "Content, feature, and interface updates",
@@ -6825,6 +6825,10 @@
     "desktopLabel": "Desktop Version",
     "desktopTitle": "Also Available in Browser! 🌐",
     "desktopDesc": "Open <link>www.numatik.app</link> on your laptop or PC for a wider display and a better learning experience.",
+    "androidLabel": "Android App",
+    "androidTitle": "Bring the fun of learning to your phone! 📱",
+    "androidDesc": "Take NUMATIK with you and continue your learning adventure on your Android device.",
+    "androidButton": "GET IT ON GOOGLE PLAY",
     "copyright": "Seventeenth Edition · © 2026 NUMATIK. All rights reserved.",
     "backToMenu": "← Back to Menu"
   },
