@@ -7,6 +7,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import { tkaPrediksiMatematika2026Questions } from "@/data/tka/prediksiMatematika2026";
 import type { TkaPredictionQuestion } from "@/data/tka/prediksiMatematika2026";
 import { tkaPrediksiMatematika2026Pembahasan } from "@/data/tka/prediksiMatematika2026Pembahasan";
+import TKAPredictionHeader from "./TKAPredictionHeader";
 
 type PredictionPageProps = {
   packageNumber?: number;
@@ -172,42 +173,7 @@ export const TKAPrediksiMatematikaPage = ({
       <Starfield />
       <PageNavigation />
       <main className="relative z-10 w-full max-w-3xl px-4 py-10">
-        <div className="mb-6 rounded-2xl border border-accent/30 bg-card/80 p-5 backdrop-blur">
-          <div className="text-center">
-            <img
-              src="/logo-numatik.png"
-              alt="NUMATIK"
-              className="mx-auto mb-2 h-12 w-12 object-contain drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]"
-            />
-            <p className="mb-1 text-xs font-body text-white/60">
-              PEMANTAPAN DAN PERSIAPAN
-            </p>
-            <h1 className="mb-1 font-display text-lg font-bold text-primary text-glow-cyan">
-              TES KEMAMPUAN AKADEMIK (TKA)
-            </h1>
-            <p className="mb-3 text-xs font-body text-white/60">
-              TAHUN PELAJARAN 2026/2027
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-2 text-left text-xs font-body">
-            <div className="rounded-lg bg-white/5 p-2">
-              <span className="text-white/40">Mata Pelajaran:</span>
-              <span className="ml-1 text-white">Matematika</span>
-            </div>
-            <div className="rounded-lg bg-white/5 p-2">
-              <span className="text-white/40">Kelas:</span>
-              <span className="ml-1 text-white">IX (Sembilan)</span>
-            </div>
-            <div className="rounded-lg bg-white/5 p-2">
-              <span className="text-white/40">Paket:</span>
-              <span className="ml-1 font-bold text-accent">PAKET {packageNumber}</span>
-            </div>
-            <div className="rounded-lg bg-white/5 p-2">
-              <span className="text-white/40">Waktu:</span>
-              <span className="ml-1 text-white">60 Menit</span>
-            </div>
-          </div>
-        </div>
+        <TKAPredictionHeader packageNumber={packageNumber} />
 
         <div className="mb-6 rounded-xl border border-blue-500/30 bg-blue-900/20 p-4">
           <p className="mb-2 text-xs font-bold font-body text-blue-300">PETUNJUK UMUM</p>
@@ -237,6 +203,27 @@ export const TKAPrediksiMatematikaPage = ({
                 key={question.number}
                 className="rounded-xl border border-border bg-card/70 p-5 backdrop-blur"
               >
+                {question.passage && (
+                  <div className="mb-5 rounded-xl border border-cyan-400/25 bg-cyan-950/20 p-4">
+                    <p className="mb-3 text-sm font-bold text-cyan-100">
+                      {question.passage.instruction}
+                    </p>
+                    <h2 className="mb-3 text-center text-base font-bold text-white">
+                      {question.passage.title}
+                    </h2>
+                    {question.passage.image && (
+                      <img
+                        src={question.passage.image}
+                        alt={question.passage.title}
+                        loading="lazy"
+                        className="mx-auto mb-3 max-h-[28rem] w-full rounded-lg border border-border bg-white p-2 object-contain"
+                      />
+                    )}
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-white/85">
+                      {question.passage.text}
+                    </p>
+                  </div>
+                )}
                 <div className="mb-3 flex gap-3">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/20 font-display text-sm font-bold text-accent">
                     {question.number}

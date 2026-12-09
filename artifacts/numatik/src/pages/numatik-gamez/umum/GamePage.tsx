@@ -358,11 +358,19 @@ const getQualityPixelRatio = (quality: QualitySetting) => (
 
 const GamePage = ({
   treasureQuestions,
+  backPath,
 }: {
   treasureQuestions?: QuizQuestion[];
   backPath?: string;
 } = {}) => {
   const navigate = useNavigate();
+  const returnToGameMenu = () => {
+    if (backPath) {
+      navigate(backPath);
+      return;
+    }
+    navigate(-1);
+  };
   const mountRef = useRef<HTMLDivElement>(null);
   const [locked, setLocked] = useState(false);
   const [selectedArena, setSelectedArena] = useState<ArenaId>("training");
@@ -5650,7 +5658,7 @@ const GamePage = ({
               <button
                 className="strike-arena-menu-button"
                 type="button"
-                onClick={() => navigate(-1)}
+                onClick={returnToGameMenu}
                 aria-label="Kembali ke halaman sebelumnya"
               >KEMBALI</button>
               <header className="strike-briefing-head">
@@ -5740,7 +5748,7 @@ const GamePage = ({
               {mobile && renderTouchControlSettings("pause")}
               <button className="strike-phase-button is-secondary" onClick={openArenaPicker}>PILIH LOKASI PERANG</button>
               <button className="strike-phase-button" onClick={() => resumeGameRef.current?.()}>LANJUT BERMAIN</button>
-              <button className="strike-phase-button is-secondary" onClick={() => navigate(-1)} aria-label="Kembali ke halaman sebelumnya">KEMBALI</button>
+              <button className="strike-phase-button is-secondary" onClick={returnToGameMenu} aria-label="Kembali ke halaman sebelumnya">KEMBALI</button>
             </section>
           </div>
         )}
@@ -5799,7 +5807,7 @@ const GamePage = ({
               </div>
               <button className="strike-phase-button" onClick={() => restartGameRef.current?.()}>MAIN LAGI</button>
               <button className="strike-phase-button is-secondary" onClick={openArenaPicker}>PILIH LOKASI PERANG</button>
-              <button className="strike-phase-button is-secondary" onClick={() => navigate(-1)} aria-label="Kembali ke halaman sebelumnya">KEMBALI</button>
+              <button className="strike-phase-button is-secondary" onClick={returnToGameMenu} aria-label="Kembali ke halaman sebelumnya">KEMBALI</button>
             </section>
           </div>
         )}

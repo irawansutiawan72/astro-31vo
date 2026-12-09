@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import {
@@ -94,11 +94,19 @@ const TKAPage = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
+  const [lastPackageId] = useState(() => {
+    const storedId = Number(sessionStorage.getItem("tka_last_package"));
+    return Number.isInteger(storedId) && storedId > 0 ? storedId : null;
+  });
   const [showModul, setShowModul] = useState(() =>
     sessionStorage.getItem("tka_showModul") === "true"
   );
-  const [showPaket, setShowPaket] = useState(false);
-  const [showTryOut, setShowTryOut] = useState(false);
+  const [showPaket, setShowPaket] = useState(
+    () => sessionStorage.getItem("tka_showPaket") === "true" || lastPackageId !== null,
+  );
+  const [showTryOut, setShowTryOut] = useState(
+    () => sessionStorage.getItem("tka_showTryOut") === "true",
+  );
 
   const handleTopicClick = (name: string) => {
     const path = routes[name];
@@ -116,7 +124,12 @@ const TKAPage = () => {
     playPopSound();
   };
 
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useLayoutEffect(() => {
+    if (lastPackageId === null) return;
+    document.getElementById(`tka-prediction-package-${lastPackageId}`)
+      ?.focus({ preventScroll: true });
+    sessionStorage.removeItem("tka_last_package");
+  }, [lastPackageId]);
 
   return (
     <div className="tka-menu-page relative min-h-screen flex flex-col items-center gradient-space overflow-x-hidden overflow-y-auto">
@@ -232,7 +245,14 @@ const TKAPage = () => {
         {/* ── Paket Latihan (toggle) ── */}
         <div className="mb-6 animate-slide-up" style={{ animationDelay: "0.10s" }}>
           <button
-            onClick={() => { playPopSound(); setShowPaket(v => !v); }}
+            onClick={() => {
+              setShowPaket((value) => {
+                const next = !value;
+                sessionStorage.setItem("tka_showPaket", String(next));
+                return next;
+              });
+              playPopSound();
+            }}
             className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
               ${showPaket
                 ? "bg-cyan-500/20 border-cyan-400/60 shadow-md shadow-cyan-500/10"
@@ -256,7 +276,12 @@ const TKAPage = () => {
               {packages.map((pkg, i) => (
                 <button
                   key={pkg.id}
-                  onClick={() => { playPopSound(); navigate(pkg.path); }}
+                  id={`tka-prediction-package-${pkg.id}`}
+                  onClick={() => {
+                    sessionStorage.setItem("tka_last_package", String(pkg.id));
+                    playPopSound();
+                    navigate(pkg.path);
+                  }}
                   className="group flex items-center gap-4 bg-white/5 backdrop-blur border border-white/10 rounded-xl px-4 py-3.5
                     hover:bg-cyan-500/8 hover:border-cyan-400/40 hover:shadow-md hover:shadow-cyan-500/5
                     transition-all duration-250 cursor-pointer text-left animate-slide-up"
@@ -287,7 +312,14 @@ const TKAPage = () => {
         {/* ── Try Out resmi (mode ujian, toggle) ── */}
         <div className="mb-6 animate-slide-up" style={{ animationDelay: "0.15s" }}>
           <button
-            onClick={() => { playPopSound(); setShowTryOut(v => !v); }}
+            onClick={() => {
+              setShowTryOut((value) => {
+                const next = !value;
+                sessionStorage.setItem("tka_showTryOut", String(next));
+                return next;
+              });
+              playPopSound();
+            }}
             className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
               ${showTryOut
                 ? "bg-emerald-500/20 border-emerald-400/60 shadow-md shadow-emerald-500/10"

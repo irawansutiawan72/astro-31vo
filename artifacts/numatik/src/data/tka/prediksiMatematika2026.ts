@@ -2,6 +2,12 @@ type QuestionBase = {
   number: number;
   prompt: string;
   explanation: string;
+  passage?: {
+    instruction: string;
+    title: string;
+    image?: string;
+    text: string;
+  };
   images?: string[];
   optionImages?: string[];
   table?: { headers: string[]; rows: string[][] };

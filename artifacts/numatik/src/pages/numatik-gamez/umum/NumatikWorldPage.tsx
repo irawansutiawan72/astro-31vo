@@ -825,6 +825,7 @@ const makeQuestion = (quizQuestion?: QuizQuestion): WorldQuestion => {
 
 const NumatikWorldPage = ({
   treasureQuestions,
+  backPath,
 }: {
   treasureQuestions?: QuizQuestion[];
   backPath?: string;
@@ -6061,7 +6062,17 @@ const NumatikWorldPage = ({
               <div className="world-start-top">
                 <button
                   className="world-start-back"
-                  onClick={() => avatarPickerOpen ? navigate(-1) : setAvatarPickerOpen(true)}
+                  onClick={() => {
+                    if (!avatarPickerOpen) {
+                      setAvatarPickerOpen(true);
+                      return;
+                    }
+                    if (backPath) {
+                      navigate(backPath);
+                      return;
+                    }
+                    navigate(-1);
+                  }}
                   aria-label={avatarPickerOpen ? "Kembali ke halaman sebelumnya" : "Kembali ke pemilihan avatar"}
                 >
                   <ArrowLeft size={15} /> {avatarPickerOpen ? "KEMBALI" : "PILIH AVATAR"}
