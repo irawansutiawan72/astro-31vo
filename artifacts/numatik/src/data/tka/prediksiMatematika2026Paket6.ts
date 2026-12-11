@@ -1,435 +1,414 @@
 import type { TkaPredictionQuestion } from "./prediksiMatematika2026";
 
-const image = (name: string) => `/tka-prediksi-paket-6/${name}.png`;
+const image = (number: number) =>
+  [`/tka-prediksi-paket-6/q${String(number).padStart(2, "0")}-01.png`];
 
 export const tkaPrediksiMatematika2026Paket6: TkaPredictionQuestion[] = [
   {
     kind: "multiple",
     number: 1,
     prompt:
-      "Bu Rina mengadakan ulangan harian Matematika dengan sistem poin berikut. Siswa dinyatakan tuntas jika memperoleh minimal 60 poin. Ulangan terdiri atas 20 soal. Kombinasi jawaban yang membuat Dimas tuntas adalah .... Pilihlah semua pernyataan yang benar!",
-    table: {
-      headers: ["Jawaban", "Poin"],
-      rows: [
-        ["Benar", "+5"],
-        ["Salah", "−2"],
-        ["Tidak dijawab", "0"],
-        ["Streak (setiap 4 soal benar berturut-turut)", "+4"],
-      ],
-    },
+      "Dimas berenang setiap 4 hari sekali dan berlatih bulu tangkis setiap 6 hari sekali. Ia melakukan kedua kegiatan pada hari yang sama untuk kedua kalinya pada tanggal 15 Maret 2027. Pilih semua jawaban yang benar.",
     options: [
-      "13 benar dan 3 salah, tanpa streak.",
-      "12 benar dan 4 salah, dengan 2 streak.",
-      "12 benar, sisanya tidak dijawab, tanpa streak.",
-      "11 benar, sisanya tidak dijawab, dengan 2 streak.",
+      "Kedua kegiatan dilakukan bersamaan setiap 12 hari sekali.",
+      "Kedua kegiatan dilakukan bersamaan pertama kali pada 3 Maret 2027.",
+      "Selama Maret 2027, Dimas berenang 7 kali.",
+      "Selama April 2027, Dimas berlatih bulu tangkis 5 kali.",
     ],
-    answers: [1, 2, 3],
+    answers: [0, 1, 3],
     explanation:
-      "Poin tiap kombinasi berturut-turut 59, 60, 60, dan 63. Jadi kombinasi 2, 3, dan 4 mencapai minimal 60 poin.",
+      "KPK 4 dan 6 adalah 12. Jika pertemuan kedua 15 Maret, pertemuan pertama 3 Maret. Jadwal renang pada Maret berjumlah 8 kali, sedangkan jadwal bulu tangkis pada April berjumlah 5 kali.",
   },
   {
     kind: "true-false",
     number: 2,
     prompt:
-      "Perhatikan resep brownies kukus berikut. Ibu akan membuat 4 loyang brownies. Saat ini Ibu memiliki 1/4 kg tepung terigu dan 3/4 kg gula pasir. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    images: [image("q02-recipe")],
-    table: {
-      headers: ["Bahan untuk 1 loyang", "Jumlah"],
-      rows: [
-        ["Vanili", "1/3 sdt"],
-        ["Tepung terigu", "125 gram"],
-        ["Gula pasir", "150 gram"],
-        ["Telur", "3 butir"],
-        ["Mentega cair", "2 sdm"],
-      ],
-    },
+      "Lampu merah berkedip setiap 30 detik, lampu hijau setiap 45 detik, dan lampu biru setiap 60 detik. Ketiganya berkedip bersamaan untuk pertama kali pukul 08.15 WIB. Tentukan Benar atau Salah.",
     statements: [
-      "Ibu memerlukan vanili sebanyak 1 1/3 sdt.",
-      "Ibu perlu membeli tepung terigu minimal 1/4 kg.",
-      "Setelah membuat brownies, sisa gula pasir Ibu 1/4 kg.",
+      "Ketiga lampu berkedip bersamaan setiap 3 menit.",
+      "Ketiga lampu berkedip bersamaan untuk ke-11 kalinya pukul 08.45 WIB.",
+      "Dari pukul 08.15 sampai 08.30 WIB (termasuk keduanya), lampu hijau berkedip 20 kali.",
     ],
     answers: [true, true, false],
     explanation:
-      "Empat resep memerlukan 1 1/3 sdt vanili, 500 g tepung, dan 600 g gula. Tepung yang tersedia 250 g sehingga perlu membeli 250 g. Gula tersisa 750 − 600 = 150 g, bukan 250 g.",
-  },
-  {
-    kind: "multiple",
-    number: 3,
-    prompt:
-      "Diketahui tiga bilangan: 168, 420, dan 588. Manakah perkalian faktor prima berikut yang merupakan faktor persekutuan ketiga bilangan tersebut? Jawaban benar lebih dari satu.",
-    options: ["2 × 7", "2² × 3", "2³ × 3", "2² × 3 × 7"],
-    answers: [0, 1, 3],
-    explanation:
-      "Faktorisasi: 168 = 2³ × 3 × 7, 420 = 2² × 3 × 5 × 7, dan 588 = 2² × 3 × 7². FPB-nya 2² × 3 × 7, sehingga pilihan 1, 2, dan 4 adalah faktor persekutuan.",
-  },
-  {
-    kind: "multiple",
-    number: 4,
-    prompt:
-      "Perhatikan peta skematik berikut. Jarak sebenarnya Sukamaju ke Cibening adalah 27 km. Pilihlah semua pernyataan yang benar!",
-    images: [image("q04-map")],
-    options: [
-      "Skala peta tersebut 1 : 300.000.",
-      "Jarak sebenarnya Mekarsari ke Pasirwangi adalah 24 km.",
-      "Jika jarak sebenarnya Wanasari ke Karangjati 18 km, jaraknya pada peta 6 cm.",
-      "Selisih jarak sebenarnya Sukamaju–Cibening dan Mekarsari–Pasirwangi adalah 6 km.",
-    ],
-    answers: [0, 1, 2],
-    explanation:
-      "9 cm pada peta mewakili 27 km, jadi 1 cm mewakili 3 km dan skalanya 1 : 300.000. Jarak peta Mekarsari–Pasirwangi 8 cm mewakili 24 km; 18 km setara 6 cm. Selisih 27 km dan 24 km adalah 3 km.",
+      "KPK 30, 45, dan 60 detik adalah 180 detik. Kejadian pertama pukul 08.15 dihitung sebagai kali pertama, sehingga kali ke-11 terjadi 30 menit kemudian. Lampu hijau berkedip 21 kali dalam interval 15 menit jika kedua ujung dihitung.",
   },
   {
     kind: "single",
-    number: 5,
+    number: 3,
     prompt:
-      "Pak Dadan membutuhkan 45 ton pakan untuk 1.800 ekor ayam. Jika sekarang ada tambahan 600 ekor ayam, untuk jangka waktu yang sama banyak pakan yang dibutuhkan adalah ....",
-    images: [image("q05-feed")],
-    options: ["55 ton", "60 ton", "70 ton", "75 ton"],
+      "Ibu Sari memiliki 24 buku dan 36 pulpen. Semuanya dibagikan ke dalam paket sebanyak mungkin dengan isi setiap paket sama. Isi setiap paket adalah …",
+    options: [
+      "2 buku dan 2 pulpen",
+      "2 buku dan 3 pulpen",
+      "3 buku dan 4 pulpen",
+      "4 buku dan 6 pulpen",
+    ],
     answer: 1,
     explanation:
-      "Jumlah ayam menjadi 1.800 + 600 = 2.400 ekor. Pakan per ekor tetap, sehingga kebutuhan pakan = 45 × (2.400/1.800) = 60 ton.",
+      "Paket terbanyak adalah FPB(24,36)=12. Setiap paket berisi 24÷12=2 buku dan 36÷12=3 pulpen.",
+  },
+  {
+    kind: "single",
+    number: 4,
+    prompt:
+      "Dalam lomba matematika ada 40 soal. Jawaban benar bernilai 4, salah bernilai −1, dan tidak dijawab bernilai 0. Nadia menjawab benar 31 soal dan salah 6 soal. Skor Nadia adalah …",
+    options: ["112", "115", "118", "124"],
+    answer: 2,
+    explanation:
+      "Nilai jawaban benar 31×4=124, sedangkan jawaban salah mengurangi 6 poin. Skor Nadia adalah 124−6=118.",
+  },
+  {
+    kind: "multiple",
+    number: 5,
+    prompt:
+      "Toko Mekar membeli jaket seharga Rp160.000,00 dan memasang label harga Rp250.000,00. Pilih semua jawaban yang benar.",
+    options: [
+      "Dengan diskon 20%, harga jual jaket Rp200.000,00.",
+      "Dengan diskon 20%, toko untung 25%.",
+      "Dengan diskon 30%, toko mengalami kerugian.",
+      "Penjualan 10 jaket berdiskon 20% menghasilkan Rp2.000.000,00.",
+    ],
+    answers: [0, 1, 3],
+    explanation:
+      "Harga setelah diskon 20% ialah Rp200.000,00, sehingga untung Rp40.000,00 atau 25% dari modal. Diskon 30% memberi harga Rp175.000,00, masih di atas modal. Sepuluh jaket menghasilkan Rp2.000.000,00.",
   },
   {
     kind: "multiple",
     number: 6,
     prompt:
-      "Lima pengendara A, B, C, D, dan E menempuh jarak yang sama dengan kecepatan berbeda seperti pada grafik. Pilihlah semua pernyataan yang benar!",
-    images: [image("q06-speeds")],
+      "Aula memiliki 20 baris kursi. Baris pertama berisi 14 kursi dan setiap baris berikutnya bertambah 3 kursi. Harga tiket Rp50.000,00 per orang. Pilih semua jawaban yang benar.",
     options: [
-      "Jarak yang ditempuh adalah 120 km.",
-      "Waktu tempuh A lebih lama daripada waktu tempuh E.",
-      "Selisih waktu tempuh B dan E adalah 3 jam.",
-      "Perbandingan kecepatan rata-rata A dan D adalah 5 : 2.",
-    ],
-    answers: [0, 2, 3],
-    explanation:
-      "Setiap titik menunjukkan jarak yang sama: misalnya A menempuh 2 jam dengan 60 km/jam, yaitu 120 km. A lebih cepat daripada E sehingga waktunya lebih singkat. Waktu B dan E berselisih 6 − 3 = 3 jam, dan rasio kecepatan A:D = 60:24 = 5:2.",
-  },
-  {
-    kind: "single",
-    number: 7,
-    prompt:
-      "Perhatikan Ibu Guru yang sedang mengajar dan empat langkah penyelesaian siswa berikut. Langkah penyelesaian siswa manakah yang benar?",
-    images: [
-      image("q07-teacher"),
-      image("q07-student-1"),
-      image("q07-student-2"),
-      image("q07-student-3"),
-      image("q07-student-4"),
-    ],
-    options: [
-      "Siswa 1 dan 2",
-      "Siswa 1 dan 4",
-      "Siswa 2 dan 3",
-      "Siswa 3 dan 4",
-    ],
-    answer: 1,
-    explanation:
-      "Pembilang 3⁵ + 3⁵ + 3⁵ = 3 × 3⁵ = 3⁶. Penyebut 3⁰ × 3¹ × 3² = 3³. Nilai pecahan = 3⁶/3³ = 3³ = 27. Langkah siswa 1 dan 4 benar.",
-  },
-  {
-    kind: "single",
-    number: 8,
-    prompt:
-      "Sinta membaca buku setebal 196 halaman. Jumlah tiga nomor halaman ganjil berurutan yang terakhir dibacanya adalah 171. Nomor halaman ganjil terbesar di antara ketiganya adalah ....",
-    options: ["55", "57", "59", "61"],
-    answer: 2,
-    explanation:
-      "Misalkan nomor ganjil terbesar x. Dua nomor sebelumnya adalah x − 2 dan x − 4. Maka 3x − 6 = 171, sehingga x = 59.",
-  },
-  {
-    kind: "multiple",
-    number: 9,
-    prompt:
-      "Tarif parkir sepeda motor adalah x rupiah per jam dan tarif mobil y rupiah per jam. Pengelola pertama membayar Rp11.000,00 untuk 3 jam motor dan 1 jam mobil. Pengelola lain membayar Rp12.000,00 untuk 1 jam motor dan 2 jam mobil. Pilihlah semua pernyataan yang benar!",
-    options: [
-      "Model SPLDV-nya adalah 3x + y = 11.000 dan x + 2y = 12.000.",
-      "Tarif motor Rp5.000,00 dan tarif mobil Rp2.000,00 per jam.",
-      "Selisih tarif parkir mobil dan motor per jam adalah Rp3.000,00.",
-      "Biaya parkir 2 jam motor dan 2 jam mobil adalah Rp14.000,00.",
-    ],
-    answers: [0, 2, 3],
-    explanation:
-      "Model persamaannya sesuai informasi. Dari sistem diperoleh x = Rp2.000 dan y = Rp5.000. Selisih tarif Rp3.000, dan biaya dua jam masing-masing = 2(2.000) + 2(5.000) = Rp14.000.",
-  },
-  {
-    kind: "multiple",
-    number: 10,
-    prompt:
-      "Perhatikan gambar persegi panjang ABCD. EFGD juga persegi panjang. Diketahui AB = (5x + 4) cm, BC = (3x + 2) cm, AE = (2x + 3) cm, dan GC = (3x + 3) cm. Pilihlah semua pernyataan yang benar!",
-    images: [image("q10-rectangle")],
-    options: [
-      "Luas ABCD adalah (15x² + 22x + 8) cm².",
-      "Luas EFGD adalah (2x² − x − 1) cm².",
-      "Luas daerah yang diarsir adalah (13x² + 21x + 9) cm².",
-      "Keliling ABCD adalah (16x + 12) cm.",
+      "Baris ke-10 berisi 41 kursi.",
+      "Kapasitas aula adalah 850 kursi.",
+      "Jika 40% kursi terjual, pendapatannya Rp18.000.000,00.",
+      "Rombongan 30 siswa dapat duduk sebaris di baris ke-7 yang masih kosong.",
     ],
     answers: [0, 1, 3],
     explanation:
-      "Luas ABCD = (5x + 4)(3x + 2) = 15x² + 22x + 8. Ukuran EFGD adalah (2x + 1) dan (x − 1), sehingga luasnya 2x² − x − 1. Luas daerah diarsir adalah selisih, 13x² + 23x + 9, bukan 13x² + 21x + 9. Keliling ABCD = 2[(5x + 4) + (3x + 2)] = 16x + 12.",
+      "Baris ke-10 berisi 14+9×3=41 kursi. Jumlah 20 baris adalah 20/2×(14+71)=850 kursi. Sebanyak 40% adalah 340 tiket atau Rp17.000.000,00. Baris ke-7 memiliki 32 kursi.",
+  },
+  {
+    kind: "true-false",
+    number: 7,
+    prompt:
+      "Mula-mula terdapat 20 bakteri. Banyaknya menjadi dua kali lipat setiap 15 menit. Tentukan Benar atau Salah.",
+    statements: [
+      "Setelah 1 jam terdapat 320 bakteri.",
+      "Banyak bakteri menjadi 2.560 tepat setelah 105 menit.",
+      "Jika tepat setelah 90 menit 25% bakteri mati, sisanya lebih dari 1.000.",
+    ],
+    answers: [true, true, false],
+    explanation:
+      "Dalam 60 menit terjadi 4 kali pelipatan, jadi ada 20×2⁴=320 bakteri. Dalam 105 menit terjadi 7 pelipatan, menghasilkan 2.560. Dalam 90 menit ada 1.280 bakteri; setelah 25% mati tersisa 960.",
+  },
+  {
+    kind: "multiple",
+    number: 8,
+    prompt:
+      "Sₙ adalah jumlah n suku pertama deret aritmetika dengan S₆=90 dan S₁₀=230. Pilih semua jawaban yang benar.",
+    options: [
+      "Beda barisan tersebut adalah 4.",
+      "Rumus suku ke-n adalah Uₙ=4n+1.",
+      "Suku ke-10 adalah 45.",
+      "Rumus jumlah n suku pertama adalah 2n²+3n.",
+    ],
+    answers: [0, 1, 3],
+    explanation:
+      "Dari S₆ dan S₁₀ diperoleh suku pertama 5 dan beda 4. Maka Uₙ=5+(n−1)4=4n+1, U₁₀=41, dan Sₙ=n(2n+3)=2n²+3n.",
+  },
+  {
+    kind: "true-false",
+    number: 9,
+    prompt:
+      "Seorang tukang menyusun tangga dari balok seperti pada gambar. Tinggi satu balok 20 cm dan harganya Rp40.000,00. Tentukan Benar atau Salah.",
+    statements: [
+      "Tangga dengan 10 anak tangga memerlukan 55 balok.",
+      "Tinggi tangga yang tersusun dari 36 balok adalah 1,8 meter.",
+      "Biaya balok untuk 10 anak tangga adalah Rp2.200.000,00.",
+    ],
+    answers: [true, false, true],
+    explanation:
+      "Tangga 10 tingkat memakai 1+2+…+10=55 balok. Sebanyak 36 balok membentuk 8 tingkat karena 1+…+8=36, sehingga tingginya 8×20=160 cm. Biaya 55 balok adalah Rp2.200.000,00.",
+    images: image(9),
   },
   {
     kind: "single",
+    number: 10,
+    prompt:
+      "Pada gambar, ∠KOL=(3x−15)° dan ∠MON=(x+45)°. Nilai x adalah …",
+    options: ["20", "30", "35", "45"],
+    answer: 1,
+    explanation:
+      "∠KOL dan ∠MON adalah sudut bertolak belakang, jadi 3x−15=x+45. Maka 2x=60 dan x=30.",
+    images: image(10),
+  },
+  {
+    kind: "multiple",
     number: 11,
     prompt:
-      "Perhatikan diagram panah fungsi f(x) = ax + b berikut. Nilai m + n adalah ....",
-    images: [image("q11-function")],
-    options: ["−16", "−2", "2", "16"],
-    answer: 2,
+      "Pada gambar, garis AF sejajar dengan garis BE. Pilih semua jawaban yang benar.",
+    options: [
+      "Nilai x adalah 20.",
+      "Nilai y adalah 65.",
+      "∠ECD+∠AHG=130°.",
+      "Pelurus ∠AHC besarnya 115°.",
+    ],
+    answers: [0, 1, 2],
     explanation:
-      "Dari f(1) = 5 dan f(4) = 14, gradien a = (14 − 5)/(4 − 1) = 3 dan b = 2. Maka m = f(−3) = −7 dan 3n + 2 = 29 memberi n = 9. Jadi m + n = 2.",
+      "Sudut berpelurus di H memberi 115°+(3x+5)°=180°, sehingga x=20. Sudut sehadap memberi y=65°. ∠ECD dan ∠AHG masing-masing 65°, jadi jumlahnya 130°. ∠AHC=115°, maka pelurusnya 65°, bukan 115°.",
+    images: image(11),
   },
   {
     kind: "true-false",
     number: 12,
     prompt:
-      "Perhatikan gambar garis k, g, dan h. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    images: [image("q12-lines")],
+      "Rani berada di puncak gedung setinggi 24 m. Mobil A dan B diparkir pada satu garis lurus di sisi gedung yang sama. Jarak Rani ke mobil A 40 m dan ke mobil B 26 m. Tentukan Benar atau Salah.",
     statements: [
-      "Gradien garis k = −1.",
-      "Gradien garis g = 1.",
-      "Gradien garis h = 1.",
-      "Karena g tegak lurus h, gradien garis g sama dengan gradien garis h.",
-    ],
-    answers: [true, false, true, false],
-    explanation:
-      "Garis k melalui (−2, 0) dan (0, −2), sehingga gradiennya −1. Garis g memiliki gradien −1 dan garis h memiliki gradien 1. Garis yang tegak lurus memiliki gradien yang saling berlawanan kebalikan, bukan sama.",
-  },
-  {
-    kind: "single",
-    number: 13,
-    prompt:
-      "Seorang pedagang membeli 40 tas dengan harga Rp60.000,00 per tas. Sebanyak 30 tas terjual Rp80.000,00 per tas. Sisanya dijual dengan diskon 25% dari harga Rp80.000,00. Jika semua tas terjual, persentase keuntungan pedagang adalah ....",
-    options: ["20%", "25%", "30%", "35%"],
-    answer: 1,
-    explanation:
-      "Modal = 40 × Rp60.000 = Rp2.400.000. Hasil penjualan = 30 × Rp80.000 + 10 × Rp60.000 = Rp3.000.000. Untung Rp600.000, yaitu 600.000/2.400.000 × 100% = 25%.",
-  },
-  {
-    kind: "true-false",
-    number: 14,
-    prompt:
-      "Jalan Melati sejajar dengan Jalan Kenanga. Perbandingan besar sudut P dan sudut Q adalah 5 : 4. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    images: [image("q14-street")],
-    statements: [
-      "Besar sudut Q adalah 80°.",
-      "Besar sudut S adalah 80°.",
-      "Besar sudut T sama dengan besar sudut Q.",
-    ],
-    answers: [true, false, true],
-    explanation:
-      "P dan Q membentuk sudut lurus, sehingga P + Q = 180°. Rasio 5:4 memberi P = 100° dan Q = 80°. Sudut S bertolak belakang dengan P sehingga 100°, sedangkan T sama dengan Q yaitu 80°.",
-  },
-  {
-    kind: "multiple",
-    number: 15,
-    prompt:
-      "Segitiga KLM kongruen dengan segitiga PQR (K↔P, L↔Q, M↔R). Pilihlah semua pernyataan yang benar!",
-    images: [image("q15-congruent-triangles")],
-    options: [
-      "Besar ∠KML = 40°.",
-      "Besar ∠QPR = 32°.",
-      "Panjang PQ + LM = 22 cm.",
-      "Panjang PR + KL = 28 cm.",
-    ],
-    answers: [0, 1, 2],
-    explanation:
-      "Karena kongruen, ∠KML bersesuaian dengan sudut R = 40°. Pada segitiga PQR, sudut P = 180° − 108° − 40° = 32°. PQ = KL = 12 cm dan LM = 10 cm, jadi jumlahnya 22 cm. PR = 18 cm, sehingga PR + KL = 30 cm.",
-  },
-  {
-    kind: "true-false",
-    number: 16,
-    prompt:
-      "Berikut penerapan konsep kesebangunan dalam kehidupan sehari-hari. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    statements: [
-      "Foto berukuran 3 cm × 4 cm dan 6 cm × 8 cm sebangun karena perbandingan sisi yang bersesuaian sama.",
-      "Dua ubin persegi dengan ukuran sisi berbeda pasti sebangun.",
-      "Dua layar berbentuk persegi panjang dengan ukuran berbeda pasti sebangun karena semua sudutnya 90°.",
+      "Jarak kaki gedung ke mobil B adalah 10 m.",
+      "Jarak kaki gedung ke mobil A adalah 32 m.",
+      "Jarak antara kedua mobil adalah 24 m.",
     ],
     answers: [true, true, false],
     explanation:
-      "Rasio sisi foto sama-sama 3:4. Semua persegi sebangun karena sudut bersesuaian sama dan rasio sisi 1:1. Persegi panjang memang memiliki sudut 90°, tetapi rasio panjang dan lebarnya belum tentu sama.",
+      "Jarak mendatar ke B adalah √(26²−24²)=10 m dan ke A adalah √(40²−24²)=32 m. Jarak kedua mobil 32−10=22 m.",
+    images: image(12),
+  },
+  {
+    kind: "multiple",
+    number: 13,
+    prompt:
+      "Pada bangun ABDC, sudut BAC dan sudut BCD siku-siku. Pilih semua jawaban yang benar.",
+    options: [
+      "Panjang BC adalah 10 cm.",
+      "Panjang CD adalah 24 cm.",
+      "Keliling ABDC adalah 64 cm.",
+      "Luas ABDC adalah 150 cm².",
+    ],
+    answers: [0, 1, 2],
+    explanation:
+      "Pada segitiga ABC, BC=√(8²+6²)=10 cm. Pada segitiga BCD, CD=√(26²−10²)=24 cm. Kelilingnya 8+26+24+6=64 cm. Luas gabungan 24+120=144 cm².",
+    images: image(13),
   },
   {
     kind: "single",
-    number: 17,
+    number: 14,
     prompt:
-      "Segitiga ABC dengan A(−3, 4), B(2, 1), dan C(−1, 6) dicerminkan terhadap sumbu X. Koordinat bayangannya adalah ....",
-    options: [
-      "A′(3, 4), B′(−2, 1), C′(1, 6)",
-      "A′(4, −3), B′(1, 2), C′(6, −1)",
-      "A′(−3, −4), B′(2, −1), C′(−1, −6)",
-      "A′(3, −4), B′(−2, −1), C′(1, −6)",
-    ],
+      "Segitiga ABC siku-siku di B dengan AB=12 cm, AC=(x+4) cm, dan BC=(x−4) cm. Keliling segitiga ABC adalah …",
+    options: ["24 cm", "30 cm", "36 cm", "40 cm"],
+    answer: 1,
+    explanation:
+      "Gunakan 12²+(x−4)²=(x+4)², sehingga x=9. Sisi-sisinya 12 cm, 5 cm, dan 13 cm; kelilingnya 30 cm.",
+  },
+  {
+    kind: "single",
+    number: 15,
+    prompt:
+      "Pada gambar, segitiga PQR siku-siku di P dan PS tegak lurus QR. Jika QS=18 cm dan SR=32 cm, selisih panjang PR dan PQ adalah …",
+    options: ["6 cm", "8 cm", "10 cm", "14 cm"],
     answer: 2,
     explanation:
-      "Pencerminan terhadap sumbu X mengubah (x, y) menjadi (x, −y). Maka A′(−3, −4), B′(2, −1), dan C′(−1, −6), yaitu pilihan C.",
+      "QR=18+32=50 cm. Teorema tinggi pada segitiga siku-siku memberi PQ²=QS×QR=900 dan PR²=SR×QR=1.600. Jadi PQ=30 cm, PR=40 cm, dan selisihnya 10 cm.",
+    images: image(15),
+  },
+  {
+    kind: "single",
+    number: 16,
+    prompt:
+      "Sebuah foto ditempel pada karton 30 cm × 40 cm. Sisa karton di kiri, kanan, dan atas foto selebar 3 cm. Jika foto dan karton sebangun, luas karton yang tidak tertutup foto adalah …",
+    options: ["336 cm²", "432 cm²", "468 cm²", "768 cm²"],
+    answer: 1,
+    explanation:
+      "Lebar foto 30−3−3=24 cm. Karena sebangun dengan karton 30×40, tinggi foto 32 cm. Luas yang tidak tertutup =30×40−24×32=432 cm².",
+    images: image(16),
+  },
+  {
+    kind: "multiple",
+    number: 17,
+    prompt:
+      "Lukisan PQRS ditempel pada karton ABCD berukuran 60 cm × 90 cm. Lukisan dan karton sebangun, dengan sisa karton di kiri, kanan, dan atas 5 cm. Pilih semua jawaban yang benar.",
+    options: [
+      "Panjang SR adalah 50 cm.",
+      "Nilai x adalah 10 cm.",
+      "Luas lukisan 3.750 cm².",
+      "Luas persegi panjang selebar karton di bawah lukisan adalah 500 cm².",
+    ],
+    answers: [0, 1, 2],
+    explanation:
+      "Lebar lukisan SR=60−5−5=50 cm. Perbandingan lukisan sama dengan 60:90=2:3, sehingga tingginya 75 cm. Maka x=90−5−75=10 cm dan luasnya 50×75=3.750 cm². Area di bawahnya 60×10=600 cm².",
+    images: image(17),
   },
   {
     kind: "single",
     number: 18,
     prompt:
-      "Pola pada selembar kain tersusun dari sebuah persegi bersisi 12 cm dan empat segitiga siku-siku yang kongruen. Sisi siku-siku terpendek tiap segitiga 5 cm. Keliling pola kain tersebut adalah ....",
-    images: [image("q18-fabric")],
-    options: ["72 cm", "68 cm", "100 cm", "120 cm"],
-    answer: 0,
+      "Titik A(a,3) didilatasi dengan pusat (1,1) dan faktor skala 2, lalu dicerminkan terhadap garis x=4 sehingga bayangannya A″(3,b). Nilai a+b adalah …",
+    options: ["6", "7", "8", "9"],
+    answer: 2,
     explanation:
-      "Setiap segitiga memiliki sisi siku-siku 5 cm dan 12 cm, sehingga sisi miringnya √(5² + 12²) = 13 cm. Sisi yang tampak pada keliling dari tiap segitiga adalah 5 cm dan 13 cm. Keliling = 4(5 + 13) = 72 cm.",
+      "Hasil dilatasi adalah (2a−1,5). Pencerminan terhadap x=4 mengubah absis menjadi 8−(2a−1)=9−2a. Samakan dengan absis bayangan 3, maka a=3 dan b=5; a+b=8.",
   },
   {
-    kind: "single",
+    kind: "true-false",
     number: 19,
     prompt:
-      "Tiga potong kertas disusun menjadi layang-layang. ABGH dan BCDE adalah jajargenjang yang kongruen, sedangkan BEFG berbentuk layang-layang. Diketahui EG = 24 cm, BE = BG = 15 cm, EF = FG = 20 cm, dan DE = GH = 22 cm. Luas seluruh bagian layang-layang adalah ....",
-    images: [image("q19-kite")],
-    options: ["600 cm²", "636 cm²", "672 cm²", "696 cm²"],
-    answer: 3,
+      "Perhatikan segitiga PQR pada bidang koordinat dengan P(1,1), Q(4,1), dan R(4,3). Tentukan Benar atau Salah.",
+    statements: [
+      "Translasi (−5,2) membawa P ke (−4,3).",
+      "Pencerminan R terhadap sumbu-X menghasilkan (4,−3).",
+      "Rotasi Q sejauh 90° berlawanan arah jarum jam berpusat di O menghasilkan (1,−4).",
+    ],
+    answers: [true, true, false],
     explanation:
-      "Setengah diagonal EG = 12 cm. Tinggi segitiga atas = √(15² − 12²) = 9 cm dan tinggi segitiga bawah = √(20² − 12²) = 16 cm. Luas layang-layang BEFG = ½ × 24 × (9 + 16) = 300 cm². Luas tiap jajargenjang = 22 × 9 = 198 cm², jadi luas total = 300 + 2(198) = 696 cm².",
+      "P+(−5,2)=(−4,3). Refleksi sumbu-X mengubah (4,3) menjadi (4,−3). Rotasi 90° berlawanan arah jarum jam mengubah (x,y) menjadi (−y,x), sehingga Q menjadi (−1,4).",
+    images: image(19),
   },
   {
     kind: "single",
     number: 20,
     prompt:
-      "Di halaman sekolah terdapat dua tiang tegak setinggi 10 m dan 15 m yang berjarak 20 m. Tali ditarik dari puncak tiap tiang ke pangkal tiang lainnya. Jika luas seluruh area bermain adalah 130 m², luas taman mini yang diarsir adalah ....",
-    images: [image("q20-poles")],
-    options: ["40 m²", "50 m²", "60 m²", "80 m²"],
-    answer: 2,
+      "Pak Budi lebih tua 4 tahun daripada Bu Wati. Tiga tahun lalu jumlah umur mereka 70 tahun. Umur Bu Wati 6 tahun yang akan datang adalah …",
+    options: ["39 tahun", "42 tahun", "46 tahun", "49 tahun"],
+    answer: 1,
     explanation:
-      "Titik perpotongan tali berada 6 m di atas tanah: dengan kesebangunan atau persamaan garis, tinggi itu = (10 × 15)/(10 + 15) = 6 m. Taman mini berbentuk segitiga dengan alas 20 m dan tinggi 6 m. Luasnya = ½ × 20 × 6 = 60 m².",
+      "Jumlah umur mereka sekarang 70+6=76 tahun. Jika umur Bu Wati w, umur Pak Budi w+4, maka 2w+4=76 dan w=36. Enam tahun lagi Bu Wati berumur 42 tahun.",
   },
   {
     kind: "single",
     number: 21,
     prompt:
-      "Perhatikan desain pola batik berikut. Jari-jari lingkaran besar 28 cm dan diameter tiap lingkaran kecil 28 cm. Dengan π = 22/7, luas daerah berwarna biru di luar kedua lingkaran kecil adalah ....",
-    images: [image("q21-pattern")],
-    options: ["616 cm²", "1.232 cm²", "1.848 cm²", "2.464 cm²"],
-    answer: 1,
+      "Harga 2 buku dan 3 pensil Rp19.000,00. Harga 4 buku dan 1 pensil Rp23.000,00. Harga 5 buku dan 4 pensil adalah …",
+    options: ["Rp32.000,00", "Rp35.000,00", "Rp37.000,00", "Rp40.000,00"],
+    answer: 2,
     explanation:
-      "Luas lingkaran besar = π × 28² = 784π. Jari-jari tiap lingkaran kecil 14 cm, sehingga jumlah luas keduanya = 2 × π × 14² = 392π. Luas biru = 392π = 392 × 22/7 = 1.232 cm².",
+      "Misalkan harga buku b dan pensil p dalam ribuan rupiah. Dari 2b+3p=19 dan 4b+p=23 didapat b=5 dan p=3. Jadi 5b+4p=37 ribu rupiah.",
   },
   {
-    kind: "single",
+    kind: "true-false",
     number: 22,
     prompt:
-      "Kolam renang memiliki kedalaman paling dangkal (D1) 1 m dan paling dalam (D2) 3 m. Panjang kolam (L) 25 m dan lebarnya (W) 12 m. Dasar kolam melandai rata. Banyak air untuk mengisi kolam hingga penuh adalah ....",
-    images: [image("q22-pool")],
-    options: [
-      "300.000 liter",
-      "360.000 liter",
-      "480.000 liter",
-      "600.000 liter",
+      "Pada grafik, garis g tegak lurus dengan garis ℓ. Tentukan Benar atau Salah.",
+    statements: [
+      "Persamaan garis ℓ adalah 4x+3y=24.",
+      "Gradien garis ℓ adalah −4/3.",
+      "Gradien garis g adalah 4/3.",
     ],
-    answer: 3,
+    answers: [true, true, false],
     explanation:
-      "Kedalaman rata-rata = (1 + 3)/2 = 2 m. Volume = panjang × lebar × kedalaman rata-rata = 25 × 12 × 2 = 600 m³. Karena 1 m³ = 1.000 liter, volumenya 600.000 liter.",
+      "Garis ℓ melalui (0,8) dan (6,0), sehingga gradiennya −8/6=−4/3 dan persamaannya 4x+3y=24. Gradien garis yang tegak lurus adalah 3/4.",
+    images: image(22),
   },
   {
     kind: "single",
     number: 23,
     prompt:
-      "Ayah akan membuat topi pesulap dari karton. Perhatikan topi dan jaring-jaringnya; bagian bawah tabung terbuka. Dengan π = 22/7, luas karton minimal yang dibutuhkan adalah ....",
-    images: [image("q23-hat-net")],
-    options: ["1.034 cm²", "1.342 cm²", "1.496 cm²", "1.650 cm²"],
+      "Diketahui f(x)=x²+2x−1 dan g(x)=3x+1. Nilai (f·g)(3) adalah …",
+    options: ["24", "120", "140", "160"],
     answer: 2,
     explanation:
-      "Jari-jari tabung 7 cm, jari-jari tepi 14 cm, dan tinggi 20 cm. Luas selimut tabung = 2πrh = 880 cm². Tutup atas = πr² = 154 cm². Tepi berbentuk cincin = π(14² − 7²) = 462 cm². Totalnya 1.496 cm².",
+      "f(3)=3²+2(3)−1=14 dan g(3)=3(3)+1=10. Maka (f·g)(3)=f(3)×g(3)=140.",
   },
   {
     kind: "true-false",
     number: 24,
     prompt:
-      "Lani memiliki melon berbentuk bola berdiameter 28 cm. Seperempat bagian melon (dibelah melalui pusat) diberikan kepada Bima. Gunakan π = 22/7. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    images: [image("q24-melon")],
+      "Pak Joko memelihara 12 kelinci yang menghabiskan 8,4 kg pakan per minggu. Kemudian 4 kelinci dijual. Setiap kelinci makan sama banyak. Tentukan Benar atau Salah.",
     statements: [
-      "Luas permukaan melon utuh adalah 2.464 cm².",
-      "Luas kulit melon yang diterima Bima adalah 616 cm².",
-      "Luas seluruh permukaan sisa melon Lani, termasuk bidang potongnya, adalah 1.848 cm².",
+      "Seekor kelinci menghabiskan 100 gram pakan per hari.",
+      "Kelinci yang tersisa memerlukan 5,6 kg pakan per minggu.",
+      "Stok 24 kg cukup untuk kelinci yang tersisa selama 28 hari.",
     ],
-    answers: [true, true, false],
+    answers: [true, true, true],
     explanation:
-      "Jari-jari melon 14 cm, jadi luas permukaan bola = 4π(14²) = 2.464 cm². Kulit lengkung seperempat melon = 1/4 × 2.464 = 616 cm². Sisa 3/4 melon memiliki kulit lengkung 1.848 cm² ditambah bidang potong, sehingga luas seluruh permukaannya bukan 1.848 cm².",
+      "Konsumsi per kelinci per hari =8,4÷12÷7=0,1 kg. Delapan kelinci memerlukan 5,6 kg per minggu atau 0,8 kg per hari. Stok 24 kg bertahan 30 hari, jadi cukup untuk 28 hari.",
+  },
+  {
+    kind: "single",
+    number: 25,
+    prompt:
+      "Sebuah pagar dapat diselesaikan 15 pekerja dalam 24 hari. Agar selesai dalam 18 hari dengan kemampuan kerja yang sama, tambahan pekerja yang diperlukan adalah …",
+    options: ["5 orang", "6 orang", "8 orang", "20 orang"],
+    answer: 0,
+    explanation:
+      "Total pekerjaan 15×24=360 hari-orang. Agar selesai dalam 18 hari diperlukan 360÷18=20 pekerja, jadi tambahan pekerja adalah 20−15=5 orang.",
   },
   {
     kind: "multiple",
-    number: 25,
+    number: 26,
     prompt:
-      "Infografik berikut menunjukkan banyak anak putus sekolah di suatu provinsi fiktif tahun 2019–2024 (data rekaan untuk latihan). Pilihlah semua pernyataan yang benar!",
-    images: [image("q25-infographic"), image("q25-chart")],
+      "Diagram menunjukkan cara 120 siswa SMP Nusantara berjalan kaki ke sekolah. Pilih semua jawaban yang benar.",
     options: [
-      "Pada tahun 2020, semua jenjang mengalami penurunan.",
-      "Pada tahun 2022, semua jenjang mengalami kenaikan.",
-      "Kenaikan terbesar dalam satu tahun terjadi pada jenjang SD.",
-      "Pada tahun 2024, penurunan terbanyak terjadi pada jenjang SD.",
+      "Jumlah seluruh siswa 400 orang.",
+      "Siswa yang diantar motor 80 orang.",
+      "Persentase siswa yang diantar mobil 10%.",
+      "Siswa yang naik angkot 75 orang.",
     ],
     answers: [0, 1, 2],
     explanation:
-      "Semua garis turun dari 2019 ke 2020 dan naik dari 2021 ke 2022. Kenaikan terbesar adalah SD dari 3.600 ke 5.200, yaitu 1.600. Pada 2024 penurunan terbesar terjadi pada SMA, bukan SD.",
+      "120 siswa adalah 30%, sehingga jumlah seluruh siswa 400. Pengguna motor 20%×400=80 dan mobil 10%×400=40. Pengguna angkot 15%×400=60, bukan 75.",
+    images: image(26),
   },
   {
-    kind: "single",
-    number: 26,
-    prompt:
-      "Diagram lingkaran berikut menunjukkan banyak hewan ternak di Desa Sukatani. Jika banyak kambing 36 ekor, jumlah sapi dan kuda adalah ....",
-    images: [image("q26-livestock")],
-    options: ["90 ekor", "108 ekor", "126 ekor", "144 ekor"],
-    answer: 3,
-    explanation:
-      "Bagian kambing = 100% − 30% − 15% − 20% − 25% = 10%. Jika 10% = 36 ekor, seluruh hewan ada 360 ekor. Sapi dan kuda = 25% + 15% = 40%, yaitu 144 ekor.",
-  },
-  {
-    kind: "true-false",
+    kind: "multiple",
     number: 27,
     prompt:
-      "Berikut harga rata-rata bahan pangan di suatu pasar pada bulan Oktober dan November (data rekaan). Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    images: [image("q27-prices")],
-    statements: [
-      "Jangkauan harga bulan November adalah Rp28.000,00.",
-      "Selisih jangkauan harga Oktober dan November adalah Rp4.000,00.",
-      "Median harga bulan November lebih kecil daripada bulan Oktober.",
-      "Modus harga bulan Oktober adalah Rp12.000,00.",
+      "Roda putar terbagi menjadi 8 juring sama besar. Dalam 40 kali putaran, jarum berhenti di warna merah 18 kali. Pilih semua jawaban yang benar.",
+    options: [
+      "Peluang teoretis jarum berhenti di merah adalah 3/8.",
+      "Peluang jarum berhenti di biru atau hijau adalah 3/8.",
+      "Dalam 80 putaran, frekuensi harapan warna kuning 20 kali.",
+      "Frekuensi relatif merah pada percobaan tersebut 0,375.",
     ],
-    answers: [true, true, false, true],
+    answers: [0, 1, 2],
     explanation:
-      "Jangkauan November = Rp40.000 − Rp12.000 = Rp28.000. Jangkauan Oktober = Rp36.000 − Rp12.000 = Rp24.000, selisihnya Rp4.000. Median Oktober Rp17.000 dan median November Rp17.500, jadi median November tidak lebih kecil. Harga Rp12.000 muncul dua kali pada Oktober, sehingga menjadi modus.",
-  },
-  {
-    kind: "single",
-    number: 28,
-    prompt:
-      "Dani menemukan sobekan majalah dinding berisi data pengunjung Perpustakaan “Pelita Ilmu”. Rata-rata pengunjung selama 5 hari adalah 40 orang. Banyak pengunjung pada hari Rabu adalah ....",
-    images: [image("q28-visitors")],
-    options: ["50 orang", "60 orang", "70 orang", "80 orang"],
-    answer: 2,
-    explanation:
-      "Total pengunjung lima hari = 5 × 40 = 200 orang. Dari diagram, Senin 46, Selasa 38, Kamis 24, dan Jumat 22 orang, sehingga jumlah hari selain Rabu 130. Pengunjung Rabu = 200 − 130 = 70 orang.",
+      "Tiga dari delapan juring berwarna merah; dua biru ditambah satu hijau juga tiga juring. Kuning menempati dua juring, sehingga frekuensi harapannya 80×2/8=20. Frekuensi relatif merah ialah 18/40=0,45.",
+    images: image(27),
   },
   {
     kind: "true-false",
-    number: 29,
+    number: 28,
     prompt:
-      "Sebuah toko mengadakan promosi dengan roda spin yang terbagi atas 10 bagian sama besar. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-    images: [image("q29-spinner")],
+      "Diagram menunjukkan nilai ulangan matematika 40 siswa. Tentukan Benar atau Salah.",
     statements: [
-      "Peluang pelanggan mendapat hadiah apa pun (diskon atau bonus) adalah 4/5.",
-      "Peluang tidak mendapat hadiah lebih kecil daripada peluang mendapat bonus 1 produk.",
-      "Peluang mendapat diskon 10% atau 20% adalah 1/2.",
-      "Jika dalam 200 putaran roda berhenti di bonus sebanyak 46 kali, frekuensi relatifnya 23/100.",
+      "Median data tersebut adalah 6.",
+      "Modus data tersebut adalah 6.",
+      "Jangkauan data tersebut adalah 6.",
     ],
-    answers: [true, false, true, true],
+    answers: [true, true, false],
     explanation:
-      "Ada 8 bidang berhadiah dari 10, jadi peluangnya 4/5. Peluang tidak mendapat hadiah dan mendapat bonus masing-masing 2/10, sehingga peluang tidak mendapat hadiah tidak lebih kecil. Diskon 10% atau 20% menempati 5 bidang dari 10. Frekuensi relatif bonus = 46/200 = 23/100.",
+      "Dari jumlah frekuensi diperoleh x=5. Nilai 6 memiliki frekuensi terbesar, yaitu 12, dan data tengah ke-20 serta ke-21 juga bernilai 6. Jangkauan adalah 9−4=5, bukan 6.",
+    images: image(28),
   },
   {
-    kind: "single",
+    kind: "multiple",
+    number: 29,
+    prompt:
+      "Perhatikan jaring-jaring kubus berikut. Panjang setiap rusuknya 6 cm. Pilih semua jawaban yang benar.",
+    options: [
+      "Sisi A berhadapan dengan sisi C.",
+      "Sisi E berhadapan dengan sisi F.",
+      "Luas permukaan kubus 216 cm².",
+      "Keliling jaring-jaring tersebut 72 cm.",
+    ],
+    answers: [0, 1, 2],
+    explanation:
+      "Saat dilipat, pasangan sisi berhadapan adalah A–C, B–D, dan E–F. Luas permukaan 6×6²=216 cm². Jaring-jaring memiliki 14 sisi luar sepanjang rusuk, sehingga kelilingnya 14×6=84 cm.",
+    images: image(29),
+  },
+  {
+    kind: "multiple",
     number: 30,
     prompt:
-      "Raka mengikuti kuis daring. Nomor yang berwarna abu-abu pada layar sudah terjawab. Raka memilih satu nomor secara acak dari soal yang belum terjawab. Peluang terpilih nomor bilangan prima adalah ....",
-    images: [image("q30-quiz-screen")],
-    options: ["7/20", "7/30", "1/2", "1/3"],
-    answer: 0,
+      "Perhatikan denah rumah yang digambar dengan skala 1:100. Pilih semua jawaban yang benar.",
+    options: [
+      "Luas lahan sebenarnya 80 m².",
+      "Total luas kedua kamar tidur 24 m².",
+      "Luas teras sebenarnya 5 m².",
+      "Ukuran carport sebenarnya 3 m × 3 m.",
+    ],
+    answers: [0, 1, 2],
     explanation:
-      "Ada 20 soal yang belum terjawab. Bilangan prima yang belum terjawab adalah 2, 3, 7, 13, 19, 23, dan 29, sebanyak 7 nomor. Peluangnya 7/20.",
+      "Skala 1:100 berarti 1 cm pada denah mewakili 1 m sebenarnya. Lahan 8×10=80 m², kedua kamar masing-masing 4×3=12 m², dan teras 5×1=5 m². Carport berukuran 3×2 m, bukan 3×3 m.",
+    images: image(30),
   },
 ];

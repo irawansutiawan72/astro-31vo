@@ -5,268 +5,362 @@ export const tkaPrediksiMatematika2026Paket8Pembahasan: Record<
   TkaPredictionDiscussion
 > = {
   1: {
-    concept: "Operasi perkalian dan pembagian didahulukan dari penjumlahan dan pengurangan.",
-    trick: "Perhatikan bahwa mengurangkan bilangan negatif sama dengan menambahkan bilangan positif.",
+    concept: "Skor total merupakan jumlah poin jawaban dan bonus streak.",
+    trick:
+      "Hitung poin benar, salah, dan bonus secara terpisah; jawaban kosong bernilai nol.",
     steps: [
-      "6 × (−5) = −30 dan 42 : (−7) = −6.",
-      "18 − 30 − (−6) = 18 − 30 + 6 = −6.",
+      "Pilihan 1: 13 × 5 − 3 × 2 = 59, jadi belum tuntas.",
+      "Pilihan 2: 12 × 5 − 4 × 2 + 2 × 4 = 60.",
+      "Pilihan 3: 12 × 5 = 60.",
+      "Pilihan 4: 11 × 5 + 2 × 4 = 63.",
+      "Kombinasi yang mencapai minimal 60 poin adalah 2, 3, dan 4.",
     ],
   },
   2: {
-    concept: "Operasi khusus harus dikerjakan sesuai definisi yang diberikan.",
-    trick: "Selesaikan operasi di dalam tanda kurung terlebih dahulu.",
+    concept: "Kebutuhan bahan resep berbanding lurus dengan jumlah loyang.",
+    trick:
+      "Kalikan setiap bahan resep dengan empat, lalu bandingkan dengan persediaan.",
     steps: [
-      "−2 # 3 = 2(−2) − 3(3) = −13.",
-      "4 # (−13) = 2(4) − 3(−13) = 8 + 39 = 47.",
+      "Vanili: 4 × 1/3 = 4/3 = 1 1/3 sdt.",
+      "Tepung: 4 × 125 = 500 g. Persediaan 250 g, jadi perlu tambahan 250 g atau 1/4 kg.",
+      "Gula: 4 × 150 = 600 g. Sisa gula = 750 − 600 = 150 g.",
+      "Urutan pernyataan: Benar, Benar, Salah.",
     ],
   },
   3: {
-    concept: "Substitusi nilai variabel perlu memperhatikan urutan operasi dan tanda bilangan.",
-    trick: "Tuliskan setiap suku secara terpisah sebelum menjumlahkan.",
+    concept: "Faktor persekutuan harus membagi habis ketiga bilangan.",
+    trick:
+      "Faktorkan bilangan-bilangan terlebih dahulu, lalu ambil pangkat prima terkecil.",
     steps: [
-      "ab + c² − b = (−4)(6) + (−3)² − 6 = −21, bukan −18.",
-      "a(b − c) + 2bc = (−4)(9) + 2(6)(−3) = −72.",
-      "2abc − (a − b) = 144 − (−10) = 154, bukan 134.",
+      "168 = 2³ × 3 × 7.",
+      "420 = 2² × 3 × 5 × 7.",
+      "588 = 2² × 3 × 7².",
+      "FPB = 2² × 3 × 7. Pilihan 2×7, 2²×3, dan 2²×3×7 semuanya membagi FPB.",
     ],
   },
   4: {
-    concept: "Untung dihitung dari pendapatan dikurangi seluruh modal, termasuk biaya tambahan.",
-    trick: "Hitung modal dan pendapatan masing-masing sebelum mencari persentase untung.",
+    concept:
+      "Skala adalah perbandingan jarak pada peta dengan jarak sebenarnya dalam satuan yang sama.",
+    trick: "Cari jarak sebenarnya untuk setiap satu sentimeter peta.",
     steps: [
-      "Modal total = 50 × Rp19.000 + Rp50.000 = Rp1.000.000.",
-      "Penjualan jeruk tersisa = 45 × Rp24.000 = Rp1.080.000; untung Rp80.000 atau 8%.",
-      "Jika semua jeruk terjual, pendapatan Rp1.200.000 dan untung Rp200.000.",
+      "9 cm pada peta mewakili 27 km, sehingga 1 cm mewakili 3 km.",
+      "3 km = 300.000 cm, jadi skalanya 1 : 300.000.",
+      "Jarak Mekarsari–Pasirwangi = 8 × 3 = 24 km.",
+      "18 km pada kenyataan setara 18 ÷ 3 = 6 cm pada peta.",
+      "Selisih 27 km dan 24 km adalah 3 km, bukan 6 km.",
     ],
   },
   5: {
-    concept: "Diskon berturut-turut diterapkan pada harga yang sudah didiskon.",
-    trick: "Jangan menjumlahkan persentase diskon; hitung nilai tiap diskon secara berurutan.",
+    concept:
+      "Kebutuhan pakan untuk waktu yang sama berbanding lurus dengan jumlah ayam.",
+    trick: "Gunakan perbandingan jumlah ayam baru terhadap jumlah awal.",
     steps: [
-      "Setelah diskon pertama: 80% × Rp250.000 = Rp200.000.",
-      "Diskon kedua: 10% × Rp200.000 = Rp20.000; harga akhir Rp180.000.",
-      "Total potongan Rp70.000 atau 28%, bukan 30%.",
+      "Jumlah ayam setelah bertambah = 1.800 + 600 = 2.400.",
+      "Faktor kenaikan kebutuhan = 2.400/1.800 = 4/3.",
+      "Pakan yang dibutuhkan = 45 × 4/3 = 60 ton.",
     ],
   },
   6: {
-    concept: "Kebutuhan cat berbanding lurus dengan luas dinding.",
-    trick: "Gunakan faktor pengali luas untuk mengalikan kebutuhan cat.",
+    concept: "Untuk jarak tetap, jarak = kecepatan × waktu.",
+    trick:
+      "Kalikan kecepatan dan waktu pada titik grafik untuk memperoleh jarak bersama.",
     steps: [
-      "Faktor perubahan luas = 120 : 48 = 2,5.",
-      "Cat yang diperlukan = 2,5 × 6 = 15 liter.",
+      "A: 60 × 2 = 120 km; B: 40 × 3 = 120 km.",
+      "C: 30 × 4 = 120 km; D: 24 × 5 = 120 km; E: 20 × 6 = 120 km.",
+      "A menempuh perjalanan lebih cepat daripada E, jadi waktunya tidak lebih lama.",
+      "Selisih waktu B dan E = 6 − 3 = 3 jam.",
+      "Rasio kecepatan A:D = 60:24 = 5:2. Pernyataan benar adalah 1, 3, dan 4.",
     ],
   },
   7: {
-    concept: "Jarak sebenarnya pada peta diperoleh dengan mengalikan jarak peta dan skala.",
-    trick: "Jumlahkan segmen setiap rute sebelum membandingkan kedua perjalanan.",
+    concept:
+      "Pangkat dengan basis sama dikalikan dengan menjumlahkan pangkat dan dibagi dengan mengurangkan pangkat.",
+    trick:
+      "Ubah jumlah tiga suku di pembilang menjadi 3 × 3⁵ sebelum menyederhanakan.",
     steps: [
-      "Dimas: (6 + 8) × 15 = 210 km.",
-      "Sari: (5 + 7) × 15 = 180 km.",
-      "Selisihnya 30 km dan perbandingan waktu pada kecepatan sama adalah 210 : 180 = 7 : 6.",
+      "Pembilang = 3⁵ + 3⁵ + 3⁵ = 3 × 3⁵ = 3⁶.",
+      "Penyebut = 3⁰ × 3¹ × 3² = 3³.",
+      "Hasil = 3⁶/3³ = 3³ = 27.",
+      "Langkah siswa 1 dan 4 sama-sama memperoleh 27 dengan cara yang benar.",
     ],
   },
   8: {
-    concept: "Bangun sebangun memiliki perbandingan sisi bersesuaian yang sama.",
-    trick: "Gunakan faktor skala untuk lebar dan kuadrat faktor skala untuk luas.",
+    concept: "Tiga bilangan ganjil berurutan berbeda dua satuan.",
+    trick:
+      "Nyatakan bilangan terbesar sebagai x; dua bilangan sebelumnya x−2 dan x−4.",
     steps: [
-      "Faktor pembesaran = 24 : 8 = 3, sehingga lebar baru = 6 × 3 = 18 cm.",
-      "Perbandingan luas lama dan baru = 1 : 3² = 1 : 9.",
-      "Luas bingkai = (24 + 4)(18 + 4) − 24 × 18 = 616 − 432 = 184 cm².",
+      "Susun persamaan: (x − 4) + (x − 2) + x = 171.",
+      "3x − 6 = 171, sehingga 3x = 177.",
+      "x = 59, jadi nomor ganjil terbesar adalah 59.",
     ],
   },
   9: {
-    concept: "Banyak pekerja dan lama pengerjaan berbanding terbalik untuk pekerjaan tetap.",
-    trick: "Ubah total pekerjaan menjadi satuan hari-orang dan kurangi hari ketika proyek berhenti.",
+    concept:
+      "Dua jenis tarif yang belum diketahui dapat dimodelkan dengan SPLDV.",
+    trick:
+      "Selesaikan sistem untuk mendapatkan tarif per jam, lalu uji setiap pernyataan.",
     steps: [
-      "Total pekerjaan = 12 × 20 = 240 hari-orang; 5 hari pertama menyelesaikan 60.",
-      "Sisa pekerjaan 180 hari-orang harus selesai dalam 10 hari.",
-      "Diperlukan 180 : 10 = 18 pekerja, jadi tambahan pekerja = 18 − 12 = 6.",
+      "Modelnya 3x + y = 11.000 dan x + 2y = 12.000.",
+      "Dari persamaan pertama y = 11.000 − 3x.",
+      "Substitusi memberi x + 22.000 − 6x = 12.000, sehingga x = 2.000 dan y = 5.000.",
+      "Selisih tarif = 5.000 − 2.000 = Rp3.000.",
+      "Biaya dua jam masing-masing = 2(2.000) + 2(5.000) = Rp14.000. Pernyataan benar 1, 3, dan 4.",
     ],
   },
   10: {
-    concept: "Tangga, dinding, dan lantai membentuk segitiga siku-siku.",
-    trick: "Hitung tinggi tangga pada kedua posisi, lalu cari selisihnya.",
+    concept:
+      "Luas persegi panjang adalah panjang kali lebar; luas bagian dalam dapat diperoleh dari selisih luas.",
+    trick:
+      "Gunakan sisi-sisi penuh, kemudian kurangi panjang segmen yang diketahui untuk menentukan ukuran persegi panjang kecil.",
     steps: [
-      "Tinggi awal = √(17² − 8²) = 15 m.",
-      "Tinggi akhir = √(17² − 15²) = 8 m.",
-      "Ujung atas turun sejauh 15 − 8 = 7 m.",
+      "Luas ABCD = (5x + 4)(3x + 2) = 15x² + 22x + 8.",
+      "DG = DC − GC = (5x + 4) − (3x + 3) = 2x + 1.",
+      "DE = AD − AE = (3x + 2) − (2x + 3) = x − 1.",
+      "Luas EFGD = (2x + 1)(x − 1) = 2x² − x − 1.",
+      "Luas diarsir = luas ABCD − luas EFGD = 13x² + 23x + 9, bukan 13x² + 21x + 9.",
+      "Keliling ABCD = 2[(5x + 4) + (3x + 2)] = 16x + 12. Pernyataan benar 1, 2, dan 4.",
     ],
   },
   11: {
-    concept: "Diagonal persegi panjang dihitung dengan Teorema Pythagoras.",
-    trick: "Keliling adalah dua kali jumlah panjang dan lebar.",
+    concept:
+      "Fungsi linear berbentuk f(x) = ax + b memiliki gradien a yang tetap.",
+    trick:
+      "Gunakan dua pasangan input-output untuk menentukan a dan b, lalu hitung m dan n.",
     steps: [
-      "Diagonal = √(24² + 10²) = √676 = 26 cm.",
-      "Keliling = 2(24 + 10) = 68 cm.",
-      "Untuk sisi 7, 24, dan 26, 7² + 24² = 625 ≠ 676; segitiga bukan siku-siku.",
+      "Dari f(1) = 5 dan f(4) = 14, a = (14 − 5)/(4 − 1) = 3.",
+      "Substitusi f(1) = 5: 3 + b = 5, jadi b = 2.",
+      "m = f(−3) = 3(−3) + 2 = −7.",
+      "3n + 2 = 29, sehingga n = 9.",
+      "m + n = −7 + 9 = 2.",
     ],
   },
   12: {
-    concept: "Sisi miring dan tinggi trapesium membentuk segitiga siku-siku.",
-    trick: "Tentukan panjang sisi sejajar dari jumlah dan rasionya terlebih dahulu.",
+    concept:
+      "Gradien garis adalah perubahan y dibagi perubahan x; garis tegak lurus memiliki gradien yang hasil kalinya −1.",
+    trick: "Ambil dua titik potong sumbu pada tiap garis.",
     steps: [
-      "Perbandingan 3 : 2 dengan jumlah 40 memberi AB = 24 cm dan CD = 16 cm.",
-      "Selisih sisi sejajar 8 cm, maka tinggi = √(17² − 8²) = 15 cm.",
-      "Keliling = 24 + 16 + 17 + 15 = 72 cm; luas = ½ × 40 × 15 = 300 cm².",
+      "Garis k melalui (−2,0) dan (0,−2), sehingga gradiennya −1.",
+      "Garis g melalui (0,4) dan (4,0), sehingga gradiennya −1.",
+      "Garis h melalui (−2,0) dan (0,2), sehingga gradiennya 1.",
+      "Gradien g dan h tidak sama; hasil kalinya −1 karena garis saling tegak lurus.",
+      "Urutan jawaban: Benar, Salah, Benar, Salah.",
     ],
   },
   13: {
-    concept: "Harga dua barang dapat dicari dengan menyelesaikan sistem persamaan linear.",
-    trick: "Misalkan harga bakso b ribu rupiah dan es teh t ribu rupiah.",
+    concept:
+      "Persentase keuntungan dihitung dari keuntungan dibandingkan modal.",
+    trick:
+      "Hitung dahulu harga jual tas yang didiskon sebelum menjumlahkan seluruh hasil penjualan.",
     steps: [
-      "Persamaan pembelian: 3b + 2t = 56 dan 2b + 3t = 49.",
-      "Diperoleh b = 14 dan t = 7.",
-      "Biaya Cici = 4(14) + 5(7) = 91 ribu rupiah.",
+      "Modal = 40 × Rp60.000 = Rp2.400.000.",
+      "Harga setelah diskon = 75% × Rp80.000 = Rp60.000 per tas.",
+      "Hasil penjualan = 30 × Rp80.000 + 10 × Rp60.000 = Rp3.000.000.",
+      "Keuntungan = Rp3.000.000 − Rp2.400.000 = Rp600.000.",
+      "Persentase keuntungan = 600.000/2.400.000 × 100% = 25%.",
     ],
   },
   14: {
-    concept: "Persamaan dari ukuran sisi pada gambar dapat diselesaikan sebagai sistem linear.",
-    trick: "Gunakan kedua hubungan sisi pada gambar, kemudian cek keliling dari ukuran akhir.",
+    concept:
+      "Sudut berpelurus berjumlah 180°, sedangkan sudut bertolak belakang besarnya sama.",
+    trick: "Gunakan rasio P:Q bersama sifat sudut pada dua garis sejajar.",
     steps: [
-      "Persamaan: x + 3y = 17 dan 2x + y = 14.",
-      "Penyelesaiannya x = 5 dan y = 4.",
-      "Sisi persegi panjang 17 cm dan 14 cm, sehingga kelilingnya 2(17 + 14) = 62 cm.",
+      "P + Q = 180° dan P:Q = 5:4.",
+      "Satu bagian = 180°/9 = 20°, jadi P = 100° dan Q = 80°.",
+      "S bertolak belakang dengan P, maka S = 100°.",
+      "T bersesuaian dengan Q, maka T = 80°.",
+      "Urutan jawaban: Benar, Salah, Benar.",
     ],
   },
   15: {
-    concept: "Sistem dua persamaan memiliki tak hingga banyak solusi jika persamaannya sebanding.",
-    trick: "Samakan rasio koefisien x, koefisien y, dan konstanta.",
+    concept:
+      "Pada segitiga kongruen, sudut dan sisi yang bersesuaian memiliki ukuran sama.",
+    trick: "Ikuti urutan korespondensi K↔P, L↔Q, dan M↔R.",
     steps: [
-      "Rasio konstanta persamaan pertama terhadap kedua = 12 : 16 = 3 : 4.",
-      "Agar sebanding, 3 : q = 3 : 4 sehingga q = 4, serta p : 4 = 3 : 4 sehingga p = 3.",
-      "p + q = 3 + 4 = 7.",
+      "Sudut M bersesuaian dengan sudut R = 40°, jadi ∠KML = 40°.",
+      "Sudut P = 180° − 108° − 40° = 32°.",
+      "PQ bersesuaian dengan KL = 12 cm; LM = 10 cm, sehingga jumlahnya 22 cm.",
+      "PR pada gambar 18 cm, jadi PR + KL = 18 + 12 = 30 cm, bukan 28 cm.",
+      "Pernyataan benar adalah 1, 2, dan 3.",
     ],
   },
   16: {
-    concept: "Pada model V(t) = V₀ − at, V₀ adalah volume awal dan a adalah laju penurunan.",
-    trick: "Gunakan dua titik pada grafik untuk memperoleh volume awal dan debit.",
+    concept:
+      "Kesebangunan memerlukan sudut bersesuaian sama dan perbandingan sisi bersesuaian tetap.",
+    trick:
+      "Jangan menyimpulkan dua bangun sebangun hanya karena semua sudutnya sama.",
     steps: [
-      "Grafik menunjukkan V(0) = 600 liter dan V(30) = 0 liter.",
-      "Debit a = (600 − 0) : 30 = 20 liter/menit.",
-      "Rumusnya V(t) = 600 − 20t dan V(25) = 100 liter.",
+      "Perbandingan ukuran foto 3:4 dan 6:8 sama-sama 3:4, jadi sebangun.",
+      "Semua persegi mempunyai sudut 90° dan perbandingan sisi 1:1, jadi pasti sebangun.",
+      "Dua persegi panjang bisa memiliki rasio panjang:lebar berbeda walaupun semua sudutnya 90°.",
+      "Urutan jawaban: Benar, Benar, Salah.",
     ],
   },
   17: {
-    concept: "Garis sejajar memiliki gradien sama; titik potong dapat dicari dengan menyamakan persamaannya.",
-    trick: "Baca dua titik untuk mendapatkan gradien dan persamaan garis pada grafik.",
+    concept:
+      "Pencerminan terhadap sumbu X mengubah koordinat (x,y) menjadi (x,−y).",
+    trick: "Pertahankan nilai x dan ubah tanda nilai y setiap titik.",
     steps: [
-      "Garis b melalui (2, 0) dan (0, −4), sehingga gradiennya 2.",
-      "Garis a sejajar b dan persamaannya y = 2x + 2.",
-      "Garis c: y = −x + 5. Menyamakan kedua persamaan memberi x = 1 dan y = 4.",
+      "A(−3,4) menjadi A′(−3,−4).",
+      "B(2,1) menjadi B′(2,−1).",
+      "C(−1,6) menjadi C′(−1,−6).",
+      "Koordinat tersebut sesuai pilihan C.",
     ],
   },
   18: {
-    concept: "Refleksi terhadap sumbu X mengubah (p, q) menjadi (p, −q).",
-    trick: "Terapkan translasi pada koordinat hasil refleksi.",
+    concept: "Teorema Pythagoras menentukan sisi miring segitiga siku-siku.",
+    trick:
+      "Setiap segitiga menempel pada sisi persegi sepanjang 12 cm; hitung hanya sisi luar pola.",
     steps: [
-      "Setelah translasi (3, −2), koordinatnya (p + 3, −q − 2) = (7, −5).",
-      "Maka p = 4 dan q = 3.",
-      "q prima dan p genap; 2p − q = 8 − 3 = 5, bukan 6.",
+      "Sisi siku-siku segitiga adalah 5 cm dan 12 cm.",
+      "Sisi miring = √(5² + 12²) = √169 = 13 cm.",
+      "Pada tiap segitiga, dua sisi yang tampak di keliling adalah 5 cm dan 13 cm.",
+      "Keliling pola = 4(5 + 13) = 72 cm.",
     ],
   },
   19: {
-    concept: "Rotasi 90° berlawanan arah jarum jam mengubah (x, y) menjadi (−y, x).",
-    trick: "Gunakan koordinat bayangan pada grafik dan substitusikan translasi secara terpisah.",
+    concept:
+      "Luas layang-layang adalah setengah hasil kali diagonal; luas jajargenjang adalah alas dikali tinggi.",
+    trick:
+      "Bagi diagonal EG menjadi dua sama panjang, lalu gunakan Pythagoras untuk tinggi segitiga.",
     steps: [
-      "Rotasi pada gambar berlawanan arah jarum jam; C′ = (−3, 1).",
-      "Luas bayangan segitiga adalah ½ × 3 × 2 = 3 satuan luas.",
-      "B′(−1, 4) ditranslasikan oleh (4, −3) menjadi (3, 1).",
+      "Setengah EG = 24/2 = 12 cm.",
+      "Tinggi segitiga atas = √(15² − 12²) = 9 cm.",
+      "Tinggi segitiga bawah = √(20² − 12²) = 16 cm.",
+      "Luas BEFG = ½ × 24 × (9 + 16) = 300 cm².",
+      "Luas satu jajargenjang = 22 × 9 = 198 cm².",
+      "Luas seluruh susunan = 300 + 2 × 198 = 696 cm².",
     ],
   },
   20: {
-    concept: "Peluang kejadian adalah banyak hasil yang memenuhi dibagi banyak seluruh hasil.",
-    trick: "Hitung banyak nomor yang memenuhi tiap syarat dari 1 sampai 10.",
+    concept:
+      "Perpotongan dua garis dapat dicari dengan kesebangunan; luas segitiga adalah setengah alas kali tinggi.",
+    trick:
+      "Tinggi perpotongan tali di atas tanah = hasil kali tinggi tiang dibagi jumlah tinggi kedua tiang.",
     steps: [
-      "Bilangan genap ada 5, sehingga peluangnya 5/10 = 1/2.",
-      "Bilangan prima ada 4, sehingga peluangnya 4/10, bukan 3/10.",
-      "Bilangan kurang dari 4 ada 3; frekuensi harapan = 3/10 × 200 = 60.",
-      "Kelipatan 3 berjumlah 3, sedangkan kelipatan 5 berjumlah 2.",
+      "Tinggi titik perpotongan = (10 × 15)/(10 + 15) = 6 m.",
+      "Alas taman mini adalah jarak antartiang, 20 m.",
+      "Luas taman mini = ½ × 20 × 6 = 60 m².",
     ],
   },
   21: {
-    concept: "Frekuensi relatif adalah frekuensi kejadian dibagi jumlah seluruh percobaan.",
-    trick: "Bilangan prima pada mata dadu adalah 2, 3, dan 5.",
+    concept:
+      "Luas daerah di luar lingkaran-lingkaran kecil diperoleh dengan mengurangkan luasnya dari lingkaran besar.",
+    trick: "Gunakan jari-jari 14 cm untuk kedua lingkaran kecil.",
     steps: [
-      "Jumlah frekuensi mata 2, 3, dan 5 = 12 + 9 + 9 = 30.",
-      "Frekuensi relatif = 30/50 = 3/5.",
+      "Luas lingkaran besar = π × 28² = 784π.",
+      "Luas dua lingkaran kecil = 2 × π × 14² = 392π.",
+      "Luas biru = 784π − 392π = 392π.",
+      "Dengan π = 22/7, luas biru = 392 × 22/7 = 1.232 cm².",
     ],
   },
   22: {
-    concept: "Modus, median, rata-rata, dan jangkauan antarkuartil menggambarkan ukuran data yang berbeda.",
-    trick: "Gunakan frekuensi pada diagram untuk menentukan posisi median dan kuartil.",
+    concept:
+      "Volume kolam dengan dasar miring rata sama dengan luas alas dikali kedalaman rata-rata.",
+    trick:
+      "Rata-rata kedalaman kedua ujung kolam adalah kedalaman efektif seluruh kolam.",
     steps: [
-      "Modus = 70 dan median = (70 + 80) : 2 = 75, jadi modus lebih kecil.",
-      "Rata-rata = 1.520 : 20 = 76.",
-      "Q₁ = 70 dan Q₃ = 85, sehingga jangkauan antarkuartil = 15, bukan 20.",
+      "Kedalaman rata-rata = (1 + 3)/2 = 2 m.",
+      "Volume = 25 × 12 × 2 = 600 m³.",
+      "Konversi ke liter: 600 × 1.000 = 600.000 liter.",
     ],
   },
   23: {
-    concept: "Diagram lingkaran menghubungkan persentase kategori dengan jumlah siswa dan besar sudut.",
-    trick: "Kalikan persentase dengan total untuk mendapatkan banyak siswa; kalikan dengan 360° untuk sudut.",
+    concept:
+      "Luas karton topi terdiri dari selimut tabung, tutup atas, dan tepi berbentuk cincin.",
+    trick:
+      "Ingat bahwa bagian bawah tabung terbuka, jadi tidak dihitung sebagai lingkaran tambahan.",
     steps: [
-      "Voli: 25% × 120 = 30 siswa.",
-      "Renang: 10% × 360° = 36°.",
-      "Selisih futsal dan badminton 12 siswa; basket dan renang berjumlah 30 siswa.",
+      "Jari-jari tabung = 14/2 = 7 cm dan jari-jari tepi topi = 28/2 = 14 cm.",
+      "Luas selimut tabung = 2πrh = 2 × 22/7 × 7 × 20 = 880 cm².",
+      "Luas tutup atas = π × 7² = 154 cm².",
+      "Luas tepi = π(14² − 7²) = 462 cm².",
+      "Luas karton = 880 + 154 + 462 = 1.496 cm².",
     ],
   },
   24: {
-    concept: "Rata-rata dikalikan banyak data untuk memperoleh jumlah nilai.",
-    trick: "Cari jumlah nilai sebelum dan sesudah Dito ditambahkan, lalu kurangkan.",
+    concept:
+      "Luas permukaan bola adalah 4πr²; potongan melalui pusat juga menghasilkan bidang datar.",
+    trick:
+      "Bedakan kulit lengkung melon dari permukaan total yang mencakup bidang potong.",
     steps: [
-      "Jumlah nilai 9 siswa = 9 × 78 = 702.",
-      "Jumlah nilai 10 siswa = 10 × 80 = 800.",
-      "Nilai Dito = 800 − 702 = 98.",
+      "Jari-jari melon = 28/2 = 14 cm.",
+      "Luas permukaan utuh = 4 × 22/7 × 14² = 2.464 cm².",
+      "Kulit lengkung seperempat bagian = 1/4 × 2.464 = 616 cm².",
+      "Kulit lengkung sisa tiga perempat bagian saja sudah 1.848 cm²; bidang potong menambah luas lagi.",
+      "Jadi urutan jawaban: Benar, Benar, Salah.",
     ],
   },
   25: {
-    concept: "Jaring-jaring kubus terdiri dari enam persegi yang dapat dilipat tanpa saling menumpuk.",
-    trick: "Bayangkan empat persegi berjajar sebagai sisi tegak dan dua persegi lainnya sebagai penutup.",
+    concept:
+      "Grafik garis membandingkan perubahan data antarwaktu untuk tiap kategori.",
+    trick:
+      "Bandingkan nilai sebelum dan sesudah tahun yang ditanyakan, termasuk besar selisihnya.",
     steps: [
-      "Pada pilihan C, susunan 1–4–1 membentuk empat sisi samping dan dua sisi penutup.",
-      "Pilihan lain memiliki sisi yang bertumpuk ketika dilipat.",
+      "Dari 2019 ke 2020, SD, SMP, SMA, dan SMK semuanya menurun.",
+      "Dari 2021 ke 2022, keempat jenjang semuanya meningkat.",
+      "Kenaikan SD 2021–2022 adalah 5.200 − 3.600 = 1.600, terbesar pada tahun tersebut.",
+      "Pada 2024, penurunan terbesar adalah SMA: 2.900 ke 2.000, bukan SD.",
+      "Pernyataan benar adalah 1, 2, dan 3.",
     ],
   },
   26: {
-    concept: "Sisi-sisi yang berhadapan pada jaring-jaring kubus saling berhadapan setelah dilipat.",
-    trick: "Tentukan pasangan sisi berlawanan sebelum memeriksa jumlah titik di sekelilingnya.",
+    concept:
+      "Bagian pada diagram lingkaran mewakili persentase dari seluruh objek.",
+    trick:
+      "Tentukan persentase kambing sebagai sisa setelah persentase kategori lain dijumlahkan.",
     steps: [
-      "Pasangan sisi berhadapan adalah 6–1, 2–5, dan 3–4.",
-      "Empat sisi di sekeliling sisi 3 bertitik 6, 2, 1, dan 5; jumlahnya 14.",
+      "Persentase kambing = 100% − 30% − 15% − 20% − 25% = 10%.",
+      "Jika 10% sama dengan 36 ekor, total ternak = 36/0,1 = 360 ekor.",
+      "Sapi dan kuda mencakup 25% + 15% = 40%.",
+      "Jumlah sapi dan kuda = 40% × 360 = 144 ekor.",
     ],
   },
   27: {
-    concept: "Pola bilangan genap dapat dianalisis melalui urutan bilangan pada setiap baris.",
-    trick: "Baris ke-n memuat n bilangan genap setelah semua bilangan pada baris sebelumnya.",
+    concept:
+      "Jangkauan adalah nilai maksimum dikurangi minimum; median adalah nilai tengah data yang diurutkan; modus adalah nilai yang paling sering muncul.",
+    trick:
+      "Urutkan harga tiap bulan secara terpisah sebelum mencari median dan modus.",
     steps: [
-      "Baris ke-8 berakhir pada bilangan genap ke-36, yaitu 72; baris ke-10 berakhir pada 110.",
-      "Bilangan pertama baris ke-6 adalah bilangan genap ke-16, yaitu 32.",
-      "Baris ke-4 berisi 14, 16, 18, dan 20; jumlahnya 68.",
+      "November: maksimum Rp40.000 dan minimum Rp12.000, jadi jangkauannya Rp28.000.",
+      "Oktober: jangkauan = Rp36.000 − Rp12.000 = Rp24.000; selisih jangkauan Rp4.000.",
+      "Median Oktober Rp17.000, sedangkan median November Rp17.500, jadi median November lebih besar.",
+      "Harga Rp12.000 muncul dua kali pada Oktober, sehingga menjadi modus.",
+      "Urutan jawaban: Benar, Benar, Salah, Benar.",
     ],
   },
   28: {
-    concept: "Luas permukaan gabungan dihitung dari bidang lengkung dan alas yang terlihat dari luar.",
-    trick: "Pisahkan selimut kerucut, selimut tabung, dan alas bawah tabung.",
+    concept: "Rata-rata adalah jumlah seluruh data dibagi banyaknya data.",
+    trick:
+      "Gunakan total pengunjung yang diperoleh dari rata-rata, lalu kurangi data hari lainnya.",
     steps: [
-      "Tinggi kerucut = 20 − 12 = 8 cm; garis pelukis = √(6² + 8²) = 10 cm.",
-      "Selimut kerucut = π × 6 × 10 = 60π cm²; selimut tabung = 2π × 6 × 12 = 144π cm².",
-      "Alas bawah = 36π cm², jadi luas permukaan total = 240π cm².",
+      "Total pengunjung lima hari = 5 × 40 = 200 orang.",
+      "Jumlah Senin, Selasa, Kamis, dan Jumat = 46 + 38 + 24 + 22 = 130.",
+      "Pengunjung Rabu = 200 − 130 = 70 orang.",
     ],
   },
   29: {
-    concept: "Waktu kejadian berulang bersamaan ditentukan dengan KPK.",
-    trick: "Hitung KPK periode kunjungan, kemudian tambahkan jumlah hari tersebut ke tanggal awal.",
+    concept:
+      "Peluang kejadian adalah banyak hasil yang mendukung dibagi banyak seluruh hasil yang sama mungkin.",
+    trick:
+      "Hitung banyak sektor untuk tiap jenis hadiah; setiap sektor memiliki peluang yang sama.",
     steps: [
-      "KPK(5, 6, 15) = 30 hari, bukan 15 hari.",
-      "Tiga puluh hari setelah 2 November 2026 adalah 2 Desember 2026.",
-      "Pada 14 November sudah lewat 12 hari: 12 habis dibagi 6, tetapi tidak habis dibagi 15.",
+      "Ada 8 sektor berhadiah dari 10, jadi peluang mendapat hadiah = 8/10 = 4/5.",
+      "Sektor tanpa hadiah ada 2 dan bonus produk juga 2, sehingga peluangnya sama, bukan lebih kecil.",
+      "Sektor diskon 10% atau 20% ada 3 + 2 = 5, jadi peluangnya 5/10 = 1/2.",
+      "Frekuensi relatif bonus = 46/200 = 23/100.",
+      "Urutan jawaban: Benar, Salah, Benar, Benar.",
     ],
   },
   30: {
-    concept: "Keliling persegi panjang adalah 2(p + l), dengan p panjang dan l lebar.",
-    trick: "Substitusikan hubungan p = 2l + 3 ke dalam persamaan keliling.",
+    concept:
+      "Peluang memilih objek secara acak adalah banyak pilihan yang memenuhi syarat dibagi jumlah seluruh pilihan.",
+    trick:
+      "Keluarkan dulu soal berwarna abu-abu, kemudian hitung nomor prima pada sisa soal.",
     steps: [
-      "2((2l + 3) + l) = 54, sehingga 3l + 3 = 27 dan l = 8 m.",
-      "Panjang p = 2(8) + 3 = 19 m.",
-      "Luas = 19 × 8 = 152 m².",
+      "Ada 10 soal sudah terjawab, sehingga tersisa 30 − 10 = 20 soal.",
+      "Nomor prima yang belum terjawab: 2, 3, 7, 13, 19, 23, dan 29.",
+      "Ada 7 nomor prima dari 20 soal yang belum terjawab.",
+      "Peluang terpilih nomor prima = 7/20.",
     ],
   },
 };

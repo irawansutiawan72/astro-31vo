@@ -26,6 +26,8 @@ const packages = [
   { id: 13, label: "Prediksi TKA Matematika 13", path: "/tka/paket-13", soal: 30 },
   { id: 14, label: "Prediksi TKA Matematika 14", path: "/tka/paket-14", soal: 30 },
   { id: 15, label: "Prediksi TKA Matematika 15", path: "/tka/paket-15", soal: 30 },
+  { id: 16, label: "Prediksi TKA Matematika 16", path: "/tka/paket-16", soal: 30 },
+  { id: 17, label: "Prediksi TKA Matematika 17", path: "/tka/paket-17", soal: 30 },
 ];
 
 const tryOutPackages = [
@@ -154,7 +156,7 @@ const TKAPage = () => {
           <div className="mt-4 flex gap-5 items-center">
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <FileText className="w-3.5 h-3.5" />
-               <span>13 Prediksi</span>
+               <span>17 Prediksi</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
@@ -264,7 +266,7 @@ const TKAPage = () => {
                 <FileText className="w-4 h-4 text-cyan-300" />
               </div>
                <span className="font-display text-sm font-bold text-cyan-200 tracking-wide uppercase">PREDIKSI TKA MATEMATIKA 2026 - 2027</span>
-               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">13 Paket</span>
+               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">17 Paket</span>
             </div>
             {showPaket
               ? <ChevronUp className="w-4 h-4 text-cyan-300" />

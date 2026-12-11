@@ -1,443 +1,429 @@
 import type { TkaPredictionQuestion } from "./prediksiMatematika2026";
 
-const image = (name: string) => `/tka-prediksi-paket-5/${name}.png`;
+const img = (number: number, count = 1) =>
+  Array.from(
+    { length: count },
+    (_, index) =>
+      `/tka-prediksi-paket-5/q${String(number).padStart(2, "0")}-${String(index + 1).padStart(2, "0")}.png`,
+  );
 
 export const tkaPrediksiMatematika2026Paket5: TkaPredictionQuestion[] = [
   {
-    kind: "multiple",
+    kind: "single",
     number: 1,
     prompt:
-      "Diketahui bilangan a = −6, b = 4, dan c = −8. Berdasarkan informasi tersebut, pilih semua jawaban yang benar.",
-    options: [
-      "Hasil dari a − b sama dengan b − a.",
-      "Hasil dari b × c adalah −32.",
-      "Hasil dari a + b + c adalah −10.",
-      "Hasil dari (a × b) − (b × c) adalah −56.",
-    ],
-    answers: [1, 2],
+      "Bu Ratna ditawari sebidang tanah berukuran 38 m × 21 m dengan harga Rp1.980.000 per meter persegi. Perkiraan harga seluruh tanah yang paling mendekati adalah …",
+    options: ["1,2 miliar rupiah", "1,6 miliar rupiah", "2,5 miliar rupiah", "900 juta rupiah"],
+    answer: 1,
     explanation:
-      "a − b = −10 sedangkan b − a = 10. b × c = −32 dan a + b + c = −10. Nilai (a × b) − (b × c) = −24 − (−32) = 8.",
+      "Luas tanah = 38 × 21 = 798 m². Harganya Rp1.580.040.000, paling dekat dengan Rp1,6 miliar.",
+  },
+  {
+    kind: "true-false",
+    number: 2,
+    prompt:
+      "Andi berdiri di dermaga yang tingginya sama dengan permukaan laut. Bayu berada di puncak menara pantai, sedangkan Candra sedang menyelam. Tentukan Benar atau Salah.",
+    statements: [
+      "Ketinggian posisi Andi dinyatakan dengan 0 m.",
+      "Ketinggian posisi Bayu dinyatakan dengan bilangan bulat positif.",
+      "Dalam bilangan bulat, posisi Candra lebih tinggi daripada posisi Bayu.",
+    ],
+    answers: [true, true, false],
+    explanation:
+      "Permukaan laut dinyatakan 0, posisi di atasnya positif, dan posisi di bawah permukaan laut negatif.",
+  },
+  {
+    kind: "true-false",
+    number: 3,
+    prompt:
+      "Dani membeli Paket X berisi 8 GB. Ia memakai 25% kuota untuk media sosial, 2,6 GB untuk menonton video, 2/5 GB untuk pesan singkat, dan sisanya untuk gim. Tentukan Benar atau Salah.",
+    statements: [
+      "Kuota untuk gim adalah 3/8 bagian.",
+      "Kuota untuk gim sebanyak 2,5 GB.",
+      "Kuota terbanyak dipakai untuk gim.",
+    ],
+    answers: [true, false, true],
+    explanation:
+      "Media sosial memakai 2 GB dan pesan singkat 0,4 GB. Sisa untuk gim = 8 − 2 − 2,6 − 0,4 = 3 GB, yaitu 3/8 dari kuota.",
+    images: img(3),
   },
   {
     kind: "single",
-    number: 2,
-    prompt:
-      "Suhu di dalam freezer menunjukkan −12°C, sedangkan suhu di dapur 29°C. Selisih suhu di kedua tempat tersebut adalah ….",
-    options: ["17°C", "41°C", "31°C", "43°C"],
-    answer: 1,
-    explanation: "Selisih suhu = 29 − (−12) = 29 + 12 = 41°C.",
-  },
-  {
-    kind: "multiple",
-    number: 3,
-    prompt:
-      "Bu Sari mencampur 30 kg gula jenis A seharga Rp14.000/kg dan 20 kg gula jenis B seharga Rp9.000/kg. Campuran dikemas dalam kemasan 1 kg dengan komposisi sama. Setiap kemasan dijual Rp13.200. Pilih semua jawaban yang benar.",
-    options: [
-      "Bagian gula A dalam setiap kemasan adalah 0,6 kg.",
-      "Bagian gula B dalam setiap kemasan adalah 0,5 kg.",
-      "Penghasilan Bu Sari setelah menjual semua gula adalah Rp660.000.",
-      "Bu Sari memperoleh keuntungan sebesar 12%.",
-    ],
-    answers: [0, 2],
-    explanation:
-      "Total gula 50 kg menjadi 50 kemasan. Setiap kemasan berisi 0,6 kg gula A dan 0,4 kg gula B. Penghasilan Rp660.000, modal Rp600.000, sehingga untung 10%, bukan 12%.",
-  },
-  {
-    kind: "multiple",
     number: 4,
     prompt:
-      "Kartu pecahan terkecil, A, bernilai 2/3 dan kartu terbesar, D, bernilai 5/6. Pecahan manakah yang mungkin menjadi nilai kartu B dan C? Pilih semua jawaban yang benar.",
-    options: ["7/10", "17/24", "9/10", "3/5"],
-    optionImages: [
-      image("q04-option-a"),
-      image("q04-option-b"),
-      image("q04-option-c"),
-      image("q04-option-d"),
-    ],
-    answers: [0, 1],
+      "Gaji Wulan dipakai 1/5 bagian untuk sewa kos. Dari sisanya, 1/4 untuk makan. Dari sisa berikutnya, 1/3 dikirim ke orang tua. Sisa terakhir ditabung. Bagian gaji yang ditabung adalah …",
+    options: ["1/5", "3/10", "2/5", "1/2"],
+    answer: 2,
     explanation:
-      "Nilainya harus lebih besar dari 2/3 dan lebih kecil dari 5/6. Pecahan 7/10 dan 17/24 berada di antara kedua batas tersebut.",
+      "Setelah sewa tersisa 4/5. Setelah makan tersisa 3/4 dari 4/5, lalu setelah mengirim uang tersisa 2/3 dari jumlah itu. Jadi tabungan = 4/5 × 3/4 × 2/3 = 2/5.",
   },
   {
     kind: "single",
     number: 5,
     prompt:
-      "Diketahui bilangan berpangkat A = (−8)⁴ dan B = 4⁶. Pernyataan yang benar adalah ….",
-    options: ["A = B", "A > B", "A < B", "A = −B"],
-    answer: 0,
-    explanation:
-      "A = (−8)⁴ = 2¹² dan B = 4⁶ = (2²)⁶ = 2¹². Jadi A = B.",
+      "Urutan bilangan 0,6; 3/4; 5/8; dan 7% dari yang terkecil adalah …",
+    options: [
+      "0,6; 5/8; 3/4; 7%",
+      "7%; 0,6; 5/8; 3/4",
+      "7%; 5/8; 0,6; 3/4",
+      "3/4; 5/8; 0,6; 7%",
+    ],
+    answer: 1,
+    explanation: "Dalam desimal, nilainya berturut-turut 0,6; 0,75; 0,625; dan 0,07.",
   },
   {
     kind: "single",
     number: 6,
-    prompt: "Bentuk sederhana dari pecahan bentuk akar berikut adalah ….",
-    images: [image("q06-expression")],
-    options: ["28√6/5", "14", "28√6/15", "28√2/15"],
-    optionImages: [
-      image("q06-option-a"),
-      image("q06-option-b"),
-      image("q06-option-c"),
-      image("q06-option-d"),
-    ],
-    answer: 2,
-    explanation:
-      "Sederhanakan pembilang menjadi 28√2 dan penyebut menjadi 5√3. Rasionalisasi penyebut memberi 28√6/15, yaitu pilihan C.",
+    prompt: "Hasil dari (−2)⁴ + (−2)³ + (−2)² + (−2)¹ + (−2)⁰ adalah …",
+    options: ["−31", "11", "15", "31"],
+    answer: 1,
+    explanation: "Hitung setiap pangkat: 16 − 8 + 4 − 2 + 1 = 11.",
   },
   {
-    kind: "true-false",
+    kind: "multiple",
     number: 7,
     prompt:
-      "Satu botol minuman berisi 400 mL campuran susu, air, dan sirup dengan perbandingan 4 : 3 : 1. Tentukan Benar atau Salah.",
-    statements: [
-      "Banyak susu dalam satu botol adalah 200 mL.",
-      "Banyak sirup dalam satu botol adalah 40 mL.",
-      "Dalam 1 liter minuman terdapat air sebanyak 375 mL.",
+      "Pada peta, jarak kota K–L 8 cm, K–M 14 cm, dan L–M 17 cm. Jarak sebenarnya K–L adalah 40 km. Pilih semua jawaban yang benar.",
+    options: [
+      "Skala peta 1 : 500.000.",
+      "Jarak sebenarnya K–M 70 km.",
+      "Jarak sebenarnya L–M 80 km.",
+      "Selisih jarak sebenarnya L–M dan K–L 45 km.",
     ],
-    answers: [true, false, true],
+    answers: [0, 1, 3],
     explanation:
-      "Jumlah bagian adalah 8. Dalam 400 mL, satu bagian 50 mL, sehingga susu 200 mL dan sirup 50 mL. Dalam 1 liter, air sebanyak 3/8 × 1.000 = 375 mL.",
+      "40 km ÷ 8 cm menghasilkan skala 1 : 500.000. Maka K–M = 70 km dan L–M = 85 km; selisih L–M dan K–L adalah 45 km.",
   },
   {
     kind: "true-false",
     number: 8,
     prompt:
-      "Pesanan A dikerjakan 12 penjahit dalam 30 hari, sedangkan pesanan B dikerjakan 10 penjahit dalam 48 hari. Keduanya harus selesai dalam 24 hari tanpa mengurangi pekerja yang sudah ada. Tentukan Benar atau Salah.",
+      "Harga beras dinyatakan dengan Rp144.000 per 12 kg. Tentukan Benar atau Salah.",
     statements: [
-      "Pesanan A perlu tambahan penjahit sebanyak 3 orang.",
-      "Pesanan B cukup dikerjakan oleh 18 penjahit.",
-      "Konveksi membutuhkan tambahan penjahit baru sebanyak 13 orang.",
+      "Harga satuannya Rp12.000/kg.",
+      "Laju tersebut ekuivalen dengan Rp60.000/5 kg.",
+      "Harga 35 kg beras Rp400.000.",
     ],
-    answers: [true, false, true],
+    answers: [true, true, false],
     explanation:
-      "Beban kerja A adalah 12 × 30 = 360 hari-orang, jadi perlu 15 penjahit (tambah 3). Beban B 10 × 48 = 480 hari-orang, jadi perlu 20 penjahit (tambah 10). Total tambahan 13 orang.",
+      "Harga per kilogram = Rp144.000 ÷ 12 = Rp12.000. Lima kilogram berharga Rp60.000 dan 35 kg berharga Rp420.000.",
   },
   {
-    kind: "multiple",
+    kind: "true-false",
     number: 9,
     prompt:
-      "Kebun berbentuk persegi panjang memiliki keliling tidak lebih dari 86 m. Panjangnya 7 m lebih dari lebarnya. Pilih semua jawaban yang benar.",
-    options: [
-      "Panjang kebun ≤ 25 m.",
-      "Lebar kebun > 18 m.",
-      "Jumlah panjang dan lebar kebun ≤ 43 m.",
-      "Luas kebun ≤ 400 m².",
+      "Diketahui pertidaksamaan 3(2x + 4) − 5 < −2(x − 3) + 13. Tentukan Benar atau Salah.",
+    statements: [
+      "Batas nilainya x < 1½.",
+      "Bilangan bulat terbesar yang memenuhi adalah 1.",
+      "Nilai x terkecil yang memenuhi adalah 1½.",
     ],
-    answers: [0, 2],
+    answers: [true, true, false],
     explanation:
-      "Jika lebar l, panjangnya l + 7. Dari 2(2l + 7) ≤ 86 diperoleh l ≤ 18 dan panjang ≤ 25. Jumlah panjang dan lebar paling besar 43 m. Luas maksimum 18 × 25 = 450 m².",
+      "Pertidaksamaan setara dengan 6x + 7 < −2x + 19, sehingga 8x < 12 atau x < 1½. Tidak ada nilai terkecil karena himpunan penyelesaian tak berbatas ke bawah.",
   },
   {
-    kind: "true-false",
+    kind: "multiple",
     number: 10,
     prompt:
-      "Diketahui bentuk aljabar 4(3x − 5) − 7x + 6 + 2x − 9. Tentukan Benar atau Salah.",
-    statements: [
-      "Bentuk aljabar tersebut ekuivalen dengan 12x − 20 − 5x − 3.",
-      "Bentuk sederhana dari suku konstanta adalah −14.",
-      "Bentuk sederhana dari suku yang memuat variabel adalah 7x.",
+      "Pada tahun 2026, jumlah usia Paman dan dua kali usia Kakak adalah 56 tahun. Selisih usia mereka 20 tahun, dan Paman lebih tua. Pilih semua jawaban yang benar.",
+    options: [
+      "Usia Paman 32 tahun.",
+      "Usia Kakak 12 tahun.",
+      "Paman lahir pada tahun 1996.",
+      "Kakak lahir pada tahun 2014.",
     ],
-    answers: [true, false, true],
+    answers: [0, 1, 3],
     explanation:
-      "Bentuk sederhana ialah 12x − 20 − 7x + 6 + 2x − 9 = 7x − 23. Bentuk 12x − 20 − 5x − 3 juga sama dengan 7x − 23.",
+      "Jika usia Paman p dan Kakak k, p + 2k = 56 serta p − k = 20. Diperoleh p = 32 dan k = 12. Tahun lahir mereka 1994 dan 2014.",
   },
   {
-    kind: "multiple",
+    kind: "true-false",
     number: 11,
     prompt:
-      "Diketahui x adalah penyelesaian dari 4(2x − 3) = 3(x + 6). Pilih semua jawaban yang benar.",
-    options: [
-      "Hasil dari 3x − 4 adalah 14.",
-      "Hasil dari 2x + 5 adalah 15.",
-      "Persamaan tersebut ekuivalen dengan 5x = 30.",
-      "Persamaan tersebut ekuivalen dengan 8x − 3 = 3x + 18.",
-    ],
-    answers: [0, 2],
-    explanation:
-      "Persamaan menjadi 8x − 12 = 3x + 18, sehingga 5x = 30 dan x = 6. Maka 3x − 4 = 14, sedangkan 2x + 5 = 17.",
-  },
-  {
-    kind: "true-false",
-    number: 12,
-    prompt:
-      "Perhatikan diagram panah berikut dan tentukan Benar atau Salah untuk setiap pernyataan.",
-    images: [image("q12-function-mapping")],
+      "Ibu memakai habis 4 kg terigu dan 5 kg gula. Satu adonan kue A memerlukan 200 g terigu dan 100 g gula; kue B memerlukan 100 g terigu dan 200 g gula. Satu adonan menghasilkan satu kue. Harga kue A Rp30.000 dan kue B Rp20.000. Tentukan Benar atau Salah.",
     statements: [
-      "Rumus fungsi f(x) = 3x + 1.",
-      "Untuk domain x = −4, nilai fungsi adalah −13.",
-      "Untuk domain x = 2h − 1, nilai fungsi adalah 6h − 2.",
+      "Ibu membuat 10 kue A.",
+      "Total kue yang dibuat 40 buah.",
+      "Total penjualan Rp700.000.",
     ],
     answers: [true, false, true],
     explanation:
-      "Pola pemetaan memberi f(x) = 3x + 1. Nilai f(−4) = −11, bukan −13. Sementara f(2h − 1) = 3(2h − 1) + 1 = 6h − 2.",
+      "Misalkan banyak adonan A dan B berturut-turut a dan b. Dari bahan diperoleh 2a + b = 40 dan a + 2b = 50, sehingga a = 10 dan b = 20. Total kue 30 dan penjualan Rp700.000.",
   },
   {
     kind: "single",
-    number: 13,
-    prompt: "Grafik fungsi linear f(x) = −2x + 4 adalah ….",
-    images: [image("q13-linear-graphs")],
-    options: ["Grafik A", "Grafik B", "Grafik C", "Grafik D"],
-    answer: 3,
-    explanation:
-      "Grafik yang benar memiliki gradien −2 dan memotong sumbu Y di (0, 4) serta sumbu X di (2, 0), yaitu grafik D.",
+    number: 12,
+    prompt: "Hasil pengurangan 7mn − 9 oleh 4 + 2mn adalah …",
+    options: ["5mn − 13", "5mn − 5", "9mn − 5", "9mn − 13"],
+    answer: 0,
+    explanation: "(7mn − 9) − (4 + 2mn) = 7mn − 9 − 4 − 2mn = 5mn − 13.",
   },
   {
-    kind: "true-false",
+    kind: "multiple",
+    number: 13,
+    prompt:
+      "Perhatikan grafik tarif pengiriman barang. Pola garis berlaku juga untuk jarak yang lebih jauh. Pilih semua jawaban yang benar.",
+    options: [
+      "Kenaikan tarif setiap 1 km adalah Rp4.000.",
+      "Konstanta fungsi tarif adalah Rp3.000.",
+      "Tarif untuk 10 km Rp43.000.",
+      "Tarif untuk 21 km Rp90.000.",
+    ],
+    answers: [0, 1, 2],
+    explanation:
+      "Kenaikan dari 2 km ke 4 km adalah Rp8.000, jadi gradien Rp4.000/km. Fungsi tarifnya f(x) = 4.000x + 3.000; f(10) = Rp43.000 dan f(21) = Rp87.000.",
+    images: img(13),
+  },
+  {
+    kind: "multiple",
     number: 14,
     prompt:
-      "Gunakan informasi berikut tentang ragi untuk menjawab soal 14–16. Ragi mula-mula berjumlah 5 sel pada pukul 06.00 dan membelah menjadi dua setiap 20 menit. Tentukan Benar atau Salah.",
-    images: [image("q14-yeast"), image("q14-cell-cycle")],
+      "Perhatikan diagram Cartesius relasi dari himpunan X ke himpunan Y. Pilih semua jawaban yang benar.",
+    options: [
+      "Relasinya adalah “faktor dari”.",
+      "Domain = {2, 3, 5}.",
+      "Kodomain = {4, 6, 9, 10}.",
+      "Range = {4, 6, 10}.",
+    ],
+    answers: [0, 1, 2],
+    explanation:
+      "Titik-titiknya (2,4), (2,6), (2,10), (3,6), (3,9), dan (5,10). Setiap nilai X merupakan faktor dari pasangannya; domain dan kodomain seperti pada diagram, sedangkan range juga memuat 9.",
+    images: img(14),
+  },
+  {
+    kind: "true-false",
+    number: 15,
+    prompt:
+      "Sebuah bola dijatuhkan dari ketinggian 8 m. Setiap memantul, tingginya menjadi setengah dari tinggi sebelumnya. Tentukan Benar atau Salah.",
     statements: [
-      "Pada pukul 07.00, ragi telah membelah diri sebanyak 3 kali.",
-      "Banyak sel ragi setelah pembelahan keempat adalah 100.",
-      "Banyak sel ragi setelah 4 jam adalah 5 × 2¹².",
+      "Tinggi pantulan ke-2 adalah 2 m.",
+      "Tinggi pantulan ke-4 adalah seperdelapan tinggi awal.",
+      "Panjang lintasan sampai bola jatuh kembali setelah pantulan ke-4 adalah 23 m.",
     ],
     answers: [true, false, true],
     explanation:
-      "Siklus berlangsung tiap 20 menit. Dalam satu jam ada 3 siklus, setelah empat pembelahan ada 5 × 2⁴ = 80 sel, dan dalam 4 jam ada 12 siklus.",
+      "Tinggi pantulan berturut-turut adalah 4, 2, 1, dan 0,5 m. Lintasan sampai kembali ke tanah setelah pantulan ke-4 ialah 8 + 2(4 + 2 + 1 + 0,5) = 23 m.",
+  },
+  {
+    kind: "true-false",
+    number: 16,
+    prompt:
+      "Atap pendopo berbentuk limas dengan alas persegi 10 m × 10 m dan tinggi 12 m. Tentukan Benar atau Salah.",
+    statements: [
+      "Luas alas atap 100 m².",
+      "Luas genting minimum yang menutup sisi tegak 260 m².",
+      "Volume ruang atap 1.200 m³.",
+    ],
+    answers: [true, true, false],
+    explanation:
+      "Tinggi sisi tegak = √(12² + 5²) = 13 m. Luas selimut = 4 × ½ × 10 × 13 = 260 m². Volume limas = ⅓ × 100 × 12 = 400 m³.",
+  },
+  {
+    kind: "true-false",
+    number: 17,
+    prompt:
+      "Pada gambar, titik B, C, dan D segaris. Tentukan Benar atau Salah.",
+    statements: [
+      "Nilai x adalah 15.",
+      "Besar ∠BAC adalah 40°.",
+      "Besar ∠ACD adalah 95°.",
+    ],
+    answers: [true, true, false],
+    explanation:
+      "Sudut luar di C sama dengan jumlah dua sudut dalam tak berdekatan: 5x + 10 = (2x + 10) + (x + 30), sehingga x = 15. Maka ∠BAC = 40° dan ∠ACD = 85°.",
+    images: img(17),
   },
   {
     kind: "multiple",
-    number: 15,
+    number: 18,
     prompt:
-      "Dengan informasi pertumbuhan ragi pada soal sebelumnya, pilih semua jawaban yang benar.",
-    images: [image("q14-cell-cycle")],
+      "Pengamatan dari Menara Suar: petugas berada 120 m di atas permukaan laut. Kapal A dan B berada pada satu garis lurus di sisi menara yang sama. Jarak pandang ke kapal A 130 m dan ke kapal B 200 m. Pilih semua jawaban yang benar.",
     options: [
-      "Banyak sel ragi pada pukul 06.40 adalah 20.",
-      "Banyak sel ragi pada pukul 07.00 adalah 30.",
-      "Banyak sel ragi pada pukul 07.20 adalah 80.",
-      "Banyak sel ragi pada pukul 08.00 adalah 640.",
+      "Jarak kaki menara ke kapal A 50 m.",
+      "Jarak kaki menara ke kapal B 160 m.",
+      "Jarak kapal A dan B 110 m.",
+      "Jarak menara ke kapal B empat kali jarak menara ke kapal A.",
     ],
-    answers: [0, 2],
+    answers: [0, 1, 2],
     explanation:
-      "Jumlah sel berturut-turut: pukul 06.40 = 5 × 2² = 20, 07.00 = 40, 07.20 = 80, dan 08.00 = 320.",
+      "Dengan Teorema Pythagoras, jarak mendatar ke A = √(130² − 120²) = 50 m, dan ke B = √(200² − 120²) = 160 m. Jarak kedua kapal 110 m, sedangkan 160 bukan empat kali 50.",
+    images: img(18),
+  },
+  {
+    kind: "true-false",
+    number: 19,
+    prompt:
+      "Berdasarkan informasi Menara Suar: jarak mendatar menara ke kapal A 50 m dan ke kapal B 160 m. Kecepatan kapal A 25 m/menit dan kapal B 64 m/menit. Tentukan Benar atau Salah.",
+    statements: [
+      "Kapal A tiba 30 detik lebih cepat daripada kapal B.",
+      "Dengan kecepatan 20 m/menit, kapal A tiba dalam 2 menit 30 detik.",
+      "Dengan kecepatan 80 m/menit, kapal B tiba dalam 2 menit 24 detik.",
+    ],
+    answers: [true, true, false],
+    explanation:
+      "Waktu awal A = 50/25 = 2 menit dan B = 160/64 = 2,5 menit, selisih 30 detik. Jika kecepatan A 20 m/menit, waktunya 2,5 menit; jika B 80 m/menit, waktunya 2 menit.",
   },
   {
     kind: "single",
-    number: 16,
-    prompt:
-      "Ukuran sel ragi adalah 0,00054 cm. Bentuk notasi ilmiahnya dalam meter adalah ….",
-    options: [
-      "5,4 × 10⁻⁴ m",
-      "5,4 × 10⁻⁶ m",
-      "54 × 10⁻⁵ m",
-      "54 × 10⁻⁶ m",
-    ],
-    answer: 1,
-    explanation:
-      "0,00054 cm = 5,4 × 10⁻⁴ cm. Karena 1 cm = 10⁻² m, ukurannya menjadi 5,4 × 10⁻⁶ m.",
-  },
-  {
-    kind: "multiple",
-    number: 17,
-    prompt:
-      "Harga 4 donat sama dengan harga 3 roti. Harga 2 donat dan 5 roti adalah Rp26.000. Pilih semua jawaban yang benar.",
-    options: [
-      "Harga satu donat adalah Rp3.000.",
-      "Harga satu roti adalah Rp5.000.",
-      "Selisih harga roti dan donat adalah Rp1.000.",
-      "Harga 3 donat dan 2 roti adalah Rp18.000.",
-    ],
-    answers: [0, 2],
-    explanation:
-      "Misalkan harga donat d dan roti r. Dari 4d = 3r diperoleh d = 3r/4. Substitusi ke 2d + 5r = 26.000 memberi r = 4.000 dan d = 3.000. Selisihnya Rp1.000.",
-  },
-  {
-    kind: "true-false",
-    number: 18,
-    prompt:
-      "Sudut siku-siku dibagi menjadi dua bagian. Besar salah satu bagian 1,5 kali bagian lainnya. Tentukan Benar atau Salah.",
-    statements: [
-      "Besar sudut yang lebih besar adalah 54°.",
-      "Besar sudut yang lebih kecil adalah 30°.",
-      "Selisih besar kedua sudut adalah 18°.",
-    ],
-    answers: [true, false, true],
-    explanation:
-      "Jika sudut kecil x, maka x + 1,5x = 90°, sehingga x = 36° dan sudut besar 54°. Selisihnya 18°.",
-  },
-  {
-    kind: "multiple",
-    number: 19,
-    prompt:
-      "Perhatikan ukuran sisi berikut: (i) 6, 8, 10 cm; (ii) 7, 9, 12 cm; (iii) 9, 12, 14 cm; (iv) 12, 16, 21 cm. Pilih semua klasifikasi yang benar.",
-    options: [
-      "Ukuran (i) membentuk segitiga siku-siku.",
-      "Ukuran (ii) membentuk segitiga lancip.",
-      "Ukuran (iii) membentuk segitiga lancip.",
-      "Ukuran (iv) membentuk segitiga tumpul.",
-    ],
-    answers: [0, 2, 3],
-    explanation:
-      "(i) memenuhi 6² + 8² = 10². (ii) tumpul karena 7² + 9² < 12². (iii) lancip karena 9² + 12² > 14². (iv) tumpul karena 12² + 16² < 21².",
-  },
-  {
-    kind: "true-false",
     number: 20,
     prompt:
-      "Gunakan informasi berikut untuk soal 20–21. Layar perahu berbentuk segitiga siku-siku ABC, dengan siku-siku di B, AB = 20 cm, BC = 15 cm, AD : DB = 3 : 2, dan DE sejajar BC. Tentukan Benar atau Salah.",
-    images: [image("q20-boat-sail")],
-    statements: [
-      "Segitiga ADE sebangun dengan segitiga ABC.",
-      "Panjang sisi DE adalah 10 cm.",
-      "Panjang sisi AC adalah 25 cm.",
-    ],
-    answers: [true, false, true],
+      "Kapal B bergerak 40 m mendekati menara. Jika tinggi petugas 120 m dan jarak mendatar awal menara ke kapal B 160 m, jarak petugas ke kapal B sekarang sekitar … (√2 = 1,41).",
+    options: ["150 m", "169 m", "180 m", "200 m"],
+    answer: 1,
     explanation:
-      "Karena DE sejajar BC, segitiga ADE sebangun dengan ABC. AD = 12 cm sehingga DE = (12/20) × 15 = 9 cm. AC = √(20² + 15²) = 25 cm.",
+      "Jarak mendatar baru = 160 − 40 = 120 m. Jarak pandang = √(120² + 120²) = 120√2 ≈ 169 m.",
+  },
+  {
+    kind: "single",
+    number: 21,
+    prompt:
+      "Trapesium ABCD memiliki AB ∥ CD, AB = 10 cm, dan CD = 20 cm. Titik Q pada AD dan P pada BC sehingga PQ ∥ AB dan AQ : QD = 2 : 3. Panjang PQ adalah …",
+    options: ["12 cm", "14 cm", "15 cm", "16 cm"],
+    answer: 1,
+    explanation:
+      "Q berada 2/5 bagian dari A menuju D. Panjang ruas sejajar berubah linier dari 10 cm menjadi 20 cm, sehingga PQ = 10 + 2/5(20 − 10) = 14 cm.",
   },
   {
     kind: "multiple",
-    number: 21,
-    prompt:
-      "Berdasarkan informasi layar perahu pada soal sebelumnya, pilih semua jawaban yang benar.",
-    images: [image("q20-boat-sail")],
-    options: [
-      "Panjang sisi AE adalah 15 cm.",
-      "Panjang sisi EC adalah 12 cm.",
-      "Keliling trapesium DBCE adalah 42 cm.",
-      "Perbandingan luas segitiga ADE dengan luas segitiga ABC adalah 3 : 5.",
-    ],
-    answers: [0, 2],
-    explanation:
-      "Rasio kesebangunan adalah 12:20 = 3:5, sehingga AE = 15 cm dan EC = 10 cm. Keliling DBCE = 8 + 15 + 10 + 9 = 42 cm. Perbandingan luas adalah 9:25.",
-  },
-  {
-    kind: "true-false",
     number: 22,
     prompt:
-      "Kipas kertas berbentuk juring dengan jari-jari 15 cm dan sudut pusat 120°. Tentukan Benar atau Salah.",
-    images: [image("q23-folding-fan")],
-    statements: [
-      "Panjang pita pada tepi lengkung sebuah kipas adalah 10π cm.",
-      "Luas kertas minimum untuk sebuah kipas adalah 90π cm².",
-      "Perbandingan luas kipas dengan luas lingkaran berjari-jari 15 cm adalah 1 : 3.",
+      "Pada segitiga ABC dan PQR diketahui AB = PQ, BC = QR, dan ∠B = ∠Q. Pilih semua jawaban yang benar.",
+    options: [
+      "Segitiga ABC dan PQR kongruen.",
+      "∠A = ∠P.",
+      "∠C = ∠P.",
+      "AC = PR.",
     ],
-    answers: [true, false, true],
+    answers: [0, 1, 3],
     explanation:
-      "Panjang busur = 120/360 × 2π × 15 = 10π cm. Luas juring = 75π cm², bukan 90π cm². Juring menempati 1/3 lingkaran.",
+      "Dua sisi dan sudut apit yang bersesuaian sama, maka segitiga kongruen dengan korespondensi A↔P, B↔Q, C↔R. Jadi ∠A = ∠P dan AC = PR.",
   },
   {
     kind: "true-false",
     number: 23,
     prompt:
-      "Garis PQ pada gambar mengalami rotasi, translasi, atau refleksi. Tentukan Benar atau Salah.",
-    images: [image("q24-coordinate-line")],
+      "Pak Arif mengolah lahan belakang rumahnya. ABDE berbentuk persegi panjang, BD ⟂ DC, BD = DC = 14 m, BC = 14√2 m, dan AB = 7 m. Setengah lingkaran berdiameter AE menjadi kolam, sedangkan bagian lainnya ditanami sayuran. Gunakan π = 22/7. Tentukan Benar atau Salah.",
     statements: [
-      "Rotasi 90° berlawanan arah jarum jam berpusat di O(0, 0) menghasilkan persamaan x + y = −1.",
-      "Translasi oleh (3, −2) menghasilkan persamaan y = x − 2.",
-      "Refleksi terhadap sumbu Y menghasilkan persamaan y = −x + 1.",
+      "Diameter setengah lingkaran sama dengan panjang DC.",
+      "Jari-jari setengah lingkaran sama dengan panjang AB.",
+      "Luas daerah sayuran sama dengan dua kali luas kolam.",
     ],
-    answers: [true, false, true],
+    answers: [true, true, false],
     explanation:
-      "Garis awal y = x + 1. Rotasi 90° menghasilkan y = −x − 1. Translasi (3, −2) menghasilkan y = x − 4, sedangkan refleksi sumbu Y menghasilkan y = −x + 1.",
+      "AE = BD = 14 m = DC, sehingga jari-jari kolam 7 m = AB. Luas kolam 77 m², sedangkan luas sayuran 119 m², bukan 154 m².",
+    images: img(23, 2),
   },
   {
-    kind: "single",
+    kind: "multiple",
     number: 24,
     prompt:
-      "Kolam renang memiliki kedalaman 2 m di sisi dangkal dan 4 m di sisi dalam. Permukaan kolam berukuran 12 m × 5 m dan dasarnya miring teratur. Volume air maksimum adalah ….",
-    images: [image("q25-pool")],
-    options: ["120 m³", "180 m³", "240 m³", "360 m³"],
-    answer: 1,
+      "Pada lahan Pak Arif, ABDE berbentuk persegi panjang dengan BD = DC = 14 m dan AB = 7 m. Setengah lingkaran berdiameter AE menjadi kolam (π = 22/7). Pilih semua jawaban yang benar.",
+    options: [
+      "Jari-jari kolam 7 m.",
+      "Panjang EC = 21 m.",
+      "Luas kolam 154 m².",
+      "Panjang busur kolam 22 m.",
+    ],
+    answers: [0, 1, 3],
     explanation:
-      "Penampang memanjang berbentuk trapesium dengan luas ½(2 + 4) × 12 = 36 m². Volume = 36 × 5 = 180 m³.",
+      "Jari-jari kolam = 7 m. EC = ED + DC = AB + DC = 7 + 14 = 21 m. Luas kolam setengah lingkaran = 77 m², dan panjang busur setengah lingkaran = πr = 22 m.",
   },
   {
     kind: "single",
     number: 25,
     prompt:
-      "Hiasan pagar berbentuk bola beton berdiameter 42 cm. Jika 1 m³ beton bermassa 2.500 kg dan π = 22/7, perkiraan berat bola adalah ….",
-    images: [image("q26-concrete-sphere")],
-    options: ["49 kg", "73 kg", "85 kg", "97 kg"],
-    answer: 3,
+      "Pada lahan Pak Arif, ABDE berbentuk persegi panjang dengan BD = DC = 14 m dan AB = 7 m. Setengah lingkaran berdiameter AE menjadi kolam (π = 22/7). Luas daerah yang ditanami sayuran adalah …",
+    options: ["98 m²", "119 m²", "154 m²", "196 m²"],
+    answer: 1,
     explanation:
-      "Jari-jari 0,21 m. Volume bola = 4/3 × 22/7 × 0,21³ ≈ 0,0388 m³. Massanya sekitar 0,0388 × 2.500 ≈ 97 kg.",
+      "Luas daerah gabungan = luas persegi panjang ABDE + luas segitiga BDC − luas kolam. Hasilnya 7×14 + ½×14×14 − ½×(22/7)×7² = 98 + 98 − 77 = 119 m².",
+  },
+  {
+    kind: "multiple",
+    number: 26,
+    prompt:
+      "Persegi ABCD memiliki titik A(2, 1), B(5, 1), dan C(5, 4). Pilih semua jawaban yang benar.",
+    options: [
+      "Translasi (−4, 3) membawa D ke (−2, 7).",
+      "Rotasi B 90° searah jarum jam berpusat (2, 2) menghasilkan (1, −1).",
+      "Pencerminan terhadap y = x mengubah ABCD menjadi persegi panjang bukan persegi.",
+      "Dilatasi [O, 2] membuat luasnya menjadi 4 kali luas semula.",
+    ],
+    answers: [0, 1, 3],
+    explanation:
+      "Titik D = (2,4), sehingga translasi menghasilkan (−2,7). Rotasi B: vektor relatif (3,−1) berubah menjadi (−1,−3), jadi titik bayangannya (1,−1). Refleksi mempertahankan bentuk persegi; dilatasi faktor 2 mengalikan luas dengan 4.",
   },
   {
     kind: "true-false",
-    number: 26,
+    number: 27,
     prompt:
-      "Peta menunjukkan jalan R–T sepanjang 9 km, T–S sepanjang 12 km, P–S sepanjang 9 km, dan R–P sepanjang 12 km. Jalan R–T tegak lurus T–S. Tentukan Benar atau Salah.",
-    images: [image("q28-route-map")],
+      "Tabel nilai ulangan berikut memiliki rata-rata 79. Tentukan Benar atau Salah.",
+    table: {
+      headers: ["Nilai", "60", "70", "80", "90", "100"],
+      rows: [["Frekuensi", "2", "5", "x", "3", "2"]],
+    },
     statements: [
-      "Panjang jalan pintas dari R ke S adalah 15 km.",
-      "Melalui jalan pintas, Dika menghemat 5 km dibandingkan melewati toko.",
-      "Keliling lintasan R–T–S–P–R adalah 42 km.",
+      "Banyak siswa bernilai 80 adalah 8 orang.",
+      "Median data tersebut 75.",
+      "Jangkauan data tersebut 40.",
     ],
     answers: [true, false, true],
     explanation:
-      "Jalan pintas = √(9² + 12²) = 15 km. Lewat toko jaraknya 21 km, jadi penghematan 6 km. Keliling lintasan = 9 + 12 + 9 + 12 = 42 km.",
-  },
-  {
-    kind: "single",
-    number: 27,
-    prompt:
-      "Survei kegiatan ekstrakurikuler favorit 40 siswa menghasilkan tabel berikut. Diagram lingkaran yang tepat adalah ….",
-    images: [image("q29-pie-chart-options")],
-    table: {
-      headers: ["Kegiatan", "Frekuensi"],
-      rows: [
-        ["Pramuka", "12"],
-        ["Futsal", "10"],
-        ["Paduan suara", "8"],
-        ["Robotik", "6"],
-        ["Seni lukis", "4"],
-      ],
-    },
-    options: ["Diagram A", "Diagram B", "Diagram C", "Diagram D"],
-    answer: 0,
-    explanation:
-      "Persentase tiap kegiatan berturut-turut adalah 30%, 25%, 20%, 15%, dan 10%. Diagram A menunjukkan persentase tersebut.",
+      "Persamaan rata-rata (940 + 80x)/(12 + x) = 79 memberi x = 8. Ada 20 data; posisi ke-10 dan ke-11 bernilai 80, jadi median 80. Jangkauan = 100 − 60 = 40.",
   },
   {
     kind: "multiple",
     number: 28,
     prompt:
-      "Diagram batang menunjukkan nilai kuis Matematika dari 15 siswa kelas IX-B. Pilih semua jawaban yang benar.",
-    images: [image("q30-score-chart")],
+      "Prisma ABC.FED beralas segitiga siku-siku di B dengan AB = 12 cm, BC = 5 cm, dan tinggi prisma 20 cm. Pilih semua jawaban yang benar.",
     options: [
-      "Modus data tersebut adalah 8.",
-      "Median data tersebut adalah 8.",
-      "Jangkauan data tersebut adalah 4.",
-      "Banyak siswa yang nilainya lebih dari 6 adalah 10.",
+      "Luas alas prisma 30 cm².",
+      "Luas seluruh sisi tegak 600 cm².",
+      "Volume prisma 600 cm³.",
+      "Luas permukaan prisma 630 cm².",
     ],
-    answers: [0, 2],
+    answers: [0, 1, 2],
     explanation:
-      "Data berurutan memiliki modus 8. Data ke-8 (median) adalah 7. Jangkauan 8 − 4 = 4, dan jumlah siswa dengan nilai di atas 6 adalah 4 + 5 = 9.",
+      "Sisi miring alas AC = 13 cm. Luas alas = ½×12×5 = 30 cm². Luas sisi tegak = (12+5+13)×20 = 600 cm²; volume = 30×20 = 600 cm³ dan luas permukaan = 600+2×30 = 660 cm².",
+    images: img(28),
   },
   {
     kind: "true-false",
     number: 29,
     prompt:
-      "Roda spin memiliki 8 bagian sama besar, dengan warna dan nomor seperti pada gambar. Tentukan Benar atau Salah.",
-    images: [image("q31-spinner")],
-    statements: [
-      "Peluang jarum berhenti di warna merah adalah 3/8.",
-      "Peluang jarum berhenti pada bilangan genap adalah 3/8.",
-      "Jika roda diputar 80 kali, frekuensi harapan jarum berhenti di warna biru adalah 20 kali.",
-    ],
-    answers: [true, false, true],
-    explanation:
-      "Ada 3 bidang merah dari 8 dan 4 bilangan genap dari 8. Warna biru ada 2 bidang, sehingga frekuensi harapan 80 × 2/8 = 20 kali.",
-  },
-  {
-    kind: "true-false",
-    number: 30,
-    prompt:
-      "Rani melempar sebuah dadu 60 kali. Hasilnya disajikan dalam tabel berikut. Tentukan Benar atau Salah.",
-    images: [image("q32-dice")],
+      "Survei hobi kepada 50 siswa menghasilkan data berikut. Tentukan Benar atau Salah.",
     table: {
-      headers: ["Mata dadu", "1", "2", "3", "4", "5", "6"],
-      rows: [["Frekuensi", "8", "12", "9", "11", "10", "10"]],
+      headers: ["Hobi", "Jumlah siswa"],
+      rows: [
+        ["Membaca", "8"],
+        ["Olahraga", "21"],
+        ["Musik", "14"],
+        ["Menggambar", "7"],
+      ],
     },
     statements: [
-      "Frekuensi relatif munculnya mata dadu 2 adalah 1/5.",
-      "Frekuensi relatif munculnya mata dadu ganjil adalah 1/2.",
-      "Frekuensi relatif munculnya mata dadu lebih dari 4 sama dengan peluang teoretisnya.",
+      "Pertanyaan survei yang sesuai: “Apa hobi yang paling kamu sukai?”",
+      "Persentase siswa yang berhobi olahraga 42%.",
+      "Jika 50% penggemar membaca beralih ke olahraga, penggemar olahraga menjadi 24 siswa.",
     ],
-    answers: [true, false, true],
+    answers: [true, true, false],
     explanation:
-      "Frekuensi relatif angka 2 ialah 12/60 = 1/5. Frekuensi angka ganjil = 27/60 = 9/20, bukan 1/2. Frekuensi angka 5 atau 6 = 20/60 = 1/3, sama dengan peluang teoretis 2/6.",
+      "Pertanyaan tersebut sesuai untuk mengelompokkan hobi. Persentase olahraga = 21/50 × 100% = 42%. Setengah dari 8 siswa adalah 4, sehingga jumlah penggemar olahraga menjadi 21+4=25.",
+  },
+  {
+    kind: "multiple",
+    number: 30,
+    prompt:
+      "Sebuah dadu dilempar 60 kali dengan frekuensi mata dadu 1 sampai 6 berturut-turut 9, 12, 11, 10, 8, dan 10. Pilih semua jawaban yang benar.",
+    options: [
+      "Frekuensi relatif mata dadu 2 adalah 1/5.",
+      "Frekuensi relatif mata dadu lebih dari 3 adalah 1/2.",
+      "Peluang muncul mata dadu 3 pada setiap lemparan 1/6.",
+      "Frekuensi harapan mata dadu prima dalam 60 lemparan 30 kali.",
+    ],
+    answers: [0, 2, 3],
+    explanation:
+      "Frekuensi relatif mata 2 = 12/60 = 1/5. Frekuensi relatif hasil lebih dari 3 = (10+8+10)/60 = 28/60 = 7/15. Peluang teoretis mata 3 adalah 1/6; peluang mata prima (2, 3, 5) = 3/6, sehingga frekuensi harapan = 30.",
   },
 ];
