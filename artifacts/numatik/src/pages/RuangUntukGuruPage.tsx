@@ -134,7 +134,7 @@ const guruMenuItems = [
   {
     label: "EXAM BROWSER NUMATIK",
     icon: ShieldCheck,
-    path: "/ruang-untuk-guru/exam-browser",
+    path: "/exam-browser",
     desc: "Mode ujian aman, fokus dengan proteksi maksimal",
   },
   {

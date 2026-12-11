@@ -1,4 +1,7 @@
-import TKATryOut2Page, { type TryOutContext, type TryOutQuestion } from "./TKATryOut2Page";
+import ExamBrowserTryOutBasePage, {
+  type TryOutContext,
+  type TryOutQuestion,
+} from "../exam-browser/ExamBrowserTryOutBasePage";
 
 const CONTEXTS: TryOutContext[] = [
   {
@@ -332,7 +335,7 @@ const QUESTIONS: TryOutQuestion[] = [
 ];
 
 const TKATryOut4Page = () => (
-  <TKATryOut2Page packageNumber={4} questions={QUESTIONS} contexts={CONTEXTS} />
+  <ExamBrowserTryOutBasePage packageNumber={4} questions={QUESTIONS} contexts={CONTEXTS} />
 );
 
 export default TKATryOut4Page;

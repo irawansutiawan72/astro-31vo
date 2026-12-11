@@ -330,7 +330,7 @@ const formatTime = (seconds: number) => {
   return `${minutes}:${remaining}`;
 };
 
-const TKATryOut2Page = ({
+const ExamBrowserTryOutBasePage = ({
   packageNumber = 2,
   questions = QUESTIONS,
   contexts = CONTEXTS,
@@ -1101,4 +1101,4 @@ const TKATryOut2Page = ({
   );
 };
 
-export default TKATryOut2Page;
+export default ExamBrowserTryOutBasePage;

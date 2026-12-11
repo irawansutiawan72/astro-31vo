@@ -1,5 +1,5 @@
-import TKATryOut2Page from "./TKATryOut2Page";
+import ExamBrowserTryOutBasePage from "../exam-browser/ExamBrowserTryOutBasePage";
 
-const TKATryOut3Page = () => <TKATryOut2Page packageNumber={3} />;
+const TKATryOut3Page = () => <ExamBrowserTryOutBasePage packageNumber={3} />;
 
 export default TKATryOut3Page;

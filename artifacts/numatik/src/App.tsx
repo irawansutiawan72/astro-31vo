@@ -79,7 +79,7 @@ const LegacyLKPDRedirect = () => {
 
 // ── Lazy-loaded pages ──────────────────────────────────────────────────────
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
-const ExamBrowserComingSoonPage = lazy(() => import("./pages/ExamBrowserComingSoonPage"));
+const ExamBrowserPage = lazy(() => import("./pages/ExamBrowserPage"));
 
 const LKPDPage = lazy(() => import("./pages/LKPDPage"));
 const LKPDPerbandinganPage = lazy(() => import("./pages/LKPDPerbandinganPage"));
@@ -388,8 +388,8 @@ const TKAPrediksiMatematika2026Paket8Page = lazy(() => import("./pages/tka/TKAPr
 const TKAPrediksiMatematika2026Paket9Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket9Page"));
 const TKAPrediksiMatematika2026Paket10Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket10Page"));
 const TKALatihan1Page = lazy(() => import("./pages/tka/TKALatihan1Page"));
-const TKATryOutPaket10Page = lazy(() => import("./pages/tka/TKATryOutPaket10Page"));
-const TKATryOut1Page = lazy(() => import("./pages/tka/TKATryOut1Page"));
+const ExamBrowserTryOut1Page = lazy(() => import("./pages/exam-browser/ExamBrowserTryOut1Page"));
+const ExamBrowserTryOut2Page = lazy(() => import("./pages/exam-browser/ExamBrowserTryOut2Page"));
 const TKATryOut3Page = lazy(() => import("./pages/tka/TKATryOut3Page"));
 const TKATryOut4Page = lazy(() => import("./pages/tka/TKATryOut4Page"));
 const TKALatihan2Page = lazy(() => import("./pages/tka/TKALatihan2Page"));
@@ -1184,10 +1184,7 @@ const AppInner = () => {
     ) setIsSidebarVisible(false);
   }, [pathname, setIsSidebarVisible]);
   const sidebarMenuItems = MENU_ITEMS.filter((item) => item.group !== "featured");
-  const isTkaTryOutRoute = /^\/tka\/try-out-[12]\/?$/.test(pathname);
-  const activeMenuItem = isTkaTryOutRoute
-    ? undefined
-    : sidebarMenuItems.find((item) => pathname === item.path) ??
+  const activeMenuItem = sidebarMenuItems.find((item) => pathname === item.path) ??
       sidebarMenuItems
         .filter((item) => pathname.startsWith(`${item.path}/`))
         .sort((left, right) => right.path.length - left.path.length)[0];
@@ -1252,7 +1249,9 @@ const AppInner = () => {
         <Routes>
           <Route path="/" element={<WelcomePage />} />
           <Route path="/menu" element={<MenuPage />} />
-          <Route path="/exam-browser" element={<Navigate to="/ruang-untuk-guru/exam-browser" replace />} />
+          <Route path="/exam-browser" element={<ExamBrowserPage />} />
+          <Route path="/exam-browser/try-out-1" element={<ExamBrowserTryOut1Page />} />
+          <Route path="/exam-browser/try-out-2" element={<ExamBrowserTryOut2Page />} />
   <Route path="/uji-mandiri" element={<UjiMandiriPage />} />
           <Route path="/lkpd" element={<LKPDMenuPage />} />
           <Route path="/lkpd/kelas-7" element={<LegacyLKPDRedirect />} />
@@ -1766,7 +1765,7 @@ const AppInner = () => {
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/tes-kemampuan-akademik" element={<SmaComingSoonPage />} />
-            <Route path="/ruang-untuk-guru/exam-browser" element={<ExamBrowserComingSoonPage />} />
+            <Route path="/ruang-untuk-guru/exam-browser" element={<Navigate to="/exam-browser" replace />} />
             <Route path="/ruang-untuk-guru/numatik-game" element={<NumatikGamePage />} />
             <Route path="/game/numatik-metropolis" element={<NumatikMetropolisPage />} />
             <Route path="/ruang-untuk-guru/numatik-game/city-ride" element={<NumatikCityRiderPage />} />
@@ -1855,8 +1854,6 @@ const AppInner = () => {
           <Route path="/tka/paket-8" element={<TKAPrediksiMatematika2026Paket8Page />} />
           <Route path="/tka/paket-9" element={<TKAPrediksiMatematika2026Paket9Page />} />
           <Route path="/tka/paket-10" element={<TKAPrediksiMatematika2026Paket10Page />} />
-          <Route path="/tka/try-out-1" element={<TKATryOutPaket10Page />} />
-          <Route path="/tka/try-out-2" element={<TKATryOut1Page />} />
           <Route path="/tka/try-out-3" element={<TKATryOut3Page />} />
           <Route path="/tka/try-out-4" element={<TKATryOut4Page />} />
           <Route path="/tka/paket-11" element={<TKALatihan1Page />} />

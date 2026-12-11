@@ -260,7 +260,7 @@ const formatTime = (seconds: number) => {
   return `${minutes}:${remaining}`;
 };
 
-const TKATryOut1Page = () => {
+const ExamBrowserTryOut2Page = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const [stage, setStage] = useState<TryOutStage>("notice");
@@ -915,4 +915,4 @@ const TKATryOut1Page = () => {
   );
 };
 
-export default TKATryOut1Page;
+export default ExamBrowserTryOut2Page;

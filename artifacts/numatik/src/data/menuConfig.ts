@@ -10,7 +10,6 @@ import {
   Gamepad2,
   GraduationCap,
   Heart,
-  Info,
   Lightbulb,
   Medal,
   MessageSquare,
@@ -18,6 +17,7 @@ import {
   PlayCircle,
   Rocket,
   Settings,
+  ShieldCheck,
   Sigma,
   Sparkles,
   Target,
@@ -31,6 +31,7 @@ export type MenuGroup = "featured" | "learn" | "practice" | "games" | "tools" | 
 export type MenuKey =
   | "animatedBook"
   | "academic"
+  | "examBrowser"
   | "gameArena"
   | "teacherRoom"
   | "kokurikuler"
@@ -45,7 +46,6 @@ export type MenuKey =
   | "calculator"
   | "fastCalc"
   | "conversion"
-  | "guide"
   | "settings"
   | "donate"
   | "biography"
@@ -66,6 +66,7 @@ export const MENU_ITEMS = [
   { key: "animatedBook", icon: BookOpen, path: "/buku-animasi-matematika", group: "learn", featured: true },
   { key: "academic", icon: Brain, path: "/tka", group: "learn", featured: true },
   { key: "teacherRoom", icon: GraduationCap, path: "/ruang-untuk-guru", group: "more", featured: false },
+  { key: "examBrowser", icon: ShieldCheck, path: "/exam-browser", group: "more", featured: false },
   { key: "kokurikuler", icon: Lightbulb, path: "/ruang-untuk-guru/kokulikuler", group: "learn", featured: false },
   { key: "lkpd", icon: PencilRuler, path: "/lkpd", group: "learn", featured: false },
   { key: "video", icon: PlayCircle, path: "/video-pembelajaran", group: "learn", featured: false },
@@ -78,7 +79,6 @@ export const MENU_ITEMS = [
   { key: "calculator", icon: Calculator, path: "/kalkulator-scientific", group: "tools", featured: false },
   { key: "fastCalc", icon: Zap, path: "/menghitung-cepat", group: "tools", featured: false },
   { key: "conversion", icon: ArrowLeftRight, path: "/konversi-satuan", group: "tools", featured: false },
-  { key: "guide", icon: Info, path: "/petunjuk", group: "more", featured: false },
   { key: "settings", icon: Settings, path: "/pengaturan", group: "more", featured: false },
   { key: "donate", icon: Heart, path: "/donasi", group: "more", featured: false },
   { key: "biography", icon: User, path: "/biografi", group: "more", featured: false },
