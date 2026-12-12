@@ -29,8 +29,18 @@ const tones: Record<Tone, string> = {
   orange: "border-orange-300/30 bg-orange-400/10",
 };
 
+const toneText: Record<Tone, string> = {
+  cyan: "text-cyan-300",
+  emerald: "text-emerald-300",
+  amber: "text-amber-300",
+  violet: "text-violet-300",
+  rose: "text-rose-300",
+  blue: "text-blue-300",
+  orange: "text-orange-300",
+};
+
 const Formula = ({ children, tone = "cyan" }: { children: string; tone?: Tone }) => (
-  <div className={`my-3 overflow-x-auto rounded-xl border px-4 py-3 text-center text-cyan-100 ${tones[tone]}`}>
+  <div className={`my-3 overflow-x-auto rounded-xl border px-4 py-3 text-center text-primary ${tones[tone]}`}>
     <BlockMath math={children} />
   </div>
 );
@@ -81,23 +91,23 @@ const Accordion = ({
   onToggle: (id: string) => void;
   children: ReactNode;
 }) => (
-  <section className={`overflow-hidden rounded-3xl border shadow-xl shadow-black/15 ${tones[tone]}`}>
+  <section className="overflow-hidden rounded-xl border border-border bg-card/80 backdrop-blur">
     <button
       type="button"
       onClick={() => onToggle(id)}
       aria-expanded={open}
-      className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-white/[0.04]"
+      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.04]"
     >
       <span className="flex min-w-0 items-center gap-3">
-        <span className="shrink-0 rounded-xl bg-white/10 p-2 text-white">{icon}</span>
+        <span className={`shrink-0 rounded-lg bg-white/10 p-2 ${toneText[tone]}`}>{icon}</span>
         <span>
           <span className="mb-1 block text-[10px] font-black uppercase tracking-[0.2em] text-white/45">{eyebrow}</span>
-          <span className="font-display text-base font-bold text-white md:text-lg">{title}</span>
+          <span className="font-body text-sm font-semibold text-white md:text-base">{title}</span>
         </span>
       </span>
-      {open ? <ChevronUp className="h-5 w-5 shrink-0 text-white/70" /> : <ChevronDown className="h-5 w-5 shrink-0 text-white/70" />}
+      {open ? <ChevronUp className="h-5 w-5 shrink-0 text-primary" /> : <ChevronDown className="h-5 w-5 shrink-0 text-primary" />}
     </button>
-    {open && <div className="space-y-4 px-5 pb-6">{children}</div>}
+    {open && <div className="space-y-4 px-5 pb-5">{children}</div>}
   </section>
 );
 
@@ -134,7 +144,7 @@ const BacteriaAnimation = () => {
   };
 
   return (
-    <div className={`overflow-hidden rounded-2xl border-2 ${current.border} ${current.bg} backdrop-blur-sm`}>
+    <div className="overflow-hidden rounded-xl border border-border bg-card/80 backdrop-blur-sm">
       <div className="px-5 pt-4 text-center">
         <p className="font-body text-xs font-semibold uppercase tracking-widest text-white/60">🎬 Animasi Interaktif</p>
         <h3 className="font-display text-base font-bold text-white">Pembelahan Kuman & Notasi Pangkat</h3>
@@ -211,43 +221,39 @@ const SmaEksponenLogaritmaPage = () => {
   const open = (id: string) => expanded.includes(id);
 
   return (
-    <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
+    <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden gradient-space text-white">
       <Starfield />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[580px] bg-[radial-gradient(ellipse_at_top,_rgba(14,165,233,0.26),_transparent_65%)]" />
       <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma" />
 
-      <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-20 pt-16">
-        <header className="relative mb-8 overflow-hidden rounded-[2rem] border border-cyan-200/25 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
-          <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-400/20 blur-3xl" />
-          <div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full bg-cyan-300/15 blur-3xl" />
-          <div className="relative">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100">
-              <BookOpen className="h-4 w-4" /> Buku Animasi Matematika · SMA
-            </div>
-            <h1 className="font-display text-3xl font-black leading-tight text-cyan-100 drop-shadow-[0_0_18px_rgba(34,211,238,0.35)] md:text-5xl">
-              KONSEP DAN SIFAT-SIFAT EKSPONEN
-            </h1>
-            <p className="mt-3 font-body text-sm text-white/65 md:text-base">Eksponen dan Logaritma · Pengertian, Notasi, dan Operasi Bilangan Berpangkat</p>
-            <div className="mx-auto mt-7 max-w-2xl rounded-2xl border border-yellow-200/30 bg-yellow-300/10 p-4 text-left shadow-inner shadow-yellow-100/5 md:p-5">
-              <div className="flex gap-3">
-                <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-yellow-300" />
-                <div>
-                  <p className="font-display text-base font-bold text-yellow-100">Pernahkah kamu bertanya?</p>
-                  <p className="mt-1 font-body text-sm leading-relaxed text-yellow-50/80">Bagaimana menulis perkalian berulang dengan singkat? Dari pertanyaan sederhana ini, kita menemukan notasi pangkat dan sifat-sifatnya.</p>
-                </div>
-              </div>
+      <main className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-14 pt-10">
+        <BookOpen className="mx-auto mb-3 h-10 w-10 text-primary" />
+        <h1 className="mb-2 text-center font-display text-xl font-bold text-primary text-glow-cyan md:text-2xl">
+          KONSEP DAN SIFAT-SIFAT EKSPONEN
+        </h1>
+        <p className="mb-1 text-center font-body text-xs text-white/50">
+          Buku Animasi Matematika · SMA
+        </p>
+        <p className="mb-6 text-center font-body text-xs text-white/50">
+          Eksponen dan Logaritma · Pengertian, Notasi, dan Operasi Bilangan Berpangkat
+        </p>
+        <div className="mb-6 rounded-lg border border-border bg-card/80 p-4">
+          <div className="flex gap-3">
+            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-yellow-300" />
+            <div>
+              <p className="font-body text-sm font-semibold text-primary">Pernahkah kamu bertanya?</p>
+              <p className="mt-1 font-body text-sm leading-relaxed text-white/75">Bagaimana menulis perkalian berulang dengan singkat? Dari pertanyaan sederhana ini, kita menemukan notasi pangkat dan sifat-sifatnya.</p>
             </div>
           </div>
-        </header>
+        </div>
 
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-body text-xs text-white/50"><Sparkles className="h-4 w-4 text-yellow-300" /> Materi visual · animasi · contoh bertahap</div>
-          <button type="button" onClick={toggleAll} className="rounded-full border border-white/15 bg-white/5 px-3 py-2 font-body text-xs text-white/70 transition hover:border-cyan-300/50 hover:text-cyan-100">
+          <button type="button" onClick={toggleAll} className="rounded-full border border-border bg-card/80 px-3 py-2 font-body text-xs text-white/70 transition hover:border-primary hover:text-primary">
             {expanded.length === allSections.length ? "Tutup semua" : "Buka semua"}
           </button>
         </div>
 
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4 animate-slide-up">
           <div className="space-y-2 px-1 text-center">
             <p className="font-body text-xs font-semibold uppercase tracking-widest text-white/40">Sebelum mulai belajar…</p>
             <h2 className="font-display text-xl font-bold text-white">🦠 Yuk, amati kuman ini membelah diri!</h2>

@@ -3604,6 +3604,23 @@ html.animations-off *::after {
   background: var(--bg-primary);
 }
 
+.sma-learning-design > div {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: linear-gradient(160deg, var(--bg-primary), var(--bg-secondary)) !important;
+}
+
+.sma-learning-design main {
+  width: 100%;
+  max-width: 48rem !important;
+  margin-inline: auto;
+}
+
+.sma-learning-design main h1 {
+  margin-inline: auto;
+  text-align: center;
+}
+
 :is([data-theme="light"], [data-theme="pastel"]) .animation-submaterial-route [class*="bg-slate-9"],
 :is([data-theme="light"], [data-theme="pastel"]) .animation-submaterial-route [class*="bg-gray-9"],
 :is([data-theme="light"], [data-theme="pastel"]) .animation-submaterial-route [class*="bg-zinc-9"],

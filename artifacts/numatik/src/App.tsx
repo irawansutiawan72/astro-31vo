@@ -273,6 +273,7 @@ const SmaStatistikaPenyajianDataPage = lazy(() => import("./pages/ruang-untuk-gu
 const SmaStatistikaUkuranPemusatanDataPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaUkuranPemusatanDataPage"));
 const SmaStatistikaUkuranLetakDataPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaUkuranLetakDataPage"));
 const SmaStatistikaUkuranPenyebaranDataPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaUkuranPenyebaranDataPage"));
+const SmaStatistikaBivariatDiagramPencarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaBivariatDiagramPencarPage"));
 const SmaPeluangAturanPerkalianPenjumlahanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangAturanPerkalianPenjumlahanPage"));
 const SmaPeluangPermutasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangPermutasiPage"));
 const SmaPeluangKombinasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangKombinasiPage"));
@@ -1599,6 +1600,10 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/statistika/ukuran-penempatan-penyebaran-data"
               element={<SmaStatistikaUkuranPenyebaranDataPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/diagram-pencar"
+              element={<SmaStatistikaBivariatDiagramPencarPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/peluang/aturan-perkalian-dan-penjumlahan"

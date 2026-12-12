@@ -24,9 +24,9 @@ const packages = [
 
 const tryOutPackages = [
   { id: 1, label: "Try Out TKA Matematika Paket 1", path: "/tka/try-out-1", soal: 30, waktu: "75 menit" },
-  { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
   { id: 2, label: "Try Out TKA Matematika Paket 2", path: "/tka/try-out-2", soal: 30, waktu: "75 menit" },
   { id: 3, label: "Try Out TKA Matematika Paket 3", path: "/tka/try-out-3", soal: 30, waktu: "75 menit" },
+  { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
   { id: 5, label: "Try Out TKA Matematika Paket 5", path: "/tka/try-out-5", soal: 30, waktu: "75 menit" },
   { id: 6, label: "Try Out TKA Matematika Paket 6", path: "/tka/try-out-6", soal: 30, waktu: "75 menit" },
   { id: 7, label: "Try Out TKA Matematika Paket 7", path: "/tka/try-out-7", soal: 30, waktu: "75 menit" },

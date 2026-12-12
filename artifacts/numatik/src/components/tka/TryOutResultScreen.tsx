@@ -139,7 +139,7 @@ const TryOutResultScreen = ({
             <img
               src="/logo-numatik.png"
               alt="Logo Numatik"
-              className="h-14 w-14 object-contain"
+              className="block h-full w-full rounded-[inherit] object-cover"
             />
           </div>
           <p className="tryout-result-eyebrow text-xs font-bold uppercase tracking-[0.2em]">
