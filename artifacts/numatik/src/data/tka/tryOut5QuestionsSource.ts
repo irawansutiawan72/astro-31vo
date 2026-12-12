@@ -4,10 +4,10 @@ const image = (number: number, count = 1, start = 1) =>
   Array.from(
     { length: count },
     (_, index) =>
-      `/tka-prediksi-paket-4/q${String(number).padStart(2, "0")}-${String(index + start).padStart(2, "0")}.png`,
+      `/tka-try-out-paket-5/q${String(number).padStart(2, "0")}-${String(index + start).padStart(2, "0")}.png`,
   );
 
-export const tkaPrediksiMatematika2026Paket4: TkaPredictionQuestion[] = [
+export const tryOut5QuestionsSource: TkaPredictionQuestion[] = [
   {
     kind: "single",
     number: 1,

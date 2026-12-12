@@ -1,6 +1,6 @@
 import type { TkaPredictionDiscussion } from "./prediksiMatematika2026Paket2Pembahasan";
 
-export const tkaPrediksiMatematika2026Paket4Pembahasan: Record<number, TkaPredictionDiscussion> = {
+export const tryOut5Explanations: Record<number, TkaPredictionDiscussion> = {
   1: {
     concept: "Operasi bilangan berpangkat dapat disederhanakan dengan mengubah seluruh basis menjadi 2.",
     trick: "Ubah 4, 8, dan 16 menjadi pangkat 2 sebelum menggabungkan eksponen.",

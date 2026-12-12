@@ -379,19 +379,19 @@ const OlimpiadePeluangPage = lazy(() => import("./pages/OlimpiadePeluangPage"));
 const TKAPage = lazy(() => import("./pages/TKAPage"));
 const TKAPrediksiMatematika2026Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Page"));
 const TKAPrediksiMatematika2026Paket2Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket2Page"));
-const TKAPrediksiMatematika2026Paket4Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket4Page"));
 const TKAPrediksiMatematika2026Paket5Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket5Page"));
 const TKAPrediksiMatematika2026Paket6Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket6Page"));
 const TKAPrediksiMatematika2026Paket7Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket7Page"));
-const TKAPrediksiMatematika2026Paket8Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket8Page"));
 const TKAPrediksiMatematika2026Paket9Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket9Page"));
-const TKAPrediksiMatematika2026Paket10Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket10Page"));
 const TKATryOut1Page = lazy(() => import("./pages/tka/TKATryOut1Page"));
 const TKATryOut2Page = lazy(() => import("./pages/tka/TKATryOut2Page"));
 const ExamBrowserTryOut1Page = lazy(() => import("./pages/exam-browser/ExamBrowserTryOut1Page"));
 const ExamBrowserTryOut2Page = lazy(() => import("./pages/exam-browser/ExamBrowserTryOut2Page"));
 const TKATryOut3Page = lazy(() => import("./pages/tka/TKATryOut3Page"));
 const TKATryOut4Page = lazy(() => import("./pages/tka/TKATryOut4Page"));
+const TKATryOut5Page = lazy(() => import("./pages/tka/TKATryOut5Page"));
+const TKATryOut6Page = lazy(() => import("./pages/tka/TKATryOut6Page"));
+const TKATryOut7Page = lazy(() => import("./pages/tka/TKATryOut7Page"));
 const TKALatihan3Page = lazy(() => import("./pages/tka/TKALatihan3Page"));
 const TKALatihan5Page = lazy(() => import("./pages/tka/TKALatihan5Page"));
 const TKALatihan6Page = lazy(() => import("./pages/tka/TKALatihan6Page"));
@@ -1846,15 +1846,15 @@ const AppInner = () => {
           <Route path="/tka/paket-2" element={<TKAPrediksiMatematika2026Paket2Page />} />
           <Route path="/tka/try-out-1" element={<TKATryOut1Page />} />
           <Route path="/tka/try-out-2" element={<TKATryOut2Page />} />
-          <Route path="/tka/paket-4" element={<TKAPrediksiMatematika2026Paket4Page />} />
           <Route path="/tka/paket-5" element={<TKAPrediksiMatematika2026Paket5Page />} />
           <Route path="/tka/paket-6" element={<TKAPrediksiMatematika2026Paket6Page />} />
           <Route path="/tka/paket-7" element={<TKAPrediksiMatematika2026Paket7Page />} />
-          <Route path="/tka/paket-8" element={<TKAPrediksiMatematika2026Paket8Page />} />
           <Route path="/tka/paket-9" element={<TKAPrediksiMatematika2026Paket9Page />} />
-          <Route path="/tka/paket-10" element={<TKAPrediksiMatematika2026Paket10Page />} />
           <Route path="/tka/try-out-3" element={<TKATryOut3Page />} />
           <Route path="/tka/try-out-4" element={<TKATryOut4Page />} />
+          <Route path="/tka/try-out-5" element={<TKATryOut5Page />} />
+          <Route path="/tka/try-out-6" element={<TKATryOut6Page />} />
+          <Route path="/tka/try-out-7" element={<TKATryOut7Page />} />
           <Route path="/tka/paket-13" element={<TKALatihan3Page />} />
           <Route path="/tka/paket-15" element={<TKALatihan5Page />} />
           <Route path="/tka/paket-16" element={<TKALatihan6Page />} />

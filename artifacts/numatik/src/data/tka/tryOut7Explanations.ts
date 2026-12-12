@@ -1,6 +1,6 @@
 import type { TkaPredictionDiscussion } from "./prediksiMatematika2026Paket2Pembahasan";
 
-export const tkaPrediksiMatematika2026Paket8Pembahasan: Record<
+export const tryOut7Explanations: Record<
   number,
   TkaPredictionDiscussion
 > = {

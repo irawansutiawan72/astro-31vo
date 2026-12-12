@@ -1,6 +1,6 @@
 import { getTkaDeviceId } from "@/lib/tkaDeviceId";
 
-export type TkaExamPackageNumber = 1 | 2 | 3 | 4;
+export type TkaExamPackageNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export type TkaSessionCredentials = {
   sessionId: string;

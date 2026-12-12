@@ -11,25 +11,25 @@ import { useTheme } from "@/contexts/ThemeContext";
 
 const packages = [
   { id: 1, label: "Prediksi TKA Matematika 1", path: "/tka/paket-1", soal: 30 },
-  { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-2", soal: 30 },
-  { id: 3, label: "Prediksi TKA Matematika 3", path: "/tka/paket-4", soal: 30 },
-  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-5", soal: 30 },
-  { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-6", soal: 30 },
+  { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-15", soal: 30 },
+  { id: 3, label: "Prediksi TKA Matematika 3", path: "/tka/paket-2", soal: 30 },
+  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-17", soal: 30 },
+  { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-9", soal: 30 },
   { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-7", soal: 30 },
-  { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-8", soal: 30 },
-  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-9", soal: 30 },
-  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-10", soal: 30 },
-  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-13", soal: 30 },
-  { id: 11, label: "Prediksi TKA Matematika 11", path: "/tka/paket-15", soal: 30 },
-  { id: 12, label: "Prediksi TKA Matematika 12", path: "/tka/paket-16", soal: 30 },
-  { id: 13, label: "Prediksi TKA Matematika 13", path: "/tka/paket-17", soal: 30 },
+  { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-16", soal: 30 },
+  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-6", soal: 30 },
+  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-13", soal: 30 },
+  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-5", soal: 30 },
 ];
 
 const tryOutPackages = [
   { id: 1, label: "Try Out TKA Matematika Paket 1", path: "/tka/try-out-1", soal: 30, waktu: "75 menit" },
+  { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
   { id: 2, label: "Try Out TKA Matematika Paket 2", path: "/tka/try-out-2", soal: 30, waktu: "75 menit" },
   { id: 3, label: "Try Out TKA Matematika Paket 3", path: "/tka/try-out-3", soal: 30, waktu: "75 menit" },
-  { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
+  { id: 5, label: "Try Out TKA Matematika Paket 5", path: "/tka/try-out-5", soal: 30, waktu: "75 menit" },
+  { id: 6, label: "Try Out TKA Matematika Paket 6", path: "/tka/try-out-6", soal: 30, waktu: "75 menit" },
+  { id: 7, label: "Try Out TKA Matematika Paket 7", path: "/tka/try-out-7", soal: 30, waktu: "75 menit" },
 ];
 
 const routes: Record<string, string> = {
@@ -134,7 +134,7 @@ const TKAPage = () => {
     event.currentTarget.style.border = menuItemStyle.border;
   };
   const [lastPackageId] = useState(() => {
-    const storedId = Number(sessionStorage.getItem("tka_last_package"));
+    const storedId = Number(sessionStorage.getItem("tka_last_package_v2"));
     return Number.isInteger(storedId) && storedId > 0 ? storedId : null;
   });
   const [showModul, setShowModul] = useState(() =>
@@ -166,7 +166,7 @@ const TKAPage = () => {
     if (lastPackageId === null) return;
     document.getElementById(`tka-prediction-package-${lastPackageId}`)
       ?.focus({ preventScroll: true });
-    sessionStorage.removeItem("tka_last_package");
+    sessionStorage.removeItem("tka_last_package_v2");
   }, [lastPackageId]);
 
   return (
@@ -284,7 +284,7 @@ const TKAPage = () => {
             <span className="ic"><FileText aria-hidden="true" /></span>
             <span className="btn-copy">
               <span className="tt">PREDIKSI TKA MATEMATIKA 2026 - 2027</span>
-              <span className="chip">15 Paket</span>
+              <span className="chip">10 Paket</span>
             </span>
             <ChevronDown className="chev" aria-hidden="true" />
           </button>
@@ -302,7 +302,7 @@ const TKAPage = () => {
                       key={pkg.id}
                       id={`tka-prediction-package-${pkg.id}`}
                       onClick={() => {
-                        sessionStorage.setItem("tka_last_package", String(pkg.id));
+                        sessionStorage.setItem("tka_last_package_v2", String(pkg.id));
                         playPopSound();
                         navigate(pkg.path);
                       }}
@@ -360,7 +360,7 @@ const TKAPage = () => {
             <span className="ic"><ShieldCheck aria-hidden="true" /></span>
             <span className="btn-copy">
               <span className="tt">TRY OUT MATEMATIKA 2026 - 2027</span>
-              <span className="chip">4 Paket</span>
+              <span className="chip">7 Paket</span>
             </span>
             <ChevronDown className="chev" aria-hidden="true" />
           </button>

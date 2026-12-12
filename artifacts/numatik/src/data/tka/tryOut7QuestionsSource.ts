@@ -1,8 +1,8 @@
 import type { TkaPredictionQuestion } from "./prediksiMatematika2026";
 
-const image = (name: string) => `/tka-prediksi-paket-8/${name}.png`;
+const image = (name: string) => `/tka-try-out-paket-7/${name}.png`;
 
-export const tkaPrediksiMatematika2026Paket8: TkaPredictionQuestion[] = [
+export const tryOut7QuestionsSource: TkaPredictionQuestion[] = [
   {
     kind: "multiple",
     number: 1,

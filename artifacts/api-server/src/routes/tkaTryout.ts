@@ -42,6 +42,30 @@ const CORRECT_ANSWERS: Record<number, number[]> = {
     17, 0, 1, 23, 1, 1, 0, 7, 7, 3,
     7, 11, 13, 22, 7, 7, 17, 23, 23, 26,
   ],
+  5: [
+    2, 6, 68, 0, 1, 50, 68, 70, 53, 0,
+    1, 3, 1, 1, 50, 0, 2, 1, 3, 1,
+    0, 2, 9, 23, 3, 2, 3, 3, 2, 11,
+  ],
+  6: [
+    1, 2, 16, 10, 23, 0, 5, 25, 3, 2,
+    14, 5, 1, 22, 0, 5, 6, 17, 10, 5,
+    3, 17, 3, 1, 2, 5, 6, 5, 25, 23,
+  ],
+  7: [
+    14, 17, 11, 7, 1, 13, 1, 2, 13, 11,
+    2, 50, 1, 23, 7, 17, 2, 0, 3, 2,
+    1, 3, 2, 17, 7, 3, 71, 2, 77, 0,
+  ],
+};
+const MAX_ANSWER_CODES: Record<number, number> = {
+  1: 80,
+  2: 26,
+  3: 3,
+  4: 26,
+  5: 80,
+  6: 26,
+  7: 80,
 };
 
 type RequestBody = Record<string, unknown>;
@@ -110,7 +134,10 @@ const packageNumberFrom = (value: unknown) => {
   return packageNumber === 1 ||
     packageNumber === 2 ||
     packageNumber === 3 ||
-    packageNumber === 4
+    packageNumber === 4 ||
+    packageNumber === 5 ||
+    packageNumber === 6 ||
+    packageNumber === 7
     ? packageNumber
     : null;
 };
@@ -861,7 +888,7 @@ router.post("/tka/tryout/:packageNumber/session/:sessionId/answer", async (req, 
     questionNumber > QUESTION_COUNT ||
     !Number.isInteger(answerIndex) ||
     answerIndex < 0 ||
-    answerIndex > (packageNumber === 1 ? 80 : packageNumber === 2 ? 3 : 26)
+    answerIndex > MAX_ANSWER_CODES[packageNumber]
   ) {
     res.status(400).json({ message: "Jawaban tidak valid." });
     return;

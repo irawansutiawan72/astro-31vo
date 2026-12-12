@@ -4,7 +4,7 @@ import { tkaPrediksiMatematika2026Paket2Pembahasan } from "@/data/tka/prediksiMa
 
 const TKAPrediksiMatematika2026Paket2Page = () => (
   <TKAPrediksiMatematikaPage
-    packageNumber={2}
+    packageNumber={3}
     questions={tkaPrediksiMatematika2026Paket2}
     discussions={tkaPrediksiMatematika2026Paket2Pembahasan}
     imagePrefix="/tka-prediksi-paket-2"
