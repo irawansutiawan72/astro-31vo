@@ -30,8 +30,10 @@ const TKAPredictionHeader = ({ packageNumber }: TKAPredictionHeaderProps) => (
         <span className="ml-1 text-white">IX (Sembilan)</span>
       </div>
       <div className="rounded-lg bg-white/5 p-2">
-        <span className="text-white/40">Paket:</span>
-        <span className="ml-1 font-bold text-accent">PAKET {packageNumber}</span>
+        <span className="block text-white/40">Nama Paket:</span>
+        <span className="mt-1 block break-words font-bold text-accent">
+          Prediksi TKA Matematika {packageNumber}
+        </span>
       </div>
       <div className="rounded-lg bg-white/5 p-2">
         <span className="text-white/40">Waktu:</span>

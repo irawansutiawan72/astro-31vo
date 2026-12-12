@@ -32,17 +32,17 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 type SingleQuestion = {
   kind?: "single";
-  options: string[];
+  options: ReactNode[];
 };
 
 type MultipleQuestion = {
   kind: "multiple";
-  statements: string[];
+  statements: ReactNode[];
 };
 
 type TrueFalseQuestion = {
   kind: "true-false";
-  statements: string[];
+  statements: ReactNode[];
 };
 
 export type TryOutQuestion = {
@@ -953,7 +953,7 @@ const ExamBrowserTryOutBasePage = ({
                     const selected = ((answers[question.number] ?? 0) & (1 << index)) !== 0;
                     return (
                       <button
-                        key={statement}
+                        key={index}
                         type="button"
                         disabled={submitted}
                         aria-pressed={selected}
@@ -982,7 +982,7 @@ const ExamBrowserTryOutBasePage = ({
                     ) % 3;
                     return (
                       <div
-                        key={statement}
+                        key={index}
                         className="grid gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3 sm:grid-cols-[minmax(0,1fr)_auto]"
                       >
                         <p className="text-sm leading-6 text-white/80">{statement}</p>
@@ -1020,7 +1020,7 @@ const ExamBrowserTryOutBasePage = ({
                     const optionImage = question.optionImages?.[index];
                     return (
                       <button
-                        key={option}
+                        key={index}
                         type="button"
                         disabled={submitted}
                         onClick={() => chooseAnswer(index)}

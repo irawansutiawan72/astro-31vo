@@ -223,7 +223,7 @@ const TKALatihan7Page = () => {
       <PageNavigation />
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
 
-        <TKAPredictionHeader packageNumber={15} />
+        <TKAPredictionHeader packageNumber={13} />
 
         {/* Petunjuk */}
         <div className="bg-blue-900/20 border border-blue-500/30 rounded-xl p-4 mb-6">

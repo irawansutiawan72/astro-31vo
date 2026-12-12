@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import {
   Brain, ChevronRight, FileText, BookOpen, Target,
-  ChevronDown, ChevronUp, Layers, Trophy, ShieldCheck,
+  ChevronDown, Layers, Trophy, ShieldCheck,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
@@ -12,24 +12,22 @@ import { useTheme } from "@/contexts/ThemeContext";
 const packages = [
   { id: 1, label: "Prediksi TKA Matematika 1", path: "/tka/paket-1", soal: 30 },
   { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-2", soal: 30 },
-  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-4", soal: 30 },
-  { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-5", soal: 30 },
-  { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-6", soal: 30 },
-  { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-7", soal: 30 },
-  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-8", soal: 30 },
-  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-9", soal: 30 },
-  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-10", soal: 30 },
-  { id: 11, label: "Prediksi TKA Matematika 11", path: "/tka/paket-11", soal: 30 },
-  { id: 12, label: "Prediksi TKA Matematika 12", path: "/tka/paket-12", soal: 30 },
-  { id: 13, label: "Prediksi TKA Matematika 13", path: "/tka/paket-13", soal: 30 },
-  { id: 14, label: "Prediksi TKA Matematika 14", path: "/tka/paket-14", soal: 30 },
-  { id: 15, label: "Prediksi TKA Matematika 15", path: "/tka/paket-15", soal: 30 },
-  { id: 16, label: "Prediksi TKA Matematika 16", path: "/tka/paket-16", soal: 30 },
-  { id: 17, label: "Prediksi TKA Matematika 17", path: "/tka/paket-17", soal: 30 },
+  { id: 3, label: "Prediksi TKA Matematika 3", path: "/tka/paket-4", soal: 30 },
+  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-5", soal: 30 },
+  { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-6", soal: 30 },
+  { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-7", soal: 30 },
+  { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-8", soal: 30 },
+  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-9", soal: 30 },
+  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-10", soal: 30 },
+  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-13", soal: 30 },
+  { id: 11, label: "Prediksi TKA Matematika 11", path: "/tka/paket-15", soal: 30 },
+  { id: 12, label: "Prediksi TKA Matematika 12", path: "/tka/paket-16", soal: 30 },
+  { id: 13, label: "Prediksi TKA Matematika 13", path: "/tka/paket-17", soal: 30 },
 ];
 
 const tryOutPackages = [
   { id: 1, label: "Try Out TKA Matematika Paket 1", path: "/tka/try-out-1", soal: 30, waktu: "75 menit" },
+  { id: 2, label: "Try Out TKA Matematika Paket 2", path: "/tka/try-out-2", soal: 30, waktu: "75 menit" },
   { id: 3, label: "Try Out TKA Matematika Paket 3", path: "/tka/try-out-3", soal: 30, waktu: "75 menit" },
   { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
 ];
@@ -93,6 +91,48 @@ const TKAPage = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
+  const menuSurfaceStyle = {
+    border: isWhite
+      ? "1px solid rgba(0,119,182,0.2)"
+      : "1px solid rgba(34,211,238,0.2)",
+    boxShadow: isWhite
+      ? "0 4px 24px rgba(0,119,182,0.08)"
+      : "0 4px 24px rgba(34,211,238,0.08)",
+    background: isWhite ? "var(--bg-card)" : "rgba(10,10,30,0.7)",
+  };
+  const menuItemStyle = {
+    background: isWhite ? "var(--bg-secondary)" : "rgba(255,255,255,0.04)",
+    border: isWhite ? "1px solid rgba(0,119,182,0.12)" : "1px solid rgba(255,255,255,0.07)",
+  };
+  const menuNumberStyle = isWhite
+    ? {
+        background: "rgba(30,58,138,0.08)",
+        color: "#1e3a8a",
+        border: "1px solid rgba(30,58,138,0.2)",
+      }
+    : {
+        background: "rgba(34,211,238,0.1)",
+        color: "#22d3ee",
+        border: "1px solid rgba(34,211,238,0.2)",
+      };
+  const menuIconStyle = {
+    background: isWhite ? "rgba(0,0,0,0.06)" : "rgba(0,0,0,0.3)",
+    border: isWhite ? "1px solid rgba(0,0,0,0.08)" : "1px solid rgba(255,255,255,0.06)",
+  };
+  const menuItemIconStyle = { color: isWhite ? "#1e3a8a" : "#22d3ee" };
+  const menuItemTextStyle = { color: isWhite ? "var(--text-primary)" : "rgba(255,255,255,0.8)" };
+  const menuItemDetailStyle = { color: isWhite ? "var(--text-secondary)" : "rgba(255,255,255,0.5)" };
+  const menuItemArrowStyle = { color: isWhite ? "#1e3a8a" : "#22d3ee", opacity: 0.5 };
+  const handleMenuItemMouseEnter = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.style.background = isWhite ? "rgba(0,119,182,0.08)" : "rgba(34,211,238,0.08)";
+    event.currentTarget.style.border = isWhite
+      ? "1px solid rgba(0,119,182,0.3)"
+      : "1px solid rgba(34,211,238,0.3)";
+  };
+  const handleMenuItemMouseLeave = (event: MouseEvent<HTMLButtonElement>) => {
+    event.currentTarget.style.background = menuItemStyle.background;
+    event.currentTarget.style.border = menuItemStyle.border;
+  };
   const [lastPackageId] = useState(() => {
     const storedId = Number(sessionStorage.getItem("tka_last_package"));
     return Number.isInteger(storedId) && storedId > 0 ? storedId : null;
@@ -171,73 +211,59 @@ const TKAPage = () => {
         <div className="mb-6 animate-slide-up" style={{ animationDelay: "0s" }}>
           <button
             onClick={toggleModul}
-            className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
-              ${showModul
-                ? "bg-emerald-500/20 border-emerald-400/60 shadow-md shadow-emerald-500/10"
-                : "bg-emerald-500/10 border-emerald-400/30 hover:bg-emerald-500/15 hover:border-emerald-400/50"
-              }`}
+            aria-expanded={showModul}
+            aria-controls="tka-modul-panel"
+            className="btn btn-module"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                <Layers className="w-4 h-4 text-emerald-300" />
-              </div>
-              <span className="font-display text-sm font-bold text-emerald-200 tracking-wide uppercase">Modul Pemantapan 2026 - 2027</span>
-              <span className="text-[10px] font-body text-emerald-400/70 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">28 Topik</span>
-            </div>
-            {showModul
-              ? <ChevronUp className="w-4 h-4 text-emerald-300" />
-              : <ChevronDown className="w-4 h-4 text-emerald-300/60" />}
+            <span className="ic"><Layers aria-hidden="true" /></span>
+            <span className="btn-copy">
+              <span className="tt">Modul Pemantapan 2026 - 2027</span>
+              <span className="chip">28 Topik</span>
+            </span>
+            <ChevronDown className="chev" aria-hidden="true" />
           </button>
 
-          {showModul && (
-            <div className="tka-menu-surface rounded-2xl overflow-hidden"
-              style={{
-                border: isWhite ? "1px solid rgba(0,119,182,0.2)" : "1px solid rgba(34,211,238,0.2)",
-                boxShadow: isWhite ? "0 4px 24px rgba(0,119,182,0.08)" : "0 4px 24px rgba(34,211,238,0.08)",
-                background: isWhite ? "var(--bg-card)" : "rgba(10,10,30,0.7)",
-              }}>
-              <div className="px-2.5 py-2.5 flex flex-col gap-1">
-                {allTopics.filter(topic => routes[topic.name]).map((topic, ti) => {
-                  return (
-                    <button
-                      key={topic.name}
-                      onClick={() => handleTopicClick(topic.name)}
-                      className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-                      style={{
-                        background: isWhite ? "var(--bg-secondary)" : "rgba(255,255,255,0.04)",
-                        border: isWhite ? "1px solid rgba(0,119,182,0.12)" : "1px solid rgba(255,255,255,0.07)",
-                      }}
-                      onMouseEnter={e => {
-                        (e.currentTarget as HTMLButtonElement).style.background = isWhite ? "rgba(0,119,182,0.08)" : "rgba(34,211,238,0.08)";
-                        (e.currentTarget as HTMLButtonElement).style.border = isWhite ? "1px solid rgba(0,119,182,0.3)" : "1px solid rgba(34,211,238,0.3)";
-                      }}
-                      onMouseLeave={e => {
-                        (e.currentTarget as HTMLButtonElement).style.background = isWhite ? "var(--bg-secondary)" : "rgba(255,255,255,0.04)";
-                        (e.currentTarget as HTMLButtonElement).style.border = isWhite ? "1px solid rgba(0,119,182,0.12)" : "1px solid rgba(255,255,255,0.07)";
-                      }}
-                    >
-                      <span className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
-                        style={isWhite ? { background: "rgba(30,58,138,0.08)", color: "#1e3a8a", border: "1px solid rgba(30,58,138,0.2)" } : { background: "rgba(34,211,238,0.1)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.2)" }}>
-                        {ti + 1}
-                      </span>
-                      <span className="tka-menu-icon shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-sm"
-                        style={{ background: isWhite ? "rgba(0,0,0,0.06)" : "rgba(0,0,0,0.3)", border: isWhite ? "1px solid rgba(0,0,0,0.08)" : "1px solid rgba(255,255,255,0.06)" }}>
-                        {topic.emoji}
-                      </span>
-                      <span className="flex-1 font-body text-sm font-medium leading-snug text-white/80 group-hover:text-white transition-colors">
-                        {topic.name}
-                      </span>
-                      <svg className="w-3.5 h-3.5 shrink-0 transition-all duration-200 group-hover:translate-x-1"
-                        style={{ color: "#22d3ee", opacity: 0.5 }}
-                        fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  );
-                })}
+          <div
+            id="tka-modul-panel"
+            className={`tka-accordion-panel${showModul ? " is-open" : ""}`}
+            aria-hidden={!showModul}
+          >
+            <div className="tka-accordion-panel-inner">
+              <div className="tka-menu-surface rounded-2xl overflow-hidden" style={menuSurfaceStyle}>
+                <div className="px-2.5 py-2.5 flex flex-col gap-1">
+                  {allTopics.filter(topic => routes[topic.name]).map((topic, ti) => {
+                    return (
+                      <button
+                        key={topic.name}
+                        onClick={() => handleTopicClick(topic.name)}
+                        className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
+                        style={menuItemStyle}
+                        onMouseEnter={handleMenuItemMouseEnter}
+                        onMouseLeave={handleMenuItemMouseLeave}
+                      >
+                        <span className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
+                          style={menuNumberStyle}>
+                          {ti + 1}
+                        </span>
+                        <span className="tka-menu-icon shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-sm"
+                          style={menuIconStyle}>
+                          {topic.emoji}
+                        </span>
+                        <span className="flex-1 font-body text-sm font-medium leading-snug text-white/80 group-hover:text-white transition-colors">
+                          <span style={menuItemTextStyle}>{topic.name}</span>
+                        </span>
+                        <svg className="w-3.5 h-3.5 shrink-0 transition-all duration-200 group-hover:translate-x-1"
+                          style={menuItemArrowStyle}
+                          fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
 
         {/* ── Paket Latihan (toggle) ── */}
@@ -251,60 +277,69 @@ const TKAPage = () => {
               });
               playPopSound();
             }}
-            className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
-              ${showPaket
-                ? "bg-cyan-500/20 border-cyan-400/60 shadow-md shadow-cyan-500/10"
-                : "bg-cyan-500/10 border-cyan-400/30 hover:bg-cyan-500/15 hover:border-cyan-400/50"
-              }`}
+            aria-expanded={showPaket}
+            aria-controls="tka-prediksi-panel"
+            className="btn btn-prediksi"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0">
-                <FileText className="w-4 h-4 text-cyan-300" />
-              </div>
-               <span className="font-display text-sm font-bold text-cyan-200 tracking-wide uppercase">PREDIKSI TKA MATEMATIKA 2026 - 2027</span>
-               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">16 Paket</span>
-            </div>
-            {showPaket
-              ? <ChevronUp className="w-4 h-4 text-cyan-300" />
-              : <ChevronDown className="w-4 h-4 text-cyan-300/60" />}
+            <span className="ic"><FileText aria-hidden="true" /></span>
+            <span className="btn-copy">
+              <span className="tt">PREDIKSI TKA MATEMATIKA 2026 - 2027</span>
+              <span className="chip">15 Paket</span>
+            </span>
+            <ChevronDown className="chev" aria-hidden="true" />
           </button>
 
-          {showPaket && (
-            <div className="flex flex-col gap-2.5">
-              {packages.map((pkg, i) => (
-                <button
-                  key={pkg.id}
-                  id={`tka-prediction-package-${pkg.id}`}
-                  onClick={() => {
-                    sessionStorage.setItem("tka_last_package", String(pkg.id));
-                    playPopSound();
-                    navigate(pkg.path);
-                  }}
-                  className="group flex items-center gap-4 bg-white/5 backdrop-blur border border-white/10 rounded-xl px-4 py-3.5
-                    hover:bg-cyan-500/8 hover:border-cyan-400/40 hover:shadow-md hover:shadow-cyan-500/5
-                    transition-all duration-250 cursor-pointer text-left animate-slide-up"
-                  style={{ animationDelay: `${i * 0.06}s` }}
-                >
-                  <div className="w-10 h-10 rounded-xl flex flex-col items-center justify-center shrink-0
-                    bg-gradient-to-br from-cyan-500/20 to-blue-600/10 border border-cyan-400/30 group-hover:border-cyan-400/60 transition-colors">
-                    <span className="font-display text-[10px] text-cyan-400/60 leading-none">No.</span>
-                    <span className="font-display text-base font-bold text-cyan-300 leading-tight">{String(pkg.id).padStart(2, "0")}</span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className="text-[10px] text-white/30 font-body uppercase tracking-wider">Prediksi TKA</span>
-                    <p className="font-body text-sm font-semibold text-white group-hover:text-cyan-100 transition-colors truncate">
-                      {pkg.label}
-                    </p>
-                  </div>
-                  <div className="flex flex-col items-end gap-0.5 shrink-0">
-                    <span className="text-[10px] text-white/30 font-body">Jumlah Soal</span>
-                    <span className="text-sm font-bold font-body text-cyan-300">{pkg.soal}</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 shrink-0 text-white/30 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all" />
-                </button>
-              ))}
+          <div
+            id="tka-prediksi-panel"
+            className={`tka-accordion-panel${showPaket ? " is-open" : ""}`}
+            aria-hidden={!showPaket}
+          >
+            <div className="tka-accordion-panel-inner">
+              <div className="tka-menu-surface rounded-2xl overflow-hidden" style={menuSurfaceStyle}>
+                <div className="px-2.5 py-2.5 flex flex-col gap-1">
+                  {packages.map((pkg) => (
+                    <button
+                      key={pkg.id}
+                      id={`tka-prediction-package-${pkg.id}`}
+                      onClick={() => {
+                        sessionStorage.setItem("tka_last_package", String(pkg.id));
+                        playPopSound();
+                        navigate(pkg.path);
+                      }}
+                      className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
+                      style={menuItemStyle}
+                      onMouseEnter={handleMenuItemMouseEnter}
+                      onMouseLeave={handleMenuItemMouseLeave}
+                    >
+                      <span
+                        className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
+                        style={menuNumberStyle}
+                      >
+                        {pkg.id}
+                      </span>
+                      <span
+                        className="tka-menu-icon shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-sm"
+                        style={menuIconStyle}
+                      >
+                        <FileText className="w-4 h-4" style={menuItemIconStyle} aria-hidden="true" />
+                      </span>
+                      <span className="flex-1 min-w-0 font-body text-sm font-medium leading-snug">
+                        <span className="block" style={menuItemTextStyle}>{pkg.label}</span>
+                        <span className="mt-0.5 block text-xs font-normal" style={menuItemDetailStyle}>
+                          Jumlah Soal · {pkg.soal}
+                        </span>
+                      </span>
+                      <ChevronRight
+                        className="w-3.5 h-3.5 shrink-0 transition-all duration-200 group-hover:translate-x-1"
+                        style={menuItemArrowStyle}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-          )}
+          </div>
         </div>
 
         {/* ── Try Out resmi (mode ujian, toggle) ── */}
@@ -318,93 +353,83 @@ const TKAPage = () => {
               });
               playPopSound();
             }}
-            className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
-              ${showTryOut
-                ? "bg-emerald-500/20 border-emerald-400/60 shadow-md shadow-emerald-500/10"
-                : "bg-emerald-500/10 border-emerald-400/30 hover:bg-emerald-500/15 hover:border-emerald-400/50"
-              }`}
+            aria-expanded={showTryOut}
+            aria-controls="tka-tryout-panel"
+            className="btn btn-tryout"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4 text-emerald-300" />
-              </div>
-              <span className="font-display text-sm font-bold text-emerald-200 tracking-wide uppercase">
-                TRY OUT MATEMATIKA 2026 - 2027
-              </span>
-              <span className="text-[10px] font-body text-emerald-400/70 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                3 Paket
-              </span>
-            </div>
-            {showTryOut
-              ? <ChevronUp className="w-4 h-4 text-emerald-300" />
-              : <ChevronDown className="w-4 h-4 text-emerald-300/60" />}
+            <span className="ic"><ShieldCheck aria-hidden="true" /></span>
+            <span className="btn-copy">
+              <span className="tt">TRY OUT MATEMATIKA 2026 - 2027</span>
+              <span className="chip">4 Paket</span>
+            </span>
+            <ChevronDown className="chev" aria-hidden="true" />
           </button>
 
-          {showTryOut && (
-            <div className="flex flex-col gap-2.5">
-              {tryOutPackages.map((pkg, i) => (
-                <button
-                  key={pkg.id}
-                  onClick={() => { playPopSound(); navigate(pkg.path); }}
-                  className="group w-full rounded-xl border border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 via-teal-500/10 to-cyan-500/10 p-3 text-left shadow-lg shadow-emerald-500/5 transition-all hover:border-emerald-300/70 hover:from-emerald-500/30 hover:via-teal-500/15 hover:to-cyan-500/15 hover:shadow-emerald-500/15 animate-slide-up"
-                  style={{ animationDelay: `${i * 0.06}s` }}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-lg border border-emerald-300/40 bg-emerald-400/15">
-                      <span className="text-[9px] font-body leading-none text-emerald-200/70">No.</span>
-                      <span className="font-display text-sm font-bold leading-tight text-emerald-100">
-                        {String(pkg.id).padStart(2, "0")}
+          <div
+            id="tka-tryout-panel"
+            className={`tka-accordion-panel${showTryOut ? " is-open" : ""}`}
+            aria-hidden={!showTryOut}
+          >
+            <div className="tka-accordion-panel-inner">
+              <div className="tka-menu-surface rounded-2xl overflow-hidden" style={menuSurfaceStyle}>
+                <div className="px-2.5 py-2.5 flex flex-col gap-1">
+                  {tryOutPackages.map((pkg) => (
+                    <button
+                      key={pkg.id}
+                      onClick={() => { playPopSound(); navigate(pkg.path); }}
+                      className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
+                      style={menuItemStyle}
+                      onMouseEnter={handleMenuItemMouseEnter}
+                      onMouseLeave={handleMenuItemMouseLeave}
+                    >
+                      <span
+                        className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
+                        style={menuNumberStyle}
+                      >
+                        {pkg.id}
                       </span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="block font-display text-sm font-bold tracking-wide text-emerald-100">
-                        {pkg.label}
+                      <span
+                        className="tka-menu-icon shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-sm"
+                        style={menuIconStyle}
+                      >
+                        <ShieldCheck className="w-4 h-4" style={menuItemIconStyle} aria-hidden="true" />
                       </span>
-                      <span className="mt-1 block text-[10px] leading-relaxed text-emerald-100/60">
-                        Simulasi ujian sesungguhnya · {pkg.soal} soal · Waktu {pkg.waktu}
+                      <span className="flex-1 min-w-0 font-body text-sm font-medium leading-snug">
+                        <span className="block" style={menuItemTextStyle}>{pkg.label}</span>
+                        <span className="mt-0.5 block text-xs font-normal" style={menuItemDetailStyle}>
+                          Simulasi ujian sesungguhnya · {pkg.soal} soal · Waktu {pkg.waktu}
+                        </span>
                       </span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-emerald-200 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </button>
-              ))}
+                      <ChevronRight
+                        className="w-3.5 h-3.5 shrink-0 transition-all duration-200 group-hover:translate-x-1"
+                        style={menuItemArrowStyle}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-          )}
+          </div>
         </div>
 
         {/* ── Soal TKA Asli 2025 ── */}
         <div className="mb-6 animate-slide-up" style={{ animationDelay: "0.20s" }}>
           <button
             onClick={() => { playPopSound(); navigate("/tka/soal-asli-2025"); }}
-            className="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-xl border cursor-pointer
-              bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-orange-500/10
-              border-amber-400/50 hover:border-amber-400/80
-              hover:from-amber-500/30 hover:via-yellow-500/15 hover:to-orange-500/15
-              shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20
-              transition-all duration-200 active:scale-[0.99]"
+            className="btn gold"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/25 border border-amber-400/50 flex items-center justify-center shrink-0">
-                <Trophy className="w-5 h-5 text-amber-300" />
-              </div>
-              <div className="text-left">
-                <span className="font-display text-sm font-bold text-amber-100 tracking-wide block leading-tight">
+            <span className="ic">
+              <Trophy aria-hidden="true" />
+            </span>
+            <span className="gold-copy">
+              <span className="tt gold-title">
                   SOAL DAN PEMBAHASAN TKA MATEMATIKA 2025 - 2026
-                </span>
-                <span
-                  className="text-[10px] font-body leading-none"
-                  style={isWhite ? { color: "#1e3a8a" } : { color: "rgba(251,191,36,0.7)" }}
-                >
-                  30 Soal · Soal Resmi · Tahun 2025 - 2026
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="hidden sm:inline-flex text-[10px] font-body font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded-full tracking-wider">
-                ASLI
               </span>
-              <ChevronRight className="w-4 h-4 text-amber-300" />
-            </div>
+              <span className="gold-sub">30 Soal · Soal Resmi · Tahun 2025 - 2026</span>
+            </span>
+            <span className="gold-badge">ASLI</span>
+            <span className="gold-chevron"><ChevronRight aria-hidden="true" /></span>
           </button>
         </div>
 
