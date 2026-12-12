@@ -16,19 +16,8 @@ import {
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
-import { SecureExamBadge, SecureExamDialog, useSecureExam } from "@/components/tka/SecureExamGuard";
-import TkaOtpVerification from "@/components/tka/TkaOtpVerification";
-import {
-  saveTkaExamAnswer,
-  startTkaExamSession,
-  submitTkaExamSession,
-  reportTkaExamViolation,
-  TkaExamApiError,
-  type TkaExamPackageNumber,
-  type TkaExamResult,
-  type TkaSessionCredentials,
-} from "@/lib/tkaExamApi";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { SecureExamBadge } from "@/components/tka/SecureExamGuard";
+import { useLocalExamGuard } from "@/components/tka/useLocalExamGuard";
 
 type SingleQuestion = {
   kind?: "single";
@@ -62,7 +51,7 @@ export type TryOutContext = {
 };
 
 type Props = {
-  packageNumber?: TkaExamPackageNumber;
+  packageNumber?: number;
   questions?: TryOutQuestion[];
   contexts?: TryOutContext[];
 };
@@ -325,7 +314,7 @@ const QUESTIONS: TryOutQuestion[] = [
 
 const TOTAL_SECONDS = 75 * 60;
 type TryOutStage = "notice" | "biodata" | "countdown" | "exam" | "submitted";
-type SubmissionState = "idle" | "saving" | "saved" | "error";
+type FinishedReason = "manual" | "time-up" | "security-violation";
 
 const formatTime = (seconds: number) => {
   const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
@@ -339,21 +328,15 @@ const ExamBrowserTryOutBasePage = ({
   contexts = CONTEXTS,
 }: Props) => {
   const navigate = useNavigate();
-  const { language } = useLanguage();
   const [stage, setStage] = useState<TryOutStage>("notice");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [remaining, setRemaining] = useState(TOTAL_SECONDS);
   const [fullName, setFullName] = useState("");
   const [school, setSchool] = useState("");
-  const [preAuthToken, setPreAuthToken] = useState("");
   const [countdown, setCountdown] = useState<number | null>(null);
-  const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
-  const [submissionError, setSubmissionError] = useState("");
-  const [emailSent, setEmailSent] = useState<boolean | null>(null);
-  const [spreadsheetSaved, setSpreadsheetSaved] = useState<boolean | null>(null);
-  const [finishedReason, setFinishedReason] = useState<"manual" | "time-up" | "security-violation">("manual");
-  const [serverScore, setServerScore] = useState<number | null>(null);
+  const [finishedReason, setFinishedReason] = useState<FinishedReason>("manual");
+  const [warningViolation, setWarningViolation] = useState<number | null>(null);
   const [showSubmitDialog, setShowSubmitDialog] = useState(false);
   const [showQuestionPanel, setShowQuestionPanel] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(orientation: landscape)").matches,
@@ -362,10 +345,7 @@ const ExamBrowserTryOutBasePage = ({
     () => typeof window !== "undefined" && window.matchMedia("(orientation: landscape)").matches,
   );
   const finishingRef = useRef(false);
-  const serverSessionRef = useRef<TkaSessionCredentials | null>(null);
-  const answerSaveQueueRef = useRef<Promise<void>>(Promise.resolve());
-  const answerSaveErrorRef = useRef<unknown>(null);
-  const startingSessionRef = useRef(false);
+  const deadlineRef = useRef<number | null>(null);
 
   const question = questions[current];
   const questionImages = question.images ?? (question.image ? [question.image] : []);
@@ -390,38 +370,18 @@ const ExamBrowserTryOutBasePage = ({
         return;
       }
       setCountdown(null);
-      if (startingSessionRef.current || !preAuthToken) return;
-      startingSessionRef.current = true;
-      void startTkaExamSession(packageNumber, preAuthToken, fullName, school)
-        .then((session) => {
-          serverSessionRef.current = session;
-          setRemaining(TOTAL_SECONDS);
-          setStage("exam");
-        })
-        .catch((error: unknown) => {
-          startingSessionRef.current = false;
-          setSubmissionError(
-            error instanceof Error
-              ? error.message
-              : "Sesi ujian gagal dimulai. Verifikasi OTP kembali.",
-          );
-          setStage("biodata");
-        });
+      deadlineRef.current = Date.now() + TOTAL_SECONDS * 1000;
+      setRemaining(TOTAL_SECONDS);
+      setStage("exam");
     }, 1000);
     return () => window.clearTimeout(timer);
-  }, [countdown, fullName, packageNumber, preAuthToken, school, stage]);
+  }, [countdown, stage]);
 
   useEffect(() => {
-    if (stage !== "exam") return;
+    if (stage !== "exam" || deadlineRef.current === null) return;
     const timer = window.setInterval(() => {
-      setRemaining((value) => {
-        if (value <= 1) {
-          window.clearInterval(timer);
-          return 0;
-        }
-        return value - 1;
-      });
-    }, 1000);
+      setRemaining(Math.max(0, Math.ceil((deadlineRef.current! - Date.now()) / 1000)));
+    }, 250);
     return () => window.clearInterval(timer);
   }, [stage]);
 
@@ -441,87 +401,26 @@ const ExamBrowserTryOutBasePage = ({
     return () => mediaQuery.removeEventListener("change", handleOrientationChange);
   }, []);
 
-  const translateApiError = (error: unknown) => {
-    const code = error instanceof TkaExamApiError ? error.code : undefined;
-    if (code === "DUPLICATE_SUBMISSION") {
-      return language === "en"
-        ? "This device or Google account has already started or submitted this try out."
-        : language === "ja"
-          ? "この端末またはGoogleアカウントでは、この試験をすでに開始または提出済みです。"
-          : "Perangkat atau akun Google ini sudah pernah memulai atau mengumpulkan try out ini.";
-    }
-    if (code === "EXAM_EXPIRED") {
-      return language === "en"
-        ? "The exam session has expired."
-        : language === "ja"
-          ? "試験セッションの有効期限が切れました。"
-          : "Sesi ujian sudah berakhir.";
-    }
-    return error instanceof Error
-      ? error.message
-      : language === "en"
-        ? "The exam server could not complete the request."
-        : language === "ja"
-          ? "試験サーバーでリクエストを完了できませんでした。"
-          : "Server ujian gagal menyelesaikan permintaan.";
-  };
-
-  const applyServerResult = (result: Partial<TkaExamResult>) => {
-    setServerScore(typeof result.score === "number" ? result.score : null);
-    setEmailSent(result.emailSent ?? false);
-    setSpreadsheetSaved(result.spreadsheetSaved ?? false);
-    setSubmissionState("saved");
-    setStage("submitted");
-  };
-
-  const finishExam = async (reason: "manual" | "time-up") => {
-    if (stage !== "exam" || finishingRef.current) {
-      console.warn(`[TKA Paket ${packageNumber}] Submit diabaikan oleh guard frontend`, {
-        stage,
-        alreadyFinishing: finishingRef.current,
-        reason,
-      });
-      return;
-    }
-
+  const finishExam = (reason: FinishedReason) => {
+    if (stage !== "exam" || finishingRef.current) return;
     finishingRef.current = true;
     setFinishedReason(reason);
-    setSubmissionState("saving");
-    setSubmissionError("");
-    try {
-      await answerSaveQueueRef.current;
-      if (answerSaveErrorRef.current) {
-        throw answerSaveErrorRef.current;
-      }
-      const session = serverSessionRef.current;
-      if (!session) throw new Error("Sesi ujian server tidak tersedia.");
-      const result = await submitTkaExamSession(packageNumber, session, reason);
-      applyServerResult(result);
-    } catch (error) {
-      console.error(`[TKA Paket ${packageNumber}] Error saat submit`, error);
-      finishingRef.current = false;
-      setSubmissionState("error");
-      setSubmissionError(translateApiError(error));
-    }
+    setShowSubmitDialog(false);
+    setWarningViolation(null);
+    setStage("submitted");
   };
 
   const saveAnswer = (answerValue: number) => {
     if (stage !== "exam") return;
     playPopSound();
-    setAnswers((previous) => ({ ...previous, [question.number]: answerValue }));
-    const session = serverSessionRef.current;
-    if (!session) return;
-    answerSaveQueueRef.current = answerSaveQueueRef.current
-      .catch(() => undefined)
-      .then(() => saveTkaExamAnswer(packageNumber, session, question.number, answerValue))
-      .then(() => {
-        answerSaveErrorRef.current = null;
-        setSubmissionError("");
-      })
-      .catch((error: unknown) => {
-        answerSaveErrorRef.current = error;
-        setSubmissionError(translateApiError(error));
-      });
+    setAnswers((previous) => {
+      if (question.kind === "multiple" && answerValue === 0) {
+        const next = { ...previous };
+        delete next[question.number];
+        return next;
+      }
+      return { ...previous, [question.number]: answerValue };
+    });
   };
 
   const chooseAnswer = (optionIndex: number) => {
@@ -549,75 +448,44 @@ const ExamBrowserTryOutBasePage = ({
 
   const startExam = async () => {
     if (!fullName.trim() || !school.trim()) {
-      setSubmissionError("Nama lengkap dan asal sekolah wajib diisi.");
       return;
     }
-    if (!preAuthToken) {
-      setSubmissionError(
-        language === "en"
-          ? "Verify your Google account and email OTP before starting."
-          : language === "ja"
-            ? "開始前にGoogleアカウントとメールOTPを認証してください。"
-            : "Verifikasi akun Google dan kode OTP email sebelum memulai try out.",
-      );
-      return;
-    }
-    setSubmissionError("");
     await security.requestExamFullscreen();
     setCountdown(3);
     setStage("countdown");
     playPopSound();
   };
 
-  const submitExam = (reason: "manual" | "time-up" = "manual") => {
+  const submitExam = (reason: FinishedReason = "manual") => {
     setShowSubmitDialog(false);
     playPopSound();
-    void finishExam(reason);
+    finishExam(reason);
   };
 
-  const security = useSecureExam({
+  const security = useLocalExamGuard({
     active: stage === "exam",
-    submitted: stage === "submitted",
-    onViolation: async (eventId) => {
-      const session = serverSessionRef.current;
-      if (!session) throw new Error("Sesi ujian server tidak tersedia.");
-      return reportTkaExamViolation(packageNumber, session, eventId);
+    onWarning: (violations) => {
+      setWarningViolation(violations);
     },
-    onViolationError: (error) => {
-      console.error(`[TKA][Paket ${packageNumber}] Pelanggaran gagal dicatat di server`, error);
-      setSubmissionError(translateApiError(error));
-    },
-    onAutoSubmit: (result) => {
-      console.error(`[TKA][Paket ${packageNumber}] Auto-submit terpicu — pelanggaran ke-3 Mode Ujian Aman`);
-      finishingRef.current = true;
-      setFinishedReason("security-violation");
-      applyServerResult(result);
+    onAutoSubmit: () => {
+      finishExam("security-violation");
     },
   });
 
   useEffect(() => {
-    if (stage === "exam" && remaining === 0) void finishExam("time-up");
+    if (stage === "exam" && remaining === 0) finishExam("time-up");
   }, [remaining, stage]);
 
   const restartExam = () => {
     finishingRef.current = false;
-    setStage("notice");
+    deadlineRef.current = null;
+    setStage("biodata");
     setAnswers({});
     setCurrent(0);
     setRemaining(TOTAL_SECONDS);
-    setFullName("");
-    setSchool("");
-    setPreAuthToken("");
-    serverSessionRef.current = null;
-    answerSaveQueueRef.current = Promise.resolve();
-    answerSaveErrorRef.current = null;
-    startingSessionRef.current = false;
     setCountdown(null);
-    setSubmissionState("idle");
-    setSubmissionError("");
-    setEmailSent(null);
-    setSpreadsheetSaved(null);
-    setServerScore(null);
+    setFinishedReason("manual");
+    setWarningViolation(null);
     setShowSubmitDialog(false);
     security.resetSecurity();
   };
@@ -644,7 +512,7 @@ const ExamBrowserTryOutBasePage = ({
                 <div className="rounded-2xl border border-amber-300/25 bg-amber-500/10 p-4 text-sm leading-7 text-amber-50/85">
                   <p className="font-bold text-amber-100">Perhatikan sebelum mengikuti try out:</p>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-xs sm:text-sm">
-                    <li>Setelah dimulai, layar pengerjaan akan terkunci dalam satu sesi selama maksimal <strong>75 menit</strong>.</li>
+                    <li>Waktu pengerjaan adalah maksimal <strong>75 menit</strong> setelah hitung mundur selesai.</li>
                     <li>Waktu akan mulai dihitung setelah hitungan mundur 3–2–1 selesai.</li>
                     <li>Jika waktu habis, jawaban otomatis dikumpulkan dan tidak dapat diubah.</li>
                     <li>Isi biodata dengan nama lengkap dan asal sekolah yang benar.</li>
@@ -664,7 +532,7 @@ const ExamBrowserTryOutBasePage = ({
                 <div className="mb-6">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300/70">Langkah 1 dari 2</p>
                   <h1 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">Isi biodata peserta</h1>
-                  <p className="mt-2 text-sm leading-6 text-white/55">Data ini dicatat bersama hasil pengerjaan di spreadsheet rekapitulasi.</p>
+                  <p className="mt-2 text-sm leading-6 text-white/55">Data hanya ditampilkan di layar hasil dan tidak dikirim ke mana pun.</p>
                 </div>
                 <div className="space-y-4">
                   <label className="block">
@@ -688,22 +556,16 @@ const ExamBrowserTryOutBasePage = ({
                     />
                   </label>
                 </div>
-                <TkaOtpVerification
-                  language={language}
-                  packageNumber={packageNumber}
-                  onVerified={setPreAuthToken}
-                />
-                {submissionError && <p className="mt-3 text-xs font-semibold text-rose-300">{submissionError}</p>}
                 <div className="mt-6 flex flex-col gap-2 sm:flex-row">
                   <button
-                    onClick={() => { setStage("notice"); setSubmissionError(""); }}
+                    onClick={() => { setStage("notice"); }}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm font-bold text-white/65 transition hover:bg-white/10"
                   >
                     <ChevronLeft className="h-4 w-4" /> Kembali
                   </button>
                   <button
                     onClick={startExam}
-                    disabled={!preAuthToken}
+                    disabled={!fullName.trim() || !school.trim()}
                     className="inline-flex flex-[2] items-center justify-center gap-2 rounded-xl bg-emerald-500/20 px-4 py-3.5 text-sm font-bold text-emerald-100 ring-1 ring-emerald-300/40 transition hover:bg-emerald-500/30 disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Mulai Try Out <ChevronRight className="h-4 w-4" />
@@ -729,7 +591,6 @@ const ExamBrowserTryOutBasePage = ({
   }
 
   const submitted = stage === "submitted";
-  const displayedScore = serverScore ?? score;
   const context = getContextForQuestion(question.number);
 
   return (
@@ -784,19 +645,23 @@ const ExamBrowserTryOutBasePage = ({
                 <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-300" />
                 <div>
                   <h2 className="font-display text-base font-bold text-emerald-100">
-                    {submissionState === "error" ? "Pengumpulan ditolak" : "Try out selesai dikumpulkan"}
+                    Try out selesai dikumpulkan
                   </h2>
                   <p className="mt-1 text-xs text-emerald-100/65">
-                    Jawaban dikerjakan {answeredCount} dari {questions.length} soal · Skor {displayedScore}/{questions.length}
+                    {fullName} · {school}
                   </p>
-                  {finishedReason === "time-up" && <p className="mt-2 text-xs text-amber-200">Waktu habis, jawaban dikumpulkan otomatis.</p>}
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
+                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Skor</span><strong className="text-white">{score}/{questions.length} · {Math.round((score / questions.length) * 100)}/100</strong></div>
+                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Benar</span><strong className="text-emerald-200">{score}</strong></div>
+                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Salah</span><strong className="text-rose-200">{answeredCount - score}</strong></div>
+                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Kosong</span><strong className="text-white">{questions.length - answeredCount}</strong></div>
+                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Pelanggaran</span><strong className="text-white">{security.violations}</strong></div>
+                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Alasan dikumpulkan</span><strong className="text-white">{finishedReason === "manual" ? "Dikumpulkan peserta" : finishedReason === "time-up" ? "Waktu habis" : "3 kali pelanggaran"}</strong></div>
+                  </div>
                   {finishedReason === "security-violation" && (
-                    <p className="mt-2 text-xs font-semibold text-rose-200">{security.copy.autoSubmitNote}</p>
+                    <p className="mt-3 text-xs font-semibold text-rose-200">Ujian dikumpulkan otomatis karena 3 kali pelanggaran.</p>
                   )}
-                  {submissionState === "saving" && <p className="mt-2 text-xs text-amber-200">Menyimpan hasil ke spreadsheet...</p>}
-                  {submissionState === "saved" && spreadsheetSaved && emailSent && <p className="mt-2 text-xs text-emerald-200">Hasil sudah masuk ke spreadsheet dan notifikasi email.</p>}
-                  {submissionState === "saved" && (!spreadsheetSaved || !emailSent) && <p className="mt-2 text-xs text-amber-200">Hasil sudah dikunci di server, tetapi pengiriman spreadsheet atau email sedang dicoba kembali.</p>}
-                  {submissionState === "error" && <p className="mt-2 text-xs text-rose-300">{submissionError}</p>}
+                  {finishedReason === "time-up" && <p className="mt-3 text-xs text-amber-200">Waktu habis, jawaban dikumpulkan otomatis.</p>}
                 </div>
               </div>
               <button onClick={restartExam} className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-300/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/20">
@@ -1040,7 +905,7 @@ const ExamBrowserTryOutBasePage = ({
                             className="max-h-32 max-w-full rounded-lg object-contain"
                           />
                         ) : (
-                          <span>{option.slice(3)}</span>
+                          <span>{typeof option === "string" ? option.slice(3) : option}</span>
                         )}
                         {selected && <CheckCircle2 className="ml-auto h-4 w-4 shrink-0 text-cyan-200" />}
                       </button>
@@ -1073,16 +938,9 @@ const ExamBrowserTryOutBasePage = ({
             {!submitted && current === questions.length - 1 && (
               <button
                 onClick={() => setShowSubmitDialog(true)}
-                 disabled={submissionState === "saving"}
                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-100 transition hover:bg-amber-500/20 disabled:cursor-wait disabled:opacity-70"
               >
-                 {submissionState === "saving"
-                   ? language === "en"
-                     ? "Saving answers..."
-                     : language === "ja"
-                       ? "解答を保存中..."
-                       : "Menyimpan jawaban..."
-                   : <><Send className="h-4 w-4" /> Selesai dan kumpulkan jawaban</>}
+                <Send className="h-4 w-4" /> Selesai dan kumpulkan jawaban
               </button>
             )}
           </section>
@@ -1108,29 +966,62 @@ const ExamBrowserTryOutBasePage = ({
               <button onClick={() => setShowSubmitDialog(false)} className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-bold text-white/70 hover:bg-white/10">Kembali</button>
               <button
                 onClick={() => submitExam()}
-                disabled={submissionState === "saving"}
                 className="flex-1 rounded-xl bg-amber-500/20 px-4 py-3 text-xs font-bold text-amber-100 ring-1 ring-amber-300/40 hover:bg-amber-500/30 disabled:cursor-wait disabled:opacity-60"
               >
-                {submissionState === "saving"
-                  ? language === "en"
-                    ? "Saving answers..."
-                    : language === "ja"
-                      ? "解答を保存中..."
-                      : "Menyimpan jawaban..."
-                  : "Ya, kumpulkan"}
+                Ya, kumpulkan
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <SecureExamDialog
-        open={security.dialogOpen}
-        violations={security.violations}
-        copy={security.copy}
-        onReturn={() => { void security.returnToExam(); }}
-        onOpenChange={() => undefined}
-      />
+      {warningViolation !== null && stage === "exam" && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="exam-warning-title"
+          aria-describedby="exam-warning-description"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+        >
+          <div className={`w-full max-w-md rounded-2xl border bg-slate-900 p-5 shadow-2xl shadow-black/50 ${
+            warningViolation === 2 ? "border-red-400/50" : "border-amber-300/40"
+          }`}>
+            <div className="mb-4 flex items-start gap-3">
+              <AlertTriangle className={`mt-0.5 h-6 w-6 shrink-0 ${
+                warningViolation === 2 ? "text-red-300" : "text-amber-300"
+              }`} />
+              <div>
+                <h2
+                  id="exam-warning-title"
+                  className={`font-display text-lg font-bold ${
+                    warningViolation === 2 ? "text-red-200" : "text-amber-100"
+                  }`}
+                >
+                  {warningViolation === 1 ? "Peringatan 1 dari 3" : "PERINGATAN TERAKHIR (2 dari 3)"}
+                </h2>
+                <p id="exam-warning-description" className="mt-2 text-sm leading-6 text-white/75">
+                  {warningViolation === 1
+                    ? "Kamu terdeteksi meninggalkan layar ujian. Tetap fokus, ya. Kamu pasti bisa!"
+                    : "Sekali lagi melanggar, jawabanmu akan otomatis dikumpulkan."}
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => {
+                setWarningViolation(null);
+                void security.returnToExam();
+              }}
+              className={`w-full rounded-xl px-4 py-3 text-sm font-bold text-white transition ${
+                warningViolation === 2
+                  ? "bg-red-500/25 ring-1 ring-red-300/50 hover:bg-red-500/35"
+                  : "bg-amber-500/20 ring-1 ring-amber-300/40 hover:bg-amber-500/30"
+              }`}
+            >
+              Kembali ke ujian
+            </button>
+          </div>
+        </div>
+      )}
 
       {stage !== "exam" && (
         <button
