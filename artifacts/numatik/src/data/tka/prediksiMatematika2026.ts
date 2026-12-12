@@ -123,7 +123,7 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
     kind: "single",
     number: 7,
     prompt:
-      "Gaya gravitasi dirumuskan F = G × m₁ × m₂ / r². Berdasarkan massa kedua benda dan jarak pada gambar, besar gaya gravitasi adalah ....",
+      "Gaya gravitasi dirumuskan F = G × m₁ × m₂ / r² dengan G = 6,7 × 10⁻¹¹ N m²/kg². Berdasarkan massa kedua benda dan jarak pada gambar, besar gaya gravitasi adalah ....",
     options: [
       "4,02 × 10⁻² N",
       "4,02 × 10⁻⁴ N",
@@ -263,7 +263,7 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
     kind: "single",
     number: 17,
     prompt:
-      "Dina dan Eko memperoleh nomor antrean pada gambar. Jika Fani datang pada hari yang sama dan mendapat nomor 44 di Loket B, Fani akan dilayani sekitar pukul ....",
+      "Kartu antrean pada gambar menunjukkan nomor dan waktu Dina dan Eko dilayani di Loket B. Jika lama pelayanan setiap nomor sama dan Fani mendapat nomor 44 di Loket B pada hari yang sama, Fani akan dilayani sekitar pukul ....",
     options: ["10.15", "10.35", "11.15", "10.55"],
     answer: 3,
     explanation:

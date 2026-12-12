@@ -517,7 +517,7 @@ const TKALatihan5Page = () => {
                   SD Pertiwi memberikan sumbangan: gula pasir 140 bungkus, susu 168 kaleng, mie instan 196 bungkus. Dibagikan kepada sebanyak-banyaknya keluarga, setiap keluarga mendapat tiga jenis dengan jumlah sama. Pemerintah desa menambah 10 bungkus mie per keluarga. Tentukan Benar atau Salah!
                 </p>
                 <TrueFalseTable qn={9} rows={[
-                  { key:"a", text:"Selisih banyak gula pasir dengan mie instan yang diterima setiap keluarga ada 2 bungkus", correct:"benar" },
+                  { key:"a", text:"Selisih banyak gula pasir dengan mie instan dari sekolah yang diterima setiap keluarga ada 2 bungkus", correct:"benar" },
                   { key:"b", text:"Banyaknya keluarga yang menerima bantuan sebanyak 28 keluarga", correct:"benar" },
                   { key:"c", text:"Setiap keluarga menerima mie instan 17 bungkus", correct:"benar" },
                 ]}/>
@@ -564,8 +564,8 @@ const TKALatihan5Page = () => {
                 </p>
                 <TrueFalseTable qn={10} rows={[
                   { key:"a", text:"Kedua umbul-umbul terpasang sejajar sebanyak 50 kali sepanjang gang", correct:"salah" },
-                  { key:"b", text:"Banyaknya umbul-umbul merah yang terpasang sebanyak 151 buah (kanan dan kiri)", correct:"benar" },
-                  { key:"c", text:"Selisih kedua umbul-umbul yang terpasang adalah 50 buah", correct:"benar" },
+                  { key:"b", text:"Banyaknya umbul-umbul merah yang terpasang di satu sisi gang sebanyak 151 buah", correct:"benar" },
+                  { key:"c", text:"Selisih banyak umbul-umbul merah dan biru di satu sisi gang adalah 50 buah", correct:"benar" },
                 ]}/>
               </div>
             </div>
@@ -582,7 +582,7 @@ const TKALatihan5Page = () => {
                   <p className="text-white/70 ml-3">• Panjang gang: 0,6 km = <strong className="text-yellow-300">600 m</strong></p>
                   <p className="text-white/70 ml-3">• KPK(4,6) = 12 m → umbul-umbul sejajar setiap 12 m</p>
                   <p className="text-white/70 ml-3">• Titik sejajar: 0, 12, 24, ..., 600 → 600÷12 + 1 = <strong className="text-yellow-300">51 titik</strong> (bukan 50) → ① <strong className="text-red-300">SALAH</strong></p>
-                  <p className="text-white/70 ml-3">• Merah (1 sisi): 600÷4 + 1 = 151 buah → kiri+kanan = 302, tapi soal = 151 (1 sisi) → ② <strong className="text-green-300">BENAR</strong></p>
+                  <p className="text-white/70 ml-3">• Merah (1 sisi): 600÷4 + 1 = 151 buah → kiri+kanan = 302 → ② <strong className="text-green-300">BENAR</strong></p>
                   <p className="text-white/70 ml-3">• Biru (1 sisi): 600÷6 + 1 = 101 buah. Selisih: 151 − 101 = <strong className="text-yellow-300">50</strong> → ③ <strong className="text-green-300">BENAR</strong></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
@@ -653,7 +653,7 @@ const TKALatihan5Page = () => {
                 <div className="flex justify-center mb-3">
                   <img src="/tka-paket3-soal12.png" alt="Gambar soal nomor 12" className="max-w-[160px] rounded-lg bg-white/5 p-2" />
                 </div>
-                <MCQ qn={12} correct={1} options={[
+                <MCQ qn={12} correct={3} options={[
                   <span className="flex flex-col items-center gap-1"><img src="/tka-paket3-soal12a.png" alt="Pola A" className="w-24 rounded bg-white p-1"/><span>A</span></span>,
                   <span className="flex flex-col items-center gap-1"><img src="/tka-paket3-soal12b.png" alt="Pola B" className="w-24 rounded bg-white p-1"/><span>B</span></span>,
                   <span className="flex flex-col items-center gap-1"><img src="/tka-paket3-soal12c.png" alt="Pola C" className="w-24 rounded bg-white p-1"/><span>C</span></span>,
@@ -664,24 +664,25 @@ const TKALatihan5Page = () => {
             <PembahasanBtn n={12}/>
             {expandedPembahasan.has(12) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Jaring-jaring kubus: kubus punya 6 sisi. Sisi-sisi yang berhadapan pada kubus dadu berjumlah 7 (1↔6, 2↔5, 3↔4). Dalam jaring-jaring yang benar, pasangan yang berhadapan TIDAK boleh bersebelahan langsung.</p>
+                  <p className="text-white/70">Pada dadu, setiap pasangan sisi yang berhadapan berjumlah 7. Periksa posisi sisi setelah jaring-jaring dilipat menjadi kubus, bukan hanya sisi yang tampak bersebelahan pada gambar.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/70 mb-1">Pasangan muka berhadapan (jumlahnya = 7):</p>
-                  <p className="text-white/70 ml-3">• 1 ↔ 6 (bersama = 7) &nbsp;|&nbsp; 2 ↔ 5 (bersama = 7) &nbsp;|&nbsp; 3 ↔ 4 (bersama = 7)</p>
-                  <p className="text-white/70 mt-1">Pilihan B adalah satu-satunya jaring-jaring di mana ketiga pasangan berhadapan tersebut tidak bersebelahan langsung dalam pola lipatan kubus.</p>
+                  <p className="text-white/70 mb-1">Periksa pasangan sisi yang saling berhadapan pada tiap pola setelah dilipat:</p>
+                  <p className="text-white/70 ml-3">• Pilihan D memasangkan 1–6, 3–4, dan 2–5; setiap pasangan berjumlah 7.</p>
+                  <p className="text-white/70 ml-3">• Pilihan A memasangkan 1–5, pilihan B memasangkan 3–5, dan pilihan C memasangkan 4–5.</p>
+                  <p className="text-white/70 mt-1">Hanya pilihan D yang memiliki pasangan sisi berhadapan sesuai aturan dadu.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Cara cek jaring-jaring dadu: lipat secara mental. Sisi yang berlawanan arah di jaring = sisi berhadapan di kubus. Eliminasi pilihan yang menempatkan pasangan (1,6), (2,5), atau (3,4) di posisi bersebelahan.</p>
+                  <p className="text-white/70">Lipat jaring-jaring secara mental untuk memastikan pasangan sisi yang saling berhadapan setelah menjadi kubus, lalu cek apakah jumlah angkanya 7.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Jaring-jaring yang benar adalah <strong className="text-green-300">Pilihan B</strong>, karena ketiga pasangan muka berhadapan (1↔6, 2↔5, 3↔4) tidak bersebelahan dalam pola tersebut.</p>
+                  <p className="text-white/70">Jaring-jaring yang benar adalah <strong className="text-green-300">Pilihan D</strong>: 1 berhadapan dengan 6, 3 dengan 4, dan 2 dengan 5.</p>
                 </div>
               </div>
             )}
@@ -711,22 +712,22 @@ const TKALatihan5Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: Benar, Salah, Benar</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Tampak bangun 3D: bayangkan melihat dari tiga arah—depan, samping, dan atas. Tampak samping kanan ≠ tampak samping kiri (cerminan). Tampak atas menunjukkan bentuk "jejak" bangun dari atas.</p>
+                  <p className="text-white/70">Cocokkan susunan tinggi kubus dari setiap arah. Tampak samping kiri dan kanan saling mencerminkan, sedangkan tampak atas menunjukkan susunan alas.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/70">Analisis setiap tampak berdasarkan gambar bangun 3D pada soal:</p>
-                  <p className="text-white/70 ml-3">① Tampak samping kanan: cocok dengan bentuk yang terlihat dari kanan → <span className="text-green-300">BENAR</span></p>
-                  <p className="text-white/70 ml-3">② Tampak samping kiri: tidak cocok (berbeda dengan tampak kanan yang merupakan cerminannya) → <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/70 ml-3">③ Tampak dari atas: cocok dengan proyeksi atas bangun → <span className="text-green-300">BENAR</span></p>
+                  <p className="text-white/70">Analisis setiap tampak berdasarkan susunan kubus pada gambar:</p>
+                  <p className="text-white/70 ml-3">① Tampak samping kanan menunjukkan tinggi 3, 2, 1 dan sesuai dengan bangun → <span className="text-green-300">BENAR</span></p>
+                  <p className="text-white/70 ml-3">② Gambar dengan urutan 2, 3, 1, 2 sebenarnya tampak depan; tampak samping kiri seharusnya 1, 2, 3 → <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/70 ml-3">③ Tampak atas sesuai dengan susunan alas kubus → <span className="text-green-300">BENAR</span></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Untuk tampak 3D: tampak kanan dan kiri adalah cerminan satu sama lain. Tampak atas menunjukkan pola "footprint" bukan tinggi. Bayangkan bangun diletakkan di depan Anda lalu amati dari setiap arah.</p>
+                  <p className="text-white/70">Periksa tinggi setiap tumpukan dari arah yang diminta. Tampak depan tidak dapat menggantikan tampak samping, dan tampak atas hanya menunjukkan susunan alas.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Tampak samping kanan = <strong className="text-green-300">BENAR</strong>, tampak samping kiri = <strong className="text-red-300">SALAH</strong> (bukan cerminan yang benar), tampak atas = <strong className="text-green-300">BENAR</strong>.</p>
+                  <p className="text-white/70">Tampak samping kanan (3, 2, 1) = <strong className="text-green-300">BENAR</strong>; gambar kedua adalah tampak depan, bukan tampak samping kiri (1, 2, 3) = <strong className="text-red-300">SALAH</strong>; tampak atas sesuai susunan alas = <strong className="text-green-300">BENAR</strong>.</p>
                 </div>
               </div>
             )}
@@ -743,33 +744,34 @@ const TKALatihan5Page = () => {
                 <div className="flex justify-center mb-3">
                   <img src="/tka-paket3-soal14.png" alt="Gambar soal nomor 14" className="w-full max-w-[300px] rounded-lg bg-white/5 p-2" />
                 </div>
-                <MCQ qn={14} correct={1} options={["A. 25","B. 26","C. 30","D. 31"]}/>
+                <MCQ qn={14} correct={3} options={["A. 25","B. 26","C. 30","D. 31"]}/>
               </div>
             </div>
             <PembahasanBtn n={14}/>
             {expandedPembahasan.has(14) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 26</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D. 31</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Tiang lampu di sekeliling tanah: banyak tiang = panjang pagar ÷ jarak tiang. Jika ada pintu (celah), kurangi lebarnya dari keliling terlebih dahulu. Tidak perlu +1 karena polanya melingkar (ujung bertemu awal).</p>
+                  <p className="text-white/70">Keliling bangun berlekuk dihitung dengan menjumlahkan semua sisi luarnya. Kurangi lebar pintu untuk memperoleh panjang yang dipasangi tiang, lalu hitung kedua ujungnya.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/80 mb-1">Langkah 1 – Hitung keliling kebun dari gambar:</p>
-                  <div className="ml-3 my-1"><BlockMath math="K = 80 \text{ m}"/></div>
-                  <p className="text-white/80 mb-1">Langkah 2 – Hitung panjang pagar (keliling − lebar pintu):</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Panjang pagar} = 80 - 2 = 78 \text{ m}"/></div>
-                  <p className="text-white/80 mb-1">Langkah 3 – Banyak tiang (setiap 3 m dipasang 1 tiang):</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Banyak tiang} = \frac{78}{3} = \boxed{26 \text{ tiang}}"/></div>
+                  <p className="text-white/80 mb-1">Langkah 1 – Keliling persegi panjang luar 24 m × 16 m:</p>
+                  <div className="ml-3 my-1"><BlockMath math="K_{\text{luar}} = 2(24 + 16) = 80 \text{ m}"/></div>
+                  <p className="text-white/80 mb-1">Langkah 2 – Tambahkan dua sisi tegak lekukan, masing-masing 6 m:</p>
+                  <div className="ml-3 my-1"><BlockMath math="K = 80 + 2(6) = 92 \text{ m}"/></div>
+                  <p className="text-white/80 mb-1">Langkah 3 – Kurangi pintu 2 m, lalu hitung tiang dengan kedua ujung:</p>
+                  <div className="ml-3 my-1"><BlockMath math="\text{Panjang dipasangi tiang} = 92 - 2 = 90 \text{ m}"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="\text{Banyak tiang} = 90 \div 3 + 1 = \boxed{31 \text{ tiang}}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Untuk pemasangan melingkar (pagar keliling), tidak perlu +1. Untuk pemasangan lurus (ujung ke ujung), gunakan +1. Di sini pagar melingkar: 78÷3 = 26, tanpa +1.</p>
+                  <p className="text-white/70">Jangan lupa menghitung lekukan pada keliling. Setelah pintu dikurangi, penambahan 1 menghitung tiang di kedua ujung bagian yang dipasangi tiang.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Keliling kebun = 80 m. Panjang pagar = 78 m (dikurangi pintu 2 m). Banyak tiang = 78 ÷ 3 = <strong className="text-green-300">26 tiang</strong>.</p>
+                  <p className="text-white/70">Keliling total = 80 + 12 = 92 m. Setelah dikurangi pintu, panjang yang dipasangi tiang 90 m. Banyak tiang = 90 ÷ 3 + 1 = <strong className="text-green-300">31 tiang</strong>.</p>
                 </div>
               </div>
             )}
@@ -786,34 +788,34 @@ const TKALatihan5Page = () => {
                 <div className="flex justify-center mb-3">
                   <img src="/tka-paket3-soal15.png" alt="Gambar soal nomor 15" className="max-w-[240px] rounded-lg bg-white/5 p-2" />
                 </div>
-                <MCQ qn={15} correct={2} options={["A. 297 cm²","B. 325 cm²","C. 369 cm²","D. 594 cm²"]}/>
+                <MCQ qn={15} correct={0} options={["A. 297 m²","B. 325 m²","C. 369 m²","D. 594 m²"]}/>
               </div>
             </div>
             <PembahasanBtn n={15}/>
             {expandedPembahasan.has(15) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 369 cm²</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 297 m²</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Trapesium: dua sisi sejajar (a = atas, b = bawah) dan tinggi tegak (t). Rumus: L = ½ × (a+b) × t. Kunci: tentukan kedua sisi sejajar dan tinggi dengan benar dari gambar.</p>
+                  <p className="text-white/70">Luas trapesium adalah setengah hasil kali jumlah dua sisi sejajar dengan tinggi. Gunakan tanda pada gambar untuk menentukan panjang sisi yang belum tertulis.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
                   <p className="text-white/80 mb-1">Identifikasi ukuran dari gambar (trapesium):</p>
-                  <p className="text-white/70 ml-3">• Sisi sejajar atas (a) = 8 cm</p>
-                  <p className="text-white/70 ml-3">• Sisi sejajar bawah (b) = 8 + 25 = 33 cm</p>
-                  <p className="text-white/70 ml-3">• Tinggi (t) = 18 cm</p>
+                  <p className="text-white/70 ml-3">• Sisi sejajar atas = 8 m</p>
+                  <p className="text-white/70 ml-3">• Sisi bawah bertanda sama dengan sisi 25 m, jadi panjang sisi sejajar bawah = 25 m</p>
+                  <p className="text-white/70 ml-3">• Tinggi = 18 m</p>
                   <p className="text-white/80 mt-2 mb-1">Hitung luas:</p>
-                  <div className="ml-3 my-1"><BlockMath math="L = \frac{1}{2} \times (a + b) \times t = \frac{1}{2} \times (8 + 33) \times 18"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="= \frac{1}{2} \times 41 \times 18 = \boxed{369 \text{ cm}^2}"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="L = \frac{1}{2} \times (8 + 25) \times 18"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="= \frac{1}{2} \times 33 \times 18 = \boxed{297 \text{ m}^2}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Identifikasi sisi sejajar dari gambar — sisi bawah bisa lebih panjang dari yang terlihat jika ada perpanjangan. Tinggi = jarak tegak lurus antara dua sisi sejajar, bukan sisi miring.</p>
+                  <p className="text-white/70">Sisi yang diberi tanda sama panjang nilainya sama dengan sisi 25 m. Pastikan satuan panjang konsisten sebelum menghitung luas.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Trapesium dengan sisi sejajar 8 dan 33 cm, tinggi 18 cm → luas = <strong className="text-green-300">369 cm²</strong>.</p>
+                  <p className="text-white/70">Luas trapesium dengan sisi sejajar 8 m dan 25 m serta tinggi 18 m adalah <strong className="text-green-300">297 m²</strong>.</p>
                 </div>
               </div>
             )}
@@ -825,36 +827,36 @@ const TKALatihan5Page = () => {
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">16</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
-                  Perhatikan gambar berikut! Luas bangun gabungan adalah … cm².
+                  Perhatikan gambar berikut! Luas daerah yang diarsir adalah … cm².
                 </p>
                 <div className="flex justify-center mb-3">
                   <img src="/tka-paket3-soal16.png" alt="Gambar soal nomor 16" className="w-full max-w-[300px] rounded-lg bg-white/5 p-2" />
                 </div>
-                <MCQ qn={16} correct={2} options={["A. 128","B. 224","C. 242","D. 594"]}/>
+                <MCQ qn={16} correct={1} options={["A. 128","B. 224","C. 242","D. 594"]}/>
               </div>
             </div>
             <PembahasanBtn n={16}/>
             {expandedPembahasan.has(16) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 242 cm²</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 224 cm²</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Luas bangun gabungan yang tumpang tindih: L = L₁ + L₂ − L_irisan. Ini mencegah penghitungan ganda pada area yang dihitung dua kali. Identifikasi tiap bangun penyusun dan daerah irisannya.</p>
+                  <p className="text-white/70">Luas daerah arsir diperoleh dengan mengurangi luas bagian kecil yang tidak diarsir dari segitiga siku-siku sama kaki yang lebih besar.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/80 mb-1">Dari gambar: dua belah ketupat saling tumpang tindih dengan:</p>
-                  <p className="text-white/70 ml-3">• Diagonal tiap belah ketupat = 16 cm × lebar</p>
-                  <p className="text-white/70 ml-3">• Luas gabungan dihitung dengan mengurangi irisan:</p>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\text{gabungan}} = L_1 + L_2 - L_{\text{irisan}} = \boxed{242 \text{ cm}^2}"/></div>
+                  <p className="text-white/80 mb-1">Dari gambar, sisi bertanda ganda = 38 − 16 = 22 cm.</p>
+                  <p className="text-white/70 ml-3">• Luas segitiga siku-siku sama kaki bagian bawah = ½ × 22 × 22 = 242 cm².</p>
+                  <p className="text-white/70 ml-3">• Luas ujung kecil di bawah garis alas = ½ × 6 × 6 = 18 cm².</p>
+                  <div className="ml-3 my-1"><BlockMath math="L_{\text{arsir}} = 242 - 18 = \boxed{224 \text{ cm}^2}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Rumus umum luas gabungan (union): L_A∪B = L_A + L_B − L_A∩B. Perhatikan gambar dengan saksama untuk menentukan lebar irisan, karena ini yang sering membedakan jawaban yang benar dari yang salah.</p>
+                  <p className="text-white/70">Perhatikan tanda kesamaan panjang pada gambar untuk mendapatkan sisi 22 cm, lalu kurangi bagian kecil di bawah garis alas.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Luas bangun gabungan dua belah ketupat = <strong className="text-green-300">242 cm²</strong>, dengan menjumlahkan luas keduanya lalu mengurangi daerah irisan.</p>
+                  <p className="text-white/70">Luas daerah arsir = 242 − 18 = <strong className="text-green-300">224 cm²</strong>.</p>
                 </div>
               </div>
             )}
@@ -871,32 +873,32 @@ const TKALatihan5Page = () => {
                 <div className="flex justify-center mb-3">
                   <img src="/tka-paket3-soal17.png" alt="Gambar soal nomor 17" className="w-full max-w-[320px] rounded-lg bg-white/5 p-2" />
                 </div>
-                <MCQ qn={17} correct={1} options={["A. 5","B. 6","C. 11","D. 55"]}/>
+                <MCQ qn={17} correct={0} options={["A. 5","B. 6","C. 11","D. 55"]}/>
               </div>
             </div>
             <PembahasanBtn n={17}/>
             {expandedPembahasan.has(17) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 6</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 5</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Volume kubus = s³. Untuk mencari sisi dari volume: s = ∛V. Hapalan: 11³ = 1.331, 12³ = 1.728. Banyak tumpukan = tinggi balok ÷ sisi kubus.</p>
+                  <p className="text-white/70">Volume kubus = s³, sehingga panjang rusuk kubus adalah akar pangkat tiga volumenya. Banyak kubus yang dapat ditumpuk ditentukan dengan membagi tinggi kardus dengan rusuk kubus.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
                   <p className="text-white/80 mb-1">Langkah 1 – Cari sisi kubus kecil dari volumenya:</p>
                   <div className="ml-3 my-1"><BlockMath math="V = s^3 = 1.331 \text{ cm}^3 \Rightarrow s = \sqrt[3]{1.331} = \sqrt[3]{11^3} = 11 \text{ cm}"/></div>
                   <p className="text-white/80 mb-1">Langkah 2 – Bagi tinggi balok besar dengan sisi kubus:</p>
-                  <p className="text-white/70 ml-3 mb-1">Dari gambar, tinggi kardus besar = 66 cm.</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Tinggi tumpukan} = \frac{66}{11} = \boxed{6 \text{ kubus}}"/></div>
+                  <p className="text-white/70 ml-3 mb-1">Dari gambar, tinggi kardus besar = 60 cm.</p>
+                  <div className="ml-3 my-1"><BlockMath math="\text{Tinggi tumpukan} = \frac{60}{11} = 5 \text{ sisa } 5 \Rightarrow \boxed{5 \text{ kubus}}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">∛1331 = 11 karena 11³ = 1331. Hafalan kubik: 10³=1000, 11³=1331, 12³=1728. Kemudian 66 ÷ 11 = 6 tumpukan.</p>
+                  <p className="text-white/70">Rusuk kubus 11 cm. Lima kubus membutuhkan tinggi 5×11=55 cm, sedangkan enam kubus membutuhkan 66 cm, melebihi tinggi kardus 60 cm.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Sisi kubus kecil = ∛1331 = 11 cm. Tinggi tumpukan = 66 ÷ 11 = <strong className="text-green-300">6 kubus</strong>.</p>
+                  <p className="text-white/70">Rusuk kubus = 11 cm. Karena 60 ÷ 11 = 5 sisa 5, tumpukan paling tinggi adalah <strong className="text-green-300">5 kubus</strong>.</p>
                 </div>
               </div>
             )}
@@ -1234,7 +1236,7 @@ const TKALatihan5Page = () => {
                 <MCQ qn={26} correct={2} cols={1} options={[
                   <span className="block"><span className="font-bold mr-2">A.</span><img src="/tka-paket3-soal26-opsiA.png" alt="Opsi A" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
                   <span className="block"><span className="font-bold mr-2">B.</span><img src="/tka-paket3-soal26-opsiB.png" alt="Opsi B" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
-                  <span className="block"><span className="font-bold mr-2">C.</span><img src="/tka-paket3-soal26-opsiC.png" alt="Opsi C" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
+                  <span className="block"><span className="font-bold mr-2">C.</span><table className="inline-table border-collapse text-[10px] text-gray-800 bg-white align-middle"><thead><tr><th className="border border-gray-300 px-1 py-1">Berat Badan (kg)</th><th className="border border-gray-300 px-1 py-1">35</th><th className="border border-gray-300 px-1 py-1">38</th><th className="border border-gray-300 px-1 py-1">39</th><th className="border border-gray-300 px-1 py-1">40</th><th className="border border-gray-300 px-1 py-1">42</th><th className="border border-gray-300 px-1 py-1">45</th></tr></thead><tbody><tr><td className="border border-gray-300 px-1 py-1">Frekuensi</td><td className="border border-gray-300 px-1 py-1 text-center">3</td><td className="border border-gray-300 px-1 py-1 text-center">5</td><td className="border border-gray-300 px-1 py-1 text-center">6</td><td className="border border-gray-300 px-1 py-1 text-center">4</td><td className="border border-gray-300 px-1 py-1 text-center">3</td><td className="border border-gray-300 px-1 py-1 text-center">5</td></tr></tbody></table></span>,
                   <span className="block"><span className="font-bold mr-2">D.</span><img src="/tka-paket3-soal26-opsiD.png" alt="Opsi D" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
                 ]}/>
               </div>
@@ -1385,19 +1387,19 @@ const TKALatihan5Page = () => {
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
                   <p className="text-white/70 ml-3 mb-1">Baca piktogram (○=10, ◑=5 kuintal):</p>
                   <p className="text-white/70 ml-3">• Pak Adi: 4○+1◑ = 45 | Pak Bayu: 3○+1◑ = <strong className="text-yellow-300">35</strong> (min)</p>
-                  <p className="text-white/70 ml-3">• Pak Cahyo: 4○ = 40 | Pak Didik: 4○+1◑ = 45</p>
-                  <p className="text-white/70 ml-3 mb-1">• Pak Erwan: 8○ = <strong className="text-yellow-300">80</strong> (max) | Pak Fatah: 6○+1◑ = 65</p>
+                  <p className="text-white/70 ml-3">• Pak Cahyo: 6○ = 60 | Pak Didik: 4○+1◑ = 45</p>
+                  <p className="text-white/70 ml-3 mb-1">• Pak Erwan: 8○ = <strong className="text-yellow-300">80</strong> (max) | Pak Fatah: 7○+1◑ = 75</p>
                   <p className="text-white/70 ml-3">① Selisih max−min = 80−35 = <strong className="text-yellow-300">45</strong> → <span className="text-green-300">BENAR</span></p>
-                  <p className="text-white/70 ml-3">② Cahyo+Fatah = 40+65 = 105, bukan 155 → <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/70 ml-3">② Cahyo+Fatah = 60+75 = <strong className="text-yellow-300">135</strong>, bukan 155 → <span className="text-red-300">SALAH</span></p>
                   <p className="text-white/70 ml-3">③ Erwan−Bayu = 80−35 = <strong className="text-yellow-300">45</strong> → <span className="text-green-300">BENAR</span></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Baca piktogram teliti: lingkaran penuh=10, setengah=5. Pernyataan ② jebakan: 155 jauh lebih besar dari 105. Pernyataan ① dan ③ menanyakan hal berbeda tapi nilainya kebetulan sama (45).</p>
+                  <p className="text-white/70">Baca piktogram teliti: lingkaran penuh=10, setengah=5. Hitung hasil panen setiap petani sebelum menjumlahkan data pada pernyataan.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Selisih max−min = 45 (BENAR). Cahyo+Fatah = 105 ≠ 155 (SALAH). Erwan−Bayu = 45 (BENAR). Jawaban: <strong className="text-green-300">Benar, Salah, Benar</strong>.</p>
+                  <p className="text-white/70">Selisih max−min = 45 (BENAR). Cahyo+Fatah = 60+75 = 135 ≠ 155 (SALAH). Erwan−Bayu = 45 (BENAR). Jawaban: <strong className="text-green-300">Benar, Salah, Benar</strong>.</p>
                 </div>
               </div>
             )}
