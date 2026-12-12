@@ -115,7 +115,7 @@ export const tryOut6Explanations: Record<
     steps: [
       "Persamaan pembelian: 3b + 2t = 56 dan 2b + 3t = 49.",
       "Diperoleh b = 14 dan t = 7.",
-      "Biaya Cici = 4(14) + 5(7) = 91 ribu rupiah.",
+      "Biaya 4 bakso dan 5 es teh = 4(14) + 5(7) = 91 ribu rupiah.",
     ],
   },
   14: {

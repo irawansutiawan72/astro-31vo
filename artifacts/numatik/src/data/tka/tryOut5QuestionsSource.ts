@@ -94,7 +94,7 @@ export const tryOut5QuestionsSource: TkaPredictionQuestion[] = [
       "Relasi pasangan berurutan {(1,a), (2,b), (3,b), (4,c)}.",
       "Relasi tabel dengan x = 2 berpasangan dengan y = 5 dan 7.",
       "Relasi “lebih dari” dari {2,4,6} ke {1,3,5}.",
-      "Relasi “kuadrat dari” dari {−2,−1,0,1,2} ke bilangan bulat.",
+      "Relasi yang memasangkan setiap anggota {−2,−1,0,1,2} dengan kuadratnya pada himpunan bilangan bulat.",
     ],
     answers: [true, false, false, true],
     explanation: "Relasi pertama dan keempat merupakan fungsi. Relasi kedua memiliki satu domain dengan dua pasangan, sedangkan relasi ketiga memiliki anggota domain dengan lebih dari satu pasangan.",
@@ -148,7 +148,7 @@ export const tryOut5QuestionsSource: TkaPredictionQuestion[] = [
   {
     kind: "single",
     number: 12,
-    prompt: "Ani membeli 3 kemeja dan 2 celana. Beni membeli dua kali jumlah Ani lalu menambah 1 kemeja. Bentuk aljabar total pembayaran setelah potongan adalah ....",
+    prompt: "Di sebuah toko, harga 1 kemeja x rupiah dan harga 1 celana y rupiah. Setiap kemeja mendapat potongan Rp5.000,00 dan setiap celana mendapat potongan Rp10.000,00. Ani membeli 3 kemeja dan 2 celana. Beni membeli dua kali jumlah barang Ani, lalu menambah 1 kemeja. Bentuk aljabar total pembayaran Ani dan Beni setelah potongan adalah ....",
     options: ["10x + 6y − 35.000", "10x + 6y − 55.000", "10x + 6y − 75.000", "10x + 6y − 110.000"],
     answer: 3,
     explanation: "Ani membayar 3x + 2y − 35.000 dan Beni membayar 7x + 4y − 75.000. Jumlahnya 10x + 6y − 110.000.",
@@ -242,16 +242,15 @@ export const tryOut5QuestionsSource: TkaPredictionQuestion[] = [
   {
     kind: "single",
     number: 22,
-    prompt: "Persegi panjang P dan Q sebangun. Luas persegi panjang Q adalah ....",
+    prompt: "Persegi panjang P memiliki keliling 96 cm dengan perbandingan panjang : lebar = 5 : 3. Persegi panjang Q sebangun dengan P dan lebar Q adalah 9 cm. Luas persegi panjang Q adalah ....",
     options: ["90 cm²", "120 cm²", "135 cm²", "270 cm²"],
     answer: 2,
     explanation: "Persegi panjang P berukuran 30 cm × 18 cm. Skala Q adalah 1 : 2, sehingga Q berukuran 15 cm × 9 cm dan luasnya 135 cm².",
-    images: image(22),
   },
   {
     kind: "multiple",
     number: 23,
-    prompt: "Akuarium berukuran 80 cm × 50 cm × 40 cm diisi air setinggi 30 cm, lalu beberapa kubus batu dimasukkan. Pilih semua pernyataan yang benar!",
+    prompt: "Akuarium berukuran 80 cm × 50 cm × 40 cm diisi air setinggi 30 cm, lalu beberapa kubus batu dengan panjang rusuk 10 cm dimasukkan hingga terendam. Pilih semua pernyataan yang benar!",
     options: [
       "Volume air mula-mula adalah 120 liter.",
       "Jika dimasukkan 12 kubus batu, tinggi air menjadi 34 cm.",
@@ -335,7 +334,7 @@ export const tryOut5QuestionsSource: TkaPredictionQuestion[] = [
   {
     kind: "multiple",
     number: 30,
-    prompt: "Andi mengambil 4 kelereng merah. Setelah pengambilan, peluang merah adalah 2/5 dan jumlah mula-mula lebih dari 35 tetapi kurang dari 60. Pilih semua kemungkinan jumlah kelereng putih!",
+    prompt: "Sebuah kantong hanya berisi kelereng merah dan putih. Andi mengambil 4 kelereng merah. Setelah pengambilan, peluang terambil kelereng merah adalah 2/5. Jumlah kelereng mula-mula lebih dari 35 tetapi kurang dari 60. Pilih semua kemungkinan jumlah kelereng putih!",
     options: ["21 butir", "24 butir", "26 butir", "30 butir"],
     answers: [0, 1, 3],
     explanation: "Setelah pengambilan, perbandingan merah : putih = 2 : 3. Nilai putih yang memenuhi rentang jumlah adalah 21, 24, 27, 30, dan 33; pilihan tersedia 21, 24, dan 30.",

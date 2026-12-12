@@ -34,7 +34,7 @@ export const tryOut5Explanations: Record<number, TkaPredictionDiscussion> = {
   7: {
     concept: "Suatu relasi adalah fungsi jika setiap anggota domain berpasangan tepat satu kali.",
     trick: "Periksa anggota domain yang memiliki dua pasangan.",
-    steps: ["Pasangan berurutan pertama memenuhi syarat fungsi.", "Pada tabel, x = 2 memiliki dua pasangan.", "Relasi lebih dari menghasilkan lebih dari satu pasangan untuk satu anggota.", "Relasi kuadrat dari menghasilkan tepat satu pasangan."],
+    steps: ["Pasangan berurutan pertama memenuhi syarat fungsi.", "Pada tabel, x = 2 memiliki dua pasangan.", "Relasi lebih dari menghasilkan lebih dari satu pasangan untuk satu anggota.", "Setiap anggota domain memiliki tepat satu kuadrat, sehingga relasi ini adalah fungsi."],
   },
   8: {
     concept: "Biaya dua paket dapat dinyatakan sebagai fungsi linear dari lama sewa.",

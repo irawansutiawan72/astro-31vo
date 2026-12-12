@@ -55,7 +55,7 @@ export const tryOut6QuestionsSource: TkaPredictionQuestion[] = [
     kind: "true-false",
     number: 5,
     prompt:
-      "Sepatu seharga Rp250.000 mendapat diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Tentukan Benar atau Salah!",
+      "Dinda membeli sepatu. Sepatu seharga Rp250.000 mendapat diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Tentukan Benar atau Salah!",
     statements: [
       "Harga sepatu setelah diskon pertama adalah Rp200.000.",
       "Total diskon Dinda adalah 30% sehingga ia membayar Rp175.000.",
