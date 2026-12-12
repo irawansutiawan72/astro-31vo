@@ -4,6 +4,7 @@ type QuestionBase = {
   explanation: string;
   images?: string[];
   optionImages?: string[];
+  imageLayout?: "feature-grid";
   table?: { headers: string[]; rows: string[][] };
 };
 
@@ -19,6 +20,8 @@ const image = (number: number, count = 1, start = 1) =>
       `/tka-try-out-paket-1/q${String(number).padStart(2, "0")}-${String(index + start).padStart(2, "0")}.png`,
   );
 
+const svgImage = (name: string) => `/tka-try-out-paket-1/${name}.svg`;
+
 export const tryOut1Questions: TryOutSourceQuestion[] = [
   {
     kind: "single",
@@ -27,7 +30,7 @@ export const tryOut1Questions: TryOutSourceQuestion[] = [
     options: ["5⁻⁹", "5⁻¹", "5⁻⁵", "5⁵"],
     answer: 2,
     explanation: "(5⁴ × 5⁻⁷) ÷ 5² = 5⁴⁻⁷⁻² = 5⁻⁵.",
-    images: image(1),
+    images: [svgImage("q01-equation")],
   },
   {
     kind: "multiple",
@@ -53,6 +56,7 @@ export const tryOut1Questions: TryOutSourceQuestion[] = [
     answers: [true, false, true],
     explanation:
       "Cashback terbesar berturut-turut adalah voucher C, B, dan B untuk nominal Rp40.000, Rp500.000, dan Rp1.500.000.",
+    imageLayout: "feature-grid",
     images: image(3, 4),
   },
   {
@@ -372,7 +376,7 @@ export const tryOut1Questions: TryOutSourceQuestion[] = [
     answer: 3,
     explanation: "Tersisa 20 kotak dengan 6 Bimo, sehingga peluangnya 6/20.",
     images: image(28),
-    optionImages: image(28, 4, 2),
+    optionImages: ["q28-choice-a", "q28-choice-b", "q28-choice-c", "q28-choice-d"].map(svgImage),
   },
   {
     kind: "single",
@@ -384,7 +388,7 @@ export const tryOut1Questions: TryOutSourceQuestion[] = [
     explanation:
       "Hanya 20 telur berusia 16 hari yang menetas dalam 12 hari, sehingga peluangnya 20/100 = 1/5.",
     images: image(29),
-    optionImages: image(29, 4, 2),
+    optionImages: ["q29-choice-a", "q29-choice-b", "q29-choice-c", "q29-choice-d"].map(svgImage),
   },
   {
     kind: "multiple",

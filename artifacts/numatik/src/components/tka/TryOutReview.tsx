@@ -355,9 +355,22 @@ const TryOutReview = ({ questions, contexts, answers, onBack }: Props) => {
                   {(() => {
                     const images = question.images ?? (question.image ? [question.image] : []);
                     return images.length > 0 && (
-                    <div className={`my-5 grid gap-3 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+                    <div className={`my-5 grid gap-3 ${
+                      question.imageLayout === "feature-grid"
+                        ? "grid-cols-1 md:grid-cols-3"
+                        : images.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                    }`}>
                       {images.map((image, index) => (
-                        <img key={image} src={image} alt={`Ilustrasi soal ${question.number}, ${index + 1}`} className="mx-auto max-h-80 max-w-full rounded-xl object-contain" />
+                        <img
+                          key={image}
+                          src={image}
+                          alt={`Ilustrasi soal ${question.number}, ${index + 1}`}
+                          className={`mx-auto max-w-full rounded-xl object-contain ${
+                            question.imageLayout === "feature-grid" && index === 0
+                              ? "md:col-span-3 max-h-[28rem]"
+                              : "max-h-80"
+                          }`}
+                        />
                       ))}
                     </div>
                     );

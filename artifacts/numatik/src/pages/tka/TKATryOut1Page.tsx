@@ -18,6 +18,7 @@ const QUESTIONS: TryOutQuestion[] = tryOut1Questions.map((question) => {
       : question.prompt,
     images: question.images,
     optionImages: question.optionImages,
+    imageLayout: question.imageLayout,
     table: supplement?.table ?? question.table,
     explanation: question.explanation,
     discussion: tryOut1Explanations[question.number],

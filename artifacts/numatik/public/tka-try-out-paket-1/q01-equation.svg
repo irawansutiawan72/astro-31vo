@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" role="img" aria-labelledby="title">
+  <title id="title">Lima pangkat empat dikali lima pangkat negatif tujuh, dibagi lima kuadrat</title>
+  <rect x="1" y="1" width="478" height="188" rx="18" fill="#fff" stroke="#d1d5db" stroke-width="2"/>
+  <text x="240" y="67" fill="#111827" font-family="Arial, sans-serif" font-size="46" font-weight="600" text-anchor="middle">(5⁴ × 5⁻⁷)</text>
+  <line x1="120" y1="91" x2="360" y2="91" stroke="#111827" stroke-width="4"/>
+  <text x="240" y="151" fill="#111827" font-family="Arial, sans-serif" font-size="46" font-weight="600" text-anchor="middle">5²</text>
+</svg>

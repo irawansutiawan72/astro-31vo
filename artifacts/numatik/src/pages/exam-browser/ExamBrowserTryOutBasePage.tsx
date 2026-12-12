@@ -42,6 +42,7 @@ export type TryOutQuestion = {
   image?: string;
   images?: string[];
   optionImages?: string[];
+  imageLayout?: "feature-grid";
   table?: { headers: string[]; rows: string[][] };
   passage?: { instruction: string; title: string; image?: string; text: string };
   explanation?: string;
@@ -774,14 +775,20 @@ const ExamBrowserTryOutBasePage = ({
 
               {questionImages.length > 0 && (
                 <div className={`mb-6 grid gap-3 ${
-                  questionImages.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                  question.imageLayout === "feature-grid"
+                    ? "grid-cols-1 md:grid-cols-3"
+                    : questionImages.length > 1 ? "grid-cols-2" : "grid-cols-1"
                 }`}>
                   {questionImages.map((image, index) => (
                     <img
                       key={image}
                       src={image}
                       alt={`Ilustrasi ${index + 1} soal ${question.number}`}
-                      className="mx-auto max-h-72 max-w-full rounded-xl object-contain"
+                      className={`mx-auto max-w-full rounded-xl object-contain ${
+                        question.imageLayout === "feature-grid" && index === 0
+                          ? "md:col-span-3 max-h-[28rem]"
+                          : question.imageLayout === "feature-grid" ? "max-h-80" : "max-h-72"
+                      }`}
                     />
                   ))}
                 </div>
