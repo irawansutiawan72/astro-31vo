@@ -179,7 +179,7 @@ export default function SmaDeterminanInversMatriksPage() {
         <div className="grid gap-8 desktop:grid-cols-[minmax(0,1fr)_245px] phone-land:grid-cols-2">
           <div className="min-w-0 space-y-12">
             <section id="det2" className="scroll-mt-8 space-y-5">
-              <Heading number="4.1" title="Determinan matriks persegi" intro="Kita mulai petualangan ini dengan determinan! Nilainya memberi banyak petunjuk tentang matriks dan membantu kita mengecek apakah sebuah sistem persamaan punya solusi tunggal." />
+              <Heading number="4.1" title="Determinan matriks persegi" intro="Kita mulai dengan determinan. Nilainya memberi petunjuk tentang matriks dan membantu memeriksa apakah suatu sistem persamaan memiliki solusi tunggal." />
               <div className="space-y-4 rounded-3xl border border-cyan-200/15 bg-cyan-200/[.045] p-4 sm:p-5">
                 <h3 className="font-display text-lg font-bold text-cyan-100">4.1.1 · Determinan matriks persegi berordo 2 × 2</h3>
                 <p className="text-sm leading-relaxed text-slate-300">Untuk matriks A berordo 2 × 2, determinannya ditulis <span className="font-mono text-white">det(A)</span> atau <span className="font-mono text-white">|A|</span>. Cara menghitungnya asyik dan simpel: kalikan diagonal utama, lalu kurangi dengan hasil kali diagonal lainnya.</p>
@@ -263,7 +263,7 @@ export default function SmaDeterminanInversMatriksPage() {
             </section>
 
             <section id="spldv" className="scroll-mt-8 space-y-5">
-              <Heading number="4.1.2" title="Menyelesaikan SPLDV dengan determinan" intro="Saatnya berkenalan dengan aturan Cramer! Kita gunakan beberapa determinan untuk menemukan nilai variabel. Kalau determinan matriks koefisien tidak nol, kita bisa langsung melangkah mencari solusinya." />
+              <Heading number="4.1.2" title="Menyelesaikan SPLDV dengan determinan" intro="Aturan Cramer menggunakan beberapa determinan untuk menemukan nilai variabel. Jika determinan matriks koefisien tidak nol, kita dapat menggunakannya untuk mencari solusi." />
               <div className="space-y-4 rounded-3xl border border-violet-200/15 bg-violet-200/[.04] p-4 sm:p-5">
                 <h3 className="font-display text-lg font-bold text-violet-100">Rumus Cramer untuk SPLDV</h3>
                 <p className="text-sm leading-relaxed text-slate-300">Pertama, tuliskan SPLDV <span className="font-mono text-white">ax + by = m</span> dan <span className="font-mono text-white">cx + dy = n</span> dalam bentuk matriks <span className="font-mono text-white">AX = B</span>. Determinan koefisien kita sebut D. Untuk memperoleh Dₓ, ganti kolom x dengan konstanta; untuk Dᵧ, ganti kolom y. Polanya mudah diikuti, kan?</p>
@@ -323,7 +323,7 @@ export default function SmaDeterminanInversMatriksPage() {
             </section>
 
             <section id="det3" className="scroll-mt-8 space-y-5">
-              <Heading number="4.1.3" title="Determinan matriks persegi berordo 3 × 3" intro="Naik satu tingkat, yuk! Untuk matriks 3 × 3, kita bisa memakai aturan Sarrus atau ekspansi kofaktor-minor. Dua-duanya memberi hasil yang sama—pilih cara yang paling pas buatmu." />
+              <Heading number="4.1.3" title="Determinan matriks persegi berordo 3 × 3" intro="Untuk matriks 3 × 3, kita dapat memakai aturan Sarrus atau ekspansi kofaktor-minor. Keduanya memberi hasil yang sama; pilih cara yang paling mudah kamu ikuti." />
               <div className="space-y-5 rounded-3xl border border-cyan-200/15 bg-cyan-200/[.045] p-4 sm:p-5">
                 <div className="space-y-3">
                   <h3 className="font-display text-lg font-bold text-cyan-100">A. Cara Sarrus dan Sarrus-Kino</h3>
@@ -390,7 +390,7 @@ export default function SmaDeterminanInversMatriksPage() {
             </section>
 
             <section id="properties" className="scroll-mt-8 space-y-5">
-              <Heading number="4.1.4" title="Sifat-sifat determinan matriks persegi" intro="Ada kabar gembira: sifat-sifat determinan bisa memangkas banyak langkah! Kita tidak selalu perlu menghitung semua suku dari awal." />
+              <Heading number="4.1.4" title="Sifat-sifat determinan matriks persegi" intro="Sifat-sifat determinan dapat mempersingkat perhitungan. Dengan mengenali sifat yang sesuai, kita tidak selalu perlu menghitung semua suku dari awal." />
               <div className="rounded-3xl border border-cyan-200/15 bg-cyan-200/[.045] p-4 sm:p-5">
                 <ol className="space-y-3">
                   <li className="rounded-2xl border border-white/10 bg-white/[.025] p-4"><h3 className="font-display font-bold text-cyan-100">Sifat 1 · Transpose</h3><p className="mt-1 text-sm leading-relaxed text-slate-300">Nilai determinan tidak berubah jika matriks ditranspose: <span className="font-mono text-white">det(Aᵀ) = det(A)</span>. Ini berarti baris dan kolom dapat dipertukarkan sekaligus tanpa mengubah nilainya.</p></li>
@@ -426,7 +426,7 @@ export default function SmaDeterminanInversMatriksPage() {
             </section>
 
             <section id="spltv" className="scroll-mt-8 space-y-5">
-              <Heading number="4.1.5" title="Penerapan determinan untuk menyelesaikan SPLTV" intro="Aturan Cramer juga bisa membantu kita menaklukkan tiga variabel! Ganti kolom variabel yang dicari dengan kolom konstanta, lalu bagi determinannya dengan determinan koefisien." />
+              <Heading number="4.1.5" title="Penerapan determinan untuk menyelesaikan SPLTV" intro="Aturan Cramer juga dapat digunakan pada sistem dengan tiga variabel. Ganti kolom variabel yang dicari dengan kolom konstanta, lalu bagi determinannya dengan determinan koefisien." />
               <div className="space-y-4 rounded-3xl border border-violet-200/15 bg-violet-200/[.04] p-4 sm:p-5">
                 <p className="text-sm leading-relaxed text-slate-300">Misalkan SPLTV memiliki matriks koefisien A dan vektor konstanta B. Determinan D adalah det(A). Untuk memperoleh Dₓ, Dᵧ, dan D𝓏, ganti berturut-turut kolom x, y, dan z dengan B. Jika D ≠ 0, kita mendapatkan satu penyelesaian seperti berikut. Yuk, kita coba!</p>
                 <Formula label="Aturan Cramer untuk SPLTV"><span>x = Dₓ/D</span><span>·</span><span>y = Dᵧ/D</span><span>·</span><span>z = D𝓏/D</span></Formula>
@@ -461,7 +461,7 @@ export default function SmaDeterminanInversMatriksPage() {
             </section>
 
             <section id="inverse2" className="scroll-mt-8 space-y-5">
-              <Heading number="4.2" title="Invers matriks persegi" intro="Sekarang kita berkenalan dengan invers matriks! Gagasan kebalikan pada perkalian bilangan juga berlaku untuk matriks persegi. Tidak semua matriks punya invers—determinan menjadi petunjuk utamanya." />
+              <Heading number="4.2" title="Invers matriks persegi" intro="Invers matriks mengikuti gagasan kebalikan pada perkalian bilangan. Tidak semua matriks memiliki invers; determinan menjadi salah satu petunjuk utamanya." />
               <div className="space-y-4 rounded-3xl border border-emerald-200/15 bg-emerald-200/[.035] p-4 sm:p-5">
                 <p className="text-sm leading-relaxed text-slate-300">Untuk bilangan real a ≠ 0, ada kebalikan <span className="font-mono text-white">a⁻¹</span> yang memenuhi <span className="font-mono text-white">a·a⁻¹ = a⁻¹·a = 1</span>. Pada matriks, angka 1 digantikan oleh matriks identitas I. Matriks M⁻¹ disebut invers M jika memenuhi kedua persamaan berikut. Perhatikan, perkaliannya berlaku dari dua arah!</p>
                 <Formula label="Definisi invers matriks"><span>M·M⁻¹ = M⁻¹·M = I</span></Formula>
@@ -493,7 +493,7 @@ export default function SmaDeterminanInversMatriksPage() {
 
               <div className="space-y-4 rounded-3xl border border-violet-200/15 bg-violet-200/[.04] p-4 sm:p-5">
                 <h3 className="font-display text-lg font-bold text-violet-100">B. Invers matriks 2 × 2 dengan eliminasi Gauss–Jordan</h3>
-                <p className="text-sm leading-relaxed text-slate-300">Ada cara lain yang tak kalah seru untuk mencari invers: gabungkan matriks A dengan matriks identitas I yang berordo sama. Bentuk ini disebut matriks augmented <span className="font-mono text-white">[A | I]</span>. Gunakan operasi baris elementer untuk mengubah bagian kiri menjadi I; jika berhasil, bagian kanan akan menjadi A⁻¹.</p>
+                <p className="text-sm leading-relaxed text-slate-300">Invers juga dapat dicari dengan menggabungkan matriks A dan matriks identitas I yang berordo sama. Bentuk ini disebut matriks augmented <span className="font-mono text-white">[A | I]</span>. Gunakan operasi baris elementer untuk mengubah bagian kiri menjadi I; jika berhasil, bagian kanan akan menjadi A⁻¹.</p>
                 <Formula label="Prosedur Gauss–Jordan"><span>[A | I] → [I | A⁻¹]</span></Formula>
                 <p className="text-sm leading-relaxed text-slate-300">Operasi baris elementer yang boleh kita lakukan adalah menukar dua baris, mengalikan sebuah baris dengan skalar bukan nol, atau menambahkan kelipatan sebuah baris ke baris lain. Setelah selesai, cek <span className="font-mono text-white">AA⁻¹</span>; hasilnya harus I. Yuk, pastikan jawabannya benar!</p>
                 <div className="rounded-2xl border border-amber-200/15 bg-amber-200/[.045] p-4">
@@ -539,7 +539,7 @@ export default function SmaDeterminanInversMatriksPage() {
             </section>
 
             <section id="inverse3" className="scroll-mt-8 space-y-5">
-              <Heading number="4.2.2" title="Invers matriks persegi 3 × 3" intro="Kita lanjut ke invers matriks 3 × 3! Ada dua cara yang bisa dipilih: rumus determinan dan adjoin, atau eliminasi Gauss–Jordan. Keduanya berangkat dari syarat AA⁻¹ = I." />
+              <Heading number="4.2.2" title="Invers matriks persegi 3 × 3" intro="Untuk mencari invers matriks 3 × 3, kita dapat menggunakan rumus determinan dan adjoin atau eliminasi Gauss–Jordan. Keduanya berangkat dari syarat AA⁻¹ = I." />
               <div className="space-y-5 rounded-3xl border border-violet-200/15 bg-violet-200/[.04] p-4 sm:p-5">
                 <div className="space-y-3">
                   <h3 className="font-display text-lg font-bold text-violet-100">A. Rumus invers matriks 3 × 3 dengan adjoin</h3>

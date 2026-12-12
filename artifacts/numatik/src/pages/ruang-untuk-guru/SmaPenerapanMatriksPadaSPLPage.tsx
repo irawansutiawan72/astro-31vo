@@ -147,12 +147,12 @@ export default function SmaPenerapanMatriksPadaSPLPage() {
         <div className="grid gap-8 desktop:grid-cols-[minmax(0,1fr)_245px] phone-land:grid-cols-2">
           <div className="min-w-0 space-y-12">
             <section className="scroll-mt-8 space-y-5">
-              <Heading number="4.2.4" title="Menerapkan konsep matriks untuk menyelesaikan SPL" intro="Siap berpetualang dengan matriks? Kita akan mengubah SPLDV dan SPLTV ke bentuk yang lebih rapi, lalu menemukan solusinya lewat invers, eliminasi Gauss–Jordan, dan aturan Cramer. Kita mulai dari yang sederhana, kemudian menaklukkan tantangan berikutnya bersama-sama!" />
+              <Heading number="4.2.4" title="Menerapkan konsep matriks untuk menyelesaikan SPL" intro="Yuk, gunakan matriks untuk merapikan SPLDV dan SPLTV, lalu temukan solusinya melalui invers, eliminasi Gauss–Jordan, dan aturan Cramer. Kita mulai dari contoh sederhana dan lanjutkan langkah demi langkah." />
 
               <div id="pldv" className="scroll-mt-8 space-y-4 rounded-3xl border border-cyan-200/15 bg-cyan-200/[.045] p-4 sm:p-5">
                 <h3 className="font-display text-lg font-bold text-cyan-100">A. Persamaan linear dengan dua variabel (PLDV)</h3>
                 <p className="text-sm leading-relaxed text-slate-300">Kita mulai dari bentuk dasarnya, yaitu <span className="font-mono text-white">ax + by = c</span>, dengan a, b, dan c bilangan real serta a dan b tidak keduanya nol. Satu persamaan seperti ini biasanya memiliki tak terhingga banyak pasangan penyelesaian. Serunya, semua pasangan itu dapat digambarkan sebagai titik-titik pada satu garis lurus!</p>
-                <p className="text-sm leading-relaxed text-slate-300">Untuk menemukan semua pasangan tersebut, jika <span className="font-mono text-white">a ≠ 0</span>, pilih <span className="font-mono text-white">y = t</span>. Lalu <span className="font-mono text-white">x = c/a − (b/a)t</span>. Jika a = 0, maka b ≠ 0, sehingga y = c/b dan x dapat dipilih bebas. Mudah, kan?</p>
+                <p className="text-sm leading-relaxed text-slate-300">Untuk menemukan semua pasangan tersebut, jika <span className="font-mono text-white">a ≠ 0</span>, pilih <span className="font-mono text-white">y = t</span>. Lalu <span className="font-mono text-white">x = c/a − (b/a)t</span>. Jika a = 0, maka b ≠ 0, sehingga y = c/b dan x dapat dipilih bebas. Perhatikan bagaimana nilai t menghasilkan pasangan penyelesaian yang berbeda.</p>
                 <Formula label="Solusi parametrik umum saat a ≠ 0">
                   <Matrix rows={[[<span>x</span>], [<span>y</span>]]} label="Vektor variabel x dan y" />
                   <span>=</span>

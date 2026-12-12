@@ -166,7 +166,7 @@ const SmaRelasiDanFungsiPage = () => {
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-200/[.06] px-3 py-1.5 font-body text-[10px] font-black uppercase tracking-[.2em] text-cyan-100"><Sparkles className="h-3.5 w-3.5" />Matematika SMA · ayo jelajahi!</div>
           <p className="font-display text-xs font-bold uppercase tracking-[.24em] text-orange-200">Peta belajar fungsi</p>
           <h1 className="mt-2 font-display text-3xl font-black leading-tight tracking-tight text-primary text-glow-cyan sm:text-5xl">Relasi dan Fungsi</h1>
-          <p className="mx-auto mt-4 max-w-2xl font-body text-sm leading-relaxed text-slate-300 sm:text-base">Siap bertualang dari pasangan input-output sampai sifat grafik? Kita akan menghubungkan ide, membaca aturan, mencoba contoh, dan memeriksa jawaban langkah demi langkah. Tidak perlu terburu-buru—setiap bagian saling membantu!</p>
+          <p className="mx-auto mt-4 max-w-2xl font-body text-sm leading-relaxed text-slate-300 sm:text-base">Yuk, pelajari relasi dan fungsi, mulai dari pasangan input-output hingga sifat grafik. Kita akan membaca aturan, mencoba contoh, dan memeriksa jawaban langkah demi langkah. Setiap bagian membantu menyiapkan pemahaman untuk bagian berikutnya.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {sections.map(([number, label, id]) => <button key={id} type="button" onClick={() => jumpTo(id)} data-testid={`jump-${id}`} className="rounded-full border border-white/10 bg-white/[.04] px-3 py-2 font-body text-xs text-slate-200 transition-colors hover:border-cyan-200/40 hover:text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-200/60">{number} · {label}</button>)}
           </div>
@@ -304,7 +304,7 @@ const SmaRelasiDanFungsiPage = () => {
             </section>
 
             <section id="cek-pemahaman" className="scroll-mt-6">
-              <SectionHeading number="7" title="Cek pemahaman: kamu pasti bisa!" intro="Coba kerjakan dahulu tanpa melihat pembahasan. Setelah itu cocokkan langkahmu—bukan hanya hasil akhirnya—agar kamu tahu bagian mana yang sudah mantap." />
+              <SectionHeading number="7" title="Cek pemahaman" intro="Coba kerjakan dahulu tanpa melihat pembahasan. Setelah itu, cocokkan langkahmu—bukan hanya hasil akhirnya—untuk melihat bagian mana yang sudah kamu pahami dan perlu ditinjau kembali." />
               <div className="space-y-4">
                 <Example number={10} title="Latihan singkat beserta pembahasan">
                   <ol className="list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">

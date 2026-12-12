@@ -81,9 +81,9 @@ const SmaDeretGeometriTakHinggaPage = () => {
           <div className="relative grid items-center gap-6 md:grid-cols-[1.15fr_.85fr]">
             <div>
               <div className="mb-5 flex flex-wrap gap-2"><span className="rounded-full border border-cyan-200/25 bg-cyan-200/[.08] px-3 py-1.5 font-body text-[10px] font-black uppercase tracking-[.2em] text-cyan-100">Matematika · SMA</span><span className="rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 font-body text-[10px] font-bold uppercase tracking-[.15em] text-slate-300">Barisan dan Deret</span></div>
-              <p className="mb-2 font-body text-xs font-bold uppercase tracking-[.22em] text-amber-200">Petualangan Seru di Dunia</p>
-              <h1 className="max-w-3xl font-display text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl" data-testid="lesson-title">Deret Geometri <span className="bg-gradient-to-r from-cyan-200 via-amber-200 to-pink-200 bg-clip-text text-transparent">Tak Hingga!</span> 🚀✨</h1>
-              <p className="mt-5 max-w-2xl font-body text-base leading-relaxed text-slate-200 sm:text-lg">Halo teman-teman hebat kelas SMA! Pernahkah kalian membayangkan sesuatu yang berlangsung tanpa henti alias tak hingga, tapi hasilnya justru bisa dihitung dengan pas dan rapi? Wah, terdengar seperti keajaiban, bukan? Yuk, kita bedah rahasianya bersama-sama dengan penuh semangat dan senyuman ceria! 😊</p>
+              <p className="mb-2 font-body text-xs font-bold uppercase tracking-[.22em] text-amber-200">Eksplorasi Deret Geometri Tak Hingga</p>
+              <h1 className="max-w-3xl font-display text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl" data-testid="lesson-title">Deret Geometri <span className="bg-gradient-to-r from-cyan-200 via-amber-200 to-pink-200 bg-clip-text text-transparent">Tak Hingga</span></h1>
+              <p className="mt-5 max-w-2xl font-body text-base leading-relaxed text-slate-200 sm:text-lg">Pernahkah kamu bertanya-tanya apakah penjumlahan tanpa akhir bisa memiliki jumlah yang pasti? Pada deret geometri, hal itu mungkin terjadi jika rasionya memenuhi syarat tertentu. Yuk, kita telusuri konsep dan contohnya langkah demi langkah.</p>
             </div>
             <div className="series-drift mx-auto w-full max-w-sm rounded-[2rem] border border-white/10 bg-[#0a1428]/65 p-4 shadow-2xl shadow-black/20">
               <div className="rounded-[1.5rem] border border-cyan-100/10 bg-[radial-gradient(circle_at_50%_48%,rgba(34,211,238,.13),transparent_57%)] p-4">
@@ -110,9 +110,9 @@ const SmaDeretGeometriTakHinggaPage = () => {
             <SectionHeading
               number="01"
               eyebrow="Mulai dari gambaran besar"
-              title={<>B. Apa Sih Sebenarnya Deret Geometri Tak Hingga (<InlineMath math="S_{\infty}" />) itu? 🎢</>}
+              title={<>B. Memahami Deret Geometri Tak Hingga (<InlineMath math="S_{\infty}" />)</>}
             >
-              Bayangkan kamu menaiki roller coaster angka yang suku-sukunya meluncur terus tanpa ujung! Nah, deret geometri tak hingga adalah penjumlahan suku-suku dari barisan geometri yang banyaknya tidak terhingga (<InlineMath math="n \to \infty" />).
+              Deret geometri tak hingga adalah penjumlahan semua suku dalam barisan geometri, dengan banyak suku tak terbatas (<InlineMath math="n \to \infty" />). Kita akan melihat kapan jumlahnya dapat bernilai berhingga.
             </SectionHeading>
             <div className="grid min-w-0 gap-4 md:grid-cols-[1.1fr_.9fr]">
               <div className="min-w-0 rounded-[1.8rem] border border-violet-200/20 bg-gradient-to-br from-violet-400/[.11] to-cyan-300/[.04] p-5 sm:p-7"><p className="mb-3 font-body text-[10px] font-black uppercase tracking-[.2em] text-violet-200">Bentuk Umumnya:</p><Formula math="\begin{aligned}S_{\infty}&=U_1+U_2+U_3+\dots\\&\quad+U_n+\dots\end{aligned}" tone="pink" /><p className="my-4 text-center font-body text-sm text-slate-300">Atau bisa juga kita tuliskan sebagai:</p><Formula math="\begin{aligned}S_{\infty}&=a+ar+ar^2+ar^3+\dots\\&\quad+ar^{n-1}+\dots\end{aligned}" /></div>
@@ -121,27 +121,27 @@ const SmaDeretGeometriTakHinggaPage = () => {
           </section>
 
           <section id="rumus-konvergensi" className="scroll-mt-6">
-            <SectionHeading number="02" eyebrow="Ikuti jejak rumus" title="Bagaimana Cara Menemukan Rumusnya? 🕵️‍♂️🔍">Ingat kan rumus jumlah <InlineMath math="n" /> suku pertama (<InlineMath math="S_n" />) deret geometri? Jika kita ambil batasnya saat <InlineMath math="n" /> melompat menuju tak hingga (<InlineMath math="n \to \infty" />), kita cari nilai limitnya:</SectionHeading>
+            <SectionHeading number="02" eyebrow="Ikuti jejak rumus" title="Bagaimana Menemukan Rumusnya?">Kita mulai dari rumus jumlah <InlineMath math="n" /> suku pertama (<InlineMath math="S_n" />) deret geometri. Dengan mengambil limit saat <InlineMath math="n" /> menuju tak hingga (<InlineMath math="n \to \infty" />), kita memperoleh:</SectionHeading>
               <div className="min-w-0 space-y-4 rounded-[1.8rem] border border-cyan-200/20 bg-[#101b30]/90 p-4 sm:p-7">
               <Formula math="S_n=\frac{a(1-r^n)}{1-r}" />
               <div className="flex justify-center text-cyan-100/60"><ArrowDown className="h-5 w-5" aria-hidden="true" /></div>
               <Formula math="\begin{aligned}S_{\infty}&=\lim_{n\to\infty}S_n\\&=\lim_{n\to\infty}\frac{a(1-r^n)}{1-r}\end{aligned}" tone="amber" />
-              <p className="pt-2 font-body text-sm leading-relaxed text-slate-200">Dari sinilah keajaiban matematika terbagi menjadi dua jalur seru:</p>
+              <p className="pt-2 font-body text-sm leading-relaxed text-slate-200">Ada dua kemungkinan yang perlu kita periksa:</p>
               <div className="grid min-w-0 gap-4 pt-2 md:grid-cols-2">
-                <div className="min-w-0 rounded-2xl border border-emerald-200/25 bg-emerald-300/[.075] p-5"><p className="mb-2 font-display text-lg font-extrabold text-emerald-100">Jalur Konvergen (Menuju Satu Titik / Punya Hasil):</p><p className="mb-3 font-body text-sm leading-relaxed text-slate-200">Jika rasio kita berada di antara <InlineMath math="-1<r<1" /> (atau ditulis <InlineMath math="|r|<1" />), suku <InlineMath math="r^n" /> akan semakin mengecil mendekati angka nol (<InlineMath math="0" />) saat <InlineMath math="n" /> sangat besar!</p><p className="mb-2 font-body text-sm text-emerald-100">Maka, rumusnya menjadi:</p><Formula math="S_{\infty}=\frac{a}{1-r}\quad\text{(Deret Konvergen)}" /></div>
-                <div className="min-w-0 rounded-2xl border border-rose-200/25 bg-rose-300/[.065] p-5"><p className="mb-2 font-display text-lg font-extrabold text-rose-100">Jalur Divergen (Meledak Tanpa Batas):</p><p className="mb-3 font-body text-sm leading-relaxed text-slate-200">Jika rasio kita <InlineMath math="r\le -1" /> atau <InlineMath math="r\ge 1" /> (atau <InlineMath math="|r|\ge1" />), deret tidak memiliki jumlah konvergen yang berhingga. Jadi, tidak ada hasil angka pastinya!</p><p className="font-body text-xs leading-relaxed text-rose-100/85">Catatan: untuk <InlineMath math="r=-1" />, jumlah parsial berosilasi; untuk <InlineMath math="|r|>1" />, jumlah parsial tidak menuju nilai berhingga.</p></div>
+                <div className="min-w-0 rounded-2xl border border-emerald-200/25 bg-emerald-300/[.075] p-5"><p className="mb-2 font-display text-lg font-extrabold text-emerald-100">Konvergen (memiliki jumlah berhingga):</p><p className="mb-3 font-body text-sm leading-relaxed text-slate-200">Jika rasio memenuhi <InlineMath math="-1<r<1" /> (atau <InlineMath math="|r|<1" />), suku <InlineMath math="r^n" /> mendekati nol saat <InlineMath math="n" /> membesar.</p><p className="mb-2 font-body text-sm text-emerald-100">Jumlah tak hingganya adalah:</p><Formula math="S_{\infty}=\frac{a}{1-r}\quad\text{(Deret Konvergen)}" /></div>
+                <div className="min-w-0 rounded-2xl border border-rose-200/25 bg-rose-300/[.065] p-5"><p className="mb-2 font-display text-lg font-extrabold text-rose-100">Divergen (tidak memiliki jumlah berhingga):</p><p className="mb-3 font-body text-sm leading-relaxed text-slate-200">Jika rasio memenuhi <InlineMath math="r\le -1" /> atau <InlineMath math="r\ge 1" /> (atau <InlineMath math="|r|\ge1" />), deret tidak memiliki jumlah konvergen yang berhingga.</p><p className="font-body text-xs leading-relaxed text-rose-100/85">Catatan: untuk <InlineMath math="r=-1" />, jumlah parsial berosilasi; untuk <InlineMath math="|r|>1" />, jumlah parsial tidak menuju nilai berhingga.</p></div>
               </div>
             </div>
           </section>
 
           <section id="contoh-soal" className="scroll-mt-6">
-            <SectionHeading number="03" eyebrow="Lihat rumus bekerja" title="🌟 Contoh Soal Super Seru & Pembahasannya!">Coba ikuti informasi yang diketahui, tentukan rasionya, lalu periksa apakah syarat konvergensi terpenuhi.</SectionHeading>
+            <SectionHeading number="03" eyebrow="Lihat rumus bekerja" title="Contoh Soal dan Pembahasan">Ikuti informasi yang diketahui, tentukan rasionya, lalu periksa apakah syarat konvergensi terpenuhi.</SectionHeading>
             <div className="space-y-5">
               <ExampleCard
                 number="1"
-                title="Contoh 1: Menjelajah Deret Angka Cantik 🎈"
+                title="Contoh 1: Menghitung Jumlah Deret Geometri"
                 problem={<>Tentukan jumlah tak hingga dari deret geometri berikut:<BlockMath math="24,\;12,\;6,\;3,\;\dots" /></>}
-                answer={<>Hore! Jumlah tak hingganya adalah <InlineMath math="48" />! 🎉</>}
+                answer={<>Jadi, jumlah tak hingganya adalah <InlineMath math="48" />.</>}
               >
                 <p>Suku pertama (<InlineMath math="a" />) = <InlineMath math="24" />.</p>
                 <p>Rasio (<InlineMath math="r" />) = <InlineMath math="\frac{12}{24}=\frac12" />.</p>
@@ -152,14 +152,14 @@ const SmaDeretGeometriTakHinggaPage = () => {
 
               <ExampleCard
                 number="2"
-                title="Contoh 2: Misteri Pecahan Berulang 🕵️‍♀️✨"
+                title="Contoh 2: Mengubah Desimal Berulang Menjadi Pecahan"
                 problem={<>Tentukan bentuk pecahan biasa yang setara dengan desimal berulang:<BlockMath math="0{,}424242\dots=0{,}\overline{42}" /></>}
-                answer={<>Hebat sekali! Bentuk pecahan dari <InlineMath math="0{,}\overline{42}" /> adalah <InlineMath math="\frac{14}{33}" />. 🥳</>}
+                answer={<>Bentuk pecahan dari <InlineMath math="0{,}\overline{42}" /> adalah <InlineMath math="\frac{14}{33}" />.</>}
               >
-                <p>Kita bisa uraikan desimal berulang ini menjadi deret geometri tak hingga yang asik:</p>
+                <p>Kita dapat menguraikan desimal berulang ini menjadi deret geometri tak hingga:</p>
                 <Formula math="0{,}\overline{42}=0{,}42+0{,}0042+0{,}000042+\dots" tone="pink" />
                 <p>Suku pertama (<InlineMath math="a" />) = <InlineMath math="0{,}42=\frac{42}{100}" />.</p>
-                <p>Rasio (<InlineMath math="r" />) = <InlineMath math="0{,}01=\frac{1}{100}" /> (karena <InlineMath math="|r|<1" />, aman untuk dihitung!). Mari kita masukkan ke rumus ajaib kita:</p>
+                <p>Rasio (<InlineMath math="r" />) = <InlineMath math="0{,}01=\frac{1}{100}" />. Karena <InlineMath math="|r|<1" />, deret ini memenuhi syarat konvergensi. Masukkan nilai tersebut ke rumus:</p>
                 <Formula math="\begin{aligned}S_{\infty}&=\frac{a}{1-r}\\&=\frac{\frac{42}{100}}{1-\frac{1}{100}}\\&=\frac{\frac{42}{100}}{\frac{99}{100}}\\&=\frac{42}{99}\end{aligned}" />
                 <p>Sederhanakan pembilang dan penyebut dengan membagi <InlineMath math="3" />:</p>
                 <Formula math="S_{\infty}=\frac{14}{33}" tone="pink" />
@@ -167,7 +167,7 @@ const SmaDeretGeometriTakHinggaPage = () => {
 
               <ExampleCard
                 number="3"
-                title="Contoh 3: Tantangan Mencari Batasan x yang Ramah 🎯"
+                title="Contoh 3: Menentukan Batas Nilai x"
                 problem={<>Tentukan batasan nilai <InlineMath math="x" /> agar deret geometri tak hingga berikut bernilai konvergen:<BlockMath math="1+(x-2)+(x-2)^2+\dots" /><span>(dengan asumsi suku-sukunya tidak bernilai nol)</span></>}
                 answer={<><p>Karena kita punya syarat tambahan <InlineMath math="x\ne2" />, maka nilai yang memenuhi adalah:</p><BlockMath math="\begin{aligned}1&<x<2\\2&<x<3\end{aligned}" /></>}
               >
@@ -177,26 +177,26 @@ const SmaDeretGeometriTakHinggaPage = () => {
                 <Formula math="r\ne0\implies x-2\ne0\implies x\ne2" tone="amber" />
                 <p><strong className="text-cyan-100">Syarat 2: Syarat konvergensi deret geometri tak hingga (<InlineMath math="-1<r<1" />).</strong></p>
                 <Formula math="-1<x-2<1" />
-                <p>Mari kita tambahkan <InlineMath math="2" /> ke semua sisi agar <InlineMath math="x" /> bisa berdiri sendiri dengan gembira:</p>
+                <p>Tambahkan <InlineMath math="2" /> pada setiap ruas agar <InlineMath math="x" /> berdiri sendiri:</p>
                 <Formula math="\begin{aligned}-1+2&<x<1+2\\1&<x<3\end{aligned}" tone="pink" />
               </ExampleCard>
             </div>
           </section>
 
           <section id="ganjil-genap" className="scroll-mt-6">
-            <SectionHeading number="04" eyebrow="Perluasan yang menarik" title="C. Perluasan Formula Asik: Suku Ganjil vs Suku Genap 🧩✨">Bagaimana kalau kita membedah deret geometri tak hingga menjadi dua kelompok pasukan: pasukan indeks ganjil dan pasukan indeks genap? Wah, makin menantang nih! Perhatikan bentuk umumnya:</SectionHeading>
+            <SectionHeading number="04" eyebrow="Perluasan yang menarik" title="C. Jumlah Suku Berindeks Ganjil dan Genap">Kita dapat memisahkan deret geometri tak hingga menjadi suku berindeks ganjil dan genap. Perhatikan bentuk umumnya:</SectionHeading>
             <div className="space-y-5 rounded-[1.8rem] border border-violet-200/20 bg-gradient-to-br from-violet-300/[.08] via-[#101a30] to-pink-300/[.07] p-4 sm:p-7">
               <Formula math="\begin{aligned}S_{\infty}&=U_1+U_2+U_3+U_4+U_5+\dots\\&=(U_1+U_3+U_5+\dots)\\&\quad+(U_2+U_4+U_6+\dots)\end{aligned}" />
               <div className="grid min-w-0 gap-4 md:grid-cols-2">
                 <article className="min-w-0 rounded-2xl border border-pink-200/25 bg-pink-300/[.07] p-4 sm:p-5"><p className="mb-3 font-display text-lg font-extrabold text-pink-100">Jumlah Suku Ganjil (<InlineMath math="S_{\infty}^{\text{ganjil}}" />):</p><Formula math="\begin{aligned}S_{\infty}^{\text{ganjil}}&=U_1+U_3+U_5+\dots\\&=a+ar^2+ar^4+\dots\end{aligned}" tone="pink" /><p className="my-3 font-body text-sm leading-relaxed text-slate-200">Dengan rasio baru = <InlineMath math="r^2" /> dan rumusnya:</p><Formula math="S_{\infty}^{\text{ganjil}}=\frac{a}{1-r^2}" /><p className="mt-3 font-body text-xs leading-relaxed text-pink-100/80">Rumus ini berlaku karena syarat deret asal <InlineMath math="|r|<1" /> menjadikan <InlineMath math="|r^2|<1" />.</p></article>
                 <article className="min-w-0 rounded-2xl border border-cyan-200/25 bg-cyan-300/[.07] p-4 sm:p-5"><p className="mb-3 font-display text-lg font-extrabold text-cyan-100">Jumlah Suku Genap (<InlineMath math="S_{\infty}^{\text{genap}}" />):</p><Formula math="\begin{aligned}S_{\infty}^{\text{genap}}&=U_2+U_4+U_6+\dots\\&=ar+ar^3+ar^5+\dots\end{aligned}" /><p className="my-3 font-body text-sm leading-relaxed text-slate-200">Dengan rasio baru = <InlineMath math="r^2" /> dan rumusnya:</p><Formula math="S_{\infty}^{\text{genap}}=\frac{ar}{1-r^2}" tone="amber" /><p className="mt-3 font-body text-xs leading-relaxed text-cyan-100/80">Rumus ini juga mensyaratkan deret asal <InlineMath math="|r|<1" />.</p></article>
               </div>
-              <div className="rounded-2xl border border-amber-200/20 bg-amber-300/[.06] p-4 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5"><p className="font-body text-sm leading-relaxed text-slate-200">Dari kedua rumus sakti di atas, kita bisa merumuskan hubungan keren berikut untuk mencari rasio (<InlineMath math="r" />) dan suku pertama (<InlineMath math="a" />):</p><div className="mt-3 min-w-0 sm:mt-0 sm:min-w-[280px]"><Formula math="r=\frac{S_{\infty}^{\text{genap}}}{S_{\infty}^{\text{ganjil}}}" tone="amber" /></div></div>
+              <div className="rounded-2xl border border-amber-200/20 bg-amber-300/[.06] p-4 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5"><p className="font-body text-sm leading-relaxed text-slate-200">Kedua rumus tersebut juga menunjukkan hubungan antara jumlah suku berindeks ganjil dan genap dengan rasio (<InlineMath math="r" />):</p><div className="mt-3 min-w-0 sm:mt-0 sm:min-w-[280px]"><Formula math="r=\frac{S_{\infty}^{\text{genap}}}{S_{\infty}^{\text{ganjil}}}" tone="amber" /></div></div>
             </div>
           </section>
 
           <footer className="series-enter series-enter-delay overflow-hidden rounded-[2rem] border border-amber-100/20 bg-[linear-gradient(110deg,rgba(17,71,86,.65),rgba(48,34,75,.75),rgba(80,39,69,.55))] p-6 sm:p-9">
-            <div className="flex items-start gap-4"><Sparkles className="mt-1 h-6 w-6 shrink-0 text-amber-200" aria-hidden="true" /><p className="font-body text-base leading-relaxed text-slate-100">Gimana teman-teman? Belajar deret geometri tak hingga ternyata seru dan tidak menyeramkan kan? Tetap semangat belajar matematikanya ya, kalian pasti bisa menguasainya! 🚀🌟</p></div>
+            <div className="flex items-start gap-4"><Sparkles className="mt-1 h-6 w-6 shrink-0 text-amber-200" aria-hidden="true" /><p className="font-body text-base leading-relaxed text-slate-100">Kamu telah mempelajari syarat konvergensi, rumus jumlah, dan pemisahan suku berindeks ganjil serta genap. Coba kerjakan kembali contoh-contohnya untuk menguatkan pemahaman.</p></div>
           </footer>
         </div>
       </main>

@@ -61,7 +61,7 @@ type Props = {
   contexts?: TryOutContext[];
 };
 
-const CONTEXTS: TryOutContext[] = [
+export const CONTEXTS: TryOutContext[] = [
   {
     title: "Data Aktivitas Gunung Api di Indonesia",
     range: "1–3",
@@ -75,7 +75,7 @@ const CONTEXTS: TryOutContext[] = [
   {
     title: "Program Bantuan Sosial",
     range: "7–9",
-    body: "Pemerintah menyiapkan dana Rp1,44 triliun untuk 6.000 kepala keluarga selama 8 bulan. Penerima di Kecamatan A, B, C, D, dan E berturut-turut berjumlah 720, 840, 540, 960, dan 780 KK.",
+    body: "Pemerintah menyiapkan dana Rp1,44 miliar untuk 6.000 kepala keluarga selama 8 bulan. Penerima di Kecamatan A, B, C, D, dan E berturut-turut berjumlah 720, 840, 540, 960, dan 780 KK.",
   },
   {
     title: "Produksi Keripik Singkong UMKM",
@@ -109,7 +109,7 @@ const CONTEXTS: TryOutContext[] = [
   },
 ];
 
-const QUESTIONS: TryOutQuestion[] = [
+export const QUESTIONS: TryOutQuestion[] = [
   {
     number: 1,
     prompt: "Berapakah jumlah seluruh erupsi berdasarkan data tersebut?",

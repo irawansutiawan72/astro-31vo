@@ -2,6 +2,7 @@ import ExamBrowserTryOutBasePage, {
   type TryOutContext,
   type TryOutQuestion,
 } from "../exam-browser/ExamBrowserTryOutBasePage";
+import { tryOut4Explanations } from "@/data/tka/tryOut4Explanations";
 
 const CONTEXTS: TryOutContext[] = [
   {
@@ -258,7 +259,7 @@ const QUESTIONS: TryOutQuestion[] = [
       "b merupakan bilangan genap.",
       "10a − b = 35.",
     ],
-    correct: 22,
+    correct: 23,
   },
   {
     number: 25,
@@ -335,7 +336,14 @@ const QUESTIONS: TryOutQuestion[] = [
 ];
 
 const TKATryOut4Page = () => (
-  <ExamBrowserTryOutBasePage packageNumber={4} questions={QUESTIONS} contexts={CONTEXTS} />
+  <ExamBrowserTryOutBasePage
+    packageNumber={4}
+    questions={QUESTIONS.map((question) => ({
+      ...question,
+      discussion: tryOut4Explanations[question.number],
+    }))}
+    contexts={CONTEXTS}
+  />
 );
 
 export default TKATryOut4Page;

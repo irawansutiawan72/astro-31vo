@@ -274,6 +274,8 @@ const SmaStatistikaUkuranPemusatanDataPage = lazy(() => import("./pages/ruang-un
 const SmaStatistikaUkuranLetakDataPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaUkuranLetakDataPage"));
 const SmaStatistikaUkuranPenyebaranDataPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaUkuranPenyebaranDataPage"));
 const SmaStatistikaBivariatDiagramPencarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaBivariatDiagramPencarPage"));
+const SmaBivariatPolaHubunganPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatPolaHubunganPage"));
+const SmaBivariatRegresiLinearPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatRegresiLinearPage"));
 const SmaPeluangAturanPerkalianPenjumlahanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangAturanPerkalianPenjumlahanPage"));
 const SmaPeluangPermutasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangPermutasiPage"));
 const SmaPeluangKombinasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangKombinasiPage"));
@@ -1604,6 +1606,14 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/diagram-pencar"
               element={<SmaStatistikaBivariatDiagramPencarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/membaca-pola-hubungan-dua-variabel"
+              element={<SmaBivariatPolaHubunganPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/regresi-linear-metode-kuadrat-terkecil"
+              element={<SmaBivariatRegresiLinearPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/peluang/aturan-perkalian-dan-penjumlahan"

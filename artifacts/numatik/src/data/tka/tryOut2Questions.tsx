@@ -194,17 +194,10 @@ export const tryOut2Questions: TryOutQuestion[] = [
     number: 20,
     prompt: <><p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Di tengah lapangan rumput berukuran 30 m × 20 m terdapat dua buah kolam lingkaran yang identik, masing-masing berdiameter 14 m. Tentukan <span className="text-yellow-300 font-bold">Benar atau Salah</span>:
-                </p>
-<div className="flex justify-center mb-3">
-                  <img
-                    src="/tka-try-out-paket-2/q20-1.png"
-                    alt="Denah lapangan rumput 30×20 m dengan dua kolam lingkaran diameter 14 m"
-                    className="w-full max-w-sm rounded-lg"
-                  />
-                </div></>,
+                </p></>,
     kind: "true-false",
     statements: [<span>Luas total kedua kolam adalah 308 m².</span>, "Luas area rumput yang tersisa lebih besar daripada luas total kedua kolam.", "Jika diameter kolam diperkecil, maka luas area rumput akan bertambah."],
-    correct: 26,
+    correct: 23,
   },
   {
     number: 21,
@@ -225,15 +218,8 @@ export const tryOut2Questions: TryOutQuestion[] = [
   {
     number: 22,
     prompt: <><p className="font-body text-white/90 text-sm leading-relaxed mb-3">
-                  Seorang pengrajin ingin memproduksi kemasan berbentuk prisma segitiga siku-siku (sisi siku 6 cm dan 8 cm, sisi miring 10 cm, tinggi 20 cm). Jika pengrajin memiliki lembaran karton berukuran 120 cm × 160 cm, maka jumlah maksimal kemasan yang dapat dihasilkan adalah ....
-                </p>
-<div className="flex justify-center mb-3">
-                  <img
-                    src="/tka-try-out-paket-2/q22-1.png"
-                    alt="Prisma segitiga siku-siku dengan dimensi 8 cm, 15 cm, dan tinggi 24 cm"
-                    className="w-full max-w-sm rounded-lg"
-                  />
-                </div></>,
+                  Seorang pengrajin ingin memproduksi kemasan berbentuk prisma segitiga siku-siku (sisi siku 6 cm dan 8 cm, sisi miring 10 cm, tinggi 20 cm). Jika pengrajin memiliki lembaran karton berukuran 60 cm × 90 cm (abaikan sisa potongan), maka jumlah maksimal kemasan yang dapat dihasilkan adalah ....
+                </p></>,
     options: ["8 buah", "9 buah", "10 buah", "12 buah"],
     correct: 2,
   },
@@ -241,14 +227,7 @@ export const tryOut2Questions: TryOutQuestion[] = [
     number: 23,
     prompt: <><p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Titik C berada di koordinat (5, −7). Titik C akan dirotasikan sebesar 90° dengan pusat rotasi (0, 0) berlawanan arah jarum jam. Posisi titik C setelah melalui rotasi tersebut adalah …
-                </p>
-<div className="flex justify-center mb-3">
-                  <img
-                    src="/tka-try-out-paket-2/q23-1.png"
-                    alt="Grafik koordinat kartesius dengan titik-titik A, B, C, D, E"
-                    className="w-full max-w-sm rounded-lg"
-                  />
-                </div></>,
+                </p></>,
     options: ["(7, 1)", "(7, 5)", "(13, 1)", "(13, 5)"],
     correct: 1,
   },
@@ -256,14 +235,7 @@ export const tryOut2Questions: TryOutQuestion[] = [
     number: 24,
     prompt: <><p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Segitiga ABC dengan titik A(−4, 1), B(−1, 1), C(−1, 4) dipindahkan menjadi A'(−1, −4), B'(−1, −1), C'(−4, −1). Berdasarkan posisi koordinat titik-titik penyusunnya, manakah pernyataan berikut yang benar? <span className="text-cyan-300">(Pilih semua yang benar!)</span>
-                </p>
-<div className="flex justify-center mb-3">
-                  <img
-                    src="/tka-try-out-paket-2/q24-1.png"
-                    alt="Grafik koordinat: segitiga ABC (merah) dan bayangannya A'B'C' (biru)"
-                    className="w-full max-w-sm rounded-lg"
-                  />
-                </div></>,
+                </p></>,
     kind: "multiple",
     statements: [<span>Transformasi tunggal yang memindahkan segitiga ABC menjadi A'B'C' adalah rotasi sebesar 90° berlawanan arah jarum jam dengan pusat di titik asal (0, 0).</span>, <span>Transformasi tunggal yang memindahkan segitiga ABC menjadi A'B'C' adalah rotasi sebesar 90° searah jarum jam dengan pusat di titik asal (0, 0).</span>, <span>Hasil bayangan setiap titik (x, y) pada transformasi tersebut mengikuti aturan pemetaan <InlineMath math="(x, y) \rightarrow (-y, x)" /></span>, "Luas segitiga A'B'C' menjadi lebih besar dari luas segitiga ABC karena posisi koordinatnya berubah dari sumbu positif ke sumbu negatif."],
     correct: 5,
@@ -305,7 +277,7 @@ export const tryOut2Questions: TryOutQuestion[] = [
                   />
                 </div></>,
     options: ["180 eksemplar", "200 eksemplar", "210 eksemplar", "220 eksemplar"],
-    correct: 3,
+    correct: 0,
   },
   {
     number: 28,
