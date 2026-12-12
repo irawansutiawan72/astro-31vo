@@ -331,6 +331,12 @@ const SmaOperasiVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaOper
 const SmaVektorPadaSistemKoordinatKartesiusPage = lazy(() => import("./pages/ruang-untuk-guru/SmaVektorPadaSistemKoordinatKartesiusPage"));
 const SmaSudutAntaraDuaVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSudutAntaraDuaVektorPage"));
 const SmaProyeksiVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaProyeksiVektorPage"));
+const SmaBukuAnimasiTranslasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiTranslasiPage"));
+const SmaBukuAnimasiRefleksiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiRefleksiPage"));
+const SmaBukuAnimasiRotasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiRotasiPage"));
+const SmaBukuAnimasiDilatasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiDilatasiPage"));
+const SmaTransformasiMatriksPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTransformasiMatriksPage"));
+const SmaKomposisiTransformasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKomposisiTransformasiPage"));
 const NumatikGamePage = lazy(() => import("./pages/ruang-untuk-guru/NumatikGamePage"));
 const NumatikMetropolisPage = lazy(() => import("./games/numatik-metropolis/NumatikMetropolisPage.tsx"));
 const NumatikCityRiderPage = lazy(() => import("./pages/ruang-untuk-guru/NumatikCityRiderPage"));
@@ -1557,6 +1563,30 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/proyeksi-vektor"
               element={<SmaProyeksiVektorPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/translasi"
+              element={<SmaBukuAnimasiTranslasiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/refleksi"
+              element={<SmaBukuAnimasiRefleksiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/rotasi"
+              element={<SmaBukuAnimasiRotasiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/dilatasi"
+              element={<SmaBukuAnimasiDilatasiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/transformasi-menggunakan-matriks"
+              element={<SmaTransformasiMatriksPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/komposisi-transformasi-geometri"
+              element={<SmaKomposisiTransformasiPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear/sistem-persamaan-linear-tiga-variabel"

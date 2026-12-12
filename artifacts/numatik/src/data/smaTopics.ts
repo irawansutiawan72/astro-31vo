@@ -196,8 +196,11 @@ export const SMA_TOPICS: SmaTopic[] = [
     title: "Transformasi Geometri (Peminatan MIPA)",
     slug: "transformasi-geometri",
     subtopics: [
+      { title: "Translasi (Pergeseran)", slug: "translasi" },
+      { title: "Refleksi (Pencerminan)", slug: "refleksi" },
       { title: "Translasi (Pergeseran) & Refleksi (Pencerminan)", slug: "translasi-dan-refleksi" },
-      { title: "Rotasi (Perputaran) & Dilatasi (Perbesaran/Pengecilan)", slug: "rotasi-dan-dilatasi" },
+      { title: "Rotasi (Perputaran)", slug: "rotasi" },
+      { title: "Dilatasi (Perbesaran/Pengecilan)", slug: "dilatasi" },
       { title: "Transformasi Menggunakan Matriks", slug: "transformasi-menggunakan-matriks" },
       { title: "Komposisi Transformasi Geometri", slug: "komposisi-transformasi-geometri" },
     ],
