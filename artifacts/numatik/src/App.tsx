@@ -379,7 +379,6 @@ const OlimpiadePeluangPage = lazy(() => import("./pages/OlimpiadePeluangPage"));
 const TKAPage = lazy(() => import("./pages/TKAPage"));
 const TKAPrediksiMatematika2026Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Page"));
 const TKAPrediksiMatematika2026Paket2Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket2Page"));
-const TKAPrediksiMatematika2026Paket3Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket3Page"));
 const TKAPrediksiMatematika2026Paket4Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket4Page"));
 const TKAPrediksiMatematika2026Paket5Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket5Page"));
 const TKAPrediksiMatematika2026Paket6Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket6Page"));
@@ -388,6 +387,7 @@ const TKAPrediksiMatematika2026Paket8Page = lazy(() => import("./pages/tka/TKAPr
 const TKAPrediksiMatematika2026Paket9Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket9Page"));
 const TKAPrediksiMatematika2026Paket10Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket10Page"));
 const TKALatihan1Page = lazy(() => import("./pages/tka/TKALatihan1Page"));
+const TKATryOut1Page = lazy(() => import("./pages/tka/TKATryOut1Page"));
 const ExamBrowserTryOut1Page = lazy(() => import("./pages/exam-browser/ExamBrowserTryOut1Page"));
 const ExamBrowserTryOut2Page = lazy(() => import("./pages/exam-browser/ExamBrowserTryOut2Page"));
 const TKATryOut3Page = lazy(() => import("./pages/tka/TKATryOut3Page"));
@@ -1846,7 +1846,7 @@ const AppInner = () => {
           <Route path="/tka/tips" element={<TKATipsPage />} />
           <Route path="/tka/paket-1" element={<TKAPrediksiMatematika2026Page />} />
           <Route path="/tka/paket-2" element={<TKAPrediksiMatematika2026Paket2Page />} />
-          <Route path="/tka/paket-3" element={<TKAPrediksiMatematika2026Paket3Page />} />
+          <Route path="/tka/try-out-1" element={<TKATryOut1Page />} />
           <Route path="/tka/paket-4" element={<TKAPrediksiMatematika2026Paket4Page />} />
           <Route path="/tka/paket-5" element={<TKAPrediksiMatematika2026Paket5Page />} />
           <Route path="/tka/paket-6" element={<TKAPrediksiMatematika2026Paket6Page />} />

@@ -1,13 +1,25 @@
-import type { TkaPredictionQuestion } from "./prediksiMatematika2026";
+type QuestionBase = {
+  number: number;
+  prompt: string;
+  explanation: string;
+  images?: string[];
+  optionImages?: string[];
+  table?: { headers: string[]; rows: string[][] };
+};
+
+type TryOutSourceQuestion =
+  | (QuestionBase & { kind: "single"; options: string[]; answer: number })
+  | (QuestionBase & { kind: "multiple"; options: string[]; answers: number[] })
+  | (QuestionBase & { kind: "true-false"; statements: string[]; answers: boolean[] });
 
 const image = (number: number, count = 1, start = 1) =>
   Array.from(
     { length: count },
     (_, index) =>
-      `/tka-prediksi-paket-3/q${String(number).padStart(2, "0")}-${String(index + start).padStart(2, "0")}.png`,
+      `/tka-try-out-paket-1/q${String(number).padStart(2, "0")}-${String(index + start).padStart(2, "0")}.png`,
   );
 
-export const tkaPrediksiMatematika2026Paket3: TkaPredictionQuestion[] = [
+export const tryOut1Questions: TryOutSourceQuestion[] = [
   {
     kind: "single",
     number: 1,

@@ -12,7 +12,6 @@ import { useTheme } from "@/contexts/ThemeContext";
 const packages = [
   { id: 1, label: "Prediksi TKA Matematika 1", path: "/tka/paket-1", soal: 30 },
   { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-2", soal: 30 },
-  { id: 3, label: "Prediksi TKA Matematika 3", path: "/tka/paket-3", soal: 30 },
   { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-4", soal: 30 },
   { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-5", soal: 30 },
   { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-6", soal: 30 },
@@ -30,6 +29,7 @@ const packages = [
 ];
 
 const tryOutPackages = [
+  { id: 1, label: "Try Out TKA Matematika Paket 1", path: "/tka/try-out-1", soal: 30, waktu: "75 menit" },
   { id: 3, label: "Try Out TKA Matematika Paket 3", path: "/tka/try-out-3", soal: 30, waktu: "75 menit" },
   { id: 4, label: "Try Out TKA Matematika Paket 4", path: "/tka/try-out-4", soal: 30, waktu: "75 menit" },
 ];
@@ -152,12 +152,12 @@ const TKAPage = () => {
           <div className="mt-4 flex gap-5 items-center">
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <FileText className="w-3.5 h-3.5" />
-               <span>17 Prediksi</span>
+               <span>16 Prediksi</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <Target className="w-3.5 h-3.5" />
-               <span>390 Soal Total</span>
+               <span>480 Soal Total</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
@@ -165,71 +165,6 @@ const TKAPage = () => {
               <span>Kelas IX</span>
             </div>
           </div>
-        </div>
-
-        {/* ── Try Out resmi (mode ujian, toggle) ── */}
-        <div className="mb-6 animate-slide-up" style={{ animationDelay: "0.15s" }}>
-          <button
-            onClick={() => {
-              setShowTryOut((value) => {
-                const next = !value;
-                sessionStorage.setItem("tka_showTryOut", String(next));
-                return next;
-              });
-              playPopSound();
-            }}
-            className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
-              ${showTryOut
-                ? "bg-emerald-500/20 border-emerald-400/60 shadow-md shadow-emerald-500/10"
-                : "bg-emerald-500/10 border-emerald-400/30 hover:bg-emerald-500/15 hover:border-emerald-400/50"
-              }`}
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-4 h-4 text-emerald-300" />
-              </div>
-              <span className="font-display text-sm font-bold text-emerald-200 tracking-wide uppercase">
-                TRY OUT MATEMATIKA 2026 - 2027
-              </span>
-              <span className="text-[10px] font-body text-emerald-400/70 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                2 Paket
-              </span>
-            </div>
-            {showTryOut
-              ? <ChevronUp className="w-4 h-4 text-emerald-300" />
-              : <ChevronDown className="w-4 h-4 text-emerald-300/60" />}
-          </button>
-
-          {showTryOut && (
-            <div className="flex flex-col gap-2.5">
-              {tryOutPackages.map((pkg, i) => (
-                <button
-                  key={pkg.id}
-                  onClick={() => { playPopSound(); navigate(pkg.path); }}
-                  className="group w-full rounded-xl border border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 via-teal-500/10 to-cyan-500/10 p-3 text-left shadow-lg shadow-emerald-500/5 transition-all hover:border-emerald-300/70 hover:from-emerald-500/30 hover:via-teal-500/15 hover:to-cyan-500/15 hover:shadow-emerald-500/15 animate-slide-up"
-                  style={{ animationDelay: `${i * 0.06}s` }}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-lg border border-emerald-300/40 bg-emerald-400/15">
-                      <span className="text-[9px] font-body leading-none text-emerald-200/70">No.</span>
-                      <span className="font-display text-sm font-bold leading-tight text-emerald-100">
-                        {String(pkg.id).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="block font-display text-sm font-bold tracking-wide text-emerald-100">
-                        {pkg.label}
-                      </span>
-                      <span className="mt-1 block text-[10px] leading-relaxed text-emerald-100/60">
-                        Simulasi ujian sesungguhnya · {pkg.soal} soal · Waktu {pkg.waktu}
-                      </span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-emerald-200 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
         {/* ── Modul Pemantapan (toggle) ── */}
@@ -327,7 +262,7 @@ const TKAPage = () => {
                 <FileText className="w-4 h-4 text-cyan-300" />
               </div>
                <span className="font-display text-sm font-bold text-cyan-200 tracking-wide uppercase">PREDIKSI TKA MATEMATIKA 2026 - 2027</span>
-               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">17 Paket</span>
+               <span className="text-[10px] font-body text-cyan-400/70 bg-cyan-500/10 border border-cyan-400/20 px-2 py-0.5 rounded-full">16 Paket</span>
             </div>
             {showPaket
               ? <ChevronUp className="w-4 h-4 text-cyan-300" />
@@ -366,6 +301,71 @@ const TKAPage = () => {
                     <span className="text-sm font-bold font-body text-cyan-300">{pkg.soal}</span>
                   </div>
                   <ChevronRight className="w-4 h-4 shrink-0 text-white/30 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* ── Try Out resmi (mode ujian, toggle) ── */}
+        <div className="mb-6 animate-slide-up" style={{ animationDelay: "0.15s" }}>
+          <button
+            onClick={() => {
+              setShowTryOut((value) => {
+                const next = !value;
+                sessionStorage.setItem("tka_showTryOut", String(next));
+                return next;
+              });
+              playPopSound();
+            }}
+            className={`w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl border transition-all duration-200 cursor-pointer mb-3
+              ${showTryOut
+                ? "bg-emerald-500/20 border-emerald-400/60 shadow-md shadow-emerald-500/10"
+                : "bg-emerald-500/10 border-emerald-400/30 hover:bg-emerald-500/15 hover:border-emerald-400/50"
+              }`}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4 text-emerald-300" />
+              </div>
+              <span className="font-display text-sm font-bold text-emerald-200 tracking-wide uppercase">
+                TRY OUT MATEMATIKA 2026 - 2027
+              </span>
+              <span className="text-[10px] font-body text-emerald-400/70 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
+                3 Paket
+              </span>
+            </div>
+            {showTryOut
+              ? <ChevronUp className="w-4 h-4 text-emerald-300" />
+              : <ChevronDown className="w-4 h-4 text-emerald-300/60" />}
+          </button>
+
+          {showTryOut && (
+            <div className="flex flex-col gap-2.5">
+              {tryOutPackages.map((pkg, i) => (
+                <button
+                  key={pkg.id}
+                  onClick={() => { playPopSound(); navigate(pkg.path); }}
+                  className="group w-full rounded-xl border border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 via-teal-500/10 to-cyan-500/10 p-3 text-left shadow-lg shadow-emerald-500/5 transition-all hover:border-emerald-300/70 hover:from-emerald-500/30 hover:via-teal-500/15 hover:to-cyan-500/15 hover:shadow-emerald-500/15 animate-slide-up"
+                  style={{ animationDelay: `${i * 0.06}s` }}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 flex-col items-center justify-center rounded-lg border border-emerald-300/40 bg-emerald-400/15">
+                      <span className="text-[9px] font-body leading-none text-emerald-200/70">No.</span>
+                      <span className="font-display text-sm font-bold leading-tight text-emerald-100">
+                        {String(pkg.id).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="block font-display text-sm font-bold tracking-wide text-emerald-100">
+                        {pkg.label}
+                      </span>
+                      <span className="mt-1 block text-[10px] leading-relaxed text-emerald-100/60">
+                        Simulasi ujian sesungguhnya · {pkg.soal} soal · Waktu {pkg.waktu}
+                      </span>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-emerald-200 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </button>
               ))}
             </div>

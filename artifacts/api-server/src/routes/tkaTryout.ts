@@ -23,9 +23,9 @@ const OTP_LIFETIME_MS = 10 * 60 * 1000;
 const PRE_AUTH_LIFETIME_MS = 5 * 60 * 1000;
 const CORRECT_ANSWERS: Record<number, number[]> = {
   1: [
-    1, 0, 23, 5, 23, 2, 2, 5, 23, 25,
-    2, 1, 5, 1, 23, 2, 5, 2, 5, 13,
-    25, 0, 3, 2, 23, 23, 23, 5, 11, 25,
+    2, 5, 23, 3, 1, 25, 23, 23, 68, 2,
+    2, 1, 0, 1, 25, 1, 3, 2, 2, 0,
+    1, 1, 10, 23, 2, 2, 5, 3, 1, 12,
   ],
   2: [
     1, 0, 1, 0, 0, 0, 2, 0, 2, 2,
@@ -861,7 +861,7 @@ router.post("/tka/tryout/:packageNumber/session/:sessionId/answer", async (req, 
     questionNumber > QUESTION_COUNT ||
     !Number.isInteger(answerIndex) ||
     answerIndex < 0 ||
-    answerIndex > (packageNumber === 2 ? 3 : 26)
+    answerIndex > (packageNumber === 1 ? 80 : packageNumber === 2 ? 3 : 26)
   ) {
     res.status(400).json({ message: "Jawaban tidak valid." });
     return;

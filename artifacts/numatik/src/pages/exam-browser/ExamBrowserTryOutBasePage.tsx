@@ -50,6 +50,9 @@ export type TryOutQuestion = {
   prompt: ReactNode;
   correct: number;
   image?: string;
+  images?: string[];
+  optionImages?: string[];
+  table?: { headers: string[]; rows: string[][] };
 } & (SingleQuestion | MultipleQuestion | TrueFalseQuestion);
 
 export type TryOutContext = {
@@ -365,6 +368,7 @@ const ExamBrowserTryOutBasePage = ({
   const startingSessionRef = useRef(false);
 
   const question = questions[current];
+  const questionImages = question.images ?? (question.image ? [question.image] : []);
   const answeredCount = Object.keys(answers).length;
   const score = useMemo(
     () => questions.reduce((total, item) => total + (answers[item.number] === item.correct ? 1 : 0), 0),
@@ -905,12 +909,42 @@ const ExamBrowserTryOutBasePage = ({
                 <div className="pt-1 text-sm leading-7 text-white/90 sm:text-base">{question.prompt}</div>
               </div>
 
-              {question.image && (
-                <img
-                  src={question.image}
-                  alt={`Ilustrasi soal ${question.number}`}
-                  className="mx-auto mb-6 max-h-72 max-w-full rounded-xl object-contain"
-                />
+              {questionImages.length > 0 && (
+                <div className={`mb-6 grid gap-3 ${
+                  questionImages.length > 1 ? "grid-cols-2" : "grid-cols-1"
+                }`}>
+                  {questionImages.map((image, index) => (
+                    <img
+                      key={image}
+                      src={image}
+                      alt={`Ilustrasi ${index + 1} soal ${question.number}`}
+                      className="mx-auto max-h-72 max-w-full rounded-xl object-contain"
+                    />
+                  ))}
+                </div>
+              )}
+
+              {question.table && (
+                <div className="mb-6 overflow-x-auto rounded-xl border border-white/10">
+                  <table className="w-full border-collapse text-left text-xs text-white/75">
+                    <thead>
+                      <tr className="border-b border-white/15 text-cyan-100">
+                        {question.table.headers.map((header) => (
+                          <th key={header} className="px-3 py-2">{header}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {question.table.rows.map((row, rowIndex) => (
+                        <tr key={rowIndex} className="border-b border-white/5 last:border-0">
+                          {row.map((cell, cellIndex) => (
+                            <td key={`${rowIndex}-${cellIndex}`} className="px-3 py-2">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
 
               {question.kind === "multiple" && (
@@ -983,6 +1017,7 @@ const ExamBrowserTryOutBasePage = ({
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {question.options.map((option, index) => {
                     const selected = answers[question.number] === index;
+                    const optionImage = question.optionImages?.[index];
                     return (
                       <button
                         key={option}
@@ -998,7 +1033,15 @@ const ExamBrowserTryOutBasePage = ({
                         <span className={`mr-3 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${selected ? "border-cyan-200 bg-cyan-300 text-slate-950" : "border-white/20 text-white/45"}`}>
                           {String.fromCharCode(65 + index)}
                         </span>
-                        <span>{option.slice(3)}</span>
+                        {optionImage ? (
+                          <img
+                            src={optionImage}
+                            alt={`Pilihan ${String.fromCharCode(65 + index)}`}
+                            className="max-h-32 max-w-full rounded-lg object-contain"
+                          />
+                        ) : (
+                          <span>{option.slice(3)}</span>
+                        )}
                         {selected && <CheckCircle2 className="ml-auto h-4 w-4 shrink-0 text-cyan-200" />}
                       </button>
                     );
