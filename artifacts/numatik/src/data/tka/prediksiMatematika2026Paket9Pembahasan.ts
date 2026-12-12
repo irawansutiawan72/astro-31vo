@@ -20,7 +20,7 @@ export const tkaPrediksiMatematika2026Paket9Pembahasan: Record<
       "10.10–13.30 berlangsung 200 menit atau 10 interval.",
       "Kenaikan suhu = 10 × 4 °C = 40 °C.",
       "Agar mencapai 25 °C, suhu awal harus 25 − 40 = −15 °C.",
-      "Pada gambar, suhu awal tersebut adalah lemari es merek D.",
+      "Pada saat listrik menyala kembali, lemari es merek D tepat bersuhu 25 °C.",
     ],
   },
   3: {
@@ -52,12 +52,12 @@ export const tkaPrediksiMatematika2026Paket9Pembahasan: Record<
     ],
   },
   6: {
-    concept: "FPB menentukan ukuran kelompok sama besar terbanyak tanpa sisa.",
-    trick: "Cari FPB dari berat seluruh jenis sembako, lalu jumlahkan banyak kelompok tiap jenis.",
+    concept: "FPB menentukan banyak paket terbanyak dengan isi yang sama tanpa sisa.",
+    trick: "Banyak paket = FPB dari semua jumlah barang.",
     steps: [
-      "FPB(84, 56, 42, 28) = 14 kg.",
-      "Banyak paket = 84/14 + 56/14 + 42/14 + 28/14.",
-      "Jumlah paket = 6 + 4 + 3 + 2 = 15.",
+      "FPB(84, 56, 42, 28) = 14.",
+      "Jadi dapat dibuat 14 paket.",
+      "Isi tiap paket: beras 84 : 14 = 6 kg, gula 56 : 14 = 4 kg, minyak 42 : 14 = 3 kg, telur 28 : 14 = 2 kg.",
     ],
   },
   7: {

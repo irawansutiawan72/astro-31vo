@@ -73,7 +73,7 @@ export const tkaPrediksiMatematika2026Paket7: TkaPredictionQuestion[] = [
     number: 6,
     prompt: "Bentuk sederhana dari pecahan bentuk akar berikut adalah ….",
     images: [image("q06-expression")],
-    options: ["28√6/5", "14", "28√6/15", "28√2/15"],
+    options: ["28√6/5", "14√6/15", "28√6/15", "28√2/15"],
     optionImages: [
       image("q06-option-a"),
       image("q06-option-b"),

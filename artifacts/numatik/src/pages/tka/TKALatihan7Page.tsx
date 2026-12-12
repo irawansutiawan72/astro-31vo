@@ -333,7 +333,7 @@ const TKALatihan7Page = () => {
             <div className="flex gap-3 mb-3">
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">3</span>
               <p className="font-body text-white/90 text-sm leading-relaxed">
-                Toko sirup memiliki 42 botol rasa jeruk dan 63 botol rasa stroberi. Botol-botol tersebut akan ditata ke dalam rak sehingga setiap rak berisi jumlah botol jeruk dan stroberi yang sama banyak. Maksimal banyak rak yang dapat dipergunakan adalah ….
+                Toko sirup memiliki 42 botol rasa jeruk dan 63 botol rasa stroberi. Botol-botol tersebut akan ditata ke dalam rak sehingga setiap rak berisi botol rasa jeruk yang sama banyak dan botol rasa stroberi yang sama banyak. Maksimal banyak rak yang dapat dipergunakan adalah ….
               </p>
             </div>
             <MCQ qn={3} correct={3} options={["A. 7 rak","B. 9 rak","C. 14 rak","D. 21 rak"]}/>
@@ -402,27 +402,30 @@ const TKALatihan7Page = () => {
             <ComplexMCQ qn={5} items={[
               {text:"(1) Keliling halaman sebenarnya 50,625 m", benar:false},
               {text:"(2) Keliling garasi pada denah 15 cm", benar:true},
-              {text:"(3) Luas Ruang Tidur 1 sebenarnya 20,25 m²", benar:false},
-              {text:"(4) Luas Ruang Tidur 2 pada denah 6,25 cm²", benar:true},
+              {text:"(3) Luas Ruang Tidur 1 sebenarnya 20,25 m²", benar:true},
+              {text:"(4) Luas Ruang Tidur 2 pada denah 6,25 cm²", benar:false},
             ]}/>
             <PembahasanBtn n={5}/>
             {expandedPembahasan.has(5) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Pernyataan yang BENAR: (2) dan (4)</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Pernyataan yang BENAR: (2) dan (3)</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">Langkah Penyelesaian:</p>
+                  <p className="text-white/80 font-bold mb-1">Pernyataan (1): Keliling halaman sebenarnya</p>
+                  <p className="text-white/70 ml-3 mb-1">Lebar halaman = (4,5 + 3 + 2,75 + 2,75) − (3,25 + 1,5 + 3,75) = 4,5 cm.</p>
+                  <p className="text-white/70 ml-3 mb-1">Panjang halaman = (3 + 3 + 2) − 3 = 5 cm.</p>
+                  <div className="ml-3 my-1"><BlockMath math="K_{\text{denah}} = 2(4{,}5 + 5) = 19 \text{ cm};\quad K_{\text{sebenarnya}} = 19 \times 1{,}5 = 28{,}5 \text{ m}"/></div>
+                  <p className="text-white/70 ml-3 mb-2">Pernyataan (1) SALAH.</p>
                   <p className="text-white/80 font-bold mb-1">Pernyataan (2): Keliling garasi pada denah</p>
-                  <p className="text-white/70 ml-3 mb-1">Garasi: panjang = 4,5 cm, lebar = 3,00 cm</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Keliling} = 2(4{,}5 + 3{,}0) = 2 \times 7{,}5 = \boxed{15 \text{ cm}} \checkmark \text{ BENAR}"/></div>
-                  <p className="text-white/80 font-bold mb-1">Pernyataan (4): Luas Ruang Tidur 2 pada denah</p>
-                  <p className="text-white/70 ml-3 mb-1">RT II: 2,5 cm × 2,5 cm = 6,25 cm² ✓ BENAR</p>
-                  <p className="text-white/80 font-bold mb-1">Pernyataan (1) dan (3): SALAH</p>
-                  <p className="text-white/70 ml-3">Keliling halaman dan luas RT I memerlukan perhitungan yang berbeda dari yang disebutkan.</p>
+                  <div className="ml-3 my-1"><BlockMath math="K = 2(4{,}5 + 3) = \boxed{15 \text{ cm}} \quad \text{BENAR}"/></div>
+                  <p className="text-white/80 font-bold mb-1">Pernyataan (3): Luas Ruang Tidur I sebenarnya</p>
+                  <p className="text-white/70 ml-3 mb-2">Pada denah ukurannya 3 cm × 3 cm, sehingga ukuran sebenarnya 4,5 m × 4,5 m = 20,25 m². BENAR.</p>
+                  <p className="text-white/80 font-bold mb-1">Pernyataan (4): Luas Ruang Tidur II pada denah</p>
+                  <p className="text-white/70 ml-3 mb-1">2,75 × 3 = 8,25 cm², bukan 6,25 cm². SALAH.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Skala:</p>
-                  <p className="text-white/70">Panjang asli = Panjang gambar × faktor skala. Untuk skala 1:150, kalikan ukuran di denah dengan 150 untuk mendapat ukuran sebenarnya.</p>
-                  <p className="text-white/70 mt-1"><InlineMath math="\text{Luas asli} = \text{Luas gambar} \times 150^2"/>. Luas pada denah langsung dibaca dari gambar.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Tips Skala:</p>
+                  <p className="text-white/70">Skala 1 : 150 berarti 1 cm pada denah = 1,5 m sebenarnya.</p>
                 </div>
               </div>
             )}
@@ -530,7 +533,7 @@ const TKALatihan7Page = () => {
                   <p className="text-white/70 ml-3">A=(0,0), F=(0, 14√2), E=(4√2, 14√2) [dari EF horizontal]</p>
                   <p className="text-white/70 ml-3">B=(9√2, 0), C=(9√2, 6√2) [dari BC vertikal], G=(4√2, 0)</p>
                   <p className="text-white/70 ml-3 mb-2">D=(4√2, 6√2) [langsung atas G, setinggi C]</p>
-                  <p className="text-white/80 font-bold">(1) DC = CB_x - D_x = 9√2 - 4√2 = 5√2 ✓ BENAR</p>
+                  <p className="text-white/80 font-bold">(1) DC = AB − EF = 9√2 − 4√2 = 5√2 ✓ BENAR</p>
                   <p className="text-white/80 font-bold">(2) ED = tinggi E – tinggi D = 14√2 – 6√2 = 8√2 ≠ 6√2 → SALAH</p>
                   <p className="text-white/80 font-bold">(3) Luas BCDG = DC × BC = 5√2 × 6√2 = 5×6×2 = 60 cm² ✓ BENAR</p>
                 </div>
@@ -635,12 +638,12 @@ const TKALatihan7Page = () => {
               {text:"(1) Harga dua butir telur adalah Rp4.000", benar:true},
               {text:"(2) Harga sebuah Brokoli adalah Rp10.000", benar:false},
               {text:"(3) Harga total yang harus dibayar Ibu Rp44.000", benar:true},
-              {text:"(4) Harga total yang dibayar Mirna adalah Rp16.000", benar:false},
+              {text:"(4) Harga total yang dibayar Mirna adalah Rp16.000", benar:true},
             ]}/>
             <PembahasanBtn n={11}/>
             {expandedPembahasan.has(11) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Pernyataan BENAR: (1) dan (3)</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Pernyataan BENAR: (1), (3), dan (4)</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Selesaikan SPLDV (misal b = brokoli, t = telur):</p>
                   <div className="ml-3 my-1"><BlockMath math="\begin{cases} 2b + 5t = 34.000 \quad ...(1) \\ b + 3t = 18.000 \quad ...(2) \end{cases}"/></div>
@@ -651,8 +654,8 @@ const TKALatihan7Page = () => {
                   <p className="text-white/80 mb-1">Substitusi ke (2): b + 6.000 = 18.000 → b = 12.000</p>
                   <p className="text-white/70 ml-3 mt-2">• (1) 2 butir telur = 2 × 2.000 = <strong className="text-green-300">Rp4.000 ✓ BENAR</strong></p>
                   <p className="text-white/70 ml-3">• (2) Harga brokoli = 12.000 ≠ 10.000 → SALAH</p>
-                  <p className="text-white/70 ml-3">• (3) Ibu beli 3b + 2t = 36.000 + 4.000 = <strong className="text-green-300">Rp40.000</strong>... atau 3b+4t = 36.000+8.000 = <strong className="text-green-300">Rp44.000 ✓ BENAR</strong></p>
-                  <p className="text-white/70 ml-3">• (4) Mirna beli 1b + 2t = 12.000 + 4.000 = 16.000... nilai ini bergantung detail gambar asli</p>
+                  <p className="text-white/70 ml-3">• (3) Ibu membeli 3 brokoli dan 4 telur = 36.000 + 8.000 = <strong className="text-green-300">Rp44.000 ✓ BENAR</strong></p>
+                  <p className="text-white/70 ml-3">• (4) Mirna membeli 1 brokoli dan 2 telur = 12.000 + 4.000 = <strong className="text-green-300">Rp16.000 ✓ BENAR</strong></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Metode Eliminasi SPLDV:</p>
@@ -687,15 +690,15 @@ const TKALatihan7Page = () => {
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
                   <p className="text-white/80 mb-1">Persegi panjang luar: lebar = (5x+6) cm, tinggi = 4x cm</p>
-                  <p className="text-white/80 mb-1">Persegi panjang dalam (diarsir): offset 2 cm dari kiri dan 3 cm dari bawah</p>
-                  <p className="text-white/80 mb-1">Dimensi yang diarsir: lebar = (5x+6-3) = (5x+3), tinggi = (4x-2)</p>
+                  <p className="text-white/80 mb-1">Persegi panjang dalam (diarsir): berjarak 2 cm dari sisi atas dan 3 cm dari sisi kanan</p>
+                  <p className="text-white/80 mb-1">Dimensi yang diarsir: panjang = 5x + 6 − 3 = 5x + 3, lebar = 4x − 2</p>
                   <div className="ml-3 my-1"><BlockMath math="L_{\text{arsir}} = (5x+3)(4x-2)"/></div>
                   <div className="ml-3 my-1"><BlockMath math="= 20x^2 - 10x + 12x - 6 = \boxed{20x^2 + 2x - 6}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Perkalian Aljabar (FOIL):</p>
                   <p className="text-white/70"><InlineMath math="(a+b)(c+d) = ac + ad + bc + bd"/></p>
-                  <p className="text-white/70 mt-1">💡 <strong>Trik:</strong> Perhatikan dimensi yang dikurangi offset (2 cm dari kiri = kurangi lebar 3 cm = kurangi lebar, 2 cm dari atas = kurangi tinggi).</p>
+                  <p className="text-white/70 mt-1">💡 <strong>Trik:</strong> Jarak 3 cm di kanan mengurangi panjang, jarak 2 cm di atas mengurangi lebar.</p>
                 </div>
               </div>
             )}
@@ -762,7 +765,7 @@ const TKALatihan7Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 47</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Amati pola (pola ke-n berukuran n×n):</p>
+                  <p className="text-white/80 mb-1">Amati banyak persegi hitam dan putih pada pola awal:</p>
                   <div className="overflow-x-auto">
                     <table className="text-xs font-body border-collapse mb-2">
                       <thead>
@@ -774,15 +777,15 @@ const TKALatihan7Page = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {[[2,1,1,0],[3,5,4,1],[4,8,8,0],[5,13,12,1]].map(([n,b,w,s])=>(
+                        {[[1,1,3,2],[2,4,5,1],[3,9,7,2],[4,16,9,7],[5,25,11,14]].map(([n,b,w,s])=>(
                           <tr key={n}><td className="border border-white/10 px-2 py-1 text-white/70 text-center">{n}</td><td className="border border-white/10 px-2 py-1 text-blue-300 text-center">{b}</td><td className="border border-white/10 px-2 py-1 text-cyan-200 text-center">{w}</td><td className="border border-white/10 px-2 py-1 text-yellow-300 text-center font-bold">{s}</td></tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
-                  <p className="text-white/80 mb-1">Berdasarkan rumus khusus pola ini, selisih pada pola ke-n:</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Selisih pola ke-}n = (n-1)^2 - 2 \quad (n \geq 3)"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Pola ke-8}: (8-1)^2 - 2 = 49 - 2 = \boxed{47}"/></div>
+                  <p className="text-white/80 mb-1">Hitam pola ke-n = n², sedangkan putih pola ke-n = 2n + 1.</p>
+                  <div className="ml-3 my-1"><BlockMath math="\text{Pola ke-8}: \text{hitam}=8^2=64,\quad \text{putih}=2(8)+1=17"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="\text{Selisih}=|64-17|=\boxed{47}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Tips Pola Hitam-Putih:</p>
@@ -883,12 +886,11 @@ const TKALatihan7Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 400 meter</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Dari gambar, lintasan A→B→C→D membentuk segitiga siku-siku dengan AD sebagai hipotenusa.</p>
-                  <p className="text-white/80 mb-1">Komponen horizontal (dari A ke D): AB + CD = 200 + 120 = 320... atau menggunakan Pythagoras:</p>
-                  <p className="text-white/70 ml-3 mb-1">AB = 200m (horizontal), BC = 240m (vertikal/miring), CD = 120m (diagonal)</p>
-                  <p className="text-white/80 mb-1">Jarak langsung AD (Teorema Pythagoras):</p>
-                  <div className="ml-3 my-1"><BlockMath math="AD = \sqrt{AB^2 + BD^2}"/></div>
-                  <p className="text-white/70 ml-3 mb-1">Dengan komponen tegak lurus BD = √(BC² – komponen horizontal²), AD = <strong className="text-green-300">400 meter</strong></p>
+                  <p className="text-white/80 mb-1">Sudut di B dan C siku-siku, sehingga AB sejajar CD dan BC tegak lurus keduanya.</p>
+                  <p className="text-white/80 mb-1">Jarak mendatar A ke D = AB + CD = 200 + 120 = 320 m.</p>
+                  <p className="text-white/80 mb-1">Jarak tegak = BC = 240 m.</p>
+                  <p className="text-white/80 mb-1">Dengan Teorema Pythagoras:</p>
+                  <div className="ml-3 my-1"><BlockMath math="AD = \sqrt{320^2 + 240^2} = \sqrt{160{,}000} = \boxed{400 \text{ m}}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Teorema Pythagoras:</p>
@@ -906,9 +908,9 @@ const TKALatihan7Page = () => {
               <div>
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-2">Perhatikan gambar</p>
                 <div className="flex justify-center mb-2">
-                  <img src="/tka2-q18-segitiga.png" alt="Segitiga ABC kongruen dengan segitiga PQR" className="rounded-lg bg-white p-1 w-full max-w-[320px]" />
+                  <img src="/tka2-q18-segitiga.png" alt="Segitiga ABC kongruen dengan segitiga PRQ" className="rounded-lg bg-white p-1 w-full max-w-[320px]" />
                 </div>
-                <p className="font-body text-white/80 text-xs mb-2">Diketahui △ABC kongruen dengan △PQR. Tentukan benar atau salah untuk setiap pernyataan berikut!</p>
+                <p className="font-body text-white/80 text-xs mb-2">Diketahui △ABC kongruen dengan △PRQ. Tentukan benar atau salah untuk setiap pernyataan berikut!</p>
               </div>
             </div>
             <TFTable rows={[
@@ -922,16 +924,16 @@ const TKALatihan7Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A BENAR, B SALAH, C BENAR</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">△ABC ≅ △PQR berarti: A↔P, B↔Q, C↔R</p>
-                  <p className="text-white/70 ml-3 mb-2">• Sisi-sisi bersesuaian: AB = PQ, BC = QR, AC = PR</p>
-                  <p className="text-white/70 ml-3">• Sudut bersesuaian: ∠A = ∠P = 54,5°, ∠B = ∠Q, ∠C = ∠R</p>
-                  <p className="text-white/80 font-bold mt-2">A. PQ = AB = 6,1 cm ✓ BENAR</p>
-                  <p className="text-white/80 font-bold">B. BC bersesuaian dengan QR = 5 cm → BC = 5 cm ≠ 4,2 cm (4,2 = PR) → SALAH</p>
-                  <p className="text-white/80 font-bold">C. ∠QPR = ∠BAC = ∠P = 54,5° ✓ BENAR</p>
+                  <p className="text-white/80 mb-1">△ABC ≅ △PRQ berarti pasangan titik A↔P, B↔R, dan C↔Q.</p>
+                  <p className="text-white/70 ml-3 mb-2">• Sisi bersesuaian: AB = PR = 4,2 cm, BC = RQ = 5 cm, dan AC = PQ = 6,1 cm.</p>
+                  <p className="text-white/70 ml-3">• Sudut A = sudut P = 54,5°.</p>
+                  <p className="text-white/80 font-bold mt-2">A. PQ = AC = 6,1 cm ✓ BENAR</p>
+                  <p className="text-white/80 font-bold">B. BC = RQ = 5 cm, bukan 4,2 cm → SALAH</p>
+                  <p className="text-white/80 font-bold">C. ∠QPR = ∠A = 54,5° ✓ BENAR</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Kongruensi Segitiga:</p>
-                  <p className="text-white/70">△ABC ≅ △PQR → urutan huruf menunjukkan pasangan: A-P, B-Q, C-R. Sisi AB bersesuaian dengan PQ, BC dengan QR, AC dengan PR. Sudut A bersesuaian dengan P, dst.</p>
+                  <p className="text-white/70">△ABC ≅ △PRQ → urutan huruf menunjukkan pasangan: A-P, B-R, C-Q. Sisi AB bersesuaian dengan PR, BC dengan RQ, AC dengan PQ. Sudut A bersesuaian dengan P.</p>
                 </div>
               </div>
             )}
@@ -1076,8 +1078,7 @@ const TKALatihan7Page = () => {
                   <p className="text-white/80 mb-1">Jajargenjang BCDE: BC = DE = 18 cm (sisi), CD = BE = 13 cm (sisi)</p>
                   <p className="text-white/80 mb-1">Belah ketupat ABEF: semua sisi = BE = 13 cm (karena BE adalah sisi bersama)</p>
                   <p className="text-white/80 mb-1">Keliling luar bangun ABCDEF (sisi BE berimpit, tidak dihitung):</p>
-                  <div className="ml-3 my-1"><BlockMath math="K = AB + BF^* + FA + ..."/></div>
-                  <p className="text-white/80 mb-1">Sisi luar: 4 sisi belah ketupat = 4×13 = 52 cm, ditambah 2 sisi panjang jajargenjang BC+DE = 2×18 = 36 cm</p>
+                  <p className="text-white/80 mb-1">Sisi luar: AB, EF, FA, dan CD (masing-masing 13 cm) serta BC dan DE (masing-masing 18 cm).</p>
                   <div className="ml-3 my-1"><BlockMath math="K = 4 \times 13 + 2 \times 18 = 52 + 36 = \boxed{88 \text{ cm}}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
@@ -1115,11 +1116,10 @@ const TKALatihan7Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 273,0 cm²</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Persegi OABC: sisi = 14 cm. Setengah lingkaran: jari-jari = 7 cm (= sisi/2)</p>
-                  <p className="text-white/80 mb-1">Daerah diarsir = Luas persegi + Luas setengah lingkaran</p>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\square} = 14^2 = 196 \text{ cm}^2"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\frac{1}{2}\circ} = \frac{1}{2}\pi r^2 = \frac{1}{2} \times \frac{22}{7} \times 7^2 = \frac{1}{2} \times \frac{22}{7} \times 49 = 77 \text{ cm}^2"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\text{arsir}} = 196 + 77 = \boxed{273 \text{ cm}^2}"/></div>
+                  <p className="text-white/80 mb-1">Luas persegi = 14² = 196 cm².</p>
+                  <p className="text-white/80 mb-1">Kurangi seperempat lingkaran di sudut B (r = 7) = 38,5 cm².</p>
+                  <p className="text-white/80 mb-1">Tambahkan tiga perempat lingkaran di O yang berada di luar persegi (r = 7) = 115,5 cm².</p>
+                  <div className="ml-3 my-1"><BlockMath math="L_{\text{arsir}} = 196 - 38{,}5 + 115{,}5 = \boxed{273 \text{ cm}^2}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Luas Gabungan Bangun Datar:</p>
@@ -1151,7 +1151,7 @@ const TKALatihan7Page = () => {
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
                   <p className="text-white/80 mb-1"><strong>(A)</strong>: Terdiri dari 6 persegi dalam susunan berbentuk L ganda. Meski ada 6 persegi, susunan ini BUKAN jaring-jaring kubus yang valid → <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/80 mb-1"><strong>(B)</strong>: Terdiri dari 2 segi enam (atas dan bawah) + sisi-sisi persegi panjang = jaring-jaring prisma segi enam → <span className="text-green-300">BENAR</span></p>
+                  <p className="text-white/80 mb-1"><strong>(B)</strong>: 2 segi lima (alas dan tutup) + 5 persegi panjang = jaring-jaring prisma segi lima → <span className="text-green-300">BENAR</span></p>
                   <p className="text-white/80 mb-1"><strong>(C)</strong>: Terdiri dari 1 persegi (alas) + 4 segitiga (sisi-sisi tegak) = jaring-jaring limas segi empat → <span className="text-green-300">BENAR</span></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
@@ -1331,23 +1331,23 @@ const TKALatihan7Page = () => {
             <div className="flex gap-3 mb-3">
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">29</span>
               <p className="font-body text-white/90 text-sm leading-relaxed">
-                Diketahui rata-rata 15 data yang telah diurutkan dari data terkecil hingga terbesar adalah 18. Rata-rata 10 data pertama adalah 15 dan rata-rata 3 data selanjutnya (data ke-11, ke-12, ke-13) adalah 25. Jika data ke-15 nilainya sama dengan dua kali data ke-14, maka nilai data ke-15 adalah ….
+                Diketahui rata-rata 15 data yang telah diurutkan dari data terkecil hingga terbesar adalah 21. Rata-rata 10 data pertama adalah 15 dan rata-rata 3 data selanjutnya (data ke-11, ke-12, ke-13) adalah 25. Jika data ke-15 nilainya sama dengan dua kali data ke-14, maka nilai data ke-15 adalah ….
               </p>
             </div>
-            <MCQ qn={29} correct={1} options={["A. 25","B. 30","C. 45","D. 60"]}/>
+            <MCQ qn={29} correct={3} options={["A. 25","B. 30","C. 45","D. 60"]}/>
             <PembahasanBtn n={29}/>
             {expandedPembahasan.has(29) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 30</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D. 60</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Total 15 data = 15 × 18 = 270</p>
+                  <p className="text-white/80 mb-1">Total 15 data = 15 × 21 = 315</p>
                   <p className="text-white/80 mb-1">Total 10 data pertama = 10 × 15 = 150</p>
                   <p className="text-white/80 mb-1">Total data ke-11, 12, 13 = 3 × 25 = 75</p>
-                  <p className="text-white/80 mb-1">Total data ke-14 + ke-15 = 270 – 150 – 75 = 45</p>
-                  <p className="text-white/80 mb-1">Misalkan data ke-14 = x, data ke-15 = 2x:</p>
-                  <div className="ml-3 my-1"><BlockMath math="x + 2x = 45 \Rightarrow 3x = 45 \Rightarrow x = 15"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Data ke-15} = 2x = 2 \times 15 = \boxed{30}"/></div>
+                  <p className="text-white/80 mb-1">Data ke-14 + data ke-15 = 315 − 150 − 75 = 90</p>
+                  <p className="text-white/80 mb-1">Misalkan data ke-14 = x dan data ke-15 = 2x:</p>
+                  <div className="ml-3 my-1"><BlockMath math="x + 2x = 90 \Rightarrow 3x = 90 \Rightarrow x = 30"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="\text{Data ke-15} = 2x = 2 \times 30 = \boxed{60}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Strategi Soal Rata-rata:</p>
@@ -1389,7 +1389,7 @@ const TKALatihan7Page = () => {
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Peluang Dua Dadu:</p>
-                  <p className="text-white/70"><InlineMath math="P(A) = \frac{n(A)}{n(S)"/>. Ruang sampel 2 dadu = 36. Untuk jumlah tertentu k, hitung semua pasang (a,b) dengan a+b=k.</p>
+                  <p className="text-white/70"><InlineMath math="P(A) = \frac{n(A)}{n(S)}"/>. Ruang sampel 2 dadu = 36. Untuk jumlah tertentu k, hitung semua pasang (a,b) dengan a+b=k.</p>
                   <p className="text-white/70 mt-1">💡 Jumlah yang paling banyak kemungkinannya = 7 (ada 6 cara), seimbang di tengah distribusi 2-12.</p>
                 </div>
               </div>

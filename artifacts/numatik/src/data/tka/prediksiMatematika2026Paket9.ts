@@ -26,7 +26,7 @@ export const tkaPrediksiMatematika2026Paket9: TkaPredictionQuestion[] = [
     kind: "single",
     number: 2,
     prompt:
-      "Perhatikan gambar lemari es berikut. Saat listrik padam dari pukul 10.10 sampai 13.30 WIB, suhu setiap lemari es naik 4 °C setiap 20 menit. Jika suhu normal ruangan 25 °C, lemari es yang mencapai suhu normal selama pemadaman adalah ....",
+      "Perhatikan gambar lemari es berikut. Saat listrik padam dari pukul 10.10 sampai 13.30 WIB, suhu setiap lemari es naik 4 °C setiap 20 menit. Jika suhu normal ruangan 25 °C, lemari es yang suhunya tepat 25 °C pada saat listrik menyala kembali adalah ....",
     images: [image("q02")],
     options: [
       "Lemari es merek A",
@@ -84,12 +84,12 @@ export const tkaPrediksiMatematika2026Paket9: TkaPredictionQuestion[] = [
     kind: "single",
     number: 6,
     prompt:
-      "Pengurus OSIS mengumpulkan sembako seperti pada gambar untuk dibagi ke dalam paket-paket dengan berat yang sama. Banyak paket terbanyak yang dapat dibuat adalah ....",
+      "Pengurus OSIS mengumpulkan sembako seperti pada gambar untuk dibagikan dalam bentuk paket. Setiap paket berisi beras, gula pasir, minyak goreng, dan telur, dengan berat tiap jenis sama pada setiap paket. Banyak paket terbanyak yang dapat dibuat adalah ....",
     images: [image("q06")],
     options: ["10 paket", "14 paket", "15 paket", "21 paket"],
-    answer: 2,
+    answer: 1,
     explanation:
-      "Berat tiap paket terbesar adalah FPB dari 84, 56, 42, dan 28, yaitu 14 kg. Jumlah paket = 84/14 + 56/14 + 42/14 + 28/14 = 15 paket.",
+      "Banyak paket terbanyak = FPB(84, 56, 42, 28) = 14 paket. Setiap paket berisi 6 kg beras, 4 kg gula pasir, 3 kg minyak goreng, dan 2 kg telur.",
   },
   {
     kind: "single",
@@ -326,7 +326,7 @@ export const tkaPrediksiMatematika2026Paket9: TkaPredictionQuestion[] = [
     ],
     answer: 2,
     explanation:
-      "Kemasan tersebut merupakan limas segiempat, sehingga jaring-jaringnya terdiri atas satu alas persegi dan empat sisi tegak berbentuk segitiga. Gambar C memenuhi susunan itu.",
+      "Kemasan berbentuk limas segiempat, jaring-jaringnya terdiri atas satu persegi dan empat segitiga. Hanya gambar C yang lengkap; D kekurangan satu sisi tegak.",
   },
   {
     kind: "single",
