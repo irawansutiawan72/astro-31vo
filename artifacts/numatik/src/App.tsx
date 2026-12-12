@@ -276,6 +276,21 @@ const SmaStatistikaUkuranPenyebaranDataPage = lazy(() => import("./pages/ruang-u
 const SmaStatistikaBivariatDiagramPencarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaStatistikaBivariatDiagramPencarPage"));
 const SmaBivariatPolaHubunganPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatPolaHubunganPage"));
 const SmaBivariatRegresiLinearPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatRegresiLinearPage"));
+const SmaBivariatPrediksiRegresiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatPrediksiRegresiPage"));
+const SmaBivariatKorelasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatKorelasiPage"));
+const SmaBivariatInterpretasiKritisPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatInterpretasiKritisPage"));
+const SmaBivariatTabelDuaArahPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatTabelDuaArahPage"));
+const SmaBivariatProyekMiniPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBivariatProyekMiniPage"));
+const SmaBilanganKompleksDasarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBilanganKompleksDasarPage"));
+const SmaBilanganKompleksOperasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBilanganKompleksOperasiPage"));
+const SmaBilanganKompleksKonjugatPembagianPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBilanganKompleksKonjugatPembagianPage"));
+const SmaPersamaanKuadratAkarKompleksPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPersamaanKuadratAkarKompleksPage"));
+const SmaBidangKompleksArgandPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBidangKompleksArgandPage"));
+const SmaKompleksModulusArgumenPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKompleksModulusArgumenPage"));
+const SmaKompleksBentukPolarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKompleksBentukPolarPage"));
+const SmaKompleksDeMoivrePage = lazy(() => import("./pages/ruang-untuk-guru/SmaKompleksDeMoivrePage"));
+const SmaKompleksAkarEulerPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKompleksAkarEulerPage"));
+const SmaKompleksPolinomialAkarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKompleksPolinomialAkarPage"));
 const SmaPeluangAturanPerkalianPenjumlahanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangAturanPerkalianPenjumlahanPage"));
 const SmaPeluangPermutasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangPermutasiPage"));
 const SmaPeluangKombinasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPeluangKombinasiPage"));
@@ -1616,6 +1631,26 @@ const AppInner = () => {
               element={<SmaBivariatRegresiLinearPage />}
             />
             <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/memprediksi-data-dengan-garis-regresi"
+              element={<SmaBivariatPrediksiRegresiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/analisis-korelasi"
+              element={<SmaBivariatKorelasiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/menafsirkan-data-secara-kritis"
+              element={<SmaBivariatInterpretasiKritisPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/asosiasi-data-kategorikal-tabel-dua-arah"
+              element={<SmaBivariatTabelDuaArahPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/proyek-mini-data-sekitar-kita"
+              element={<SmaBivariatProyekMiniPage />}
+            />
+            <Route
               path="/ruang-untuk-guru/sma/buku-animasi/peluang/aturan-perkalian-dan-penjumlahan"
               element={<SmaPeluangAturanPerkalianPenjumlahanPage />}
             />
@@ -1774,6 +1809,46 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/penerapan-fungsi-kuadrat"
               element={<SmaPenerapanFungsiKuadratPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/konsep-dan-bentuk-bilangan-kompleks"
+              element={<SmaBilanganKompleksDasarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/operasi-aljabar-bilangan-kompleks"
+              element={<SmaBilanganKompleksOperasiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/konjugat-dan-pembagian"
+              element={<SmaBilanganKompleksKonjugatPembagianPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/persamaan-kuadrat-berakar-kompleks"
+              element={<SmaPersamaanKuadratAkarKompleksPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/bidang-kompleks-diagram-argand"
+              element={<SmaBidangKompleksArgandPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/konjugat-modulus-dan-argumen"
+              element={<SmaKompleksModulusArgumenPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/bentuk-polar-bilangan-kompleks"
+              element={<SmaKompleksBentukPolarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/teorema-de-moivre"
+              element={<SmaKompleksDeMoivrePage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/akar-n-bentuk-eksponen-euler"
+              element={<SmaKompleksAkarEulerPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/polinomial-akar-kompleks-identitas-polinomial"
+              element={<SmaKompleksPolinomialAkarPage />}
             />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
             <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />
