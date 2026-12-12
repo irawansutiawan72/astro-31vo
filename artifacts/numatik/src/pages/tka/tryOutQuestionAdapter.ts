@@ -5,6 +5,7 @@ const optionLabel = (index: number) => `${String.fromCharCode(65 + index)}. `;
 
 export const toTryOutQuestions = (
   questions: readonly TkaPredictionQuestion[],
+  explanations: Readonly<Record<number, { concept: string; trick: string; steps: string[] }>> = {},
 ): TryOutQuestion[] =>
   questions.map((question) => {
     const shared = {
@@ -13,6 +14,9 @@ export const toTryOutQuestions = (
       images: question.images,
       optionImages: question.optionImages,
       table: question.table,
+      passage: question.passage,
+      explanation: question.explanation,
+      discussion: explanations[question.number],
     };
 
     if (question.kind === "single") {

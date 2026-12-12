@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
@@ -9,7 +9,6 @@ import {
   Clock3,
   Flag,
   Menu,
-  RotateCcw,
   Send,
   X,
 } from "lucide-react";
@@ -18,6 +17,8 @@ import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { SecureExamBadge } from "@/components/tka/SecureExamGuard";
 import { useLocalExamGuard } from "@/components/tka/useLocalExamGuard";
+import TryOutResultScreen from "@/components/tka/TryOutResultScreen";
+import TryOutReview from "@/components/tka/TryOutReview";
 
 type SingleQuestion = {
   kind?: "single";
@@ -42,6 +43,9 @@ export type TryOutQuestion = {
   images?: string[];
   optionImages?: string[];
   table?: { headers: string[]; rows: string[][] };
+  passage?: { instruction: string; title: string; image?: string; text: string };
+  explanation?: string;
+  discussion?: { concept: string; trick: string; steps: string[] };
 } & (SingleQuestion | MultipleQuestion | TrueFalseQuestion);
 
 export type TryOutContext = {
@@ -313,7 +317,7 @@ const QUESTIONS: TryOutQuestion[] = [
 ];
 
 const TOTAL_SECONDS = 75 * 60;
-type TryOutStage = "notice" | "biodata" | "countdown" | "exam" | "submitted";
+type TryOutStage = "notice" | "biodata" | "countdown" | "exam" | "submitted" | "review";
 type FinishedReason = "manual" | "time-up" | "security-violation";
 
 const formatTime = (seconds: number) => {
@@ -349,11 +353,12 @@ const ExamBrowserTryOutBasePage = ({
 
   const question = questions[current];
   const questionImages = question.images ?? (question.image ? [question.image] : []);
-  const answeredCount = Object.keys(answers).length;
-  const score = useMemo(
-    () => questions.reduce((total, item) => total + (answers[item.number] === item.correct ? 1 : 0), 0),
-    [answers, questions],
-  );
+  const isAnswered = (item: TryOutQuestion) => {
+    const answer = answers[item.number];
+    if (answer === undefined) return false;
+    return item.kind === "single" || answer !== 0;
+  };
+  const answeredCount = questions.filter(isAnswered).length;
   const isUrgent = remaining <= 5 * 60;
 
   const getContextForQuestion = (number: number) =>
@@ -490,6 +495,33 @@ const ExamBrowserTryOutBasePage = ({
     security.resetSecurity();
   };
 
+  if (stage === "submitted" || stage === "review") {
+    if (stage === "review") {
+      return (
+        <TryOutReview
+          questions={questions}
+          contexts={contexts}
+          answers={answers}
+          onBack={() => setStage("submitted")}
+        />
+      );
+    }
+
+    return (
+      <TryOutResultScreen
+        fullName={fullName}
+        school={school}
+        questions={questions}
+        answers={answers}
+        violations={security.violations}
+        finishedReason={finishedReason}
+        onReview={() => setStage("review")}
+        onRestart={restartExam}
+        onMenu={() => navigate("/tka")}
+      />
+    );
+  }
+
   if (stage === "notice" || stage === "biodata" || stage === "countdown") {
     return (
       <div className="tka-exam-page relative min-h-screen gradient-space overflow-x-hidden">
@@ -590,7 +622,6 @@ const ExamBrowserTryOutBasePage = ({
     );
   }
 
-  const submitted = stage === "submitted";
   const context = getContextForQuestion(question.number);
 
   return (
@@ -636,39 +667,6 @@ const ExamBrowserTryOutBasePage = ({
           <div className="mb-4 rounded-xl border border-amber-300/35 bg-amber-500/10 px-4 py-2.5 text-xs font-medium text-amber-100">
             {security.fullscreenWarning}
           </div>
-        )}
-
-        {submitted && (
-          <section className="mb-4 rounded-2xl border border-emerald-400/35 bg-emerald-950/45 p-4 shadow-lg shadow-emerald-950/20 sm:p-5">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-300" />
-                <div>
-                  <h2 className="font-display text-base font-bold text-emerald-100">
-                    Try out selesai dikumpulkan
-                  </h2>
-                  <p className="mt-1 text-xs text-emerald-100/65">
-                    {fullName} · {school}
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
-                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Skor</span><strong className="text-white">{score}/{questions.length} · {Math.round((score / questions.length) * 100)}/100</strong></div>
-                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Benar</span><strong className="text-emerald-200">{score}</strong></div>
-                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Salah</span><strong className="text-rose-200">{answeredCount - score}</strong></div>
-                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Kosong</span><strong className="text-white">{questions.length - answeredCount}</strong></div>
-                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Pelanggaran</span><strong className="text-white">{security.violations}</strong></div>
-                    <div className="rounded-lg bg-white/5 p-2"><span className="block text-white/45">Alasan dikumpulkan</span><strong className="text-white">{finishedReason === "manual" ? "Dikumpulkan peserta" : finishedReason === "time-up" ? "Waktu habis" : "3 kali pelanggaran"}</strong></div>
-                  </div>
-                  {finishedReason === "security-violation" && (
-                    <p className="mt-3 text-xs font-semibold text-rose-200">Ujian dikumpulkan otomatis karena 3 kali pelanggaran.</p>
-                  )}
-                  {finishedReason === "time-up" && <p className="mt-3 text-xs text-amber-200">Waktu habis, jawaban dikumpulkan otomatis.</p>}
-                </div>
-              </div>
-              <button onClick={restartExam} className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-300/30 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/20">
-                <RotateCcw className="h-3.5 w-3.5" /> Ulangi try out
-              </button>
-            </div>
-          </section>
         )}
 
         {!isLandscape && showQuestionPanel && (
@@ -820,14 +818,13 @@ const ExamBrowserTryOutBasePage = ({
                       <button
                         key={index}
                         type="button"
-                        disabled={submitted}
                         aria-pressed={selected}
                         onClick={() => chooseAnswer(index)}
                         className={`flex min-h-14 items-center rounded-xl border px-4 py-3 text-left text-sm transition-all ${
                           selected
                             ? "border-cyan-300/70 bg-cyan-400/20 text-cyan-100 shadow-lg shadow-cyan-950/20"
                             : "border-white/10 bg-white/[0.04] text-white/75 hover:border-cyan-300/40 hover:bg-cyan-400/10"
-                        } ${submitted ? "cursor-default" : "cursor-pointer"}`}
+                        } cursor-pointer`}
                       >
                         <span className={`mr-3 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[10px] font-bold ${selected ? "border-cyan-200 bg-cyan-300 text-slate-950" : "border-white/20 text-white/45"}`}>
                           {selected && <CheckCircle2 className="h-4 w-4" />}
@@ -858,14 +855,13 @@ const ExamBrowserTryOutBasePage = ({
                               <button
                                 key={choice.label}
                                 type="button"
-                                disabled={submitted}
                                 aria-pressed={selected}
                                 onClick={() => chooseTruthValue(index, choice.value === 2)}
                                 className={`min-w-20 rounded-lg border px-3 py-2 text-xs font-bold transition ${
                                   selected
                                     ? "border-cyan-300/70 bg-cyan-400/20 text-cyan-100"
                                     : "border-white/10 bg-slate-950/50 text-white/55 hover:border-cyan-300/40 hover:text-cyan-100"
-                                } ${submitted ? "cursor-default" : "cursor-pointer"}`}
+                                } cursor-pointer`}
                               >
                                 {choice.label}
                               </button>
@@ -887,13 +883,12 @@ const ExamBrowserTryOutBasePage = ({
                       <button
                         key={index}
                         type="button"
-                        disabled={submitted}
                         onClick={() => chooseAnswer(index)}
                         className={`flex min-h-14 items-center rounded-xl border px-4 py-3 text-left text-sm transition-all ${
                           selected
                             ? "border-cyan-300/70 bg-cyan-400/20 text-cyan-100 shadow-lg shadow-cyan-950/20"
                             : "border-white/10 bg-white/[0.04] text-white/75 hover:border-cyan-300/40 hover:bg-cyan-400/10"
-                        } ${submitted ? "cursor-default" : "cursor-pointer"}`}
+                        } cursor-pointer`}
                       >
                         <span className={`mr-3 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${selected ? "border-cyan-200 bg-cyan-300 text-slate-950" : "border-white/20 text-white/45"}`}>
                           {String.fromCharCode(65 + index)}
@@ -935,7 +930,7 @@ const ExamBrowserTryOutBasePage = ({
               </button>
             </div>
 
-            {!submitted && current === questions.length - 1 && (
+            {current === questions.length - 1 && (
               <button
                 onClick={() => setShowSubmitDialog(true)}
                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-100 transition hover:bg-amber-500/20 disabled:cursor-wait disabled:opacity-70"

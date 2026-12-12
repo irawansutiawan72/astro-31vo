@@ -2,16 +2,25 @@ import ExamBrowserTryOutBasePage, {
   type TryOutQuestion,
 } from "../exam-browser/ExamBrowserTryOutBasePage";
 import { tryOut1Questions } from "@/data/tka/tryOut1Questions";
+import {
+  tryOut1Explanations,
+  tryOut1Supplements,
+} from "@/data/tka/tryOut1Explanations";
 
 const optionLabel = (index: number) => `${String.fromCharCode(65 + index)}. `;
 
 const QUESTIONS: TryOutQuestion[] = tryOut1Questions.map((question) => {
+  const supplement = tryOut1Supplements[question.number];
   const shared = {
     number: question.number,
-    prompt: question.prompt,
+    prompt: supplement
+      ? `${question.prompt} ${supplement.note}`
+      : question.prompt,
     images: question.images,
     optionImages: question.optionImages,
-    table: question.table,
+    table: supplement?.table ?? question.table,
+    explanation: question.explanation,
+    discussion: tryOut1Explanations[question.number],
   };
 
   if (question.kind === "single") {
