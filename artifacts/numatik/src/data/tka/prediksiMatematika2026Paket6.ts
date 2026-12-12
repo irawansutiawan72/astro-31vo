@@ -336,7 +336,7 @@ export const tkaPrediksiMatematika2026Paket6: TkaPredictionQuestion[] = [
     kind: "multiple",
     number: 26,
     prompt:
-      "Diagram menunjukkan cara 120 siswa SMP Nusantara berjalan kaki ke sekolah. Pilih semua jawaban yang benar.",
+      "Diagram menunjukkan cara siswa SMP Nusantara berangkat ke sekolah. Diketahui 120 siswa berjalan kaki. Pilih semua jawaban yang benar.",
     options: [
       "Jumlah seluruh siswa 400 orang.",
       "Siswa yang diantar motor 80 orang.",

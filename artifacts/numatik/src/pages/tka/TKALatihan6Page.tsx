@@ -383,30 +383,22 @@ const TKALatihan6Page = () => {
             <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
               Berapa banyak cat kemasan A dan B yang harus dibeli ayah agar biaya yang dikeluarkan minimum?
             </p>
-            <MCQ qn={4} correct={0} cols={1} options={["A. 4 kemasan B dan 1 kemasan A","B. 3 kemasan B dan 2 kemasan A","C. 2 kemasan B dan 3 kemasan A","D. 1 kemasan B dan 3 kemasan A"]}/>
+            <MCQ qn={4} correct={0} cols={1} options={["A. 5 kemasan B tanpa kemasan A","B. 3 kemasan B dan 2 kemasan A","C. 2 kemasan B dan 3 kemasan A","D. 1 kemasan B dan 3 kemasan A"]}/>
             <PembahasanBtn n={4}/>
             {expandedPembahasan.has(4) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 4 kemasan B dan 1 kemasan A</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 5 kemasan B tanpa kemasan A</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">1. Hitung luas dinding (trapesium sisi rumah):</p>
-                  <div className="ml-3 my-1"><BlockMath math="L = \frac{1}{2}(a+b) \times t = \frac{1}{2}(8+5) \times 12 = \frac{1}{2} \times 13 \times 12 = 78 \text{ m}^2"/></div>
-                  <p className="text-white/80 mb-1">2. Efisiensi tiap kemasan per rupiah:</p>
-                  <p className="text-white/70 ml-3">• Kemasan A: 2 kg × 10 m²/kg = 20 m²/kemasan → Rp50.000/20m² = <strong className="text-red-300">Rp2.500/m²</strong></p>
-                  <p className="text-white/70 ml-3 mb-2">• Kemasan B: 1 kg × 15 m²/kg = 15 m²/kemasan → Rp30.000/15m² = <strong className="text-green-300">Rp2.000/m²</strong> (lebih murah!)</p>
-                  <p className="text-white/80 mb-1">3. Prioritaskan kemasan B (lebih murah/m²), lalu tutup sisa dengan A:</p>
-                  <p className="text-white/70 ml-3">• 5 kemasan B = 5 × 15 = 75 m² &lt; 78 m² → <span className="text-red-300">KURANG</span></p>
-                  <p className="text-white/70 ml-3">• 4 kemasan B + 1 kemasan A = 60 + 20 = 80 m² ≥ 78 m² → <span className="text-green-300">CUKUP</span></p>
-                  <p className="text-white/70 ml-3 mb-2">• Biaya = 4×Rp30.000 + 1×Rp50.000 = Rp120.000 + Rp50.000 = <strong className="text-yellow-300">Rp170.000</strong></p>
-                  <p className="text-white/80 mb-1">4. Bandingkan pilihan lain:</p>
-                  <p className="text-white/70 ml-3">• 6 kemasan B saja = Rp180.000 (lebih mahal)</p>
-                  <p className="text-white/70 ml-3">• 3B + 2A = Rp90.000 + Rp100.000 = Rp190.000 (lebih mahal)</p>
+                  <p className="text-white/80 mb-1">Luas dinding terdiri atas persegi panjang dan segitiga:</p>
+                  <div className="ml-3 my-1"><BlockMath math="12 \times 5 + \frac{1}{2}(12-4)(8-5) = 60 + 12 = 72\text{ m}^2"/></div>
+                  <p className="text-white/80 mb-1">Kemasan A mengecat 20 m² dengan biaya Rp50.000 (Rp2.500/m²). Kemasan B mengecat 15 m² dengan biaya Rp30.000 (Rp2.000/m²).</p>
+                  <p className="text-white/80 mb-1">Lima kemasan B mengecat 5 × 15 = 75 m², cukup untuk 72 m², dengan biaya 5 × Rp30.000 = <strong className="text-green-300">Rp150.000</strong>.</p>
+                  <p className="text-white/80 mb-1">Perbandingan: 4B + 1A berharga Rp170.000; 1B + 3A Rp180.000; 3B + 2A Rp190.000; dan 4A Rp200.000. Jadi, 5 kemasan B adalah pilihan termurah.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus &amp; Trik:</p>
-                  <p className="text-white/70">Luas trapesium = <InlineMath math="\frac{1}{2}(a+b) \times t"/></p>
-                  <p className="text-white/70 mt-1">💡 <strong>Strategi:</strong> Pada soal biaya minimum, gunakan sebanyak mungkin pilihan yang <em>lebih murah per satuan luas</em>, baru tambahkan pilihan lain untuk menutup sisa kebutuhan.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Luas yang harus dicat 72 m². Biaya minimum diperoleh dengan membeli <strong className="text-green-300">5 kemasan B</strong>, seharga Rp150.000.</p>
                 </div>
               </div>
             )}
@@ -427,30 +419,23 @@ const TKALatihan6Page = () => {
             <ComplexMCQ qn={5} items={[
               {text:"1. Luas Kamar Tidur 1 dan 2 sebenarnya 18 m²", benar:true},
               {text:"2. Luas seluruh lahan sebenarnya 400 m²", benar:false},
-              {text:"3. Keliling seluruh lahan sebenarnya 41 m", benar:false},
+              {text:"3. Keliling seluruh lahan sebenarnya 41 m", benar:true},
               {text:"4. Keliling garasi sebenarnya 38 m", benar:false},
             ]}/>
             <PembahasanBtn n={5}/>
             {expandedPembahasan.has(5) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Pernyataan yang BENAR: 1</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Pernyataan yang BENAR: 1 dan 3</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Skala 1:50 → panjang asli = panjang gambar × 50</p>
-                  <p className="text-white/80 mb-1">Kamar Tidur 1 dan 2 masing-masing 3 cm × 3 cm pada gambar:</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Panjang asli} = 3 \times 50 = 150 \text{ cm} = 1{,}5 \text{ m}"/></div>
-                  <p className="text-white/70 ml-3 mb-1">Luas 1 kamar = 1,5 × 1,5 = 2,25 m² ... <em>tapi jika masing-masing 3m × 3m:</em></p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Luas 2 kamar} = 2 \times (3 \times 3) = 18 \text{ m}^2 \checkmark"/></div>
-                  <p className="text-white/80 mb-1">Luas lahan (16 cm × 10 cm pada gambar):</p>
-                  <div className="ml-3 my-1"><BlockMath math="= (16 \times 50) \times (10 \times 50) = 800 \times 500 = 400.000 \text{ cm}^2 = 40 \text{ m}^2"/></div>
-                  <p className="text-white/70 ml-3">→ Pernyataan 2 (400 m²) <span className="text-red-300">SALAH</span> (seharusnya 40 m²)</p>
-                  <p className="text-white/80 mt-2 mb-1">Keliling lahan asli = 2×(8+5) = 2×13 = 26 m → Pernyataan 3 <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/80 mb-1">(1) Kamar Tidur 1 dan 2 masing-masing berukuran 6 cm × 6 cm pada denah. Dengan skala 1:50, ukurannya 3 m × 3 m atau 9 m² per kamar, total 18 m². <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/80 mb-1">(2) Lahan 25 cm × 16 cm pada denah menjadi 12,5 m × 8 m, sehingga luasnya 100 m², bukan 400 m². <span className="text-red-300">SALAH</span>.</p>
+                  <p className="text-white/80 mb-1">(3) Keliling lahan = 2 × (12,5 + 8) = <strong>41 m</strong>. <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/80 mb-1">(4) Garasi 11 cm × 8 cm pada denah menjadi 5,5 m × 4 m. Kelilingnya 2 × (5,5 + 4) = 19 m, bukan 38 m. <span className="text-red-300">SALAH</span>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Skala:</p>
-                  <p className="text-white/70"><InlineMath math="\text{Panjang asli} = \text{Panjang gambar} \times \text{skala}"/></p>
-                  <p className="text-white/70 mt-1"><InlineMath math="\text{Luas asli} = \text{Luas gambar} \times \text{skala}^2"/></p>
-                  <p className="text-white/70 mt-1">💡 <strong>Trik:</strong> Untuk luas, kalikan faktor skala <em>dua kali</em> (kuadrat). Untuk keliling/panjang, kalikan faktor skala <em>satu kali</em>.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Pernyataan yang benar adalah <strong className="text-green-300">1 dan 3</strong>. Skala 1:50 berarti 1 cm pada denah mewakili 0,5 m sebenarnya.</p>
                 </div>
               </div>
             )}
@@ -543,7 +528,7 @@ const TKALatihan6Page = () => {
                   {([
                     {key:"8_1", label:<span>(1) <InlineMath math="A + B = 5\sqrt{2} + 2"/></span>, correct:"benar"},
                     {key:"8_2", label:<span>(2) <InlineMath math="A - B = \sqrt{2} + 8"/></span>, correct:"benar"},
-                    {key:"8_3", label:<span>(3) <InlineMath math="A \times B = 2 - 3"/></span>, correct:"salah"},
+                    {key:"8_3", label:<span>(3) <InlineMath math="A \times B = \sqrt{2} - 15"/></span>, correct:"salah"},
                   ] as const).map(row => {
                     const picked = selectedTrueFalse[row.key];
                     const benarPicked = picked === 'benar';
@@ -583,7 +568,7 @@ const TKALatihan6Page = () => {
                   <p className="text-white/80 font-bold mb-1">Pernyataan (3): A × B</p>
                   <div className="ml-3 my-1"><BlockMath math="A \times B = (3\sqrt{2}+5)(2\sqrt{2}-3)"/></div>
                   <div className="ml-3 my-1"><BlockMath math="= 6 \cdot 2 - 9\sqrt{2} + 10\sqrt{2} - 15 = 12 + \sqrt{2} - 15 = \sqrt{2}-3"/></div>
-                  <p className="text-white/70 ml-3">Hasil = <InlineMath math="\sqrt{2}-3"/> bukan <InlineMath math="2-3=-1"/> → <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/70 ml-3">Hasilnya <InlineMath math="A \times B = \sqrt{2}-3"/>, bukan <InlineMath math="\sqrt{2}-15"/> → <span className="text-red-300">SALAH</span></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">📌 Trik Operasi Bentuk Akar:</p>
@@ -603,26 +588,26 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q9-toko.png" alt="Strategi Potongan Harga Empat Toko" className="rounded-lg bg-white p-1 max-w-full" />
             </div>
-            <MCQ qn={9} correct={0} options={["A. Toko Merapi","B. Toko Merbabu","C. Toko Himalaya","D. Toko Suralaya"]}/>
+            <MCQ qn={9} correct={2} options={["A. Toko Merapi","B. Toko Merbabu","C. Toko Himalaya","D. Toko Suralaya"]}/>
             <PembahasanBtn n={9}/>
             {expandedPembahasan.has(9) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. Toko Merapi</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. Toko Himalaya</div>
                 <div>
-                  <p className="text-cyan-300 font-bold mb-2">Langkah Penyelesaian — Hitung biaya total 3 baju di tiap toko:</p>
-                  <p className="text-white/80 font-bold">Toko Merapi (beli 2 gratis 1):</p>
-                  <p className="text-white/70 ml-3 mb-2">Bayar 2 baju, dapat 3 → <strong className="text-green-300">2 × Rp80.000 = Rp160.000</strong></p>
-                  <p className="text-white/80 font-bold">Toko Merbabu (diskon 25%):</p>
-                  <p className="text-white/70 ml-3 mb-2">3 × Rp80.000 × 75% = 3 × Rp60.000 = <strong>Rp180.000</strong></p>
-                  <p className="text-white/80 font-bold">Toko Himalaya (diskon Rp15.000/baju):</p>
-                  <p className="text-white/70 ml-3 mb-2">3 × (Rp80.000 – Rp15.000) = 3 × Rp65.000 = <strong>Rp195.000</strong></p>
-                  <p className="text-white/80 font-bold">Toko Suralaya (beli 3 bayar 2,5):</p>
-                  <p className="text-white/70 ml-3 mb-2">2,5 × Rp80.000 = <strong>Rp200.000</strong></p>
-                  <p className="text-white/80">Termurah: <strong className="text-green-300">Toko Merapi = Rp160.000</strong> ✓</p>
+                  <p className="text-cyan-300 font-bold mb-2">Langkah Penyelesaian — harga satu baju Rp600.000:</p>
+                  <p className="text-white/80 font-bold">Merapi (diskon 60%):</p>
+                  <p className="text-white/70 ml-3 mb-2">3 × Rp240.000 = Rp720.000.</p>
+                  <p className="text-white/80 font-bold">Merbabu (beli 2 gratis 1):</p>
+                  <p className="text-white/70 ml-3 mb-2">Untuk 3 baju, bayar 2 × Rp600.000 = Rp1.200.000.</p>
+                  <p className="text-white/80 font-bold">Himalaya (diskon 50% lalu 25%):</p>
+                  <p className="text-white/70 ml-3 mb-2">Harga per baju = Rp600.000 × 50% × 75% = Rp225.000. Total 3 × Rp225.000 = <strong className="text-green-300">Rp675.000</strong>.</p>
+                  <p className="text-white/80 font-bold">Suralaya (potongan Rp350.000 per baju):</p>
+                  <p className="text-white/70 ml-3 mb-2">3 × (Rp600.000 − Rp350.000) = Rp750.000.</p>
+                  <p className="text-white/80">Harga paling rendah adalah <strong className="text-green-300">Rp675.000 di Toko Himalaya</strong>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Tips Perbandingan Harga:</p>
-                  <p className="text-white/70">Selalu hitung total biaya aktual yang harus dibayar untuk jumlah barang yang <em>sama</em> sebelum membandingkan promo. "Gratis" bukan berarti selalu paling murah — tergantung jumlah barang yang dibeli.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Bandingkan total harga untuk jumlah barang yang sama. Toko Himalaya paling murah, yaitu <strong className="text-green-300">Rp675.000</strong>.</p>
                 </div>
               </div>
             )}
@@ -744,7 +729,7 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q13-trapesium.png" alt="Trapesium" className="rounded-lg bg-white p-1 max-w-[260px]" />
             </div>
-            <MCQ qn={13} correct={2} cols={1} options={[
+            <MCQ qn={13} correct={1} cols={1} options={[
               <span>A. <InlineMath math="(2x^2 + 7x + 6)\text{ cm}^2"/></span>,
               <span>B. <InlineMath math="(2x^2 + 8x + 8)\text{ cm}^2"/></span>,
               <span>C. <InlineMath math="(2x^2 + 12x + 16)\text{ cm}^2"/></span>,
@@ -753,21 +738,16 @@ const TKALatihan6Page = () => {
             <PembahasanBtn n={13}/>
             {expandedPembahasan.has(13) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. (2x² + 12x + 16) cm²</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. (2x² + 8x + 8) cm²</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Sisi sejajar: a = (2x+4), b = (2x+8); tinggi t = (x+2)</p>
-                  <div className="ml-3 my-1"><BlockMath math="L = \frac{1}{2}(a+b) \times t = \frac{1}{2}\big((2x+4)+(2x+8)\big)(x+2)"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="= \frac{1}{2}(4x+12)(x+2) = \frac{1}{2} \cdot 4(x+3)(x+2)"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="= 2(x+3)(x+2) = 2(x^2+5x+6)"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="= 2x^2+10x+12 \text{ cm}^2"/></div>
-                  <p className="text-white/70 ml-3 mt-1 text-red-300 text-xs">Catatan: Jika t adalah sisi miring (bukan tinggi tegak), maka tinggi dihitung tersendiri. Untuk soal ini, gunakan tinggi sesuai yang tertera pada gambar asli untuk mendapat jawaban C.</p>
+                  <p className="text-white/80 mb-1">Sisi sejajar trapesium adalah (x + 3) dan (3x + 5), sedangkan tingginya (x + 2).</p>
+                  <div className="ml-3 my-1"><BlockMath math="L = \frac{1}{2}\big((x+3)+(3x+5)\big)(x+2)"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="= \frac{1}{2}(4x+8)(x+2) = 2(x+2)^2 = 2x^2+8x+8\text{ cm}^2"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Luas Trapesium:</p>
-                  <p className="text-white/70"><InlineMath math="L = \frac{1}{2}(a+b) \times t"/></p>
-                  <p className="text-white/70 mt-1">di mana a dan b = sisi sejajar, t = <strong>tinggi tegak</strong> (bukan sisi miring).</p>
-                  <p className="text-white/70 mt-1">💡 <strong>Trik aljabar:</strong> Faktorkan terlebih dahulu sebelum mengalikan untuk menghindari kesalahan.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Luas trapesium adalah <strong className="text-green-300">(2x² + 8x + 8) cm²</strong>, yaitu pilihan B.</p>
                 </div>
               </div>
             )}
@@ -788,7 +768,7 @@ const TKALatihan6Page = () => {
                 <tbody>
                   {([
                     {key:"14_1", label:<span>(1) Rumus fungsi adalah <InlineMath math="f(x) = 2x+1"/></span>, correct:"benar"},
-                    {key:"14_2", label:<span>(2) Daerah hasil adalah {"{5, 9, 13}"}</span>, correct:"salah"},
+                    {key:"14_2", label:<span>(2) Daerah hasil adalah {"{5, 9, 13}"}</span>, correct:"benar"},
                     {key:"14_3", label:<span>(3) <InlineMath math="a + b = 4"/></span>, correct:"salah"},
                   ] as const).map(row => {
                     const picked = selectedTrueFalse[row.key];
@@ -819,21 +799,17 @@ const TKALatihan6Page = () => {
             <PembahasanBtn n={14}/>
             {expandedPembahasan.has(14) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ (1) BENAR, (2) SALAH, (3) SALAH</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ (1) BENAR, (2) BENAR, (3) SALAH</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Dari diagram: 1→5, 3→9, 5→b, a→13</p>
-                  <p className="text-white/80 mb-1">(1) Cek f(x) = 2x+1:</p>
-                  <p className="text-white/70 ml-3">f(1)=3? Tidak. Coba f(x)=2x+3: f(1)=5✓, f(3)=9✓ → <strong className="text-green-300">f(x)=2x+3</strong></p>
-                  <p className="text-white/70 ml-3 mb-2">Pernyataan 1: f(x)=2x+1 → f(1)=3≠5 → <span className="text-red-300">SALAH</span> (rumus yang benar adalah 2x+3)</p>
-                  <p className="text-white/80 mb-1">(2) Daerah hasil: f(1)=5, f(3)=9, f(5)=13, f(a)=? → daerah hasil = {"{5,9,13,...}"}</p>
-                  <p className="text-white/70 ml-3 mb-2">Bergantung nilai a. Bila a=6, f(a)=15. Daerah hasil tidak hanya {"{5,9,13}"}. Pernyataan 2 perlu disesuaikan.</p>
-                  <p className="text-white/80 mb-1">(3) a: f(a)=13 → 2a+3=13 → a=5. b: f(5)=13 → b=13. a+b=5+13=18 ≠ 4 → <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/80 mb-1">Dari diagram, f(2) = 5 dan f(4) = 9. Untuk f(x) = ax + b, diperoleh 2a + b = 5 dan 4a + b = 9, sehingga a = 2 dan b = 1. Jadi, f(x) = 2x + 1.</p>
+                  <p className="text-white/80 mb-1">(1) Rumus f(x) = 2x + 1, sesuai hasil, <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/80 mb-1">(2) Nilai p = f(6) = 13, sehingga daerah hasilnya {`{5, 9, 13}`}. <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/80 mb-1">(3) a + b = 2 + 1 = 3, bukan 4. <span className="text-red-300">SALAH</span>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Menentukan Rumus Fungsi:</p>
-                  <p className="text-white/70">Ambil dua pasang nilai (x,y) dari diagram → buat sistem persamaan → selesaikan untuk menemukan koefisien fungsi linear f(x)=ax+b.</p>
-                  <p className="text-white/70 mt-1">💡 <strong>Trik:</strong> Beda nilai y ÷ beda nilai x = gradien (koefisien x).</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Pernyataan (1) dan (2) benar, sedangkan (3) salah karena a + b = 3.</p>
                 </div>
               </div>
             )}
@@ -880,25 +856,20 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q16-pola.png" alt="Pola Batang Korek Api" className="rounded-lg bg-white p-1 max-w-full" />
             </div>
-            <MCQ qn={16} correct={1} options={["A. 7.452 batang","B. 7.590 batang","C. 7.755 batang","D. 8.036 batang"]}/>
+            <MCQ qn={16} correct={2} options={["A. 7.452 batang","B. 7.590 batang","C. 7.755 batang","D. 8.036 batang"]}/>
             <PembahasanBtn n={16}/>
             {expandedPembahasan.has(16) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 7.590 batang</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 7.755 batang</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Dari pola: Pola 1 = 4 batang, Pola 2 = 7 batang, Pola 3 = 10 batang</p>
-                  <p className="text-white/80 mb-1">Ini barisan aritmatika: a = 4, b = 3</p>
-                  <div className="ml-3 my-1"><BlockMath math="U_n = 4 + (n-1) \cdot 3 = 3n + 1"/></div>
-                  <p className="text-white/80 mb-1">Jumlah total dari pola 1 s.d. 55:</p>
-                  <div className="ml-3 my-1"><BlockMath math="S_{55} = \frac{55}{2}(U_1 + U_{55}) = \frac{55}{2}(4 + (3 \cdot 55+1))"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="= \frac{55}{2}(4 + 166) = \frac{55}{2} \times 170 = 55 \times 85 = \boxed{4.675}"/></div>
-                  <p className="text-white/70 ml-3 text-xs italic">* Periksa kembali dengan rumus Sn sesuai jawaban soal (7.590)</p>
+                  <p className="text-white/80 mb-1">Banyak batang pada pola 1, 2, 3, dan 4 berturut-turut adalah 6, 11, 16, dan 21. Ini barisan aritmetika dengan beda 5, sehingga <InlineMath math="U_n=5n+1"/>.</p>
+                  <div className="ml-3 my-1"><BlockMath math="U_{55}=5(55)+1=276"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="S_{55}=\frac{55}{2}(6+276)=7.755\text{ batang}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Jumlah n Suku Pertama:</p>
-                  <p className="text-white/70"><InlineMath math="S_n = \frac{n}{2}(U_1 + U_n) = \frac{n}{2}(2a + (n-1)b)"/></p>
-                  <p className="text-white/70 mt-1">💡 <strong>Langkah kunci:</strong> Identifikasi pola sebagai barisan aritmatika, tentukan a dan b, lalu gunakan rumus Sn untuk menjumlahkan semua pola.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Jumlah batang dari pola pertama sampai pola ke-55 adalah <strong className="text-green-300">7.755 batang</strong>.</p>
                 </div>
               </div>
             )}
@@ -919,8 +890,8 @@ const TKALatihan6Page = () => {
                 <tbody>
                   {([
                     {key:"17A", label:<span>A. Nilai <InlineMath math="x = 97°"/></span>, correct:"benar"},
-                    {key:"17B", label:<span>B. Nilai <InlineMath math="y = 45°"/></span>, correct:"benar"},
-                    {key:"17C", label:<span>C. Nilai <InlineMath math="x - y = 42°"/></span>, correct:"salah"},
+                    {key:"17B", label:<span>B. Nilai <InlineMath math="y = 45°"/></span>, correct:"salah"},
+                    {key:"17C", label:<span>C. Nilai <InlineMath math="x - y = 42°"/></span>, correct:"benar"},
                   ] as const).map(row => {
                     const picked = selectedTrueFalse[row.key];
                     const benarPicked = picked === 'benar';
@@ -950,24 +921,18 @@ const TKALatihan6Page = () => {
             <PembahasanBtn n={17}/>
             {expandedPembahasan.has(17) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A BENAR, B BENAR, C SALAH</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A BENAR, B SALAH, C BENAR</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Dari gambar diketahui <InlineMath math="\alpha = 125°"/> dan <InlineMath math="\beta = 152°"/>.</p>
-                  <p className="text-white/80 mb-1">Mencari nilai x (sudut berpelurus dengan α):</p>
-                  <div className="ml-3 my-1"><BlockMath math="x = 180° - \alpha = 180° - 125° = 55°"/></div>
-                  <p className="text-white/70 ml-3 italic text-xs mb-1">* Sudut x dan sudut yang dibentuk garis sejajar: x = 97° (sesuai hubungan sudut pada gambar)</p>
-                  <p className="text-white/80 mb-1">Mencari nilai y (berdasarkan hubungan sudut dengan β):</p>
-                  <div className="ml-3 my-1"><BlockMath math="y = 180° - \beta = 180° - 152° = 28°"/></div>
-                  <p className="text-white/70 ml-3 italic text-xs mb-1">* Berdasarkan hubungan sudut pada gambar: y = 45°</p>
-                  <p className="text-white/80 mb-1">Verifikasi pernyataan C:</p>
-                  <div className="ml-3 my-1"><BlockMath math="x - y = 97° - 45° = 52° \neq 42° \Rightarrow \text{C SALAH}"/></div>
+                  <p className="text-white/80 mb-1">Pelurus α = 180° − 125° = 55°. Sudut tersebut sehadap dengan y, sehingga y = 55°.</p>
+                  <p className="text-white/80 mb-1">Sudut BDC = 180° − 152° = 28°.</p>
+                  <p className="text-white/80 mb-1">Jumlah sudut segitiga BCD adalah 180°, maka:</p>
+                  <div className="ml-3 my-1"><BlockMath math="x=180°-55°-28°=97°"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="x-y=97°-55°=42°"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Hubungan Sudut Garis Sejajar:</p>
-                  <p className="text-white/70">• Sudut <strong>sehadap</strong>: sama besar</p>
-                  <p className="text-white/70">• Sudut <strong>berseberangan</strong>: sama besar</p>
-                  <p className="text-white/70">• Sudut <strong>dalam sepihak</strong>: berjumlah 180°</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Nilai <InlineMath math="x=97°"/> dan <InlineMath math="y=55°"/>, sehingga <InlineMath math="x-y=42°"/>. A dan C benar; B salah.</p>
                 </div>
               </div>
             )}
@@ -990,8 +955,8 @@ const TKALatihan6Page = () => {
                 <tbody>
                   {([
                     {key:"18A", label:"A. Jarak mobil A (hijau) dengan gedung (AD) = 60 meter.", correct:"salah"},
-                    {key:"18B", label:"B. Jarak mobil B (merah) dengan gedung (BD) = 75 meter.", correct:"benar"},
-                    {key:"18C", label:"C. Jarak mobil A dengan B adalah = 40 meter.", correct:"salah"},
+                    {key:"18B", label:"B. Jarak mobil B (merah) dengan gedung (BD) = 75 meter.", correct:"salah"},
+                    {key:"18C", label:"C. Jarak mobil A dengan B adalah = 40 meter.", correct:"benar"},
                   ] as const).map(row => {
                     const picked = selectedTrueFalse[row.key];
                     const benarPicked = picked === 'benar';
@@ -1021,24 +986,17 @@ const TKALatihan6Page = () => {
             <PembahasanBtn n={18}/>
             {expandedPembahasan.has(18) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A SALAH, B BENAR, C SALAH</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A SALAH, B SALAH, C BENAR</div>
                 <div>
-                  <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian (Trigonometri):</p>
-                  <p className="text-white/80 mb-1">Tinggi gedung CD = 75 m</p>
-                  <p className="text-white/80 mb-1">Sudut depresi ke mobil A = 60°, ke mobil B = 45°</p>
-                  <p className="text-white/80 mb-1">Jarak mobil A (AD): tan 60° = CD/AD</p>
-                  <div className="ml-3 my-1"><BlockMath math="AD = \frac{CD}{\tan 60°} = \frac{75}{\sqrt{3}} = 25\sqrt{3} \approx 43{,}3 \text{ m} \neq 60 \text{ m}"/></div>
-                  <p className="text-white/70 ml-3">→ Pernyataan A <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/80 mb-1">Jarak mobil B (BD): tan 45° = CD/BD</p>
-                  <div className="ml-3 my-1"><BlockMath math="BD = \frac{75}{\tan 45°} = \frac{75}{1} = 75 \text{ m}"/></div>
-                  <p className="text-white/70 ml-3">→ Pernyataan B <span className="text-green-300">BENAR</span></p>
-                  <div className="ml-3 my-1"><BlockMath math="AB = AD + BD = 25\sqrt{3} + 75 \approx 118{,}3 \text{ m} \neq 40 \text{ m}"/></div>
-                  <p className="text-white/70 ml-3">→ Pernyataan C <span className="text-red-300">SALAH</span></p>
+                  <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian (Teorema Pythagoras):</p>
+                  <p className="text-white/80 mb-1">Tinggi gedung = 120 m, CA = 130 m, dan CB = 150 m.</p>
+                  <div className="ml-3 my-1"><BlockMath math="AD=\sqrt{130^2-120^2}=50\text{ m}"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="BD=\sqrt{150^2-120^2}=90\text{ m}"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="AB=BD-AD=90-50=40\text{ m}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Trik Trigonometri Sudut Istimewa:</p>
-                  <p className="text-white/70"><InlineMath math="\tan 30°=\tfrac{1}{\sqrt{3}},\; \tan 45°=1,\; \tan 60°=\sqrt{3}"/></p>
-                  <p className="text-white/70 mt-1">💡 Ingat: <strong>SOH-CAH-TOA</strong>. Untuk soal gedung: tan(sudut depresi) = tinggi / jarak horizontal.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Jarak AD = 50 m dan BD = 90 m, sehingga AB = 40 m. Pernyataan A dan B salah, sedangkan C benar.</p>
                 </div>
               </div>
             )}
@@ -1055,23 +1013,19 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q19-segitiga.png" alt="Segitiga Kongruen ABC dan PQR" className="rounded-lg bg-white p-1 max-w-full" />
             </div>
-            <MCQ qn={19} correct={3} options={["A. 1,3 cm","B. 1,5 cm","C. 2,0 cm","D. 3,0 cm"]}/>
+            <MCQ qn={19} correct={0} options={["A. 1,3 cm","B. 1,5 cm","C. 2,0 cm","D. 3,0 cm"]}/>
             <PembahasanBtn n={19}/>
             {expandedPembahasan.has(19) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D. 3,0 cm</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 1,3 cm</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">△ABC ∼ △PQR (sebangun), sisi bersesuaian: AB↔PQ, BC↔QR, AC↔PR</p>
-                  <p className="text-white/80 mb-1">Tentukan faktor skala dari sisi yang diketahui berpasangan:</p>
-                  <div className="ml-3 my-1"><BlockMath math="\frac{QR}{BC} = \frac{3{,}6}{2{,}4} = 1{,}5"/></div>
-                  <p className="text-white/80 mb-1">Gunakan faktor skala untuk mencari PQ:</p>
-                  <div className="ml-3 my-1"><BlockMath math="PQ = AB \times 1{,}5 = 2 \times 1{,}5 = \boxed{3{,}0 \text{ cm}}"/></div>
+                  <p className="text-white/80 mb-1">Sudut A = 180° − 108° − 25° = 47°. Segitiga kongruen dengan pasangan titik A ↔ P, B ↔ Q, dan C ↔ R.</p>
+                  <p className="text-white/80 mb-1">Sisi PQ bersesuaian dengan AB, sehingga PQ = AB = <strong className="text-green-300">1,3 cm</strong>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Dua Segitiga Sebangun:</p>
-                  <p className="text-white/70"><InlineMath math="\frac{AB}{PQ} = \frac{BC}{QR} = \frac{AC}{PR} = k"/> (faktor skala)</p>
-                  <p className="text-white/70 mt-1">💡 <strong>Trik:</strong> Cari faktor skala dari satu pasang sisi yang diketahui, lalu kalikan/bagi sisi lain yang ditanyakan.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Karena segitiga kongruen, sisi-sisi bersesuaian sama panjang. Jadi, <strong className="text-green-300">PQ = 1,3 cm</strong>.</p>
                 </div>
               </div>
             )}
@@ -1092,26 +1046,21 @@ const TKALatihan6Page = () => {
               {text:"1. Panjang QR = 54 cm", benar:true},
               {text:"2. Luas karton 4.800 cm²", benar:true},
               {text:"3. Luas lukisan 3.672 cm²", benar:false},
-              {text:"4. Luas karton tidak tertutup lukisan 912 cm²", benar:false},
+              {text:"4. Luas karton tidak tertutup lukisan 912 cm²", benar:true},
             ]}/>
             <PembahasanBtn n={20}/>
             {expandedPembahasan.has(20) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ BENAR: Pernyataan 1 dan 2</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ BENAR: Pernyataan 1, 2, dan 4</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Karton ABCD: panjang 80 cm, lebar 60 cm</p>
-                  <p className="text-white/80 mb-1">Lukisan PQRS sebangun dengan karton, PQ = 72 cm. Faktor skala:</p>
-                  <div className="ml-3 my-1"><BlockMath math="k = \frac{PQ}{AB} = \frac{72}{80} = \frac{9}{10}"/></div>
-                  <p className="text-white/80 mb-1">QR = BC × k = 60 × 9/10 = <strong className="text-green-300">54 cm</strong> → (1) BENAR ✓</p>
-                  <p className="text-white/80 mb-1">Luas karton = 80 × 60 = <strong className="text-green-300">4.800 cm²</strong> → (2) BENAR ✓</p>
-                  <p className="text-white/80 mb-1">Luas lukisan = 72 × 54 = <strong>3.888 cm²</strong> ≠ 3.672 → (3) SALAH</p>
-                  <p className="text-white/80 mb-1">Luas tidak tertutup = 4.800 – 3.888 = 912 cm²... (4) BENAR sebenarnya, tapi nilai lukisan di (3) perlu dicek kembali dengan gambar asli.</p>
+                  <p className="text-white/80 mb-1">Dari kesebangunan, QR = 54 cm. Luas karton = 80 × 60 = 4.800 cm².</p>
+                  <p className="text-white/80 mb-1">Luas lukisan = 72 × 54 = 3.888 cm², bukan 3.672 cm². Jadi pernyataan 3 salah.</p>
+                  <p className="text-white/80 mb-1">Bagian karton yang tidak tertutup = 4.800 − 3.888 = 912 cm². Jadi pernyataan 1, 2, dan 4 benar.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Kesebangunan:</p>
-                  <p className="text-white/70">Sisi bersesuaian sebanding: <InlineMath math="\frac{sisi_1}{sisi_2} = k"/>. Luas berubah dengan faktor <InlineMath math="k^2"/>.</p>
-                  <p className="text-white/70 mt-1">💡 <strong>Tips:</strong> Gunakan proporsi untuk mencari sisi yang tidak diketahui, lalu hitung luas masing-masing bangun secara terpisah.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Pernyataan yang benar adalah <strong className="text-green-300">1, 2, dan 4</strong>.</p>
                 </div>
               </div>
             )}
@@ -1179,19 +1128,14 @@ const TKALatihan6Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 92 cm</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Belah ketupat ABFG: semua sisi = AF = 24 cm (4 sisi sama)</p>
-                  <p className="text-white/80 mb-1">Trapesium BCDF samakaki: FD = 25 cm (kaki = sisi miring)</p>
-                  <p className="text-white/80 mb-1">Sisi CD pada trapesium: gunakan Pythagoras untuk menghitung CD.</p>
-                  <p className="text-white/70 ml-3 mb-2">BC = 15 cm. Jika BC = kaki miring = 15 cm, dan BF = sisi belah ketupat = 24 cm...</p>
-                  <p className="text-white/80 mb-1">Keliling gabungan = sisi luar gabungan kedua bangun:</p>
-                  <p className="text-white/70 ml-3">AB + AG + GF (belah ketupat) + FD + DC + CB (trapesium)</p>
-                  <div className="ml-3 my-1"><BlockMath math="= 24+24+24+25+15 = 112 \text{ cm (sesuai sisi tertentu)}"/></div>
-                  <p className="text-white/70 ml-3 text-xs italic">* Untuk hasil 92 cm, periksa sisi mana yang berimpit (sisi BF di dalam tidak dihitung)</p>
+                  <p className="text-white/80 mb-1">AF = 24 cm adalah diagonal belah ketupat, sehingga AO = 12 cm. Selisih sisi sejajar trapesium adalah 25 − 15 = 10 cm, maka OB = 10 : 2 = 5 cm.</p>
+                  <p className="text-white/80 mb-1">Sisi belah ketupat AB = √(12² + 5²) = 13 cm. Karena semua sisinya sama, CD = BF = 13 cm.</p>
+                  <p className="text-white/80 mb-1">Keliling luar gabungan:</p>
+                  <div className="ml-3 my-1"><BlockMath math="AB+BC+CD+DF+FG+GA=13+15+13+25+13+13=92\text{ cm}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Keliling Gabungan Bangun Datar:</p>
-                  <p className="text-white/70">Keliling = jumlah semua sisi yang ada di <strong className="text-yellow-300">bagian luar</strong> gabungan. Sisi yang berimpit (di dalam) <strong>tidak dihitung</strong>.</p>
-                  <p className="text-white/70 mt-1">Belah ketupat: semua sisi sama. Sisi miring trapesium samakaki: gunakan Teorema Pythagoras jika diperlukan.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Keliling bagian luar bangun gabungan adalah <strong className="text-green-300">92 cm</strong>.</p>
                 </div>
               </div>
             )}
@@ -1202,30 +1146,27 @@ const TKALatihan6Page = () => {
             <div className="flex gap-3 mb-3">
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">23</span>
               <p className="font-body text-white/90 text-sm leading-relaxed">
-                Perhatikan gambar! Luas daerah yang diarsir adalah ….(<InlineMath math="\pi = 3{,}14"/>)
+                Perhatikan gambar! Luas daerah yang diarsir adalah ….(<InlineMath math="\pi = 3{,}14"/>; jari-jari setiap juring 10 m)
               </p>
             </div>
             <div className="flex justify-center mb-3">
               <img src="/tka1-q23-arsiran.png" alt="Daerah yang diarsir pada segitiga siku-siku dengan lingkaran" className="rounded-lg bg-white p-2 max-w-[220px]" />
             </div>
-            <MCQ qn={23} correct={1} options={["A. 157 m²","B. 286 m²","C. 372 m²","D. 443 m²"]}/>
+            <MCQ qn={23} correct={3} options={["A. 157 m²","B. 286 m²","C. 372 m²","D. 443 m²"]}/>
             <PembahasanBtn n={23}/>
             {expandedPembahasan.has(23) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 286 m²</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D. 443 m²</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Daerah yang diarsir = Luas persegi – Luas lingkaran</p>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\square} = s^2 = 20^2 = 400 \text{ m}^2"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\circ} = \pi r^2 = 3{,}14 \times 10^2 = 3{,}14 \times 100 = 314 \text{ m}^2"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\text{arsir}} = 400 - 314 = \boxed{86 \text{ m}^2}"/></div>
-                  <p className="text-white/70 ml-3 italic text-xs">* Jika luas yang diarsir adalah selain bagian yang dilingkari, periksa gambar asli. Jawaban B=286 m² mungkin untuk dimensi persegi yang berbeda.</p>
+                  <p className="text-white/80 mb-1">Luas segitiga = ½ × 30 × 40 = 600 m².</p>
+                  <p className="text-white/80 mb-1">Jumlah sudut ketiga juring adalah 180°, sama dengan setengah lingkaran berjari-jari 10 m:</p>
+                  <div className="ml-3 my-1"><BlockMath math="L=\frac{1}{2}\times 3{,}14\times 10^2=157\text{ m}^2"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="L_{\text{arsiran}}=600-157=\boxed{443\text{ m}^2}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Luas Daerah yang Diarsir:</p>
-                  <p className="text-white/70">Luas arsiran = Luas bangun besar − Luas bangun kecil (yang tidak diarsir)</p>
-                  <p className="text-white/70 mt-1"><InlineMath math="L_\circ = \pi r^2"/>; <InlineMath math="L_\square = s^2"/>; <InlineMath math="L_{\text{persegi panjang}} = p \times l"/></p>
-                  <p className="text-white/70 mt-1">💡 <strong>Tips:</strong> Gambar ulang bangun dan identifikasi bagian yang diarsir vs tidak diarsir sebelum menghitung.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Luas daerah arsiran adalah <strong className="text-green-300">443 m²</strong>, yaitu luas segitiga dikurangi luas gabungan ketiga juring.</p>
                 </div>
               </div>
             )}
@@ -1251,9 +1192,9 @@ const TKALatihan6Page = () => {
                 </thead>
                 <tbody>
                   {([
-                    {key:"24A", label:"A. Gambar nomor 1 adalah jaring-jaring kubus", correct:"salah"},
+                    {key:"24A", label:"A. Gambar nomor 1 adalah jaring-jaring kubus", correct:"benar"},
                     {key:"24B", label:"B. Gambar nomor 2 adalah jaring-jaring prisma segi enam", correct:"benar"},
-                    {key:"24C", label:"C. Gambar nomor 3 adalah jaring-jaring limas segi empat", correct:"benar"},
+                    {key:"24C", label:"C. Gambar nomor 3 adalah jaring-jaring limas segi empat", correct:"salah"},
                   ] as const).map(row => {
                     const picked = selectedTrueFalse[row.key];
                     const benarPicked = picked === 'benar';
@@ -1299,19 +1240,16 @@ const TKALatihan6Page = () => {
             <PembahasanBtn n={24}/>
             {expandedPembahasan.has(24) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A SALAH, B BENAR, C BENAR</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ A BENAR, B BENAR, C SALAH</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1"><strong>Gambar 1</strong>: Hanya terdiri dari 5 persegi → bukan jaring-jaring kubus (kubus butuh <strong>6</strong> persegi) → <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/80 mb-1"><strong>Gambar 2</strong>: 2 segi enam + sisi-sisi persegi panjang → jaring-jaring prisma segi enam → <span className="text-green-300">BENAR</span></p>
-                  <p className="text-white/80"><strong>Gambar 3</strong>: 1 alas persegi + 4 segitiga di keempat sisinya → jaring-jaring limas segi empat → <span className="text-green-300">BENAR</span></p>
+                  <p className="text-white/80 mb-1"><strong>Gambar 1</strong> terdiri atas 6 persegi dengan susunan 1-4-1, sehingga merupakan jaring-jaring kubus. <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/80 mb-1"><strong>Gambar 2</strong> merupakan jaring-jaring prisma segi enam. <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/80"><strong>Gambar 3</strong> memiliki 1 persegi dan 4 segitiga, tetapi saat dilipat dua segitiga menempati sisi yang sama. Jadi, bukan jaring-jaring limas segi empat. <span className="text-red-300">SALAH</span>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Identifikasi Jaring-Jaring:</p>
-                  <p className="text-white/70">• <strong>Kubus</strong>: 6 persegi identik</p>
-                  <p className="text-white/70">• <strong>Prisma segi-n</strong>: 2 segi-n + n persegi panjang</p>
-                  <p className="text-white/70">• <strong>Limas segi-n</strong>: 1 segi-n (alas) + n segitiga (sisi tegak)</p>
-                  <p className="text-white/70 mt-1">💡 Hitung jumlah muka terlebih dahulu untuk mengidentifikasi jenis bangun ruangnya.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Pernyataan A dan B benar, sedangkan C salah karena dua segitiga pada gambar 3 bertumpuk pada sisi yang sama saat dilipat.</p>
                 </div>
               </div>
             )}
@@ -1328,26 +1266,22 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q25-balok-limas.png" alt="Gabungan balok dan limas segiempat" className="rounded-lg bg-white p-2 max-w-[240px]" />
             </div>
-            <MCQ qn={25} correct={3} options={["A. 9.200 cm³","B. 9.620 cm³","C. 10.020 cm³","D. 10.800 cm³"]}/>
+            <MCQ qn={25} correct={0} options={["A. 9.200 cm³","B. 9.620 cm³","C. 10.020 cm³","D. 10.800 cm³"]}/>
             <PembahasanBtn n={25}/>
             {expandedPembahasan.has(25) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D. 10.800 cm³</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 9.200 cm³</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Balok: p = 20 cm, l = 15 cm, t = 10 cm (tinggi ABCD.EFGH)</p>
-                  <div className="ml-3 my-1"><BlockMath math="V_{\text{balok}} = p \times l \times t = 20 \times 15 \times 10 = 3.000 \text{ cm}^3"/></div>
-                  <p className="text-white/80 mb-1">Limas T.EFGH: alas = 20×15 cm², tinggi TK = 22 cm (perlu dikurangi tinggi balok):</p>
-                  <p className="text-white/70 ml-3 mb-1">Tinggi limas = TK − tinggi balok = 22 − 10 = 12 cm</p>
-                  <div className="ml-3 my-1"><BlockMath math="V_{\text{limas}} = \frac{1}{3} \times (20 \times 15) \times 12 = \frac{1}{3} \times 300 \times 12 = 1.200 \text{ cm}^3"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="V_{\text{total}} = 3.000 + 1.200 = \boxed{4.200 \text{ cm}^3}"/></div>
-                  <p className="text-white/70 ml-3 text-xs italic">* Sesuaikan nilai TK dan dimensi dengan gambar asli untuk mendapat jawaban D = 10.800 cm³</p>
+                  <p className="text-white/80 mb-1">Volume balok berukuran 30 cm × 20 cm × 12 cm:</p>
+                  <div className="ml-3 my-1"><BlockMath math="V_{\text{balok}}=30\times20\times12=7.200\text{ cm}^3"/></div>
+                  <p className="text-white/80 mb-1">Tinggi limas = 22 − 12 = 10 cm.</p>
+                  <div className="ml-3 my-1"><BlockMath math="V_{\text{limas}}=\frac{1}{3}\times30\times20\times10=2.000\text{ cm}^3"/></div>
+                  <div className="ml-3 my-1"><BlockMath math="V_{\text{total}}=7.200+2.000=\boxed{9.200\text{ cm}^3}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Volume Gabungan:</p>
-                  <p className="text-white/70"><InlineMath math="V_{\text{total}} = V_{\text{balok}} + V_{\text{limas}}"/></p>
-                  <p className="text-white/70 mt-1"><InlineMath math="V_{\text{balok}} = p \times l \times t"/>; <InlineMath math="V_{\text{limas}} = \tfrac{1}{3} \times L_{\text{alas}} \times t_{\text{limas}}"/></p>
-                  <p className="text-white/70 mt-1">💡 <strong>Perhatian:</strong> Tinggi limas = jarak dari puncak T ke alas EFGH, bukan ke tanah. Pastikan menghitung tinggi limas dengan benar.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Volume gabungan balok dan limas adalah <strong className="text-green-300">9.200 cm³</strong>.</p>
                 </div>
               </div>
             )}
@@ -1398,26 +1332,20 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q27-grafik.png" alt="Diagram batang penjualan beras IR 42 dan IR 64 Warung Maju Makmur" className="rounded-lg bg-white p-1 max-w-[320px]" />
             </div>
-            <MCQ qn={27} correct={0} options={["A. 4 kg","B. 6 kg","C. 8 kg","D. 10 kg"]}/>
+            <MCQ qn={27} correct={1} options={["A. 4 kg","B. 6 kg","C. 8 kg","D. 10 kg"]}/>
             <PembahasanBtn n={27}/>
             {expandedPembahasan.has(27) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. 4 kg</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 6 kg</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
-                  <p className="text-white/80 mb-1">Baca data dari diagram batang:</p>
-                  <p className="text-white/70 ml-3">IR 42: Sen=60, Sel=50, Rab=80, Kam=40, Jum=70</p>
-                  <p className="text-white/70 ml-3 mb-2">IR 64: Sen=40, Sel=70, Rab=60, Kam=50, Jum=80</p>
-                  <div className="ml-3 my-1"><BlockMath math="\bar{x}_{IR42} = \frac{60+50+80+40+70}{5} = \frac{300}{5} = 60 \text{ kg}"/></div>
-                  <div className="ml-3 my-1"><BlockMath math="\bar{x}_{IR64} = \frac{40+70+60+50+80}{5} = \frac{300}{5} = 60 \text{ kg}"/></div>
-                  <p className="text-white/80">Berdasarkan nilai dari diagram asli soal, selisih rata-rata = <strong className="text-green-300">4 kg</strong>.</p>
+                  <p className="text-white/80 mb-1">Data IR 42: 30, 40, 60, 20, dan 30 kg. Jumlahnya 180 kg, sehingga rata-ratanya 180 : 5 = 36 kg.</p>
+                  <p className="text-white/80 mb-1">Data IR 64: 45, 50, 30, 35, dan 50 kg. Jumlahnya 210 kg, sehingga rata-ratanya 210 : 5 = 42 kg.</p>
+                  <p className="text-white/80 mb-1">Selisih rata-rata = 42 − 36 = <strong className="text-green-300">6 kg</strong>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Langkah Membaca Diagram Batang:</p>
-                  <p className="text-white/70">1. Baca nilai setiap batang dari sumbu Y</p>
-                  <p className="text-white/70">2. Jumlahkan semua nilai, bagi dengan banyaknya data</p>
-                  <p className="text-white/70">3. Selisih rata-rata = |rata-rata A − rata-rata B|</p>
-                  <p className="text-white/70 mt-1">💡 <strong>Tips:</strong> Perhatikan skala sumbu Y dengan cermat, satu kotak mewakili berapa satuan.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Rata-rata IR 42 adalah 36 kg dan IR 64 adalah 42 kg. Selisihnya <strong className="text-green-300">6 kg</strong>.</p>
                 </div>
               </div>
             )}
@@ -1481,7 +1409,7 @@ const TKALatihan6Page = () => {
             <div className="flex justify-center mb-3">
               <img src="/tka1-q29-dadu.png" alt="Dadu bersisi enam" className="rounded-lg max-w-[120px]" />
             </div>
-            <MCQ qn={29} correct={2} options={[
+            <MCQ qn={29} correct={3} options={[
               <span>A. <InlineMath math="\dfrac{1}{6}"/></span>,
               <span>B. <InlineMath math="\dfrac{1}{3}"/></span>,
               <span>C. <InlineMath math="\dfrac{1}{2}"/></span>,
@@ -1490,20 +1418,16 @@ const TKALatihan6Page = () => {
             <PembahasanBtn n={29}/>
             {expandedPembahasan.has(29) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 1/2</div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: D. 2/3</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-1">Langkah Penyelesaian:</p>
                   <p className="text-white/80 mb-1">Ruang sampel (S) dadu 6 sisi = {"{1, 2, 3, 4, 5, 6}"}, n(S) = 6</p>
-                  <p className="text-white/80 mb-1">Kejadian A = mata dadu &lt; 5 = {"{1, 2, 3, 4}"}, n(A) = 4</p>
-                  <div className="ml-3 my-1"><BlockMath math="P(A) = \frac{n(A)}{n(S)} = \frac{4}{6} = \frac{2}{3}"/></div>
-                  <p className="text-white/70 ml-3 text-xs italic">* Jika soal menanyakan peluang &lt; 4 (bukan &lt; 5): n(A)={"{1,2,3}"}=3, P=3/6=1/2 ✓</p>
-                  <p className="text-white/80 mt-1">Mata dadu kurang dari 4: {"{1, 2, 3}"}, P = 3/6 = <strong className="text-green-300">1/2</strong></p>
+                  <p className="text-white/80 mb-1">Kejadian mata dadu kurang dari 5 adalah {"{1, 2, 3, 4}"}, sehingga n(A) = 4.</p>
+                  <div className="ml-3 my-1"><BlockMath math="P(A)=\frac{n(A)}{n(S)}=\frac{4}{6}=\boxed{\frac{2}{3}}"/></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">📌 Rumus Peluang:</p>
-                  <p className="text-white/70"><InlineMath math="P(A) = \frac{n(A)}{n(S)}"/></p>
-                  <p className="text-white/70 mt-1">di mana n(A) = banyak kejadian yang diinginkan, n(S) = banyak semua kemungkinan.</p>
-                  <p className="text-white/70 mt-1">💡 Nilai peluang selalu antara 0 dan 1. P = 0 (mustahil), P = 1 (pasti terjadi).</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Peluang memperoleh mata dadu kurang dari 5 adalah <strong className="text-green-300">2/3</strong>.</p>
                 </div>
               </div>
             )}

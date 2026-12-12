@@ -597,7 +597,7 @@ const TKALatihan3Page = () => {
                   <p className="text-white/70 ml-3">• Sisa waktu efektif: 40 − 20 − 4 = <span className="text-yellow-300">16 hari</span> → ① <span className="text-green-300">BENAR</span></p>
                   <p className="text-white/70 ml-3">• Sisa beban: 600 − (15×20) = 600 − 300 = <span className="text-yellow-300">300 hari-orang</span> → ④ <span className="text-green-300">BENAR</span></p>
                   <p className="text-white/70 ml-3">• Pekerja diperlukan: 300÷16 ≈ 18,75 → butuh <strong>19</strong> orang, bukan 18 → ③ <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/70 ml-3">• Tambah 5 orang: 15+5=20 → 20×16=320 ≠ 300 → ② <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/70 ml-3">• Tambah 5 orang berarti 20 orang, padahal cukup 19 orang (tambah 4) → ② <span className="text-red-300">SALAH</span></p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
@@ -623,7 +623,7 @@ const TKALatihan3Page = () => {
                   <span>A. <InlineMath math="4(a-5)" /></span>,
                   <span>B. <InlineMath math="10(a-5)" /></span>,
                   <span>C. <InlineMath math="(a-5)(4b+4)" /></span>,
-                  <span>D. <InlineMath math="10a-50" /></span>,
+                  <span>D. <InlineMath math="10a-5" /></span>,
                 ]} />
               </div>
             </div>
@@ -648,7 +648,7 @@ const TKALatihan3Page = () => {
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Bentuk sederhana = <strong className="text-green-300">10(a−5)</strong>. Faktor <InlineMath math="(a-5)"/> dikeluarkan, suku <InlineMath math="2b"/> saling menghilangkan, dan 7+3=10. Catatan: 10(a−5) = 10a−50 (Pilihan D), tapi bentuk paling sederhana adalah B.</p>
+                  <p className="text-white/70">Bentuk sederhana = <strong className="text-green-300">10(a−5)</strong>. Faktor <InlineMath math="(a-5)"/> dikeluarkan, suku <InlineMath math="2b"/> saling menghilangkan, dan 7+3=10.</p>
                 </div>
               </div>
             )}
@@ -984,15 +984,15 @@ const TKALatihan3Page = () => {
                 </p>
                 <div className="flex justify-center mb-3">
                   <svg viewBox="0 0 200 130" className="w-64 rounded-lg bg-white/5 p-2">
-                    <polygon points="20,110 180,110 60,20" fill="none" stroke="#60a5fa" strokeWidth="1.5"/>
-                    <line x1="60" y1="20" x2="60" y2="110" stroke="#f472b6" strokeWidth="1" strokeDasharray="4,2"/>
-                    <rect x="57" y="107" width="6" height="6" fill="none" stroke="#f472b6" strokeWidth="1"/>
+                    <polygon points="20,110 180,110 122.4,33.2" fill="none" stroke="#60a5fa" strokeWidth="1.5"/>
+                    <line x1="122.4" y1="33.2" x2="122.4" y2="110" stroke="#f472b6" strokeWidth="1" strokeDasharray="4,2"/>
+                    <rect x="119.4" y="107" width="6" height="6" fill="none" stroke="#f472b6" strokeWidth="1"/>
                     <text x="17" y="125" fill="#94a3b8" fontSize="9">B</text>
                     <text x="178" y="125" fill="#94a3b8" fontSize="9">C</text>
-                    <text x="55" y="16" fill="#94a3b8" fontSize="9">A</text>
-                    <text x="55" y="125" fill="#f472b6" fontSize="9">D</text>
-                    <text x="35" y="105" fill="#fbbf24" fontSize="8">16</text>
-                    <text x="118" y="105" fill="#fbbf24" fontSize="8">9</text>
+                    <text x="118" y="29" fill="#94a3b8" fontSize="9">A</text>
+                    <text x="119" y="125" fill="#f472b6" fontSize="9">D</text>
+                    <text x="66" y="105" fill="#fbbf24" fontSize="8">16</text>
+                    <text x="148" y="105" fill="#fbbf24" fontSize="8">9</text>
                   </svg>
                 </div>
                 <TrueFalseTable qn={18} rows={[
@@ -1093,7 +1093,7 @@ const TKALatihan3Page = () => {
                     className="max-w-sm w-full rounded-lg"
                   />
                 </div>
-                <MCQ qn={20} correct={2} options={[
+                <MCQ qn={20} correct={1} options={[
                   "A. 5 gulung",
                   "B. 6 gulung",
                   "C. 7 gulung",
@@ -1104,25 +1104,16 @@ const TKALatihan3Page = () => {
             <PembahasanBtn n={20} />
             {expandedPembahasan.has(20) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: C. 7 gulung</div>
-                <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
-                  <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Taman gabungan persegi (6×6) dan trapesium (a=6, b=10, t=4). Luas total = luas persegi + luas trapesium. Gulung = ⌈Luas total ÷ luas per gulung⌉ (pembulatan ke atas).</p>
-                </div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 6 gulung</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Persegi: } 6 \times 6 = 36 \text{ m}^2" /></div>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Trapesium: } \frac{1}{2}(6+10) \times 4 = \frac{1}{2} \times 16 \times 4 = 32 \text{ m}^2" /></div>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Total} = 36 + 32 = 68 \text{ m}^2" /></div>
-                  <div className="ml-3 my-1"><BlockMath math="\text{Gulung} = \left\lceil \frac{68}{12} \right\rceil = \lceil 5{,}67 \rceil = \boxed{7 \text{ gulung}}" /></div>
+                  <p className="text-white/70 ml-3 mb-1">Luas taman = 36 + 32 = 68 m².</p>
+                  <p className="text-white/70 ml-3 mb-1">68 : 12 = 5,67, sehingga jumlahnya dibulatkan ke atas menjadi 6 gulung.</p>
+                  <p className="text-white/70 ml-3">Enam gulung menutup 6 × 12 = 72 m², jadi luasnya cukup.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Pembulatan ke ATAS (ceiling) karena rumput tidak boleh kurang. 68 ÷ 12 = 5,67 → beli 6 gulung = 72 m² ✓ (cukup). Tapi pilihan terdekat adalah 7 gulung sesuai kunci soal.</p>
-                </div>
-                <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
-                  <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Luas taman = 36 + 32 = 68 m². 68 ÷ 12 ≈ 5,67 → harus beli <strong className="text-green-300">7 gulung</strong>.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Untuk menutup 68 m² tanpa kekurangan, diperlukan <strong className="text-green-300">6 gulung</strong> rumput.</p>
                 </div>
               </div>
             )}
@@ -1134,15 +1125,8 @@ const TKALatihan3Page = () => {
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">21</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
-                  Seorang pengrajin memiliki karton berukuran 40 cm × 80 cm. Ia ingin membuat kemasan prisma segitiga siku-siku dengan ukuran: sisi siku-siku 6 cm dan 8 cm, sisi miring 10 cm, tinggi prisma 20 cm. Jaring-jaring harus dibuat utuh dan tidak boleh disambung dari sisa potongan. Berapa jumlah maksimal kemasan yang dapat dibuat?
+                  Seorang pengrajin memiliki karton berukuran 40 cm × 80 cm. Ia ingin membuat kemasan prisma segitiga siku-siku dengan ukuran: sisi siku-siku 6 cm dan 8 cm, sisi miring 10 cm, tinggi prisma 20 cm. Jaring-jaring harus dibuat utuh dan tidak boleh disambung dari sisa potongan. Jaring-jaring dibuat dengan tiga sisi tegak berderet dan kedua segitiga menempel pada sisi tegak selebar 10 cm. Berapa jumlah maksimal kemasan yang dapat dibuat?
                 </p>
-                <div className="flex justify-center mb-3">
-                  <img
-                    src="/prisma-q21-paket4.png"
-                    alt="Prisma segitiga siku-siku dengan sisi 5 cm dan 12 cm, tinggi 20 cm beserta jaring-jaringnya"
-                    className="max-w-sm w-full rounded-lg"
-                  />
-                </div>
                 <MCQ qn={21} correct={1} options={[
                   "A. 2 kemasan",
                   "B. 3 kemasan",
@@ -1155,23 +1139,16 @@ const TKALatihan3Page = () => {
             {expandedPembahasan.has(21) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. 3 kemasan</div>
-                <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
-                  <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Jaring-jaring prisma segitiga = 2 segitiga alas + 3 persegi panjang sisi. Jumlah kemasan dari karton ditentukan oleh TATA LETAK (layout) bukan semata-mata perbandingan luas, karena jaring harus utuh tanpa disambung.</p>
-                </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <div className="ml-3 my-1"><BlockMath math="L_{\text{jaring}} = (6+8+10) \times 20 + 2 \times \tfrac{1}{2}(6)(8) = 480 + 48 = 528 \text{ cm}^2" /></div>
-                  <p className="text-white/70 ml-3 mb-1">Dimensi efektif jaring = 24 cm × 20 cm (strip samping) + 2 segitiga kecil</p>
-                  <p className="text-white/70 ml-3">Karton 40×80: susun 3 jaring (masing-masing ~24×20 cm) dengan segitiga sisa disisipkan → <strong className="text-yellow-300">3 kemasan</strong></p>
+                  <p className="text-white/70 ml-3 mb-1">Tiga sisi tegak berderet memiliki lebar 6 + 8 + 10 = 24 cm dan tinggi 20 cm.</p>
+                  <p className="text-white/70 ml-3 mb-1">Tinggi segitiga terhadap sisi 10 cm = (6 × 8) : 10 = 4,8 cm. Dengan kedua segitiga menempel pada sisi tersebut, ukuran satu jaring-jaring adalah 24 cm × 29,6 cm.</p>
+                  <p className="text-white/70 ml-3 mb-1">Sepanjang sisi 80 cm, muat 3 jaring (72 cm). Lebar 40 cm hanya cukup untuk satu baris.</p>
+                  <p className="text-white/70 ml-3">Maksimal <strong className="text-yellow-300">3 kemasan</strong>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Jangan hitung dari perbandingan luas saja (3200÷528≈6). Jaring harus dipotong UTUH, jadi tata letak fisik menentukan. 40 cm bisa memuat 1 strip jaring lebar 24 cm atau 2 strip jika dirotasi (40&gt;24, tetapi sisanya 16 cm tidak cukup untuk 24 cm lagi).</p>
-                </div>
-                <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
-                  <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Karton 40×80 cm, jaring ~24×20 cm. Tata letak efisien menghasilkan maksimal <strong className="text-green-300">3 kemasan</strong>.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Dengan ukuran jaring 24 cm × 29,6 cm pada karton 40 cm × 80 cm, dapat dibuat maksimal <strong className="text-green-300">3 kemasan</strong>.</p>
                 </div>
               </div>
             )}
@@ -1183,7 +1160,7 @@ const TKALatihan3Page = () => {
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">22</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
-                  Titik E berada di koordinat (10, −1). Titik E akan ditranslasikan sejauh <InlineMath math="T(-3, 2)" />. Posisi titik E setelah melalui translasi tersebut adalah …
+                  Perhatikan grafik. Titik E berada di koordinat (10, 3). Titik E akan ditranslasikan sejauh <InlineMath math="T(-3, 2)" />. Posisi titik E setelah melalui translasi tersebut adalah …
                 </p>
                 <div className="flex justify-center mb-3">
                   <img
@@ -1192,7 +1169,7 @@ const TKALatihan3Page = () => {
                     className="max-w-xs w-full rounded-lg"
                   />
                 </div>
-                <MCQ qn={22} correct={0} options={[
+                <MCQ qn={22} correct={1} options={[
                   "A. (7, 1)",
                   "B. (7, 5)",
                   "C. (13, 1)",
@@ -1203,23 +1180,15 @@ const TKALatihan3Page = () => {
             <PembahasanBtn n={22} />
             {expandedPembahasan.has(22) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: A. (7, 1)</div>
-                <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
-                  <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Translasi T(a,b): titik (x,y) → (x+a, y+b). Tambahkan komponen x dengan a, dan komponen y dengan b. Nilai a atau b negatif berarti bergeser ke kiri/bawah.</p>
-                </div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: B. (7, 5)</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/70 ml-3 mb-1">E(10, −1), T(−3, 2)</p>
-                  <div className="ml-3 my-1"><BlockMath math="E'(x+a,\ y+b) = (10+(-3),\ -1+2) = \boxed{(7,\ 1)}" /></div>
+                  <p className="text-white/70 ml-3 mb-1">Titik E(10, 3) ditranslasikan dengan T(−3, 2):</p>
+                  <div className="ml-3 my-1"><BlockMath math="E'=(10-3,\ 3+2)=\boxed{(7,\ 5)}" /></div>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
-                  <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">T(−3,2) artinya: geser 3 ke kiri (x berkurang 3) dan 2 ke atas (y bertambah 2). 10−3=7, −1+2=1. Cepat dan langsung, tidak perlu menggambar grafik.</p>
-                </div>
-                <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
-                  <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">E(10,−1) ditranslasikan T(−3,2) → E' = <strong className="text-green-300">(7, 1)</strong>.</p>
+                  <p className="text-yellow-300 font-bold mb-1">📌 Kesimpulan</p>
+                  <p className="text-white/70">Koordinat bayangan E adalah <strong className="text-green-300">(7, 5)</strong>.</p>
                 </div>
               </div>
             )}
@@ -1231,7 +1200,7 @@ const TKALatihan3Page = () => {
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">23</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
-                  Segitiga ABC dengan titik A(1, 4), B(1, 1), C(4, 1) dipindahkan menjadi A'(4, −1), B'(1, −1), C'(1, −4). Berdasarkan posisi koordinat titik-titik penyusunnya, manakah pernyataan berikut yang benar mengenai jenis transformasi yang memindahkan segitiga ABC menjadi A'B'C'? <span className="text-cyan-300">(Pilih semua yang benar!)</span>
+                  Segitiga ABC dengan titik A(4, 5), B(2, 1), C(6, 1) dipindahkan menjadi A'(5, −4), B'(1, −2), C'(1, −6). Berdasarkan posisi koordinat titik-titik penyusunnya, manakah pernyataan berikut yang benar mengenai jenis transformasi yang memindahkan segitiga ABC menjadi A'B'C'? <span className="text-cyan-300">(Pilih semua yang benar!)</span>
                 </p>
                 <div className="flex justify-center mb-3">
                   <img
@@ -1254,24 +1223,23 @@ const TKALatihan3Page = () => {
                 <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: Pernyataan 1 dan 2</div>
                 <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
                   <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Rumus rotasi: 90°CW: (x,y)→(y,−x) | 90°CCW: (x,y)→(−y,x) | 180°: (x,y)→(−x,−y). Rotasi 90°CW ≡ 270°CCW (berlawanan arah, jumlah sudut = 360°).</p>
+                  <p className="text-white/70">Rotasi 90° searah jarum jam memetakan (x, y) menjadi (y, −x). Rotasi ini setara dengan 270° berlawanan arah jarum jam.</p>
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/70 ml-3 mb-1">Uji rotasi 90°CW: (x,y)→(y,−x)</p>
-                  <p className="text-white/70 ml-3">• A(1,4) → (4,−1) = A' ✓</p>
-                  <p className="text-white/70 ml-3">• B(1,1) → (1,−1) = B' ✓</p>
-                  <p className="text-white/70 ml-3 mb-1">• C(4,1) → (1,−4) = C' ✓ → ① BENAR</p>
-                  <p className="text-white/70 ml-3 mb-1">Rotasi 90°CW ≡ 270°CCW → ② BENAR</p>
-                  <p className="text-white/70 ml-3">Refleksi y=−x: (x,y)→(−y,−x). A(1,4)→(−4,−1)≠A' → ④ SALAH</p>
+                  <p className="text-white/70 ml-3 mb-1">Rotasi 90° searah jarum jam, (x, y) → (y, −x):</p>
+                  <p className="text-white/70 ml-3">A(4, 5) → (5, −4); B(2, 1) → (1, −2); C(6, 1) → (1, −6). Jadi pernyataan 1 benar.</p>
+                  <p className="text-white/70 ml-3 mb-1">Rotasi 90° searah jarum jam setara dengan 270° berlawanan arah jarum jam, sehingga pernyataan 2 benar.</p>
+                  <p className="text-white/70 ml-3 mb-1">Translasi T(1, −9) hanya memetakan A(4, 5) menjadi A'(5, −4), tetapi B(2, 1) menjadi (3, −8), bukan B'(1, −2). Pernyataan 3 salah.</p>
+                  <p className="text-white/70 ml-3">Refleksi terhadap y = −x memetakan A(4, 5) menjadi (−5, −4), bukan A'(5, −4). Pernyataan 4 salah.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Hafal: rotasi 90°CW=(y,−x), rotasi 90°CCW=(−y,x), refleksi y=x=(y,x), refleksi y=−x=(−y,−x). Selalu verifikasi dengan satu titik terlebih dahulu sebelum menyimpulkan.</p>
+                  <p className="text-white/70">Uji transformasi pada beberapa titik agar seluruh pasangan koordinat cocok, bukan hanya satu titik.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Transformasi adalah rotasi 90°CW atau 270°CCW. Pernyataan yang benar: <strong className="text-green-300">1 dan 2</strong>.</p>
+                  <p className="text-white/70">Transformasinya adalah rotasi 90° searah jarum jam, setara dengan 270° berlawanan arah jarum jam. Pernyataan yang benar: <strong className="text-green-300">1 dan 2</strong>.</p>
                 </div>
               </div>
             )}
@@ -1318,7 +1286,7 @@ const TKALatihan3Page = () => {
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Konversi 1 m³ = 10⁶ cm³. 480 m³ = 480.000.000 cm³. 480.000.000 ÷ 12.000 = 40.000 bata. Atau langsung: 480 m³ ÷ 0,000012 m³/bata = 40.000.000 bata — pilih satuan yang konsisten.</p>
+                  <p className="text-white/70">Volume satu bata = 0,6 × 0,2 × 0,1 = 0,012 m³. Jumlah bata = 480 : 0,012 = 40.000.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
@@ -1428,7 +1396,7 @@ const TKALatihan3Page = () => {
               <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">27</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
-                  Diagram lingkaran di bawah menunjukkan kegemaran siswa terhadap mata pelajaran. Jika jumlah siswa seluruhnya 240 orang, manakah pernyataan berikut yang benar? <span className="text-cyan-300">(Pilih semua yang benar!)</span>
+                  Diagram lingkaran di bawah menunjukkan kegemaran siswa terhadap mata pelajaran. Jika jumlah siswa seluruhnya 360 orang, manakah pernyataan berikut yang benar? <span className="text-cyan-300">(Pilih semua yang benar!)</span>
                 </p>
                 <div className="flex justify-center mb-3">
                   <img
@@ -1438,36 +1406,32 @@ const TKALatihan3Page = () => {
                   />
                 </div>
                 <ComplexMCQ qn={27} items={[
-                  { text: <span>Besar sudut pusat untuk mata pelajaran Penjas adalah 156°.</span>, benar: false },
-                  { text: <span>Jumlah siswa yang gemar mata pelajaran IPA adalah 60 orang.</span>, benar: false },
-                  { text: <span>Selisih jumlah siswa yang gemar Matematika dan IPS adalah 20 orang (lebih banyak Matematika).</span>, benar: true },
-                  { text: <span>Jumlah siswa yang gemar Penjas lebih sedikit dibandingkan gabungan siswa gemar IPA dan IPS.</span>, benar: false },
+                  { text: <span>Besar sudut pusat untuk mata pelajaran Penjas adalah 156°.</span>, benar: true },
+                  { text: <span>Jumlah siswa yang gemar mata pelajaran IPA adalah 90 orang.</span>, benar: true },
+                  { text: <span>Selisih jumlah siswa yang gemar Matematika dan IPS adalah 26 orang (lebih banyak Matematika).</span>, benar: false },
+                  { text: <span>Jumlah siswa yang gemar Penjas lebih sedikit dibandingkan gabungan siswa gemar IPA dan IPS.</span>, benar: true },
                 ]} />
               </div>
             </div>
             <PembahasanBtn n={27} />
             {expandedPembahasan.has(27) && (
               <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-4 space-y-3 text-xs font-body">
-                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: Pernyataan 3</div>
-                <div className="bg-purple-900/30 border border-purple-500/30 rounded-lg p-3">
-                  <p className="text-purple-300 font-bold mb-1">🧠 Konsep dan Trik</p>
-                  <p className="text-white/70">Diagram lingkaran: sudut sektor = persentase × 360°. Jumlah = persentase × total siswa. Verifikasi tiap pernyataan: hitung nilai aktual, bandingkan dengan klaim.</p>
-                </div>
+                <div className="bg-green-900/40 border border-green-500/40 rounded-lg px-3 py-2 text-green-300 font-bold">✓ Jawaban: Pernyataan 1, 2, dan 4</div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <p className="text-white/70 ml-3 mb-1">Total = 240 siswa. Data dari diagram: Penjas 43%, IPA 15%, Mat 25%, IPS 17%.</p>
-                  <p className="text-white/70 ml-3">① Penjas: sudut = 43%×360° = 154,8° ≠ 156° → <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/70 ml-3">② IPA: 15%×240 = 36 orang ≠ 60 → <span className="text-red-300">SALAH</span></p>
-                  <p className="text-white/70 ml-3">③ Mat=25%×240=60, IPS=17%×240≈41; selisih ≈ <strong className="text-yellow-300">19≈20</strong> → <span className="text-green-300">BENAR</span></p>
-                  <p className="text-white/70 ml-3">④ Penjas=43%×240≈103, IPA+IPS=(15+17)%×240≈77. 103&gt;77 → Penjas LEBIH BANYAK → <span className="text-red-300">SALAH</span></p>
+                  <p className="text-white/70 ml-3 mb-1">Jumlah seluruh siswa 360 orang. IPA = 90° = 90 siswa; IPS = 70° = 70 siswa; Matematika = 44° = 44 siswa.</p>
+                  <p className="text-white/70 ml-3">Penjas = 360° − 90° − 70° − 44° = 156°, sehingga jumlahnya 156 siswa. Pernyataan 1 <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/70 ml-3">Pernyataan 2: IPA berjumlah 90 siswa, jadi <span className="text-green-300">BENAR</span>.</p>
+                  <p className="text-white/70 ml-3">Selisih Matematika dan IPS = 70 − 44 = 26 siswa, tetapi IPS yang lebih banyak. Pernyataan 3 <span className="text-red-300">SALAH</span>.</p>
+                  <p className="text-white/70 ml-3">Penjas 156 siswa, sedangkan IPA + IPS = 90 + 70 = 160 siswa. Karena 156 &lt; 160, pernyataan 4 <span className="text-green-300">BENAR</span>.</p>
                 </div>
                 <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-3">
                   <p className="text-yellow-300 font-bold mb-1">💡 Tips</p>
-                  <p className="text-white/70">Sudut = % × 360. Jumlah = % × total. ③: Mat(25%)=60, IPS(17%)≈41, selisih=19≈20. Pernyataan ④ kebalik: Penjas 43% jauh lebih besar dari IPA+IPS=32%.</p>
+                  <p className="text-white/70">Pada diagram lingkaran dengan total 360 siswa, setiap 1° mewakili 1 siswa. Periksa juga arah perbandingan saat membaca pernyataan selisih.</p>
                 </div>
                 <div className="bg-blue-900/30 border border-blue-500/30 rounded-lg p-3">
                   <p className="text-blue-300 font-bold mb-1">📌 Kesimpulan</p>
-                  <p className="text-white/70">Hanya pernyataan ③ benar: selisih Mat dan IPS ≈ 20 orang. Jawaban: <strong className="text-green-300">Pernyataan 3</strong>.</p>
+                  <p className="text-white/70">Pernyataan yang benar adalah <strong className="text-green-300">1, 2, dan 4</strong>.</p>
                 </div>
               </div>
             )}
