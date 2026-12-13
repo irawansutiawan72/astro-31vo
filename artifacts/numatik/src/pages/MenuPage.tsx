@@ -407,7 +407,7 @@ const MenuPage = () => {
   );
 
   return (
-    <div className="menu-page menu-app-root" data-tab-active={isPageVisible}>
+    <div className={`menu-page menu-app-root${isNativeApp ? "" : " menu-web"}`} data-tab-active={isPageVisible}>
       <StarfieldVisibilityContext.Provider value={isPageVisible}>
         <Starfield />
       </StarfieldVisibilityContext.Provider>
@@ -546,6 +546,18 @@ const MenuPage = () => {
                 )}
               </h1>
             </div>
+            {!isSidebarVisible && !isNativeApp && (
+              <button
+                type="button"
+                onClick={() => setIsSidebarVisible(true)}
+                aria-label={t("menu.showSidebar")}
+                aria-expanded={false}
+                title={t("menu.showSidebar")}
+                className="menu-sidebar-toggle menu-desktop-sidebar-trigger menu-focusable"
+              >
+                <Menu aria-hidden="true" className="h-5 w-5" />
+              </button>
+            )}
             <MenuHeaderControls showHomeButton={isNativeApp} />
             {isNativeApp && (
               <button
@@ -563,7 +575,7 @@ const MenuPage = () => {
           <div id="menu-desktop-content" className={`menu-desktop-content${normalizedQuery ? " menu-desktop-search-content" : ""}`}>
             {!isNativeApp && <WebMenuIntro />}
             <div className="menu-desktop-search-row">
-              {!isSidebarVisible && (
+              {!isSidebarVisible && isNativeApp && (
                 <button
                   type="button"
                   onClick={() => setIsSidebarVisible(true)}

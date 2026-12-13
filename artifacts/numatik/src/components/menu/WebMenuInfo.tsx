@@ -1,5 +1,4 @@
 import { BookOpen, CheckCircle2, Gamepad2 } from "lucide-react";
-import { useId } from "react";
 import { Link } from "react-router-dom";
 
 const informationLinks = [
@@ -29,81 +28,55 @@ const learningHighlights = [
 ];
 
 const WebMenuInfo = () => {
-  const methodHeadingId = useId();
-
   return (
-    <section className="border-t border-border bg-card/50 px-5 py-10 text-foreground sm:px-8 sm:py-14">
+    <section className="border-t border-border bg-card/70 px-5 py-9 text-[color:var(--menu-text)] sm:px-8 sm:py-12">
       <div className="mx-auto max-w-6xl">
         <header className="mb-7 max-w-3xl">
-          <p className="mb-2 text-sm font-bold uppercase tracking-[0.14em] text-primary">
+          <p className="mb-2 text-sm font-bold uppercase tracking-[0.14em] text-[color:var(--menu-accent)]">
             Belajar, berlatih, berkembang
           </p>
-          <h2 className="text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+          <h2 className="text-2xl font-bold leading-tight text-[color:var(--menu-text)] sm:text-3xl">
             Setiap langkah kecil membawamu lebih dekat pada matematika
           </h2>
-          <p className="mt-3 text-base leading-7 text-muted-foreground">
+          <p className="mt-3 text-base leading-7 text-[color:var(--menu-muted)]">
             NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) menghadirkan pengalaman belajar matematika yang aktif dan terarah. Pahami konsep, coba tantangan, lalu gunakan pembahasan untuk melihat sejauh mana pemahamanmu berkembang.
           </p>
         </header>
 
         <div className="mb-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {learningHighlights.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="rounded-2xl border border-border bg-background/60 p-4 sm:p-5">
+            <article key={title} className="rounded-2xl border border-border bg-background/80 p-4 sm:p-5">
               <span className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon aria-hidden="true" className="h-5 w-5" />
               </span>
-              <h3 className="text-base font-bold text-foreground">{title}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{description}</p>
+              <h3 className="text-base font-bold text-[color:var(--menu-text)]">{title}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-[color:var(--menu-muted)]">{description}</p>
             </article>
           ))}
         </div>
 
-        <section
-          aria-labelledby={methodHeadingId}
-          className="mb-9 rounded-2xl border border-border bg-background/60 p-5 sm:p-7"
-        >
-          <h3 id={methodHeadingId} className="mb-4 text-xl font-bold text-foreground">
-            Jalur belajar yang bisa kamu coba
-          </h3>
-          <ol className="grid gap-x-8 gap-y-3 text-base leading-7 text-muted-foreground sm:grid-cols-2">
-            <li className="flex gap-3">
-              <span className="font-bold text-primary">01</span>
-              <span>Pilih materi yang sedang kamu pelajari di sekolah.</span>
-            </li>
-            <li className="flex gap-3">
-              <span className="font-bold text-primary">02</span>
-              <span>Pahami konsep lewat buku animasi, lalu ceritakan kembali dengan bahasamu sendiri.</span>
-            </li>
-            <li className="flex gap-3">
-              <span className="font-bold text-primary">03</span>
-              <span>Coba latihan tanpa melihat pembahasan terlebih dahulu.</span>
-            </li>
-            <li className="flex gap-3">
-              <span className="font-bold text-primary">04</span>
-              <span>Periksa langkahmu, pelajari bagian yang keliru, dan ulangi lagi nanti.</span>
-            </li>
-          </ol>
-        </section>
-
-        <footer className="border-t border-border pt-5 text-sm text-muted-foreground sm:text-base">
-          <nav aria-label="Informasi NUMATIK" className="mb-3 flex flex-wrap gap-x-4 gap-y-1">
+        <footer className="border-t border-border pt-5 text-sm text-[color:var(--menu-muted)] sm:text-base">
+          <nav
+            aria-label="Informasi NUMATIK"
+            className="mb-4 grid grid-cols-2 gap-x-3 gap-y-1 sm:grid-cols-3 lg:grid-cols-6"
+          >
             {informationLinks.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex min-h-11 items-center text-[color:var(--menu-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {label}
               </Link>
             ))}
             <a
               href="mailto:numatik.app@gmail.com"
-              className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex min-h-11 items-center break-words text-[color:var(--menu-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               numatik.app@gmail.com
             </a>
           </nav>
-          <p>© 2026 NUMATIK</p>
+          <p className="border-t border-border pt-4 text-sm text-[color:var(--menu-muted)]">© 2026 NUMATIK</p>
         </footer>
       </div>
     </section>

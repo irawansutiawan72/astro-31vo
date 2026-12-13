@@ -2142,6 +2142,13 @@
   .menu-app-root .menu-desktop-header > .menu-header-controls {
     margin-left: auto;
   }
+
+  .menu-app-root .menu-desktop-header > .menu-desktop-sidebar-trigger {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
@@ -3071,6 +3078,18 @@
     grid-column: 1;
     grid-row: 1;
     align-items: center;
+  }
+
+  .menu-app-root.menu-web .menu-desktop-layout.is-sidebar-hidden .menu-landscape-brand {
+    display: none;
+  }
+
+  .menu-app-root .menu-desktop-header > .menu-desktop-sidebar-trigger {
+    grid-column: 1;
+    grid-row: 1;
+    width: clamp(36px, 4.5vw, 72px);
+    height: clamp(36px, 4.5vw, 72px);
+    flex-basis: clamp(36px, 4.5vw, 72px);
   }
 
   .menu-app-root .menu-landscape-brand .menu-page-title {
