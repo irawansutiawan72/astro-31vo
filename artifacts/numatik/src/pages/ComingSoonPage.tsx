@@ -2,9 +2,11 @@ import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
+import useNoIndex from "@/hooks/useNoIndex";
 import { useEffect, useState } from "react";
 
 const ComingSoonPage = () => {
+  useNoIndex();
   const navigate = useNavigate();
   const [dots, setDots] = useState(".");
 

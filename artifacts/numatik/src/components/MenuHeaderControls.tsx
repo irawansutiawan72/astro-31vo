@@ -24,7 +24,11 @@ const LANGUAGES: ReadonlyArray<{ id: Language; name: string }> = [
 const THEMES: readonly Theme[] = ["dark", "sunset", "pastel", "ocean", "light", "forest"];
 const MUSIC_TRACKS = [{ id: "none", name: "None", emoji: "🔇" }, ...MP3_TRACKS, ...TRACKS];
 
-const MenuHeaderControls = () => {
+interface MenuHeaderControlsProps {
+  showHomeButton?: boolean;
+}
+
+const MenuHeaderControls = ({ showHomeButton = true }: MenuHeaderControlsProps) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
@@ -247,19 +251,21 @@ const MenuHeaderControls = () => {
         <Settings aria-hidden="true" className="h-5 w-5" />
       </button>
 
-      <button
-        type="button"
-        aria-label={t("nav.backToHome")}
-        title={t("nav.backToHome")}
-        onClick={() => {
-          playPopSound();
-          setOpenPicker(null);
-          navigate("/");
-        }}
-        className="menu-control-button menu-focusable menu-mobile-close"
-      >
-        <X aria-hidden="true" className="h-5 w-5" />
-      </button>
+      {showHomeButton && (
+        <button
+          type="button"
+          aria-label={t("nav.backToHome")}
+          title={t("nav.backToHome")}
+          onClick={() => {
+            playPopSound();
+            setOpenPicker(null);
+            navigate("/");
+          }}
+          className="menu-control-button menu-focusable menu-mobile-close"
+        >
+          <X aria-hidden="true" className="h-5 w-5" />
+        </button>
+      )}
     </div>
   );
 };

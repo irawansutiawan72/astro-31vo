@@ -18,6 +18,7 @@ import {
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
+import useNoIndex from "@/hooks/useNoIndex";
 
 const sdMenuItems = [
   {
@@ -183,6 +184,7 @@ const SdPage = () => {
 };
 
 export const SdComingSoonPage = () => {
+  useNoIndex();
   const navigate = useNavigate();
   const { sectionSlug } = useParams<{ sectionSlug: string }>();
   const feature = sectionSlug ? sdUpcomingFeatures[sectionSlug] : undefined;

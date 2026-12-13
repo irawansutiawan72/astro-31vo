@@ -1,4 +1,5 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Heart, Home, Menu } from "lucide-react";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
@@ -28,23 +29,36 @@ const MenuSidebar = ({
   onToggleVisibility,
   isVisible = true,
 }: MenuSidebarProps) => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const location = useLocation();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
+  const homePath = isNativeApp ? "/menu" : "/";
+
+  const openItem = (item: MenuItemConfig) => {
+    if (onOpenItem) onOpenItem(item);
+    else if (isNativeApp) navigate(item.path);
+  };
 
   return (
     <aside className={`menu-sidebar${isVisible ? "" : " is-hidden"}`}>
       <div className="menu-sidebar-brand">
         <div className="menu-sidebar-brand-heading">
           <h1 className="menu-page-title menu-brand-title">
-            <button
-              type="button"
-              onClick={onBrandClick}
-              aria-label={t("nav.backToHome")}
-              className="menu-brand-home-button menu-focusable"
-            >
-              NUMATIK
-            </button>
+            {isNativeApp ? (
+              <button
+                type="button"
+                onClick={onBrandClick}
+                aria-label={t("nav.backToHome")}
+                className="menu-brand-home-button menu-focusable"
+              >
+                NUMATIK
+              </button>
+            ) : (
+              <Link to="/" aria-label={t("nav.backToHome")} className="menu-brand-home-button menu-focusable">
+                NUMATIK
+              </Link>
+            )}
           </h1>
           {onToggleVisibility && (
             <button
@@ -63,44 +77,87 @@ const MenuSidebar = ({
       </div>
 
       <nav className="menu-sidebar-primary" aria-label={t("menu.moreTab")}>
-        <button
-          type="button"
-          onClick={onHomeClick}
-          aria-current={location.pathname === "/menu" ? "page" : undefined}
-          aria-label={t("menu.homeTab")}
-          className="menu-sidebar-link menu-focusable"
-        >
-          <Home aria-hidden="true" className="h-5 w-5 shrink-0" />
-          <span>{t("menu.homeTab")}</span>
-        </button>
+        {isNativeApp ? (
+          <button
+            type="button"
+            onClick={onHomeClick}
+            aria-current={location.pathname === homePath ? "page" : undefined}
+            aria-label={t("menu.homeTab")}
+            className="menu-sidebar-link menu-focusable"
+          >
+            <Home aria-hidden="true" className="h-5 w-5 shrink-0" />
+            <span>{t("menu.homeTab")}</span>
+          </button>
+        ) : (
+          <Link
+            to={homePath}
+            onClick={onHomeClick}
+            aria-current={location.pathname === homePath ? "page" : undefined}
+            aria-label={t("menu.homeTab")}
+            className="menu-sidebar-link menu-focusable"
+          >
+            <Home aria-hidden="true" className="h-5 w-5 shrink-0" />
+            <span>{t("menu.homeTab")}</span>
+          </Link>
+        )}
         {MENU_ITEMS.filter((item) => item.group === "more" && item.key !== "donate" && item.key !== "settings").map((item) => {
           const ItemIcon = item.icon;
           const isActive = activePath === item.path || location.pathname === item.path;
-          return (
+          const label = normalizeMenuLabel(t(`menuItems.${item.key}.label`), i18n.language);
+          const className = `menu-sidebar-link menu-focusable${isActive ? " is-active" : ""}`;
+          const content = (
+            <>
+              <ItemIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
+              <span>{normalizeMenuLabel(t(`menu.${item.key}`), i18n.language)}</span>
+            </>
+          );
+          return isNativeApp ? (
             <button
               key={item.path}
               type="button"
-              onClick={() => onOpenItem ? onOpenItem(item) : navigate(item.path)}
+              onClick={() => openItem(item)}
               aria-current={isActive ? "page" : undefined}
-              aria-label={normalizeMenuLabel(t(`menuItems.${item.key}.label`), i18n.language)}
-              className={`menu-sidebar-link menu-focusable${isActive ? " is-active" : ""}`}
+              aria-label={label}
+              className={className}
             >
-              <ItemIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
-              <span>{normalizeMenuLabel(t(`menu.${item.key}`), i18n.language)}</span>
+              {content}
             </button>
+          ) : (
+            <Link
+              key={item.path}
+              to={item.path}
+              onClick={() => onOpenItem?.(item)}
+              aria-current={isActive ? "page" : undefined}
+              aria-label={label}
+              className={className}
+            >
+              {content}
+            </Link>
           );
         })}
       </nav>
       {DONATION_ITEM && (
-        <button
-          type="button"
-          onClick={() => onOpenItem ? onOpenItem(DONATION_ITEM) : navigate(DONATION_ITEM.path)}
-          aria-label={normalizeMenuLabel(t("menuItems.donate.label"), i18n.language)}
-          className="menu-sidebar-link menu-sidebar-donate menu-focusable"
-        >
-          <Heart aria-hidden="true" className="h-5 w-5 shrink-0" />
-          <span>{normalizeMenuLabel(t("menu.donate"), i18n.language)}</span>
-        </button>
+        isNativeApp ? (
+          <button
+            type="button"
+            onClick={() => openItem(DONATION_ITEM)}
+            aria-label={normalizeMenuLabel(t("menuItems.donate.label"), i18n.language)}
+            className="menu-sidebar-link menu-sidebar-donate menu-focusable"
+          >
+            <Heart aria-hidden="true" className="h-5 w-5 shrink-0" />
+            <span>{normalizeMenuLabel(t("menu.donate"), i18n.language)}</span>
+          </button>
+        ) : (
+          <Link
+            to={DONATION_ITEM.path}
+            onClick={() => onOpenItem?.(DONATION_ITEM)}
+            aria-label={normalizeMenuLabel(t("menuItems.donate.label"), i18n.language)}
+            className="menu-sidebar-link menu-sidebar-donate menu-focusable"
+          >
+            <Heart aria-hidden="true" className="h-5 w-5 shrink-0" />
+            <span>{normalizeMenuLabel(t("menu.donate"), i18n.language)}</span>
+          </Link>
+        )
       )}
     </aside>
   );

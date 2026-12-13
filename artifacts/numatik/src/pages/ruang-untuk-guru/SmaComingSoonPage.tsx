@@ -11,6 +11,7 @@ import {
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
+import useNoIndex from "@/hooks/useNoIndex";
 
 type SmaFeature = {
   title: string;
@@ -52,6 +53,7 @@ const FEATURES: Record<string, SmaFeature> = {
 };
 
 const SmaComingSoonPage = () => {
+  useNoIndex();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const slug = pathname.split("/").pop() ?? "";

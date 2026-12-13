@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import MenuPage from "./pages/MenuPage";
 import { initGA, trackPageView } from '@/lib/analytics';
@@ -8,7 +9,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { startGlobalAmbient } from "@/hooks/useAudio";
+import { playPopSound, startGlobalAmbient } from "@/hooks/useAudio";
 import {
   DESKTOP_SIDEBAR_QUERY,
   LANDSCAPE_MOBILE_SIDEBAR_QUERY,
@@ -22,7 +23,9 @@ import { FontProvider } from "@/contexts/FontContext";
 import { AnimationProvider } from "@/contexts/AnimationContext";
 import PageLoader from "@/components/PageLoader";
 import MenuSidebar from "@/components/MenuSidebar";
-import { MENU_ITEMS } from "@/data/menuConfig";
+import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
+import { useSound } from "@/contexts/SoundContext";
+import { recordRecentMenuPath } from "@/lib/menuRecent";
 // Sidebar destinations load eagerly so desktop navigation does not suspend on route changes.
 import BankSoalPage from "./pages/BankSoalPage";
 import BiografiPage from "./pages/BiografiPage";
@@ -75,6 +78,17 @@ const LegacyLKPDRedirect = () => {
   const location = useLocation();
   const path = location.pathname.replace(/^\/lkpd\/kelas-[789](?=\/|$)/, "/lkpd");
   return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
+};
+
+const WebMenuRedirect = () => {
+  const location = useLocation();
+  return (
+    <Navigate
+      to={{ pathname: "/", search: location.search, hash: location.hash }}
+      state={location.state}
+      replace
+    />
+  );
 };
 
 // ── Lazy-loaded pages ──────────────────────────────────────────────────────
@@ -1183,7 +1197,9 @@ const hidePracticeGradeLabels = () => {
 };
 
 const AppInner = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
+  const { soundOn } = useSound();
   const { t } = useTranslation();
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
   useEffect(() => {
@@ -1202,6 +1218,16 @@ const AppInner = () => {
 
   // GA4: track route changes
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (isNativeApp) return;
+    const menuItem = MENU_ITEMS
+      .filter((item) => pathname === item.path || pathname.startsWith(`${item.path}/`))
+      .sort((left, right) => right.path.length - left.path.length)[0];
+    const pageName = pathname === "/" ? t("menu.homeTab") : menuItem ? t(`menuItems.${menuItem.key}.label`) : "";
+    document.title = pageName ? `${pageName} | NUMATIK` : "NUMATIK";
+  }, [isNativeApp, pathname, t]);
+
   useEffect(() => {
     if (
       !window.matchMedia(DESKTOP_SIDEBAR_QUERY).matches &&
@@ -1213,6 +1239,14 @@ const AppInner = () => {
       sidebarMenuItems
         .filter((item) => pathname.startsWith(`${item.path}/`))
         .sort((left, right) => right.path.length - left.path.length)[0];
+
+  const handleWebSidebarOpenItem = (item: MenuItemConfig) => {
+    recordRecentMenuPath(item.path);
+    if (soundOn) {
+      playPopSound();
+      if ("vibrate" in navigator) navigator.vibrate(10);
+    }
+  };
 
   useEffect(() => {
     trackPageView(pathname);
@@ -1244,7 +1278,8 @@ const AppInner = () => {
             <MenuSidebar
               activePath={activeMenuItem.path}
               onBrandClick={() => navigate("/")}
-              onHomeClick={() => navigate("/menu")}
+              onHomeClick={() => navigate(isNativeApp ? "/menu" : "/")}
+              onOpenItem={isNativeApp ? undefined : handleWebSidebarOpenItem}
               onToggleVisibility={() => setIsSidebarVisible(false)}
               isVisible={isSidebarVisible}
             />
@@ -1272,8 +1307,8 @@ const AppInner = () => {
         )}
         <div className={activeMenuItem ? "menu-route-content" : undefined}>
         <Routes>
-          <Route path="/" element={<WelcomePage />} />
-          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/" element={isNativeApp ? <WelcomePage /> : <MenuPage />} />
+          <Route path="/menu" element={isNativeApp ? <MenuPage /> : <WebMenuRedirect />} />
           <Route path="/exam-browser" element={<ExamBrowserPage />} />
           <Route path="/exam-browser/try-out-1" element={<ExamBrowserTryOut1Page />} />
           <Route path="/exam-browser/try-out-2" element={<ExamBrowserTryOut2Page />} />

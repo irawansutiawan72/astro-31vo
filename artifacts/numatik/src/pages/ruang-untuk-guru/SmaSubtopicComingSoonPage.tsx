@@ -3,11 +3,13 @@ import { ArrowLeft, BookOpen, ClipboardList, GraduationCap, Sparkles } from "luc
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
+import useNoIndex from "@/hooks/useNoIndex";
 import { getSmaTopicsForMode } from "@/data/smaTopics";
 
 const BASE_PATH = "/ruang-untuk-guru/sma";
 
 const SmaSubtopicComingSoonPage = () => {
+  useNoIndex();
   const navigate = useNavigate();
   const { mode, topicSlug, subtopicSlug } = useParams<{ mode: string; topicSlug: string; subtopicSlug: string }>();
   const learningMode = mode === "tugas-tugas-latihan-mandiri" ? mode : "buku-animasi";

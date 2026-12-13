@@ -1,5 +1,6 @@
+import { Capacitor } from "@capacitor/core";
 import { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
@@ -17,14 +18,14 @@ import MenuSidebar from "@/components/MenuSidebar";
 import ExitDialog from "@/components/ExitDialog";
 import { MENU_ITEMS, MENU_SECTIONS, type MenuItemConfig } from "@/data/menuConfig";
 import { MENU_ANNOUNCEMENTS } from "@/data/menuAnnouncements";
+import WebMenuInfo from "@/components/menu/WebMenuInfo";
 import { playPopSound } from "@/hooks/useAudio";
 import { useResponsiveSidebarVisibility } from "@/hooks/useResponsiveSidebarVisibility";
 import { hasSeenGuide, markGuideSeen } from "@/lib/guideVisit";
+import { readRecentMenuPaths, recordRecentMenuPath } from "@/lib/menuRecent";
 import { useSound } from "@/contexts/SoundContext";
 
 type DeepSearchItem = { path: string; title: string; content: string };
-
-const RECENT_STORAGE_KEY = "numatik-menu-recent";
 
 const normalizeBrandName = (text: string) => text.replace(/NUMATIK/gi, "Numatik");
 
@@ -60,27 +61,12 @@ function loadDeepSearchIndex(): Promise<DeepSearchItem[]> {
   return deepIndexPromise;
 }
 
-function readRecentPaths(): string[] {
-  try {
-    const saved = localStorage.getItem(RECENT_STORAGE_KEY);
-    if (!saved) return [];
-    const parsed: unknown = JSON.parse(saved);
-    if (!Array.isArray(parsed)) return [];
-    const validPaths = new Set<string>(MENU_ITEMS.map((item) => item.path));
-    return parsed
-      .filter((path): path is string => typeof path === "string" && validPaths.has(path))
-      .slice(0, 3);
-  } catch (error) {
-    console.warn("Unable to read recent menu items.", error);
-    return [];
-  }
-}
-
 function findMenuItem(path: string): MenuItemConfig | undefined {
   return MENU_ITEMS.find((item) => item.path === path);
 }
 
 const MenuPage = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
@@ -88,7 +74,7 @@ const MenuPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [deepIndex, setDeepIndex] = useState<DeepSearchItem[] | null>(deepIndexCache);
   const [deepIndexLoading, setDeepIndexLoading] = useState(false);
-  const [recentPaths, setRecentPaths] = useState(readRecentPaths);
+  const [recentPaths, setRecentPaths] = useState(readRecentMenuPaths);
   const [guideSeen, setGuideSeen] = useState(hasSeenGuide);
   const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
@@ -96,8 +82,11 @@ const MenuPage = () => {
   useEffect(() => {
     if (location.state?.showLearningWelcome !== true) return;
     toast.success(t("learningWelcome"));
-    navigate(location.pathname, { replace: true, state: null });
-  }, [location.pathname, location.state, navigate, t]);
+    const path = isNativeApp
+      ? location.pathname
+      : `${location.pathname}${location.search}${location.hash}`;
+    navigate(path, { replace: true, state: null });
+  }, [isNativeApp, location.hash, location.pathname, location.search, location.state, navigate, t]);
 
   useEffect(() => {
     const updateVisibility = () => setIsPageVisible(!document.hidden);
@@ -153,24 +142,22 @@ const MenuPage = () => {
     .map(findMenuItem)
     .filter((item): item is MenuItemConfig => item !== undefined);
 
-  const handleOpenPath = (path: string, routeState?: { skipIntroAnimation?: boolean }) => {
-    if (MENU_ITEMS.some((item) => item.path === path)) {
-      const updatedPaths = [path, ...recentPaths.filter((recentPath) => recentPath !== path)].slice(0, 3);
-      setRecentPaths(updatedPaths);
-      try {
-        localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(updatedPaths));
-      } catch (error) {
-        console.warn("Unable to save recent menu items.", error);
-      }
-    }
+  const recordOpenPath = (path: string) => {
+    const updatedPaths = recordRecentMenuPath(path, recentPaths);
+    if (updatedPaths) setRecentPaths(updatedPaths);
     if (soundOn) {
       playPopSound();
       if ("vibrate" in navigator) navigator.vibrate(10);
     }
+  };
+
+  const handleOpenPath = (path: string, routeState?: { skipIntroAnimation?: boolean }) => {
+    recordOpenPath(path);
     navigate(path, routeState ? { state: routeState } : undefined);
   };
 
   const handleOpenItem = (item: MenuItemConfig) => handleOpenPath(item.path);
+  const handleRecordMenuItem = (item: MenuItemConfig) => recordOpenPath(item.path);
 
   const handleOpenGuide = () => {
     markGuideSeen();
@@ -221,32 +208,42 @@ const MenuPage = () => {
   const renderRecentItems = () => recentItems.length > 0 && (
     <div className="menu-recent-strip" aria-label={t("menu.lastOpened")}>
       <span className="menu-recent-label">{t("menu.lastOpened")}</span>
-      {recentItems.map((item) => (
-        <button
-          key={item.path}
-          type="button"
-          onClick={() => handleOpenItem(item)}
-          className="menu-recent-chip menu-focusable"
-          aria-label={normalizeBrandName(t(`menuItems.${item.key}.label`))}
-          title={normalizeBrandName(t(`menuItems.${item.key}.label`))}
-        >
-          {formatMenuLabel(t(`menu.${item.key}`))}
-        </button>
-      ))}
+      {recentItems.map((item) => {
+        const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
+        return isNativeApp ? (
+          <button
+            key={item.path}
+            type="button"
+            onClick={() => handleOpenItem(item)}
+            className="menu-recent-chip menu-focusable"
+            aria-label={label}
+            title={label}
+          >
+            {formatMenuLabel(t(`menu.${item.key}`))}
+          </button>
+        ) : (
+          <Link
+            key={item.path}
+            to={item.path}
+            onClick={() => recordOpenPath(item.path)}
+            className="menu-recent-chip menu-focusable"
+            aria-label={label}
+            title={label}
+          >
+            {formatMenuLabel(t(`menu.${item.key}`))}
+          </Link>
+        );
+      })}
     </div>
   );
 
   const renderExpandedCard = (item: MenuItemConfig, desktop = false) => {
     const Icon = item.icon;
     const feedbackCardClass = item.key === "kritikSaran" && !desktop ? " menu-feedback-card" : "";
-    return (
-      <button
-        key={item.path}
-        type="button"
-        onClick={() => handleOpenItem(item)}
-        aria-label={normalizeBrandName(t(`menuItems.${item.key}.label`))}
-        className={`menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}`}
-      >
+    const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
+    const className = `menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}`;
+    const content = (
+      <>
         <span className="menu-card-icon-box">
           <Icon aria-hidden="true" className="menu-card-icon" />
         </span>
@@ -256,7 +253,16 @@ const MenuPage = () => {
             {normalizeBrandName(t(`menuItems.${item.key}.desc`))}
           </span>
         </span>
+      </>
+    );
+    return isNativeApp ? (
+      <button key={item.path} type="button" onClick={() => handleOpenItem(item)} aria-label={label} className={className}>
+        {content}
       </button>
+    ) : (
+      <Link key={item.path} to={item.path} onClick={() => recordOpenPath(item.path)} aria-label={label} className={className}>
+        {content}
+      </Link>
     );
   };
 
@@ -270,14 +276,9 @@ const MenuPage = () => {
             <div className="menu-app-grid">
               {items.map((item) => {
                 const Icon = item.icon;
-                return (
-                  <button
-                    key={item.path}
-                    type="button"
-                    onClick={() => handleOpenItem(item)}
-                    aria-label={normalizeBrandName(t(`menuItems.${item.key}.label`))}
-                    className="menu-card menu-focusable menu-app-card"
-                  >
+                const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
+                const content = (
+                  <>
                     <span className="menu-app-icon">
                       <Icon aria-hidden="true" />
                     </span>
@@ -298,7 +299,28 @@ const MenuPage = () => {
                         {normalizeBrandName(t(`menuItems.${item.key}.desc`))}
                       </span>
                     </span>
+                  </>
+                );
+                return isNativeApp ? (
+                  <button
+                    key={item.path}
+                    type="button"
+                    onClick={() => handleOpenItem(item)}
+                    aria-label={label}
+                    className="menu-card menu-focusable menu-app-card"
+                  >
+                    {content}
                   </button>
+                ) : (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => recordOpenPath(item.path)}
+                    aria-label={label}
+                    className="menu-card menu-focusable menu-app-card"
+                  >
+                    {content}
+                  </Link>
                 );
               })}
             </div>
@@ -323,20 +345,36 @@ const MenuPage = () => {
             {t("menu.deepSearchTitle")} ({filteredDeepResults.length}{filteredDeepResults.length === 24 ? "+" : ""})
           </h2>
           <div className="menu-deep-result-list">
-            {filteredDeepResults.map((result) => (
-              <button
-                key={result.path}
-                type="button"
-                onClick={() => handleOpenPath(result.path)}
-                className="menu-deep-result menu-focusable"
-              >
-                <span className="menu-deep-result-copy">
-                  <span className="menu-card-title menu-deep-result-title">{normalizeBrandName(result.title)}</span>
-                  <span className="menu-card-description menu-deep-result-snippet">{normalizeBrandName(result.snippet)}</span>
-                </span>
-                <span className="menu-muted shrink-0 text-xs">{t("menu.open")}</span>
-              </button>
-            ))}
+            {filteredDeepResults.map((result) => {
+              const content = (
+                <>
+                  <span className="menu-deep-result-copy">
+                    <span className="menu-card-title menu-deep-result-title">{normalizeBrandName(result.title)}</span>
+                    <span className="menu-card-description menu-deep-result-snippet">{normalizeBrandName(result.snippet)}</span>
+                  </span>
+                  <span className="menu-muted shrink-0 text-xs">{t("menu.open")}</span>
+                </>
+              );
+              return isNativeApp ? (
+                <button
+                  key={result.path}
+                  type="button"
+                  onClick={() => handleOpenPath(result.path)}
+                  className="menu-deep-result menu-focusable"
+                >
+                  {content}
+                </button>
+              ) : (
+                <Link
+                  key={result.path}
+                  to={result.path}
+                  onClick={() => recordOpenPath(result.path)}
+                  className="menu-deep-result menu-focusable"
+                >
+                  {content}
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
@@ -374,7 +412,7 @@ const MenuPage = () => {
             className="menu-mobile-sidebar-backdrop"
           />
           <MenuSidebar
-            onOpenItem={handleOpenItem}
+            onOpenItem={isNativeApp ? handleOpenItem : handleRecordMenuItem}
             onBrandClick={() => navigate("/")}
             onHomeClick={handleHomeClick}
             onToggleVisibility={() => setIsSidebarVisible(false)}
@@ -399,28 +437,36 @@ const MenuPage = () => {
           <div className="menu-brand menu-mobile-brand-row">
             <div className="menu-mobile-brand-copy">
               <h1 className="menu-page-title menu-brand-title">
+                {isNativeApp ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate("/")}
+                    aria-label={t("nav.backToHome")}
+                    className="menu-brand-home-button menu-focusable"
+                  >
+                    NUMATIK
+                  </button>
+                ) : (
+                  <Link to="/" aria-label={t("nav.backToHome")} className="menu-brand-home-button menu-focusable">
+                    NUMATIK
+                  </Link>
+                )}
+              </h1>
+              {isNativeApp && (
                 <button
                   type="button"
-                  onClick={() => navigate("/")}
+                  onClick={() => handleOpenPath("/")}
                   aria-label={t("nav.backToHome")}
-                  className="menu-brand-home-button menu-focusable"
+                  className="menu-mobile-home-return menu-focusable"
                 >
-                  NUMATIK
+                  <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span>{t("nav.backToHome")}</span>
                 </button>
-              </h1>
-              <button
-                type="button"
-                onClick={() => handleOpenPath("/")}
-                aria-label={t("nav.backToHome")}
-                className="menu-mobile-home-return menu-focusable"
-              >
-                <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>{t("nav.backToHome")}</span>
-              </button>
+              )}
             </div>
           </div>
           <div className="menu-mobile-header-actions">
-            <MenuHeaderControls />
+            <MenuHeaderControls showHomeButton={isNativeApp} />
             <ExitDialog className="menu-control-button menu-mobile-exit-button" />
           </div>
         </header>
@@ -456,6 +502,7 @@ const MenuPage = () => {
             {normalizedQuery
               ? renderSearchResults()
               : renderPrimaryMenu()}
+            {!isNativeApp && !normalizedQuery && <WebMenuInfo />}
           </div>
         </main>
 
@@ -463,7 +510,7 @@ const MenuPage = () => {
 
       <div className={`menu-desktop-layout${isSidebarVisible ? "" : " is-sidebar-hidden"}`}>
         <MenuSidebar
-          onOpenItem={handleOpenItem}
+          onOpenItem={isNativeApp ? handleOpenItem : handleRecordMenuItem}
           onBrandClick={() => navigate("/")}
           onHomeClick={handleHomeClick}
           onToggleVisibility={() => setIsSidebarVisible(false)}
@@ -474,26 +521,34 @@ const MenuPage = () => {
           <header className="menu-desktop-header">
             <div className="menu-landscape-brand">
               <h1 className="menu-page-title menu-brand-title">
-                <button
-                  type="button"
-                  onClick={() => navigate("/")}
-                  aria-label={t("nav.backToHome")}
-                  className="menu-brand-home-button menu-focusable"
-                >
-                  NUMATIK
-                </button>
+                {isNativeApp ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate("/")}
+                    aria-label={t("nav.backToHome")}
+                    className="menu-brand-home-button menu-focusable"
+                  >
+                    NUMATIK
+                  </button>
+                ) : (
+                  <Link to="/" aria-label={t("nav.backToHome")} className="menu-brand-home-button menu-focusable">
+                    NUMATIK
+                  </Link>
+                )}
               </h1>
             </div>
-            <MenuHeaderControls />
-            <button
-              type="button"
-              onClick={() => { playPopSound(); navigate("/"); }}
-              aria-label={t("nav.backToHome")}
-              title={t("nav.backToHome")}
-              className="menu-control-button menu-focusable menu-landscape-exit"
-            >
-              <X aria-hidden="true" className="h-5 w-5" />
-            </button>
+            <MenuHeaderControls showHomeButton={isNativeApp} />
+            {isNativeApp && (
+              <button
+                type="button"
+                onClick={() => { playPopSound(); navigate("/"); }}
+                aria-label={t("nav.backToHome")}
+                title={t("nav.backToHome")}
+                className="menu-control-button menu-focusable menu-landscape-exit"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            )}
           </header>
 
           <div id="menu-desktop-content" className={`menu-desktop-content${normalizedQuery ? " menu-desktop-search-content" : ""}`}>
@@ -539,6 +594,7 @@ const MenuPage = () => {
             {normalizedQuery
               ? renderSearchResults(true)
               : renderPrimaryMenu()}
+            {!isNativeApp && !normalizedQuery && <WebMenuInfo />}
           </div>
         </main>
       </div>
