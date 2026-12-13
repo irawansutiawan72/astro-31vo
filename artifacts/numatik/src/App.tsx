@@ -337,6 +337,9 @@ const SmaBukuAnimasiRotasiPage = lazy(() => import("./pages/ruang-untuk-guru/Sma
 const SmaBukuAnimasiDilatasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiDilatasiPage"));
 const SmaTransformasiMatriksPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTransformasiMatriksPage"));
 const SmaKomposisiTransformasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKomposisiTransformasiPage"));
+const SmaFungsiLogaritmaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiLogaritmaPage"));
+const SmaFungsiAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiAljabarPage"));
+const SmaFungsiNonAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiNonAljabarPage"));
 const NumatikGamePage = lazy(() => import("./pages/ruang-untuk-guru/NumatikGamePage"));
 const NumatikMetropolisPage = lazy(() => import("./games/numatik-metropolis/NumatikMetropolisPage.tsx"));
 const NumatikCityRiderPage = lazy(() => import("./pages/ruang-untuk-guru/NumatikCityRiderPage"));
@@ -1587,6 +1590,18 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/komposisi-transformasi-geometri"
               element={<SmaKomposisiTransformasiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-logaritma"
+              element={<SmaFungsiLogaritmaPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-aljabar"
+              element={<SmaFungsiAljabarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-non-aljabar"
+              element={<SmaFungsiNonAljabarPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear/sistem-persamaan-linear-tiga-variabel"

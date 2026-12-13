@@ -209,9 +209,9 @@ export const SMA_TOPICS: SmaTopic[] = [
     title: "Fungsi dan Pemodelannya (Peminatan MIPA)",
     slug: "fungsi-dan-pemodelannya",
     subtopics: [
-      { title: "Fungsi Trigonometri dan Grafiknya", slug: "fungsi-trigonometri-dan-grafiknya" },
-      { title: "Fungsi Nilai Mutlak, Fungsi Tangga, dan Fungsi Piecewise", slug: "fungsi-nilai-mutlak-tangga-piecewise" },
-      { title: "Pemodelan Fenomena Nyata Menggunakan Fungsi", slug: "pemodelan-fenomena-nyata-menggunakan-fungsi" },
+      { title: "Fungsi Logaritma", slug: "fungsi-logaritma" },
+      { title: "Fungsi Aljabar", slug: "fungsi-aljabar" },
+      { title: "Fungsi Non Aljabar", slug: "fungsi-non-aljabar" },
     ],
   },
   {
