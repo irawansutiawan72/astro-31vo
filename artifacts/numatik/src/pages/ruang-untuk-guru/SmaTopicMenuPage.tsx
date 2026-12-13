@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, BookOpen, ClipboardList, GraduationCap } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -33,16 +33,19 @@ const modeConfig: Record<SmaLearningMode, {
 const SmaTopicMenuPage = () => {
   const navigate = useNavigate();
   const { mode: modeParam, topicSlug } = useParams<{ mode: string; topicSlug?: string }>();
-  const mode = modeParam === "tugas-tugas-latihan-mandiri" ? modeParam : "buku-animasi";
+  const mode =
+    modeParam === "buku-animasi" || modeParam === "tugas-tugas-latihan-mandiri"
+      ? modeParam
+      : null;
+  if (!mode) return <Navigate to={BASE_PATH} replace />;
+
   const config = modeConfig[mode];
   const Icon = config.icon;
   const topics = getSmaTopicsForMode(mode);
   const selectedTopic = topics.find((topic) => topic.slug === topicSlug);
-  const availableItems = (selectedTopic?.subtopics ?? topics).filter(
-    (item) =>
-      mode === "buku-animasi" ||
-      (item.slug !== "identitas-dan-rumus-rumus-trigonometri" && item.slug !== "rumus-rumus-trigonometri"),
-  );
+  if (topicSlug && !selectedTopic) return <Navigate to={BASE_PATH} replace />;
+
+  const availableItems = selectedTopic?.subtopics ?? topics;
   const items =
     mode === "buku-animasi" && selectedTopic?.slug === "polinomial"
       ? availableItems.map((item) =>

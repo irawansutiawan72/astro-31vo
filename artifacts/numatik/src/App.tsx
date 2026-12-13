@@ -1,5 +1,5 @@
 import { Capacitor } from "@capacitor/core";
-import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import MenuPage from "./pages/MenuPage";
 import { initGA, trackPageView } from '@/lib/analytics';
 import { Toaster } from "@/components/ui/toaster";
@@ -24,6 +24,7 @@ import { AnimationProvider } from "@/contexts/AnimationContext";
 import PageLoader from "@/components/PageLoader";
 import MenuSidebar from "@/components/MenuSidebar";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
+import { getSmaTopicsForMode } from "@/data/smaTopics";
 import { useSound } from "@/contexts/SoundContext";
 import { recordRecentMenuPath } from "@/lib/menuRecent";
 // Sidebar destinations load eagerly so desktop navigation does not suspend on route changes.
@@ -89,6 +90,67 @@ const WebMenuRedirect = () => {
       replace
     />
   );
+};
+
+const SMA_BOOKS_PATH = "/ruang-untuk-guru/sma/buku-animasi";
+const SMA_PRACTICE_PATH = "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri";
+const CONTENT_PATHS = {
+  books: "/buku-animasi-matematika",
+  practice: "/tugas-latihan-mandiri",
+};
+const TOPIC_ACRONYMS: Record<string, string> = {
+  fpb: "FPB",
+  kpk: "KPK",
+  lkpd: "LKPD",
+  pph: "PPh",
+  plsv: "PLSV",
+  ptlsv: "PTLSV",
+  sd: "SD",
+  sma: "SMA",
+  smp: "SMP",
+  snbt: "SNBT",
+  spldv: "SPLDV",
+  spltv: "SPLTV",
+  tka: "TKA",
+  utbk: "UTBK",
+};
+
+const isPathWithin = (pathname: string, basePath: string) =>
+  pathname === basePath || pathname.startsWith(`${basePath}/`);
+
+const formatTopicSlug = (slug: string) =>
+  slug
+    .split("-")
+    .filter(Boolean)
+    .map((word) => TOPIC_ACRONYMS[word.toLowerCase()] ?? `${word[0].toUpperCase()}${word.slice(1)}`)
+    .join(" ");
+
+const getSmaTopicName = (pathname: string) => {
+  const isBook = isPathWithin(pathname, SMA_BOOKS_PATH);
+  const basePath = isBook ? SMA_BOOKS_PATH : SMA_PRACTICE_PATH;
+  const mode = isBook ? "buku-animasi" : "tugas-latihan-mandiri";
+  const [topicSlug, subtopicSlug] = pathname.slice(basePath.length).split("/").filter(Boolean);
+  const topic = getSmaTopicsForMode(mode).find((item) => item.slug === topicSlug);
+  return topic?.subtopics.find((item) => item.slug === subtopicSlug)?.title
+    ?? topic?.title;
+};
+
+const getContentPageType = (pathname: string) => {
+  if (isPathWithin(pathname, CONTENT_PATHS.practice) || isPathWithin(pathname, SMA_PRACTICE_PATH)) {
+    return "Latihan Matematika";
+  }
+  if (isPathWithin(pathname, SMA_BOOKS_PATH)) return "Matematika SMA";
+  if (isPathWithin(pathname, CONTENT_PATHS.books)) return "Buku Animasi Matematika";
+  return null;
+};
+
+const getVisibleTopicHeading = () => {
+  const headings = [...document.querySelectorAll("main h1")];
+  const heading = headings.find((item) => {
+    const style = window.getComputedStyle(item);
+    return style.display !== "none" && style.visibility !== "hidden" && item.getBoundingClientRect().width > 0;
+  });
+  return heading?.textContent?.replace(/\s+/g, " ").trim() || "";
 };
 
 // ── Lazy-loaded pages ──────────────────────────────────────────────────────
@@ -226,20 +288,7 @@ const ModelMatematikaPtLSVLKPDPage = lazy(() => import("./pages/lkpd/plsv-ptlsv/
 const ATPPage = lazy(() => import("./pages/ATPPage"));
 const GuruLayout = lazy(() => import("./components/GuruLayout"));
 const SmaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPage"));
-const SdPage = lazy(() => import("./pages/ruang-untuk-guru/SdPage"));
-const SdComingSoonPage = lazy(() =>
-  import("./pages/ruang-untuk-guru/SdPage").then((module) => ({ default: module.SdComingSoonPage })),
-);
-const SdBukuAnimasiPage = lazy(() => import("./pages/ruang-untuk-guru/SdBukuAnimasiPage"));
-const SdBukuAnimasiTopicPage = lazy(() =>
-  import("./pages/ruang-untuk-guru/SdBukuAnimasiPage").then((module) => ({
-    default: module.SdBukuAnimasiTopicPage,
-  })),
-);
-const IntensifUtbkPage = lazy(() => import("./pages/ruang-untuk-guru/IntensifUtbkPage"));
-const SmaComingSoonPage = lazy(() => import("./pages/ruang-untuk-guru/SmaComingSoonPage"));
 const SmaTopicMenuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTopicMenuPage"));
-const SmaSubtopicComingSoonPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSubtopicComingSoonPage"));
 const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaGeometriRuangKedudukanPage"));
 const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
 const SmaJarakGarisBidangBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakGarisBidangBangunRuangPage"));
@@ -693,8 +742,6 @@ const PKPenerapanKontekstualPage = lazy(() => import("./pages/tugas-latihan-mand
 
 // Numatik Gamez Pages
 const NumatikGamezPage = lazy(() => import("./pages/NumatikGamezPage"));
-const NumatikGamezSmaMenuPage = lazy(() => import("./pages/NumatikGamezSmaMenuPage"));
-const NumatikGamezSmaSubtopicPage = lazy(() => import("./pages/NumatikGamezSmaSubtopicPage"));
 const NumatikGamezUmumPage = lazy(() => import("./pages/NumatikGamezUmumPage"));
 const TetrisGamePage = lazy(() => import("./pages/numatik-gamez/umum/TetrisGamePage"));
 const DinoRunGamePage = lazy(() => import("./pages/numatik-gamez/umum/DinoRunGamePage"));
@@ -1202,6 +1249,8 @@ const AppInner = () => {
   const { soundOn } = useSound();
   const { t } = useTranslation();
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
+  const originalDescription = useRef<string | null>(null);
+  const contentSeoActive = useRef(false);
   useEffect(() => {
     const handleInteraction = () => {
       startGlobalAmbient();
@@ -1217,7 +1266,7 @@ const AppInner = () => {
   }, []);
 
   // GA4: track route changes
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     if (isNativeApp) return;
@@ -1225,8 +1274,63 @@ const AppInner = () => {
       .filter((item) => pathname === item.path || pathname.startsWith(`${item.path}/`))
       .sort((left, right) => right.path.length - left.path.length)[0];
     const pageName = pathname === "/" ? t("menu.homeTab") : menuItem ? t(`menuItems.${menuItem.key}.label`) : "";
-    document.title = pageName ? `${pageName} | NUMATIK` : "NUMATIK";
-  }, [isNativeApp, pathname, t]);
+    const contentPageType = getContentPageType(pathname);
+    const descriptionElement = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (originalDescription.current === null) {
+      originalDescription.current = descriptionElement?.content ?? "";
+    }
+
+    let headingObserver: MutationObserver | undefined;
+    let headingObserverTimeout: number | undefined;
+    if (contentPageType) {
+      const smaTopicName = getSmaTopicName(pathname);
+      const visibleTopicHeading = getVisibleTopicHeading();
+      const fallbackTopicName = formatTopicSlug(pathname.split("/").filter(Boolean).slice(-1)[0] ?? "");
+      const applyTopicMetadata = (topicName: string) => {
+        document.title = `${topicName} – ${contentPageType} | NUMATIK`;
+        descriptionElement?.setAttribute(
+          "content",
+          contentPageType === "Latihan Matematika"
+            ? `Latihan matematika ${topicName} untuk menguji pemahaman dan mempelajari pembahasannya di NUMATIK.`
+            : `Pelajari ${topicName} melalui materi matematika bertahap dan contoh pembahasan di NUMATIK.`,
+        );
+      };
+      applyTopicMetadata(smaTopicName || visibleTopicHeading || fallbackTopicName);
+      contentSeoActive.current = true;
+
+      const root = document.getElementById("root");
+      if (!smaTopicName && !visibleTopicHeading && root) {
+        headingObserver = new MutationObserver(() => {
+          const resolvedHeading = getVisibleTopicHeading();
+          if (!resolvedHeading) return;
+          applyTopicMetadata(resolvedHeading);
+          headingObserver?.disconnect();
+          if (headingObserverTimeout !== undefined) window.clearTimeout(headingObserverTimeout);
+        });
+        headingObserver.observe(root, { childList: true, subtree: true, characterData: true });
+        headingObserverTimeout = window.setTimeout(() => headingObserver?.disconnect(), 5000);
+      }
+    } else {
+      document.title = pageName ? `${pageName} | NUMATIK` : "NUMATIK";
+      if (contentSeoActive.current) {
+        descriptionElement?.setAttribute("content", originalDescription.current);
+        contentSeoActive.current = false;
+      }
+    }
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = `https://numatik.app${pathname}`;
+
+    return () => {
+      headingObserver?.disconnect();
+      if (headingObserverTimeout !== undefined) window.clearTimeout(headingObserverTimeout);
+    };
+  }, [isNativeApp, pathname, search, t]);
 
   useEffect(() => {
     if (
@@ -1457,13 +1561,7 @@ const AppInner = () => {
           <Route element={<GuruLayout />}>
             <Route path="/ruang-untuk-guru" element={<RuangUntukGuruPage />} />
             <Route path="/ruang-untuk-guru/sma" element={<SmaPage />} />
-            <Route path="/ruang-untuk-guru/sd" element={<SdPage />} />
-            <Route path="/ruang-untuk-guru/sd/buku-animasi" element={<SdBukuAnimasiPage />} />
-            <Route
-              path="/ruang-untuk-guru/sd/buku-animasi/:classSlug/:topicSlug"
-              element={<SdBukuAnimasiTopicPage />}
-            />
-            <Route path="/ruang-untuk-guru/sd/:sectionSlug" element={<SdComingSoonPage />} />
+            <Route path="/ruang-untuk-guru/sd/*" element={<Navigate to="/ruang-untuk-guru" replace />} />
             <Route path="/ruang-untuk-guru/sma/:mode" element={<SmaTopicMenuPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug" element={<SmaTopicMenuPage />} />
             <Route
@@ -1930,9 +2028,9 @@ const AppInner = () => {
               path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/polinomial-akar-kompleks-identitas-polinomial"
               element={<SmaKompleksPolinomialAkarPage />}
             />
-            <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<SmaSubtopicComingSoonPage />} />
-            <Route path="/ruang-untuk-guru/sma/olimpiade" element={<SmaComingSoonPage />} />
-            <Route path="/ruang-untuk-guru/sma/tes-kemampuan-akademik" element={<SmaComingSoonPage />} />
+            <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
+            <Route path="/ruang-untuk-guru/sma/olimpiade" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
+            <Route path="/ruang-untuk-guru/sma/tes-kemampuan-akademik" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
             <Route path="/ruang-untuk-guru/exam-browser" element={<Navigate to="/exam-browser" replace />} />
             <Route path="/ruang-untuk-guru/numatik-game" element={<NumatikGamePage />} />
             <Route path="/game/numatik-metropolis" element={<NumatikMetropolisPage />} />
@@ -2089,8 +2187,7 @@ const AppInner = () => {
           <Route path="/tentang-aplikasi" element={<TentangAplikasiPage />} />
           <Route path="/kebijakan-privasi" element={<PrivacyPolicyPage />} />
           <Route path="/coming-soon" element={<ComingSoonPage />} />
-          <Route path="/intensif-utbk" element={<IntensifUtbkPage />} />
-          <Route path="/intensif-utbk/:topicSlug" element={<IntensifUtbkPage />} />
+          <Route path="/intensif-utbk/*" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
           <Route path="/menghitung-cepat" element={<MenghitungCepatPage />} />
           <Route path="/menghitung-cepat/perkalian-dengan-11" element={<PerkalianDengan11Page />} />
           <Route path="/menghitung-cepat/kuadrat-berakhiran-5" element={<KuadratBerakhiran5Page />} />
@@ -2308,9 +2405,9 @@ const AppInner = () => {
           <Route path="/numatik-gamez/kelas-9" element={<LegacyNumatikGamezRedirect />} />
           <Route path="/numatik-gamez/kelas-9/*" element={<LegacyNumatikGamezRedirect />} />
           <Route path="/numatik-gamez" element={<NumatikGamezPage />} />
-          <Route path="/numatik-gamez/sma" element={<NumatikGamezSmaMenuPage />} />
-           <Route path="/numatik-gamez/sma/:topicSlug/:subtopicSlug" element={<NumatikGamezSmaSubtopicPage />} />
-           <Route path="/numatik-gamez/sma/:topicSlug" element={<NumatikGamezSmaMenuPage />} />
+          <Route path="/numatik-gamez/sma/:topicSlug/:subtopicSlug" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
+          <Route path="/numatik-gamez/sma/:topicSlug" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
+          <Route path="/numatik-gamez/sma/*" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
           <Route path="/numatik-gamez/umum" element={<NumatikGamezUmumPage />} />
           <Route path="/numatik-gamez/umum/tetris" element={<TetrisGamePage />} />
           <Route path="/numatik-gamez/umum/dino-run" element={<DinoRunGamePage />} />

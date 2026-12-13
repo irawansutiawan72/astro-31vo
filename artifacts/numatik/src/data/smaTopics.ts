@@ -346,8 +346,26 @@ const GEOMETRI_RUANG_SUBTOPICS: SmaSubtopic[] = [
   },
 ];
 
-export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] =>
-  SMA_TOPICS.map((topic) =>
+const SMA_BOOK_TOPICS_WITHOUT_CONTENT = new Set([
+  "limit-dan-kontinuitas",
+  "turunan-fungsi-trigonometri",
+  "integral-fungsi-trigonometri",
+  "irisan-kerucut",
+  "geometri-analitik-vektor-dimensi-tiga",
+]);
+
+const SMA_BOOK_SUBTOPICS_WITHOUT_CONTENT = new Set([
+  "eksponen-dan-logaritma/fungsi-logaritma",
+  "transformasi-geometri/translasi-dan-refleksi",
+]);
+
+const SMA_PRACTICE_SUBTOPICS_WITH_CONTENT = new Set([
+  "eksponen-dan-logaritma/sifat-sifat-eksponen",
+  "eksponen-dan-logaritma/persamaan-eksponen",
+]);
+
+export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] => {
+  const topics = SMA_TOPICS.map((topic) =>
     mode === "buku-animasi"
       ? topic.slug === "lingkaran"
         ? {
@@ -363,3 +381,16 @@ export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] =>
           : topic
       : topic,
   );
+
+  return topics
+    .filter((topic) => mode !== "buku-animasi" || !SMA_BOOK_TOPICS_WITHOUT_CONTENT.has(topic.slug))
+    .map((topic) => ({
+      ...topic,
+      subtopics: topic.subtopics.filter((subtopic) =>
+        mode === "buku-animasi"
+          ? !SMA_BOOK_SUBTOPICS_WITHOUT_CONTENT.has(`${topic.slug}/${subtopic.slug}`)
+          : SMA_PRACTICE_SUBTOPICS_WITH_CONTENT.has(`${topic.slug}/${subtopic.slug}`),
+      ),
+    }))
+    .filter((topic) => topic.subtopics.length > 0);
+};

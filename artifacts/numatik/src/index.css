@@ -9426,3 +9426,29 @@ html.light-mode svg > rect:first-of-type:is(
     font-size: 110%;
   }
 }
+
+@media (min-width: 1024px) {
+  .menu-app-root.menu-web .menu-desktop-layout .menu-desktop-content > .menu-web-intro {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
+  .menu-app-root.menu-web .menu-desktop-layout .menu-desktop-content > .menu-desktop-search-row {
+    display: flex;
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+
+  .menu-app-root.menu-web .menu-desktop-layout .menu-desktop-content > :is(
+    .menu-primary-home,
+    .menu-recent-strip,
+    .menu-announcement,
+    .menu-search-results
+  ) {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+  }
+}

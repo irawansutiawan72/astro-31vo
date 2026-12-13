@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   GraduationCap,
-  School,
   Monitor,
   ListChecks,
   MessageSquareHeart,
@@ -106,12 +105,6 @@ const guruMenuItems = [
     icon: GraduationCap,
     path: "/ruang-untuk-guru/sma",
     desc: "Materi, latihan, dan persiapan matematika jenjang SMA",
-  },
-  {
-    label: "SD",
-    icon: School,
-    path: "/ruang-untuk-guru/sd",
-    desc: "Materi, latihan, dan persiapan matematika jenjang Sekolah Dasar",
   },
   {
     label: "KKTP",

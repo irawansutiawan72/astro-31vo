@@ -72,6 +72,7 @@ const MenuPage = () => {
   const location = useLocation();
   const { t } = useTranslation();
   const { soundOn } = useSound();
+  const BrandHeading = isNativeApp ? "h1" : "div";
   const [searchQuery, setSearchQuery] = useState("");
   const [deepIndex, setDeepIndex] = useState<DeepSearchItem[] | null>(deepIndexCache);
   const [deepIndexLoading, setDeepIndexLoading] = useState(false);
@@ -444,7 +445,7 @@ const MenuPage = () => {
           )}
           <div className="menu-brand menu-mobile-brand-row">
             <div className="menu-mobile-brand-copy">
-              <h1 className="menu-page-title menu-brand-title">
+              <BrandHeading className="menu-page-title menu-brand-title">
                 {isNativeApp ? (
                   <button
                     type="button"
@@ -459,7 +460,7 @@ const MenuPage = () => {
                     NUMATIK
                   </Link>
                 )}
-              </h1>
+              </BrandHeading>
               {isNativeApp && (
                 <button
                   type="button"
@@ -475,7 +476,7 @@ const MenuPage = () => {
           </div>
           <div className="menu-mobile-header-actions">
             <MenuHeaderControls showHomeButton={isNativeApp} />
-            <ExitDialog className="menu-control-button menu-mobile-exit-button" />
+            {isNativeApp && <ExitDialog className="menu-control-button menu-mobile-exit-button" />}
           </div>
         </header>
 
@@ -529,7 +530,7 @@ const MenuPage = () => {
         <main className="menu-desktop-main">
           <header className="menu-desktop-header">
             <div className="menu-landscape-brand">
-              <h1 className="menu-page-title menu-brand-title">
+              <BrandHeading className="menu-page-title menu-brand-title">
                 {isNativeApp ? (
                   <button
                     type="button"
@@ -544,7 +545,7 @@ const MenuPage = () => {
                     NUMATIK
                   </Link>
                 )}
-              </h1>
+              </BrandHeading>
             </div>
             {!isSidebarVisible && !isNativeApp && (
               <button

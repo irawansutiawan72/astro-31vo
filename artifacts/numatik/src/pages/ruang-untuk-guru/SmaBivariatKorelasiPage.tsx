@@ -25,10 +25,12 @@ type ExampleCopy = {
   conclusion: string;
 };
 
-const localizeFormula = (formula: string, language: Language) =>
-  language === "id" || language === "ru"
+const localizeFormula = (formula: string | undefined, language: Language): string => {
+  if (!formula?.trim()) return "";
+  return language === "id" || language === "ru"
     ? formula.replace(/(\d)\.(\d)/g, "$1{,}$2")
     : formula;
+};
 
 const id = {
   title: "Mengukur Kekuatan Hubungan: Korelasi dan Koefisien Determinasi",
@@ -154,6 +156,7 @@ const id = {
         "r<0",
         "r^2=(-0.80)^2=0.64=64\\%",
         "r^2=0.64",
+        "(-0.80)^2=(0.80)^2=0.64",
       ],
       answerMath: "r=-0.80,\\quad r^2=0.64",
       conclusion:
@@ -294,6 +297,7 @@ const en: LessonCopy = {
         "r<0",
         "r^2=(-0.80)^2=0.64=64\\%",
         "r^2=0.64",
+        "(-0.80)^2=(0.80)^2=0.64",
       ],
       answerMath: "r=-0.80,\\quad r^2=0.64",
       conclusion:
@@ -432,6 +436,7 @@ const msMY: LessonCopy = {
         "r<0",
         "r^2=(-0.80)^2=0.64=64\\%",
         "r^2=0.64",
+        "(-0.80)^2=(0.80)^2=0.64",
       ],
       answerMath: "r=-0.80,\\quad r^2=0.64",
       conclusion:
@@ -570,6 +575,7 @@ const ja: LessonCopy = {
         "r<0",
         "r^2=(-0.80)^2=0.64=64\\%",
         "r^2=0.64",
+        "(-0.80)^2=(0.80)^2=0.64",
       ],
       answerMath: "r=-0.80,\\quad r^2=0.64",
       conclusion:
@@ -706,6 +712,7 @@ const zhCN: LessonCopy = {
         "r<0",
         "r^2=(-0.80)^2=0.64=64\\%",
         "r^2=0.64",
+        "(-0.80)^2=(0.80)^2=0.64",
       ],
       answerMath: "r=-0.80,\\quad r^2=0.64",
       conclusion:
@@ -844,6 +851,7 @@ const ru: LessonCopy = {
         "r<0",
         "r^2=(-0.80)^2=0.64=64\\%",
         "r^2=0.64",
+        "(-0.80)^2=(0.80)^2=0.64",
       ],
       answerMath: "r=-0.80,\\quad r^2=0.64",
       conclusion:
@@ -1318,22 +1326,27 @@ const ExampleCard = ({
             {copy.discussionLabel}
           </p>
           <ol className="space-y-3">
-            {example.steps.map((step, stepIndex) => (
-              <li
-                key={`${example.title}-${stepIndex}`}
-                className="flex gap-3 text-sm leading-6 text-slate-300"
-              >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-cyan-300/15 text-xs font-black text-cyan-100">
-                  {stepIndex + 1}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p>{step}</p>
-                  <div className="mt-2 overflow-x-auto rounded-xl border border-cyan-300/15 bg-cyan-300/5 px-2 py-1 text-center text-slate-100">
-                    <BlockMath math={localizeFormula(example.math[stepIndex], language)} />
+            {example.steps.map((step, stepIndex) => {
+              const formula = localizeFormula(example.math[stepIndex], language);
+              return (
+                <li
+                  key={`${example.title}-${stepIndex}`}
+                  className="flex gap-3 text-sm leading-6 text-slate-300"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-cyan-300/15 text-xs font-black text-cyan-100">
+                    {stepIndex + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p>{step}</p>
+                    {formula && (
+                      <div className="mt-2 overflow-x-auto rounded-xl border border-cyan-300/15 bg-cyan-300/5 px-2 py-1 text-center text-slate-100">
+                        <BlockMath math={formula} />
+                      </div>
+                    )}
                   </div>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         </div>
         <div className="rounded-2xl border border-emerald-300/20 bg-emerald-400/10 p-4">

@@ -45,8 +45,8 @@ const MenuSidebar = ({
     <aside className={`menu-sidebar${isVisible ? "" : " is-hidden"}`}>
       <div className="menu-sidebar-brand">
         <div className="menu-sidebar-brand-heading">
-          <h1 className="menu-page-title menu-brand-title">
-            {isNativeApp ? (
+          {isNativeApp ? (
+            <h1 className="menu-page-title menu-brand-title">
               <button
                 type="button"
                 onClick={onBrandClick}
@@ -55,12 +55,14 @@ const MenuSidebar = ({
               >
                 NUMATIK
               </button>
-            ) : (
+            </h1>
+          ) : (
+            <div className="menu-page-title menu-brand-title">
               <Link to="/" aria-label={t("nav.backToHome")} className="menu-brand-home-button menu-focusable">
                 NUMATIK
               </Link>
-            )}
-          </h1>
+            </div>
+          )}
           {onToggleVisibility && (
             <button
               type="button"
