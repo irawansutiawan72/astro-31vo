@@ -271,7 +271,10 @@ const MenuPage = () => {
   const renderPrimaryMenu = () => (
     <div className="menu-primary-home">
       {MENU_SECTIONS.map((section) => {
-        const items = MENU_ITEMS.filter((item) => item.group === section.group);
+        const sectionItems = MENU_ITEMS.filter((item) => item.group === section.group);
+        const items = !isNativeApp && section.group === "tools"
+          ? [...sectionItems, ...MENU_ITEMS.filter((item) => item.key === "donate")]
+          : sectionItems;
         const sectionLabel = !isNativeApp
           ? {
               learn: "Belajar Asyik",
@@ -280,7 +283,7 @@ const MenuPage = () => {
             }[section.group] ?? t(section.labelKey)
           : t(section.labelKey);
         return (
-          <section key={section.group} className="menu-primary-section">
+          <section key={section.group} className={`menu-primary-section menu-section-${section.group}`}>
             <h2 className="menu-section-title">{sectionLabel}</h2>
             <div className="menu-app-grid">
               {items.map((item) => {
