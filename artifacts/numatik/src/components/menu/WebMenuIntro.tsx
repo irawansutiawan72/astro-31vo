@@ -12,7 +12,7 @@ const WebMenuIntro = () => {
         <img
           src="/logo-numatik.png"
           alt="Logo NUMATIK"
-          className="h-14 w-14 shrink-0 rounded-2xl border border-border bg-white p-1.5 object-contain sm:h-16 sm:w-16"
+          className="h-16 w-16 shrink-0 rounded-2xl border border-border bg-white p-1.5 object-contain sm:h-20 sm:w-20"
         />
         <div className="min-w-0">
           <h2 id={headingId} className="text-lg font-bold leading-snug text-[color:var(--menu-text)] sm:text-2xl">

@@ -31,14 +31,14 @@ const WebMenuInfo = () => {
   return (
     <section className="border-t border-border bg-card/70 px-5 py-9 text-[color:var(--menu-text)] sm:px-8 sm:py-12">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-7 max-w-3xl">
+        <header className="mb-7 w-full">
           <p className="mb-2 text-sm font-bold uppercase tracking-[0.14em] text-[color:var(--menu-accent)]">
             Belajar, berlatih, berkembang
           </p>
           <h2 className="text-2xl font-bold leading-tight text-[color:var(--menu-text)] sm:text-3xl">
             Setiap langkah kecil membawamu lebih dekat pada matematika
           </h2>
-          <p className="mt-3 text-base leading-7 text-[color:var(--menu-muted)]">
+          <p className="mt-3 text-justify text-base leading-7 text-[color:var(--menu-muted)]">
             NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) menghadirkan pengalaman belajar matematika yang aktif dan terarah. Pahami konsep, coba tantangan, lalu gunakan pembahasan untuk melihat sejauh mana pemahamanmu berkembang.
           </p>
         </header>
