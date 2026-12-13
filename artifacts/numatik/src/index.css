@@ -9464,13 +9464,3 @@ html.light-mode svg > rect:first-of-type:is(
     flex: 1 1 auto;
   }
 }
-
-/* Web: Alat Ajaib berisi 6 tombol (termasuk Donasi) dalam satu baris */
-.menu-app-root.menu-web .menu-desktop-layout:not(.is-sidebar-hidden) .menu-section-tools .menu-app-grid {
-  grid-template-columns: repeat(6, minmax(0, 168px));
-  justify-content: center;
-}
-
-.menu-app-root.menu-web .menu-desktop-layout.is-sidebar-hidden .menu-section-tools .menu-app-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}

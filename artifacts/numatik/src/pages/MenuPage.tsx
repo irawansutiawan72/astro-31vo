@@ -272,15 +272,12 @@ const MenuPage = () => {
     <div className="menu-primary-home">
       {MENU_SECTIONS.map((section) => {
         const sectionItems = MENU_ITEMS.filter((item) => item.group === section.group);
-        const items = !isNativeApp && section.group === "tools"
-          ? [...sectionItems, ...MENU_ITEMS.filter((item) => item.key === "donate")]
-          : sectionItems;
         const sectionLabel = t(section.labelKey);
         return (
           <section key={section.group} className={`menu-primary-section menu-section-${section.group}`}>
             <h2 className="menu-section-title">{sectionLabel}</h2>
             <div className="menu-app-grid">
-              {items.map((item) => {
+              {sectionItems.map((item) => {
                 const Icon = item.icon;
                 const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
                 const content = (
