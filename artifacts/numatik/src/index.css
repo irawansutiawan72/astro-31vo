@@ -2431,6 +2431,11 @@
     max-width: 168px;
   }
 
+  .menu-web .menu-desktop-layout:not(.is-sidebar-hidden) .menu-app-title {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
   .menu-app-title {
     font-size: 13px;
   }
@@ -3276,6 +3281,11 @@
 
   .menu-app-root .menu-desktop-layout:not(.is-sidebar-hidden) .menu-app-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .menu-web .menu-desktop-layout:not(.is-sidebar-hidden) .menu-app-title {
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.3;
   }
 
   .menu-app-root .menu-recent-strip {

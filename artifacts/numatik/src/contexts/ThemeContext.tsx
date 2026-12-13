@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { Capacitor } from "@capacitor/core";
 import { readLocalStorage, writeLocalStorage } from "@/lib/localStorage";
 
 export type Theme = "dark" | "light" | "forest" | "ocean" | "sunset" | "pastel";
@@ -15,14 +16,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const DARK_THEMES: Theme[] = ["dark", "ocean"];
 const VALID_THEMES: Theme[] = ["dark", "light", "forest", "ocean", "sunset", "pastel"];
 const STORAGE_KEY = "numatik-theme";
+const DEFAULT_THEME: Theme = Capacitor.isNativePlatform() ? "dark" : "light";
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
   // Initial load from localStorage — sets data-theme on <html> before first paint
   useEffect(() => {
-    const saved = readLocalStorage(STORAGE_KEY) || "dark";
-    const resolved = VALID_THEMES.includes(saved as Theme) ? (saved as Theme) : "dark";
+    const saved = readLocalStorage(STORAGE_KEY) || DEFAULT_THEME;
+    const resolved = VALID_THEMES.includes(saved as Theme) ? (saved as Theme) : DEFAULT_THEME;
     applyTheme(resolved);
     setThemeState(resolved);
   }, []);
