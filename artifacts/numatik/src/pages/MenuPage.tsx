@@ -18,6 +18,7 @@ import MenuSidebar from "@/components/MenuSidebar";
 import ExitDialog from "@/components/ExitDialog";
 import { MENU_ITEMS, MENU_SECTIONS, type MenuItemConfig } from "@/data/menuConfig";
 import { MENU_ANNOUNCEMENTS } from "@/data/menuAnnouncements";
+import WebMenuIntro from "@/components/menu/WebMenuIntro";
 import WebMenuInfo from "@/components/menu/WebMenuInfo";
 import { playPopSound } from "@/hooks/useAudio";
 import { useResponsiveSidebarVisibility } from "@/hooks/useResponsiveSidebarVisibility";
@@ -270,9 +271,16 @@ const MenuPage = () => {
     <div className="menu-primary-home">
       {MENU_SECTIONS.map((section) => {
         const items = MENU_ITEMS.filter((item) => item.group === section.group);
+        const sectionLabel = !isNativeApp
+          ? {
+              learn: "Belajar Asyik",
+              practice: "Latihan dan Tantangan",
+              tools: "Alat Ajaib",
+            }[section.group] ?? t(section.labelKey)
+          : t(section.labelKey);
         return (
           <section key={section.group} className="menu-primary-section">
-            <h2 className="menu-section-title">{t(section.labelKey)}</h2>
+            <h2 className="menu-section-title">{sectionLabel}</h2>
             <div className="menu-app-grid">
               {items.map((item) => {
                 const Icon = item.icon;
@@ -472,6 +480,7 @@ const MenuPage = () => {
         </header>
 
         <main id="menu-mobile-main" className="menu-mobile-main">
+          {!isNativeApp && <WebMenuIntro />}
           <div className="menu-search-box">
             <Search aria-hidden="true" className="menu-search-icon" />
             <label htmlFor="mobile-menu-search" className="sr-only">{t("menu.searchAriaLabel")}</label>
@@ -552,6 +561,7 @@ const MenuPage = () => {
           </header>
 
           <div id="menu-desktop-content" className={`menu-desktop-content${normalizedQuery ? " menu-desktop-search-content" : ""}`}>
+            {!isNativeApp && <WebMenuIntro />}
             <div className="menu-desktop-search-row">
               {!isSidebarVisible && (
                 <button
