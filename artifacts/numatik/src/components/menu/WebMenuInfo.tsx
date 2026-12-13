@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Gamepad2 } from "lucide-react";
+import { BookOpen, CheckCircle2, Gamepad2, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const informationLinks = [
@@ -69,6 +69,13 @@ const WebMenuInfo = () => {
                 {label}
               </Link>
             ))}
+            <Link
+              to="/donasi"
+              className="inline-flex min-h-11 items-center justify-center gap-2 justify-self-start rounded-xl bg-amber-400 px-6 font-bold text-slate-900 shadow-sm hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Heart aria-hidden="true" className="h-4 w-4" />
+              Donasi
+            </Link>
           </nav>
           <div className="mt-4 border-t border-border pt-4">
             <h3 className="font-bold text-[color:var(--menu-text)]">Kontak</h3>

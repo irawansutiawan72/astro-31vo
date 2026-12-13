@@ -14,7 +14,6 @@ type MenuSidebarProps = {
 };
 
 const DONATION_ITEM = MENU_ITEMS.find((item) => item.key === "donate");
-const FEEDBACK_ITEM = MENU_ITEMS.find((item) => item.key === "kritikSaran");
 
 const normalizeMenuLabel = (label: string, language: string) => {
   if (label !== label.toLocaleUpperCase(language)) return label;
@@ -161,17 +160,6 @@ const MenuSidebar = ({
             <span>{normalizeMenuLabel(t("menu.donate"), i18n.language)}</span>
           </Link>
         )
-      )}
-      {!isNativeApp && FEEDBACK_ITEM && (
-        <Link
-          to={FEEDBACK_ITEM.path}
-          onClick={() => onOpenItem?.(FEEDBACK_ITEM)}
-          aria-label={normalizeMenuLabel(t("menuItems.kritikSaran.label"), i18n.language)}
-          className="menu-sidebar-link menu-focusable"
-        >
-          <FEEDBACK_ITEM.icon aria-hidden="true" className="h-5 w-5 shrink-0" />
-          <span>{normalizeMenuLabel(t("menu.kritikSaran"), i18n.language)}</span>
-        </Link>
       )}
     </aside>
   );
