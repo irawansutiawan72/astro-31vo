@@ -8,19 +8,24 @@ const learningLinks = [
       "Konsep kelas 7, 8, dan 9 dijelaskan bertahap dengan gambar bergerak, sehingga rumus tidak sekadar dihafal.",
   },
   {
-    to: "/tugas-latihan-mandiri/kelas-7",
-    title: "Latihan Mandiri Kelas 7",
-    description: "Soal latihan per topik untuk memeriksa pemahaman siswa kelas 7.",
+    to: "/tugas-latihan-mandiri",
+    title: "Latihan Mandiri",
+    description: "Pilih kelas dan topik, lalu kerjakan soal latihan untuk memeriksa pemahamanmu.",
   },
   {
-    to: "/tugas-latihan-mandiri/kelas-8",
-    title: "Latihan Mandiri Kelas 8",
-    description: "Soal latihan per topik untuk siswa kelas 8.",
+    to: "/tugas-latihan-mandiri/bilangan-bulat",
+    title: "Latihan Bilangan Bulat",
+    description: "Soal latihan operasi bilangan bulat untuk kelas 7.",
   },
   {
-    to: "/tugas-latihan-mandiri/kelas-9",
-    title: "Latihan Mandiri Kelas 9",
-    description: "Soal latihan per topik untuk siswa kelas 9.",
+    to: "/tugas-latihan-mandiri/aljabar",
+    title: "Latihan Aljabar",
+    description: "Soal latihan bentuk aljabar untuk kelas 7.",
+  },
+  {
+    to: "/tugas-latihan-mandiri/perbandingan",
+    title: "Latihan Perbandingan",
+    description: "Soal latihan perbandingan untuk kelas 7.",
   },
   {
     to: "/bank-soal",
