@@ -96,14 +96,48 @@
     "soundOff": "Nyalakan suara",
     "themeButton": "Pilih tema",
     "donateBanner": "Dukung NUMATIK agar terus berkembang",
+    "webIntro": {
+      "logoAlt": "Logo NUMATIK",
+      "title": "Yuk, taklukkan matematika dengan cara yang seru!",
+      "description": "NUMATIK adalah platform pembelajaran matematika untuk SMP dan SMA. Ada buku animasi 3D, latihan soal, sampai game 3D. Belajar jadi ceria, semangat, dan tetap terarah!"
+    },
+    "webInfo": {
+      "eyebrow": "Belajar, berlatih, berkembang",
+      "title": "Setiap langkah kecil membawamu lebih dekat pada matematika",
+      "description": "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) menghadirkan pengalaman belajar matematika yang aktif dan terarah. Pahami konsep, coba tantangan, lalu gunakan pembahasan untuk melihat sejauh mana pemahamanmu berkembang.",
+      "highlights": {
+        "concepts": {
+          "title": "Pahami konsep",
+          "description": "Jelajahi materi dengan buku animasi yang membantu ide matematika terasa lebih nyata."
+        },
+        "practice": {
+          "title": "Latihan dengan arah",
+          "description": "Kerjakan soal bertahap, lalu gunakan pembahasan untuk memahami prosesnya."
+        },
+        "challenge": {
+          "title": "Tantang dirimu",
+          "description": "Asah strategi dan konsistensi lewat permainan matematika yang interaktif."
+        }
+      },
+      "informationLabel": "Informasi NUMATIK",
+      "links": {
+        "about": "Tentang Aplikasi",
+        "biography": "Biografi",
+        "references": "Sumber Referensi",
+        "feedback": "Kritik & Saran",
+        "privacy": "Kebijakan Privasi",
+        "donate": "Donasi"
+      },
+      "contact": "Kontak"
+    },
     "announcements": {
       "sidebarSectionShortcuts": "Baru: klik Belajar, Latihan, atau Alat di sidebar untuk langsung menuju bagiannya."
     },
     "sections": {
       "featured": "Fitur andalan",
-      "learn": "Belajar",
-      "practice": "Latihan dan tes",
-      "tools": "Alat bantu",
+      "learn": "Belajar Asyik",
+      "practice": "Latihan dan Tantangan",
+      "tools": "Alat Ajaib",
       "more": "Lainnya"
     },
     "teacherRoom": "RUANG GURU",

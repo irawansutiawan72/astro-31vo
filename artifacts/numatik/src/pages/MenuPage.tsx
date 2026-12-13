@@ -275,13 +275,7 @@ const MenuPage = () => {
         const items = !isNativeApp && section.group === "tools"
           ? [...sectionItems, ...MENU_ITEMS.filter((item) => item.key === "donate")]
           : sectionItems;
-        const sectionLabel = !isNativeApp
-          ? {
-              learn: "Belajar Asyik",
-              practice: "Latihan dan Tantangan",
-              tools: "Alat Ajaib",
-            }[section.group] ?? t(section.labelKey)
-          : t(section.labelKey);
+        const sectionLabel = t(section.labelKey);
         return (
           <section key={section.group} className={`menu-primary-section menu-section-${section.group}`}>
             <h2 className="menu-section-title">{sectionLabel}</h2>

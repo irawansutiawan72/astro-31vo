@@ -440,14 +440,48 @@
     "soundOff": "Hidupkan bunyi",
     "themeButton": "Pilih tema",
     "donateBanner": "Sokong NUMATIK untuk terus berkembang",
+    "webIntro": {
+      "logoAlt": "Logo NUMATIK",
+      "title": "Jom kuasai matematik dengan cara yang menyeronokkan!",
+      "description": "NUMATIK ialah platform pembelajaran matematik untuk pelajar sekolah menengah. Terokai buku animasi 3D, latihan soalan dan permainan 3D. Belajar dengan ceria, bersemangat dan terarah!"
+    },
+    "webInfo": {
+      "eyebrow": "Belajar, berlatih, berkembang",
+      "title": "Setiap langkah kecil membawa anda lebih dekat kepada matematik",
+      "description": "NUMATIK menawarkan pengalaman pembelajaran matematik yang aktif dan terarah. Fahami konsep, cuba cabaran, kemudian gunakan penerangan jawapan untuk melihat perkembangan pemahaman anda.",
+      "highlights": {
+        "concepts": {
+          "title": "Fahami konsep",
+          "description": "Terokai bahan dengan buku animasi yang menjadikan idea matematik lebih mudah dibayangkan."
+        },
+        "practice": {
+          "title": "Berlatih dengan terarah",
+          "description": "Selesaikan soalan secara berperingkat, kemudian gunakan penerangan jawapan untuk memahami langkahnya."
+        },
+        "challenge": {
+          "title": "Cabar diri anda",
+          "description": "Asah strategi dan konsistensi melalui permainan matematik interaktif."
+        }
+      },
+      "informationLabel": "Maklumat NUMATIK",
+      "links": {
+        "about": "Tentang Aplikasi",
+        "biography": "Biografi",
+        "references": "Sumber Rujukan",
+        "feedback": "Maklum Balas",
+        "privacy": "Dasar Privasi",
+        "donate": "Sumbangan"
+      },
+      "contact": "Hubungi"
+    },
     "announcements": {
       "sidebarSectionShortcuts": "Baharu: pilih Belajar, Latihan atau Alat di menu sisi untuk terus ke bahagian tersebut."
     },
     "sections": {
       "featured": "Ciri pilihan",
-      "learn": "Belajar",
-      "practice": "Latihan dan ujian",
-      "tools": "Alat bantu",
+      "learn": "Belajar dengan Seronok",
+      "practice": "Latihan dan Cabaran",
+      "tools": "Alat Menarik",
       "more": "Lain-lain"
     },
     "teacherRoom": "BILIK GURU",

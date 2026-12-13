@@ -440,14 +440,48 @@
     "soundOff": "开启声音",
     "themeButton": "选择主题",
     "donateBanner": "支持 NUMATIK 持续发展",
+    "webIntro": {
+      "logoAlt": "NUMATIK 标志",
+      "title": "用有趣的方式攻克数学！",
+      "description": "NUMATIK 是面向初高中学生的数学学习平台，提供 3D 动画教材、练习题和 3D 游戏，让学习充满乐趣、动力并且循序渐进。"
+    },
+    "webInfo": {
+      "eyebrow": "学习、练习、成长",
+      "title": "每一小步，都让你更接近理解数学",
+      "description": "NUMATIK 带来积极且有指导的数学学习体验。理解概念、尝试挑战，并通过解析了解自己的进步。",
+      "highlights": {
+        "concepts": {
+          "title": "理解概念",
+          "description": "通过动画教材探索内容，让数学概念更直观易懂。"
+        },
+        "practice": {
+          "title": "有目标地练习",
+          "description": "循序渐进地完成题目，再通过解析理解解题思路。"
+        },
+        "challenge": {
+          "title": "挑战自己",
+          "description": "通过互动数学游戏锻炼策略与坚持能力。"
+        }
+      },
+      "informationLabel": "NUMATIK 信息",
+      "links": {
+        "about": "关于应用",
+        "biography": "开发者简介",
+        "references": "参考资料",
+        "feedback": "意见反馈",
+        "privacy": "隐私政策",
+        "donate": "捐赠"
+      },
+      "contact": "联系方式"
+    },
     "announcements": {
       "sidebarSectionShortcuts": "新功能：点击侧边栏中的“学习”“练习”或“工具”可直接跳转到相应部分。"
     },
     "sections": {
       "featured": "推荐功能",
-      "learn": "学习",
-      "practice": "练习与测试",
-      "tools": "工具",
+      "learn": "趣味学习",
+      "practice": "练习与挑战",
+      "tools": "实用工具",
       "more": "更多"
     },
     "teacherRoom": "教师空间",

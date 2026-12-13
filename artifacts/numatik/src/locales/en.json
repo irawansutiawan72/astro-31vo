@@ -96,14 +96,48 @@
     "soundOff": "Turn sound on",
     "themeButton": "Choose theme",
     "donateBanner": "Support NUMATIK as it grows",
+    "webIntro": {
+      "logoAlt": "NUMATIK logo",
+      "title": "Make learning math an exciting adventure!",
+      "description": "NUMATIK is a math-learning platform for middle and high school students. Explore 3D animated books, practice questions, and 3D games. Learn with joy, confidence, and a clear path forward!"
+    },
+    "webInfo": {
+      "eyebrow": "Learn, practice, grow",
+      "title": "Every small step brings you closer to understanding math",
+      "description": "NUMATIK offers an active, guided math-learning experience. Build your understanding, take on challenges, and use the worked explanations to see how far you have progressed.",
+      "highlights": {
+        "concepts": {
+          "title": "Understand the concepts",
+          "description": "Explore lessons with animated books that make mathematical ideas easier to visualize."
+        },
+        "practice": {
+          "title": "Practice with purpose",
+          "description": "Work through questions step by step, then read the explanations to understand the reasoning."
+        },
+        "challenge": {
+          "title": "Challenge yourself",
+          "description": "Build your strategy and consistency with interactive math games."
+        }
+      },
+      "informationLabel": "NUMATIK information",
+      "links": {
+        "about": "About the app",
+        "biography": "Biography",
+        "references": "References",
+        "feedback": "Feedback",
+        "privacy": "Privacy policy",
+        "donate": "Donate"
+      },
+      "contact": "Contact"
+    },
     "announcements": {
       "sidebarSectionShortcuts": "New: select Learn, Practice, or Tools in the sidebar to jump to that section."
     },
     "sections": {
       "featured": "Featured",
-      "learn": "Learn",
-      "practice": "Practice and tests",
-      "tools": "Tools",
+      "learn": "Enjoy Learning",
+      "practice": "Practice and Challenges",
+      "tools": "Amazing Tools",
       "more": "More"
     },
     "teacherRoom": "TEACHER ROOM",

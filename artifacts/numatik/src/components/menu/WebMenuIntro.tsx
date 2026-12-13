@@ -1,7 +1,9 @@
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 
 const WebMenuIntro = () => {
   const headingId = useId();
+  const { t } = useTranslation();
 
   return (
     <section
@@ -11,15 +13,15 @@ const WebMenuIntro = () => {
       <div className="mx-auto flex w-full max-w-5xl items-center gap-4 sm:gap-5">
         <img
           src="/logo-numatik.png"
-          alt="Logo NUMATIK"
+          alt={t("menu.webIntro.logoAlt")}
           className="h-16 w-16 shrink-0 rounded-2xl border border-border bg-white p-1.5 object-contain sm:h-20 sm:w-20"
         />
         <div className="min-w-0">
           <h1 id={headingId} className="text-lg font-bold leading-snug text-[color:var(--menu-text)] sm:text-2xl">
-            Yuk, taklukkan matematika dengan cara yang seru!
+            {t("menu.webIntro.title")}
           </h1>
           <p className="mt-2 text-sm leading-6 text-[color:var(--menu-muted)] sm:text-base sm:leading-7">
-            NUMATIK adalah platform pembelajaran matematika untuk SMP dan SMA. Ada buku animasi 3D, latihan soal, sampai game 3D. Belajar jadi ceria, semangat, dan tetap terarah!
+            {t("menu.webIntro.description")}
           </p>
         </div>
       </div>

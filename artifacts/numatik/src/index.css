@@ -1249,7 +1249,8 @@
 }
 
 .menu-brand h1,
-.menu-sidebar-brand h1 {
+.menu-sidebar-brand h1,
+.menu-sidebar-brand .menu-brand-title {
   margin: 0;
   font-family: var(--font-display), sans-serif;
   font-size: 18px;
@@ -3017,6 +3018,10 @@
   }
 
   .menu-app-root .menu-sidebar-brand h1 {
+    font-size: clamp(16px, 1.8vw, 28px);
+  }
+
+  .menu-app-root .menu-sidebar-brand .menu-brand-title {
     font-size: clamp(16px, 1.8vw, 28px);
   }
 
