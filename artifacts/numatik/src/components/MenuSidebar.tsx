@@ -1,8 +1,10 @@
 import { Capacitor } from "@capacitor/core";
+import { Fragment } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Heart, Home, Menu } from "lucide-react";
+import { CircleHelp, Heart, Home, Menu } from "lucide-react";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
+import { markGuideSeen } from "@/lib/guideVisit";
 
 type MenuSidebarProps = {
   activePath?: string;
@@ -102,7 +104,7 @@ const MenuSidebar = ({
             <span>{t("menu.homeTab")}</span>
           </Link>
         )}
-        {MENU_ITEMS.filter((item) => item.group === "more" && item.key !== "donate" && item.key !== "settings" && item.key !== "biography" && (isNativeApp || item.key !== "kritikSaran")).map((item) => {
+        {MENU_ITEMS.filter((item) => item.group === "more" && item.key !== "donate" && item.key !== "settings" && (isNativeApp || !["kritikSaran", "gratitude", "reference"].includes(item.key))).map((item) => {
           const ItemIcon = item.icon;
           const isActive = activePath === item.path || location.pathname === item.path;
           const label = normalizeMenuLabel(t(`menuItems.${item.key}.label`), i18n.language);
@@ -113,7 +115,7 @@ const MenuSidebar = ({
               <span>{normalizeMenuLabel(t(`menu.${item.key}`), i18n.language)}</span>
             </>
           );
-          return isNativeApp ? (
+          const entry = isNativeApp ? (
             <button
               key={item.path}
               type="button"
@@ -135,6 +137,22 @@ const MenuSidebar = ({
             >
               {content}
             </Link>
+          );
+          return (
+            <Fragment key={item.path}>
+              {!isNativeApp && item.key === "about" && (
+                <Link
+                  to="/petunjuk"
+                  onClick={markGuideSeen}
+                  aria-current={location.pathname === "/petunjuk" ? "page" : undefined}
+                  className={`menu-sidebar-link menu-focusable${location.pathname === "/petunjuk" ? " is-active" : ""}`}
+                >
+                  <CircleHelp aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  <span>{t("menu.guideTooltip")}</span>
+                </Link>
+              )}
+              {entry}
+            </Fragment>
           );
         })}
       </nav>

@@ -9497,3 +9497,9 @@ html.light-mode svg > rect:first-of-type:is(
   color: #0f172a;
   font-weight: 700;
 }
+
+/* Web: tombol Pengaturan tampil juga di HP */
+.menu-app-root.menu-web .menu-mobile-header .menu-mobile-settings {
+  display: grid;
+  place-items: center;
+}

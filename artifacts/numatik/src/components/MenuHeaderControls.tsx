@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -29,6 +30,7 @@ interface MenuHeaderControlsProps {
 }
 
 const MenuHeaderControls = ({ showHomeButton = true }: MenuHeaderControlsProps) => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { language, setLanguage } = useLanguage();
@@ -222,20 +224,22 @@ const MenuHeaderControls = ({ showHomeButton = true }: MenuHeaderControlsProps) 
         )}
       </div>
 
-      <button
-        type="button"
-        aria-label={t("menu.guideTooltip")}
-        title={t("menu.guideTooltip")}
-        onClick={() => {
-          playPopSound();
-          markGuideSeen();
-          setOpenPicker(null);
-          navigate("/petunjuk");
-        }}
-        className="menu-control-button menu-focusable menu-guide-header-button"
-      >
-        <CircleHelp aria-hidden="true" className="h-5 w-5" />
-      </button>
+      {isNativeApp && (
+        <button
+          type="button"
+          aria-label={t("menu.guideTooltip")}
+          title={t("menu.guideTooltip")}
+          onClick={() => {
+            playPopSound();
+            markGuideSeen();
+            setOpenPicker(null);
+            navigate("/petunjuk");
+          }}
+          className="menu-control-button menu-focusable menu-guide-header-button"
+        >
+          <CircleHelp aria-hidden="true" className="h-5 w-5" />
+        </button>
+      )}
 
       <button
         type="button"

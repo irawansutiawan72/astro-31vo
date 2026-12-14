@@ -1,8 +1,9 @@
+import { Capacitor } from "@capacitor/core";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowUpRight, Monitor, Smartphone } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -15,6 +16,7 @@ const TentangAplikasiPage = () => {
   const { isDark } = useTheme();
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const gratitude = t("menu.gratitude");
   const privacyPolicyLabel = pickLang(privacyPolicyTranslations, language).linkLabel;
   const skipIntroAnimation = location.state?.skipIntroAnimation === true;
   const androidAppUrl = "https://play.google.com/store/apps/details?id=com.numatik.official";
@@ -162,6 +164,25 @@ const TentangAplikasiPage = () => {
             {t("tentang.copyright")}
           </p>
         </div>
+
+        {!Capacitor.isNativePlatform() && (
+          <nav aria-label={t("menu.webInfo.informationLabel")} className="mt-6 flex flex-wrap justify-center gap-3">
+            {[
+              { to: "/biografi", label: t("menu.webInfo.links.biography") },
+              { to: "/ucapan-terima-kasih", label: gratitude.charAt(0) + gratitude.slice(1).toLowerCase() },
+              { to: "/referensi", label: t("menu.webInfo.links.references") },
+            ].map(({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                onClick={() => playPopSound()}
+                className="inline-flex min-h-11 items-center rounded-xl border border-border bg-card/80 px-5 text-sm font-bold text-primary hover:bg-card"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         <button
           onClick={() => { playPopSound(); navigate("/kebijakan-privasi"); }}
