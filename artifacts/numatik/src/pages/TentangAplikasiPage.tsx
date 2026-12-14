@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowUpRight, Monitor, Smartphone } from "lucide-react";
 import Starfield from "@/components/Starfield";
@@ -13,7 +12,6 @@ import { privacyPolicyTranslations } from "@/data/privacyPolicy";
 const TentangAplikasiPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const containerRef = useRef<HTMLDivElement>(null);
   const { isDark } = useTheme();
   const { language } = useLanguage();
   const { t } = useTranslation();
@@ -21,15 +19,8 @@ const TentangAplikasiPage = () => {
   const skipIntroAnimation = location.state?.skipIntroAnimation === true;
   const androidAppUrl = "https://play.google.com/store/apps/details?id=com.numatik.official";
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    if (containerRef.current) {
-      containerRef.current.scrollTop = 0;
-    }
-  }, []);
-
   return (
-    <div ref={containerRef} className={`relative min-h-screen flex flex-col items-center gradient-space overflow-hidden${skipIntroAnimation ? " skip-intro-animation" : ""}`}>
+    <div className={`relative min-h-screen flex flex-col items-center gradient-space overflow-hidden${skipIntroAnimation ? " skip-intro-animation" : ""}`}>
       <Starfield />
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -131,7 +122,7 @@ const TentangAplikasiPage = () => {
 
         <div className="animate-slide-up mb-6" style={{ animationDelay: '0.39s' }}>
           <div className="relative rounded-2xl p-[1.5px] bg-gradient-to-br from-green-400 via-emerald-500 to-teal-500 shadow-[0_0_24px_rgba(16,185,129,0.18)]">
-            <div className={`rounded-2xl px-6 py-5 flex flex-wrap items-center gap-4 ${isDark ? "bg-[#0a1f2e]" : "bg-white/90"}`}>
+            <div className={`rounded-2xl px-6 py-5 grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-4 md:grid-cols-[3rem_minmax(0,1fr)_auto] ${isDark ? "bg-[#0a1f2e]" : "bg-white/90"}`}>
               <div
                 className="shrink-0 flex items-center justify-center w-12 h-12 rounded-xl border"
                 style={{
@@ -157,7 +148,7 @@ const TentangAplikasiPage = () => {
                 href={androidAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-400/15 px-4 py-2 font-display text-[10px] font-bold tracking-wide text-emerald-200 transition-colors hover:bg-emerald-400/25"
+                className="col-span-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-400/15 px-4 py-2 font-display text-[10px] font-bold tracking-wide text-emerald-200 transition-colors hover:bg-emerald-400/25 md:col-span-1 md:w-auto"
               >
                 {t("tentang.androidButton")}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

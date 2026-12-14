@@ -1023,6 +1023,11 @@
     0 0 36px rgba(255,170,54,0.28);
 }
 
+:is([data-theme="light"], [data-theme="pastel"], [data-theme="sunset"]) .menu-sidebar-brand .menu-brand-title {
+  color: #1d4ed8;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.75), 0 0 8px rgba(37,99,235,0.18);
+}
+
 .menu-card-description,
 .menu-muted {
   color: var(--menu-muted);
@@ -1144,6 +1149,11 @@
   min-height: 100dvh;
 }
 
+.app-route-transition {
+  width: 100%;
+  min-height: 100dvh;
+}
+
 .menu-mobile-sidebar-layer {
   display: none;
 }
@@ -1257,6 +1267,12 @@
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: 0.1em;
+}
+
+.menu-sidebar-brand .menu-brand-title {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
 }
 
 .menu-brand-title {
@@ -3018,11 +3034,11 @@
   }
 
   .menu-app-root .menu-sidebar-brand h1 {
-    font-size: clamp(16px, 1.8vw, 28px);
+    font-size: clamp(18px, 1.4vw, 22px);
   }
 
   .menu-app-root .menu-sidebar-brand .menu-brand-title {
-    font-size: clamp(16px, 1.8vw, 28px);
+    font-size: clamp(18px, 1.4vw, 22px);
   }
 
   .menu-app-root .menu-sidebar-brand > p {

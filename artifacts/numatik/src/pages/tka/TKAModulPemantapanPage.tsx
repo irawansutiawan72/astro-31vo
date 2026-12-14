@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -64,8 +63,6 @@ const TKAModulPemantapanPage = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-
   const handleClick = (name: string) => {
     const path = routes[name];
     if (path) { playPopSound(); navigate(path); }

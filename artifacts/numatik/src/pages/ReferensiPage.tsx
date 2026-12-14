@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Starfield from "@/components/Starfield";
@@ -40,10 +39,6 @@ const ReferensiPage = () => {
   const location = useLocation();
   const { t } = useTranslation();
   const skipIntroAnimation = location.state?.skipIntroAnimation === true;
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <div className={`relative min-h-screen flex flex-col items-center gradient-space overflow-hidden${skipIntroAnimation ? " skip-intro-animation" : ""}`}>

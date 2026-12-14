@@ -393,10 +393,6 @@ const KonversiSatuanPage = () => {
   const [toUnit, setToUnit] = useState<string>("cm");
   const [result, setResult] = useState<string>("");
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   // Update units when category changes
   useEffect(() => {
     const category = unitCategories.find(c => c.id === selectedCategory);

@@ -102,7 +102,7 @@ const MenuSidebar = ({
             <span>{t("menu.homeTab")}</span>
           </Link>
         )}
-        {MENU_ITEMS.filter((item) => item.group === "more" && item.key !== "donate" && item.key !== "settings" && (isNativeApp || item.key !== "kritikSaran")).map((item) => {
+        {MENU_ITEMS.filter((item) => item.group === "more" && item.key !== "donate" && item.key !== "settings" && item.key !== "biography" && (isNativeApp || item.key !== "kritikSaran")).map((item) => {
           const ItemIcon = item.icon;
           const isActive = activePath === item.path || location.pathname === item.path;
           const label = normalizeMenuLabel(t(`menuItems.${item.key}.label`), i18n.language);

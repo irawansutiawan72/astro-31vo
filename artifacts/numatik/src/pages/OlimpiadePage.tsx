@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -221,8 +220,6 @@ const OlimpiadePage = () => {
         : isLight
           ? "gradient-snow"
           : "gradient-space";
-
-  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const handleClick = (name: string) => {
     const path = routes[name];

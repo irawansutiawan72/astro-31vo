@@ -7,6 +7,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { playPopSound, startGlobalAmbient } from "@/hooks/useAudio";
@@ -20,7 +21,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { SoundProvider } from "@/contexts/SoundContext";
 import { MusicProvider } from "@/contexts/MusicContext";
 import { FontProvider } from "@/contexts/FontContext";
-import { AnimationProvider } from "@/contexts/AnimationContext";
+import { AnimationProvider, useAnimations } from "@/contexts/AnimationContext";
 import PageLoader from "@/components/PageLoader";
 import MenuSidebar from "@/components/MenuSidebar";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
@@ -1138,11 +1139,68 @@ const queryClient = new QueryClient({
   },
 });
 
-const scrollPositionsByEntry = new Map<string, number>();
+type ScrollPosition = { top: number; left: number };
+type ScrollSnapshot = {
+  window: ScrollPosition;
+  elements: Record<string, ScrollPosition>;
+};
 
-const ScrollToTop = () => {
+const scrollPositionsByEntry = new Map<string, ScrollSnapshot>();
+const scrollPositionsByRoute = new Map<string, ScrollSnapshot>();
+
+const getScrollElementSelector = (element: HTMLElement) => {
+  const segments: string[] = [];
+  let current: HTMLElement | null = element;
+
+  while (current && current !== document.body && current !== document.documentElement) {
+    if (current.id) {
+      const parentSelector = `#${CSS.escape(current.id)}`;
+      return segments.length
+        ? `${parentSelector} > ${segments.reverse().join(" > ")}`
+        : parentSelector;
+    }
+
+    const parentElement: HTMLElement | null = current.parentElement;
+    if (!parentElement) break;
+    const siblingIndex = Array.from(parentElement.children).indexOf(current) + 1;
+    segments.push(`${current.tagName.toLowerCase()}:nth-child(${siblingIndex})`);
+    current = parentElement;
+  }
+
+  return segments.length ? `body > ${segments.reverse().join(" > ")}` : "body";
+};
+
+const getScrollableElements = () =>
+  Array.from(document.body.querySelectorAll<HTMLElement>("*")).filter((element) => {
+    const style = window.getComputedStyle(element);
+    const canScrollVertically = ["auto", "scroll"].includes(style.overflowY)
+      && element.scrollHeight > element.clientHeight;
+    const canScrollHorizontally = ["auto", "scroll"].includes(style.overflowX)
+      && element.scrollWidth > element.clientWidth;
+    return canScrollVertically || canScrollHorizontally;
+  });
+
+const captureScrollSnapshot = (previous?: ScrollSnapshot): ScrollSnapshot => {
+  const elements = { ...previous?.elements };
+  getScrollableElements().forEach((element) => {
+    const selector = getScrollElementSelector(element);
+    if (element.scrollTop || element.scrollLeft) {
+      elements[selector] = { top: element.scrollTop, left: element.scrollLeft };
+    } else {
+      delete elements[selector];
+    }
+  });
+
+  return {
+    window: { top: window.scrollY, left: window.scrollX },
+    elements,
+  };
+};
+
+const ScrollRestoration = () => {
   const location = useLocation();
   const navigationType = useNavigationType();
+  const routeKey = `${location.pathname}${location.search}${location.hash}`;
 
   useEffect(() => {
     const previousScrollRestoration = window.history.scrollRestoration;
@@ -1155,13 +1213,44 @@ const ScrollToTop = () => {
 
   useLayoutEffect(() => {
     const entryKey = location.key;
+    const previousSnapshot = navigationType === "POP"
+      ? scrollPositionsByEntry.get(entryKey) ?? scrollPositionsByRoute.get(routeKey)
+      : scrollPositionsByRoute.get(routeKey);
+    if (previousSnapshot) scrollPositionsByEntry.set(entryKey, previousSnapshot);
     let restoring = false;
     let retryCount = 0;
     let retryTimer: number | undefined;
     let retryFrame: number | undefined;
 
-    const saveScrollPosition = () => {
-      if (!restoring) scrollPositionsByEntry.set(entryKey, window.scrollY);
+    const saveSnapshot = (snapshot: ScrollSnapshot) => {
+      scrollPositionsByEntry.set(entryKey, snapshot);
+      scrollPositionsByRoute.set(routeKey, snapshot);
+    };
+
+    const saveWindowPosition = () => {
+      if (restoring) return;
+      const previous = scrollPositionsByEntry.get(entryKey);
+      saveSnapshot({
+        window: { top: window.scrollY, left: window.scrollX },
+        elements: { ...previous?.elements },
+      });
+    };
+
+    const saveElementPosition = (event: Event) => {
+      if (restoring || !(event.target instanceof HTMLElement)) return;
+      const element = event.target;
+      const selector = getScrollElementSelector(element);
+      const previous = scrollPositionsByEntry.get(entryKey);
+      const elements = { ...previous?.elements };
+      if (element.scrollTop || element.scrollLeft) {
+        elements[selector] = { top: element.scrollTop, left: element.scrollLeft };
+      } else {
+        delete elements[selector];
+      }
+      saveSnapshot({
+        window: { top: window.scrollY, left: window.scrollX },
+        elements,
+      });
     };
 
     const stopRestoring = () => {
@@ -1175,16 +1264,10 @@ const ScrollToTop = () => {
     };
 
     const cancelOnInteraction = () => stopRestoring();
-
-    const savedPosition = navigationType === "POP"
-      ? scrollPositionsByEntry.get(entryKey)
-      : undefined;
-
-    if (savedPosition === undefined) {
+    if (!previousSnapshot) {
       window.scrollTo(0, 0);
-      if (navigationType !== "POP") scrollPositionsByEntry.set(entryKey, 0);
-    } else if (savedPosition === 0) {
-      window.scrollTo(0, 0);
+      getScrollableElements().forEach((element) => element.scrollTo(0, 0));
+      saveSnapshot(captureScrollSnapshot());
     } else {
       restoring = true;
       window.addEventListener("wheel", cancelOnInteraction, { passive: true });
@@ -1194,17 +1277,36 @@ const ScrollToTop = () => {
 
       const restorePosition = () => {
         if (!restoring) return;
-        window.scrollTo(0, savedPosition);
+        window.scrollTo(previousSnapshot.window.left, previousSnapshot.window.top);
+        let allPositionsRestored = true;
+        Object.entries(previousSnapshot.elements).forEach(([selector, position]) => {
+          const element = document.querySelector<HTMLElement>(selector);
+          if (!element) {
+            allPositionsRestored = false;
+            return;
+          }
+          if (!element.getClientRects().length) return;
+          element.scrollTo(position.left, position.top);
+          if (
+            Math.abs(element.scrollTop - position.top) >= 2
+            || Math.abs(element.scrollLeft - position.left) >= 2
+          ) {
+            allPositionsRestored = false;
+          }
+        });
 
-        if (Math.abs(window.scrollY - savedPosition) < 2) {
+        if (
+          allPositionsRestored
+          && Math.abs(window.scrollY - previousSnapshot.window.top) < 2
+          && Math.abs(window.scrollX - previousSnapshot.window.left) < 2
+        ) {
           stopRestoring();
           return;
         }
 
         retryCount += 1;
         if (retryCount >= 40) {
-          const maximumScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          window.scrollTo(0, Math.min(savedPosition, maximumScroll));
+          window.scrollTo(previousSnapshot.window.left, previousSnapshot.window.top);
           stopRestoring();
           return;
         }
@@ -1219,14 +1321,18 @@ const ScrollToTop = () => {
       }, 50);
     }
 
-    window.addEventListener("scroll", saveScrollPosition, { passive: true });
+    window.addEventListener("scroll", saveWindowPosition, { passive: true });
+    document.addEventListener("scroll", saveElementPosition, { capture: true, passive: true });
     return () => {
       const restorationWasPending = restoring;
       stopRestoring();
-      window.removeEventListener("scroll", saveScrollPosition);
-      if (!restorationWasPending) saveScrollPosition();
+      window.removeEventListener("scroll", saveWindowPosition);
+      document.removeEventListener("scroll", saveElementPosition, true);
+      if (!restorationWasPending) {
+        saveSnapshot(captureScrollSnapshot(scrollPositionsByEntry.get(entryKey)));
+      }
     };
-  }, [location.key, navigationType]);
+  }, [location.key, location.pathname, location.search, location.hash, navigationType, routeKey]);
 
   return null;
 };
@@ -1246,6 +1352,8 @@ const hidePracticeGradeLabels = () => {
 const AppInner = () => {
   const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
+  const { animationsOn } = useAnimations();
+  const prefersReducedMotion = useReducedMotion();
   const { soundOn } = useSound();
   const { t } = useTranslation();
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
@@ -1266,7 +1374,16 @@ const AppInner = () => {
   }, []);
 
   // GA4: track route changes
-  const { pathname, search } = useLocation();
+  const location = useLocation();
+  const { pathname, search } = location;
+  const previousAnimatedPath = useRef(pathname);
+  const animateRoute = animationsOn && !prefersReducedMotion && previousAnimatedPath.current !== pathname;
+  const isMainMenuRoute = pathname === "/" || (isNativeApp && pathname === "/menu");
+  const routeTransitionDuration = isMainMenuRoute ? 0.4 : 0.28;
+
+  useLayoutEffect(() => {
+    previousAnimatedPath.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
     if (isNativeApp) return;
@@ -1365,7 +1482,7 @@ const AppInner = () => {
 
   return (
     <>
-      <ScrollToTop />
+      <ScrollRestoration />
       <Suspense fallback={<PageLoader />}>
         <div className={[
           pathname === "/buku-animasi-matematika" || pathname.startsWith("/buku-animasi-matematika/")
@@ -1410,6 +1527,16 @@ const AppInner = () => {
           </>
         )}
         <div className={activeMenuItem ? "menu-route-content" : undefined}>
+        <motion.div
+          key={pathname}
+          className="app-route-transition"
+          initial={animateRoute ? { opacity: 0 } : false}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: animateRoute ? routeTransitionDuration : 0,
+            ease: [0.4, 0, 0.2, 1],
+          }}
+        >
         <Routes>
           <Route path="/" element={isNativeApp ? <WelcomePage /> : <MenuPage />} />
           <Route path="/menu" element={isNativeApp ? <MenuPage /> : <WebMenuRedirect />} />
@@ -2723,6 +2850,7 @@ const AppInner = () => {
 
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </motion.div>
         </div>
         </div>
       </Suspense>

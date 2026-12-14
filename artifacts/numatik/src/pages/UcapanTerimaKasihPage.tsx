@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowLeft, Heart, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -12,10 +11,6 @@ const AcknowledgementsPage = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const isWhite = theme === "pastel";
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -9,10 +8,6 @@ import { playPopSound } from "@/hooks/useAudio";
 const BiografiPage = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import { privacyPolicyTranslations } from "@/data/privacyPolicy";
@@ -8,10 +7,6 @@ import Starfield from "@/components/Starfield";
 const PrivacyPolicyPage = () => {
   const { language } = useLanguage();
   const copy = pickLang(privacyPolicyTranslations, language);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <main className="relative min-h-screen overflow-hidden gradient-space">
