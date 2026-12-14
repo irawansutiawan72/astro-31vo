@@ -1,4 +1,5 @@
 import { pickLang } from "@/lib/pickLang";
+import { Capacitor } from "@capacitor/core";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -1277,6 +1278,17 @@ function getSlides(language: Language): Slide[] {
     },
   }, language);
 
+  /* Versi web langsung menampilkan menu (tanpa tombol MULAI); versi Android tetap. */
+  const webFirstStep = pickLang({
+    id: "Buka halaman beranda, Menu Utama langsung tampil",
+    en: "Open the home page — the Main Menu appears right away",
+    ja: "ホームページを開くと、メインメニューがすぐに表示されます",
+    "ms-MY": "Buka halaman utama, Menu Utama terus dipaparkan",
+    "zh-CN": "打开首页，主菜单会直接显示",
+    ru: "Откройте главную страницу — главное меню появится сразу",
+  }, language);
+  const s1Steps = Capacitor.isNativePlatform() ? s1.steps : [webFirstStep, ...s1.steps.slice(1)];
+
   return [
     /* ── 1: Welcome ── */
     {
@@ -1286,7 +1298,7 @@ function getSlides(language: Language): Slide[] {
       color: "text-cyan-400",
       bgGradient: "from-cyan-900/30 to-blue-900/30",
       description: s1.desc,
-      steps: s1.steps,
+      steps: s1Steps,
       mockup: <MenuMockup />,
     },
     /* ── 2: Navigation ── */
