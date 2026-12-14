@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -121,7 +122,7 @@ const calcTrans = {
    INTERACTIVE SCALE CALCULATOR
 ───────────────────────────────────────────────────────────── */
 const ScaleCalculator = ({ language }: { language: Language }) => {
-  const ct = calcTrans[language];
+  const ct = pickLang(calcTrans, language);
   const [shape, setShape] = useState<"tabung" | "kerucut" | "bola">("tabung");
   const [kR, setKR] = useState(2);
   const [kT, setKT] = useState(1);
@@ -564,12 +565,12 @@ const secTitles: Record<Language, [string, string, string, string, string]> = {
 type Sec = { title: string; icon: string; content: React.ReactNode };
 
 function getSections(language: Language): Sec[] {
-  const t = secTitles[language];
-  const s0 = sec0Trans[language];
-  const s1 = sec1Trans[language];
-  const s2 = sec2Trans[language];
-  const s3 = sec3Trans[language];
-  const s4 = sec4Trans[language];
+  const t = pickLang(secTitles, language);
+  const s0 = pickLang(sec0Trans, language);
+  const s1 = pickLang(sec1Trans, language);
+  const s2 = pickLang(sec2Trans, language);
+  const s3 = pickLang(sec3Trans, language);
+  const s4 = pickLang(sec4Trans, language);
   return [
     {
       title: t[0],
@@ -985,8 +986,8 @@ const PerubahanVolumePage = () => {
   const { language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const pt = pageTrans[language];
-  const s0 = slide0Trans[language];
+  const pt = pickLang(pageTrans, language);
+  const s0 = pickLang(slide0Trans, language);
   const sections = getSections(language);
   const exampleList = getExamples(language);
 

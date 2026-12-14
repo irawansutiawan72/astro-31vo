@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import MateriTopicPage from "@/components/MateriTopicPage";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -36,7 +37,7 @@ const translations = {
 
 const RelasiFungsiPage = () => {
   const { language } = useLanguage();
-  const t = translations[language as keyof typeof translations];
+  const t = pickLang(translations, language as keyof typeof translations);
 
   const subtopics = [
     { label: t.sub1, path: "/buku-animasi-matematika/relasi-dan-fungsi/pengertian-relasi", icon: "🔗" },

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { GoogleSignInButton } from "@/components/tka/GoogleSignInButton";
 import type { Language } from "@/contexts/LanguageContext";
@@ -96,7 +97,7 @@ const errorMessage = (code: unknown, copy: (typeof translations)[Language]) => {
 };
 
 const TkaOtpVerification = ({ language, packageNumber, onVerified }: Props) => {
-  const copy = translations[language];
+  const copy = pickLang(translations, language);
   const [idToken, setIdToken] = useState("");
   const [challengeId, setChallengeId] = useState("");
   const [code, setCode] = useState("");

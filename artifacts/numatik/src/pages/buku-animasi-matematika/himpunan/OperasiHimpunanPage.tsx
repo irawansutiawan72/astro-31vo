@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -524,7 +525,7 @@ const OperasiHimpunanPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const lang = language as "id" | "en" | "ja";
-  const t = translations[lang];
+  const t = pickLang(translations, lang);
 
   const [expanded, setExpanded] = useState<string[]>(["union", "intersection", "difference", "complement"]);
   const toggle = (s: string) => {

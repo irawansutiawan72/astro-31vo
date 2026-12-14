@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -555,7 +556,7 @@ const PosisiRelatifTitikDanGarisPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = T[language];
+  const t = pickLang(T, language);
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
 
   const toggleSection = (id: string) => {

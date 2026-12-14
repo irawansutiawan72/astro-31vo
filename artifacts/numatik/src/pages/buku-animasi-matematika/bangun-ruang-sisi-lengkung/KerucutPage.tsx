@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -66,7 +67,7 @@ const cone3DLabels: Record<Language, {
   },
 };
 const InteractiveCone3D = ({ language }: { language: Language }) => {
-  const L = cone3DLabels[language];
+  const L = pickLang(cone3DLabels, language);
   const [rotX, setRotX] = useState(-22);
   const [rotY, setRotY] = useState(28);
   const [isDragging, setIsDragging] = useState(false);
@@ -270,7 +271,7 @@ const unsurSvgLabels: Record<Language, string[]> = {
   ja: ["T = 頂点", "t = 高さ", "r = 半径", "s = 母線", "O = 底面の中心"],
 };
 const UnsurSVG = ({ language }: { language: Language }) => {
-  const L = unsurSvgLabels[language];
+  const L = pickLang(unsurSvgLabels, language);
   return (
   <svg viewBox="0 0 300 240" className="w-full max-w-sm mx-auto my-2" aria-label="Unsur-unsur kerucut">
     <defs>
@@ -345,7 +346,7 @@ const luasKerucutSvgLabels: Record<Language, { selimut: string; alas: string }> 
   ja: { selimut: "側面", alas: "底面" },
 };
 const LuasKerucutSVG = ({ language }: { language: Language }) => {
-  const L = luasKerucutSvgLabels[language];
+  const L = pickLang(luasKerucutSvgLabels, language);
   /* Sector geometry: apex at (140,55), R=90, sector angle=150°
      half-angle=75°, opening downward
      x1=140+90·cos15°≈227, y1=55+90·sin15°≈78
@@ -627,7 +628,7 @@ const coneNetAnimTrans: Record<Language, {
   },
 };
 const ConeNetAnimation = ({ language }: { language: Language }) => {
-  const L = coneNetAnimTrans[language];
+  const L = pickLang(coneNetAnimTrans, language);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animFrameRef = useRef<number>(0);
   const startTimeRef = useRef<number>(0);
@@ -941,7 +942,7 @@ const kerucutCountSvgLabels: Record<Language, string[]> = {
   ja: ["面① — 側面（曲面）", "面② — 底面（平面）", "辺① — 底面の円周", "頂点① — 頂点", "2つの面・1つの辺・1つの頂点"],
 };
 const KerucutUnsurCountSVG = ({ language }: { language: Language }) => {
-  const L = kerucutCountSvgLabels[language];
+  const L = pickLang(kerucutCountSvgLabels, language);
   return (
   <svg viewBox="0 0 280 215" className="w-full max-w-xs mx-auto my-2" aria-label="Sisi rusuk titik sudut kerucut">
     <defs>
@@ -995,7 +996,7 @@ const selimutJuringSvgLabels: Record<Language, { kerucut: string; dibuka: string
   ja: { kerucut: "円錐", dibuka: "展開", busur: "弧 = 底面の円周", theta: "θ = (r ÷ s) × 360°", selimut: "側面", juring: "= 扇形" },
 };
 const SelimutJuringAnimSVG = ({ language }: { language: Language }) => {
-  const L = selimutJuringSvgLabels[language];
+  const L = pickLang(selimutJuringSvgLabels, language);
   return (
   <svg viewBox="0 0 315 195" className="w-full max-w-sm mx-auto my-2" aria-label="Selimut kerucut dibuka menjadi juring">
     <defs>
@@ -1332,8 +1333,8 @@ const unsurQuizUiTrans: Record<Language, {
 };
 
 const UnsurSoalQuiz = ({ language }: { language: Language }) => {
-  const ui = unsurQuizUiTrans[language];
-  const soalUnsur = soalUnsurMeta.map((m, i) => ({ ...m, ...soalUnsurTrans[language][i] }));
+  const ui = pickLang(unsurQuizUiTrans, language);
+  const soalUnsur = soalUnsurMeta.map((m, i) => ({ ...m, ...pickLang(soalUnsurTrans, language)[i] }));
   const [pilihan, setPilihan] = useState<Record<number, string>>({});
   const [selesai, setSelesai] = useState(false);
   const [showPembahasan, setShowPembahasan] = useState<Record<number, boolean>>({});
@@ -1446,7 +1447,7 @@ const UnsurSoalQuiz = ({ language }: { language: Language }) => {
                 className="flex items-center gap-1.5 text-xs font-semibold text-amber-400/80 hover:text-amber-300 transition-colors cursor-pointer"
               >
                 <span>{pembahasanOpen ? "▲" : "▼"}</span>
-                <span>{pembahasanOpen ? toggleLabelsTrans[language].hide : toggleLabelsTrans[language].show}</span>
+                <span>{pembahasanOpen ? pickLang(toggleLabelsTrans, language).hide : pickLang(toggleLabelsTrans, language).show}</span>
               </button>
 
               {pembahasanOpen && (
@@ -1960,13 +1961,13 @@ const slide7Trans = {
 };
 
 function getSections(language: Language): Sec[] {
-  const s1 = slide1Trans[language];
-  const s2 = slide2Trans[language];
-  const s3 = slide3Trans[language];
-  const s4 = slide4Trans[language];
-  const s5 = slide5Trans[language];
-  const s6 = slide6Trans[language];
-  const s7 = slide7Trans[language];
+  const s1 = pickLang(slide1Trans, language);
+  const s2 = pickLang(slide2Trans, language);
+  const s3 = pickLang(slide3Trans, language);
+  const s4 = pickLang(slide4Trans, language);
+  const s5 = pickLang(slide5Trans, language);
+  const s6 = pickLang(slide6Trans, language);
+  const s7 = pickLang(slide7Trans, language);
   return [
   {
     title: s1.title,
@@ -2580,7 +2581,7 @@ const gpExamplesTrans: Record<Language, ExContent[]> = {
 };
 
 function getGpExamples(language: Language): Ex[] {
-  return gpExamplesMeta.map((m, i) => ({ ...m, ...gpExamplesTrans[language][i] }));
+  return gpExamplesMeta.map((m, i) => ({ ...m, ...pickLang(gpExamplesTrans, language)[i] }));
 }
 
 const luasExamplesMeta: ExMeta[] = [
@@ -2821,7 +2822,7 @@ const luasExamplesTrans: Record<Language, ExContent[]> = {
 };
 
 function getLuasExamples(language: Language): Ex[] {
-  return luasExamplesMeta.map((m, i) => ({ ...m, ...luasExamplesTrans[language][i] }));
+  return luasExamplesMeta.map((m, i) => ({ ...m, ...pickLang(luasExamplesTrans, language)[i] }));
 }
 
 const volExamplesMeta: ExMeta[] = [
@@ -3077,7 +3078,7 @@ const volExamplesTrans: Record<Language, ExContent[]> = {
 };
 
 function getVolExamples(language: Language): Ex[] {
-  return volExamplesMeta.map((m, i) => ({ ...m, ...volExamplesTrans[language][i] }));
+  return volExamplesMeta.map((m, i) => ({ ...m, ...pickLang(volExamplesTrans, language)[i] }));
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -3085,7 +3086,7 @@ function getVolExamples(language: Language): Ex[] {
 ───────────────────────────────────────────────────────────── */
 const ExampleCard = ({ ex, idx, prefix, language }: { ex: Ex; idx: number; prefix: string; language: Language }) => {
   const [show, setShow] = useState(false);
-  const tl = toggleLabelsTrans[language];
+  const tl = pickLang(toggleLabelsTrans, language);
   return (
     <div className={`border ${ex.border} rounded-xl overflow-hidden`}>
       <div className={`${ex.bg} px-5 py-4`}>
@@ -3118,21 +3119,21 @@ const KerucutPage = () => {
     return Number.isFinite(n) && n >= 0 ? n : 0;
   })();
   const [currentSlide, setCurrentSlide] = useState(initialSlide);
-  const pt = pageTrans[language];
+  const pt = pickLang(pageTrans, language);
   const sections = getSections(language);
 
   const slides = [
     ...sections.map(sec => ({ title: sec.title, icon: sec.icon, content: sec.content })),
     {
-      title: unsurQuizUiTrans[language].slideTitle,
+      title: pickLang(unsurQuizUiTrans, language).slideTitle,
       icon: "📝",
       content: (
         <div className="space-y-4">
           <div className="flex items-center gap-3 bg-indigo-950/50 border border-indigo-700/40 rounded-xl px-4 py-3">
             <span className="text-2xl">📝</span>
             <div>
-              <p className="text-indigo-300 font-bold text-sm">{unsurQuizUiTrans[language].headerTitle}</p>
-              <p className="text-white/50 text-xs">{unsurQuizUiTrans[language].headerSub}</p>
+              <p className="text-indigo-300 font-bold text-sm">{pickLang(unsurQuizUiTrans, language).headerTitle}</p>
+              <p className="text-white/50 text-xs">{pickLang(unsurQuizUiTrans, language).headerSub}</p>
             </div>
           </div>
           <UnsurSoalQuiz language={language} />
@@ -3140,32 +3141,32 @@ const KerucutPage = () => {
       ),
     },
     {
-      title: exampleSlidesTrans[language].gpTitle,
+      title: pickLang(exampleSlidesTrans, language).gpTitle,
       icon: "📏",
       content: (
         <div className="space-y-4">
-          <p className="text-white/40 text-xs text-center font-body">{exampleSlidesTrans[language].subtitle}</p>
-          {getGpExamples(language).map((ex, i) => <ExampleCard key={`g${i}`} ex={ex} idx={i} prefix={exampleSlidesTrans[language].gpPrefix} language={language}/>)}
+          <p className="text-white/40 text-xs text-center font-body">{pickLang(exampleSlidesTrans, language).subtitle}</p>
+          {getGpExamples(language).map((ex, i) => <ExampleCard key={`g${i}`} ex={ex} idx={i} prefix={pickLang(exampleSlidesTrans, language).gpPrefix} language={language}/>)}
         </div>
       ),
     },
     {
-      title: exampleSlidesTrans[language].luasTitle,
+      title: pickLang(exampleSlidesTrans, language).luasTitle,
       icon: "🎨",
       content: (
         <div className="space-y-4">
-          <p className="text-white/40 text-xs text-center font-body">{exampleSlidesTrans[language].subtitle}</p>
-          {getLuasExamples(language).map((ex, i) => <ExampleCard key={`l${i}`} ex={ex} idx={i} prefix={exampleSlidesTrans[language].luasPrefix} language={language}/>)}
+          <p className="text-white/40 text-xs text-center font-body">{pickLang(exampleSlidesTrans, language).subtitle}</p>
+          {getLuasExamples(language).map((ex, i) => <ExampleCard key={`l${i}`} ex={ex} idx={i} prefix={pickLang(exampleSlidesTrans, language).luasPrefix} language={language}/>)}
         </div>
       ),
     },
     {
-      title: exampleSlidesTrans[language].volTitle,
+      title: pickLang(exampleSlidesTrans, language).volTitle,
       icon: "📦",
       content: (
         <div className="space-y-4">
-          <p className="text-white/40 text-xs text-center font-body">{exampleSlidesTrans[language].subtitle}</p>
-          {getVolExamples(language).map((ex, i) => <ExampleCard key={`v${i}`} ex={ex} idx={i} prefix={exampleSlidesTrans[language].volPrefix} language={language}/>)}
+          <p className="text-white/40 text-xs text-center font-body">{pickLang(exampleSlidesTrans, language).subtitle}</p>
+          {getVolExamples(language).map((ex, i) => <ExampleCard key={`v${i}`} ex={ex} idx={i} prefix={pickLang(exampleSlidesTrans, language).volPrefix} language={language}/>)}
         </div>
       ),
     },

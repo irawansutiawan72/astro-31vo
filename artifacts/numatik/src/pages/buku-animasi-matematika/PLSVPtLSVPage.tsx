@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MateriTopicPage from "@/components/MateriTopicPage";
 
@@ -49,7 +50,7 @@ const PLSVPtLSVPage = () => {
     },
   };
 
-  const t = content[language];
+  const t = pickLang(content, language);
 
   return (
     <MateriTopicPage

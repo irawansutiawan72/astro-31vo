@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useRef, useCallback } from "react";
 import { RefreshCw, CheckCircle2, AlertTriangle, Info, Pencil } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
@@ -238,7 +239,7 @@ const ui = {
 const GrafikSPLDVInteraktif: React.FC = () => {
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = ui[language];
+  const t = pickLang(ui, language);
 
   /* Use refs for positions so pointer callbacks are always fresh */
   const posRef = useRef<Record<DotId, Pt>>({

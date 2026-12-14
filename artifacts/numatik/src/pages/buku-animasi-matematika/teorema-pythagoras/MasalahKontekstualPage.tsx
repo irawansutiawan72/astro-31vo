@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -262,7 +263,7 @@ const MasalahKontekstualPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = translations[language as Lang];
+  const t = pickLang(translations, language as Lang);
   const [open, setOpen] = useState<string[]>(["intro","strategi","contoh1","contoh2","contoh3","rangkuman"]);
 
   const toggle = (id: string) => {

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -571,7 +572,7 @@ const PemecahanMasalahHimpunanPage = () => {
   const { language } = useLanguage();
   const { isDark } = useTheme();
   const lang = language as "id" | "en" | "ja";
-  const t = translations[lang];
+  const t = pickLang(translations, lang);
 
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "kardinalitas", "langkah", "tips",

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -25,7 +26,7 @@ const PeluangEmpirikPage = () => {
   };
 
   /* ── translations ── */
-  const t = {
+  const t = pickLang({
     id: {
       title: "PELUANG EMPIRIK & FREKUENSI RELATIF",
       subtitle: "Peluang Berbasis Data Nyata dari Percobaan",
@@ -204,7 +205,7 @@ const PeluangEmpirikPage = () => {
       rp5: "経験的確率は将来の事象を予測するために使用できます。",
       backBtn: "← 確率メニューへ戻る",
     },
-  }[language];
+  }, language);
 
   /* ── language-dependent KaTeX strings ── */
   const dc     = language === "id" ? "{,}" : ".";       // decimal separator

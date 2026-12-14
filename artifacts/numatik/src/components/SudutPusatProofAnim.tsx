@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -164,7 +165,7 @@ const STEP_FORMULAS: (string | null)[] = [
 
 export default function SudutPusatProofAnim() {
   const { language } = useLanguage();
-  const t = translations[language];
+  const t = pickLang(translations, language);
   const { isDark } = useTheme();
 
   const [step, setStep] = useState(0);

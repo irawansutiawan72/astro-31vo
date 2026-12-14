@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { InlineMath, BlockMath } from "react-katex";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -184,7 +185,7 @@ function TabYMXC({ language }: { language: "id" | "en" | "ja" }) {
   const { isDark } = useTheme();
   const [m, setM] = useState(1.5);
   const [c, setC] = useState(1);
-  const tl = T_YMXC[language];
+  const tl = pickLang(T_YMXC, language);
 
   const line = clipLine(m, c);
   const tx0 = toSX(0), ty0 = toSY(c);
@@ -275,7 +276,7 @@ function TabAxBy({ language }: { language: "id" | "en" | "ja" }) {
   const [a, setA] = useState(2);
   const [b, setB] = useState(3);
   const [c, setC] = useState(6);
-  const tl = T_AXBY[language];
+  const tl = pickLang(T_AXBY, language);
 
   const bZero = b === 0;
   const slope = bZero ? null : -a / b;

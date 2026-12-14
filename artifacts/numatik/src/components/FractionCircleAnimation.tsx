@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { InlineMath } from "react-katex";
 import { playPopSound } from "@/hooks/useAudio";
@@ -172,7 +173,7 @@ const ui = {
 export default function FractionCircleAnimation() {
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = ui[language];
+  const t = pickLang(ui, language);
 
   const [preset, setPreset] = useState(0);
   const [step, setStep] = useState(0);

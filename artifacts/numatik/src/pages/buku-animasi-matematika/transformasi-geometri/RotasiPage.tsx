@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useEffect } from "react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -139,7 +140,7 @@ function AnimasiRotasiTitik({ lang = "id" }: { lang?: "id" | "en" | "ja" }) {
   const [resX, resY] = rotatePtAround(ptX, ptY, ca, cb, actualDeg);
   const showResult = show || isAnimating;
 
-  const dirLabel = dir === "ccw" ? subLabels.berlawananJarumJam[lang] : subLabels.searahJarumJam[lang];
+  const dirLabel = dir === "ccw" ? pickLang(subLabels.berlawananJarumJam, lang) : pickLang(subLabels.searahJarumJam, lang);
   const accentColor = dir === "ccw" ? "#22d3ee" : "#fb923c";
   const resultColor = dir === "ccw" ? "#f472b6" : "#fb923c";
 
@@ -453,7 +454,7 @@ function AnimasiRotasi({ lang = "id" }: { lang?: "id" | "en" | "ja" }) {
   const rotated = ORIG_PTS.map(([x, y]) => rotatePtAround(x, y, ca, cb, actualDeg) as [number, number]);
   const showRotated = show || isAnimating;
 
-  const dirLabel = dir === "ccw" ? subLabels.berlawananJarumJam[lang] : subLabels.searahJarumJam[lang];
+  const dirLabel = dir === "ccw" ? pickLang(subLabels.berlawananJarumJam, lang) : pickLang(subLabels.searahJarumJam, lang);
   const accentColor = dir === "ccw" ? "#22d3ee" : "#fb923c";
   const resultColor = dir === "ccw" ? "#f472b6" : "#fb923c";
 
@@ -1372,30 +1373,30 @@ const subLabels = {
 const RotasiPage = () => {
   const { language } = useLanguage();
   const rt = {
-    title: rotasiPageTranslations.title[language],
-    subtitle: rotasiPageTranslations.subtitle[language],
-    breadcrumb: rotasiPageTranslations.breadcrumb[language],
-    introTitle: rotasiPageTranslations.introTitle[language],
-    introBody: rotasiPageTranslations.introBody[language],
-    badgeMudah: rotasiPageTranslations.badgeMudah[language],
-    badgeSedang: rotasiPageTranslations.badgeSedang[language],
-    badgeSulit: rotasiPageTranslations.badgeSulit[language],
-    badgeOlimpiade: rotasiPageTranslations.badgeOlimpiade[language],
-    pembahasanLabel: rotasiPageTranslations.pembahasanLabel[language],
-    rangkumanTitle: rotasiPageTranslations.rangkumanTitle[language],
-    rumusKunciTitle: rotasiPageTranslations.rumusKunciTitle[language],
-    rumusKunci: rotasiPageTranslations.rumusKunci.map(r => ({ ...r, sudut: r.sudut[language] })),
-    pusatPBTitle: rotasiPageTranslations.pusatPBTitle[language],
-    pusatPBStep1: rotasiPageTranslations.pusatPBStep1[language],
-    pusatPBStep2: rotasiPageTranslations.pusatPBStep2[language],
-    pusatPBStep3: rotasiPageTranslations.pusatPBStep3[language],
-    sifatTitle: rotasiPageTranslations.sifatTitle[language],
-    sifatItems: rotasiPageTranslations.sifatItems.map(s => ({ icon: s.icon, label: s.label[language], val: s.val[language], isTetap: s.val.id === "Tetap" })),
-    tipsTitle: rotasiPageTranslations.tipsTitle[language],
-    tips: rotasiPageTranslations.tips.map(tp => ({ num: tp.num, color: tp.color, title: tp.title[language], body: tp.body[language] })),
-    kesimpulanTitle: rotasiPageTranslations.kesimpulanTitle[language],
-    kesimpulanBody: rotasiPageTranslations.kesimpulanBody[language],
-    kesimpulanTags: rotasiPageTranslations.kesimpulanTags.map(tag => tag[language]),
+    title: pickLang(rotasiPageTranslations.title, language),
+    subtitle: pickLang(rotasiPageTranslations.subtitle, language),
+    breadcrumb: pickLang(rotasiPageTranslations.breadcrumb, language),
+    introTitle: pickLang(rotasiPageTranslations.introTitle, language),
+    introBody: pickLang(rotasiPageTranslations.introBody, language),
+    badgeMudah: pickLang(rotasiPageTranslations.badgeMudah, language),
+    badgeSedang: pickLang(rotasiPageTranslations.badgeSedang, language),
+    badgeSulit: pickLang(rotasiPageTranslations.badgeSulit, language),
+    badgeOlimpiade: pickLang(rotasiPageTranslations.badgeOlimpiade, language),
+    pembahasanLabel: pickLang(rotasiPageTranslations.pembahasanLabel, language),
+    rangkumanTitle: pickLang(rotasiPageTranslations.rangkumanTitle, language),
+    rumusKunciTitle: pickLang(rotasiPageTranslations.rumusKunciTitle, language),
+    rumusKunci: rotasiPageTranslations.rumusKunci.map(r => ({ ...r, sudut: pickLang(r.sudut, language) })),
+    pusatPBTitle: pickLang(rotasiPageTranslations.pusatPBTitle, language),
+    pusatPBStep1: pickLang(rotasiPageTranslations.pusatPBStep1, language),
+    pusatPBStep2: pickLang(rotasiPageTranslations.pusatPBStep2, language),
+    pusatPBStep3: pickLang(rotasiPageTranslations.pusatPBStep3, language),
+    sifatTitle: pickLang(rotasiPageTranslations.sifatTitle, language),
+    sifatItems: rotasiPageTranslations.sifatItems.map(s => ({ icon: s.icon, label: pickLang(s.label, language), val: pickLang(s.val, language), isTetap: s.val.id === "Tetap" })),
+    tipsTitle: pickLang(rotasiPageTranslations.tipsTitle, language),
+    tips: rotasiPageTranslations.tips.map(tp => ({ num: tp.num, color: tp.color, title: pickLang(tp.title, language), body: pickLang(tp.body, language) })),
+    kesimpulanTitle: pickLang(rotasiPageTranslations.kesimpulanTitle, language),
+    kesimpulanBody: pickLang(rotasiPageTranslations.kesimpulanBody, language),
+    kesimpulanTags: rotasiPageTranslations.kesimpulanTags.map(tag => pickLang(tag, language)),
   };
   const open = ["intro", "animasi-titik", "animasi", "rumus", "contoh90", "contoh90cw", "contoh180", "kurva-linear", "rangkuman"];
 

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -58,7 +59,7 @@ const MedianAnimator = () => {
   const fmt = (v: number) =>
     Number.isInteger(v) ? v.toString() : parseFloat(v.toFixed(2)).toString();
 
-  const t = {
+  const t = pickLang({
     id: {
       layar1: "Layar 1 / 4", inputTitle: "🔢 Input Data",
       inputDescA: "Masukkan data angka dipisah ", inputDescBold: "koma", inputDescB: ". Boleh ganjil atau genap.",
@@ -137,7 +138,7 @@ const MedianAnimator = () => {
       medianVal: "中央値 (Me)",
       retryBtn: "🔄 別のデータで試す",
     },
-  }[language];
+  }, language);
 
   /* auto-step animasi eliminasi */
   useEffect(() => {
@@ -527,7 +528,7 @@ const ModusAnimator = () => {
   const n = data.length;
   const uniqueVals = [...new Set(data)].sort((a, b) => a - b);
 
-  const t = {
+  const t = pickLang({
     id: {
       layar1: "Layar 1 / 3", inputTitle: "🔢 Input Data",
       inputDescA: "Masukkan data angka dipisah ", inputDescBold: "koma", inputDescB: ". Boleh ada nilai yang berulang.",
@@ -603,7 +604,7 @@ const ModusAnimator = () => {
       retryBtn: "🔄 別のデータで試す",
       noMode: "最頻値なし",
     },
-  }[language];
+  }, language);
 
   /* frekuensi berjalan sampai countStep */
   const runningFreq: Record<string, number> = {};
@@ -1261,14 +1262,14 @@ const rangkumanSectionTrans = {
 const MedianModusPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const pt = pageTrans[language];
-  const st = sectionTitles[language];
-  const it = introTrans[language];
-  const k1 = konsep1Trans[language];
-  const k2 = konsep2Trans[language];
-  const k4 = konsep4Trans[language];
-  const rt = rangkumanTrans[language];
-  const rst = rangkumanSectionTrans[language];
+  const pt = pickLang(pageTrans, language);
+  const st = pickLang(sectionTitles, language);
+  const it = pickLang(introTrans, language);
+  const k1 = pickLang(konsep1Trans, language);
+  const k2 = pickLang(konsep2Trans, language);
+  const k4 = pickLang(konsep4Trans, language);
+  const rt = pickLang(rangkumanTrans, language);
+  const rst = pickLang(rangkumanSectionTrans, language);
 
   const SectionHeader = ({
     id, icon, iconColor, title,

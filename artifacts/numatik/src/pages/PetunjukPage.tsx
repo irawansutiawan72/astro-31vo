@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -113,12 +114,12 @@ const MockupFrame = ({ children, title, accentColor = "text-cyan-400" }: { child
 /* ── SLIDE 1 MOCKUP: Menu Utama ── */
 const MenuMockup = () => {
   const { language } = useLanguage();
-  const frameTitle = { id: "MENU UTAMA", en: "MAIN MENU", ja: "メインメニュー" }[language];
-  const items = {
+  const frameTitle = pickLang({ id: "MENU UTAMA", en: "MAIN MENU", ja: "メインメニュー" }, language);
+  const items = pickLang({
     id: ["PETUNJUK PENGGUNAAN", "MATERI", "LATIHAN", "GAME", "KALKULATOR", "OLIMPIADE", "RUMUS", "KONVERSI", "VIDEO", "PERINGKAT", "BANK SOAL", "AI CHAT"],
     en: ["USER GUIDE", "SUBJECTS", "PRACTICE", "GAME", "CALCULATOR", "OLYMPIAD", "FORMULAS", "CONVERTER", "VIDEO", "RANKING", "PROBLEM BANK", "AI CHAT"],
     ja: ["使い方ガイド", "教材", "練習", "ゲーム", "計算機", "数学五輪", "数式", "変換", "動画", "ランキング", "問題集", "AI チャット"],
-  }[language];
+  }, language);
   return (
     <MockupFrame title={frameTitle}>
       <div className="p-2 grid grid-cols-3 gap-1">
@@ -136,11 +137,11 @@ const MenuMockup = () => {
 /* ── SLIDE 4 MOCKUP: Materi Matematika ── */
 const MateriMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "BUKU ANIMASI MATEMATIKA", title: "BUKU ANIMASI MATEMATIKA", grades: ["KELAS 7", "KELAS 8", "KELAS 9"], action: "BELAJAR" },
     en: { frameTitle: "ANIMATED MATH BOOK",       title: "ANIMATED MATH BOOK",       grades: ["GRADE 7", "GRADE 8", "GRADE 9"], action: "LEARN" },
     ja: { frameTitle: "アニメーション数学",         title: "アニメーション数学",         grades: ["中学1年",  "中学2年",  "中学3年"],  action: "学習" },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-cyan-400">
       <div className="p-3 space-y-2">
@@ -163,11 +164,11 @@ const MateriMockup = () => {
 /* ── SLIDE 5 MOCKUP: Latihan Mandiri ── */
 const LatihanMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "TUGAS-LATIHAN MANDIRI", sectionTitle: "TUGAS-LATIHAN MANDIRI", grades: ["KELAS 7", "KELAS 8", "KELAS 9"], action: "BUKA" },
     en: { frameTitle: "PRACTICE TASKS",          sectionTitle: "PRACTICE TASKS",          grades: ["GRADE 7", "GRADE 8", "GRADE 9"], action: "OPEN" },
     ja: { frameTitle: "練習課題",                  sectionTitle: "練習課題",                  grades: ["中学1年",  "中学2年",  "中学3年"],  action: "開く" },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-yellow-400">
       <div className="p-3 space-y-2">
@@ -189,11 +190,11 @@ const LatihanMockup = () => {
 /* ── SLIDE 7 MOCKUP: Numatik Gamez ── */
 const GameMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { grades: ["KELAS 7", "KELAS 8", "KELAS 9"], action: "MAIN" },
     en: { grades: ["GRADE 7", "GRADE 8", "GRADE 9"], action: "PLAY" },
     ja: { grades: ["中学1年",  "中学2年",  "中学3年"],  action: "プレイ" },
-  }[language];
+  }, language);
   return (
     <MockupFrame title="NUMATIK GAMEZ" accentColor="text-orange-400">
       <div className="p-3 space-y-2">
@@ -215,7 +216,7 @@ const GameMockup = () => {
 /* ── SLIDE 8 MOCKUP: Kalkulator Scientific ── */
 const KalkulatorMockup = () => {
   const { language } = useLanguage();
-  const frameTitle = { id: "KALKULATOR SCIENTIFIC", en: "SCIENTIFIC CALCULATOR", ja: "関数電卓" }[language];
+  const frameTitle = pickLang({ id: "KALKULATOR SCIENTIFIC", en: "SCIENTIFIC CALCULATOR", ja: "関数電卓" }, language);
   return (
   <MockupFrame title={frameTitle} accentColor="text-purple-400">
     <div className="p-2">
@@ -240,16 +241,16 @@ const KalkulatorMockup = () => {
 /* ── SLIDE 9 MOCKUP: Olimpiade Matematika ── */
 const OlimpiadeMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "OLIMPIADE MATEMATIKA",  sectionTitle: "OLIMPIADE MATEMATIKA",  action: "BUKA" },
     en: { frameTitle: "MATH OLYMPIAD",          sectionTitle: "MATH OLYMPIAD",          action: "OPEN" },
     ja: { frameTitle: "数学オリンピック",         sectionTitle: "数学オリンピック",         action: "開く" },
-  }[language];
-  const topics = {
+  }, language);
+  const topics = pickLang({
     id: ["Bilangan Bulat","Bilangan Rasional","Bilangan Berpangkat","KPK dan FPB","Himpunan"],
     en: ["Integers","Rational Numbers","Exponents","LCM & GCF","Sets"],
     ja: ["整数","有理数","累乗","最小公倍数・最大公約数","集合"],
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-yellow-400">
       <div className="p-3 space-y-1.5">
@@ -271,16 +272,16 @@ const OlimpiadeMockup = () => {
 /* ── SLIDE 10 MOCKUP: Kumpulan Rumus ── */
 const RumusMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "KUMPULAN RUMUS",    sectionTitle: "KUMPULAN RUMUS" },
     en: { frameTitle: "FORMULA COLLECTION", sectionTitle: "FORMULA COLLECTION" },
     ja: { frameTitle: "数式集",              sectionTitle: "数式集" },
-  }[language];
-  const categories = {
+  }, language);
+  const categories = pickLang({
     id: ["Aljabar","Geometri","Statistika","Trigonometri"],
     en: ["Algebra","Geometry","Statistics","Trigonometry"],
     ja: ["代数","図形","統計","三角法"],
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-green-400">
       <div className="p-3 space-y-1.5">
@@ -299,11 +300,11 @@ const RumusMockup = () => {
 /* ── SLIDE 11 MOCKUP: Konversi Satuan ── */
 const KonversiMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "KONVERSI SATUAN", sectionTitle: "KONVERSI SATUAN", units: ["Panjang","Berat","Suhu","Waktu","Luas","Volume"] },
     en: { frameTitle: "UNIT CONVERTER",  sectionTitle: "UNIT CONVERTER",  units: ["Length","Weight","Temperature","Time","Area","Volume"] },
     ja: { frameTitle: "単位変換",          sectionTitle: "単位変換",          units: ["長さ","重さ","温度","時間","面積","体積"] },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-blue-400">
       <div className="p-3 space-y-2">
@@ -328,11 +329,11 @@ const KonversiMockup = () => {
 /* ── SLIDE 12 MOCKUP: Video Pembelajaran ── */
 const VideoMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "VIDEO PEMBELAJARAN", sectionTitle: "VIDEO PEMBELAJARAN", grades: ["Kelas 7","Kelas 8","Kelas 9"], subtitle: "Video Materi" },
     en: { frameTitle: "LEARNING VIDEOS",    sectionTitle: "LEARNING VIDEOS",    grades: ["Grade 7","Grade 8","Grade 9"], subtitle: "Learning Materials" },
     ja: { frameTitle: "学習動画",             sectionTitle: "学習動画",             grades: ["中学1年", "中学2年", "中学3年"], subtitle: "学習教材" },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-pink-400">
       <div className="p-3 space-y-2">
@@ -367,11 +368,11 @@ const PerigkatMockup = () => (
 
 const BankSoalMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { frameTitle: "BANK SOAL",     topics: ["Bilangan Bulat","Aljabar","Geometri","Perbandingan","Statistika","Himpunan","Persamaan","Fungsi"] },
     en: { frameTitle: "QUESTION BANK", topics: ["Integers","Algebra","Geometry","Ratios","Statistics","Sets","Equations","Functions"] },
     ja: { frameTitle: "問題バンク",      topics: ["整数","代数","図形","比","統計","集合","方程式","関数"] },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-cyan-400">
       <div className="p-2">
@@ -391,7 +392,7 @@ const BankSoalMockup = () => {
 
 const ChatMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: {
       greeting: "Halo Sobat Numatik! 🚀 Ada yang bisa aku bantu?",
       userQ: "Bagaimana cara menghitung luas lingkaran?",
@@ -410,7 +411,7 @@ const ChatMockup = () => {
       aiReply: "A = π × r²（rは円の半径）...",
       placeholder: "質問を入力...",
     },
-  }[language];
+  }, language);
   return (
     <MockupFrame title="NUMATIK AI" accentColor="text-purple-400">
       <div className="p-2 flex flex-col h-full">
@@ -449,7 +450,7 @@ const ChatMockup = () => {
 
 const TKAMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: {
       sectionTitle: "TES KEMAMPUAN AKADEMIK",
       questionNo: "Soal No. 1 dari 20",
@@ -474,7 +475,7 @@ const TKAMockup = () => {
       optB: "B. x = 2 と x = 3",
       answered: "12/20 回答済み",
     },
-  }[language];
+  }, language);
   return (
     <MockupFrame title="TES KEMAMPUAN AKADEMIK" accentColor="text-indigo-400">
       <div className="p-3 space-y-2">
@@ -503,7 +504,7 @@ const TKAMockup = () => {
 
 const PengaturanMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: {
       sectionTitle: "⚙️ PENGATURAN",
       items: [
@@ -528,7 +529,7 @@ const PengaturanMockup = () => {
         ["効果音", "ON / OFF"],
       ] as [string, string][],
     },
-  }[language];
+  }, language);
   return (
     <MockupFrame title="PENGATURAN" accentColor="text-gray-400">
       <div className="p-3 space-y-2">
@@ -549,7 +550,7 @@ const PengaturanMockup = () => {
 /* ── SLIDE 3 MOCKUP: Ruang Untuk Guru ── */
 const RuangGuruMockup = () => {
   const { language } = useLanguage();
-  const rg = {
+  const rg = pickLang({
     id: {
       frameTitle: "RUANG UNTUK GURU",
       sectionTitle: "👨‍🏫 RUANG UNTUK GURU",
@@ -595,7 +596,7 @@ const RuangGuruMockup = () => {
         { icon: "🎮", label: "ゲーム" },
       ],
     },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={rg.frameTitle} accentColor="text-cyan-400">
       <div className="p-2 space-y-1.5">
@@ -616,11 +617,11 @@ const RuangGuruMockup = () => {
 /* ── SLIDE 6 MOCKUP: LKPD ── */
 const LKPDMockup = () => {
   const { language } = useLanguage();
-  const m = {
+  const m = pickLang({
     id: { sectionTitle: "📋 LEMBAR KERJA PESERTA DIDIK", grades: ["KELAS 7", "KELAS 8", "KELAS 9"], subtitle: "LKPD matematika SMP",        action: "BUKA" },
     en: { sectionTitle: "📋 STUDENT WORKSHEETS",          grades: ["GRADE 7", "GRADE 8", "GRADE 9"], subtitle: "Junior high math worksheet",   action: "OPEN" },
     ja: { sectionTitle: "📋 学習ワークシート",              grades: ["中学1年",  "中学2年",  "中学3年"],  subtitle: "中学数学ワークシート",           action: "開く" },
-  }[language];
+  }, language);
   return (
     <MockupFrame title="LKPD" accentColor="text-cyan-400">
       <div className="p-3 space-y-2">
@@ -643,7 +644,7 @@ const LKPDMockup = () => {
 /* ── SLIDE 2 MOCKUP: Navigasi Aplikasi ── */
 const NavPetunjukMockup = () => {
   const { language } = useLanguage();
-  const nav = {
+  const nav = pickLang({
     id: {
       frameTitle: "NAVIGASI APLIKASI",
       sectionTitle: "Tombol Navigasi",
@@ -674,7 +675,7 @@ const NavPetunjukMockup = () => {
         { icon: "✕",  label: "終了",   desc: "アプリを閉じる" },
       ],
     },
-  }[language];
+  }, language);
   return (
     <MockupFrame title={nav.frameTitle} accentColor="text-cyan-400">
       <div className="p-3 space-y-2">
@@ -698,7 +699,7 @@ const NavPetunjukMockup = () => {
 ───────────────────────────────────────────────────────────── */
 function getSlides(language: Language): Slide[] {
   /* ── Slide 1: Welcome ── */
-  const s1 = {
+  const s1 = pickLang({
     id: {
       title: "Selamat Datang di NUMATIK",
       desc: "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) adalah aplikasi pembelajaran matematika interaktif untuk siswa SMP kelas 7, 8, dan 9. Dirancang dengan tema galaksi dan Salju yang seru dan modern.",
@@ -729,10 +730,10 @@ function getSlides(language: Language): Slide[] {
         "楽しく数学を学ぼう！",
       ],
     },
-  }[language];
+  }, language);
 
   /* ── Slide 2: Navigation ── */
-  const s2 = {
+  const s2 = pickLang({
     id: {
       title: "Navigasi Aplikasi",
       desc: "Terdapat 4 tombol navigasi utama yang selalu tersedia di setiap halaman untuk memudahkan kamu berpindah antar halaman.",
@@ -763,10 +764,10 @@ function getSlides(language: Language): Slide[] {
         "✕ 閉じるボタン — アプリを終了する",
       ],
     },
-  }[language];
+  }, language);
 
   /* ── Slide 3 (id:17): Teacher's Room ── */
-  const s3 = {
+  const s3 = pickLang({
     id: {
       title: "Ruang Untuk Guru",
       desc: "Wadah khusus bagi pendidik yang menyediakan berbagai perangkat bantu untuk optimalisasi kegiatan belajar mengajar — mulai dari Capaian Pembelajaran, ATP, RPP, Keyakinan Kelas, hingga Jurnal dan Agenda Guru.",
@@ -833,10 +834,10 @@ function getSlides(language: Language): Slide[] {
         "NUMATIK GAME — 数学ゲームコレクション",
       ],
     },
-  }[language];
+  }, language);
 
   /* ── Slide 4 (id:3): Math Materials ── */
-  const s4 = {
+  const s4 = pickLang({
     id: {
       title: "Materi Matematika",
       desc: "Berisi materi pembelajaran matematika lengkap sesuai kurikulum SMP, mulai dari kelas 7 hingga kelas 9. Setiap materi dilengkapi dengan penjelasan detail, contoh soal, dan ilustrasi.",
@@ -882,7 +883,7 @@ function getSlides(language: Language): Slide[] {
         "中学3年: 累乗と根, 相似と合同, 図形の変換, 曲面を含む立体, 統計, 確率, 二次方程式（発展）, 二次関数（発展）",
       ],
     },
-  }[language];
+  }, language);
 
   return [
     /* ── 1: Welcome ── */
@@ -937,7 +938,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 5: Latihan Mandiri (id 4) ── */
     (() => {
-      const s5 = {
+      const s5 = pickLang({
         id: {
           title: "TUGAS-LATIHAN MANDIRI",
           desc: "Latihan soal per topik untuk menguji pemahaman kamu. Tersedia soal latihan untuk setiap bab dengan langsung diberikan jawaban dan pembahasannya.",
@@ -971,7 +972,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1年 — 各章の練習問題", "中学2年 — 各章の練習問題", "中学3年 — 各章の練習問題"],
         },
-      }[language];
+      }, language);
       return {
         id: 4,
         title: s5.title,
@@ -987,7 +988,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 6: LKPD (id 18) ── */
     (() => {
-      const s6 = {
+      const s6 = pickLang({
         id: {
           title: "LKPD (Lembar Kerja Peserta Didik)",
           desc: "Lembar Kerja Peserta Didik (LKPD) interaktif yang dirancang untuk membantu siswa memahami konsep matematika melalui aktivitas belajar terstruktur. Setiap LKPD dilengkapi dengan kegiatan eksplorasi, latihan soal, serta refleksi pembelajaran.",
@@ -1024,7 +1025,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["LKPD 中学1年 — 中学1年の教材に対応", "LKPD 中学2年 — 中学2年の教材に対応", "LKPD 中学3年 — 中学3年の教材に対応"],
         },
-      }[language];
+      }, language);
       return {
         id: 18,
         title: s6.title,
@@ -1040,7 +1041,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 7: Numatik Gamez (id 5) ── */
     (() => {
-      const s7 = {
+      const s7 = pickLang({
         id: {
           title: "Numatik Gamez",
           desc: "Belajar matematika sambil bermain! Numatik Gamez menghadirkan game interaktif bertema matematika yang seru dan menantang untuk setiap jenjang kelas.",
@@ -1074,7 +1075,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1年 — 中学1年の数学ゲーム", "中学2年 — 中学2年の数学ゲーム", "中学3年 — 中学3年の数学ゲーム"],
         },
-      }[language];
+      }, language);
       return {
         id: 5,
         title: s7.title,
@@ -1090,7 +1091,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 8: Kalkulator Scientific (id 6) ── */
     (() => {
-      const s8 = {
+      const s8 = pickLang({
         id: {
           title: "Kalkulator Scientific",
           desc: "Kalkulator ilmiah lengkap dengan fungsi trigonometri, logaritma, akar, pangkat, dan banyak lagi. Cocok untuk membantu mengerjakan soal matematika yang kompleks.",
@@ -1127,7 +1128,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["Mode NORM — 通常計算", "Mode MATH — 数式表示", "Mode FRAC — 分数計算", "Mode DEG/RAD — 度／ラジアン"],
         },
-      }[language];
+      }, language);
       return {
         id: 6,
         title: s8.title,
@@ -1142,7 +1143,7 @@ function getSlides(language: Language): Slide[] {
     })(),
     /* ── 9: Olimpiade Matematika (id 7) ── */
     (() => {
-      const s9 = {
+      const s9 = pickLang({
         id: {
           title: "Olimpiade Matematika",
           desc: "Soal-soal olimpiade matematika tingkat SMP untuk kamu yang suka tantangan! Berisi soal-soal tingkat kesulitan tinggi dari berbagai topik matematika.",
@@ -1177,7 +1178,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["整数と有理数", "累乗と無理数", "最小公倍数・最大公約数・モジュロ", "集合と関係・関数", "その他多数のトピック"],
         },
-      }[language];
+      }, language);
       return {
         id: 7,
         title: s9.title,
@@ -1193,7 +1194,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 10: Kumpulan Rumus (id 8) ── */
     (() => {
-      const s10 = {
+      const s10 = pickLang({
         id: {
           title: "Kumpulan Rumus",
           desc: "Kumpulan rumus matematika SMP yang lengkap dan terorganisir. Bisa digunakan sebagai referensi cepat saat belajar atau mengerjakan soal.",
@@ -1227,7 +1228,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1・2・3年の全教材"],
         },
-      }[language];
+      }, language);
       return {
         id: 8,
         title: s10.title,
@@ -1243,7 +1244,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 11: Konversi Satuan (id 9) ── */
     (() => {
-      const s11 = {
+      const s11 = pickLang({
         id: {
           title: "Konversi Satuan",
           desc: "Alat konversi satuan yang lengkap untuk mengubah berbagai macam satuan pengukuran secara cepat dan akurat.",
@@ -1280,7 +1281,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["長さ（km、m、cm、mm、インチ、フィート）", "重さ（kg、グラム、オンス、ポンド）", "温度（摂氏、華氏、ケルビン）", "時間（時、分、秒）", "面積・体積"],
         },
-      }[language];
+      }, language);
       return {
         id: 9,
         title: s11.title,
@@ -1296,7 +1297,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 12: Video Pembelajaran (id 10) ── */
     (() => {
-      const s12 = {
+      const s12 = pickLang({
         id: {
           title: "Video Pembelajaran",
           desc: "Belajar melalui video pembelajaran yang interaktif dan mudah dipahami. Video diorganisir berdasarkan kelas dan topik materi.",
@@ -1333,7 +1334,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1年：中学1年の全教材", "中学2年：中学2年の全教材", "中学3年：中学3年の全教材"],
         },
-      }[language];
+      }, language);
       return {
         id: 10,
         title: s12.title,
@@ -1348,7 +1349,7 @@ function getSlides(language: Language): Slide[] {
     })(),
     /* ── 13: Bank Soal (id 12) ── */
     (() => {
-      const s13 = {
+      const s13 = pickLang({
         id: {
           title: "Bank Soal",
           desc: "Koleksi lengkap soal-soal matematika SMP dari berbagai topik. Cocok untuk latihan intensif dan persiapan ujian.",
@@ -1382,7 +1383,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1・2・3年の全教材"],
         },
-      }[language];
+      }, language);
       return {
         id: 12,
         title: s13.title,
@@ -1398,7 +1399,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 14: Chat dengan NUMATIK AI (id 13) ── */
     (() => {
-      const s14 = {
+      const s14 = pickLang({
         id: {
           title: "Chat dengan NUMATIK AI",
           desc: "NUMATIK AI adalah asisten matematika cerdas berbasis kecerdasan buatan (AI). Tanyakan soal matematika apapun dan dapatkan penjelasan langkah demi langkah!",
@@ -1435,7 +1436,7 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["数学の概念を説明できる", "問題解決をサポートできる", "追加の例を提供できる", "数学式フォーマット（LaTeX）に対応"],
         },
-      }[language];
+      }, language);
       return {
         id: 13,
         title: s14.title,
@@ -1451,7 +1452,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 15: Tes Kemampuan Akademik (id 14) ── */
     (() => {
-      const s15 = {
+      const s15 = pickLang({
         id: {
           title: "Tes Kemampuan Akademik (TKA)",
           desc: "Uji kemampuan akademik matematikamu dengan soal-soal TKA yang mirip dengan ujian masuk perguruan tinggi. Cocok untuk siswa kelas 9 yang ingin persiapan lebih.",
@@ -1482,7 +1483,7 @@ function getSlides(language: Language): Slide[] {
             "解説を読んでより深く理解しよう",
           ],
         },
-      }[language];
+      }, language);
       return {
         id: 14,
         title: s15.title,
@@ -1497,7 +1498,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 16: Pengaturan (id 15) ── */
     (() => {
-      const s16 = {
+      const s16 = pickLang({
         id: {
           title: "Pengaturan",
           desc: "Sesuaikan tampilan dan pengalaman menggunakan aplikasi NUMATIK sesuai preferensimu.",
@@ -1546,7 +1547,7 @@ function getSlides(language: Language): Slide[] {
             "効果音 — ボタンクリック音",
           ],
         },
-      }[language];
+      }, language);
       return {
         id: 15,
         title: s16.title,
@@ -1562,7 +1563,7 @@ function getSlides(language: Language): Slide[] {
 
     /* ── 17: Donasi, Biografi & Referensi (id 16) ── */
     (() => {
-      const s17 = {
+      const s17 = pickLang({
         id: {
           title: "Donasi, Biografi & Referensi",
           desc: "Informasi pendukung tentang aplikasi NUMATIK, termasuk cara mendukung pengembangan app, profil pembuat, dan daftar pustaka yang digunakan.",
@@ -1614,7 +1615,7 @@ function getSlides(language: Language): Slide[] {
             { icon: "ℹ️", label: "アプリについて", desc: "アプリ情報",         color: "text-cyan-400" },
           ],
         },
-      }[language];
+      }, language);
       return {
         id: 16,
         title: s17.title,
@@ -1661,7 +1662,7 @@ const PetunjukPage = () => {
   const total   = slides.length;
 
   /* UI chrome strings for current language */
-  const uiT = uiTrans[language];
+  const uiT = pickLang(uiTrans, language);
 
   useEffect(() => {
     markGuideSeen();

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -110,7 +111,7 @@ const PengantarStatistikaPage = () => {
       kesimpulan: "統計学は生データを価値ある情報に変える学問です。用語の理解から、データの種類、収集方法、提示方法まで — これらすべての手順が、あらゆる学問分野で使われる現代的なデータ分析の基盤を形成しています！",
     },
   };
-  const rst = rangkumanData[language];
+  const rst = pickLang(rangkumanData, language);
 
   /* ── Chart data (language-neutral numbers) ── */
   const DATA = [

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -1369,11 +1370,11 @@ const slide5Trans = {
 type Sec = { title: string; icon: string; content: React.ReactNode };
 
 function getSections(language: Language): Sec[] {
-  const s1 = slide1Trans[language];
-  const s2 = slide2Trans[language];
-  const s3 = slide3Trans[language];
-  const s4 = slide4Trans[language];
-  const s5 = slide5Trans[language];
+  const s1 = pickLang(slide1Trans, language);
+  const s2 = pickLang(slide2Trans, language);
+  const s3 = pickLang(slide3Trans, language);
+  const s4 = pickLang(slide4Trans, language);
+  const s5 = pickLang(slide5Trans, language);
   return [
   {
     title: s1.title,
@@ -2697,7 +2698,7 @@ const TabungPage = () => {
     },
   };
 
-  const ck = kesimpulanTrans[language];
+  const ck = pickLang(kesimpulanTrans, language);
   const unsurExamples = getUnsurExamples(language);
   const luasExamples = getLuasExamples(language);
   const volExamples = getVolExamples(language);
@@ -2758,7 +2759,7 @@ const TabungPage = () => {
       hideSolution: "隠す",
     },
   };
-  const cs = contohSoalTrans[language];
+  const cs = pickLang(contohSoalTrans, language);
 
   const kesimpulanSlide = {
     title: ck.slideTitle,

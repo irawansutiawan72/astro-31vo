@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -956,7 +957,7 @@ const InteractiveStepGraph = ({
 /* ── MCQ Contoh 1: Identifikasi Persamaan dari Grafik ── */
 const MCQGrafik1: React.FC = () => {
   const { language } = useLanguage();
-  const t = T_GRAFIK[language];
+  const t = pickLang(T_GRAFIK, language);
   const [pilihan, setPilihan] = React.useState<string | null>(null);
   const [lihatPembahasan, setLihatPembahasan] = React.useState(false);
   const { isDark } = useTheme();
@@ -1112,7 +1113,7 @@ const MCQGrafik1: React.FC = () => {
 const GrafikPGLPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const t = T_GRAFIK[language];
+  const t = pickLang(T_GRAFIK, language);
   const { isDark } = useTheme();
   const SH = ({ icon, iconColor, title }: { id?: string; icon: React.ReactNode; iconColor?: string; title: string }) => (
     <div className="w-full flex items-center px-5 py-4 border-b border-white/10">

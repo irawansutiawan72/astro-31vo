@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -388,7 +389,7 @@ const TriplePythagorasPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = translations[language as Lang];
+  const t = pickLang(translations, language as Lang);
   const limaLabels = LIMA_TIPE_LABELS[language] ?? LIMA_TIPE_LABELS.id;
   const LIMA_TIPE = LIMA_TIPE_DATA.map((item, i) => ({ ...item, label: limaLabels[i] }));
 

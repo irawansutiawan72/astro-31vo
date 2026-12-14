@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -109,7 +110,7 @@ function DirPad({ onMove, onReset }: { onMove: (d: Dir4) => void; onReset: () =>
 /* ── Legend: valid directions ── */
 function ArahLegend() {
   const language = getPageLanguage(useLanguage().language);
-  const t = {
+  const t = pickLang({
     id: {
       title: "Petunjuk Arah",
       vecLabel: "Vektor translasi",
@@ -146,7 +147,7 @@ function ArahLegend() {
       diag: "斜め方向",
       notAllowed: "❌ 不可",
     },
-  }[language];
+  }, language);
 
   return (
     <div className="w-full bg-slate-800/70 border border-slate-600/40 rounded-xl px-4 py-3 text-xs font-body">
@@ -192,7 +193,7 @@ function AnimasiTitik() {
     });
   };
 
-  const t = {
+  const t = pickLang({
     id: {
       title: "📍 Animasi 1 —",
       titleSub: "Translasi Titik",
@@ -217,7 +218,7 @@ function AnimasiTitik() {
       up: "⬆ 上へ", down: "⬇ 下へ", left: "⬅ 左へ", right: "➡ 右へ",
       note: <>💡 ボタンを押すたびに、点が<strong>1単位</strong>だけ1方向に動きます。これが<strong className="text-yellow-300">平行移動</strong>です — 斜めには動きません！</>,
     },
-  }[language];
+  }, language);
 
   const dirDesc = lastDir === 'up' ? t.up : lastDir === 'down' ? t.down
     : lastDir === 'left' ? t.left : lastDir === 'right' ? t.right : null;
@@ -303,7 +304,7 @@ function AnimasiSegitiga() {
     });
   };
 
-  const t = {
+  const t = pickLang({
     id: {
       title: "🔺 Animasi 2 —",
       titleSub: "Translasi Bangun Datar",
@@ -328,7 +329,7 @@ function AnimasiSegitiga() {
       up: "⬆ 上へ", down: "⬇ 下へ", left: "⬅ 左へ", right: "➡ 右へ",
       note: <>💡 全ての頂点が<strong>同じ距離・方向</strong>に移動します。三角形の形と大きさは<strong className="text-green-300">変わりません</strong> — 位置だけが変わります！</>,
     },
-  }[language];
+  }, language);
 
   const dirDesc = lastDir === 'up' ? t.up : lastDir === 'down' ? t.down
     : lastDir === 'left' ? t.left : lastDir === 'right' ? t.right : null;
@@ -417,8 +418,8 @@ function DiagramTitikAnimated() {
   const language = getPageLanguage(useLanguage().language);
   const [revealed, setRevealed] = useState(false);
 
-  const btnReveal = { id: "✨ Tampilkan Bayangan A'", en: "✨ Show Image A'", ja: "✨ 像 A' を表示" }[language];
-  const btnReset  = { id: "↺ Reset", en: "↺ Reset", ja: "↺ リセット" }[language];
+  const btnReveal = pickLang({ id: "✨ Tampilkan Bayangan A'", en: "✨ Show Image A'", ja: "✨ 像 A' を表示" }, language);
+  const btnReset  = pickLang({ id: "↺ Reset", en: "↺ Reset", ja: "↺ リセット" }, language);
 
   const aX  = px(-3), aY  = py(2);
   const mX  = px(1),  mY  = py(2);
@@ -500,8 +501,8 @@ function DiagramBangunAnimated() {
   const language = getPageLanguage(useLanguage().language);
   const [revealed, setRevealed] = useState(false);
 
-  const btnReveal = { id: "✨ Tampilkan Bayangan △P'Q'R'", en: "✨ Show Image △P'Q'R'", ja: "✨ 像 △P'Q'R' を表示" }[language];
-  const btnReset  = { id: "↺ Reset", en: "↺ Reset", ja: "↺ リセット" }[language];
+  const btnReveal = pickLang({ id: "✨ Tampilkan Bayangan △P'Q'R'", en: "✨ Show Image △P'Q'R'", ja: "✨ 像 △P'Q'R' を表示" }, language);
+  const btnReset  = pickLang({ id: "↺ Reset", en: "↺ Reset", ja: "↺ リセット" }, language);
 
   const op = (delay: number, dur = 0.4): React.CSSProperties =>
     ({ opacity: revealed ? 1 : 0, transition: revealed ? `opacity ${dur}s ease ${delay}s` : 'none' });
@@ -743,7 +744,7 @@ function AnimasiKurva() {
     setFormType(t);
   };
 
-  const ui = {
+  const ui = pickLang({
     id: {
       animTitle: "📈 Animasi Interaktif — Translasi Kurva Linear",
       eqLabel: "Persamaan Garis",
@@ -792,7 +793,7 @@ function AnimasiKurva() {
       cNew: "新しいc = c + a·p + b·q",
       equiv: "等価：",
     },
-  }[language];
+  }, language);
 
   return (
     <div className="space-y-4 pt-2">
@@ -964,7 +965,7 @@ const SmaBukuAnimasiTranslasiPage = () => {
   const language = getPageLanguage(useLanguage().language);
   const { isDark } = useTheme();
 
-  const translations = {
+  const translations = pickLang({
     id: {
       pageTitle: "TRANSLASI (PERGESERAN)",
       pageSubtitle: "Memindahkan Bangun Tanpa Mengubah Bentuk!",
@@ -1394,7 +1395,7 @@ const SmaBukuAnimasiTranslasiPage = () => {
       conclBody: <><strong className="text-yellow-300">平行移動</strong>は最もシンプルな変換です — 全ての点が回転や大きさの変化なく、<strong className="text-cyan-300">同じ距離と方向</strong>に移動します。カギは移動ベクトルT(a, b)：aが水平移動量、bが垂直移動量を決めます。符号をマスターすれば、全ての平行移動の問題が素早く解けます！</>,
       tags: ["合同変換 ✅", "位置が変わる", "公式：+a, +b", "合成可能"],
     },
-  }[language];
+  }, language);
 
   const t = translations;
 

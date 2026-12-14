@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { playPopSound } from "@/hooks/useAudio";
@@ -77,7 +78,7 @@ const translations = {
 
 export default function SudutPusatInteraktif() {
   const { language } = useLanguage();
-  const t = translations[language];
+  const t = pickLang(translations, language);
   const { isDark } = useTheme();
 
   const [arcDeg, setArcDeg] = useState(100);

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -380,13 +381,13 @@ const rangkumanSectionTrans = {
 const KuartilPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const pt = pageTrans[language];
-  const st = sectionTitles[language];
-  const it = introTrans[language];
-  const k1 = konsep1Trans[language];
-  const k2 = konsep2Trans[language];
-  const rt = rangkumanTrans[language];
-  const rst = rangkumanSectionTrans[language];
+  const pt = pickLang(pageTrans, language);
+  const st = pickLang(sectionTitles, language);
+  const it = pickLang(introTrans, language);
+  const k1 = pickLang(konsep1Trans, language);
+  const k2 = pickLang(konsep2Trans, language);
+  const rt = pickLang(rangkumanTrans, language);
+  const rst = pickLang(rangkumanSectionTrans, language);
 
   const SectionHeader = ({
     id, icon, iconColor, title,

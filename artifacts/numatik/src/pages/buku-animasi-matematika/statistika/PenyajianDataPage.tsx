@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -395,7 +396,7 @@ function getTrans(language: Language) {
     storeLabel: "スマートショップ",
   };
 
-  return { id, en, ja }[language];
+  return pickLang({ id, en, ja }, language);
 }
 
 const SectionHeader = ({
@@ -412,9 +413,9 @@ const SectionHeader = ({
 const PenyajianDataPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const pt  = pageTrans[language];
-  const st  = sectionTitles[language];
-  const lvl = levelLabels[language];
+  const pt  = pickLang(pageTrans, language);
+  const st  = pickLang(sectionTitles, language);
+  const lvl = pickLang(levelLabels, language);
   const t   = getTrans(language);
 
   /* ── Diagram Batang Interaktif state ── */

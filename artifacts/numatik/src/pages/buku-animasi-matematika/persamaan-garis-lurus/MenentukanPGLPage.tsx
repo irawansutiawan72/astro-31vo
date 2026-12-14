@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -414,7 +415,7 @@ const T_MENENTUKAN = {
 const MenentukanPGLPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const t = T_MENENTUKAN[language];
+  const t = pickLang(T_MENENTUKAN, language);
   const { isDark } = useTheme();
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "intro", "rumus1", "rumus2", "peta-rumus", "contoh1", "contoh2", "contoh3", "rangkuman",

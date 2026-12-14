@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MateriTopicPage from "@/components/MateriTopicPage";
 
@@ -38,12 +39,12 @@ const AritmetikaSosialPage = () => {
   const subtopics = lang === "en" ? subtopicsByEn : lang === "ja" ? subtopicsByJa : subtopicsById;
   return (
     <MateriTopicPage
-      title={titles[lang]}
+      title={pickLang(titles, lang)}
       emoji="💰"
-      kelas={kelasMap[lang]}
+      kelas={pickLang(kelasMap, lang)}
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
-      backLabel={backLabelMap[lang]}
+      backLabel={pickLang(backLabelMap, lang)}
     />
   );
 };

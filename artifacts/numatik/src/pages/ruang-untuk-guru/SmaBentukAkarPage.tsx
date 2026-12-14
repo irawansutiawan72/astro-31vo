@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, type ReactNode } from "react";
 import { BookOpen, Calculator, ChevronDown, ChevronUp, Lightbulb, Target } from "lucide-react";
 import { BlockMath, InlineMath } from "react-katex";
@@ -144,7 +145,7 @@ const Example = ({
 
 const SmaBentukAkarPage = () => {
   const { language } = useLanguage();
-  const t = translations[language];
+  const t = pickLang(translations, language);
   const [expanded, setExpanded] = useState<SectionId[]>(allSections);
 
   const toggle = (id: SectionId) => {

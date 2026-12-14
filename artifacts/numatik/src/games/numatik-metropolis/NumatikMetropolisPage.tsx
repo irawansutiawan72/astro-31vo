@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -434,7 +435,7 @@ const NumatikMetropolisPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = translations[language];
+  const t = pickLang(translations, language);
   const translationRef = useRef(t);
   translationRef.current = t;
   const mapLabels = { stationLabel: t.station, portLabel: t.port, mapLabel: t.map };
@@ -874,12 +875,12 @@ const NumatikMetropolisPage = () => {
 
           <div className="metro-objective">
             <span className="metro-objective-icon"><Sparkles size={16} /></span>
-            <span><small>{t.objectives} · {save.collected.length + 1}/5</small><b>{nextTreasure ? nextTreasure.name[language] : t.victory}</b><em>{activeClue}</em></span>
+            <span><small>{t.objectives} · {save.collected.length + 1}/5</small><b>{nextTreasure ? pickLang(nextTreasure.name, language) : t.victory}</b><em>{activeClue}</em></span>
           </div>
 
           {activeTreasure && (
             <button type="button" className="metro-interact" onClick={() => gameRef.current?.interact()}>
-              <Gem size={16} /> {t.openChest} · {activeTreasure.name[language]} <kbd>E</kbd>
+              <Gem size={16} /> {t.openChest} · {pickLang(activeTreasure.name, language)} <kbd>E</kbd>
             </button>
           )}
 
@@ -943,7 +944,7 @@ const NumatikMetropolisPage = () => {
               <div className="metro-mission-list">
                 <h3>{t.missions}</h3>
                 {TREASURES.map((item) => <div key={item.id} className={save.collected.includes(item.id) ? "is-complete" : ""}>
-                  <i>{save.collected.includes(item.id) ? <Check size={12} /> : String(item.id + 1).padStart(2, "0")}</i><span><b>{item.name[language]}</b><small>{item.district[language]} · {revealed.includes(item.id) ? item.clue[language] : "???"}</small></span>{save.collected.includes(item.id) && <Gem size={15} />}
+                  <i>{save.collected.includes(item.id) ? <Check size={12} /> : String(item.id + 1).padStart(2, "0")}</i><span><b>{pickLang(item.name, language)}</b><small>{pickLang(item.district, language)} · {revealed.includes(item.id) ? pickLang(item.clue, language) : "???"}</small></span>{save.collected.includes(item.id) && <Gem size={15} />}
                 </div>)}
               </div>
             </div>
@@ -996,7 +997,7 @@ const NumatikMetropolisPage = () => {
         <div className="metro-modal-backdrop">
           <section className="metro-panel metro-question-panel" role="dialog" aria-modal="true" aria-labelledby="metro-question-title">
             <div className="metro-question-gem"><Gem size={24} /></div>
-            <span className="metro-menu-kicker">{t.question} · {TREASURES[questionIdRef.current ?? 0]?.name[language]}</span>
+            <span className="metro-menu-kicker">{t.question} · {pickLang(TREASURES[questionIdRef.current ?? 0]?.name, language)}</span>
             <h2 id="metro-question-title">{question.text}</h2>
             <div className="metro-answer-options">
               {question.options.map((option, index) => {
@@ -1045,7 +1046,7 @@ const NumatikMetropolisPage = () => {
               const Icon = VEHICLE_ICONS[offer.id];
               const owned = save.owned.includes(offer.id);
               return <article key={offer.id}>
-                <span className="metro-shop-icon"><Icon size={22} /></span><span><b>{offer.name[language]}</b><small>{offer.description[language]}</small></span>
+                <span className="metro-shop-icon"><Icon size={22} /></span><span><b>{pickLang(offer.name, language)}</b><small>{pickLang(offer.description, language)}</small></span>
                 <button type="button" onClick={() => pickVehicle(offer.id)}>{owned ? t.owned : <>{offer.price} <Coins size={14} /> · {t.buy}</>}</button>
               </article>;
             })}</div>

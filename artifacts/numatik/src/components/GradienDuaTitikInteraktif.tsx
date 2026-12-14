@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { InlineMath } from "react-katex";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -98,7 +99,7 @@ const translations = {
 export default function GradienDuaTitikInteraktif() {
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = translations[language];
+  const t = pickLang(translations, language);
 
   const [p1, setP1] = useState<[number, number]>([-3, -1]);
   const [p2, setP2] = useState<[number, number]>([3, 3]);

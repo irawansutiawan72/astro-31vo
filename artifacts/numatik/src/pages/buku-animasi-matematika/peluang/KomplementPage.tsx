@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -349,13 +350,13 @@ const rangkumanSectionTrans = {
 const KomplementPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const pt = pageTrans[language];
-  const st = sectionTitles[language];
-  const it = introTrans[language];
-  const kt = konsepTrans[language];
-  const sq = soalTrans[language];
-  const rt = rangkumanPoinTrans[language];
-  const rst = rangkumanSectionTrans[language];
+  const pt = pickLang(pageTrans, language);
+  const st = pickLang(sectionTitles, language);
+  const it = pickLang(introTrans, language);
+  const kt = pickLang(konsepTrans, language);
+  const sq = pickLang(soalTrans, language);
+  const rt = pickLang(rangkumanPoinTrans, language);
+  const rst = pickLang(rangkumanSectionTrans, language);
 
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "intro", "konsep1", "contoh1", "rangkuman",
@@ -628,7 +629,7 @@ const KomplementPage = () => {
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3step3}</p>
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{bukan 12}" : language === "en" ? "\\text{not 12}" : "\\text{12以外}"}) = \\frac{35}{36} \\times 360 = 35 \\times 10 = 350 ${kali[language]}`} />
+                      <BlockMath math={`F_h(${language === "id" ? "\\text{bukan 12}" : language === "en" ? "\\text{not 12}" : "\\text{12以外}"}) = \\frac{35}{36} \\times 360 = 35 \\times 10 = 350 ${pickLang(kali, language)}`} />
                     </div>
                     <div className="bg-red-900/20 border border-red-500/20 rounded p-2">
                       <p className="font-body text-xs text-red-300">{sq.s3kunci}</p>

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -164,7 +165,7 @@ const compositeViewerTrans = {
 } as const;
 
 const CompositeShapeViewer = ({ language }: { language: Language }) => {
-  const t = compositeViewerTrans[language];
+  const t = pickLang(compositeViewerTrans, language);
   const [config, setConfig] = useState<"tabung-kerucut" | "tabung-bola">("tabung-kerucut");
   const [showSurface, setShowSurface] = useState(false);
 
@@ -196,7 +197,7 @@ const CompositeShapeViewer = ({ language }: { language: Language }) => {
 type Sec = { title: string; icon: string; content: React.ReactNode };
 
 function getSections(language: Language): Sec[] {
-  const tt = tipsTrans[language];
+  const tt = pickLang(tipsTrans, language);
   return [
   {
     title: "Konsep Bangun Gabungan",
@@ -996,14 +997,14 @@ const GabunganPage = () => {
   const { language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  const pt = pageTrans[language];
-  const s1 = slide1Trans[language];
+  const pt = pickLang(pageTrans, language);
+  const s1 = pickLang(slide1Trans, language);
   const sections = getSections(language);
-  const lst = luasSlideTrans[language];
+  const lst = pickLang(luasSlideTrans, language);
   const luasExamples = getLuasExamples(language);
-  const vst = volSlideTrans[language];
+  const vst = pickLang(volSlideTrans, language);
   const volExamples = getVolExamples(language);
-  const eu = exampleUiTrans[language];
+  const eu = pickLang(exampleUiTrans, language);
 
   const slides = [
     {

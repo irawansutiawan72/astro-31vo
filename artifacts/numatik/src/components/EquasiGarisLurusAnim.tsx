@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useEffect, useRef } from "react";
 import { CheckCircle, XCircle, Eye, EyeOff } from "lucide-react";
 import { InlineMath } from "react-katex";
@@ -433,7 +434,7 @@ const UI_STRINGS = {
 const EquasiGarisLurusAnim: React.FC = () => {
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const ui = UI_STRINGS[language];
+  const ui = pickLang(UI_STRINGS, language);
   const EQUATIONS = language === "en" ? EQUATIONS_EN : language === "ja" ? EQUATIONS_JA : EQUATIONS_ID;
 
   const [sel, setSel] = useState(1);

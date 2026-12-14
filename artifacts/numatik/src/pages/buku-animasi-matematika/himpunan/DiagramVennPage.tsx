@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -625,7 +626,7 @@ const DiagramVennPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const lang = language as "id" | "en" | "ja";
-  const t = translations[lang];
+  const t = pickLang(translations, lang);
 
   const [expandedSections, setExpandedSections] = useState<string[]>(["pengenalan", "gabungan", "irisan", "selisih", "komplemen"]);
   const toggleSection = (s: string) => { playPopSound(); setExpandedSections((p) => p.includes(s) ? p.filter((x) => x !== s) : [...p, s]); };

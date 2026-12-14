@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -346,12 +347,12 @@ const ANIM_I18N = {
 } as const;
 
 function kLabel(k: number, lang: DLang = "id") {
-  const memperbesar = { id: "Diperbesar", en: "Enlarged", ja: "拡大" }[lang];
-  const tidakBerubah = { id: "Tidak berubah", en: "Unchanged", ja: "変化なし" }[lang];
-  const diperkecil = { id: "Diperkecil", en: "Reduced", ja: "縮小" }[lang];
-  const dibalikSamaBesar = { id: "Dibalik (sama besar)", en: "Reflected (same size)", ja: "反転（大きさは同じ）" }[lang];
-  const diperkecilDibalik = { id: "Diperkecil & Dibalik", en: "Reduced & Reflected", ja: "縮小＆反転" }[lang];
-  const diperbesarDibalik = { id: "Diperbesar & Dibalik", en: "Enlarged & Reflected", ja: "拡大＆反転" }[lang];
+  const memperbesar = pickLang({ id: "Diperbesar", en: "Enlarged", ja: "拡大" }, lang);
+  const tidakBerubah = pickLang({ id: "Tidak berubah", en: "Unchanged", ja: "変化なし" }, lang);
+  const diperkecil = pickLang({ id: "Diperkecil", en: "Reduced", ja: "縮小" }, lang);
+  const dibalikSamaBesar = pickLang({ id: "Dibalik (sama besar)", en: "Reflected (same size)", ja: "反転（大きさは同じ）" }, lang);
+  const diperkecilDibalik = pickLang({ id: "Diperkecil & Dibalik", en: "Reduced & Reflected", ja: "縮小＆反転" }, lang);
+  const diperbesarDibalik = pickLang({ id: "Diperbesar & Dibalik", en: "Enlarged & Reflected", ja: "拡大＆反転" }, lang);
 
   if (k > 1)        return { text: `k = ${k} — ${memperbesar}`, color: "#4ade80" };
   if (k === 1)      return { text: `k = 1 — ${tidakBerubah}`, color: "#94a3b8" };
@@ -437,11 +438,11 @@ function AnimasiDilatasiTitik() {
 
   return (
     <div className="space-y-4 pt-2">
-      <p className="text-yellow-300 font-bold text-sm font-body">{L.titikDilatasi[language]}</p>
+      <p className="text-yellow-300 font-bold text-sm font-body">{pickLang(L.titikDilatasi, language)}</p>
 
       {/* Input titik P */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.titikDidilatasi[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.titikDidilatasi, language)}</p>
         <div className="flex items-center gap-3 flex-wrap">
           <span className="text-sm font-bold font-body text-yellow-300">P =</span>
           <span className="text-sm text-white/60 font-body">(</span>
@@ -466,7 +467,7 @@ function AnimasiDilatasiTitik() {
 
       {/* Pilih k */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.faktorSkalaK[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.faktorSkalaK, language)}</p>
         <div className="flex gap-2 flex-wrap">
           {K_PRESETS.map(({ label, value }) => (
             <button key={label}
@@ -484,7 +485,7 @@ function AnimasiDilatasiTitik() {
                 ? "bg-violet-500 border-violet-400 text-white shadow-lg"
                 : "bg-slate-700/60 border-slate-600 text-white/60 hover:text-white/90"
             }`}
-          >{L.lainnya[language]}</button>
+          >{pickLang(L.lainnya, language)}</button>
         </div>
         {kPreset === "custom" && (
           <div className="flex items-center gap-3 pt-1">
@@ -500,7 +501,7 @@ function AnimasiDilatasiTitik() {
 
       {/* Pilih pusat */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.pusatDilatasi[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.pusatDilatasi, language)}</p>
         <div className="flex gap-2">
           {(["origin", "custom"] as const).map(c => (
             <button key={c}
@@ -510,7 +511,7 @@ function AnimasiDilatasiTitik() {
                   ? "bg-yellow-500/80 border-yellow-400 text-white shadow-md"
                   : "bg-slate-700/60 border-slate-600 text-white/60 hover:text-white/90"
               }`}
-            >{c === "origin" ? "O(0, 0)" : L.titikAB[language]}</button>
+            >{c === "origin" ? "O(0, 0)" : pickLang(L.titikAB, language)}</button>
           ))}
         </div>
         {centerType === "custom" && (
@@ -592,17 +593,17 @@ function AnimasiDilatasiTitik() {
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-2 justify-center text-xs font-body">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-0.5 rounded bg-cyan-400 inline-block" />
-              <span className="text-cyan-300">{L.titikPAsliLegend[language]}</span>
+              <span className="text-cyan-300">{pickLang(L.titikPAsliLegend, language)}</span>
             </div>
             {showResult && (
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-0.5 rounded inline-block" style={{ background: resultColor }} />
-                <span style={{ color: resultColor }}>{L.titikPBayanganLegend[language]}</span>
+                <span style={{ color: resultColor }}>{pickLang(L.titikPBayanganLegend, language)}</span>
               </div>
             )}
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-0.5 rounded bg-yellow-400 inline-block" />
-              <span className="text-yellow-300">{L.pusatSinarLegend[language]}</span>
+              <span className="text-yellow-300">{pickLang(L.pusatSinarLegend, language)}</span>
             </div>
           </div>
         </div>
@@ -617,29 +618,29 @@ function AnimasiDilatasiTitik() {
                   ? "opacity-50 cursor-not-allowed bg-slate-600"
                   : "bg-yellow-500 hover:bg-yellow-400 text-white shadow-lg shadow-yellow-500/30"
               }`}
-            >{isAnimating ? L.mendilatasi[language] : L.dilatasikan[language]}</button>
+            >{isAnimating ? pickLang(L.mendilatasi, language) : pickLang(L.dilatasikan, language)}</button>
             <button onClick={reset}
               className="px-4 py-2.5 rounded-xl font-bold text-sm font-body bg-slate-700 hover:bg-slate-600 text-white/70 transition-all"
-            >{L.reset[language]}</button>
+            >{pickLang(L.reset, language)}</button>
           </div>
 
           <div className="bg-slate-700/40 rounded-xl p-3 space-y-1 text-xs font-body">
             <p className="font-bold text-sm" style={{ color: kColor }}>{kText}</p>
-            <p className="text-white/50">{L.titikLabel[language]} P({ptX}, {ptY})</p>
-            <p className="text-white/50">{L.pusatLabel[language]} {centerType === "origin" ? "O(0, 0)" : `(${ca}, ${cb})`}</p>
-            {isAnimating && <p className="text-yellow-400 font-semibold animate-pulse">{L.slowMotionTitik[language]}</p>}
+            <p className="text-white/50">{pickLang(L.titikLabel, language)} P({ptX}, {ptY})</p>
+            <p className="text-white/50">{pickLang(L.pusatLabel, language)} {centerType === "origin" ? "O(0, 0)" : `(${ca}, ${cb})`}</p>
+            {isAnimating && <p className="text-yellow-400 font-semibold animate-pulse">{pickLang(L.slowMotionTitik, language)}</p>}
           </div>
 
           {show && !isAnimating && (
             <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-xl p-3 space-y-2">
-              <p className="text-xs font-bold text-yellow-300 font-body uppercase">{L.hasilDilatasiTitik[language]}</p>
+              <p className="text-xs font-bold text-yellow-300 font-body uppercase">{pickLang(L.hasilDilatasiTitik, language)}</p>
               <div className="flex items-center gap-2 text-sm font-body flex-wrap">
                 <span className="text-cyan-300 font-semibold">P({ptX}, {ptY})</span>
                 <span className="text-white/30 text-lg">→</span>
                 <span className="font-bold text-base" style={{ color: resultColor }}>P'({rx_}, {ry_})</span>
               </div>
               <p className="text-xs text-white/40 font-body">
-                {L.rumusLabel[language]} <span className="text-white/70">x' = {ca} + {k}×({ptX}−{ca}) = {rx_}</span>
+                {pickLang(L.rumusLabel, language)} <span className="text-white/70">x' = {ca} + {k}×({ptX}−{ca}) = {rx_}</span>
               </p>
               <p className="text-xs text-white/40 font-body">
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -649,11 +650,11 @@ function AnimasiDilatasiTitik() {
           )}
 
           <div className="bg-slate-800/50 rounded-xl p-3 text-xs font-body text-white/50 space-y-1.5 w-full overflow-hidden">
-            <p className="text-yellow-300 font-semibold">{L.keteranganVisual[language]}</p>
-            <p>— <span className="text-cyan-400">{L.titikBiruAsli[language]}</span></p>
-            <p>— <span style={{ color: resultColor }}>{L.titikBerwarnaBayangan[language]}</span></p>
-            <p>— <span className="text-yellow-400">{L.garisKuningSinar[language]}</span></p>
-            <p>— {L.jarakKePusat[language]} <strong className="text-white/70">k × OP</strong></p>
+            <p className="text-yellow-300 font-semibold">{pickLang(L.keteranganVisual, language)}</p>
+            <p>— <span className="text-cyan-400">{pickLang(L.titikBiruAsli, language)}</span></p>
+            <p>— <span style={{ color: resultColor }}>{pickLang(L.titikBerwarnaBayangan, language)}</span></p>
+            <p>— <span className="text-yellow-400">{pickLang(L.garisKuningSinar, language)}</span></p>
+            <p>— {pickLang(L.jarakKePusat, language)} <strong className="text-white/70">k × OP</strong></p>
           </div>
         </div>
       </div>
@@ -726,11 +727,11 @@ function AnimasiDilatasi() {
 
   return (
     <div className="space-y-4 pt-2">
-      <p className="text-emerald-300 font-bold text-sm font-body">{L.bangunDilatasi[language]}</p>
+      <p className="text-emerald-300 font-bold text-sm font-body">{pickLang(L.bangunDilatasi, language)}</p>
 
       {/* Pilih faktor k */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.faktorSkalaK[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.faktorSkalaK, language)}</p>
         <div className="flex gap-2 flex-wrap">
           {K_PRESETS.map(({ label, value }) => (
             <button key={label}
@@ -749,7 +750,7 @@ function AnimasiDilatasi() {
                 ? "bg-violet-500 border-violet-400 text-white shadow-lg"
                 : "bg-slate-700/60 border-slate-600 text-white/60 hover:text-white/90"
             }`}
-          >{L.lainnya[language]}</button>
+          >{pickLang(L.lainnya, language)}</button>
         </div>
         {kPreset === "custom" && (
           <div className="flex items-center gap-3 pt-1">
@@ -766,7 +767,7 @@ function AnimasiDilatasi() {
 
       {/* Pilih pusat */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.pusatDilatasi[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.pusatDilatasi, language)}</p>
         <div className="flex gap-2">
           {(["origin", "custom"] as const).map(c => (
             <button key={c}
@@ -776,7 +777,7 @@ function AnimasiDilatasi() {
                   ? "bg-yellow-500/80 border-yellow-400 text-white shadow-md"
                   : "bg-slate-700/60 border-slate-600 text-white/60 hover:text-white/90"
               }`}
-            >{c === "origin" ? "O(0, 0)" : L.titikAB[language]}</button>
+            >{c === "origin" ? "O(0, 0)" : pickLang(L.titikAB, language)}</button>
           ))}
         </div>
         {centerType === "custom" && (
@@ -862,17 +863,17 @@ function AnimasiDilatasi() {
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-2 justify-center text-xs font-body">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-0.5 rounded bg-cyan-400 inline-block" />
-              <span className="text-cyan-300">{L.asliABC[language]}</span>
+              <span className="text-cyan-300">{pickLang(L.asliABC, language)}</span>
             </div>
             {showResult && (
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-0.5 rounded inline-block" style={{ background: resultColor }} />
-                <span style={{ color: resultColor }}>{L.bayanganABC[language]}</span>
+                <span style={{ color: resultColor }}>{pickLang(L.bayanganABC, language)}</span>
               </div>
             )}
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-0.5 rounded bg-yellow-400 inline-block" />
-              <span className="text-yellow-300">{L.pusatSinarLegend[language]}</span>
+              <span className="text-yellow-300">{pickLang(L.pusatSinarLegend, language)}</span>
             </div>
           </div>
         </div>
@@ -888,23 +889,23 @@ function AnimasiDilatasi() {
                   ? "opacity-50 cursor-not-allowed bg-slate-600"
                   : "bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-500/30"
               }`}
-            >{isAnimating ? L.mendilatasi[language] : L.dilatasikan[language]}</button>
+            >{isAnimating ? pickLang(L.mendilatasi, language) : pickLang(L.dilatasikan, language)}</button>
             <button onClick={reset}
               className="px-4 py-2.5 rounded-xl font-bold text-sm font-body bg-slate-700 hover:bg-slate-600 text-white/70 transition-all"
-            >{L.reset[language]}</button>
+            >{pickLang(L.reset, language)}</button>
           </div>
 
           {/* Bingkai info */}
           <div className="bg-slate-700/40 rounded-xl p-3 space-y-1 text-xs font-body">
             <p className="font-bold text-sm" style={{ color: kColor }}>{kText}</p>
-            <p className="text-white/50">{L.pusatLabel[language]} {centerType === "origin" ? "O(0, 0)" : `(${ca}, ${cb})`}</p>
-            {isAnimating && <p className="text-emerald-400 font-semibold animate-pulse">{L.slowMotionBangun[language]}</p>}
+            <p className="text-white/50">{pickLang(L.pusatLabel, language)} {centerType === "origin" ? "O(0, 0)" : `(${ca}, ${cb})`}</p>
+            {isAnimating && <p className="text-emerald-400 font-semibold animate-pulse">{pickLang(L.slowMotionBangun, language)}</p>}
           </div>
 
           {/* Hasil */}
           {show && !isAnimating && (
             <div className="bg-slate-700/40 rounded-xl p-3 space-y-2">
-              <p className="text-xs font-bold text-white/60 font-body uppercase">{L.hasilDilatasi[language]}</p>
+              <p className="text-xs font-bold text-white/60 font-body uppercase">{pickLang(L.hasilDilatasi, language)}</p>
               {D_ORIG.map(([x, y], i) => {
                 const [rx, ry] = targetPts[i];
                 const rx_ = Math.round(rx * 100) / 100;
@@ -922,12 +923,12 @@ function AnimasiDilatasi() {
 
           {/* Petunjuk */}
           <div className="bg-slate-800/50 rounded-xl p-3 text-xs font-body text-white/50 space-y-1.5 w-full overflow-hidden">
-            <p className="text-emerald-300 font-semibold">{L.keteranganVisual[language]}</p>
-            <p>— <span className="text-cyan-400">{L.segitigaBiruAsli[language]}</span></p>
-            <p>— <span style={{ color: resultColor }}>{L.segitigaBerwarnaBayangan[language]}</span></p>
-            <p>— <span className="text-yellow-400">{L.garisKuningSinarTitik[language]}</span></p>
-            <p>— {L.animasiSlowMotionNote[language]}</p>
-            <p>— {L.rumusAP[language]} <strong className="text-white/70">A'(a+k·(x−a), b+k·(y−b))</strong></p>
+            <p className="text-emerald-300 font-semibold">{pickLang(L.keteranganVisual, language)}</p>
+            <p>— <span className="text-cyan-400">{pickLang(L.segitigaBiruAsli, language)}</span></p>
+            <p>— <span style={{ color: resultColor }}>{pickLang(L.segitigaBerwarnaBayangan, language)}</span></p>
+            <p>— <span className="text-yellow-400">{pickLang(L.garisKuningSinarTitik, language)}</span></p>
+            <p>— {pickLang(L.animasiSlowMotionNote, language)}</p>
+            <p>— {pickLang(L.rumusAP, language)} <strong className="text-white/70">A'(a+k·(x−a), b+k·(y−b))</strong></p>
           </div>
         </div>
       </div>
@@ -1497,17 +1498,17 @@ function AnimasiDilatasiKurvaLinear() {
 
   return (
     <div className="space-y-4 pt-2">
-      <p className="text-orange-300 font-bold text-sm font-body">{L.kurvaDilatasi[language]}</p>
+      <p className="text-orange-300 font-bold text-sm font-body">{pickLang(L.kurvaDilatasi, language)}</p>
 
       {/* ── Input teks bebas ── */}
       <div className="bg-slate-800/70 border border-orange-500/30 rounded-xl p-3 space-y-2">
-        <p className="text-xs font-body font-semibold text-orange-300">{L.ketikPersamaan[language]}</p>
+        <p className="text-xs font-body font-semibold text-orange-300">{pickLang(L.ketikPersamaan, language)}</p>
         <input
           type="text"
           value={freeText}
           onChange={e => chg(() => { setFreeText(e.target.value); setInputType('text'); })}
           onFocus={() => chg(() => setInputType('text'))}
-          placeholder={L.contohPlaceholder[language]}
+          placeholder={pickLang(L.contohPlaceholder, language)}
           className={`w-full bg-slate-900/80 border rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none transition-all ${
             inputType === 'text' && freeText
               ? textParsed
@@ -1520,7 +1521,7 @@ function AnimasiDilatasiKurvaLinear() {
         {inputType === 'text' && freeText && (
           textParsed ? (
             <div className="flex items-center gap-2 text-xs font-body flex-wrap">
-              <span className="text-green-400">{L.terbaca[language]}</span>
+              <span className="text-green-400">{pickLang(L.terbaca, language)}</span>
               <span className="font-mono text-white bg-green-500/10 border border-green-500/30 rounded px-2 py-0.5">
                 m = {Math.round(textParsed.m * 1000) / 1000}
               </span>
@@ -1531,18 +1532,18 @@ function AnimasiDilatasiKurvaLinear() {
             </div>
           ) : (
             <p className="text-xs text-red-400 font-body">
-              {L.formatTidakDikenali[language]} <span className="font-mono">y = 2x + 3</span> · <span className="font-mono">3x + 2y = 6</span> · <span className="font-mono">2x - y + 1 = 0</span>
+              {pickLang(L.formatTidakDikenali, language)} <span className="font-mono">y = 2x + 3</span> · <span className="font-mono">3x + 2y = 6</span> · <span className="font-mono">2x - y + 1 = 0</span>
             </p>
           )
         )}
         <p className="text-xs text-white/40 font-body">
-          {L.mendukung[language]} <span className="font-mono text-white/60">y = mx + c</span> · <span className="font-mono text-white/60">ax + by = c</span> · <span className="font-mono text-white/60">ax + by + c = 0</span>
+          {pickLang(L.mendukung, language)} <span className="font-mono text-white/60">y = mx + c</span> · <span className="font-mono text-white/60">ax + by = c</span> · <span className="font-mono text-white/60">ax + by + c = 0</span>
         </p>
       </div>
 
       {/* Bentuk garis (input angka manual) */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.atauInputManual[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.atauInputManual, language)}</p>
         <div className="flex gap-2 flex-wrap">
           {(['slope', 'general'] as const).map(tp => (
             <button key={tp} onClick={() => chg(() => setInputType(tp))}
@@ -1576,13 +1577,13 @@ function AnimasiDilatasiKurvaLinear() {
           </div>
         )}
         {!isValid && (inputType === 'slope' || inputType === 'general') && (
-          <p className="text-xs text-red-400 font-body">{L.persamaanTidakValid[language]}</p>
+          <p className="text-xs text-red-400 font-body">{pickLang(L.persamaanTidakValid, language)}</p>
         )}
       </div>
 
       {/* Faktor k */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.faktorSkalaK[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.faktorSkalaK, language)}</p>
         <div className="flex gap-2 flex-wrap">
           {K_PRESETS.map(({ label, value }) => (
             <button key={label} onClick={() => chg(() => { setKPreset(value); setInputK(String(value)); })}
@@ -1597,7 +1598,7 @@ function AnimasiDilatasiKurvaLinear() {
             className={`px-3 py-1.5 rounded-lg text-sm font-bold font-body transition-all border ${
               kPreset === 'custom' ? 'bg-violet-500 border-violet-400 text-white shadow-lg' : 'bg-slate-700/60 border-slate-600 text-white/60 hover:text-white/90'
             }`}
-          >{L.lainnya[language]}</button>
+          >{pickLang(L.lainnya, language)}</button>
         </div>
         {kPreset === 'custom' && (
           <div className="flex items-center gap-3 pt-1">
@@ -1611,14 +1612,14 @@ function AnimasiDilatasiKurvaLinear() {
 
       {/* Pusat dilatasi */}
       <div className="space-y-1.5">
-        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{L.pusatDilatasi[language]}</p>
+        <p className="text-xs font-body text-white/50 uppercase tracking-wide">{pickLang(L.pusatDilatasi, language)}</p>
         <div className="flex gap-2">
           {(['origin', 'custom'] as const).map(c => (
             <button key={c} onClick={() => chg(() => setCenterType(c))}
               className={`px-3 py-1.5 rounded-lg text-sm font-bold font-body transition-all border ${
                 centerType === c ? 'bg-yellow-500/80 border-yellow-400 text-white shadow-md' : 'bg-slate-700/60 border-slate-600 text-white/60 hover:text-white/90'
               }`}
-            >{c === 'origin' ? 'O(0, 0)' : L.titikAB[language]}</button>
+            >{c === 'origin' ? 'O(0, 0)' : pickLang(L.titikAB, language)}</button>
           ))}
         </div>
         {centerType === 'custom' && (
@@ -1710,9 +1711,9 @@ function AnimasiDilatasiKurvaLinear() {
 
           {/* Legenda */}
           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 justify-center text-xs font-body">
-            <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 bg-cyan-400 inline-block rounded" /><span className="text-cyan-300">{L.garisAsliLegend[language]}</span></div>
-            <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-yellow-400 inline-block" /><span className="text-yellow-300">{L.pusatDilatasiLegend[language]}</span></div>
-            {showingResult && <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 inline-block rounded" style={{ background: accentColor }} /><span style={{ color: accentColor }}>{L.bayanganLegend[language]}</span></div>}
+            <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 bg-cyan-400 inline-block rounded" /><span className="text-cyan-300">{pickLang(L.garisAsliLegend, language)}</span></div>
+            <div className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-yellow-400 inline-block" /><span className="text-yellow-300">{pickLang(L.pusatDilatasiLegend, language)}</span></div>
+            {showingResult && <div className="flex items-center gap-1.5"><span className="w-4 h-0.5 inline-block rounded" style={{ background: accentColor }} /><span style={{ color: accentColor }}>{pickLang(L.bayanganLegend, language)}</span></div>}
           </div>
         </div>
 
@@ -1724,19 +1725,19 @@ function AnimasiDilatasiKurvaLinear() {
                 isAnimating || !isValid ? 'opacity-50 cursor-not-allowed bg-slate-600 text-white' : 'text-white shadow-lg'
               }`}
               style={!isAnimating && isValid ? { background: '#f97316', boxShadow: '0 4px 14px #f9731655' } : {}}
-            >{isAnimating ? L.mendilatasi[language] : L.dilatasikan[language]}</button>
-            <button onClick={reset} className="px-4 py-2.5 rounded-xl font-bold text-sm font-body bg-slate-700 hover:bg-slate-600 text-white/70 transition-all">{L.reset[language]}</button>
+            >{isAnimating ? pickLang(L.mendilatasi, language) : pickLang(L.dilatasikan, language)}</button>
+            <button onClick={reset} className="px-4 py-2.5 rounded-xl font-bold text-sm font-body bg-slate-700 hover:bg-slate-600 text-white/70 transition-all">{pickLang(L.reset, language)}</button>
           </div>
 
           <div className="bg-slate-700/40 rounded-xl p-3 space-y-1 text-xs font-body">
             <p className="font-bold text-sm" style={{ color: kColor }}>{kText}</p>
-            <p className="text-white/50">{L.pusatLabel[language]} {centerType === 'origin' ? 'O(0, 0)' : `(${cx}, ${cy})`}</p>
-            {isAnimating && <p className="animate-pulse font-semibold text-orange-300">{L.slowMotionGaris[language]}</p>}
+            <p className="text-white/50">{pickLang(L.pusatLabel, language)} {centerType === 'origin' ? 'O(0, 0)' : `(${cx}, ${cy})`}</p>
+            {isAnimating && <p className="animate-pulse font-semibold text-orange-300">{pickLang(L.slowMotionGaris, language)}</p>}
           </div>
 
           {show && !isAnimating && isValid && (
             <div className="bg-slate-700/40 rounded-xl p-3 space-y-2">
-              <p className="text-xs font-bold text-white/60 font-body uppercase">{L.hasilDilatasi[language]}</p>
+              <p className="text-xs font-bold text-white/60 font-body uppercase">{pickLang(L.hasilDilatasi, language)}</p>
               <div className="flex items-center gap-2 text-sm font-body flex-wrap">
                 <span className="text-cyan-300 font-mono text-xs">{inputLabel}</span>
                 <span className="text-white/30">→</span>
@@ -1747,8 +1748,8 @@ function AnimasiDilatasiKurvaLinear() {
               </div>
               {!isVert && (
                 <div className="bg-slate-800/60 rounded-lg p-2 text-xs font-body text-white/60 space-y-0.5">
-                  <p className="text-orange-300 font-semibold">{L.keteranganLabel[language]}</p>
-                  <p>• Gradien (m) = <span className="text-white">{Math.round(m * 1000) / 1000}</span> <span className="text-green-300">{L.gradienTidakBerubah[language]}</span></p>
+                  <p className="text-orange-300 font-semibold">{pickLang(L.keteranganLabel, language)}</p>
+                  <p>• Gradien (m) = <span className="text-white">{Math.round(m * 1000) / 1000}</span> <span className="text-green-300">{pickLang(L.gradienTidakBerubah, language)}</span></p>
                   <p>• c asli = <span className="text-cyan-300">{Math.round(cLine * 1000) / 1000}</span></p>
                   <p>• c bayangan = k·c + (k−1)·(m·a − b)</p>
                   <p>  = {k}·{Math.round(cLine * 1000) / 1000} + ({k}−1)·({Math.round(m * 1000) / 1000}·{cx} − {cy})</p>
@@ -1759,12 +1760,12 @@ function AnimasiDilatasiKurvaLinear() {
           )}
 
           <div className="bg-slate-800/50 rounded-xl p-3 text-xs font-body text-white/50 space-y-1.5">
-            <p className="text-orange-300 font-semibold">{L.caraPakai[language]}</p>
-            <p>{L.step1[language]}</p>
-            <p>{L.step2[language]}</p>
-            <p>{L.step3[language]}</p>
-            <p>{L.step4pre[language]} <strong className="text-white">{L.dilatasikan[language]}</strong></p>
-            <p className="text-orange-200/70 pt-1">{L.gradienTetapNote[language]}</p>
+            <p className="text-orange-300 font-semibold">{pickLang(L.caraPakai, language)}</p>
+            <p>{pickLang(L.step1, language)}</p>
+            <p>{pickLang(L.step2, language)}</p>
+            <p>{pickLang(L.step3, language)}</p>
+            <p>{pickLang(L.step4pre, language)} <strong className="text-white">{pickLang(L.dilatasikan, language)}</strong></p>
+            <p className="text-orange-200/70 pt-1">{pickLang(L.gradienTetapNote, language)}</p>
           </div>
         </div>
       </div>
@@ -1888,81 +1889,81 @@ const SmaBukuAnimasiDilatasiPage = () => {
   const navigate = useNavigate();
   const language = usePageLanguage();
   const dt = {
-    pageTitle: dilatasiPageTranslations.pageTitle[language],
-    breadcrumb: dilatasiPageTranslations.breadcrumb[language],
-    introLabel: dilatasiPageTranslations.introLabel[language],
-    introP1: dilatasiPageTranslations.introP1[language],
-    introP2: dilatasiPageTranslations.introP2[language],
-    introP3: dilatasiPageTranslations.introP3[language],
-    badgeMudah: dilatasiPageTranslations.badgeMudah[language],
-    badgeSedang: dilatasiPageTranslations.badgeSedang[language],
-    badgeSulit: dilatasiPageTranslations.badgeSulit[language],
-    badgeEkstra: dilatasiPageTranslations.badgeEkstra[language],
-    pembahasan: dilatasiPageTranslations.pembahasan[language],
-    rangkumanDilatasiTitle: dilatasiPageTranslations.rangkumanDilatasiTitle[language],
-    colJenis: dilatasiPageTranslations.colJenis[language],
-    colRumusX: dilatasiPageTranslations.colRumusX[language],
-    colRumusY: dilatasiPageTranslations.colRumusY[language],
-    pusatO: dilatasiPageTranslations.pusatO[language],
-    pusatP: dilatasiPageTranslations.pusatP[language],
-    ingatRumusUmum: dilatasiPageTranslations.ingatRumusUmum[language],
-    kurvaLinearTitle: dilatasiPageTranslations.kurvaLinearTitle[language],
-    colPusat: dilatasiPageTranslations.colPusat[language],
-    colGradienBayangan: dilatasiPageTranslations.colGradienBayangan[language],
-    colInterceptBayangan: dilatasiPageTranslations.colInterceptBayangan[language],
-    gradienSelaluTetapNote: dilatasiPageTranslations.gradienSelaluTetapNote[language],
-    rangkumanTipsKesimpulanTitle: dilatasiPageTranslations.rangkumanTipsKesimpulanTitle[language],
-    rumusKunciTitle: dilatasiPageTranslations.rumusKunciTitle[language],
-    pusatOO: dilatasiPageTranslations.pusatOO[language],
-    faktorSkalaKet: dilatasiPageTranslations.faktorSkalaKet[language],
-    pusatPab: dilatasiPageTranslations.pusatPab[language],
-    geserSkalaBalikKet: dilatasiPageTranslations.geserSkalaBalikKet[language],
-    jenisFaktorSkalaTitle: dilatasiPageTranslations.jenisFaktorSkalaTitle[language],
-    kGt1: dilatasiPageTranslations.kGt1[language],
-    k0to1: dilatasiPageTranslations.k0to1[language],
-    kLt0: dilatasiPageTranslations.kLt0[language],
-    kEq1: dilatasiPageTranslations.kEq1[language],
-    sifatDilatasiTitle: dilatasiPageTranslations.sifatDilatasiTitle[language],
-    sifatBentuk: dilatasiPageTranslations.sifatBentuk[language],
-    sifatBentukVal: dilatasiPageTranslations.sifatBentukVal[language],
-    sifatUkuran: dilatasiPageTranslations.sifatUkuran[language],
-    sifatUkuranVal: dilatasiPageTranslations.sifatUkuranVal[language],
-    sifatOrientasi: dilatasiPageTranslations.sifatOrientasi[language],
-    sifatOrientasiVal: dilatasiPageTranslations.sifatOrientasiVal[language],
-    sifatLuas: dilatasiPageTranslations.sifatLuas[language],
-    sifatLuasVal: dilatasiPageTranslations.sifatLuasVal[language],
-    tipsTrikTitle: dilatasiPageTranslations.tipsTrikTitle[language],
-    tip1Title: dilatasiPageTranslations.tip1Title[language],
-    tip1Body: dilatasiPageTranslations.tip1Body[language],
-    tip2Title: dilatasiPageTranslations.tip2Title[language],
-    tip2Body: dilatasiPageTranslations.tip2Body[language],
-    tip3Title: dilatasiPageTranslations.tip3Title[language],
-    tip3Body: dilatasiPageTranslations.tip3Body[language],
-    tip4Title: dilatasiPageTranslations.tip4Title[language],
-    tip4Body: dilatasiPageTranslations.tip4Body[language],
-    tip5Title: dilatasiPageTranslations.tip5Title[language],
-    tip5Body: dilatasiPageTranslations.tip5Body[language],
-    perbandingan4Title: dilatasiPageTranslations.perbandingan4Title[language],
-    colTransformasi: dilatasiPageTranslations.colTransformasi[language],
-    colBentuk: dilatasiPageTranslations.colBentuk[language],
-    colUkuran: dilatasiPageTranslations.colUkuran[language],
-    colOrientasi: dilatasiPageTranslations.colOrientasi[language],
-    colIsometri: dilatasiPageTranslations.colIsometri[language],
-    rowTranslasi: dilatasiPageTranslations.rowTranslasi[language],
-    rowRefleksi: dilatasiPageTranslations.rowRefleksi[language],
-    rowRotasi: dilatasiPageTranslations.rowRotasi[language],
-    rowDilatasi: dilatasiPageTranslations.rowDilatasi[language],
-    orientasiTetap: dilatasiPageTranslations.orientasiTetap[language],
-    orientasiBerbalik: dilatasiPageTranslations.orientasiBerbalik[language],
-    orientasiBerputar: dilatasiPageTranslations.orientasiBerputar[language],
-    orientasiKgt0Tetap: dilatasiPageTranslations.orientasiKgt0Tetap[language],
-    kesimpulanTitle: dilatasiPageTranslations.kesimpulanTitle[language],
-    kesimpulanBody: dilatasiPageTranslations.kesimpulanBody[language],
-    tagBukanIsometri: dilatasiPageTranslations.tagBukanIsometri[language],
-    tagBentukTetap: dilatasiPageTranslations.tagBentukTetap[language],
-    tagLuasK2: dilatasiPageTranslations.tagLuasK2[language],
-    tagGradienTetap: dilatasiPageTranslations.tagGradienTetap[language],
-    kembaliTransformasi: dilatasiPageTranslations.kembaliTransformasi[language],
+    pageTitle: pickLang(dilatasiPageTranslations.pageTitle, language),
+    breadcrumb: pickLang(dilatasiPageTranslations.breadcrumb, language),
+    introLabel: pickLang(dilatasiPageTranslations.introLabel, language),
+    introP1: pickLang(dilatasiPageTranslations.introP1, language),
+    introP2: pickLang(dilatasiPageTranslations.introP2, language),
+    introP3: pickLang(dilatasiPageTranslations.introP3, language),
+    badgeMudah: pickLang(dilatasiPageTranslations.badgeMudah, language),
+    badgeSedang: pickLang(dilatasiPageTranslations.badgeSedang, language),
+    badgeSulit: pickLang(dilatasiPageTranslations.badgeSulit, language),
+    badgeEkstra: pickLang(dilatasiPageTranslations.badgeEkstra, language),
+    pembahasan: pickLang(dilatasiPageTranslations.pembahasan, language),
+    rangkumanDilatasiTitle: pickLang(dilatasiPageTranslations.rangkumanDilatasiTitle, language),
+    colJenis: pickLang(dilatasiPageTranslations.colJenis, language),
+    colRumusX: pickLang(dilatasiPageTranslations.colRumusX, language),
+    colRumusY: pickLang(dilatasiPageTranslations.colRumusY, language),
+    pusatO: pickLang(dilatasiPageTranslations.pusatO, language),
+    pusatP: pickLang(dilatasiPageTranslations.pusatP, language),
+    ingatRumusUmum: pickLang(dilatasiPageTranslations.ingatRumusUmum, language),
+    kurvaLinearTitle: pickLang(dilatasiPageTranslations.kurvaLinearTitle, language),
+    colPusat: pickLang(dilatasiPageTranslations.colPusat, language),
+    colGradienBayangan: pickLang(dilatasiPageTranslations.colGradienBayangan, language),
+    colInterceptBayangan: pickLang(dilatasiPageTranslations.colInterceptBayangan, language),
+    gradienSelaluTetapNote: pickLang(dilatasiPageTranslations.gradienSelaluTetapNote, language),
+    rangkumanTipsKesimpulanTitle: pickLang(dilatasiPageTranslations.rangkumanTipsKesimpulanTitle, language),
+    rumusKunciTitle: pickLang(dilatasiPageTranslations.rumusKunciTitle, language),
+    pusatOO: pickLang(dilatasiPageTranslations.pusatOO, language),
+    faktorSkalaKet: pickLang(dilatasiPageTranslations.faktorSkalaKet, language),
+    pusatPab: pickLang(dilatasiPageTranslations.pusatPab, language),
+    geserSkalaBalikKet: pickLang(dilatasiPageTranslations.geserSkalaBalikKet, language),
+    jenisFaktorSkalaTitle: pickLang(dilatasiPageTranslations.jenisFaktorSkalaTitle, language),
+    kGt1: pickLang(dilatasiPageTranslations.kGt1, language),
+    k0to1: pickLang(dilatasiPageTranslations.k0to1, language),
+    kLt0: pickLang(dilatasiPageTranslations.kLt0, language),
+    kEq1: pickLang(dilatasiPageTranslations.kEq1, language),
+    sifatDilatasiTitle: pickLang(dilatasiPageTranslations.sifatDilatasiTitle, language),
+    sifatBentuk: pickLang(dilatasiPageTranslations.sifatBentuk, language),
+    sifatBentukVal: pickLang(dilatasiPageTranslations.sifatBentukVal, language),
+    sifatUkuran: pickLang(dilatasiPageTranslations.sifatUkuran, language),
+    sifatUkuranVal: pickLang(dilatasiPageTranslations.sifatUkuranVal, language),
+    sifatOrientasi: pickLang(dilatasiPageTranslations.sifatOrientasi, language),
+    sifatOrientasiVal: pickLang(dilatasiPageTranslations.sifatOrientasiVal, language),
+    sifatLuas: pickLang(dilatasiPageTranslations.sifatLuas, language),
+    sifatLuasVal: pickLang(dilatasiPageTranslations.sifatLuasVal, language),
+    tipsTrikTitle: pickLang(dilatasiPageTranslations.tipsTrikTitle, language),
+    tip1Title: pickLang(dilatasiPageTranslations.tip1Title, language),
+    tip1Body: pickLang(dilatasiPageTranslations.tip1Body, language),
+    tip2Title: pickLang(dilatasiPageTranslations.tip2Title, language),
+    tip2Body: pickLang(dilatasiPageTranslations.tip2Body, language),
+    tip3Title: pickLang(dilatasiPageTranslations.tip3Title, language),
+    tip3Body: pickLang(dilatasiPageTranslations.tip3Body, language),
+    tip4Title: pickLang(dilatasiPageTranslations.tip4Title, language),
+    tip4Body: pickLang(dilatasiPageTranslations.tip4Body, language),
+    tip5Title: pickLang(dilatasiPageTranslations.tip5Title, language),
+    tip5Body: pickLang(dilatasiPageTranslations.tip5Body, language),
+    perbandingan4Title: pickLang(dilatasiPageTranslations.perbandingan4Title, language),
+    colTransformasi: pickLang(dilatasiPageTranslations.colTransformasi, language),
+    colBentuk: pickLang(dilatasiPageTranslations.colBentuk, language),
+    colUkuran: pickLang(dilatasiPageTranslations.colUkuran, language),
+    colOrientasi: pickLang(dilatasiPageTranslations.colOrientasi, language),
+    colIsometri: pickLang(dilatasiPageTranslations.colIsometri, language),
+    rowTranslasi: pickLang(dilatasiPageTranslations.rowTranslasi, language),
+    rowRefleksi: pickLang(dilatasiPageTranslations.rowRefleksi, language),
+    rowRotasi: pickLang(dilatasiPageTranslations.rowRotasi, language),
+    rowDilatasi: pickLang(dilatasiPageTranslations.rowDilatasi, language),
+    orientasiTetap: pickLang(dilatasiPageTranslations.orientasiTetap, language),
+    orientasiBerbalik: pickLang(dilatasiPageTranslations.orientasiBerbalik, language),
+    orientasiBerputar: pickLang(dilatasiPageTranslations.orientasiBerputar, language),
+    orientasiKgt0Tetap: pickLang(dilatasiPageTranslations.orientasiKgt0Tetap, language),
+    kesimpulanTitle: pickLang(dilatasiPageTranslations.kesimpulanTitle, language),
+    kesimpulanBody: pickLang(dilatasiPageTranslations.kesimpulanBody, language),
+    tagBukanIsometri: pickLang(dilatasiPageTranslations.tagBukanIsometri, language),
+    tagBentukTetap: pickLang(dilatasiPageTranslations.tagBentukTetap, language),
+    tagLuasK2: pickLang(dilatasiPageTranslations.tagLuasK2, language),
+    tagGradienTetap: pickLang(dilatasiPageTranslations.tagGradienTetap, language),
+    kembaliTransformasi: pickLang(dilatasiPageTranslations.kembaliTransformasi, language),
   };
   const expandedSections = [
     "intro", "animasi-titik", "animasi", "konsep1", "contoh1", "konsep2", "contoh2", "konsep3", "contoh3",

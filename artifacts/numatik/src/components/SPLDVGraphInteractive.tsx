@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useCallback, useMemo } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -120,7 +121,7 @@ function getLineEndpoints(eq: Equation) {
 
 export default function SPLDVGraphInteractive() {
   const { language } = useLanguage();
-  const t = ui[language];
+  const t = pickLang(ui, language);
 
   const [systemIdx, setSystemIdx] = useState(0);
   const [point, setPoint] = useState({ x: -2, y: -2 });
@@ -128,7 +129,7 @@ export default function SPLDVGraphInteractive() {
   const svgRef = useRef<SVGSVGElement>(null);
 
   const system = SYSTEMS[systemIdx];
-  const systemTitle = system.titles[language];
+  const systemTitle = pickLang(system.titles, language);
 
   const eq1Endpoints = useMemo(() => getLineEndpoints(system.eq1), [system]);
   const eq2Endpoints = useMemo(() => getLineEndpoints(system.eq2), [system]);
@@ -204,7 +205,7 @@ export default function SPLDVGraphInteractive() {
                 : "border-white/20 text-white/70 bg-white/5 hover:bg-white/10"
             }`}
           >
-            {s.titles[language]}
+            {pickLang(s.titles, language)}
           </button>
         ))}
       </div>

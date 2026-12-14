@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MateriTopicPage from "@/components/MateriTopicPage";
 
@@ -37,12 +38,12 @@ const GarisSinggungLingkaranPage = () => {
     subtopicsId;
   return (
     <MateriTopicPage
-      title={titles[language]}
+      title={pickLang(titles, language)}
       emoji="⭕"
-      kelas={kelas[language]}
+      kelas={pickLang(kelas, language)}
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
-      backLabel={backLabels[language]}
+      backLabel={pickLang(backLabels, language)}
     />
   );
 };

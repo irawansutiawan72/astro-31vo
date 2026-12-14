@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -649,7 +650,7 @@ const DiagramInteraktifBanyakFungsi: React.FC = () => {
   const { language } = useLanguage();
   const { theme } = useTheme();
   const isSpaceTheme = theme === "dark";
-  const tr = TR[language];
+  const tr = pickLang(TR, language);
 
   const nc = {
     domFill:      isSpaceTheme ? "#0e4f6e" : "#2563eb",
@@ -957,7 +958,7 @@ const DiagramInteraktifBijeksi: React.FC = () => {
   const { language } = useLanguage();
   const { theme } = useTheme();
   const isSpaceTheme = theme === "dark";
-  const tr = TR[language];
+  const tr = pickLang(TR, language);
 
   const nc = {
     domFill:      isSpaceTheme ? "#0e4f6e" : "#2563eb",
@@ -1293,7 +1294,7 @@ const BanyakFungsiPage = () => {
   const { language } = useLanguage();
   const { theme } = useTheme();
   const isSpaceTheme = theme === "dark";
-  const tr = TR[language];
+  const tr = pickLang(TR, language);
 
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "intro", "rumus", "korespondensi", "contoh1", "contoh2", "contoh3", "rangkuman",

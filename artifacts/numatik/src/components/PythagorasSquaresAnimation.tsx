@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -478,7 +479,7 @@ const PythagorasSquaresAnimation:React.FC=()=>{
   const { isDark } = useTheme();
   const squi = SQ_UI_TRANSLATIONS[language as keyof typeof SQ_UI_TRANSLATIONS] ?? SQ_UI_TRANSLATIONS.id;
   const translateNarration = (text: string) =>
-    NARRATION_TRANSLATIONS[language]?.[text] ?? text;
+    pickLang(NARRATION_TRANSLATIONS, language)?.[text] ?? text;
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const anim=useRef({running:false,raf:0,startTs:0,elapsed:0,speed:FIXED_SPEED});
   const stepRef=useRef<(ts:number)=>void>(()=>{});

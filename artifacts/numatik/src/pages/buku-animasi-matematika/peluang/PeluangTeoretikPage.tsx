@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -24,7 +25,7 @@ const PeluangTeoretikPage = () => {
   };
 
   /* ── translations ── */
-  const t = {
+  const t = pickLang({
     id: {
       title: "PELUANG TEORETIK",
       subtitle: "Peluang Berdasarkan Penalaran Logis & Matematika",
@@ -260,7 +261,7 @@ const PeluangTeoretikPage = () => {
       ],
       backBtn: "← 確率メニューへ戻る",
     },
-  }[language];
+  }, language);
 
   /* ── decimal separator ── */
   const dc = language === "id" ? "{,}" : ".";

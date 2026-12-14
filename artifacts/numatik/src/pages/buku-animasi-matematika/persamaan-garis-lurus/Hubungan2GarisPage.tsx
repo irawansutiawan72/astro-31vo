@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -449,7 +450,7 @@ const Hubungan2GarisPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const t = T_HUBUNGAN[language];
+  const t = pickLang(T_HUBUNGAN, language);
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "intro", "sejajar", "tegaklurus", "berpotongan", "visual-trio", "contoh1", "contoh2", "contoh3", "rangkuman",
   ]);

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FlaskConical, RotateCcw, TrendingUp, ChevronDown, ChevronUp } from "lucide-react";
@@ -83,7 +84,7 @@ const LabPercobaanEmpirik: React.FC = () => {
   }, [history.length, showHistory]);
 
   /* ── translations ── */
-  const t = {
+  const t = pickLang({
     id: {
       headerTitle: "🧪 Laboratorium Peluang Empirik",
       headerSub: "Lempar & buktikan sendiri — semakin banyak percobaan, semakin akurat!",
@@ -198,7 +199,7 @@ const LabPercobaanEmpirik: React.FC = () => {
       formulaDiceKatex: (n: number) =>
         `P(\\text{目}k) = \\dfrac{f_k}{${n}}`,
     },
-  }[language];
+  }, language);
 
   const resetLab = useCallback(() => {
     playPopSound();

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState, useEffect } from "react";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
@@ -92,9 +93,9 @@ function buildPatterns(lang: Language): PatternConfig[] {
   ];
   return data.map((d, i) => ({
     ...d,
-    label: labels[lang][i],
-    diffLabel: diffLabels[lang][i],
-    note: notes[lang][i] as React.ReactNode,
+    label: pickLang(labels, lang)[i],
+    diffLabel: pickLang(diffLabels, lang)[i],
+    note: pickLang(notes, lang)[i] as React.ReactNode,
   }));
 }
 
@@ -165,11 +166,11 @@ export function ArcPatternPanel({
     setHasPlayed(true); setAnimKey((k) => k + 1); setPlaying(true);
     setTimeout(() => setPlaying(false), diffs.length * 680 + 700);
   };
-  const btn = {
+  const btn = pickLang({
     id: { playing: "⏳ Animasi berjalan...", replay: "▶ Ulangi Animasi", play: "▶ Putar Animasi Busur" },
     en: { playing: "⏳ Animating...", replay: "▶ Replay Animation", play: "▶ Play Arc Animation" },
     ja: { playing: "⏳ アニメーション再生中...", replay: "▶ もう一度再生", play: "▶ 弧のアニメーションを再生" },
-  }[language];
+  }, language);
   return (
     <div className="mt-3 space-y-2">
       <style>{`
@@ -209,7 +210,7 @@ export default function ArcDifferenceAnimation({ language = "id" }: { language?:
   const pattern = patterns[selected];
   const handleSelect = (i: number) => { setSelected(i); setAnimKey((k) => k + 1); };
   const diffs = pattern.getDifferences(pattern.terms);
-  const subHeader = { id: "Busur Beda", en: "Difference Arcs", ja: "差の弧" }[language];
+  const subHeader = pickLang({ id: "Busur Beda", en: "Difference Arcs", ja: "差の弧" }, language);
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">

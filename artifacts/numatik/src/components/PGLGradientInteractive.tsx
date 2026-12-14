@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useCallback, useMemo } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -140,7 +141,7 @@ const UI = {
 export default function PGLGradientInteractive() {
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const ui = UI[language];
+  const ui = pickLang(UI, language);
 
   const [pA, setPA] = useState({ x: -2, y: -1 });
   const [pB, setPB] = useState({ x: 3, y: 4 });
@@ -254,7 +255,7 @@ export default function PGLGradientInteractive() {
                 : (isDark ? "border-white/20 text-white/70 bg-white/5 hover:bg-white/10" : "border-slate-200 text-slate-600 bg-slate-100 hover:bg-slate-200")
             }`}
           >
-            {ch.label[language]}
+            {pickLang(ch.label, language)}
           </button>
         ))}
       </div>
@@ -364,10 +365,10 @@ export default function PGLGradientInteractive() {
                 : "border-amber-300/30 bg-amber-500/10"
           }`}>
             <p className={`text-[10px] uppercase tracking-wider ${isDark ? "text-white/50" : "text-slate-400"} mb-1`}>{ui.challenge}</p>
-            <p className={`text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>{challenge.label[language]}</p>
+            <p className={`text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>{pickLang(challenge.label, language)}</p>
             {challengeIdx !== 0 && (
               <p className={`text-xs mt-1 ${isDark ? "text-white/70" : "text-slate-600"} italic`}>
-                {challengeMet ? ui.success : `💡 ${challenge.hint[language]}`}
+                {challengeMet ? ui.success : `💡 ${pickLang(challenge.hint, language)}`}
               </p>
             )}
           </div>

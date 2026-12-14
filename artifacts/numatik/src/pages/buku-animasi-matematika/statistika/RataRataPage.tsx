@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -398,7 +399,7 @@ const RataRataPage = () => {
       kesimpulan: "平均は個々のデータポイントと全体像をつなぐ橋です。何千もの値を1つの数値に集約します — 通知表、ビジネスレポート、科学研究、人工知能で使われています。平均をマスターすれば、数の世界の言語をマスターできます！",
     },
   };
-  const rst = rangkumanData[language];
+  const rst = pickLang(rangkumanData, language);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-x-hidden overflow-y-auto">

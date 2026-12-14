@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -310,13 +311,13 @@ const rangkumanSectionTrans = {
 const FrekuensiHarapanPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const pt = pageTrans[language];
-  const st = sectionTitles[language];
-  const it = introTrans[language];
-  const kt = konsepTrans[language];
-  const sq = soalTrans[language];
-  const rt = rangkumanPoinTrans[language];
-  const rst = rangkumanSectionTrans[language];
+  const pt = pickLang(pageTrans, language);
+  const st = pickLang(sectionTitles, language);
+  const it = pickLang(introTrans, language);
+  const kt = pickLang(konsepTrans, language);
+  const sq = pickLang(soalTrans, language);
+  const rt = pickLang(rangkumanPoinTrans, language);
+  const rst = pickLang(rangkumanSectionTrans, language);
 
   const [expandedSections, setExpandedSections] = useState<string[]>([
     "intro", "konsep1", "contoh1", "rangkuman",
@@ -458,7 +459,7 @@ const FrekuensiHarapanPage = () => {
                     </table>
                   </div>
                   <div className="bg-slate-800/40 border border-orange-500/20 rounded-lg p-3">
-                    <BlockMath math={`F_h = \\frac{1}{6} \\times 60 = 10 ${kali[language]}`} />
+                    <BlockMath math={`F_h = \\frac{1}{6} \\times 60 = 10 ${pickLang(kali, language)}`} />
                     <p className="font-body text-xs text-orange-200 text-center mt-1">{kt.penjelasanIlustrasi}</p>
                   </div>
                 </div>
@@ -495,7 +496,7 @@ const FrekuensiHarapanPage = () => {
                     <p className="font-body text-sm text-white/80">{sq.s1step1}</p>
                     <BlockMath math={`P(${language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) = \\frac{1}{2}`} />
                     <p className="font-body text-sm text-white/80">{sq.s1step2}</p>
-                    <BlockMath math={`F_h = P(${language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) \\times n = \\frac{1}{2} \\times 80 = 40 ${kali[language]}`} />
+                    <BlockMath math={`F_h = P(${language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) \\times n = \\frac{1}{2} \\times 80 = 40 ${pickLang(kali, language)}`} />
                     <div className="bg-green-900/20 border border-green-500/20 rounded p-2">
                       <p className="font-body text-xs text-green-300">{sq.s1kunci}</p>
                     </div>
@@ -521,12 +522,12 @@ const FrekuensiHarapanPage = () => {
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s2a}</p>
                       <BlockMath math={`P(${language === "id" ? "\\text{prima}" : language === "en" ? "\\text{prime}" : "\\text{素数}"}) = \\frac{3}{6} = \\frac{1}{2}`} />
-                      <BlockMath math={`F_h = \\frac{1}{2} \\times 150 = 75 ${kali[language]}`} />
+                      <BlockMath math={`F_h = \\frac{1}{2} \\times 150 = 75 ${pickLang(kali, language)}`} />
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s2b}</p>
                       <BlockMath math={`P(${language === "id" ? "\\text{kurang dari 4}" : language === "en" ? "\\text{less than 4}" : "\\text{4未満}"}) = \\frac{3}{6} = \\frac{1}{2}`} />
-                      <BlockMath math={`F_h = \\frac{1}{2} \\times 150 = 75 ${kali[language]}`} />
+                      <BlockMath math={`F_h = \\frac{1}{2} \\times 150 = 75 ${pickLang(kali, language)}`} />
                     </div>
                     <div className="bg-yellow-900/20 border border-yellow-500/20 rounded p-2">
                       <p className="font-body text-xs text-yellow-300">{sq.s2kunci}</p>
@@ -557,17 +558,17 @@ const FrekuensiHarapanPage = () => {
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3a}</p>
                       <BlockMath math={`P(${language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{5}{10} = \\frac{1}{2}`} />
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{1}{2} \\times 300 = 150 ${kali[language]}`} />
+                      <BlockMath math={`F_h(${language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{1}{2} \\times 300 = 150 ${pickLang(kali, language)}`} />
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3b}</p>
                       <BlockMath math={`P(${language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10}`} />
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10} \\times 300 = 90 ${kali[language]}`} />
+                      <BlockMath math={`F_h(${language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10} \\times 300 = 90 ${pickLang(kali, language)}`} />
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3c}</p>
                       <BlockMath math={`P(${language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{8}{10} = \\frac{4}{5}`} />
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{4}{5} \\times 300 = 240 ${kali[language]}`} />
+                      <BlockMath math={`F_h(${language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{4}{5} \\times 300 = 240 ${pickLang(kali, language)}`} />
                     </div>
                     <div className="bg-red-900/20 border border-red-500/20 rounded p-2">
                       <p className="font-body text-xs text-red-300">{sq.s3kunci}</p>

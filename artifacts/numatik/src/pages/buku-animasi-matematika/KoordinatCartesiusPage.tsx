@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import MateriTopicPage from "@/components/MateriTopicPage";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -43,7 +44,7 @@ const KoordinatCartesiusPage = () => {
     },
   };
 
-  const d = data[language];
+  const d = pickLang(data, language);
 
   return (
     <MateriTopicPage

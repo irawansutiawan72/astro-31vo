@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MateriTopicPage from "@/components/MateriTopicPage";
 
@@ -36,12 +37,12 @@ const SegitigaSegiempatPage = () => {
 
   return (
     <MateriTopicPage
-      title={titles[lang]}
+      title={pickLang(titles, lang)}
       emoji="🔺"
-      kelas={kelas[lang]}
+      kelas={pickLang(kelas, lang)}
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
-      backLabel={backLabel[lang]}
+      backLabel={pickLang(backLabel, lang)}
     />
   );
 };

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Language } from "@/contexts/LanguageContext";
@@ -171,7 +172,7 @@ function QuartilCard({ label, sublabel, colorClass, borderClass, q, show, sorted
 }
 
 export default function KuartilAnimasiMateri({ language }: { language: Language }) {
-  const t = kalkTrans[language];
+  const t = pickLang(kalkTrans, language);
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [phase, setPhase] = useState<Phase>("input");

@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -47,7 +48,7 @@ const sphere3DTrans = {
 } as const;
 
 const InteractiveSphere3D = ({ language }: { language: Language }) => {
-  const t = sphere3DTrans[language];
+  const t = pickLang(sphere3DTrans, language);
   const [spinY, setSpinY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
@@ -289,7 +290,7 @@ const halfSphere3DTrans = {
 } as const;
 
 const InteractiveHalfSphere3D = ({ language }: { language: Language }) => {
-  const t = halfSphere3DTrans[language];
+  const t = pickLang(halfSphere3DTrans, language);
   const [spinY, setSpinY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef({ sx: 0, base: 0 });
@@ -1466,11 +1467,11 @@ const slide5Trans = {
 } as const;
 
 function getSections(language: Language): Sec[] {
-  const s1 = slide1Trans[language];
-  const s2 = slide2Trans[language];
-  const s3 = slide3Trans[language];
-  const s4 = slide4Trans[language];
-  const s5 = slide5Trans[language];
+  const s1 = pickLang(slide1Trans, language);
+  const s2 = pickLang(slide2Trans, language);
+  const s3 = pickLang(slide3Trans, language);
+  const s4 = pickLang(slide4Trans, language);
+  const s5 = pickLang(slide5Trans, language);
   return [
   {
     title: s1.title,
@@ -2528,9 +2529,9 @@ const BolaPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const pt = pageTrans[language];
+  const pt = pickLang(pageTrans, language);
   const sections = getSections(language);
-  const cs = contohSoalTrans[language];
+  const cs = pickLang(contohSoalTrans, language);
   const unsurExamples = getUnsurExamples(language);
   const luasExamples = getLuasExamples(language);
   const volExamples = getVolExamples(language);

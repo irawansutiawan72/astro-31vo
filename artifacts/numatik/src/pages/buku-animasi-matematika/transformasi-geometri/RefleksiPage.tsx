@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -153,8 +154,8 @@ function MirrorLine({ mirror }: { mirror: MirrorType }) {
 function MirrorSelector({ value, onChange }: { value: MirrorType; onChange: (m: MirrorType) => void }) {
   const { language } = useLanguage();
   const mirrors = getMirrors(language);
-  const pilihCermin = { id: "Pilih Cermin", en: "Choose Mirror", ja: "鏡を選ぶ" }[language];
-  const aturan = { id: "Aturan", en: "Rule", ja: "規則" }[language];
+  const pilihCermin = pickLang({ id: "Pilih Cermin", en: "Choose Mirror", ja: "鏡を選ぶ" }, language);
+  const aturan = pickLang({ id: "Aturan", en: "Rule", ja: "規則" }, language);
   return (
     <div className="w-full">
       <p className="text-[10px] text-white/40 uppercase tracking-wider font-body mb-1.5 text-center">{pilihCermin}</p>
@@ -193,12 +194,12 @@ type Dir4 = "up" | "down" | "left" | "right";
 function DirPad({ onMove, onReset }: { onMove: (d: Dir4) => void; onReset: () => void }) {
   const { language } = useLanguage();
   const dirLabels: Record<Dir4, string> = {
-    up: { id: "Naik", en: "Up", ja: "上" }[language],
-    down: { id: "Turun", en: "Down", ja: "下" }[language],
-    left: { id: "Kiri", en: "Left", ja: "左" }[language],
-    right: { id: "Kanan", en: "Right", ja: "右" }[language],
+    up: pickLang({ id: "Naik", en: "Up", ja: "上" }, language),
+    down: pickLang({ id: "Turun", en: "Down", ja: "下" }, language),
+    left: pickLang({ id: "Kiri", en: "Left", ja: "左" }, language),
+    right: pickLang({ id: "Kanan", en: "Right", ja: "右" }, language),
   };
-  const resetLabel = { id: "Reset", en: "Reset", ja: "リセット" }[language];
+  const resetLabel = pickLang({ id: "Reset", en: "Reset", ja: "リセット" }, language);
   const Btn = ({ d, label }: { d: Dir4 | null; label: string }) => (
     <button
       onClick={() => { playPopSound(); d ? onMove(d) : onReset(); }}
@@ -247,18 +248,18 @@ function AnimasiRefleksiTitik() {
 
   const { language } = useLanguage();
   const t1 = {
-    title: { id: "📍 Animasi 1 — Refleksi Titik", en: "📍 Animation 1 — Point Reflection", ja: "📍 アニメーション1 — 点の反射" }[language],
-    intro: { id: "Arahkan titik A, pilih cermin, lalu tampilkan bayangannya!", en: "Move point A, choose a mirror, then reveal its image!", ja: "点Aを動かし、鏡を選んで、像を表示しよう!" }[language],
-    hide: { id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }[language],
-    hideImage: { id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }[language],
-    showImage: { id: "🪞 Tampilkan\nBayangan A'", en: "🪞 Show\nImage A'", ja: "🪞 像A'を\n表示する" }[language],
-    showImageFull: { id: "🪞 Tampilkan Bayangan A'", en: "🪞 Show Image A'", ja: "🪞 像A'を表示する" }[language],
-    hint: { id: "Tekan ↑ ↓ ← → untuk menggeser titik, lalu tampilkan bayangan!", en: "Press ↑ ↓ ← → to move the point, then show the image!", ja: "↑ ↓ ← → を押して点を動かし、像を表示しよう!" }[language],
-    tip: {
+    title: pickLang({ id: "📍 Animasi 1 — Refleksi Titik", en: "📍 Animation 1 — Point Reflection", ja: "📍 アニメーション1 — 点の反射" }, language),
+    intro: pickLang({ id: "Arahkan titik A, pilih cermin, lalu tampilkan bayangannya!", en: "Move point A, choose a mirror, then reveal its image!", ja: "点Aを動かし、鏡を選んで、像を表示しよう!" }, language),
+    hide: pickLang({ id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }, language),
+    hideImage: pickLang({ id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }, language),
+    showImage: pickLang({ id: "🪞 Tampilkan\nBayangan A'", en: "🪞 Show\nImage A'", ja: "🪞 像A'を\n表示する" }, language),
+    showImageFull: pickLang({ id: "🪞 Tampilkan Bayangan A'", en: "🪞 Show Image A'", ja: "🪞 像A'を表示する" }, language),
+    hint: pickLang({ id: "Tekan ↑ ↓ ← → untuk menggeser titik, lalu tampilkan bayangan!", en: "Press ↑ ↓ ← → to move the point, then show the image!", ja: "↑ ↓ ← → を押して点を動かし、像を表示しよう!" }, language),
+    tip: pickLang({
       id: <>💡 Bayangan A' berjarak <strong>sama</strong> ke garis cermin seperti titik A — dan garis AA' <strong className="text-yellow-300">tegak lurus</strong> garis cermin!</>,
       en: <>💡 Image A' is the <strong>same</strong> distance from the mirror line as point A — and line AA' is <strong className="text-yellow-300">perpendicular</strong> to the mirror line!</>,
       ja: <>💡 像A'は点Aと同じように鏡の線から<strong>同じ距離</strong>にあり、直線AA'は鏡の線に<strong className="text-yellow-300">垂直</strong>です!</>,
-    }[language],
+    }, language),
   };
   const [rx, ry] = reflectMath(pos.x, pos.y, mirror);
   const mc = getMirrors(language).find(m => m.id === mirror)!;
@@ -401,25 +402,25 @@ function AnimasiRefleksiGarisK() {
 
   const { language } = useLanguage();
   const t2 = {
-    title: { id: "📐 Animasi 3 — Refleksi Garis x = k dan y = k", en: "📐 Animation 3 — Reflection over x = k and y = k", ja: "📐 アニメーション3 — 直線x=kとy=kに関する反射" }[language],
-    intro: { id: "Arahkan titik A, atur nilai k, lalu tampilkan bayangannya!", en: "Move point A, set the value of k, then show its image!", ja: "点Aを動かし、kの値を設定して、像を表示しよう!" }[language],
-    line: { id: "Garis", en: "Line", ja: "直線" }[language],
-    hide: { id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }[language],
-    hideFull: { id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }[language],
-    showSmall: { id: "🪞 Tampilkan\nBayangan A'", en: "🪞 Show\nImage A'", ja: "🪞 像A'を\n表示する" }[language],
-    showFull: { id: "🪞 Tampilkan Bayangan A'", en: "🪞 Show Image A'", ja: "🪞 像A'を表示する" }[language],
-    kValue: { id: "nilai k", en: "value of k", ja: "kの値" }[language],
-    hint: { id: "Tekan ↑ ↓ ← → untuk menggeser titik, atur k, lalu tampilkan bayangan!", en: "Press ↑ ↓ ← → to move the point, set k, then show the image!", ja: "↑ ↓ ← → を押して点を動かし、kを設定して像を表示しよう!" }[language],
-    infoX: (kv: number) => ({
+    title: pickLang({ id: "📐 Animasi 3 — Refleksi Garis x = k dan y = k", en: "📐 Animation 3 — Reflection over x = k and y = k", ja: "📐 アニメーション3 — 直線x=kとy=kに関する反射" }, language),
+    intro: pickLang({ id: "Arahkan titik A, atur nilai k, lalu tampilkan bayangannya!", en: "Move point A, set the value of k, then show its image!", ja: "点Aを動かし、kの値を設定して、像を表示しよう!" }, language),
+    line: pickLang({ id: "Garis", en: "Line", ja: "直線" }, language),
+    hide: pickLang({ id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }, language),
+    hideFull: pickLang({ id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }, language),
+    showSmall: pickLang({ id: "🪞 Tampilkan\nBayangan A'", en: "🪞 Show\nImage A'", ja: "🪞 像A'を\n表示する" }, language),
+    showFull: pickLang({ id: "🪞 Tampilkan Bayangan A'", en: "🪞 Show Image A'", ja: "🪞 像A'を表示する" }, language),
+    kValue: pickLang({ id: "nilai k", en: "value of k", ja: "kの値" }, language),
+    hint: pickLang({ id: "Tekan ↑ ↓ ← → untuk menggeser titik, atur k, lalu tampilkan bayangan!", en: "Press ↑ ↓ ← → to move the point, set k, then show the image!", ja: "↑ ↓ ← → を押して点を動かし、kを設定して像を表示しよう!" }, language),
+    infoX: (kv: number) => (pickLang({
       id: <>💡 Rumus: <strong>A(x, y) → A'(2k−x, y)</strong> · y tetap, x dicerminkan terhadap garis vertikal x = {kv}</>,
       en: <>💡 Formula: <strong>A(x, y) → A'(2k−x, y)</strong> · y stays the same, x is reflected over the vertical line x = {kv}</>,
       ja: <>💡 公式: <strong>A(x, y) → A'(2k−x, y)</strong> · yはそのまま、xは垂直線x = {kv} に関して反射</>,
-    }[language]),
-    infoY: (kv: number) => ({
+    }, language)),
+    infoY: (kv: number) => (pickLang({
       id: <>💡 Rumus: <strong>A(x, y) → A'(x, 2k−y)</strong> · x tetap, y dicerminkan terhadap garis horizontal y = {kv}</>,
       en: <>💡 Formula: <strong>A(x, y) → A'(x, 2k−y)</strong> · x stays the same, y is reflected over the horizontal line y = {kv}</>,
       ja: <>💡 公式: <strong>A(x, y) → A'(x, 2k−y)</strong> · xはそのまま、yは水平線y = {kv} に関して反射</>,
-    }[language]),
+    }, language)),
   };
   const accent  = mode === "x=k" ? "#f97316" : "#a78bfa";
   const formula = mode === "x=k"
@@ -584,21 +585,21 @@ function AnimasiRefleksiBangun() {
 
   const { language } = useLanguage();
   const t3 = {
-    title: { id: "🔺 Animasi 2 — Refleksi Bangun Datar", en: "🔺 Animation 2 — Reflection of a Shape", ja: "🔺 アニメーション2 — 図形の反射" }[language],
-    intro: { id: "Arahkan segitiga △ABC, pilih cermin, lalu tampilkan bayangannya!", en: "Move triangle △ABC, choose a mirror, then reveal its image!", ja: "△ABCを動かし、鏡を選んで、像を表示しよう!" }[language],
-    hide: { id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }[language],
-    hideFull: { id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }[language],
-    showSmall: { id: "🪞 Tampilkan\nBayangan △A'B'C'", en: "🪞 Show\nImage △A'B'C'", ja: "🪞 像△A'B'C'を\n表示する" }[language],
-    showFull: { id: "🪞 Tampilkan Bayangan △A'B'C'", en: "🪞 Show Image △A'B'C'", ja: "🪞 像△A'B'C'を表示する" }[language],
-    hintIdle: { id: "Arahkan segitiga lalu tampilkan bayangannya!", en: "Move the triangle then show its image!", ja: "三角形を動かして像を表示しよう!" }[language],
-    tip: {
+    title: pickLang({ id: "🔺 Animasi 2 — Refleksi Bangun Datar", en: "🔺 Animation 2 — Reflection of a Shape", ja: "🔺 アニメーション2 — 図形の反射" }, language),
+    intro: pickLang({ id: "Arahkan segitiga △ABC, pilih cermin, lalu tampilkan bayangannya!", en: "Move triangle △ABC, choose a mirror, then reveal its image!", ja: "△ABCを動かし、鏡を選んで、像を表示しよう!" }, language),
+    hide: pickLang({ id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }, language),
+    hideFull: pickLang({ id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }, language),
+    showSmall: pickLang({ id: "🪞 Tampilkan\nBayangan △A'B'C'", en: "🪞 Show\nImage △A'B'C'", ja: "🪞 像△A'B'C'を\n表示する" }, language),
+    showFull: pickLang({ id: "🪞 Tampilkan Bayangan △A'B'C'", en: "🪞 Show Image △A'B'C'", ja: "🪞 像△A'B'C'を表示する" }, language),
+    hintIdle: pickLang({ id: "Arahkan segitiga lalu tampilkan bayangannya!", en: "Move the triangle then show its image!", ja: "三角形を動かして像を表示しよう!" }, language),
+    tip: pickLang({
       id: <>💡 Semua titik dicerminkan dengan aturan yang <strong>sama</strong>.
           Bentuk & ukuran segitiga <strong className="text-green-300">tetap</strong> — hanya posisi & orientasinya yang berubah!</>,
       en: <>💡 Every point is reflected with the <strong>same</strong> rule.
           The shape & size of the triangle stay <strong className="text-green-300">the same</strong> — only its position & orientation change!</>,
       ja: <>💡 すべての点は<strong>同じ</strong>規則で反射されます。
           三角形の形とサイズは<strong className="text-green-300">変わりません</strong> — 位置と向きだけが変わります!</>,
-    }[language],
+    }, language),
   };
   const reflected: Vec2[] = current.map(([x, y]) => reflectMath(x, y, mirror));
   const mc = getMirrors(language).find(m => m.id === mirror)!;
@@ -740,25 +741,25 @@ function AnimasiRefleksiBangunGarisK() {
 
   const { language } = useLanguage();
   const t4 = {
-    title: { id: "🔺 Animasi 4 — Refleksi Bangun Datar terhadap Garis x = k dan y = k", en: "🔺 Animation 4 — Reflection of a Shape over x = k and y = k", ja: "🔺 アニメーション4 — 直線x=kとy=kに関する図形の反射" }[language],
-    intro: { id: "Arahkan segitiga △ABC, atur nilai k, lalu tampilkan bayangannya!", en: "Move triangle △ABC, set the value of k, then show its image!", ja: "△ABCを動かし、kの値を設定して、像を表示しよう!" }[language],
-    line: { id: "Garis", en: "Line", ja: "直線" }[language],
-    hide: { id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }[language],
-    hideFull: { id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }[language],
-    showSmall: { id: "🪞 Tampilkan\nBayangan", en: "🪞 Show\nImage", ja: "🪞 像を\n表示する" }[language],
-    showFull: { id: "🪞 Tampilkan Bayangan △A'B'C'", en: "🪞 Show Image △A'B'C'", ja: "🪞 像△A'B'C'を表示する" }[language],
-    kValue: { id: "nilai k", en: "value of k", ja: "kの値" }[language],
-    hintIdle: { id: "Arahkan segitiga dan atur k, lalu tampilkan bayangannya!", en: "Move the triangle and set k, then show its image!", ja: "三角形を動かしてkを設定し、像を表示しよう!" }[language],
-    infoX: (kv: number) => ({
+    title: pickLang({ id: "🔺 Animasi 4 — Refleksi Bangun Datar terhadap Garis x = k dan y = k", en: "🔺 Animation 4 — Reflection of a Shape over x = k and y = k", ja: "🔺 アニメーション4 — 直線x=kとy=kに関する図形の反射" }, language),
+    intro: pickLang({ id: "Arahkan segitiga △ABC, atur nilai k, lalu tampilkan bayangannya!", en: "Move triangle △ABC, set the value of k, then show its image!", ja: "△ABCを動かし、kの値を設定して、像を表示しよう!" }, language),
+    line: pickLang({ id: "Garis", en: "Line", ja: "直線" }, language),
+    hide: pickLang({ id: "↺ Sembunyikan", en: "↺ Hide", ja: "↺ 隠す" }, language),
+    hideFull: pickLang({ id: "↺ Sembunyikan Bayangan", en: "↺ Hide Image", ja: "↺ 像を隠す" }, language),
+    showSmall: pickLang({ id: "🪞 Tampilkan\nBayangan", en: "🪞 Show\nImage", ja: "🪞 像を\n表示する" }, language),
+    showFull: pickLang({ id: "🪞 Tampilkan Bayangan △A'B'C'", en: "🪞 Show Image △A'B'C'", ja: "🪞 像△A'B'C'を表示する" }, language),
+    kValue: pickLang({ id: "nilai k", en: "value of k", ja: "kの値" }, language),
+    hintIdle: pickLang({ id: "Arahkan segitiga dan atur k, lalu tampilkan bayangannya!", en: "Move the triangle and set k, then show its image!", ja: "三角形を動かしてkを設定し、像を表示しよう!" }, language),
+    infoX: (kv: number) => (pickLang({
       id: <>💡 Rumus: <strong>A(x, y) → A'(2k−x, y)</strong> · semua titik dicerminkan terhadap garis vertikal x = {kv}</>,
       en: <>💡 Formula: <strong>A(x, y) → A'(2k−x, y)</strong> · every point is reflected over the vertical line x = {kv}</>,
       ja: <>💡 公式: <strong>A(x, y) → A'(2k−x, y)</strong> · すべての点は垂直線x = {kv} に関して反射されます</>,
-    }[language]),
-    infoY: (kv: number) => ({
+    }, language)),
+    infoY: (kv: number) => (pickLang({
       id: <>💡 Rumus: <strong>A(x, y) → A'(x, 2k−y)</strong> · semua titik dicerminkan terhadap garis horizontal y = {kv}</>,
       en: <>💡 Formula: <strong>A(x, y) → A'(x, 2k−y)</strong> · every point is reflected over the horizontal line y = {kv}</>,
       ja: <>💡 公式: <strong>A(x, y) → A'(x, 2k−y)</strong> · すべての点は水平線y = {kv} に関して反射されます</>,
-    }[language]),
+    }, language)),
   };
 
   const ShowBtn = ({ small }: { small?: boolean }) => (
@@ -1027,20 +1028,20 @@ function AnimasiRefleksiKurva() {
   const mc        = getMirrors(language).find(m => m.id === mirror)!;
 
   const tt = {
-    title: { id: '🪞 Animasi Interaktif — Refleksi Kurva Linear', en: '🪞 Interactive Animation — Linear Curve Reflection', ja: '🪞 インタラクティブアニメーション — 直線の対称移動' }[language],
-    eqLabel: { id: 'Persamaan Garis', en: 'Line Equation', ja: '直線の方程式' }[language],
-    placeholder: { id: 'Contoh: y=2x+3 atau 2x-y=1', en: 'Example: y=2x+3 or 2x-y=1', ja: '例：y=2x+3 または 2x-y=1' }[language],
-    formatHint: { id: '📋 Petunjuk Format', en: '📋 Format Hint', ja: '📋 入力形式のヒント' }[language],
-    typeHint: { id: 'Ketik langsung · tanpa spasi · gunakan keyboard laptop/HP', en: 'Type directly · no spaces · use laptop/phone keyboard', ja: '直接入力・スペースなし・PC/スマホのキーボードを使用' }[language],
-    errMsg: { id: '⚠ Format tidak dikenali. Coba: y=2x+3 atau 2x-y=1', en: '⚠ Format not recognized. Try: y=2x+3 or 2x-y=1', ja: '⚠ 形式が認識できません。y=2x+3 または 2x-y=1 を試してください' }[language],
-    showBtn: { id: '🪞 Tampilkan Bayangan', en: '🪞 Show Image', ja: '🪞 像を表示' }[language],
-    origLine: { id: 'Garis asli', en: 'Original line', ja: '元の直線' }[language],
-    image: { id: 'Bayangan', en: 'Image', ja: '像' }[language],
-    mirrorLbl: { id: 'Cermin', en: 'Mirror', ja: '鏡' }[language],
-    resultLabel: { id: 'HASIL REFLEKSI:', en: 'REFLECTION RESULT:', ja: '対称移動の結果：' }[language],
-    reflectedAgainst: { id: 'dicerminkan terhadap', en: 'reflected across', ja: 'を基準に対称移動すると' }[language],
-    verticalWarn: { id: '⚠️ Hasil berupa garis vertikal (tidak dapat ditulis y=mx+c)', en: '⚠️ Result is a vertical line (cannot be written as y=mx+c)', ja: '⚠️ 結果は垂直線です（y=mx+c の形では表せません）' }[language],
-    verticalTag: { id: 'garis vertikal', en: 'vertical line', ja: '垂直線' }[language],
+    title: pickLang({ id: '🪞 Animasi Interaktif — Refleksi Kurva Linear', en: '🪞 Interactive Animation — Linear Curve Reflection', ja: '🪞 インタラクティブアニメーション — 直線の対称移動' }, language),
+    eqLabel: pickLang({ id: 'Persamaan Garis', en: 'Line Equation', ja: '直線の方程式' }, language),
+    placeholder: pickLang({ id: 'Contoh: y=2x+3 atau 2x-y=1', en: 'Example: y=2x+3 or 2x-y=1', ja: '例：y=2x+3 または 2x-y=1' }, language),
+    formatHint: pickLang({ id: '📋 Petunjuk Format', en: '📋 Format Hint', ja: '📋 入力形式のヒント' }, language),
+    typeHint: pickLang({ id: 'Ketik langsung · tanpa spasi · gunakan keyboard laptop/HP', en: 'Type directly · no spaces · use laptop/phone keyboard', ja: '直接入力・スペースなし・PC/スマホのキーボードを使用' }, language),
+    errMsg: pickLang({ id: '⚠ Format tidak dikenali. Coba: y=2x+3 atau 2x-y=1', en: '⚠ Format not recognized. Try: y=2x+3 or 2x-y=1', ja: '⚠ 形式が認識できません。y=2x+3 または 2x-y=1 を試してください' }, language),
+    showBtn: pickLang({ id: '🪞 Tampilkan Bayangan', en: '🪞 Show Image', ja: '🪞 像を表示' }, language),
+    origLine: pickLang({ id: 'Garis asli', en: 'Original line', ja: '元の直線' }, language),
+    image: pickLang({ id: 'Bayangan', en: 'Image', ja: '像' }, language),
+    mirrorLbl: pickLang({ id: 'Cermin', en: 'Mirror', ja: '鏡' }, language),
+    resultLabel: pickLang({ id: 'HASIL REFLEKSI:', en: 'REFLECTION RESULT:', ja: '対称移動の結果：' }, language),
+    reflectedAgainst: pickLang({ id: 'dicerminkan terhadap', en: 'reflected across', ja: 'を基準に対称移動すると' }, language),
+    verticalWarn: pickLang({ id: '⚠️ Hasil berupa garis vertikal (tidak dapat ditulis y=mx+c)', en: '⚠️ Result is a vertical line (cannot be written as y=mx+c)', ja: '⚠️ 結果は垂直線です（y=mx+c の形では表せません）' }, language),
+    verticalTag: pickLang({ id: 'garis vertikal', en: 'vertical line', ja: '垂直線' }, language),
   };
 
   return (
@@ -1174,21 +1175,21 @@ function AnimasiRefleksiKurvaK() {
   const clampK = (v: number) => Math.max(-5, Math.min(5, v));
 
   const tt = {
-    titlePrefix: { id: '📏 Animasi Interaktif — Refleksi terhadap', en: '📏 Interactive Animation — Reflection across', ja: '📏 インタラクティブアニメーション — 対称移動の基準：' }[language],
-    mirrorXK: { id: 'Cermin x = k', en: 'Mirror x = k', ja: '鏡 x = k' }[language],
-    mirrorYK: { id: 'Cermin y = k', en: 'Mirror y = k', ja: '鏡 y = k' }[language],
-    eqLabel: { id: 'Persamaan Garis', en: 'Line Equation', ja: '直線の方程式' }[language],
-    placeholder: { id: 'Contoh: y=2x+1 atau 2x-y=4', en: 'Example: y=2x+1 or 2x-y=4', ja: '例：y=2x+1 または 2x-y=4' }[language],
-    formatHint: { id: '📋 Petunjuk Format', en: '📋 Format Hint', ja: '📋 入力形式のヒント' }[language],
-    typeHint: { id: 'Ketik langsung · tanpa spasi · gunakan keyboard laptop/HP', en: 'Type directly · no spaces · use laptop/phone keyboard', ja: '直接入力・スペースなし・PC/スマホのキーボードを使用' }[language],
-    errMsg: { id: '⚠ Format tidak dikenali. Coba: y=2x+1 atau 2x-y=4', en: '⚠ Format not recognized. Try: y=2x+1 or 2x-y=4', ja: '⚠ 形式が認識できません。y=2x+1 または 2x-y=4 を試してください' }[language],
-    nilaiK: { id: 'Nilai', en: 'Value of', ja: 'の値' }[language],
-    showBtn: { id: '🪞 Tampilkan Bayangan', en: '🪞 Show Image', ja: '🪞 像を表示' }[language],
-    origLine: { id: 'Garis asli', en: 'Original line', ja: '元の直線' }[language],
-    image: { id: 'Bayangan', en: 'Image', ja: '像' }[language],
-    mirrorLbl: { id: 'Cermin', en: 'Mirror', ja: '鏡' }[language],
-    resultLabel: { id: 'HASIL REFLEKSI:', en: 'REFLECTION RESULT:', ja: '対称移動の結果：' }[language],
-    reflectedAgainst: { id: 'dicerminkan terhadap', en: 'reflected across', ja: 'を基準に対称移動すると' }[language],
+    titlePrefix: pickLang({ id: '📏 Animasi Interaktif — Refleksi terhadap', en: '📏 Interactive Animation — Reflection across', ja: '📏 インタラクティブアニメーション — 対称移動の基準：' }, language),
+    mirrorXK: pickLang({ id: 'Cermin x = k', en: 'Mirror x = k', ja: '鏡 x = k' }, language),
+    mirrorYK: pickLang({ id: 'Cermin y = k', en: 'Mirror y = k', ja: '鏡 y = k' }, language),
+    eqLabel: pickLang({ id: 'Persamaan Garis', en: 'Line Equation', ja: '直線の方程式' }, language),
+    placeholder: pickLang({ id: 'Contoh: y=2x+1 atau 2x-y=4', en: 'Example: y=2x+1 or 2x-y=4', ja: '例：y=2x+1 または 2x-y=4' }, language),
+    formatHint: pickLang({ id: '📋 Petunjuk Format', en: '📋 Format Hint', ja: '📋 入力形式のヒント' }, language),
+    typeHint: pickLang({ id: 'Ketik langsung · tanpa spasi · gunakan keyboard laptop/HP', en: 'Type directly · no spaces · use laptop/phone keyboard', ja: '直接入力・スペースなし・PC/スマホのキーボードを使用' }, language),
+    errMsg: pickLang({ id: '⚠ Format tidak dikenali. Coba: y=2x+1 atau 2x-y=4', en: '⚠ Format not recognized. Try: y=2x+1 or 2x-y=4', ja: '⚠ 形式が認識できません。y=2x+1 または 2x-y=4 を試してください' }, language),
+    nilaiK: pickLang({ id: 'Nilai', en: 'Value of', ja: 'の値' }, language),
+    showBtn: pickLang({ id: '🪞 Tampilkan Bayangan', en: '🪞 Show Image', ja: '🪞 像を表示' }, language),
+    origLine: pickLang({ id: 'Garis asli', en: 'Original line', ja: '元の直線' }, language),
+    image: pickLang({ id: 'Bayangan', en: 'Image', ja: '像' }, language),
+    mirrorLbl: pickLang({ id: 'Cermin', en: 'Mirror', ja: '鏡' }, language),
+    resultLabel: pickLang({ id: 'HASIL REFLEKSI:', en: 'REFLECTION RESULT:', ja: '対称移動の結果：' }, language),
+    reflectedAgainst: pickLang({ id: 'dicerminkan terhadap', en: 'reflected across', ja: 'を基準に対称移動すると' }, language),
   };
 
   return (
@@ -1327,7 +1328,7 @@ function AnimasiRefleksiKurvaK() {
 const RefleksiPage = () => {
   const { language } = useLanguage();
 
-  const translations = {
+  const translations = pickLang({
     id: {
       pageTitle: "REFLEKSI (PENCERMINAN)",
       pageSubtitle: "Bayangan di Cermin Matematika!",
@@ -1355,168 +1356,168 @@ const RefleksiPage = () => {
         <strong className="text-emerald-300">対称移動</strong>とは、<strong className="text-yellow-300">対称の軸</strong>（鏡の線）と呼ばれる直線を基準に、すべての点を鏡映させる変換です。点から鏡の線までの距離は<strong className="text-white">変わらず</strong>、位置だけが鏡映されます。
       </>,
     },
-  }[language];
+  }, language);
 
   const t = translations;
 
   const g = {
-    soalLabel: { id: "Soal:", en: "Question:", ja: "問題：" }[language],
-    pembahasanLabel: { id: "Pembahasan:", en: "Solution:", ja: "解説：" }[language],
-    pembahasanCaps: { id: "PEMBAHASAN:", en: "SOLUTION:", ja: "解説：" }[language],
-    jawabanLabel: { id: "Jawaban:", en: "Answer:", ja: "答え：" }[language],
-    bayanganLabel: { id: "Bayangan:", en: "Image:", ja: "像：" }[language],
-    contohSoalLabel: { id: "Contoh Soal", en: "Example Problems", ja: "例題" }[language],
-    verifikasiLabel: { id: "Verifikasi dengan rumus", en: "Verification using the formula", ja: "公式による検証" }[language],
-    altAmbulance: { id: "Tulisan AMBULANCE terbalik di kaca spion", en: "The word AMBULANCE written backward, seen normally in a rear-view mirror", ja: "バックミラーに映ると正しく読める、左右反転した「AMBULANCE」の文字" }[language],
-    altCermin: { id: "Seseorang berdiri di depan cermin — jarak ke cermin sama dengan jarak bayangan", en: "A person standing in front of a mirror — the distance to the mirror equals the distance of the reflection", ja: "鏡の前に立つ人 — 鏡までの距離と鏡像までの距離は等しい" }[language],
+    soalLabel: pickLang({ id: "Soal:", en: "Question:", ja: "問題：" }, language),
+    pembahasanLabel: pickLang({ id: "Pembahasan:", en: "Solution:", ja: "解説：" }, language),
+    pembahasanCaps: pickLang({ id: "PEMBAHASAN:", en: "SOLUTION:", ja: "解説：" }, language),
+    jawabanLabel: pickLang({ id: "Jawaban:", en: "Answer:", ja: "答え：" }, language),
+    bayanganLabel: pickLang({ id: "Bayangan:", en: "Image:", ja: "像：" }, language),
+    contohSoalLabel: pickLang({ id: "Contoh Soal", en: "Example Problems", ja: "例題" }, language),
+    verifikasiLabel: pickLang({ id: "Verifikasi dengan rumus", en: "Verification using the formula", ja: "公式による検証" }, language),
+    altAmbulance: pickLang({ id: "Tulisan AMBULANCE terbalik di kaca spion", en: "The word AMBULANCE written backward, seen normally in a rear-view mirror", ja: "バックミラーに映ると正しく読める、左右反転した「AMBULANCE」の文字" }, language),
+    altCermin: pickLang({ id: "Seseorang berdiri di depan cermin — jarak ke cermin sama dengan jarak bayangan", en: "A person standing in front of a mirror — the distance to the mirror equals the distance of the reflection", ja: "鏡の前に立つ人 — 鏡までの距離と鏡像までの距離は等しい" }, language),
 
     // D
-    secDTitle: { id: "D. 📌 Contoh 1: Pencerminan terhadap Sumbu Y", en: "D. 📌 Example 1: Reflection across the Y-axis", ja: "D. 📌 例1：y軸に関する対称移動" }[language],
-    secDQuestion: { id: "Contoh pencerminan terhadap sumbu Y yang benar adalah . . . .", en: "The correct example of reflection across the Y-axis is . . . .", ja: "y軸に関する対称移動の正しい例は . . . ." }[language],
-    rumusY: { id: "Rumus refleksi terhadap sumbu Y", en: "Reflection formula across the Y-axis", ja: "y軸に関する対称移動の公式" }[language],
-    rumusYNote: { id: "x dinegasikan, y tetap", en: "x is negated, y stays the same", ja: "xの符号を反転し、yはそのまま" }[language],
-    dArrow: { id: "→ seharusnya", en: "→ should be", ja: "→ 本来は" }[language],
-    dGiven: { id: "| diberikan:", en: "| given:", ja: "｜与えられた値：" }[language],
+    secDTitle: pickLang({ id: "D. 📌 Contoh 1: Pencerminan terhadap Sumbu Y", en: "D. 📌 Example 1: Reflection across the Y-axis", ja: "D. 📌 例1：y軸に関する対称移動" }, language),
+    secDQuestion: pickLang({ id: "Contoh pencerminan terhadap sumbu Y yang benar adalah . . . .", en: "The correct example of reflection across the Y-axis is . . . .", ja: "y軸に関する対称移動の正しい例は . . . ." }, language),
+    rumusY: pickLang({ id: "Rumus refleksi terhadap sumbu Y", en: "Reflection formula across the Y-axis", ja: "y軸に関する対称移動の公式" }, language),
+    rumusYNote: pickLang({ id: "x dinegasikan, y tetap", en: "x is negated, y stays the same", ja: "xの符号を反転し、yはそのまま" }, language),
+    dArrow: pickLang({ id: "→ seharusnya", en: "→ should be", ja: "→ 本来は" }, language),
+    dGiven: pickLang({ id: "| diberikan:", en: "| given:", ja: "｜与えられた値：" }, language),
     dReasons: [
-      { id: "y berubah, bukan refleksi sumbu Y", en: "y changes, not a Y-axis reflection", ja: "yが変化しており、y軸に関する対称移動ではない" }[language],
-      { id: "x tidak berubah, y berubah → refleksi sumbu X", en: "x unchanged, y changes → X-axis reflection", ja: "xは変化せずyが変化 → x軸に関する対称移動" }[language],
-      { id: "y ikut berubah → bukan refleksi sumbu Y", en: "y also changes → not a Y-axis reflection", ja: "yも変化している → y軸に関する対称移動ではない" }[language],
-      { id: "−(−3) = 3, y tetap −1 ✓", en: "−(−3) = 3, y stays −1 ✓", ja: "−(−3) = 3、yは−1のまま ✓" }[language],
+      pickLang({ id: "y berubah, bukan refleksi sumbu Y", en: "y changes, not a Y-axis reflection", ja: "yが変化しており、y軸に関する対称移動ではない" }, language),
+      pickLang({ id: "x tidak berubah, y berubah → refleksi sumbu X", en: "x unchanged, y changes → X-axis reflection", ja: "xは変化せずyが変化 → x軸に関する対称移動" }, language),
+      pickLang({ id: "y ikut berubah → bukan refleksi sumbu Y", en: "y also changes → not a Y-axis reflection", ja: "yも変化している → y軸に関する対称移動ではない" }, language),
+      pickLang({ id: "−(−3) = 3, y tetap −1 ✓", en: "−(−3) = 3, y stays −1 ✓", ja: "−(−3) = 3、yは−1のまま ✓" }, language),
     ],
-    dJawabanNote: { id: "D(−3, −1) → D′(3, −1) mengikuti aturan (x, y) → (−x, y) dengan benar", en: "D(−3, −1) → D′(3, −1) correctly follows the rule (x, y) → (−x, y)", ja: "D(−3, −1) → D′(3, −1) は規則 (x, y) → (−x, y) に正しく従っている" }[language],
+    dJawabanNote: pickLang({ id: "D(−3, −1) → D′(3, −1) mengikuti aturan (x, y) → (−x, y) dengan benar", en: "D(−3, −1) → D′(3, −1) correctly follows the rule (x, y) → (−x, y)", ja: "D(−3, −1) → D′(3, −1) は規則 (x, y) → (−x, y) に正しく従っている" }, language),
 
     // E
-    secETitle: { id: "E. 📌 Contoh 2: Pencerminan terhadap Garis x = 3", en: "E. 📌 Example 2: Reflection across the Line x = 3", ja: "E. 📌 例2：直線x = 3に関する対称移動" }[language],
-    secEQuestion: { id: "Hasil pencerminan titik (8, 4) terhadap garis x = 3 adalah . . . .", en: "The result of reflecting point (8, 4) across the line x = 3 is . . . .", ja: "点(8, 4)を直線x = 3に関して対称移動した結果は . . . ." }[language],
-    rumusXK: { id: "Rumus refleksi terhadap garis x = k", en: "Reflection formula across the line x = k", ja: "直線x = kに関する対称移動の公式" }[language],
-    rumusXKNote: { id: "y tetap, x dicerminkan terhadap garis vertikal x = k", en: "y stays the same, x is reflected across the vertical line x = k", ja: "yはそのまま、xは垂直線x = kに関して対称移動する" }[language],
-    eGiven: { id: "Diketahui: titik (8, 4), garis cermin x = 3 sehingga k = 3", en: "Given: point (8, 4), mirror line x = 3, so k = 3", ja: "与えられた条件：点(8, 4)、鏡の直線x = 3、よってk = 3" }[language],
-    yTetapNote: { id: "(y tetap)", en: "(y stays the same)", ja: "（yはそのまま）" }[language],
-    eConclusion: { id: "Jadi bayangan titik (8, 4) adalah", en: "So the image of point (8, 4) is", ja: "よって点(8, 4)の像は" }[language],
+    secETitle: pickLang({ id: "E. 📌 Contoh 2: Pencerminan terhadap Garis x = 3", en: "E. 📌 Example 2: Reflection across the Line x = 3", ja: "E. 📌 例2：直線x = 3に関する対称移動" }, language),
+    secEQuestion: pickLang({ id: "Hasil pencerminan titik (8, 4) terhadap garis x = 3 adalah . . . .", en: "The result of reflecting point (8, 4) across the line x = 3 is . . . .", ja: "点(8, 4)を直線x = 3に関して対称移動した結果は . . . ." }, language),
+    rumusXK: pickLang({ id: "Rumus refleksi terhadap garis x = k", en: "Reflection formula across the line x = k", ja: "直線x = kに関する対称移動の公式" }, language),
+    rumusXKNote: pickLang({ id: "y tetap, x dicerminkan terhadap garis vertikal x = k", en: "y stays the same, x is reflected across the vertical line x = k", ja: "yはそのまま、xは垂直線x = kに関して対称移動する" }, language),
+    eGiven: pickLang({ id: "Diketahui: titik (8, 4), garis cermin x = 3 sehingga k = 3", en: "Given: point (8, 4), mirror line x = 3, so k = 3", ja: "与えられた条件：点(8, 4)、鏡の直線x = 3、よってk = 3" }, language),
+    yTetapNote: pickLang({ id: "(y tetap)", en: "(y stays the same)", ja: "（yはそのまま）" }, language),
+    eConclusion: pickLang({ id: "Jadi bayangan titik (8, 4) adalah", en: "So the image of point (8, 4) is", ja: "よって点(8, 4)の像は" }, language),
 
     // F
-    secFTitle: { id: "F. 📌 Contoh 3: Refleksi Berantai (Sumbu Y lalu y = 5)", en: "F. 📌 Example 3: Chained Reflection (Y-axis then y = 5)", ja: "F. 📌 例3：連続対称移動（y軸の後にy = 5）" }[language],
-    secFQuestion: { id: "Titik B(6, 3) mula-mula dicerminkan terhadap sumbu Y, selanjutnya dicerminkan terhadap garis y = 5. Bayangan terakhir titik B adalah . . . .", en: "Point B(6, 3) is first reflected across the Y-axis, then reflected across the line y = 5. The final image of point B is . . . .", ja: "点B(6, 3)をまずy軸に関して対称移動し、次に直線y = 5に関して対称移動する。点Bの最終的な像は . . . ." }[language],
-    fLangkah1: { id: "Langkah 1 — Cerminkan terhadap Sumbu Y", en: "Step 1 — Reflect across the Y-axis", ja: "ステップ1 — y軸に関して対称移動する" }[language],
-    fRumus1: { id: "Rumus: (x, y) → (−x, y) · x dinegasikan, y tetap", en: "Formula: (x, y) → (−x, y) · x is negated, y stays the same", ja: "公式：(x, y) → (−x, y)・xの符号を反転し、yはそのまま" }[language],
-    fLangkah2: { id: "Langkah 2 — Cerminkan B′(−6, 3) terhadap Garis y = 5", en: "Step 2 — Reflect B′(−6, 3) across the Line y = 5", ja: "ステップ2 — B′(−6, 3)を直線y = 5に関して対称移動する" }[language],
-    fRumus2: { id: "Rumus: (x, y) → (x, 2k − y) · k = 5, x tetap", en: "Formula: (x, y) → (x, 2k − y) · k = 5, x stays the same", ja: "公式：(x, y) → (x, 2k − y)・k = 5、xはそのまま" }[language],
-    xTetapNote: { id: "(x tetap)", en: "(x stays the same)", ja: "（xはそのまま）" }[language],
-    fFinalImage: { id: "Bayangan terakhir:", en: "Final image:", ja: "最終的な像：" }[language],
+    secFTitle: pickLang({ id: "F. 📌 Contoh 3: Refleksi Berantai (Sumbu Y lalu y = 5)", en: "F. 📌 Example 3: Chained Reflection (Y-axis then y = 5)", ja: "F. 📌 例3：連続対称移動（y軸の後にy = 5）" }, language),
+    secFQuestion: pickLang({ id: "Titik B(6, 3) mula-mula dicerminkan terhadap sumbu Y, selanjutnya dicerminkan terhadap garis y = 5. Bayangan terakhir titik B adalah . . . .", en: "Point B(6, 3) is first reflected across the Y-axis, then reflected across the line y = 5. The final image of point B is . . . .", ja: "点B(6, 3)をまずy軸に関して対称移動し、次に直線y = 5に関して対称移動する。点Bの最終的な像は . . . ." }, language),
+    fLangkah1: pickLang({ id: "Langkah 1 — Cerminkan terhadap Sumbu Y", en: "Step 1 — Reflect across the Y-axis", ja: "ステップ1 — y軸に関して対称移動する" }, language),
+    fRumus1: pickLang({ id: "Rumus: (x, y) → (−x, y) · x dinegasikan, y tetap", en: "Formula: (x, y) → (−x, y) · x is negated, y stays the same", ja: "公式：(x, y) → (−x, y)・xの符号を反転し、yはそのまま" }, language),
+    fLangkah2: pickLang({ id: "Langkah 2 — Cerminkan B′(−6, 3) terhadap Garis y = 5", en: "Step 2 — Reflect B′(−6, 3) across the Line y = 5", ja: "ステップ2 — B′(−6, 3)を直線y = 5に関して対称移動する" }, language),
+    fRumus2: pickLang({ id: "Rumus: (x, y) → (x, 2k − y) · k = 5, x tetap", en: "Formula: (x, y) → (x, 2k − y) · k = 5, x stays the same", ja: "公式：(x, y) → (x, 2k − y)・k = 5、xはそのまま" }, language),
+    xTetapNote: pickLang({ id: "(x tetap)", en: "(x stays the same)", ja: "（xはそのまま）" }, language),
+    fFinalImage: pickLang({ id: "Bayangan terakhir:", en: "Final image:", ja: "最終的な像：" }, language),
 
     // G intro
-    secGTitle: { id: "G. 📈 [Tambahan] Refleksi pada Kurva Linear", en: "G. 📈 [Additional] Reflection of Linear Curves", ja: "G. 📈 【補足】直線（一次関数）の対称移動" }[language],
-    gIntro: { id: <>Seperti pada titik dan bangun datar, refleksi juga dapat diterapkan pada <strong className="text-violet-300">persamaan garis (kurva linear)</strong>. Jika garis <InlineMath math="y = mx + c" /> dicerminkan, maka setiap titik <InlineMath math="(x, y)" /> pada garis tersebut berpindah ke bayangan <InlineMath math="(x', y')" /> sesuai aturan cermin yang dipilih. Kita substitusikan hubungan tersebut ke persamaan asli untuk menemukan persamaan bayangan.</>,
+    secGTitle: pickLang({ id: "G. 📈 [Tambahan] Refleksi pada Kurva Linear", en: "G. 📈 [Additional] Reflection of Linear Curves", ja: "G. 📈 【補足】直線（一次関数）の対称移動" }, language),
+    gIntro: pickLang({ id: <>Seperti pada titik dan bangun datar, refleksi juga dapat diterapkan pada <strong className="text-violet-300">persamaan garis (kurva linear)</strong>. Jika garis <InlineMath math="y = mx + c" /> dicerminkan, maka setiap titik <InlineMath math="(x, y)" /> pada garis tersebut berpindah ke bayangan <InlineMath math="(x', y')" /> sesuai aturan cermin yang dipilih. Kita substitusikan hubungan tersebut ke persamaan asli untuk menemukan persamaan bayangan.</>,
       en: <>Just like points and shapes, reflection can also be applied to a <strong className="text-violet-300">line equation (linear curve)</strong>. If the line <InlineMath math="y = mx + c" /> is reflected, then every point <InlineMath math="(x, y)" /> on that line moves to an image <InlineMath math="(x', y')" /> according to the chosen mirror rule. We substitute that relationship into the original equation to find the image equation.</>,
-      ja: <>点や図形と同様に、対称移動は<strong className="text-violet-300">直線の方程式（一次関数）</strong>にも適用できます。直線<InlineMath math="y = mx + c" />を対称移動すると、その直線上のすべての点<InlineMath math="(x, y)" />は選んだ鏡の規則に従って像<InlineMath math="(x', y')" />へ移動します。この関係を元の方程式に代入して、像の方程式を求めます。</> }[language],
-    penurunanX: { id: "Penurunan Rumus — Contoh: Refleksi terhadap Sumbu X", en: "Formula Derivation — Example: Reflection across the X-axis", ja: "公式の導出 — 例：x軸に関する対称移動" }[language],
-    gTextX1: { id: <>Refleksi sumbu X memetakan <InlineMath math="(x, y) \to (x, -y)" />, sehingga:</>, en: <>Reflection across the X-axis maps <InlineMath math="(x, y) \to (x, -y)" />, so:</>, ja: <>x軸に関する対称移動は<InlineMath math="(x, y) \to (x, -y)" />へ写像するので：</> }[language],
-    gSubOrig: { id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = mx + c" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = mx + c" />:</>, ja: <>元の直線の方程式<InlineMath math="y = mx + c" />に代入すると：</> }[language],
-    gOrNote: { id: "atau (aksen diabaikan):", en: "or (dropping the prime marks):", ja: "または（プライム記号を省略すると）：" }[language],
-    penurunanXKYK: { id: "Penurunan Rumus — Refleksi terhadap x = k dan y = k", en: "Formula Derivation — Reflection across x = k and y = k", ja: "公式の導出 — x = k および y = k に関する対称移動" }[language],
-    cerminXK: { id: "① Cermin x = k", en: "① Mirror x = k", ja: "① 鏡 x = k" }[language],
-    gTextXK1: { id: <>Refleksi terhadap <InlineMath math="x = k" /> memetakan <InlineMath math="(x, y) \to (2k-x,\; y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="x = k" /> maps <InlineMath math="(x, y) \to (2k-x,\; y)" />, so:</>, ja: <><InlineMath math="x = k" />に関する対称移動は<InlineMath math="(x, y) \to (2k-x,\; y)" />へ写像するので：</> }[language],
-    gSubInto: { id: <>Substitusikan ke <InlineMath math="y = mx + c" />:</>, en: <>Substitute into <InlineMath math="y = mx + c" />:</>, ja: <><InlineMath math="y = mx + c" />に代入すると：</> }[language],
-    cerminYK: { id: "② Cermin y = k", en: "② Mirror y = k", ja: "② 鏡 y = k" }[language],
-    gTextYK1: { id: <>Refleksi terhadap <InlineMath math="y = k" /> memetakan <InlineMath math="(x, y) \to (x,\; 2k-y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="y = k" /> maps <InlineMath math="(x, y) \to (x,\; 2k-y)" />, so:</>, ja: <><InlineMath math="y = k" />に関する対称移動は<InlineMath math="(x, y) \to (x,\; 2k-y)" />へ写像するので：</> }[language],
-    perhatikan: { id: "Perhatikan:", en: "Note:", ja: "注意：" }[language],
-    perhatikanBody: { id: <>Baik refleksi x=k maupun y=k menghasilkan gradien <InlineMath math="-m" /> (tanda berubah). Yang berbeda hanya nilai intersep-y-nya.</>, en: <>Both x=k and y=k reflections produce a gradient of <InlineMath math="-m" /> (sign flips). Only the y-intercept value differs.</>, ja: <>x=kとy=kのどちらの対称移動でも傾きは<InlineMath math="-m" />になります（符号が反転）。異なるのはy切片の値だけです。</> }[language],
-    catatan: { id: "Catatan:", en: "Note:", ja: "注：" }[language],
-    catatanBody: { id: <>Gradien <InlineMath math="m" /> <em>berubah tanda</em> setelah refleksi terhadap sumbu X. Intersep-y juga berubah tanda. Untuk cermin lain, lihat tabel di bawah.</>, en: <>The gradient <InlineMath math="m" /> <em>flips sign</em> after reflection across the X-axis. The y-intercept also flips sign. For other mirrors, see the table below.</>, ja: <>x軸に関する対称移動後、傾き<InlineMath math="m" />の<em>符号が反転</em>します。y切片も符号が反転します。他の鏡については下の表を参照してください。</> }[language],
-    tableTitle: { id: <>Tabel Refleksi Kurva Linear <InlineMath math="y = mx + c" /></>, en: <>Table of Linear Curve Reflections <InlineMath math="y = mx + c" /></>, ja: <>直線<InlineMath math="y = mx + c" />の対称移動一覧表</> }[language],
-    thCermin: { id: "Cermin", en: "Mirror", ja: "鏡" }[language],
-    thSubstitusi: { id: "Substitusi", en: "Substitution", ja: "代入" }[language],
-    thBayangan: { id: "Bayangan", en: "Image", ja: "像" }[language],
-    tableFootnote: { id: "*) y=x dan y=−x: berlaku jika m ≠ 0 (jika m=0, hasilnya garis vertikal)", en: "*) y=x and y=−x: valid if m ≠ 0 (if m=0, the result is a vertical line)", ja: "*) y=xおよびy=−x：m ≠ 0のとき成立（m=0のときは結果が垂直線になる）" }[language],
-    cerminSumbuX: { id: "Sumbu X", en: "X-axis", ja: "x軸" }[language],
-    cerminSumbuY: { id: "Sumbu Y", en: "Y-axis", ja: "y軸" }[language],
-    cerminTitikO: { id: "Titik O(0,0)", en: "Point O(0,0)", ja: "原点O(0,0)" }[language],
+      ja: <>点や図形と同様に、対称移動は<strong className="text-violet-300">直線の方程式（一次関数）</strong>にも適用できます。直線<InlineMath math="y = mx + c" />を対称移動すると、その直線上のすべての点<InlineMath math="(x, y)" />は選んだ鏡の規則に従って像<InlineMath math="(x', y')" />へ移動します。この関係を元の方程式に代入して、像の方程式を求めます。</> }, language),
+    penurunanX: pickLang({ id: "Penurunan Rumus — Contoh: Refleksi terhadap Sumbu X", en: "Formula Derivation — Example: Reflection across the X-axis", ja: "公式の導出 — 例：x軸に関する対称移動" }, language),
+    gTextX1: pickLang({ id: <>Refleksi sumbu X memetakan <InlineMath math="(x, y) \to (x, -y)" />, sehingga:</>, en: <>Reflection across the X-axis maps <InlineMath math="(x, y) \to (x, -y)" />, so:</>, ja: <>x軸に関する対称移動は<InlineMath math="(x, y) \to (x, -y)" />へ写像するので：</> }, language),
+    gSubOrig: pickLang({ id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = mx + c" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = mx + c" />:</>, ja: <>元の直線の方程式<InlineMath math="y = mx + c" />に代入すると：</> }, language),
+    gOrNote: pickLang({ id: "atau (aksen diabaikan):", en: "or (dropping the prime marks):", ja: "または（プライム記号を省略すると）：" }, language),
+    penurunanXKYK: pickLang({ id: "Penurunan Rumus — Refleksi terhadap x = k dan y = k", en: "Formula Derivation — Reflection across x = k and y = k", ja: "公式の導出 — x = k および y = k に関する対称移動" }, language),
+    cerminXK: pickLang({ id: "① Cermin x = k", en: "① Mirror x = k", ja: "① 鏡 x = k" }, language),
+    gTextXK1: pickLang({ id: <>Refleksi terhadap <InlineMath math="x = k" /> memetakan <InlineMath math="(x, y) \to (2k-x,\; y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="x = k" /> maps <InlineMath math="(x, y) \to (2k-x,\; y)" />, so:</>, ja: <><InlineMath math="x = k" />に関する対称移動は<InlineMath math="(x, y) \to (2k-x,\; y)" />へ写像するので：</> }, language),
+    gSubInto: pickLang({ id: <>Substitusikan ke <InlineMath math="y = mx + c" />:</>, en: <>Substitute into <InlineMath math="y = mx + c" />:</>, ja: <><InlineMath math="y = mx + c" />に代入すると：</> }, language),
+    cerminYK: pickLang({ id: "② Cermin y = k", en: "② Mirror y = k", ja: "② 鏡 y = k" }, language),
+    gTextYK1: pickLang({ id: <>Refleksi terhadap <InlineMath math="y = k" /> memetakan <InlineMath math="(x, y) \to (x,\; 2k-y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="y = k" /> maps <InlineMath math="(x, y) \to (x,\; 2k-y)" />, so:</>, ja: <><InlineMath math="y = k" />に関する対称移動は<InlineMath math="(x, y) \to (x,\; 2k-y)" />へ写像するので：</> }, language),
+    perhatikan: pickLang({ id: "Perhatikan:", en: "Note:", ja: "注意：" }, language),
+    perhatikanBody: pickLang({ id: <>Baik refleksi x=k maupun y=k menghasilkan gradien <InlineMath math="-m" /> (tanda berubah). Yang berbeda hanya nilai intersep-y-nya.</>, en: <>Both x=k and y=k reflections produce a gradient of <InlineMath math="-m" /> (sign flips). Only the y-intercept value differs.</>, ja: <>x=kとy=kのどちらの対称移動でも傾きは<InlineMath math="-m" />になります（符号が反転）。異なるのはy切片の値だけです。</> }, language),
+    catatan: pickLang({ id: "Catatan:", en: "Note:", ja: "注：" }, language),
+    catatanBody: pickLang({ id: <>Gradien <InlineMath math="m" /> <em>berubah tanda</em> setelah refleksi terhadap sumbu X. Intersep-y juga berubah tanda. Untuk cermin lain, lihat tabel di bawah.</>, en: <>The gradient <InlineMath math="m" /> <em>flips sign</em> after reflection across the X-axis. The y-intercept also flips sign. For other mirrors, see the table below.</>, ja: <>x軸に関する対称移動後、傾き<InlineMath math="m" />の<em>符号が反転</em>します。y切片も符号が反転します。他の鏡については下の表を参照してください。</> }, language),
+    tableTitle: pickLang({ id: <>Tabel Refleksi Kurva Linear <InlineMath math="y = mx + c" /></>, en: <>Table of Linear Curve Reflections <InlineMath math="y = mx + c" /></>, ja: <>直線<InlineMath math="y = mx + c" />の対称移動一覧表</> }, language),
+    thCermin: pickLang({ id: "Cermin", en: "Mirror", ja: "鏡" }, language),
+    thSubstitusi: pickLang({ id: "Substitusi", en: "Substitution", ja: "代入" }, language),
+    thBayangan: pickLang({ id: "Bayangan", en: "Image", ja: "像" }, language),
+    tableFootnote: pickLang({ id: "*) y=x dan y=−x: berlaku jika m ≠ 0 (jika m=0, hasilnya garis vertikal)", en: "*) y=x and y=−x: valid if m ≠ 0 (if m=0, the result is a vertical line)", ja: "*) y=xおよびy=−x：m ≠ 0のとき成立（m=0のときは結果が垂直線になる）" }, language),
+    cerminSumbuX: pickLang({ id: "Sumbu X", en: "X-axis", ja: "x軸" }, language),
+    cerminSumbuY: pickLang({ id: "Sumbu Y", en: "Y-axis", ja: "y軸" }, language),
+    cerminTitikO: pickLang({ id: "Titik O(0,0)", en: "Point O(0,0)", ja: "原点O(0,0)" }, language),
 
     // Contoh 1 (Mudah)
-    badgeMudah: { id: "MUDAH", en: "Easy", ja: "基本" }[language],
-    contoh1: { id: "Contoh 1", en: "Example 1", ja: "例1" }[language],
-    contoh1Soal: { id: <>Garis <InlineMath math="y = 2x + 3" /> dicerminkan terhadap <strong className="text-green-300">sumbu X</strong>. Tentukan persamaan bayangan garis tersebut!</>, en: <>The line <InlineMath math="y = 2x + 3" /> is reflected across the <strong className="text-green-300">X-axis</strong>. Determine the equation of the image line!</>, ja: <>直線<InlineMath math="y = 2x + 3" />を<strong className="text-green-300">x軸</strong>に関して対称移動する。像となる直線の方程式を求めよ！</> }[language],
-    contoh1Text1: { id: <>Refleksi sumbu X memetakan <InlineMath math="(x, y) \to (x', y')" /> dengan:</>, en: <>Reflection across the X-axis maps <InlineMath math="(x, y) \to (x', y')" /> with:</>, ja: <>x軸に関する対称移動は<InlineMath math="(x, y) \to (x', y')" />へ写像し：</> }[language],
-    contoh1Text2: { id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = 2x + 3" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = 2x + 3" />:</>, ja: <>元の直線の方程式<InlineMath math="y = 2x + 3" />に代入すると：</> }[language],
+    badgeMudah: pickLang({ id: "MUDAH", en: "Easy", ja: "基本" }, language),
+    contoh1: pickLang({ id: "Contoh 1", en: "Example 1", ja: "例1" }, language),
+    contoh1Soal: pickLang({ id: <>Garis <InlineMath math="y = 2x + 3" /> dicerminkan terhadap <strong className="text-green-300">sumbu X</strong>. Tentukan persamaan bayangan garis tersebut!</>, en: <>The line <InlineMath math="y = 2x + 3" /> is reflected across the <strong className="text-green-300">X-axis</strong>. Determine the equation of the image line!</>, ja: <>直線<InlineMath math="y = 2x + 3" />を<strong className="text-green-300">x軸</strong>に関して対称移動する。像となる直線の方程式を求めよ！</> }, language),
+    contoh1Text1: pickLang({ id: <>Refleksi sumbu X memetakan <InlineMath math="(x, y) \to (x', y')" /> dengan:</>, en: <>Reflection across the X-axis maps <InlineMath math="(x, y) \to (x', y')" /> with:</>, ja: <>x軸に関する対称移動は<InlineMath math="(x, y) \to (x', y')" />へ写像し：</> }, language),
+    contoh1Text2: pickLang({ id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = 2x + 3" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = 2x + 3" />:</>, ja: <>元の直線の方程式<InlineMath math="y = 2x + 3" />に代入すると：</> }, language),
 
     // Contoh 4 (x=k)
-    badgeXK: { id: "CERMIN x=k", en: "MIRROR x=k", ja: "鏡 x=k" }[language],
-    contoh4: { id: "Contoh 4", en: "Example 4", ja: "例4" }[language],
-    contoh4Soal: { id: <>Garis <InlineMath math="y = 2x + 1" /> dicerminkan terhadap garis <strong className="text-orange-300">x = 3</strong>. Tentukan persamaan bayangan garis tersebut!</>, en: <>The line <InlineMath math="y = 2x + 1" /> is reflected across the line <strong className="text-orange-300">x = 3</strong>. Determine the equation of the image line!</>, ja: <>直線<InlineMath math="y = 2x + 1" />を直線<strong className="text-orange-300">x = 3</strong>に関して対称移動する。像となる直線の方程式を求めよ！</> }[language],
-    contoh4Text1: { id: <>Refleksi terhadap <InlineMath math="x = 3" /> memetakan <InlineMath math="(x, y) \to (6-x,\; y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="x = 3" /> maps <InlineMath math="(x, y) \to (6-x,\; y)" />, so:</>, ja: <><InlineMath math="x = 3" />に関する対称移動は<InlineMath math="(x, y) \to (6-x,\; y)" />へ写像するので：</> }[language],
-    contoh4Text2: { id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = 2x + 1" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = 2x + 1" />:</>, ja: <>元の直線の方程式<InlineMath math="y = 2x + 1" />に代入すると：</> }[language],
+    badgeXK: pickLang({ id: "CERMIN x=k", en: "MIRROR x=k", ja: "鏡 x=k" }, language),
+    contoh4: pickLang({ id: "Contoh 4", en: "Example 4", ja: "例4" }, language),
+    contoh4Soal: pickLang({ id: <>Garis <InlineMath math="y = 2x + 1" /> dicerminkan terhadap garis <strong className="text-orange-300">x = 3</strong>. Tentukan persamaan bayangan garis tersebut!</>, en: <>The line <InlineMath math="y = 2x + 1" /> is reflected across the line <strong className="text-orange-300">x = 3</strong>. Determine the equation of the image line!</>, ja: <>直線<InlineMath math="y = 2x + 1" />を直線<strong className="text-orange-300">x = 3</strong>に関して対称移動する。像となる直線の方程式を求めよ！</> }, language),
+    contoh4Text1: pickLang({ id: <>Refleksi terhadap <InlineMath math="x = 3" /> memetakan <InlineMath math="(x, y) \to (6-x,\; y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="x = 3" /> maps <InlineMath math="(x, y) \to (6-x,\; y)" />, so:</>, ja: <><InlineMath math="x = 3" />に関する対称移動は<InlineMath math="(x, y) \to (6-x,\; y)" />へ写像するので：</> }, language),
+    contoh4Text2: pickLang({ id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = 2x + 1" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = 2x + 1" />:</>, ja: <>元の直線の方程式<InlineMath math="y = 2x + 1" />に代入すると：</> }, language),
 
     // Contoh 5 (Translasi + y=k)
-    badgeTransYK: { id: "TRANSLASI + CERMIN y=k", en: "TRANSLATION + MIRROR y=k", ja: "平行移動＋鏡 y=k" }[language],
-    contoh5: { id: "Contoh 5", en: "Example 5", ja: "例5" }[language],
-    contoh5Soal: { id: <>Garis <InlineMath math="y = 2x + 1" /> ditranslasikan oleh <strong className="text-pink-300"><InlineMath math="T\binom{3}{-2}" /></strong>, kemudian bayangannya dicerminkan terhadap garis <strong className="text-pink-300"><InlineMath math="y = 3" /></strong>. Tentukan persamaan bayangan akhir!</>, en: <>The line <InlineMath math="y = 2x + 1" /> is translated by <strong className="text-pink-300"><InlineMath math="T\binom{3}{-2}" /></strong>, then its image is reflected across the line <strong className="text-pink-300"><InlineMath math="y = 3" /></strong>. Determine the final image equation!</>, ja: <>直線<InlineMath math="y = 2x + 1" />を<strong className="text-pink-300"><InlineMath math="T\binom{3}{-2}" /></strong>で平行移動し、その像を直線<strong className="text-pink-300"><InlineMath math="y = 3" /></strong>に関して対称移動する。最終的な像の方程式を求めよ！</> }[language],
-    c5Langkah1: { id: <>Langkah 1 — Translasi <InlineMath math="T\binom{3}{-2}" /></>, en: <>Step 1 — Translation <InlineMath math="T\binom{3}{-2}" /></>, ja: <>ステップ1 — 平行移動<InlineMath math="T\binom{3}{-2}" /></> }[language],
-    c5Text1: { id: <>Translasi memetakan <InlineMath math="(x, y) \to (x+3,\; y-2)" />, sehingga:</>, en: <>The translation maps <InlineMath math="(x, y) \to (x+3,\; y-2)" />, so:</>, ja: <>平行移動は<InlineMath math="(x, y) \to (x+3,\; y-2)" />へ写像するので：</> }[language],
-    c5Text2: { id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = 2x + 1" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = 2x + 1" />:</>, ja: <>元の直線の方程式<InlineMath math="y = 2x + 1" />に代入すると：</> }[language],
-    c5GarisSetelahTranslasi: { id: <>✦ <strong>Garis setelah translasi:</strong></>, en: <>✦ <strong>Line after translation:</strong></>, ja: <>✦ <strong>平行移動後の直線：</strong></> }[language],
-    c5Langkah2: { id: <>Langkah 2 — Refleksi terhadap <InlineMath math="y = 3" /></>, en: <>Step 2 — Reflection across <InlineMath math="y = 3" /></>, ja: <>ステップ2 — <InlineMath math="y = 3" />に関する対称移動</> }[language],
-    c5Text3: { id: <>Refleksi terhadap <InlineMath math="y = 3" /> memetakan <InlineMath math="(x, y) \to (x,\; 6-y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="y = 3" /> maps <InlineMath math="(x, y) \to (x,\; 6-y)" />, so:</>, ja: <><InlineMath math="y = 3" />に関する対称移動は<InlineMath math="(x, y) \to (x,\; 6-y)" />へ写像するので：</> }[language],
-    c5Text4: { id: <>Substitusikan ke <InlineMath math="y_1 = 2x_1 - 9" />:</>, en: <>Substitute into <InlineMath math="y_1 = 2x_1 - 9" />:</>, ja: <><InlineMath math="y_1 = 2x_1 - 9" />に代入すると：</> }[language],
-    bayanganAkhir: { id: "Bayangan Akhir", en: "Final Image", ja: "最終的な像" }[language],
-    verifikasiYK: { id: "Verifikasi dengan rumus refleksi y=k", en: "Verification using the y=k reflection formula", ja: "y=kに関する対称移動の公式による検証" }[language],
-    garisSetelahTranslasiLbl: { id: "Garis setelah translasi:", en: "Line after translation:", ja: "平行移動後の直線：" }[language],
+    badgeTransYK: pickLang({ id: "TRANSLASI + CERMIN y=k", en: "TRANSLATION + MIRROR y=k", ja: "平行移動＋鏡 y=k" }, language),
+    contoh5: pickLang({ id: "Contoh 5", en: "Example 5", ja: "例5" }, language),
+    contoh5Soal: pickLang({ id: <>Garis <InlineMath math="y = 2x + 1" /> ditranslasikan oleh <strong className="text-pink-300"><InlineMath math="T\binom{3}{-2}" /></strong>, kemudian bayangannya dicerminkan terhadap garis <strong className="text-pink-300"><InlineMath math="y = 3" /></strong>. Tentukan persamaan bayangan akhir!</>, en: <>The line <InlineMath math="y = 2x + 1" /> is translated by <strong className="text-pink-300"><InlineMath math="T\binom{3}{-2}" /></strong>, then its image is reflected across the line <strong className="text-pink-300"><InlineMath math="y = 3" /></strong>. Determine the final image equation!</>, ja: <>直線<InlineMath math="y = 2x + 1" />を<strong className="text-pink-300"><InlineMath math="T\binom{3}{-2}" /></strong>で平行移動し、その像を直線<strong className="text-pink-300"><InlineMath math="y = 3" /></strong>に関して対称移動する。最終的な像の方程式を求めよ！</> }, language),
+    c5Langkah1: pickLang({ id: <>Langkah 1 — Translasi <InlineMath math="T\binom{3}{-2}" /></>, en: <>Step 1 — Translation <InlineMath math="T\binom{3}{-2}" /></>, ja: <>ステップ1 — 平行移動<InlineMath math="T\binom{3}{-2}" /></> }, language),
+    c5Text1: pickLang({ id: <>Translasi memetakan <InlineMath math="(x, y) \to (x+3,\; y-2)" />, sehingga:</>, en: <>The translation maps <InlineMath math="(x, y) \to (x+3,\; y-2)" />, so:</>, ja: <>平行移動は<InlineMath math="(x, y) \to (x+3,\; y-2)" />へ写像するので：</> }, language),
+    c5Text2: pickLang({ id: <>Substitusikan ke persamaan garis asli <InlineMath math="y = 2x + 1" />:</>, en: <>Substitute into the original line equation <InlineMath math="y = 2x + 1" />:</>, ja: <>元の直線の方程式<InlineMath math="y = 2x + 1" />に代入すると：</> }, language),
+    c5GarisSetelahTranslasi: pickLang({ id: <>✦ <strong>Garis setelah translasi:</strong></>, en: <>✦ <strong>Line after translation:</strong></>, ja: <>✦ <strong>平行移動後の直線：</strong></> }, language),
+    c5Langkah2: pickLang({ id: <>Langkah 2 — Refleksi terhadap <InlineMath math="y = 3" /></>, en: <>Step 2 — Reflection across <InlineMath math="y = 3" /></>, ja: <>ステップ2 — <InlineMath math="y = 3" />に関する対称移動</> }, language),
+    c5Text3: pickLang({ id: <>Refleksi terhadap <InlineMath math="y = 3" /> memetakan <InlineMath math="(x, y) \to (x,\; 6-y)" />, sehingga:</>, en: <>Reflection across <InlineMath math="y = 3" /> maps <InlineMath math="(x, y) \to (x,\; 6-y)" />, so:</>, ja: <><InlineMath math="y = 3" />に関する対称移動は<InlineMath math="(x, y) \to (x,\; 6-y)" />へ写像するので：</> }, language),
+    c5Text4: pickLang({ id: <>Substitusikan ke <InlineMath math="y_1 = 2x_1 - 9" />:</>, en: <>Substitute into <InlineMath math="y_1 = 2x_1 - 9" />:</>, ja: <><InlineMath math="y_1 = 2x_1 - 9" />に代入すると：</> }, language),
+    bayanganAkhir: pickLang({ id: "Bayangan Akhir", en: "Final Image", ja: "最終的な像" }, language),
+    verifikasiYK: pickLang({ id: "Verifikasi dengan rumus refleksi y=k", en: "Verification using the y=k reflection formula", ja: "y=kに関する対称移動の公式による検証" }, language),
+    garisSetelahTranslasiLbl: pickLang({ id: "Garis setelah translasi:", en: "Line after translation:", ja: "平行移動後の直線：" }, language),
 
     // H — Rangkuman, Tips & Kesimpulan
-    secHTitle: { id: "H. 🎯 Rangkuman, Tips & Kesimpulan", en: "H. 🎯 Summary, Tips & Conclusion", ja: "H. 🎯 まとめ、コツと結論" }[language],
-    hRumusKunciTitle: { id: "📐 Rumus Kunci Refleksi", en: "📐 Key Reflection Formulas", ja: "📐 対称移動の重要な公式" }[language],
+    secHTitle: pickLang({ id: "H. 🎯 Rangkuman, Tips & Kesimpulan", en: "H. 🎯 Summary, Tips & Conclusion", ja: "H. 🎯 まとめ、コツと結論" }, language),
+    hRumusKunciTitle: pickLang({ id: "📐 Rumus Kunci Refleksi", en: "📐 Key Reflection Formulas", ja: "📐 対称移動の重要な公式" }, language),
     hRumusKunci: [
-      { cermin: { id: "Sumbu-x", en: "X-axis", ja: "x軸" }[language], rumus: "A(x, y) → A'(x, −y)", color: "from-cyan-900/50 to-blue-900/50", border: "border-cyan-500/30", tc: "text-cyan-300" },
-      { cermin: { id: "Sumbu-y", en: "Y-axis", ja: "y軸" }[language], rumus: "A(x, y) → A'(−x, y)", color: "from-green-900/50 to-teal-900/50", border: "border-green-500/30", tc: "text-green-300" },
-      { cermin: { id: "Garis y = x", en: "Line y = x", ja: "直線 y = x" }[language], rumus: "A(x, y) → A'(y, x)", color: "from-purple-900/50 to-pink-900/50", border: "border-purple-500/30", tc: "text-purple-300" },
-      { cermin: { id: "Garis y = −x", en: "Line y = −x", ja: "直線 y = −x" }[language], rumus: "A(x, y) → A'(−y, −x)", color: "from-rose-900/50 to-red-900/50", border: "border-rose-500/30", tc: "text-rose-300" },
-      { cermin: { id: "Titik O(0,0)", en: "Point O(0,0)", ja: "原点O(0,0)" }[language], rumus: "A(x, y) → A'(−x, −y)", color: "from-orange-900/50 to-yellow-900/50", border: "border-orange-500/30", tc: "text-orange-300" },
-      { cermin: { id: "Garis x = h", en: "Line x = h", ja: "直線 x = h" }[language], rumus: "A(x, y) → A'(2h−x, y)", color: "from-indigo-900/50 to-blue-900/50", border: "border-indigo-500/30", tc: "text-indigo-300" },
+      { cermin: pickLang({ id: "Sumbu-x", en: "X-axis", ja: "x軸" }, language), rumus: "A(x, y) → A'(x, −y)", color: "from-cyan-900/50 to-blue-900/50", border: "border-cyan-500/30", tc: "text-cyan-300" },
+      { cermin: pickLang({ id: "Sumbu-y", en: "Y-axis", ja: "y軸" }, language), rumus: "A(x, y) → A'(−x, y)", color: "from-green-900/50 to-teal-900/50", border: "border-green-500/30", tc: "text-green-300" },
+      { cermin: pickLang({ id: "Garis y = x", en: "Line y = x", ja: "直線 y = x" }, language), rumus: "A(x, y) → A'(y, x)", color: "from-purple-900/50 to-pink-900/50", border: "border-purple-500/30", tc: "text-purple-300" },
+      { cermin: pickLang({ id: "Garis y = −x", en: "Line y = −x", ja: "直線 y = −x" }, language), rumus: "A(x, y) → A'(−y, −x)", color: "from-rose-900/50 to-red-900/50", border: "border-rose-500/30", tc: "text-rose-300" },
+      { cermin: pickLang({ id: "Titik O(0,0)", en: "Point O(0,0)", ja: "原点O(0,0)" }, language), rumus: "A(x, y) → A'(−x, −y)", color: "from-orange-900/50 to-yellow-900/50", border: "border-orange-500/30", tc: "text-orange-300" },
+      { cermin: pickLang({ id: "Garis x = h", en: "Line x = h", ja: "直線 x = h" }, language), rumus: "A(x, y) → A'(2h−x, y)", color: "from-indigo-900/50 to-blue-900/50", border: "border-indigo-500/30", tc: "text-indigo-300" },
     ],
-    hSifatTitle: { id: "📌 Sifat-sifat Refleksi", en: "📌 Properties of Reflection", ja: "📌 対称移動の性質" }[language],
+    hSifatTitle: pickLang({ id: "📌 Sifat-sifat Refleksi", en: "📌 Properties of Reflection", ja: "📌 対称移動の性質" }, language),
     hSifat: [
-      { icon: "📐", label: { id: "Bentuk", en: "Shape", ja: "形" }[language], val: { id: "Tetap", en: "Unchanged", ja: "不変" }[language] },
-      { icon: "📏", label: { id: "Ukuran", en: "Size", ja: "大きさ" }[language], val: { id: "Tetap", en: "Unchanged", ja: "不変" }[language] },
-      { icon: "🔄", label: { id: "Orientasi", en: "Orientation", ja: "向き" }[language], val: { id: "Berbalik", en: "Reversed", ja: "反転" }[language] },
-      { icon: "↔️", label: { id: "Jarak ke cermin", en: "Distance to mirror", ja: "鏡までの距離" }[language], val: { id: "Sama", en: "Equal", ja: "等しい" }[language] },
+      { icon: "📐", label: pickLang({ id: "Bentuk", en: "Shape", ja: "形" }, language), val: pickLang({ id: "Tetap", en: "Unchanged", ja: "不変" }, language) },
+      { icon: "📏", label: pickLang({ id: "Ukuran", en: "Size", ja: "大きさ" }, language), val: pickLang({ id: "Tetap", en: "Unchanged", ja: "不変" }, language) },
+      { icon: "🔄", label: pickLang({ id: "Orientasi", en: "Orientation", ja: "向き" }, language), val: pickLang({ id: "Berbalik", en: "Reversed", ja: "反転" }, language) },
+      { icon: "↔️", label: pickLang({ id: "Jarak ke cermin", en: "Distance to mirror", ja: "鏡までの距離" }, language), val: pickLang({ id: "Sama", en: "Equal", ja: "等しい" }, language) },
     ],
-    hTipsTitle: { id: "💡 Tips & Trik", en: "💡 Tips & Tricks", ja: "💡 コツとテクニック" }[language],
+    hTipsTitle: pickLang({ id: "💡 Tips & Trik", en: "💡 Tips & Tricks", ja: "💡 コツとテクニック" }, language),
     hTips: [
       {
         num: "1",
         color: "bg-cyan-500/10 border-cyan-500/30 text-cyan-300",
-        title: { id: "Hafal pasangan tukar koordinat", en: "Memorize the coordinate-swap pairs", ja: "座標の入れ替えパターンを覚える" }[language],
-        body: { id: "Sumbu-x → negasikan y. Sumbu-y → negasikan x. Garis y=x → tukar x dan y. Garis y=−x → tukar DAN negasikan keduanya.", en: "X-axis → negate y. Y-axis → negate x. Line y=x → swap x and y. Line y=−x → swap AND negate both.", ja: "x軸 → yの符号を反転。y軸 → xの符号を反転。直線y=x → xとyを入れ替える。直線y=−x → 入れ替えて両方の符号を反転する。" }[language],
+        title: pickLang({ id: "Hafal pasangan tukar koordinat", en: "Memorize the coordinate-swap pairs", ja: "座標の入れ替えパターンを覚える" }, language),
+        body: pickLang({ id: "Sumbu-x → negasikan y. Sumbu-y → negasikan x. Garis y=x → tukar x dan y. Garis y=−x → tukar DAN negasikan keduanya.", en: "X-axis → negate y. Y-axis → negate x. Line y=x → swap x and y. Line y=−x → swap AND negate both.", ja: "x軸 → yの符号を反転。y軸 → xの符号を反転。直線y=x → xとyを入れ替える。直線y=−x → 入れ替えて両方の符号を反転する。" }, language),
       },
       {
         num: "2",
         color: "bg-green-500/10 border-green-500/30 text-green-300",
-        title: { id: "Refleksi terhadap garis y = k atau x = h", en: "Reflection across the line y = k or x = h", ja: "直線y = kまたはx = hに関する対称移動" }[language],
-        body: { id: "Gunakan rumus umum: y=k → A'(x, 2k−y); x=h → A'(2h−x, y). Substitusikan nilai k atau h langsung.", en: "Use the general formula: y=k → A'(x, 2k−y); x=h → A'(2h−x, y). Substitute the value of k or h directly.", ja: "一般公式を使う：y=k → A'(x, 2k−y)；x=h → A'(2h−x, y)。kまたはhの値を直接代入する。" }[language],
+        title: pickLang({ id: "Refleksi terhadap garis y = k atau x = h", en: "Reflection across the line y = k or x = h", ja: "直線y = kまたはx = hに関する対称移動" }, language),
+        body: pickLang({ id: "Gunakan rumus umum: y=k → A'(x, 2k−y); x=h → A'(2h−x, y). Substitusikan nilai k atau h langsung.", en: "Use the general formula: y=k → A'(x, 2k−y); x=h → A'(2h−x, y). Substitute the value of k or h directly.", ja: "一般公式を使う：y=k → A'(x, 2k−y)；x=h → A'(2h−x, y)。kまたはhの値を直接代入する。" }, language),
       },
       {
         num: "3",
         color: "bg-purple-500/10 border-purple-500/30 text-purple-300",
-        title: { id: "Soal terbalik: cari titik asal", en: "Reverse problem: finding the original point", ja: "逆問題：元の点を求める" }[language],
-        body: { id: "Refleksi bersifat simetri — jika A' adalah bayangan A, maka A juga merupakan bayangan dari A'! Gunakan rumus yang sama untuk mencari balik.", en: "Reflection is symmetric — if A' is the image of A, then A is also the image of A'! Use the same formula to work backward.", ja: "対称移動は対称的です — A'がAの像であれば、AもA'の像です！同じ公式を使って逆算できます。" }[language],
+        title: pickLang({ id: "Soal terbalik: cari titik asal", en: "Reverse problem: finding the original point", ja: "逆問題：元の点を求める" }, language),
+        body: pickLang({ id: "Refleksi bersifat simetri — jika A' adalah bayangan A, maka A juga merupakan bayangan dari A'! Gunakan rumus yang sama untuk mencari balik.", en: "Reflection is symmetric — if A' is the image of A, then A is also the image of A'! Use the same formula to work backward.", ja: "対称移動は対称的です — A'がAの像であれば、AもA'の像です！同じ公式を使って逆算できます。" }, language),
       },
       {
         num: "4",
         color: "bg-rose-500/10 border-rose-500/30 text-rose-300",
-        title: { id: "Refleksi garis ax + by + c = 0", en: "Reflection of the line ax + by + c = 0", ja: "直線 ax + by + c = 0 の対称移動" }[language],
-        body: { id: "Substitusikan invers koordinat refleksi ke persamaan garis bayangan. Contoh: refleksi sumbu-x → ganti y dengan −y di persamaan bayangan.", en: "Substitute the inverse of the reflection coordinates into the image line equation. Example: X-axis reflection → replace y with −y in the image equation.", ja: "対称移動の逆座標を像の直線の方程式に代入する。例：x軸に関する対称移動 → 像の方程式でyを−yに置き換える。" }[language],
+        title: pickLang({ id: "Refleksi garis ax + by + c = 0", en: "Reflection of the line ax + by + c = 0", ja: "直線 ax + by + c = 0 の対称移動" }, language),
+        body: pickLang({ id: "Substitusikan invers koordinat refleksi ke persamaan garis bayangan. Contoh: refleksi sumbu-x → ganti y dengan −y di persamaan bayangan.", en: "Substitute the inverse of the reflection coordinates into the image line equation. Example: X-axis reflection → replace y with −y in the image equation.", ja: "対称移動の逆座標を像の直線の方程式に代入する。例：x軸に関する対称移動 → 像の方程式でyを−yに置き換える。" }, language),
       },
     ],
-    hKesimpulanTitle: { id: "Kesimpulan", en: "Conclusion", ja: "結論" }[language],
-    hKesimpulanBody: {
+    hKesimpulanTitle: pickLang({ id: "Kesimpulan", en: "Conclusion", ja: "結論" }, language),
+    hKesimpulanBody: pickLang({
       id: <><strong className="text-green-300">Refleksi</strong> adalah transformasi yang mencerminkan titik terhadap suatu garis (cermin). Hasilnya seperti bayangan di cermin — bentuk dan ukuran sama persis, tetapi <strong className="text-yellow-300">orientasi berbalik</strong>. Kunci sukses refleksi: hafal rumus masing-masing sumbu cermin, dan ingat bahwa refleksi bersifat <strong className="text-cyan-300">simetri sempurna</strong> — jarak titik ke cermin sama sebelum dan sesudah transformasi!</>,
       en: <><strong className="text-green-300">Reflection</strong> is a transformation that mirrors a point across a line (the mirror). The result is like an image in a mirror — the shape and size stay exactly the same, but the <strong className="text-yellow-300">orientation reverses</strong>. The key to mastering reflection: memorize the formula for each mirror line, and remember that reflection is <strong className="text-cyan-300">perfectly symmetric</strong> — the distance from the point to the mirror is the same before and after the transformation!</>,
       ja: <><strong className="text-green-300">対称移動</strong>とは、点を直線（鏡）に関して映す変換です。その結果は鏡に映る像のようで、形と大きさはまったく同じですが、<strong className="text-yellow-300">向きは反転</strong>します。対称移動を習得するコツは、それぞれの鏡の直線に対応する公式を覚え、対称移動が<strong className="text-cyan-300">完全な対称性</strong>を持つこと — 変換の前後で点から鏡までの距離が等しいこと — を覚えておくことです！</>,
-    }[language],
+    }, language),
     hTags: [
-      { id: "Isometri ✅", en: "Isometry ✅", ja: "合同変換 ✅" }[language],
-      { id: "Orientasi berbalik", en: "Orientation reversed", ja: "向きが反転" }[language],
-      { id: "6 jenis cermin", en: "6 types of mirrors", ja: "6種類の鏡" }[language],
-      { id: "Simetri sempurna", en: "Perfect symmetry", ja: "完全な対称性" }[language],
+      pickLang({ id: "Isometri ✅", en: "Isometry ✅", ja: "合同変換 ✅" }, language),
+      pickLang({ id: "Orientasi berbalik", en: "Orientation reversed", ja: "向きが反転" }, language),
+      pickLang({ id: "6 jenis cermin", en: "6 types of mirrors", ja: "6種類の鏡" }, language),
+      pickLang({ id: "Simetri sempurna", en: "Perfect symmetry", ja: "完全な対称性" }, language),
     ],
   };
 

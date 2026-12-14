@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Volume2, VolumeX, Pause, Play, RotateCcw, Heart } from "lucide-react";
@@ -20,7 +21,7 @@ const NumatikRunnerPage = () => {
   const gameRef = useRef<RunnerGame | null>(null);
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const t = runnerTranslations[language];
+  const t = pickLang(runnerTranslations, language);
   const [screen, setScreen] = useState<GameScreen>("menu");
   const [countdown, setCountdown] = useState(3);
   const [hud, setHud] = useState<RunnerHud>({ score: 0, distance: 0, lives: 3, combo: 1, correct: 0, wrong: 0 });

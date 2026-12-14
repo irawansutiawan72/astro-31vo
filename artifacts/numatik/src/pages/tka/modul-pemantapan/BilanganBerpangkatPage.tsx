@@ -243,7 +243,8 @@ const latihanDasar: LatihanSoal[] = [
   },
 ];
 
-const DiagramSoal12 = () => (
+function DiagramSoal12() {
+  return (
   <svg viewBox="0 0 640 250" className="my-3 w-full rounded-xl border border-border bg-background p-3" role="img" aria-label="Diagram bentuk aljabar berpangkat untuk soal nomor 12">
     <rect x="18" y="20" width="604" height="210" rx="18" fill="currentColor" fillOpacity="0.04" stroke="currentColor" strokeOpacity="0.18" />
     <text x="320" y="55" textAnchor="middle" fontSize="18" fontWeight="700" fill="currentColor">Sederhanakan bentuk berpangkat</text>
@@ -252,6 +253,7 @@ const DiagramSoal12 = () => (
     <text x="320" y="210" textAnchor="middle" fontSize="16" fill="#38bdf8">koefisien dan pangkat disederhanakan</text>
   </svg>
 );
+}
 
 const BilanganBerpangkatPage = () => (
   <TKAPemantapanLayout
