@@ -89,6 +89,42 @@ const uiTrans = {
     nextBtn: "次へ",
     backToMenu: "← メニューに戻る",
   },
+  "ms-MY": {
+    pageTitle: "PANDUAN PENGGUNAAN",
+    slideCounterFmt: (n: number, total: number) =>
+      `Slaid ${n} daripada ${total} — gunakan butang atau kekunci ← →`,
+    menuCounterFmt: (n: number, total: number) => `Menu ${n}/${total}`,
+    aboutSection: "Tentang Menu Ini",
+    howToUseSection: "Cara Penggunaan",
+    subMenuSection: "Submenu / Ciri",
+    prevBtn: "Sebelumnya",
+    nextBtn: "Seterusnya",
+    backToMenu: "← Kembali ke Menu",
+  },
+  "zh-CN": {
+    pageTitle: "使用指南",
+    slideCounterFmt: (n: number, total: number) =>
+      `第 ${n} 页，共 ${total} 页 — 使用按钮或 ← → 键`,
+    menuCounterFmt: (n: number, total: number) => `菜单 ${n}/${total}`,
+    aboutSection: "关于此菜单",
+    howToUseSection: "使用方法",
+    subMenuSection: "子菜单 / 功能",
+    prevBtn: "上一页",
+    nextBtn: "下一页",
+    backToMenu: "← 返回菜单",
+  },
+  ru: {
+    pageTitle: "РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ",
+    slideCounterFmt: (n: number, total: number) =>
+      `Слайд ${n} из ${total} — кнопки или клавиши ← →`,
+    menuCounterFmt: (n: number, total: number) => `Меню ${n}/${total}`,
+    aboutSection: "Об этом разделе",
+    howToUseSection: "Как пользоваться",
+    subMenuSection: "Подразделы и функции",
+    prevBtn: "Назад",
+    nextBtn: "Далее",
+    backToMenu: "← Вернуться в меню",
+  },
 } as const;
 
 /* ─────────────────────────────────────────────────────────────
@@ -114,11 +150,17 @@ const MockupFrame = ({ children, title, accentColor = "text-cyan-400" }: { child
 /* ── SLIDE 1 MOCKUP: Menu Utama ── */
 const MenuMockup = () => {
   const { language } = useLanguage();
-  const frameTitle = pickLang({ id: "MENU UTAMA", en: "MAIN MENU", ja: "メインメニュー" }, language);
+  const frameTitle = pickLang({ id: "MENU UTAMA", en: "MAIN MENU", ja: "メインメニュー",
+  "ms-MY": "MENU UTAMA",
+  "zh-CN": "主菜单",
+  ru: "ГЛАВНОЕ МЕНЮ" }, language);
   const items = pickLang({
     id: ["PETUNJUK PENGGUNAAN", "MATERI", "LATIHAN", "GAME", "KALKULATOR", "OLIMPIADE", "RUMUS", "KONVERSI", "VIDEO", "PERINGKAT", "BANK SOAL", "AI CHAT"],
     en: ["USER GUIDE", "SUBJECTS", "PRACTICE", "GAME", "CALCULATOR", "OLYMPIAD", "FORMULAS", "CONVERTER", "VIDEO", "RANKING", "PROBLEM BANK", "AI CHAT"],
     ja: ["使い方ガイド", "教材", "練習", "ゲーム", "計算機", "数学五輪", "数式", "変換", "動画", "ランキング", "問題集", "AI チャット"],
+  "ms-MY": ["PANDUAN PENGGUNAAN", "MATA PELAJARAN", "LATIHAN", "GAME", "KALKULATOR", "OLIMPIAD", "FORMULA", "PENUKAR", "VIDEO", "KEDUDUKAN", "BANK SOALAN", "SEMBANG AI"],
+  "zh-CN": ["使用指南", "教材", "练习", "GAME", "计算器", "奥林匹克", "公式", "换算", "视频", "排行榜", "题库", "AI 对话"],
+  ru: ["РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ", "ПРЕДМЕТЫ", "ПРАКТИКА", "GAME", "КАЛЬКУЛЯТОР", "ОЛИМПИАДА", "ФОРМУЛЫ", "КОНВЕРТЕР", "ВИДЕО", "РЕЙТИНГ", "БАНК ЗАДАНИЙ", "ЧАТ С ИИ"],
   }, language);
   return (
     <MockupFrame title={frameTitle}>
@@ -141,6 +183,9 @@ const MateriMockup = () => {
     id: { frameTitle: "BUKU ANIMASI MATEMATIKA", title: "BUKU ANIMASI MATEMATIKA", grades: ["KELAS 7", "KELAS 8", "KELAS 9"], action: "BELAJAR" },
     en: { frameTitle: "ANIMATED MATH BOOK",       title: "ANIMATED MATH BOOK",       grades: ["GRADE 7", "GRADE 8", "GRADE 9"], action: "LEARN" },
     ja: { frameTitle: "アニメーション数学",         title: "アニメーション数学",         grades: ["中学1年",  "中学2年",  "中学3年"],  action: "学習" },
+  "ms-MY": { frameTitle: "BUKU MATEMATIK ANIMASI",       title: "BUKU MATEMATIK ANIMASI",       grades: ["TINGKATAN 7", "TINGKATAN 8", "TINGKATAN 9"], action: "BELAJAR" },
+  "zh-CN": { frameTitle: "动画数学书",       title: "动画数学书",       grades: ["七年级", "八年级", "九年级"], action: "学习" },
+  ru: { frameTitle: "АНИМИРОВАННЫЙ УЧЕБНИК",       title: "АНИМИРОВАННЫЙ УЧЕБНИК",       grades: ["7 КЛАСС", "8 КЛАСС", "9 КЛАСС"], action: "УЧИТЬ" },
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-cyan-400">
@@ -168,6 +213,9 @@ const LatihanMockup = () => {
     id: { frameTitle: "TUGAS-LATIHAN MANDIRI", sectionTitle: "TUGAS-LATIHAN MANDIRI", grades: ["KELAS 7", "KELAS 8", "KELAS 9"], action: "BUKA" },
     en: { frameTitle: "PRACTICE TASKS",          sectionTitle: "PRACTICE TASKS",          grades: ["GRADE 7", "GRADE 8", "GRADE 9"], action: "OPEN" },
     ja: { frameTitle: "練習課題",                  sectionTitle: "練習課題",                  grades: ["中学1年",  "中学2年",  "中学3年"],  action: "開く" },
+  "ms-MY": { frameTitle: "TUGASAN LATIHAN",          sectionTitle: "TUGASAN LATIHAN",          grades: ["TINGKATAN 7", "TINGKATAN 8", "TINGKATAN 9"], action: "BUKA" },
+  "zh-CN": { frameTitle: "练习任务",          sectionTitle: "练习任务",          grades: ["七年级", "八年级", "九年级"], action: "打开" },
+  ru: { frameTitle: "ЗАДАНИЯ",          sectionTitle: "ЗАДАНИЯ",          grades: ["7 КЛАСС", "8 КЛАСС", "9 КЛАСС"], action: "ОТКРЫТЬ" },
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-yellow-400">
@@ -194,6 +242,9 @@ const GameMockup = () => {
     id: { grades: ["KELAS 7", "KELAS 8", "KELAS 9"], action: "MAIN" },
     en: { grades: ["GRADE 7", "GRADE 8", "GRADE 9"], action: "PLAY" },
     ja: { grades: ["中学1年",  "中学2年",  "中学3年"],  action: "プレイ" },
+  "ms-MY": { grades: ["TINGKATAN 7", "TINGKATAN 8", "TINGKATAN 9"], action: "MAIN" },
+  "zh-CN": { grades: ["七年级", "八年级", "九年级"], action: "开始玩" },
+  ru: { grades: ["7 КЛАСС", "8 КЛАСС", "9 КЛАСС"], action: "ИГРАТЬ" },
   }, language);
   return (
     <MockupFrame title="NUMATIK GAMEZ" accentColor="text-orange-400">
@@ -216,7 +267,10 @@ const GameMockup = () => {
 /* ── SLIDE 8 MOCKUP: Kalkulator Scientific ── */
 const KalkulatorMockup = () => {
   const { language } = useLanguage();
-  const frameTitle = pickLang({ id: "KALKULATOR SCIENTIFIC", en: "SCIENTIFIC CALCULATOR", ja: "関数電卓" }, language);
+  const frameTitle = pickLang({ id: "KALKULATOR SCIENTIFIC", en: "SCIENTIFIC CALCULATOR", ja: "関数電卓",
+  "ms-MY": "KALKULATOR SAINTIFIK",
+  "zh-CN": "科学计算器",
+  ru: "ИНЖЕНЕРНЫЙ КАЛЬКУЛЯТОР" }, language);
   return (
   <MockupFrame title={frameTitle} accentColor="text-purple-400">
     <div className="p-2">
@@ -245,11 +299,17 @@ const OlimpiadeMockup = () => {
     id: { frameTitle: "OLIMPIADE MATEMATIKA",  sectionTitle: "OLIMPIADE MATEMATIKA",  action: "BUKA" },
     en: { frameTitle: "MATH OLYMPIAD",          sectionTitle: "MATH OLYMPIAD",          action: "OPEN" },
     ja: { frameTitle: "数学オリンピック",         sectionTitle: "数学オリンピック",         action: "開く" },
+  "ms-MY": { frameTitle: "OLIMPIAD MATEMATIK",          sectionTitle: "OLIMPIAD MATEMATIK",          action: "BUKA" },
+  "zh-CN": { frameTitle: "数学奥林匹克",          sectionTitle: "数学奥林匹克",          action: "打开" },
+  ru: { frameTitle: "МАТЕМАТИЧЕСКАЯ ОЛИМПИАДА",          sectionTitle: "МАТЕМАТИЧЕСКАЯ ОЛИМПИАДА",          action: "ОТКРЫТЬ" },
   }, language);
   const topics = pickLang({
     id: ["Bilangan Bulat","Bilangan Rasional","Bilangan Berpangkat","KPK dan FPB","Himpunan"],
     en: ["Integers","Rational Numbers","Exponents","LCM & GCF","Sets"],
     ja: ["整数","有理数","累乗","最小公倍数・最大公約数","集合"],
+  "ms-MY": ["Integer","Nombor Nisbah","Indeks","GSTK & FSTB","Set"],
+  "zh-CN": ["整数","有理数","指数","最小公倍数与最大公因数","集合"],
+  ru: ["Целые числа","Рациональные числа","Степени","НОК и НОД","Множества"],
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-yellow-400">
@@ -276,11 +336,17 @@ const RumusMockup = () => {
     id: { frameTitle: "KUMPULAN RUMUS",    sectionTitle: "KUMPULAN RUMUS" },
     en: { frameTitle: "FORMULA COLLECTION", sectionTitle: "FORMULA COLLECTION" },
     ja: { frameTitle: "数式集",              sectionTitle: "数式集" },
+  "ms-MY": { frameTitle: "KOLEKSI FORMULA", sectionTitle: "KOLEKSI FORMULA" },
+  "zh-CN": { frameTitle: "公式大全", sectionTitle: "公式大全" },
+  ru: { frameTitle: "СБОРНИК ФОРМУЛ", sectionTitle: "СБОРНИК ФОРМУЛ" },
   }, language);
   const categories = pickLang({
     id: ["Aljabar","Geometri","Statistika","Trigonometri"],
     en: ["Algebra","Geometry","Statistics","Trigonometry"],
     ja: ["代数","図形","統計","三角法"],
+  "ms-MY": ["Algebra","Geometri","Statistik","Trigonometri"],
+  "zh-CN": ["代数","几何","统计","三角学"],
+  ru: ["Алгебра","Геометрия","Статистика","Тригонометрия"],
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-green-400">
@@ -304,6 +370,9 @@ const KonversiMockup = () => {
     id: { frameTitle: "KONVERSI SATUAN", sectionTitle: "KONVERSI SATUAN", units: ["Panjang","Berat","Suhu","Waktu","Luas","Volume"] },
     en: { frameTitle: "UNIT CONVERTER",  sectionTitle: "UNIT CONVERTER",  units: ["Length","Weight","Temperature","Time","Area","Volume"] },
     ja: { frameTitle: "単位変換",          sectionTitle: "単位変換",          units: ["長さ","重さ","温度","時間","面積","体積"] },
+  "ms-MY": { frameTitle: "PENUKARAN UNIT",  sectionTitle: "PENUKARAN UNIT",  units: ["Panjang","Berat","Suhu","Masa","Luas","Isi Padu"] },
+  "zh-CN": { frameTitle: "单位换算",  sectionTitle: "单位换算",  units: ["长度","重量","温度","时间","面积","体积"] },
+  ru: { frameTitle: "ПЕРЕВОД ЕДИНИЦ",  sectionTitle: "ПЕРЕВОД ЕДИНИЦ",  units: ["Длина","Масса","Температура","Время","Площадь","Объём"] },
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-blue-400">
@@ -333,6 +402,9 @@ const VideoMockup = () => {
     id: { frameTitle: "VIDEO PEMBELAJARAN", sectionTitle: "VIDEO PEMBELAJARAN", grades: ["Kelas 7","Kelas 8","Kelas 9"], subtitle: "Video Materi" },
     en: { frameTitle: "LEARNING VIDEOS",    sectionTitle: "LEARNING VIDEOS",    grades: ["Grade 7","Grade 8","Grade 9"], subtitle: "Learning Materials" },
     ja: { frameTitle: "学習動画",             sectionTitle: "学習動画",             grades: ["中学1年", "中学2年", "中学3年"], subtitle: "学習教材" },
+  "ms-MY": { frameTitle: "VIDEO PEMBELAJARAN",    sectionTitle: "VIDEO PEMBELAJARAN",    grades: ["Kelas 7","Kelas 8","Kelas 9"], subtitle: "Bahan Pembelajaran" },
+  "zh-CN": { frameTitle: "学习视频",    sectionTitle: "学习视频",    grades: ["七年级","八年级","九年级"], subtitle: "学习教材" },
+  ru: { frameTitle: "ОБУЧАЮЩИЕ ВИДЕО",    sectionTitle: "ОБУЧАЮЩИЕ ВИДЕО",    grades: ["7 класс","8 класс","9 класс"], subtitle: "Учебные материалы" },
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-pink-400">
@@ -372,6 +444,9 @@ const BankSoalMockup = () => {
     id: { frameTitle: "BANK SOAL",     topics: ["Bilangan Bulat","Aljabar","Geometri","Perbandingan","Statistika","Himpunan","Persamaan","Fungsi"] },
     en: { frameTitle: "QUESTION BANK", topics: ["Integers","Algebra","Geometry","Ratios","Statistics","Sets","Equations","Functions"] },
     ja: { frameTitle: "問題バンク",      topics: ["整数","代数","図形","比","統計","集合","方程式","関数"] },
+  "ms-MY": { frameTitle: "BANK SOALAN", topics: ["Integer","Algebra","Geometri","Nisbah","Statistik","Set","Persamaan","Fungsi"] },
+  "zh-CN": { frameTitle: "题库", topics: ["整数","代数","几何","比例","统计","集合","方程","函数"] },
+  ru: { frameTitle: "БАНК ЗАДАНИЙ", topics: ["Целые числа","Алгебра","Геометрия","Отношения","Статистика","Множества","Уравнения","Функции"] },
   }, language);
   return (
     <MockupFrame title={m.frameTitle} accentColor="text-cyan-400">
@@ -410,6 +485,24 @@ const ChatMockup = () => {
       userQ: "円の面積はどうやって計算しますか？",
       aiReply: "A = π × r²（rは円の半径）...",
       placeholder: "質問を入力...",
+    },
+  "ms-MY": {
+      greeting: "Helo! 🚀 Apa yang boleh saya bantu?",
+      userQ: "Bagaimanakah cara mengira luas bulatan?",
+      aiReply: "A = π × r² dengan r ialah jejari bulatan...",
+      placeholder: "Taip soalan anda...",
+    },
+  "zh-CN": {
+      greeting: "你好！🚀 需要我帮什么忙？",
+      userQ: "圆的面积怎么计算？",
+      aiReply: "A = π × r²，其中 r 是圆的半径……",
+      placeholder: "输入你的问题……",
+    },
+  ru: {
+      greeting: "Привет! 🚀 Чем могу помочь?",
+      userQ: "Как вычислить площадь круга?",
+      aiReply: "A = π × r², где r — радиус круга...",
+      placeholder: "Введите вопрос...",
     },
   }, language);
   return (
@@ -475,9 +568,34 @@ const TKAMockup = () => {
       optB: "B. x = 2 と x = 3",
       answered: "12/20 回答済み",
     },
+  "ms-MY": {
+      sectionTitle: "UJIAN KEUPAYAAN AKADEMIK",
+      questionNo: "Soalan No. 1 daripada 20",
+      question: "Jika x² + 5x + 6 = 0, maka nilai x ialah...",
+      optA: "A. x = -2 dan x = -3",
+      optB: "B. x = 2 dan x = 3",
+      answered: "12/20 dijawab",
+    },
+  "zh-CN": {
+      sectionTitle: "学业能力测试",
+      questionNo: "第 1 题，共 20 题",
+      question: "如果 x² + 5x + 6 = 0，那么 x 的值是……",
+      optA: "A. x = -2 和 x = -3",
+      optB: "B. x = 2 和 x = 3",
+      answered: "已答 12/20",
+    },
+  ru: {
+      sectionTitle: "ТЕСТ АКАДЕМИЧЕСКИХ СПОСОБНОСТЕЙ",
+      questionNo: "Вопрос № 1 из 20",
+      question: "Если x² + 5x + 6 = 0, то значения x равны...",
+      optA: "A. x = -2 и x = -3",
+      optB: "B. x = 2 и x = 3",
+      answered: "Отвечено 12/20",
+    },
   }, language);
+  const frameLabel = pickLang({ id: "TES KEMAMPUAN AKADEMIK", en: "ACADEMIC ABILITY TEST", ja: "学力テスト", "ms-MY": "UJIAN KEUPAYAAN AKADEMIK", "zh-CN": "学业能力测试", ru: "ТЕСТ СПОСОБНОСТЕЙ" }, language);
   return (
-    <MockupFrame title="TES KEMAMPUAN AKADEMIK" accentColor="text-indigo-400">
+    <MockupFrame title={frameLabel} accentColor="text-indigo-400">
       <div className="p-3 space-y-2">
         <p className="text-[8px] text-indigo-300 font-bold text-center">{m.sectionTitle}</p>
         <div className="bg-white/5 rounded px-2 py-2 border border-indigo-400/20">
@@ -529,9 +647,34 @@ const PengaturanMockup = () => {
         ["効果音", "ON / OFF"],
       ] as [string, string][],
     },
+  "ms-MY": {
+      sectionTitle: "⚙️ TETAPAN",
+      items: [
+        ["Mod Paparan", "🌙 Gelap / ☀️ Cerah"],
+        ["Muzik Latar", "ON / OFF"],
+        ["Kesan Bunyi", "ON / OFF"],
+      ] as [string, string][],
+    },
+  "zh-CN": {
+      sectionTitle: "⚙️ 设置",
+      items: [
+        ["显示模式", "🌙 深色 / ☀️ 浅色"],
+        ["背景音乐", "ON / OFF"],
+        ["音效", "ON / OFF"],
+      ] as [string, string][],
+    },
+  ru: {
+      sectionTitle: "⚙️ НАСТРОЙКИ",
+      items: [
+        ["Режим экрана", "🌙 Тёмный / ☀️ Светлый"],
+        ["Фоновая музыка", "ON / OFF"],
+        ["Звуковые эффекты", "ON / OFF"],
+      ] as [string, string][],
+    },
   }, language);
+  const frameLabel = pickLang({ id: "PENGATURAN", en: "SETTINGS", ja: "設定", "ms-MY": "TETAPAN", "zh-CN": "设置", ru: "НАСТРОЙКИ" }, language);
   return (
-    <MockupFrame title="PENGATURAN" accentColor="text-gray-400">
+    <MockupFrame title={frameLabel} accentColor="text-gray-400">
       <div className="p-3 space-y-2">
         <p className="text-[9px] text-gray-300 font-bold text-center">{m.sectionTitle}</p>
         <div className="space-y-1.5">
@@ -596,6 +739,51 @@ const RuangGuruMockup = () => {
         { icon: "🎮", label: "ゲーム" },
       ],
     },
+  "ms-MY": {
+      frameTitle: "BILIK GURU",
+      sectionTitle: "👨‍🏫 BILIK GURU",
+      items: [
+        { icon: "🎯", label: "CP" },
+        { icon: "📋", label: "ATP" },
+        { icon: "📖", label: "RPP" },
+        { icon: "🤝", label: "PERSETUJUAN" },
+        { icon: "💌", label: "MAKLUM BALAS" },
+        { icon: "✅", label: "RUBRIK" },
+        { icon: "📓", label: "JURNAL" },
+        { icon: "📅", label: "AGENDA" },
+        { icon: "🎮", label: "GAME" },
+      ],
+    },
+  "zh-CN": {
+      frameTitle: "教师空间",
+      sectionTitle: "👨‍🏫 教师空间",
+      items: [
+        { icon: "🎯", label: "CP" },
+        { icon: "📋", label: "ATP" },
+        { icon: "📖", label: "RPP" },
+        { icon: "🤝", label: "班级公约" },
+        { icon: "💌", label: "反馈" },
+        { icon: "✅", label: "评分标准" },
+        { icon: "📓", label: "日志" },
+        { icon: "📅", label: "日程" },
+        { icon: "🎮", label: "GAME" },
+      ],
+    },
+  ru: {
+      frameTitle: "КОМНАТА УЧИТЕЛЯ",
+      sectionTitle: "👨‍🏫 КОМНАТА УЧИТЕЛЯ",
+      items: [
+        { icon: "🎯", label: "CP" },
+        { icon: "📋", label: "ATP" },
+        { icon: "📖", label: "RPP" },
+        { icon: "🤝", label: "ПРАВИЛА" },
+        { icon: "💌", label: "ОТЗЫВЫ" },
+        { icon: "✅", label: "КРИТЕРИИ" },
+        { icon: "📓", label: "ЖУРНАЛ" },
+        { icon: "📅", label: "ПЛАН" },
+        { icon: "🎮", label: "GAME" },
+      ],
+    },
   }, language);
   return (
     <MockupFrame title={rg.frameTitle} accentColor="text-cyan-400">
@@ -621,6 +809,9 @@ const LKPDMockup = () => {
     id: { sectionTitle: "📋 LEMBAR KERJA PESERTA DIDIK", grades: ["KELAS 7", "KELAS 8", "KELAS 9"], subtitle: "LKPD matematika SMP",        action: "BUKA" },
     en: { sectionTitle: "📋 STUDENT WORKSHEETS",          grades: ["GRADE 7", "GRADE 8", "GRADE 9"], subtitle: "Junior high math worksheet",   action: "OPEN" },
     ja: { sectionTitle: "📋 学習ワークシート",              grades: ["中学1年",  "中学2年",  "中学3年"],  subtitle: "中学数学ワークシート",           action: "開く" },
+  "ms-MY": { sectionTitle: "📋 LEMBARAN KERJA MURID",          grades: ["TINGKATAN 7", "TINGKATAN 8", "TINGKATAN 9"], subtitle: "Lembaran kerja matematik menengah rendah",   action: "BUKA" },
+  "zh-CN": { sectionTitle: "📋 学生工作单",          grades: ["七年级", "八年级", "九年级"], subtitle: "初中数学工作单",   action: "打开" },
+  ru: { sectionTitle: "📋 РАБОЧИЕ ЛИСТЫ УЧЕНИКА",          grades: ["7 КЛАСС", "8 КЛАСС", "9 КЛАСС"], subtitle: "Рабочий лист по математике",   action: "ОТКРЫТЬ" },
   }, language);
   return (
     <MockupFrame title="LKPD" accentColor="text-cyan-400">
@@ -673,6 +864,36 @@ const NavPetunjukMockup = () => {
         { icon: "←",  label: "戻る",   desc: "前のページ" },
         { icon: "→",  label: "次へ",   desc: "次のページ" },
         { icon: "✕",  label: "終了",   desc: "アプリを閉じる" },
+      ],
+    },
+  "ms-MY": {
+      frameTitle: "NAVIGASI APLIKASI",
+      sectionTitle: "Butang Navigasi",
+      items: [
+        { icon: "🏠", label: "Utama", desc: "Kembali ke halaman utama" },
+        { icon: "←",  label: "Kembali", desc: "Halaman sebelumnya" },
+        { icon: "→",  label: "Seterusnya", desc: "Halaman seterusnya" },
+        { icon: "✕",  label: "Keluar", desc: "Tutup aplikasi" },
+      ],
+    },
+  "zh-CN": {
+      frameTitle: "应用导航",
+      sectionTitle: "导航按钮",
+      items: [
+        { icon: "🏠", label: "主页", desc: "返回主页" },
+        { icon: "←",  label: "返回", desc: "上一页" },
+        { icon: "→",  label: "下一页", desc: "下一页" },
+        { icon: "✕",  label: "退出", desc: "关闭应用" },
+      ],
+    },
+  ru: {
+      frameTitle: "НАВИГАЦИЯ ПО ПРИЛОЖЕНИЮ",
+      sectionTitle: "Кнопки навигации",
+      items: [
+        { icon: "🏠", label: "Главная", desc: "Вернуться на главную" },
+        { icon: "←",  label: "Назад", desc: "Предыдущая страница" },
+        { icon: "→",  label: "Далее", desc: "Следующая страница" },
+        { icon: "✕",  label: "Выход", desc: "Закрыть приложение" },
       ],
     },
   }, language);
@@ -730,6 +951,36 @@ function getSlides(language: Language): Slide[] {
         "楽しく数学を学ぼう！",
       ],
     },
+  "ms-MY": {
+      title: "Selamat Datang ke NUMATIK",
+      desc: "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) ialah aplikasi pembelajaran matematik interaktif untuk murid menengah rendah kelas 7, 8 dan 9. Direka dengan tema galaksi dan salji yang menyeronokkan dan moden.",
+      steps: [
+        "Buka aplikasi dan klik butang 'MULA' di halaman utama",
+        "Pilih menu yang anda mahu gunakan daripada Menu Utama",
+        "Gunakan butang navigasi di penjuru skrin untuk bertukar halaman",
+        "Nikmati pembelajaran matematik dengan cara yang menyeronokkan!",
+      ],
+    },
+  "zh-CN": {
+      title: "欢迎使用 NUMATIK",
+      desc: "NUMATIK（Numerasi Aktif dengan Teknologi Informasi dan Komunikasi）是面向初中七、八、九年级学生的互动数学学习应用，采用有趣而现代的银河与雪景主题。",
+      steps: [
+        "打开应用，点击首页上的“开始”按钮",
+        "在主菜单中选择要使用的菜单",
+        "使用屏幕角落的导航按钮切换页面",
+        "以有趣的方式享受数学学习！",
+      ],
+    },
+  ru: {
+      title: "Добро пожаловать в NUMATIK",
+      desc: "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) — интерактивное приложение по математике для учеников 7, 8 и 9 классов с яркой современной темой галактики и снега.",
+      steps: [
+        "Откройте приложение и нажмите кнопку «НАЧАТЬ» на главной странице",
+        "Выберите нужный раздел в главном меню",
+        "Переходите между страницами с помощью кнопок в углах экрана",
+        "Изучайте математику с удовольствием!",
+      ],
+    },
   }, language);
 
   /* ── Slide 2: Navigation ── */
@@ -762,6 +1013,36 @@ function getSlides(language: Language): Slide[] {
         "← 左ボタン — 前のページに戻る",
         "→ 右ボタン — 次のページに進む",
         "✕ 閉じるボタン — アプリを終了する",
+      ],
+    },
+  "ms-MY": {
+      title: "Navigasi Aplikasi",
+      desc: "Terdapat 4 butang navigasi utama yang sentiasa tersedia di setiap halaman untuk memudahkan anda berpindah antara halaman.",
+      steps: [
+        "🏠 Butang Utama — kembali ke halaman utama pada bila-bila masa",
+        "← Butang Kiri — kembali ke halaman sebelumnya",
+        "→ Butang Kanan — teruskan ke halaman seterusnya",
+        "✕ Butang Tutup — keluar daripada aplikasi",
+      ],
+    },
+  "zh-CN": {
+      title: "应用导航",
+      desc: "每个页面都有 4 个主要导航按钮，方便你在页面之间切换。",
+      steps: [
+        "🏠 主页按钮 — 随时返回主页",
+        "← 左按钮 — 返回上一页",
+        "→ 右按钮 — 前往下一页",
+        "✕ 关闭按钮 — 退出应用",
+      ],
+    },
+  ru: {
+      title: "Навигация по приложению",
+      desc: "На каждой странице есть 4 основные кнопки навигации, чтобы удобно переходить между страницами.",
+      steps: [
+        "🏠 Кнопка «Домой» — вернуться на главную в любой момент",
+        "← Левая кнопка — вернуться на предыдущую страницу",
+        "→ Правая кнопка — перейти на следующую страницу",
+        "✕ Кнопка закрытия — выйти из приложения",
       ],
     },
   }, language);
@@ -834,6 +1115,72 @@ function getSlides(language: Language): Slide[] {
         "NUMATIK GAME — 数学ゲームコレクション",
       ],
     },
+  "ms-MY": {
+      title: "Bilik Guru",
+      desc: "Ruang khas untuk pendidik yang menyediakan pelbagai alat bagi mengoptimumkan pengajaran dan pembelajaran — daripada Hasil Pembelajaran, ATP, Rancangan Pengajaran dan Persetujuan Kelas hingga Jurnal dan Agenda Guru.",
+      steps: [
+        "Pilih 'BILIK GURU' daripada Menu Utama",
+        "Pilih alat yang ingin diakses (CP, ATP, RPP dan lain-lain)",
+        "Pelajari atau gunakan dokumen sebagai panduan mengajar",
+        "Catat agenda harian dan jurnal kelas pada menu yang disediakan",
+        "Gunakan rubrik penilaian untuk menilai murid",
+      ],
+      submenus: [
+        "HASIL PEMBELAJARAN — CP Matematik Fasa D",
+        "ATP — Aliran Matlamat Pembelajaran",
+        "RPP — Rancangan Pengajaran Harian",
+        "PERSETUJUAN KELAS — nilai dan norma bersama",
+        "MAKLUM BALAS — input pengguna aplikasi",
+        "RUBRIK DIMENSI GRADUAN — 7 dimensi profil graduan",
+        "JURNAL GURU — kejadian murid dan tindakan susulan",
+        "AGENDA GURU — agenda harian dan kehadiran",
+        "NUMATIK GAME — koleksi lengkap permainan matematik",
+      ],
+    },
+  "zh-CN": {
+      title: "教师空间",
+      desc: "专为教师设计的空间，提供多种优化教与学的工具：从学习成果、ATP、教案、班级公约到教师日志和日程。",
+      steps: [
+        "在主菜单中选择“教师空间”",
+        "选择要使用的工具（CP、ATP、RPP 等）",
+        "学习或使用文档作为教学指南",
+        "在相应菜单中记录每日日程和班级日志",
+        "使用评分标准评价学生",
+      ],
+      submenus: [
+        "学习成果 — D 阶段数学 CP",
+        "ATP — 学习目标流程",
+        "RPP — 教学计划",
+        "班级公约 — 共同的价值观与班级规范",
+        "反馈 — 用户对应用的意见",
+        "毕业生维度评分标准 — 7 个毕业生素养维度",
+        "教师日志 — 学生事件与后续跟进",
+        "教师日程 — 每日安排与出勤",
+        "NUMATIK GAME — 完整的数学游戏合集",
+      ],
+    },
+  ru: {
+      title: "Комната учителя",
+      desc: "Раздел для педагогов с инструментами для преподавания: результаты обучения, ATP, планы уроков, правила класса, а также журнал и план работы учителя.",
+      steps: [
+        "Выберите «КОМНАТА УЧИТЕЛЯ» в главном меню",
+        "Выберите нужный инструмент (CP, ATP, RPP и др.)",
+        "Изучите документ или используйте его как руководство",
+        "Записывайте ежедневные планы и журнал класса в соответствующем разделе",
+        "Используйте критерии оценивания для оценки учеников",
+      ],
+      submenus: [
+        "РЕЗУЛЬТАТЫ ОБУЧЕНИЯ — CP по математике, этап D",
+        "ATP — последовательность учебных целей",
+        "RPP — план урока",
+        "ПРАВИЛА КЛАССА — общие ценности и нормы",
+        "ОТЗЫВЫ — предложения пользователей приложения",
+        "КРИТЕРИИ ПРОФИЛЯ ВЫПУСКНИКА — 7 направлений",
+        "ЖУРНАЛ УЧИТЕЛЯ — события с учениками и дальнейшие действия",
+        "ПЛАН УЧИТЕЛЯ — дела на день и посещаемость",
+        "NUMATIK GAME — полная коллекция математических игр",
+      ],
+    },
   }, language);
 
   /* ── Slide 4 (id:3): Math Materials ── */
@@ -881,6 +1228,51 @@ function getSlides(language: Language): Slide[] {
         "中学1年: 整数, 分数, 代数, 一次方程式と一次不等式, 比と割合, 生活算数, 直線と角度, 三角形と四角形, 集合（発展）",
         "中学2年: 数列, 座標平面, 関係と関数, 二元一次連立方程式, 一次関数, ピタゴラスの定理, 円, 円の接線（発展）, 平面で囲まれた立体",
         "中学3年: 累乗と根, 相似と合同, 図形の変換, 曲面を含む立体, 統計, 確率, 二次方程式（発展）, 二次関数（発展）",
+      ],
+    },
+  "ms-MY": {
+      title: "Bahan Matematik",
+      desc: "Mengandungi bahan pembelajaran matematik yang lengkap untuk kurikulum menengah rendah, daripada kelas 7 hingga 9. Setiap topik disertakan penerangan terperinci, contoh soalan dan ilustrasi.",
+      steps: [
+        "Pilih 'BAHAN MATEMATIK' daripada Menu Utama",
+        "Pilih kelas: Kelas 7, Kelas 8 atau Kelas 9",
+        "Pilih bab atau topik yang ingin dipelajari",
+        "Baca bahan dengan teliti dan pelajari contoh soalan",
+      ],
+      submenus: [
+        "Kelas 7: Integer, Pecahan, Algebra, Persamaan dan Ketaksamaan Linear Satu Pemboleh Ubah, Nisbah dan Kadaran, Aritmetik Sosial, Garis dan Sudut, Segi Tiga dan Segi Empat, Set (Pengayaan)",
+        "Kelas 8: Pola Nombor, Koordinat Cartes, Hubungan dan Fungsi, Sistem Persamaan Linear Dua Pemboleh Ubah, Persamaan Garis Lurus, Teorem Pythagoras, Bulatan, Tangen kepada Bulatan (Pengayaan), Bentuk 3D Permukaan Rata",
+        "Kelas 9: Indeks dan Surd, Keserupaan dan Kekongruenan, Transformasi Geometri, Bentuk 3D Permukaan Melengkung, Statistik, Kebarangkalian, Persamaan Kuadratik (Pengayaan), Fungsi Kuadratik (Pengayaan)",
+      ],
+    },
+  "zh-CN": {
+      title: "数学教材",
+      desc: "包含初中七至九年级课程的完整数学学习内容。每个主题都配有详细讲解、例题和插图。",
+      steps: [
+        "在主菜单中选择“数学教材”",
+        "选择年级：七年级、八年级或九年级",
+        "选择要学习的章节或主题",
+        "仔细阅读教材并学习例题",
+      ],
+      submenus: [
+        "七年级：整数、分数、代数、一元一次方程与不等式、比和比例、生活中的算术、直线与角、三角形与四边形、集合（拓展）",
+        "八年级：数字规律、直角坐标系、关系与函数、二元一次方程组、直线方程与图像、勾股定理、圆、圆的切线（拓展）、平面立体图形",
+        "九年级：指数与根式、相似与全等、几何变换、曲面立体图形、统计、概率、一元二次方程（拓展）、二次函数（拓展）",
+      ],
+    },
+  ru: {
+      title: "Учебные материалы по математике",
+      desc: "Полные материалы по математике для 7–9 классов. Каждая тема содержит подробные объяснения, примеры задач и иллюстрации.",
+      steps: [
+        "Выберите «МАТЕРИАЛЫ ПО МАТЕМАТИКЕ» в главном меню",
+        "Выберите класс: 7, 8 или 9",
+        "Выберите главу или тему",
+        "Внимательно прочитайте материал и разберите примеры",
+      ],
+      submenus: [
+        "7 класс: целые числа, дроби, алгебра, линейные уравнения и неравенства с одной переменной, отношения и пропорции, бытовая арифметика, прямые и углы, треугольники и четырёхугольники, множества (дополнительно)",
+        "8 класс: числовые закономерности, декартовы координаты, отношения и функции, системы линейных уравнений с двумя переменными, уравнения прямой, теорема Пифагора, окружность, касательные к окружности (дополнительно), многогранники",
+        "9 класс: степени и корни, подобие и равенство фигур, геометрические преобразования, тела вращения, статистика, вероятность, квадратные уравнения (дополнительно), квадратичные функции (дополнительно)",
       ],
     },
   }, language);
@@ -972,6 +1364,39 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1年 — 各章の練習問題", "中学2年 — 各章の練習問題", "中学3年 — 各章の練習問題"],
         },
+  "ms-MY": {
+          title: "Tugasan Latihan — Latihan Kendiri",
+          desc: "Soalan latihan mengikut topik untuk menguji kefahaman anda. Latihan disediakan bagi setiap bab, lengkap dengan jawapan dan penjelasan serta-merta.",
+          steps: [
+            "Pilih 'TUGASAN LATIHAN' daripada Menu Utama",
+            "Pilih kelas yang sesuai (7, 8 atau 9)",
+            "Pilih topik atau bab yang ingin dilatih",
+            "Selesaikan soalan dan semak jawapan anda",
+          ],
+          submenus: ["Kelas 7 — soalan latihan bagi setiap bab", "Kelas 8 — soalan latihan bagi setiap bab", "Kelas 9 — soalan latihan bagi setiap bab"],
+        },
+  "zh-CN": {
+          title: "练习任务 — 自主练习",
+          desc: "按主题练习，检验你的理解。每一章都有练习题，并立即提供答案和解析。",
+          steps: [
+            "在主菜单中选择“练习任务”",
+            "选择相应的年级（七、八或九年级）",
+            "选择要练习的主题或章节",
+            "完成题目并检查答案",
+          ],
+          submenus: ["七年级 — 各章练习题", "八年级 — 各章练习题", "九年级 — 各章练习题"],
+        },
+  ru: {
+          title: "Задания для самостоятельной работы",
+          desc: "Упражнения по темам для проверки понимания. Задачи есть к каждой главе, ответы и разбор показываются сразу.",
+          steps: [
+            "Выберите «ЗАДАНИЯ» в главном меню",
+            "Выберите класс (7, 8 или 9)",
+            "Выберите тему или главу для тренировки",
+            "Решите задачи и проверьте ответы",
+          ],
+          submenus: ["7 класс — задачи по каждой главе", "8 класс — задачи по каждой главе", "9 класс — задачи по каждой главе"],
+        },
       }, language);
       return {
         id: 4,
@@ -1025,6 +1450,42 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["LKPD 中学1年 — 中学1年の教材に対応", "LKPD 中学2年 — 中学2年の教材に対応", "LKPD 中学3年 — 中学3年の教材に対応"],
         },
+  "ms-MY": {
+          title: "LKPD (Lembaran Kerja Murid)",
+          desc: "Lembaran Kerja Murid (LKPD) interaktif yang direka untuk membantu murid memahami konsep matematik melalui aktiviti pembelajaran berstruktur. Setiap LKPD mengandungi aktiviti penerokaan, soalan latihan dan refleksi pembelajaran.",
+          steps: [
+            "Pilih 'LKPD' daripada Menu Utama",
+            "Pilih kelas anda (7, 8 atau 9)",
+            "Pilih topik atau bahan LKPD yang ingin dikerjakan",
+            "Ikut arahan dan lengkapkan setiap aktiviti dengan teliti",
+            "Buat refleksi pembelajaran di bahagian akhir LKPD",
+          ],
+          submenus: ["LKPD Kelas 7 — untuk bahan menengah rendah Kelas 7", "LKPD Kelas 8 — untuk bahan menengah rendah Kelas 8", "LKPD Kelas 9 — untuk bahan menengah rendah Kelas 9"],
+        },
+  "zh-CN": {
+          title: "LKPD（学生工作单）",
+          desc: "互动学生工作单（LKPD），通过有条理的学习活动帮助学生理解数学概念。每份工作单包含探究活动、练习题和学习反思。",
+          steps: [
+            "在主菜单中选择“LKPD”",
+            "选择你的年级（七、八或九年级）",
+            "选择要完成的工作单主题",
+            "按照说明认真完成每项活动",
+            "在工作单最后部分进行学习反思",
+          ],
+          submenus: ["七年级 LKPD — 七年级初中内容", "八年级 LKPD — 八年级初中内容", "九年级 LKPD — 九年级初中内容"],
+        },
+  ru: {
+          title: "LKPD (рабочие листы ученика)",
+          desc: "Интерактивные рабочие листы (LKPD) помогают понять математические понятия через пошаговые учебные действия: исследование, упражнения и рефлексию.",
+          steps: [
+            "Выберите «LKPD» в главном меню",
+            "Выберите свой класс (7, 8 или 9)",
+            "Выберите тему рабочего листа",
+            "Следуйте инструкциям и внимательно выполните каждое задание",
+            "Подведите итоги в последней части рабочего листа",
+          ],
+          submenus: ["LKPD 7 класс — материалы 7 класса", "LKPD 8 класс — материалы 8 класса", "LKPD 9 класс — материалы 9 класса"],
+        },
       }, language);
       return {
         id: 18,
@@ -1074,6 +1535,39 @@ function getSlides(language: Language): Slide[] {
             "ゲーム形式で数学の問題を解こう — 正しい答えの隕石をタップすると宇宙船が自動発射し正解通知が表示される。誤った答えをタップすると不正解通知が表示されます",
           ],
           submenus: ["中学1年 — 中学1年の数学ゲーム", "中学2年 — 中学2年の数学ゲーム", "中学3年 — 中学3年の数学ゲーム"],
+        },
+  "ms-MY": {
+          title: "Numatik Gamez",
+          desc: "Belajar matematik sambil bermain! Numatik Gamez menawarkan permainan interaktif bertema matematik yang seronok dan mencabar untuk setiap peringkat kelas.",
+          steps: [
+            "Pilih 'NUMATIK GAMEZ' daripada Menu Utama",
+            "Pilih kelas yang sesuai (7, 8 atau 9)",
+            "Pilih permainan yang ingin dimainkan",
+            "Selesaikan soalan matematik dalam bentuk permainan yang seronok — ketik meteor dengan jawapan yang betul dan kapal angkasa menembak secara automatik; jawapan salah akan memaparkan pemberitahuan",
+          ],
+          submenus: ["Kelas 7 — Permainan Matematik Kelas 7", "Kelas 8 — Permainan Matematik Kelas 8", "Kelas 9 — Permainan Matematik Kelas 9"],
+        },
+  "zh-CN": {
+          title: "Numatik Gamez",
+          desc: "边玩边学数学！Numatik Gamez 为各年级提供有趣又富有挑战的互动数学游戏。",
+          steps: [
+            "在主菜单中选择“NUMATIK GAMEZ”",
+            "选择相应的年级（七、八或九年级）",
+            "选择想玩的游戏",
+            "在趣味游戏中解数学题 — 点击带有正确答案的陨石，飞船会自动发射；点错答案会显示错误提示",
+          ],
+          submenus: ["七年级 — 七年级数学游戏", "八年级 — 八年级数学游戏", "九年级 — 九年级数学游戏"],
+        },
+  ru: {
+          title: "Numatik Gamez",
+          desc: "Учите математику играя! Numatik Gamez предлагает увлекательные интерактивные игры для каждого класса.",
+          steps: [
+            "Выберите «NUMATIK GAMEZ» в главном меню",
+            "Выберите класс (7, 8 или 9)",
+            "Выберите игру",
+            "Решайте задачи в игровой форме: коснитесь метеорита с правильным ответом, и корабль выстрелит сам; при неверном ответе появится уведомление",
+          ],
+          submenus: ["7 класс — математические игры для 7 класса", "8 класс — математические игры для 8 класса", "9 класс — математические игры для 9 класса"],
         },
       }, language);
       return {
@@ -1128,6 +1622,42 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["Mode NORM — 通常計算", "Mode MATH — 数式表示", "Mode FRAC — 分数計算", "Mode DEG/RAD — 度／ラジアン"],
         },
+  "ms-MY": {
+          title: "Kalkulator Saintifik",
+          desc: "Kalkulator saintifik lengkap dengan fungsi trigonometri, logaritma, punca kuasa dua, kuasa dan banyak lagi. Sesuai untuk menyelesaikan soalan matematik yang kompleks.",
+          steps: [
+            "Pilih 'KALKULATOR SAINTIFIK' daripada Menu Utama",
+            "Masukkan nombor menggunakan butang angka pada skrin",
+            "Pilih fungsi matematik (sin, kos, tan, log dan lain-lain)",
+            "Tekan '=' untuk mendapatkan hasil pengiraan",
+            "Gunakan 'AC' untuk memadam semua / 'DEL' untuk memadam satu digit",
+          ],
+          submenus: ["Mod NORM — pengiraan biasa", "Mod MATH — paparan format matematik", "Mod FRAC — pengiraan pecahan", "Mod DEG/RAD — darjah / radian"],
+        },
+  "zh-CN": {
+          title: "科学计算器",
+          desc: "功能齐全的科学计算器，支持三角函数、对数、平方根、乘方等，适合解决复杂的数学问题。",
+          steps: [
+            "在主菜单中选择“科学计算器”",
+            "使用屏幕上的数字键输入数字",
+            "选择数学函数（sin、cos、tan、log 等）",
+            "按“=”得到计算结果",
+            "使用“AC”清除全部 / “DEL”删除一位",
+          ],
+          submenus: ["NORM 模式 — 普通计算", "MATH 模式 — 数学格式显示", "FRAC 模式 — 分数计算", "DEG/RAD 模式 — 角度 / 弧度"],
+        },
+  ru: {
+          title: "Инженерный калькулятор",
+          desc: "Полноценный инженерный калькулятор: тригонометрия, логарифмы, корни, степени и многое другое. Подходит для сложных задач.",
+          steps: [
+            "Выберите «ИНЖЕНЕРНЫЙ КАЛЬКУЛЯТОР» в главном меню",
+            "Вводите числа кнопками на экране",
+            "Выберите функцию (sin, cos, tan, log и др.)",
+            "Нажмите «=», чтобы получить результат",
+            "«AC» — очистить всё, «DEL» — удалить одну цифру",
+          ],
+          submenus: ["Режим NORM — обычные вычисления", "Режим MATH — математическая запись", "Режим FRAC — действия с дробями", "Режим DEG/RAD — градусы / радианы"],
+        },
       }, language);
       return {
         id: 6,
@@ -1178,6 +1708,39 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["整数と有理数", "累乗と無理数", "最小公倍数・最大公約数・モジュロ", "集合と関係・関数", "その他多数のトピック"],
         },
+  "ms-MY": {
+          title: "Olimpiad Matematik",
+          desc: "Soalan olimpiad matematik peringkat menengah rendah untuk anda yang sukakan cabaran! Mengandungi soalan beraras tinggi daripada pelbagai topik matematik.",
+          steps: [
+            "Pilih 'OLIMPIAD MATEMATIK' daripada Menu Utama",
+            "Pilih topik olimpiad yang ingin dicuba",
+            "Selesaikan soalan dengan teliti — aras kesukarannya lebih tinggi",
+            "Pelajari penyelesaian untuk meningkatkan kemahiran",
+          ],
+          submenus: ["Integer & Nombor Nisbah", "Indeks & Nombor Tak Nisbah", "GSTK, FSTB & Modulo", "Set & Hubungan/Fungsi", "Dan banyak lagi topik"],
+        },
+  "zh-CN": {
+          title: "数学奥林匹克",
+          desc: "为喜欢挑战的同学准备的初中数学奥林匹克题目！包含各类数学主题的高难度题目。",
+          steps: [
+            "在主菜单中选择“数学奥林匹克”",
+            "选择想尝试的奥赛主题",
+            "认真解题 — 难度更高",
+            "研读解析，提升能力",
+          ],
+          submenus: ["整数与有理数", "指数与无理数", "最小公倍数、最大公因数与模运算", "集合与关系/函数", "以及更多主题"],
+        },
+  ru: {
+          title: "Математическая олимпиада",
+          desc: "Олимпиадные задачи по математике для любителей сложного! Задачи повышенного уровня по разным темам.",
+          steps: [
+            "Выберите «МАТЕМАТИЧЕСКАЯ ОЛИМПИАДА» в главном меню",
+            "Выберите тему олимпиады",
+            "Решайте внимательно — уровень сложности выше",
+            "Изучайте решения, чтобы совершенствоваться",
+          ],
+          submenus: ["Целые и рациональные числа", "Степени и иррациональные числа", "НОК, НОД и остатки по модулю", "Множества, отношения и функции", "И многие другие темы"],
+        },
       }, language);
       return {
         id: 7,
@@ -1227,6 +1790,39 @@ function getSlides(language: Language): Slide[] {
             "練習問題を解く際の参考に活用しよう",
           ],
           submenus: ["中学1・2・3年の全教材"],
+        },
+  "ms-MY": {
+          title: "Koleksi Formula",
+          desc: "Koleksi formula matematik menengah rendah yang lengkap dan tersusun. Boleh digunakan sebagai rujukan pantas semasa belajar atau menyelesaikan soalan.",
+          steps: [
+            "Pilih 'KOLEKSI FORMULA' daripada Menu Utama",
+            "Cari kategori formula yang diperlukan",
+            "Baca dan pelajari formula berserta penerangannya",
+            "Gunakan sebagai rujukan semasa membuat latihan",
+          ],
+          submenus: ["Semua Bahan untuk Kelas 7, Kelas 8, Kelas 9"],
+        },
+  "zh-CN": {
+          title: "公式大全",
+          desc: "完整、有条理的初中数学公式合集，可在学习或解题时快速查阅。",
+          steps: [
+            "在主菜单中选择“公式大全”",
+            "找到所需的公式类别",
+            "阅读并学习公式及其说明",
+            "做练习时作为参考",
+          ],
+          submenus: ["七、八、九年级全部内容"],
+        },
+  ru: {
+          title: "Сборник формул",
+          desc: "Полный и упорядоченный сборник формул по математике — удобная шпаргалка при учёбе и решении задач.",
+          steps: [
+            "Выберите «СБОРНИК ФОРМУЛ» в главном меню",
+            "Найдите нужную категорию формул",
+            "Прочитайте и изучите формулы с пояснениями",
+            "Используйте как справочник при решении задач",
+          ],
+          submenus: ["Все материалы для 7, 8 и 9 классов"],
         },
       }, language);
       return {
@@ -1281,6 +1877,42 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["長さ（km、m、cm、mm、インチ、フィート）", "重さ（kg、グラム、オンス、ポンド）", "温度（摂氏、華氏、ケルビン）", "時間（時、分、秒）", "面積・体積"],
         },
+  "ms-MY": {
+          title: "Penukaran Unit",
+          desc: "Alat penukaran unit yang lengkap untuk menukar pelbagai unit ukuran dengan cepat dan tepat.",
+          steps: [
+            "Pilih 'PENUKARAN UNIT' daripada Menu Utama",
+            "Pilih jenis unit (Panjang, Berat, Suhu, Masa dan lain-lain)",
+            "Masukkan nilai yang ingin ditukar",
+            "Pilih unit asal dan unit sasaran",
+            "Hasil penukaran dipaparkan secara automatik",
+          ],
+          submenus: ["Panjang (km, m, cm, mm, inci, kaki)", "Berat (kg, gram, auns, paun)", "Suhu (Celsius, Fahrenheit, Kelvin)", "Masa (jam, minit, saat)", "Luas & Isi Padu"],
+        },
+  "zh-CN": {
+          title: "单位换算",
+          desc: "功能完整的单位换算工具，可快速准确地换算各种计量单位。",
+          steps: [
+            "在主菜单中选择“单位换算”",
+            "选择单位类型（长度、重量、温度、时间等）",
+            "输入要换算的数值",
+            "选择原单位和目标单位",
+            "换算结果自动显示",
+          ],
+          submenus: ["长度（km、m、cm、mm、英寸、英尺）", "重量（kg、克、盎司、磅）", "温度（摄氏、华氏、开尔文）", "时间（小时、分钟、秒）", "面积与体积"],
+        },
+  ru: {
+          title: "Перевод единиц измерения",
+          desc: "Удобный инструмент для быстрого и точного перевода различных единиц измерения.",
+          steps: [
+            "Выберите «ПЕРЕВОД ЕДИНИЦ» в главном меню",
+            "Выберите вид единиц (длина, масса, температура, время и др.)",
+            "Введите значение для перевода",
+            "Выберите исходную и нужную единицу",
+            "Результат отображается автоматически",
+          ],
+          submenus: ["Длина (км, м, см, мм, дюймы, футы)", "Масса (кг, граммы, унции, фунты)", "Температура (Цельсий, Фаренгейт, Кельвин)", "Время (часы, минуты, секунды)", "Площадь и объём"],
+        },
       }, language);
       return {
         id: 9,
@@ -1334,6 +1966,42 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["中学1年：中学1年の全教材", "中学2年：中学2年の全教材", "中学3年：中学3年の全教材"],
         },
+  "ms-MY": {
+          title: "Video Pembelajaran",
+          desc: "Belajar melalui video pendidikan yang interaktif dan mudah difahami. Video disusun mengikut kelas dan topik.",
+          steps: [
+            "Pilih 'VIDEO PEMBELAJARAN' daripada Menu Utama",
+            "Pilih kelas yang sesuai (7, 8 atau 9)",
+            "Pilih topik video yang ingin ditonton",
+            "Tonton video pendidikan dengan teliti",
+            "Jeda atau ulang tayang jika ada bahagian yang belum difahami",
+          ],
+          submenus: ["Kelas 7 : Semua Bahan Kelas 7", "Kelas 8 : Semua Bahan Kelas 8", "Kelas 9 : Semua Bahan Kelas 9"],
+        },
+  "zh-CN": {
+          title: "学习视频",
+          desc: "通过互动易懂的教学视频学习。视频按年级和主题分类。",
+          steps: [
+            "在主菜单中选择“学习视频”",
+            "选择相应的年级（七、八或九年级）",
+            "选择想观看的视频主题",
+            "认真观看教学视频",
+            "如有不懂之处，可暂停或重播",
+          ],
+          submenus: ["七年级：七年级全部内容", "八年级：八年级全部内容", "九年级：九年级全部内容"],
+        },
+  ru: {
+          title: "Обучающие видео",
+          desc: "Учитесь по наглядным и понятным видеоурокам, распределённым по классам и темам.",
+          steps: [
+            "Выберите «ОБУЧАЮЩИЕ ВИДЕО» в главном меню",
+            "Выберите класс (7, 8 или 9)",
+            "Выберите тему видео",
+            "Внимательно посмотрите видеоурок",
+            "Ставьте на паузу или пересматривайте непонятные места",
+          ],
+          submenus: ["7 класс: все темы 7 класса", "8 класс: все темы 8 класса", "9 класс: все темы 9 класса"],
+        },
       }, language);
       return {
         id: 10,
@@ -1382,6 +2050,39 @@ function getSlides(language: Language): Slide[] {
             "答えを確認し解説を学ぼう",
           ],
           submenus: ["中学1・2・3年の全教材"],
+        },
+  "ms-MY": {
+          title: "Bank Soalan",
+          desc: "Koleksi lengkap soalan matematik menengah rendah daripada pelbagai topik. Sesuai untuk latihan intensif dan persediaan peperiksaan.",
+          steps: [
+            "Pilih 'BANK SOALAN' daripada Menu Utama",
+            "Pilih topik yang ingin dilatih",
+            "Selesaikan soalan yang disediakan",
+            "Semak jawapan anda dan pelajari penyelesaiannya",
+          ],
+          submenus: ["Semua Bahan untuk Kelas 7, 8 dan 9"],
+        },
+  "zh-CN": {
+          title: "题库",
+          desc: "涵盖多种主题的初中数学题合集，适合强化练习和备考。",
+          steps: [
+            "在主菜单中选择“题库”",
+            "选择要练习的主题",
+            "完成提供的题目",
+            "核对答案并学习解析",
+          ],
+          submenus: ["七、八、九年级全部内容"],
+        },
+  ru: {
+          title: "Банк заданий",
+          desc: "Большая подборка задач по математике на разные темы — для интенсивной тренировки и подготовки к экзаменам.",
+          steps: [
+            "Выберите «БАНК ЗАДАНИЙ» в главном меню",
+            "Выберите тему для тренировки",
+            "Решите предложенные задачи",
+            "Проверьте ответы и изучите решения",
+          ],
+          submenus: ["Все материалы для 7, 8 и 9 классов"],
         },
       }, language);
       return {
@@ -1436,6 +2137,42 @@ function getSlides(language: Language): Slide[] {
           ],
           submenus: ["数学の概念を説明できる", "問題解決をサポートできる", "追加の例を提供できる", "数学式フォーマット（LaTeX）に対応"],
         },
+  "ms-MY": {
+          title: "Sembang dengan NUMATIK AI",
+          desc: "NUMATIK AI ialah pembantu matematik pintar yang dikuasakan kecerdasan buatan. Tanya apa-apa soalan matematik dan dapatkan penerangan langkah demi langkah!",
+          steps: [
+            "Pilih 'KECERDASAN BUATAN NUMATIK (AI)' daripada Menu Utama",
+            "Taip soalan matematik anda di ruang sembang",
+            "Klik butang hantar atau tekan Enter",
+            "NUMATIK AI akan menjawab dengan penerangan langkah demi langkah yang terperinci",
+            "Klik soalan contoh untuk memulakan perbualan dengan cepat",
+          ],
+          submenus: ["Boleh menerangkan konsep matematik", "Boleh membantu menyelesaikan soalan", "Boleh memberikan contoh tambahan", "Menyokong format formula matematik (LaTeX)"],
+        },
+  "zh-CN": {
+          title: "与 NUMATIK AI 对话",
+          desc: "NUMATIK AI 是由人工智能驱动的智能数学助手。提出任何数学问题，即可获得分步讲解！",
+          steps: [
+            "在主菜单中选择“NUMATIK 人工智能”",
+            "在聊天框中输入你的数学问题",
+            "点击发送按钮或按回车键",
+            "NUMATIK AI 会给出详细的分步讲解",
+            "点击示例问题可快速开始对话",
+          ],
+          submenus: ["能讲解数学概念", "能帮助解题", "能提供更多例子", "支持数学公式格式（LaTeX）"],
+        },
+  ru: {
+          title: "Чат с NUMATIK AI",
+          desc: "NUMATIK AI — умный помощник по математике на основе искусственного интеллекта. Задайте любой вопрос и получите пошаговое объяснение!",
+          steps: [
+            "Выберите «NUMATIK — ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ» в главном меню",
+            "Введите математический вопрос в поле чата",
+            "Нажмите кнопку отправки или клавишу Enter",
+            "NUMATIK AI ответит подробным пошаговым объяснением",
+            "Нажмите на пример вопроса, чтобы быстро начать беседу",
+          ],
+          submenus: ["Объясняет математические понятия", "Помогает решать задачи", "Приводит дополнительные примеры", "Поддерживает формат формул LaTeX"],
+        },
       }, language);
       return {
         id: 13,
@@ -1481,6 +2218,36 @@ function getSlides(language: Language): Slide[] {
             "始める前にテストの説明をよく読もう",
             "答えをクリックすると正誤がすぐわかる",
             "解説を読んでより深く理解しよう",
+          ],
+        },
+  "ms-MY": {
+          title: "Ujian Keupayaan Akademik (TKA)",
+          desc: "Uji kemahiran akademik matematik anda dengan soalan gaya TKA yang serupa dengan peperiksaan kemasukan. Sesuai untuk murid Kelas 9 yang mahukan persediaan tambahan.",
+          steps: [
+            "Pilih 'UJIAN KEUPAYAAN AKADEMIK' daripada Menu Utama",
+            "Baca arahan ujian dengan teliti sebelum bermula",
+            "Klik jawapan untuk terus melihat betul atau salah",
+            "Semak penyelesaian untuk mendalami kefahaman",
+          ],
+        },
+  "zh-CN": {
+          title: "学业能力测试（TKA）",
+          desc: "用类似升学考试的 TKA 题型检验你的数学学业能力，适合想额外备考的九年级学生。",
+          steps: [
+            "在主菜单中选择“学业能力测试”",
+            "开始前仔细阅读测试说明",
+            "点击答案即可立即看到对错",
+            "复习解析，加深理解",
+          ],
+        },
+  ru: {
+          title: "Тест академических способностей (TKA)",
+          desc: "Проверьте свои математические навыки на заданиях в формате TKA, похожих на вступительные. Полезно ученикам 9 класса для дополнительной подготовки.",
+          steps: [
+            "Выберите «ТЕСТ АКАДЕМИЧЕСКИХ СПОСОБНОСТЕЙ» в главном меню",
+            "Перед началом внимательно прочитайте инструкцию",
+            "Нажмите на ответ, чтобы сразу узнать, верен ли он",
+            "Разберите решения, чтобы глубже понять тему",
           ],
         },
       }, language);
@@ -1545,6 +2312,54 @@ function getSlides(language: Language): Slide[] {
             "ライトモード — 清潔な白い雪の背景",
             "BGM — 銀河アンビエントミュージック",
             "効果音 — ボタンクリック音",
+          ],
+        },
+  "ms-MY": {
+          title: "Tetapan",
+          desc: "Sesuaikan penampilan dan pengalaman menggunakan aplikasi NUMATIK mengikut pilihan anda.",
+          steps: [
+            "Pilih 'TETAPAN' daripada Menu Utama",
+            "Aktifkan Mod Gelap/Cerah mengikut pilihan",
+            "Hidupkan atau matikan muzik latar (ambien)",
+            "Hidupkan atau matikan kesan bunyi (butang)",
+          ],
+          submenus: [
+            "Mod Gelap — latar galaksi biru gelap",
+            "Mod Cerah — latar salji putih bersih",
+            "Muzik Latar — muzik ambien galaksi",
+            "Kesan Bunyi — bunyi klik butang",
+          ],
+        },
+  "zh-CN": {
+          title: "设置",
+          desc: "按照你的喜好自定义 NUMATIK 应用的外观和使用体验。",
+          steps: [
+            "在主菜单中选择“设置”",
+            "按喜好启用深色/浅色模式",
+            "开启或关闭背景音乐（氛围音）",
+            "开启或关闭音效（按钮声）",
+          ],
+          submenus: [
+            "深色模式 — 深蓝银河背景",
+            "浅色模式 — 洁白雪景背景",
+            "背景音乐 — 银河氛围音乐",
+            "音效 — 按钮点击声",
+          ],
+        },
+  ru: {
+          title: "Настройки",
+          desc: "Настройте внешний вид и работу приложения NUMATIK под себя.",
+          steps: [
+            "Выберите «НАСТРОЙКИ» в главном меню",
+            "Включите тёмный или светлый режим по желанию",
+            "Включайте и выключайте фоновую музыку",
+            "Включайте и выключайте звуки кнопок",
+          ],
+          submenus: [
+            "Тёмный режим — тёмно-синий галактический фон",
+            "Светлый режим — чистый снежный фон",
+            "Фоновая музыка — космическая атмосфера",
+            "Звуковые эффекты — звук нажатия кнопок",
           ],
         },
       }, language);
@@ -1613,6 +2428,57 @@ function getSlides(language: Language): Slide[] {
             { icon: "👤", label: "略歴",         desc: "作成者プロフィール",  color: "text-blue-400" },
             { icon: "📚", label: "参考文献",     desc: "参考文献リスト",     color: "text-green-400" },
             { icon: "ℹ️", label: "アプリについて", desc: "アプリ情報",         color: "text-cyan-400" },
+          ],
+        },
+  "ms-MY": {
+          title: "Sumbangan, Biografi & Rujukan",
+          desc: "Maklumat sokongan tentang aplikasi NUMATIK, termasuk cara menyokong pembangunannya, profil pencipta dan rujukan yang digunakan.",
+          steps: [
+            "Menu SUMBANGAN — sokong pembangunan NUMATIK agar terus berkembang",
+            "Menu BIOGRAFI — kenali profil dan latar belakang pencipta aplikasi",
+            "Menu SUMBER RUJUKAN — lihat senarai rujukan yang digunakan",
+            "Menu TENTANG APLIKASI — maklumat versi dan penerangan aplikasi",
+          ],
+          mockupTitle: "MAKLUMAT APLIKASI",
+          items: [
+            { icon: "❤️", label: "SUMBANGAN",   desc: "Sokong pembangunan", color: "text-red-400" },
+            { icon: "👤", label: "BIOGRAFI",  desc: "Profil pencipta",   color: "text-blue-400" },
+            { icon: "📚", label: "RUJUKAN", desc: "Bibliografi",        color: "text-green-400" },
+            { icon: "ℹ️", label: "TENTANG",      desc: "Maklumat aplikasi",            color: "text-cyan-400" },
+          ],
+        },
+  "zh-CN": {
+          title: "捐赠、开发者简介与参考资料",
+          desc: "关于 NUMATIK 应用的补充信息，包括如何支持开发、开发者简介以及所用参考资料。",
+          steps: [
+            "“捐赠”菜单 — 支持 NUMATIK 持续发展",
+            "“开发者简介”菜单 — 了解应用作者的经历与背景",
+            "“参考资料”菜单 — 查看所用参考资料列表",
+            "“关于应用”菜单 — 版本信息和应用介绍",
+          ],
+          mockupTitle: "应用信息",
+          items: [
+            { icon: "❤️", label: "捐赠",   desc: "支持开发", color: "text-red-400" },
+            { icon: "👤", label: "开发者简介",  desc: "作者简介",   color: "text-blue-400" },
+            { icon: "📚", label: "参考资料", desc: "参考书目",        color: "text-green-400" },
+            { icon: "ℹ️", label: "关于",      desc: "应用信息",            color: "text-cyan-400" },
+          ],
+        },
+  ru: {
+          title: "Поддержка, биография и источники",
+          desc: "Дополнительная информация о приложении NUMATIK: как поддержать разработку, сведения об авторе и использованные источники.",
+          steps: [
+            "Раздел «ПОДДЕРЖАТЬ» — помогите NUMATIK развиваться дальше",
+            "Раздел «БИОГРАФИЯ» — об авторе приложения",
+            "Раздел «ИСТОЧНИКИ» — список использованной литературы",
+            "Раздел «О ПРИЛОЖЕНИИ» — версия и описание приложения",
+          ],
+          mockupTitle: "О ПРИЛОЖЕНИИ",
+          items: [
+            { icon: "❤️", label: "ПОДДЕРЖКА",   desc: "Помочь развитию", color: "text-red-400" },
+            { icon: "👤", label: "БИОГРАФИЯ",  desc: "Об авторе",   color: "text-blue-400" },
+            { icon: "📚", label: "ИСТОЧНИКИ", desc: "Библиография",        color: "text-green-400" },
+            { icon: "ℹ️", label: "О НАС",      desc: "О приложении",            color: "text-cyan-400" },
           ],
         },
       }, language);
