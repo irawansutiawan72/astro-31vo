@@ -75,6 +75,7 @@ const SmaTopicMenuPage = () => {
     "barisan-dan-deret": "animation-submaterial-route sma-barisan-deret-route",
     "vektor-dan-operasinya": "animation-submaterial-route sma-vektor-route",
     "perbandingan-trigonometri": "animation-submaterial-route sma-trigonometry-route",
+    "limit-dan-kontinuitas": "animation-submaterial-route sma-trigonometry-route",
     "sistem-persamaan-dan-pertidaksamaan-linear": "animation-submaterial-route sma-linear-systems-route",
   };
   const lightThemeRouteClass =
@@ -109,7 +110,7 @@ const SmaTopicMenuPage = () => {
                 type="button"
                 onClick={() => handleClick(path)}
                 className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
-                  hover:border-primary/60 transition-all duration-300 cursor-pointer text-left animate-slide-up"
+                  hover:border-primary/60 transition-all duration-300 text-left animate-slide-up cursor-pointer"
                 style={{ animationDelay: `${i * 0.03}s` }}
               >
                 <Icon className={`w-5 h-5 shrink-0 ${config.accentClass} group-hover:scale-110 transition-transform`} />

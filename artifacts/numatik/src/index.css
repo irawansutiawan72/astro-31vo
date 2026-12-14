@@ -3691,6 +3691,31 @@ html.animations-off *::after {
   color: var(--text-primary) !important;
 }
 
+/* SMA submateri also uses custom hex and gradient classes that the generic
+   light-theme overrides cannot identify by Tailwind color family. */
+:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .sma-learning-design
+  :is(
+    [class*="bg-[#0"],
+    [class*="bg-[#1"],
+    [class*="bg-slate-7"],
+    [class*="bg-slate-8"],
+    [class*="bg-slate-9"],
+    [class*="bg-cyan-9"],
+    [class*="bg-emerald-9"],
+    [class*="bg-green-9"],
+    [class*="bg-orange-9"],
+    [class*="bg-pink-9"],
+    [class*="bg-purple-9"],
+    [class*="bg-red-9"],
+    [class*="bg-violet-9"],
+    [class*="bg-yellow-9"],
+    [class*="bg-[linear-gradient"]:not([class*="rgba(245,158,11"])
+  ) {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
 /* These exercise cards use inline rgba backgrounds, so class-only overrides
    cannot reach them. Keep the light themes genuinely light and readable. */
 :is([data-theme="light"], [data-theme="pastel"]) .animation-submaterial-route [style*="background"],

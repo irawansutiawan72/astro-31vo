@@ -253,12 +253,11 @@ export const SMA_TOPICS: SmaTopic[] = [
     ],
   },
   {
-    title: "Limit dan Kontinuitas (Peminatan MIPA)",
+    title: "Limit dan Kontinuitas",
     slug: "limit-dan-kontinuitas",
     subtopics: [
-      { title: "Limit Fungsi Trigonometri", slug: "limit-fungsi-trigonometri" },
-      { title: "Limit di Ketakhinggaan Fungsi Aljabar & Trigonometri", slug: "limit-di-ketakhinggaan" },
-      { title: "Kekontineuan Fungsi", slug: "kekontinuan-fungsi" },
+      { title: "Limit Trigonometri", slug: "limit-trigonometri" },
+      { title: "Limit Trigonometri Tak Hingga", slug: "limit-trigonometri-tak-hingga" },
     ],
   },
   {
@@ -347,7 +346,6 @@ const GEOMETRI_RUANG_SUBTOPICS: SmaSubtopic[] = [
 ];
 
 const SMA_BOOK_TOPICS_WITHOUT_CONTENT = new Set([
-  "limit-dan-kontinuitas",
   "turunan-fungsi-trigonometri",
   "integral-fungsi-trigonometri",
   "irisan-kerucut",

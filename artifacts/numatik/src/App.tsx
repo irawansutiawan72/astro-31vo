@@ -314,6 +314,8 @@ const SmaPolinomialKonsepPage = lazy(() => import("./pages/ruang-untuk-guru/SmaP
 const SmaKonsepSifatLimitAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatLimitAljabarPage"));
 const SmaNilaiLimitTakTentuAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaNilaiLimitTakTentuAljabarPage"));
 const SmaLimitTakHinggaAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTakHinggaAljabarPage"));
+const SmaLimitTrigonometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTrigonometriPage"));
+const SmaLimitTrigonometriTakHinggaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTrigonometriTakHinggaPage"));
 const SmaKonsepSifatTurunanAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatTurunanAljabarPage"));
 const SmaPenerapanTurunanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanTurunanPage"));
 const SmaBentukUmumPersamaanKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBentukUmumPersamaanKuadratPage"));
@@ -2054,6 +2056,14 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/limit-fungsi-tak-hingga"
               element={<SmaLimitTakHinggaAljabarPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri"
+              element={<SmaLimitTrigonometriPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri-tak-hingga"
+              element={<SmaLimitTrigonometriTakHinggaPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/konsep-dan-sifat-turunan-fungsi-aljabar"
