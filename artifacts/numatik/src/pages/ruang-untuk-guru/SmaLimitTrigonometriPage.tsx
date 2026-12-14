@@ -12,7 +12,7 @@ import { playPopSound } from "@/hooks/useAudio";
 
 const id = {
   title: "Limit Trigonometri",
-  subtitle: "Buku Animasi Matematika · SMA · Limit dan Kontinuitas",
+  subtitle: "Buku Animasi Matematika · SMA · Limit Fungsi Trigonometri (Peminatan MIPA)",
   greeting: "Siap menjinakkan limit? Kita mulai! ✨",
   intro: "Limit trigonometri membantu kita membaca nilai yang didekati fungsi sinus, cosinus, dan tangen. Kuncinya bukan menghafal banyak rumus, melainkan mengenali pola sudut kecil lalu memilih identitas yang pas.",
   radiansTitle: "Catatan penting: gunakan radian",

@@ -12,7 +12,7 @@ import { playPopSound } from "@/hooks/useAudio";
 
 const id = {
   title: "Limit Trigonometri Tak Hingga",
-  subtitle: "Buku Animasi Matematika · SMA · Limit dan Kontinuitas",
+  subtitle: "Buku Animasi Matematika · SMA · Limit Fungsi Trigonometri (Peminatan MIPA)",
   greeting: "Mari ikuti gelombang limit sampai jauh! 🌊",
   intro: "Apa yang terjadi pada fungsi trigonometri saat variabel terus membesar? Sinus dan cosinus tetap berayun, tetapi beberapa bentuknya justru mendekati nilai pasti. Kita akan memakai keterbatasan nilai trigonometri, limit istimewa, dan barisan untuk membedakannya.",
   radiansTitle: "Bekal sebelum mulai",

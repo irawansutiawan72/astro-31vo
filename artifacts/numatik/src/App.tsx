@@ -316,6 +316,8 @@ const SmaNilaiLimitTakTentuAljabarPage = lazy(() => import("./pages/ruang-untuk-
 const SmaLimitTakHinggaAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTakHinggaAljabarPage"));
 const SmaLimitTrigonometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTrigonometriPage"));
 const SmaLimitTrigonometriTakHinggaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLimitTrigonometriTakHinggaPage"));
+const SmaTurunanTrigonometriDasarAturanRantaiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTurunanTrigonometriDasarAturanRantaiPage"));
+const SmaPenerapanTurunanTrigonometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanTurunanTrigonometriPage"));
 const SmaKonsepSifatTurunanAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepSifatTurunanAljabarPage"));
 const SmaPenerapanTurunanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanTurunanPage"));
 const SmaBentukUmumPersamaanKuadratPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBentukUmumPersamaanKuadratPage"));
@@ -367,6 +369,9 @@ const SmaPeluangKejadianMajemukPage = lazy(() => import("./pages/ruang-untuk-gur
 const SmaEksponenLogaritmaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaEksponenLogaritmaPage"));
 const SmaKonsepIntegralTakTentuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepIntegralTakTentuPage"));
 const SmaIntegralSubstitusiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntegralSubstitusiPage"));
+const SmaIntegralFungsiTrigonometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntegralFungsiTrigonometriPage"));
+const SmaTeknikPengintegralanTrigonometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTeknikPengintegralanTrigonometriPage"));
+const SmaPenerapanIntegralTrigonometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanIntegralTrigonometriPage"));
 const SmaIntegralParsialPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntegralParsialPage"));
 const SmaIntegralTentuFungsiAljabarPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntegralTentuFungsiAljabarPage"));
 const SmaPenerapanIntegralLuasDaerahPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanIntegralLuasDaerahPage"));
@@ -1706,6 +1711,18 @@ const AppInner = () => {
               element={<SmaIntegralSubstitusiPage />}
             />
             <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/integral-fungsi-trigonometri"
+              element={<SmaIntegralFungsiTrigonometriPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/teknik-pengintegralan"
+              element={<SmaTeknikPengintegralanTrigonometriPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
+              element={<SmaPenerapanIntegralTrigonometriPage />}
+            />
+            <Route
               path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/integral-parsial"
               element={<SmaIntegralParsialPage />}
             />
@@ -2064,6 +2081,14 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri-tak-hingga"
               element={<SmaLimitTrigonometriTakHinggaPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi-trigonometri/turunan-trigonometri-dan-aturan-rantai"
+              element={<SmaTurunanTrigonometriDasarAturanRantaiPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi-trigonometri/garis-singgung-dan-garis-normal"
+              element={<SmaPenerapanTurunanTrigonometriPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/konsep-dan-sifat-turunan-fungsi-aljabar"
