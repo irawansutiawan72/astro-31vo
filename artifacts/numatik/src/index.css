@@ -9464,3 +9464,20 @@ html.light-mode svg > rect:first-of-type:is(
     flex: 1 1 auto;
   }
 }
+
+/* Web: judul kartu menu boleh 3 baris */
+.menu-app-root.menu-web .menu-app-title {
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+/* Web: tombol Donasi di footer */
+.menu-web .menu-web-donate {
+  justify-self: start;
+  gap: 8px;
+  border-radius: 12px;
+  background: #fbbf24;
+  padding: 0 24px;
+  color: #0f172a;
+  font-weight: 700;
+}

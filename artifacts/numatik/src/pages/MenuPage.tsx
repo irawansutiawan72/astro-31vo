@@ -31,6 +31,9 @@ type DeepSearchItem = { path: string; title: string; content: string };
 const normalizeBrandName = (text: string) => text.replace(/NUMATIK/gi, "Numatik");
 
 const formatMenuLabel = (label: string) => {
+  if (/[А-ЯЁ]/.test(label) && label === label.toLocaleUpperCase("ru")) {
+    return label.charAt(0) + label.slice(1).toLocaleLowerCase("ru");
+  }
   if (!/[A-Za-z]/.test(label)) return label;
   const acronyms = new Set(["AI", "LKPD", "TKA", "RPP", "SD", "SMP", "SMA"]);
   return label

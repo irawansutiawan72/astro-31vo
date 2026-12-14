@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Gamepad2 } from "lucide-react";
+import { BookOpen, CheckCircle2, Gamepad2, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -74,8 +74,9 @@ const WebMenuInfo = () => {
             ))}
             <Link
               to="/donasi"
-              className="inline-flex min-h-11 items-center text-[color:var(--menu-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="menu-web-donate inline-flex min-h-11 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
+              <Heart aria-hidden="true" className="h-4 w-4" />
               {t("menu.webInfo.links.donate")}
             </Link>
           </nav>
