@@ -74,6 +74,7 @@ const SmaTopicMenuPage = () => {
     "eksponen-dan-logaritma": "animation-submaterial-route sma-exponent-logarithm-route",
     "barisan-dan-deret": "animation-submaterial-route sma-barisan-deret-route",
     "vektor-dan-operasinya": "animation-submaterial-route sma-vektor-route",
+    "geometri-analitik-vektor-dimensi-tiga": "animation-submaterial-route sma-vektor-route",
     "perbandingan-trigonometri": "animation-submaterial-route sma-trigonometry-route",
     "limit-dan-kontinuitas": "animation-submaterial-route sma-trigonometry-route",
     "sistem-persamaan-dan-pertidaksamaan-linear": "animation-submaterial-route sma-linear-systems-route",

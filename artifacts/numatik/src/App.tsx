@@ -300,6 +300,10 @@ const SmaRelasiDanFungsiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaRe
 const SmaFungsiInversPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiInversPage"));
 const SmaFungsiKomposisiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaFungsiKomposisiPage"));
 const SmaPenerapanOperasiInversKomposisiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanOperasiInversKomposisiPage"));
+const SmaHiperbolaIrisanKerucutPage = lazy(() => import("./pages/ruang-untuk-guru/SmaHiperbolaIrisanKerucutPage"));
+const SmaElipsIrisanKerucutPage = lazy(() => import("./pages/ruang-untuk-guru/SmaElipsIrisanKerucutPage"));
+const SmaParabolaIrisanKerucutPage = lazy(() => import("./pages/ruang-untuk-guru/SmaParabolaIrisanKerucutPage"));
+const SmaPenerapanIrisanKerucutPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPenerapanIrisanKerucutPage"));
 const SmaDefinisiBentukUmumPersamaanLingkaranPage = lazy(() => import("./pages/ruang-untuk-guru/SmaDefinisiBentukUmumPersamaanLingkaranPage"));
 const SmaKuasaTitikLingkaranDanGarisPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKuasaTitikLingkaranDanGarisPage"));
 const SmaPersamaanGarisSinggungLingkaranPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPersamaanGarisSinggungLingkaranPage"));
@@ -398,6 +402,7 @@ const SmaBarisanDeretAritmetikaPage = lazy(() => import("./pages/ruang-untuk-gur
 const SmaBarisanDeretGeometriPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBarisanDeretGeometriPage"));
 const SmaDeretGeometriTakHinggaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaDeretGeometriTakHinggaPage"));
 const SmaKonsepDasarVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepDasarVektorPage"));
+const SmaKonsepDasarVektorR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepDasarVektorR3Page"));
 const SmaOperasiVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaOperasiVektorPage"));
 const SmaVektorPadaSistemKoordinatKartesiusPage = lazy(() => import("./pages/ruang-untuk-guru/SmaVektorPadaSistemKoordinatKartesiusPage"));
 const SmaSudutAntaraDuaVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSudutAntaraDuaVektorPage"));
@@ -1831,6 +1836,10 @@ const AppInner = () => {
               element={<SmaKonsepDasarVektorPage />}
             />
             <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/konsep-dasar-vektor-r3"
+              element={<SmaKonsepDasarVektorR3Page />}
+            />
+            <Route
               path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/operasi-vektor-secara-geometris"
               element={<SmaOperasiVektorPage />}
             />
@@ -2009,6 +2018,22 @@ const AppInner = () => {
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/lingkaran/definisi-dan-bentuk-umum-persamaan-lingkaran"
               element={<SmaDefinisiBentukUmumPersamaanLingkaranPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/parabola"
+              element={<SmaParabolaIrisanKerucutPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/elips"
+              element={<SmaElipsIrisanKerucutPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/hiperbola"
+              element={<SmaHiperbolaIrisanKerucutPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/penerapan-irisan-kerucut"
+              element={<SmaPenerapanIrisanKerucutPage />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/lingkaran/kuasa-titik-terhadap-lingkaran-dan-garis"

@@ -281,16 +281,23 @@ export const SMA_TOPICS: SmaTopic[] = [
     title: "Irisan Kerucut (Peminatan MIPA)",
     slug: "irisan-kerucut",
     subtopics: [
-      { title: "Parabola, Elips, dan Hiperbola (Persamaan dan Sifat-Sifat Geometrisnya)", slug: "parabola-elips-dan-hiperbola" },
+      { title: "Lingkaran", slug: "lingkaran" },
+      { title: "Parabola", slug: "parabola" },
+      { title: "Elips", slug: "elips" },
+      { title: "Hiperbola", slug: "hiperbola" },
       { title: "Penerapan Irisan Kerucut dalam Kehidupan Nyata", slug: "penerapan-irisan-kerucut" },
     ],
   },
   {
-    title: "Geometri Analitik / Vektor Dimensi Tiga (Lanjutan)",
+    title: "Vektor Dimensi Tiga (Lanjutan)",
     slug: "geometri-analitik-vektor-dimensi-tiga",
     subtopics: [
-      { title: "Persamaan Garis dan Bidang Datar dalam Ruang Tiga Dimensi", slug: "persamaan-garis-dan-bidang-datar" },
-      { title: "Aplikasi Vektor pada Pemodelan Geometri Ruang", slug: "aplikasi-vektor-pemodelan-geometri-ruang" },
+      { title: "Konsep Dasar Vektor pada R3", slug: "konsep-dasar-vektor-r3" },
+      { title: "Jumlah Vektor, Selisih Vektor dan Vektor Satuan pada R3", slug: "operasi-vektor-r3" },
+      { title: "Perkalian Vektor pada R3", slug: "perkalian-vektor-r3" },
+      { title: "Sudut Antara Dua Vektor pada R3", slug: "sudut-antara-dua-vektor-r3" },
+      { title: "Proyeksi Vektor pada R3", slug: "proyeksi-vektor-r3" },
+      { title: "Persamaan Garis dan Bidang Datar dalam Ruang Tiga Dimensi pada R3", slug: "persamaan-garis-dan-bidang-datar-r3" },
     ],
   },
 ];
