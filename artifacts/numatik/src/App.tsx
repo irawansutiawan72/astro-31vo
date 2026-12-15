@@ -404,9 +404,14 @@ const SmaDeretGeometriTakHinggaPage = lazy(() => import("./pages/ruang-untuk-gur
 const SmaKonsepDasarVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepDasarVektorPage"));
 const SmaKonsepDasarVektorR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaKonsepDasarVektorR3Page"));
 const SmaOperasiVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaOperasiVektorPage"));
+const SmaOperasiVektorR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaOperasiVektorR3Page"));
 const SmaVektorPadaSistemKoordinatKartesiusPage = lazy(() => import("./pages/ruang-untuk-guru/SmaVektorPadaSistemKoordinatKartesiusPage"));
+const SmaPerkalianVektorR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaPerkalianVektorR3Page"));
 const SmaSudutAntaraDuaVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaSudutAntaraDuaVektorPage"));
+const SmaSudutAntaraDuaVektorR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaSudutAntaraDuaVektorR3Page"));
 const SmaProyeksiVektorPage = lazy(() => import("./pages/ruang-untuk-guru/SmaProyeksiVektorPage"));
+const SmaProyeksiVektorR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaProyeksiVektorR3Page"));
+const SmaPersamaanGarisBidangR3Page = lazy(() => import("./pages/ruang-untuk-guru/SmaPersamaanGarisBidangR3Page"));
 const SmaBukuAnimasiTranslasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiTranslasiPage"));
 const SmaBukuAnimasiRefleksiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiRefleksiPage"));
 const SmaBukuAnimasiRotasiPage = lazy(() => import("./pages/ruang-untuk-guru/SmaBukuAnimasiRotasiPage"));
@@ -1840,6 +1845,14 @@ const AppInner = () => {
               element={<SmaKonsepDasarVektorR3Page />}
             />
             <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/operasi-vektor-r3"
+              element={<SmaOperasiVektorR3Page />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/perkalian-vektor-r3"
+              element={<SmaPerkalianVektorR3Page />}
+            />
+            <Route
               path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/operasi-vektor-secara-geometris"
               element={<SmaOperasiVektorPage />}
             />
@@ -1852,8 +1865,20 @@ const AppInner = () => {
               element={<SmaSudutAntaraDuaVektorPage />}
             />
             <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/sudut-antara-dua-vektor-r3"
+              element={<SmaSudutAntaraDuaVektorR3Page />}
+            />
+            <Route
               path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/proyeksi-vektor"
               element={<SmaProyeksiVektorPage />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/proyeksi-vektor-r3"
+              element={<SmaProyeksiVektorR3Page />}
+            />
+            <Route
+              path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/persamaan-garis-dan-bidang-datar-r3"
+              element={<SmaPersamaanGarisBidangR3Page />}
             />
             <Route
               path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/translasi"
