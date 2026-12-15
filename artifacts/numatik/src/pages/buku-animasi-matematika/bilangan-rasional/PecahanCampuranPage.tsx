@@ -1212,13 +1212,13 @@ const PecahanCampuranPage = () => {
                   <p className="font-body text-sm font-semibold text-purple-300 mb-3">{t.sec3FormulaTitle}</p>
                   <div className="space-y-3 text-white/70">
                     <div>
-                      <p className="font-body text-sm mb-2">{language === "id" ? "Cara 1 — Pecahan senilai dengan penyebut 100" : language === "en" ? "Method 1 — Equivalent fraction with denominator 100" : "方法1 — 分母が100の同値分数"}</p>
+                      <p className="font-body text-sm mb-2">{pickLang({ id: "Cara 1 — Pecahan senilai dengan penyebut 100", en: "Method 1 — Equivalent fraction with denominator 100", ja: "方法1 — 分母が100の同値分数", "ms-MY": "Cara 1 — Pecahan setara dengan penyebut 100", "zh-CN": "方法一 — 分母为100的等值分数", ru: "Способ 1 — равная дробь со знаменателем 100" }, language)}</p>
                       <div className="bg-slate-900/50 rounded p-4 text-center">
                         <BlockMath math="\frac{a}{b} = \frac{a \times k}{b \times k} = \frac{a \times k}{100}\quad (b \times k = 100)" />
                       </div>
                     </div>
                     <div>
-                      <p className="font-body text-sm mb-2">{language === "id" ? "Cara 2 — Kalikan dengan 100%" : language === "en" ? "Method 2 — Multiply by 100%" : "方法2 — 100%を掛ける"}</p>
+                      <p className="font-body text-sm mb-2">{pickLang({ id: "Cara 2 — Kalikan dengan 100%", en: "Method 2 — Multiply by 100%", ja: "方法2 — 100%を掛ける", "ms-MY": "Cara 2 — Darab dengan 100%", "zh-CN": "方法二 — 乘以100%", ru: "Способ 2 — умножить на 100%" }, language)}</p>
                       <div className="bg-slate-900/50 rounded p-4 text-center">
                         <BlockMath math="\frac{a}{b} = \frac{a}{b} \times 100\%" />
                       </div>

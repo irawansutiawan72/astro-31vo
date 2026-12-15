@@ -390,6 +390,387 @@ const translations = {
     nextLabel: "🚀 小数の四捨五入へ進む！",
     backBtn: "有理数に戻る",
   },
+  "ms-MY": {
+    pageTitle: "PEMBAHAGIAN PERPULUHAN",
+    pageSubtitle: "Tingkatan 1 - Nombor Rasional",
+    summaryLabel: "Ringkasan Utama",
+    tipsLabel: "Petua Penting",
+    discuss: "Penyelesaian:",
+    answer: "Jawapan:",
+    given: "Diberi:",
+    find: "Cari:",
+    solve: "Penyelesaian:",
+    step: (n: number) => `Langkah ${n}:`,
+    badgeEasy: "MUDAH", badgeMedium: "SEDERHANA", badgeHard: "SUKAR",
+    ex: (n: number) => `Contoh ${n}`,
+
+    sec1Title: "Pembahagian Perpuluhan dengan 10, 100, 1000",
+    sec1Summary: <>Membahagi nombor perpuluhan dengan <strong>10, 100 atau 1000</strong> adalah kebalikan pendaraban! Cuma <strong>alihkan titik perpuluhan ke kiri</strong> sebanyak bilangan sifar pada pembahagi. Bahagi 10? Alih 1 tempat ke kiri. Bahagi 100? Alih 2 tempat. Bahagi 1000? Alih 3 tempat. Sangat mudah!</>,
+    sec1FormulaTitle: "Peraturan Peralihan Titik Perpuluhan:",
+    div10: <>Alih titik perpuluhan <strong className="text-purple-300">1 tempat</strong> ke kiri</>,
+    div100: <>Alih titik perpuluhan <strong className="text-purple-300">2 tempat</strong> ke kiri</>,
+    div1000: <>Alih titik perpuluhan <strong className="text-purple-300">3 tempat</strong> ke kiri</>,
+    sec1Tips: [
+      "Kira bilangan sifar pada pembahagi (10, 100, 1000)",
+      "Jika digit sebelum titik perpuluhan tidak cukup, tambah sifar di hadapan",
+      <>Ingat: bahagi = alih titik ke <strong>KIRI</strong> (berlawanan dengan darab)</>,
+    ],
+    ex1Q: <>Kira <InlineMath math="234,5 \div 10" /></>,
+    ex1s1desc: "Pembahagi ialah 10 (ada 1 sifar)",
+    ex1s2: "Alih titik perpuluhan 1 tempat ke kiri",
+    ex2Q: <>Kira <InlineMath math="3456,78 \div 1000" /></>,
+    ex2s1desc: "Pembahagi ialah 1000 (ada 3 sifar)",
+    ex2s2: "Alih titik perpuluhan 3 tempat ke kiri",
+    ex3Q: <>Kira <InlineMath math="3456.78 \div 100,000" /></>,
+    ex3s1desc: "Pembahagi ialah 100,000 (ada 5 sifar)",
+    ex3s2: "Perhatikan bahawa 3456.78 hanya mempunyai 4 digit sebelum titik perpuluhan",
+    ex3s2desc: <>Kita perlu tambah 1 sifar di hadapan: <InlineMath math="03456.78" /></>,
+    ex3s3: "Alih titik perpuluhan 5 tempat ke kiri",
+
+    sec2Title: "Perpuluhan Dibahagi Perpuluhan",
+    sec2Summary: <>Membahagi perpuluhan dengan perpuluhan lain memerlukan helah khas: <strong>jadikan pembahagi nombor bulat dahulu!</strong> Caranya? Darabkan nombor yang dibahagi dan pembahagi dengan nombor yang sama (10, 100 atau 1000) sehingga pembahagi menjadi nombor bulat. Kemudian bahagi seperti biasa!</>,
+    sec2FormulaTitle: "Strategi Pembahagian Perpuluhan:",
+    sec2FormulaNote: <>dengan <InlineMath math="n" /> ialah 10, 100 atau 1000 supaya pembahagi menjadi nombor bulat</>,
+    sec2IllusTitle: "Ilustrasi Konsep:",
+    sec2Tips: [
+      "Fokus pada pembahagi — kira bilangan tempat perpuluhannya",
+      "Darabkan nombor yang dibahagi dan pembahagi dengan kuasa 10 yang sama",
+      "Apabila pembahagi sudah nombor bulat, bahagi seperti biasa",
+    ],
+    illus1desc1: "Pembahagi 0.7 mempunyai 1 tempat perpuluhan",
+    illus1desc2: "Darabkan kedua-duanya dengan 10",
+    illus2desc1: "Pembahagi 0.012 mempunyai 3 tempat perpuluhan",
+    illus2desc2: "Darabkan kedua-duanya dengan 1000",
+
+    ex4Q: <>Kira <InlineMath math="14.245 \div 0.7" /></>,
+    ex4s1: "Tukar kepada pecahan",
+    ex4s2: "Darabkan pengangka dan penyebut dengan 10",
+    ex4s3: "Lakukan pembahagian",
+    ex5Q: <>Kira <InlineMath math="1.03248 \div 0.012" /></>,
+    ex5s1: "Tukar kepada pecahan",
+    ex5s2: "Pembahagi mempunyai 3 tempat perpuluhan — darab dengan 1000",
+    ex5s3: "Lakukan pembahagian",
+    ex6Q: <>Kira <InlineMath math="0,4563 \div 0,0015" /></>,
+    ex6s1: "Tukar kepada pecahan",
+    ex6s2: "Pembahagi mempunyai 4 tempat perpuluhan — darab dengan 10,000",
+    ex6s3: "Lakukan pembahagian",
+
+    sec3Title: "Aplikasi dalam Kehidupan Harian",
+    sec3Summary: <>Pembahagian perpuluhan bukan sekadar teori di kelas! Anda akan sering menemuinya dalam kehidupan sebenar — contohnya ketika <strong>mengira harga seunit</strong>, <strong>membahagi makanan</strong>, atau <strong>mencari laju purata</strong>. Mari berlatih dengan contoh praktikal!</>,
+    sec3UsageTitle: "Contoh Harian:",
+    usage1: "Harga seunit",
+    usage1desc: "$15.75 ÷ 2.5 kg",
+    usage2: "Penggunaan bahan api",
+    usage2desc: "125.5 km ÷ 8.5 liter",
+    usage3: "Pembahagian panjang",
+    usage3desc: "18.6 m ÷ 1.2 bahagian",
+    sec3Tips: [
+      "Baca soalan bercerita dengan teliti — kenal pasti nombor yang dibahagi dan pembahagi",
+      "Beri perhatian kepada unit dalam soalan (wang, kg, meter, liter)",
+      "Gunakan teknik menjadikan pembahagi nombor bulat untuk memudahkan",
+    ],
+    ex7Q: "Andi membeli 2.5 kg gula dengan harga $37.50. Berapakah harga gula sekilogram?",
+    ex7given1: "Jumlah harga = $37.50",
+    ex7given2: "Berat gula = 2.5 kg",
+    ex7find: "Harga sekilogram",
+    ex7pricePerKg: "Harga sekilogram = ",
+    ex7multiply: "Darab dengan 10:",
+    ex7ans: <>Harga gula sekilogram ialah <strong>$15.00</strong></>,
+
+    ex8Q: "Sebuah kereta bergerak sejauh 187.5 km menggunakan 12.5 liter petrol. Berapa kilometer kereta itu boleh bergerak bagi setiap liter petrol?",
+    ex8given1: "Jarak perjalanan = 187.5 km",
+    ex8given2: "Petrol digunakan = 12.5 liter",
+    ex8find: "Jarak bagi setiap liter petrol",
+    ex8distPerLitre: "Jarak setiap liter = ",
+    ex8multiply: "Darab dengan 10:",
+    ex8calc: "Kira:",
+    ex8ans: <>Kereta itu boleh bergerak <strong>15 km bagi setiap liter petrol</strong></>,
+
+    ex9Q: "Seutas tali sepanjang 24.36 meter hendak dipotong. Setiap potongan sepanjang 0.84 meter. Berapa potongan boleh dipotong dan berapa baki tali?",
+    ex9given1: "Panjang tali = 24.36 meter",
+    ex9given2: "Panjang setiap potongan = 0.84 meter",
+    ex9find: "Bilangan potongan dan baki tali",
+    ex9numPieces: "Bilangan potongan = ",
+    ex9multiply: "Darab dengan 100:",
+    ex9check: "Semak:",
+    ex9ans: <>Kita peroleh <strong>29 potong tali</strong> dengan <strong>tiada baki</strong> (habis dibahagi)</>,
+
+    sumTitle: "➗ RINGKASAN LENGKAP",
+    sumSubtitle: "Pembahagian Perpuluhan — Tingkatan 1",
+    sumSec1Label: "Peraturan Pembahagian Perpuluhan",
+    sumCards: [
+      { label: "Darab kedua-duanya supaya pembahagi menjadi nombor bulat", desc: "4.8 ÷ 0.12 → darab ×100 → 480 ÷ 12 = 40. Sentiasa darab kedua-duanya dengan 10ⁿ yang sama!", color: "from-green-900/70 to-green-800/30 border-green-500/50 text-green-200" },
+      { label: "Bilangan tempat perpuluhan menentukan pendarab", desc: "Pembahagi 0.12 ada 2 tempat perpuluhan → darab ×100. Pembahagi 0.5 ada 1 tempat → darab ×10.", color: "from-teal-900/70 to-teal-800/30 border-teal-500/50 text-teal-200" },
+      { label: "Pembahagian dengan 10, 100, 1000", desc: "Alih titik ke kiri! 56.4 ÷ 10 = 5.64. 56.4 ÷ 100 = 0.564. 56.4 ÷ 1000 = 0.0564", color: "from-emerald-900/70 to-emerald-800/30 border-emerald-500/50 text-emerald-200" },
+      { label: "Hasil boleh terhad atau berulang", desc: "1 ÷ 3 = 0.333... (berulang). 1 ÷ 4 = 0.25 (terhad). Kenali kedua-duanya!", color: "from-cyan-900/70 to-cyan-800/30 border-cyan-500/50 text-cyan-200" },
+    ],
+    sumSec2Label: "Petua & Helah",
+    sumTips: [
+      { icon: "🎯", tip: "SENTIASA jadikan pembahagi nombor bulat!", detail: "Peraturan emas pembahagian perpuluhan: jadikan pembahagi nombor bulat dengan mendarab ×10ⁿ. Kemudian bahagi seperti biasa.", color: "bg-green-900/30 border-green-500/30" },
+      { icon: "⬅️", tip: "÷10ⁿ = alih titik ke kiri n langkah", detail: "123.4 ÷ 100 = 1.234. Cuma alih titik — tidak perlu pengiraan panjang!", color: "bg-teal-900/30 border-teal-500/30" },
+      { icon: "✅", tip: "Semak dengan pendaraban songsang", detail: "Jika 4.8 ÷ 0.12 = 40, semak: 40 × 0.12 = 4.8 ✓. Sangat mudah menyemak jawapan!", color: "bg-emerald-900/30 border-emerald-500/30" },
+      { icon: "🎲", tip: "Anggar kemunasabahan jawapan", detail: "4.8 ÷ 0.12 ≈ 5 ÷ 0.1 = 50. Jawapan 40 hampir dengan anggaran 50 → munasabah! Jika anda dapat 4 atau 400, ada yang salah.", color: "bg-cyan-900/30 border-cyan-500/30" },
+    ],
+    conclusionTitle: "KESIMPULAN",
+    conclusionBody: <>Pembahagian perpuluhan mempunyai <strong className="text-green-300">satu strategi utama: jadikan pembahagi nombor bulat</strong> dengan mendarab kedua-duanya dengan 10ⁿ. Apabila pembahagi sudah bulat, bahagi seperti biasa. Untuk pembahagian dengan 10ⁿ, cuma <strong className="text-yellow-300">alihkan titik perpuluhan ke kiri</strong> — tanpa perlu mengira!</>,
+    tags: ["Darab ×10ⁿ Dahulu", "Jadikan Pembahagi Bulat", "÷10ⁿ = Alih ke Kiri", "Semak × Songsang", "Anggar Kemunasabahan"],
+    nextLabel: "🚀 Teruskan ke Pembundaran Perpuluhan!",
+    backBtn: "Kembali ke Nombor Rasional",
+  },
+  "zh-CN": {
+    pageTitle: "小数除法",
+    pageSubtitle: "七年级 - 有理数",
+    summaryLabel: "要点总结",
+    tipsLabel: "重要提示",
+    discuss: "解：",
+    answer: "答：",
+    given: "已知：",
+    find: "求：",
+    solve: "解：",
+    step: (n: number) => `第${n}步：`,
+    badgeEasy: "简单", badgeMedium: "中等", badgeHard: "困难",
+    ex: (n: number) => `例题 ${n}`,
+
+    sec1Title: "小数除以 10、100、1000",
+    sec1Summary: <>把一个小数除以 <strong>10、100 或 1000</strong> 是乘法的逆过程！只需 <strong>把小数点向左移</strong> 移动的位数等于除数中0的个数。除以10？左移1位。除以100？左移2位。除以1000？左移3位。非常简单！</>,
+    sec1FormulaTitle: "小数点移动规则：",
+    div10: <>小数点移动 <strong className="text-purple-300">1位</strong> 向左</>,
+    div100: <>小数点移动 <strong className="text-purple-300">2位</strong> 向左</>,
+    div1000: <>小数点移动 <strong className="text-purple-300">3位</strong> 向左</>,
+    sec1Tips: [
+      "数一数除数（10、100、1000）中有几个0",
+      "如果小数点前的位数不够，在前面补0",
+      <>记住：除法 = 小数点向 <strong>左</strong> 移（与乘法相反）</>,
+    ],
+    ex1Q: <>计算 <InlineMath math="234,5 \div 10" /></>,
+    ex1s1desc: "除数是10（有1个0）",
+    ex1s2: "小数点向左移1位",
+    ex2Q: <>计算 <InlineMath math="3456,78 \div 1000" /></>,
+    ex2s1desc: "除数是1000（有3个0）",
+    ex2s2: "小数点向左移3位",
+    ex3Q: <>计算 <InlineMath math="3456.78 \div 100,000" /></>,
+    ex3s1desc: "除数是100,000（有5个0）",
+    ex3s2: "注意 3456.78 小数点前只有4位",
+    ex3s2desc: <>需要在前面补1个0： <InlineMath math="03456.78" /></>,
+    ex3s3: "小数点向左移5位",
+
+    sec2Title: "小数除以小数",
+    sec2Summary: <>小数除以小数需要一个专门的方法： <strong>先把除数化为整数！</strong> 怎么做？把被除数和除数同时乘以同一个数（10、100或1000），直到除数变为整数，然后照常相除！</>,
+    sec2FormulaTitle: "小数除法策略：",
+    sec2FormulaNote: <>其中 <InlineMath math="n" /> 取10、100或1000，使除数变为整数</>,
+    sec2IllusTitle: "概念图示：",
+    sec2Tips: [
+      "关注除数——数它有几位小数",
+      "被除数和除数同乘相同的10的幂",
+      "除数变为整数后照常计算",
+    ],
+    illus1desc1: "除数0.7有1位小数",
+    illus1desc2: "两个数同乘10",
+    illus2desc1: "除数0.012有3位小数",
+    illus2desc2: "两个数同乘1000",
+
+    ex4Q: <>计算 <InlineMath math="14.245 \div 0.7" /></>,
+    ex4s1: "写成分数",
+    ex4s2: "分子和分母同乘10",
+    ex4s3: "进行除法运算",
+    ex5Q: <>计算 <InlineMath math="1.03248 \div 0.012" /></>,
+    ex5s1: "写成分数",
+    ex5s2: "除数有3位小数——乘以1000",
+    ex5s3: "进行除法运算",
+    ex6Q: <>计算 <InlineMath math="0,4563 \div 0,0015" /></>,
+    ex6s1: "写成分数",
+    ex6s2: "除数有4位小数——乘以10,000",
+    ex6s3: "进行除法运算",
+
+    sec3Title: "生活中的应用",
+    sec3Summary: <>小数除法不只是课堂理论！生活中经常遇到——例如 <strong>计算单价</strong>, <strong>分食物</strong>，或者 <strong>求平均速度</strong>。我们用实际例子来练习吧！</>,
+    sec3UsageTitle: "生活实例：",
+    usage1: "单价",
+    usage1desc: "$15.75 ÷ 2.5 kg",
+    usage2: "油耗",
+    usage2desc: "125.5 千米 ÷ 8.5 升",
+    usage3: "长度分割",
+    usage3desc: "18.6 米 ÷ 1.2 段",
+    sec3Tips: [
+      "仔细读应用题——分清被除数和除数",
+      "注意题目中的单位（货币、千克、米、升）",
+      "用“除数化整数”的方法简化计算",
+    ],
+    ex7Q: "Andi 花 $37.50 买了2.5千克糖。每千克糖多少钱？",
+    ex7given1: "总价 = $37.50",
+    ex7given2: "糖的重量 = 2.5 kg",
+    ex7find: "每千克价格",
+    ex7pricePerKg: "每千克价格 = ",
+    ex7multiply: "同乘10：",
+    ex7ans: <>每千克糖的价格是 <strong>$15.00</strong></>,
+
+    ex8Q: "一辆汽车行驶187.5千米用了12.5升汽油。每升汽油可以行驶多少千米？",
+    ex8given1: "行驶路程 = 187.5 千米",
+    ex8given2: "耗油量 = 12.5 升",
+    ex8find: "每升汽油行驶的路程",
+    ex8distPerLitre: "每升行驶路程 = ",
+    ex8multiply: "同乘10：",
+    ex8calc: "计算：",
+    ex8ans: <>这辆车可以行驶 <strong>每升汽油15千米</strong></>,
+
+    ex9Q: "一根长24.36米的绳子要剪成小段，每段长0.84米。可以剪多少段？还剩多少绳子？",
+    ex9given1: "绳长 = 24.36 米",
+    ex9given2: "每段长度 = 0.84 米",
+    ex9find: "段数和剩余长度",
+    ex9numPieces: "段数 = ",
+    ex9multiply: "同乘100：",
+    ex9check: "验算：",
+    ex9ans: <>得到 <strong>29段绳子</strong> 与 <strong>没有剩余</strong> （正好除尽）</>,
+
+    sumTitle: "➗ 完整总结",
+    sumSubtitle: "小数除法 — 七年级",
+    sumSec1Label: "小数除法法则",
+    sumCards: [
+      { label: "两数同乘，使除数变为整数", desc: "4.8 ÷ 0.12 → 同乘100 → 480 ÷ 12 = 40。两个数一定要乘同一个10ⁿ！", color: "from-green-900/70 to-green-800/30 border-green-500/50 text-green-200" },
+      { label: "小数位数决定乘几", desc: "除数0.12有2位小数 → 乘100。除数0.5有1位小数 → 乘10。", color: "from-teal-900/70 to-teal-800/30 border-teal-500/50 text-teal-200" },
+      { label: "除以10、100、1000", desc: "小数点左移！56.4 ÷ 10 = 5.64。56.4 ÷ 100 = 0.564。56.4 ÷ 1000 = 0.0564", color: "from-emerald-900/70 to-emerald-800/30 border-emerald-500/50 text-emerald-200" },
+      { label: "结果可能是有限小数或循环小数", desc: "1 ÷ 3 = 0.333...（循环）。1 ÷ 4 = 0.25（有限）。两种都要认识！", color: "from-cyan-900/70 to-cyan-800/30 border-cyan-500/50 text-cyan-200" },
+    ],
+    sumSec2Label: "技巧与窍门",
+    sumTips: [
+      { icon: "🎯", tip: "一定要把除数化为整数！", detail: "小数除法的黄金法则：乘以10ⁿ把除数化为整数，再照常相除。", color: "bg-green-900/30 border-green-500/30" },
+      { icon: "⬅️", tip: "÷10ⁿ = 小数点左移n位", detail: "123.4 ÷ 100 = 1.234。移动小数点即可——无需列长算式！", color: "bg-teal-900/30 border-teal-500/30" },
+      { icon: "✅", tip: "用乘法逆运算验证", detail: "如果 4.8 ÷ 0.12 = 40，验算：40 × 0.12 = 4.8 ✓。检查答案很方便！", color: "bg-emerald-900/30 border-emerald-500/30" },
+      { icon: "🎲", tip: "估算结果是否合理", detail: "4.8 ÷ 0.12 ≈ 5 ÷ 0.1 = 50。结果40接近估算值50 → 合理！如果得到4或400，说明有问题。", color: "bg-cyan-900/30 border-cyan-500/30" },
+    ],
+    conclusionTitle: "结论",
+    conclusionBody: <>小数除法只有 <strong className="text-green-300">一个核心策略：把除数化为整数</strong> ——两数同乘10ⁿ。除数成为整数后照常相除。除以10ⁿ时，只需 <strong className="text-yellow-300">把小数点向左移</strong> ——根本不用计算！</>,
+    tags: ["先乘10ⁿ", "除数化整", "÷10ⁿ = 左移", "用乘法验算", "估算合理性"],
+    nextLabel: "🚀 继续学习小数的近似数！",
+    backBtn: "返回有理数",
+  },
+  "ru": {
+    pageTitle: "ДЕЛЕНИЕ ДЕСЯТИЧНЫХ ДРОБЕЙ",
+    pageSubtitle: "7 класс - Рациональные числа",
+    summaryLabel: "Главное",
+    tipsLabel: "Важные советы",
+    discuss: "Решение:",
+    answer: "Ответ:",
+    given: "Дано:",
+    find: "Найти:",
+    solve: "Решение:",
+    step: (n: number) => `Шаг ${n}:`,
+    badgeEasy: "ЛЕГКО", badgeMedium: "СРЕДНЕ", badgeHard: "СЛОЖНО",
+    ex: (n: number) => `Пример ${n}`,
+
+    sec1Title: "Деление десятичной дроби на 10, 100, 1000",
+    sec1Summary: <>Деление десятичной дроби на <strong>10, 100 или 1000</strong> — действие, обратное умножению! Просто <strong>перенесите разделитель влево</strong> на столько знаков, сколько нулей в делителе. На 10 — на 1 знак, на 100 — на 2, на 1000 — на 3. Очень легко!</>,
+    sec1FormulaTitle: "Правило переноса разделителя:",
+    div10: <>Переносим разделитель <strong className="text-purple-300">на 1 знак</strong> влево</>,
+    div100: <>Переносим разделитель <strong className="text-purple-300">на 2 знака</strong> влево</>,
+    div1000: <>Переносим разделитель <strong className="text-purple-300">на 3 знака</strong> влево</>,
+    sec1Tips: [
+      "Посчитайте нули в делителе (10, 100, 1000)",
+      "Если перед разделителем не хватает цифр, допишите нули спереди",
+      <>Помните: деление = разделитель <strong>ВЛЕВО</strong> (наоборот, чем при умножении)</>,
+    ],
+    ex1Q: <>Вычислите <InlineMath math="234,5 \div 10" /></>,
+    ex1s1desc: "Делитель 10 (один ноль)",
+    ex1s2: "Переносим разделитель на 1 знак влево",
+    ex2Q: <>Вычислите <InlineMath math="3456,78 \div 1000" /></>,
+    ex2s1desc: "Делитель 1000 (три нуля)",
+    ex2s2: "Переносим разделитель на 3 знака влево",
+    ex3Q: <>Вычислите <InlineMath math="3456.78 \div 100,000" /></>,
+    ex3s1desc: "Делитель 100 000 (пять нулей)",
+    ex3s2: "Заметим, что у 3456.78 только 4 цифры перед разделителем",
+    ex3s2desc: <>Нужно дописать 1 ноль спереди: <InlineMath math="03456.78" /></>,
+    ex3s3: "Переносим разделитель на 5 знаков влево",
+
+    sec2Title: "Деление десятичной дроби на десятичную",
+    sec2Summary: <>Чтобы разделить одну десятичную дробь на другую, нужен особый приём: <strong>сначала сделайте делитель целым числом!</strong> Как? Умножьте делимое и делитель на одно и то же число (10, 100 или 1000), пока делитель не станет целым. Затем делите как обычно!</>,
+    sec2FormulaTitle: "Как делить десятичные дроби:",
+    sec2FormulaNote: <>где <InlineMath math="n" /> равно 10, 100 или 1000, чтобы делитель стал целым числом</>,
+    sec2IllusTitle: "Иллюстрация:",
+    sec2Tips: [
+      "Смотрим на делитель — считаем знаки после разделителя",
+      "Умножаем делимое и делитель на одну и ту же степень 10",
+      "Когда делитель стал целым, делим как обычно",
+    ],
+    illus1desc1: "У делителя 0.7 один знак после разделителя",
+    illus1desc2: "Умножаем оба числа на 10",
+    illus2desc1: "У делителя 0.012 три знака после разделителя",
+    illus2desc2: "Умножаем оба числа на 1000",
+
+    ex4Q: <>Вычислите <InlineMath math="14.245 \div 0.7" /></>,
+    ex4s1: "Записываем в виде дроби",
+    ex4s2: "Умножаем числитель и знаменатель на 10",
+    ex4s3: "Выполняем деление",
+    ex5Q: <>Вычислите <InlineMath math="1.03248 \div 0.012" /></>,
+    ex5s1: "Записываем в виде дроби",
+    ex5s2: "У делителя 3 знака — умножаем на 1000",
+    ex5s3: "Выполняем деление",
+    ex6Q: <>Вычислите <InlineMath math="0,4563 \div 0,0015" /></>,
+    ex6s1: "Записываем в виде дроби",
+    ex6s2: "У делителя 4 знака — умножаем на 10 000",
+    ex6s3: "Выполняем деление",
+
+    sec3Title: "Применение в жизни",
+    sec3Summary: <>Деление десятичных дробей — не только школьная теория! Оно часто встречается в жизни, например когда нужно <strong>найти цену за единицу</strong>, <strong>разделить продукты</strong>или <strong>найти среднюю скорость</strong>. Потренируемся на практических примерах!</>,
+    sec3UsageTitle: "Примеры из жизни:",
+    usage1: "Цена за единицу",
+    usage1desc: "$15.75 ÷ 2.5 kg",
+    usage2: "Расход топлива",
+    usage2desc: "125.5 км ÷ 8.5 л",
+    usage3: "Деление длины",
+    usage3desc: "18.6 м ÷ 1.2 части",
+    sec3Tips: [
+      "Внимательно читайте задачу — определите делимое и делитель",
+      "Следите за единицами (деньги, кг, метры, литры)",
+      "Для удобства делайте делитель целым числом",
+    ],
+    ex7Q: "Анди купил 2.5 кг сахара за $37.50. Сколько стоит килограмм сахара?",
+    ex7given1: "Общая стоимость = $37.50",
+    ex7given2: "Масса сахара = 2.5 кг",
+    ex7find: "Цена за килограмм",
+    ex7pricePerKg: "Цена за кг = ",
+    ex7multiply: "Умножаем на 10:",
+    ex7ans: <>Килограмм сахара стоит <strong>$15.00</strong></>,
+
+    ex8Q: "Автомобиль проехал 187.5 км, израсходовав 12.5 л бензина. Сколько километров он проезжает на одном литре?",
+    ex8given1: "Пройденный путь = 187.5 км",
+    ex8given2: "Израсходовано бензина = 12.5 л",
+    ex8find: "Путь на одном литре",
+    ex8distPerLitre: "Путь на 1 литр = ",
+    ex8multiply: "Умножаем на 10:",
+    ex8calc: "Вычисляем:",
+    ex8ans: <>Автомобиль проезжает <strong>15 км на одном литре бензина</strong></>,
+
+    ex9Q: "Верёвку длиной 24.36 м нужно разрезать на куски по 0.84 м. Сколько кусков получится и сколько верёвки останется?",
+    ex9given1: "Длина верёвки = 24.36 м",
+    ex9given2: "Длина куска = 0.84 м",
+    ex9find: "Число кусков и остаток",
+    ex9numPieces: "Число кусков = ",
+    ex9multiply: "Умножаем на 100:",
+    ex9check: "Проверка:",
+    ex9ans: <>Получаем <strong>29 кусков верёвки</strong> и <strong>без остатка</strong> (делится нацело)</>,
+
+    sumTitle: "➗ ПОЛНЫЙ КОНСПЕКТ",
+    sumSubtitle: "Деление десятичных дробей — 7 класс",
+    sumSec1Label: "Правила деления десятичных дробей",
+    sumCards: [
+      { label: "Умножай оба числа, чтобы делитель стал целым", desc: "4.8 ÷ 0.12 → ×100 → 480 ÷ 12 = 40. Умножай оба числа на одно и то же 10ⁿ!", color: "from-green-900/70 to-green-800/30 border-green-500/50 text-green-200" },
+      { label: "Число знаков определяет множитель", desc: "У делителя 0.12 два знака → ×100. У делителя 0.5 один знак → ×10.", color: "from-teal-900/70 to-teal-800/30 border-teal-500/50 text-teal-200" },
+      { label: "Деление на 10, 100, 1000", desc: "Разделитель влево! 56.4 ÷ 10 = 5.64. 56.4 ÷ 100 = 0.564. 56.4 ÷ 1000 = 0.0564", color: "from-emerald-900/70 to-emerald-800/30 border-emerald-500/50 text-emerald-200" },
+      { label: "Результат — конечная или периодическая дробь", desc: "1 ÷ 3 = 0.333... (периодическая). 1 ÷ 4 = 0.25 (конечная). Различай обе!", color: "from-cyan-900/70 to-cyan-800/30 border-cyan-500/50 text-cyan-200" },
+    ],
+    sumSec2Label: "Советы и приёмы",
+    sumTips: [
+      { icon: "🎯", tip: "ВСЕГДА делай делитель целым числом!", detail: "Золотое правило: сделай делитель целым, умножив на 10ⁿ, а затем дели как обычно.", color: "bg-green-900/30 border-green-500/30" },
+      { icon: "⬅️", tip: "÷10ⁿ = разделитель влево на n знаков", detail: "123.4 ÷ 100 = 1.234. Просто перенеси разделитель — длинные вычисления не нужны!", color: "bg-teal-900/30 border-teal-500/30" },
+      { icon: "✅", tip: "Проверяйте обратным действием", detail: "Если 4.8 ÷ 0.12 = 40, проверь: 40 × 0.12 = 4.8 ✓. Проверить ответ очень просто!", color: "bg-emerald-900/30 border-emerald-500/30" },
+      { icon: "🎲", tip: "Прикинь, разумен ли результат", detail: "4.8 ÷ 0.12 ≈ 5 ÷ 0.1 = 50. Ответ 40 близок к прикидке 50 — разумно! Если вышло 4 или 400, что-то не так.", color: "bg-cyan-900/30 border-cyan-500/30" },
+    ],
+    conclusionTitle: "ВЫВОД",
+    conclusionBody: <>В делении десятичных дробей есть <strong className="text-green-300">один главный приём: сделать делитель целым</strong> , умножив оба числа на 10ⁿ. Когда делитель целый, делите как обычно. При делении на 10ⁿ просто <strong className="text-yellow-300">перенесите разделитель влево</strong> — считать не нужно!</>,
+    tags: ["Сначала умножь на 10ⁿ", "Сделай делитель целым", "÷10ⁿ = влево", "Проверка умножением", "Прикидка результата"],
+    nextLabel: "🚀 Вперёд, к округлению десятичных дробей!",
+    backBtn: "Назад к рациональным числам",
+  },
 };
 
 const PembagianBentukDesimalPage = () => {
@@ -456,7 +837,7 @@ const PembagianBentukDesimalPage = () => {
               <div className="bg-black/30 rounded-lg p-4">
                 <h5 className="text-cyan-300 text-sm font-semibold mb-2">{t.discuss}</h5>
                 <div className="text-white/80 text-sm font-body space-y-2">
-                  <p><strong>{t.step(1)}</strong> {t.badgeEasy === "MUDAH" ? "Identifikasi pembagi" : t.badgeEasy === "EASY" ? "Identify the divisor" : "除数を確認する"}</p>
+                  <p><strong>{t.step(1)}</strong> {pickLang({ id: "Identifikasi pembagi", en: "Identify the divisor", ja: "除数を確認する", "ms-MY": "Kenal pasti pembahagi", "zh-CN": "确定除数", ru: "Определяем делитель" }, language)}</p>
                   <div className="pl-4">{t.ex1s1desc}</div>
                   <p><strong>{t.step(2)}</strong> {t.ex1s2}</p>
                   <div className="pl-4"><InlineMath math="234,5 \rightarrow 23,45" /></div>
@@ -474,7 +855,7 @@ const PembagianBentukDesimalPage = () => {
               <div className="bg-black/30 rounded-lg p-4">
                 <h5 className="text-cyan-300 text-sm font-semibold mb-2">{t.discuss}</h5>
                 <div className="text-white/80 text-sm font-body space-y-2">
-                  <p><strong>{t.step(1)}</strong> {t.badgeEasy === "MUDAH" ? "Identifikasi pembagi" : t.badgeEasy === "EASY" ? "Identify the divisor" : "除数を確認する"}</p>
+                  <p><strong>{t.step(1)}</strong> {pickLang({ id: "Identifikasi pembagi", en: "Identify the divisor", ja: "除数を確認する", "ms-MY": "Kenal pasti pembahagi", "zh-CN": "确定除数", ru: "Определяем делитель" }, language)}</p>
                   <div className="pl-4">{t.ex2s1desc}</div>
                   <p><strong>{t.step(2)}</strong> {t.ex2s2}</p>
                   <div className="pl-4"><InlineMath math="3456,78 \rightarrow 3,45678" /></div>
@@ -492,7 +873,7 @@ const PembagianBentukDesimalPage = () => {
               <div className="bg-black/30 rounded-lg p-4">
                 <h5 className="text-cyan-300 text-sm font-semibold mb-2">{t.discuss}</h5>
                 <div className="text-white/80 text-sm font-body space-y-2">
-                  <p><strong>{t.step(1)}</strong> {t.badgeEasy === "MUDAH" ? "Identifikasi pembagi" : t.badgeEasy === "EASY" ? "Identify the divisor" : "除数を確認する"}</p>
+                  <p><strong>{t.step(1)}</strong> {pickLang({ id: "Identifikasi pembagi", en: "Identify the divisor", ja: "除数を確認する", "ms-MY": "Kenal pasti pembahagi", "zh-CN": "确定除数", ru: "Определяем делитель" }, language)}</p>
                   <div className="pl-4">{t.ex3s1desc}</div>
                   <p><strong>{t.step(2)}</strong> {t.ex3s2}</p>
                   <div className="pl-4">{t.ex3s2desc}</div>
@@ -521,7 +902,7 @@ const PembagianBentukDesimalPage = () => {
             <div className="bg-purple-500/20 border border-purple-500/30 rounded-lg p-4">
               <h4 className="text-purple-300 font-semibold text-sm mb-3">{t.sec2FormulaTitle}</h4>
               <div className="bg-black/30 rounded-lg p-4 text-center">
-                <p className="text-white/90 text-sm mb-2">{language === "id" ? "Ubah bentuk pembagian menjadi pecahan:" : language === "en" ? "Convert to a fraction:" : "分数の形に変換する："}</p>
+                <p className="text-white/90 text-sm mb-2">{pickLang({ id: "Ubah bentuk pembagian menjadi pecahan:", en: "Convert to a fraction:", ja: "分数の形に変換する：", "ms-MY": "Tukar bentuk pembahagian kepada pecahan:", "zh-CN": "把除法写成分数：", ru: "Записываем деление в виде дроби:" }, language)}</p>
                 <BlockMath math="\frac{a}{b} = \frac{a \times n}{b \times n}" />
                 <p className="text-white/70 text-xs mt-2">{t.sec2FormulaNote}</p>
               </div>
@@ -530,13 +911,13 @@ const PembagianBentukDesimalPage = () => {
               <h4 className="text-slate-300 font-semibold text-sm mb-3">{t.sec2IllusTitle}</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div className="bg-black/30 rounded p-3">
-                  <p className="text-cyan-300 mb-2">{language === "id" ? "Contoh:" : language === "en" ? "Example:" : "例："} <InlineMath math="14,245 \div 0,7" /></p>
+                  <p className="text-cyan-300 mb-2">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, language)} <InlineMath math="14,245 \div 0,7" /></p>
                   <p className="text-white/70">{t.illus1desc1}</p>
                   <p className="text-white/70">{t.illus1desc2}</p>
                   <p className="text-green-300 mt-2"><InlineMath math="= \frac{142,45}{7}" /></p>
                 </div>
                 <div className="bg-black/30 rounded p-3">
-                  <p className="text-cyan-300 mb-2">{language === "id" ? "Contoh:" : language === "en" ? "Example:" : "例："} <InlineMath math="1,03248 \div 0,012" /></p>
+                  <p className="text-cyan-300 mb-2">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, language)} <InlineMath math="1,03248 \div 0,012" /></p>
                   <p className="text-white/70">{t.illus2desc1}</p>
                   <p className="text-white/70">{t.illus2desc2}</p>
                   <p className="text-green-300 mt-2"><InlineMath math="= \frac{1032,48}{12}" /></p>
@@ -717,7 +1098,7 @@ const PembagianBentukDesimalPage = () => {
                   <div className="pl-4">
                     <p>{t.ex9numPieces}<InlineMath math="\frac{24,36}{0,84}" /></p>
                     <p className="mt-1">{t.ex9multiply} <InlineMath math="= \frac{2436}{84} = 29" /></p>
-                    <p className="mt-1">{t.ex9check} <InlineMath math="29 \times 0,84 = 24,36" /> {language === "id" ? "meter" : language === "en" ? "metres" : "メートル"}</p>
+                    <p className="mt-1">{t.ex9check} <InlineMath math="29 \times 0,84 = 24,36" /> {pickLang({ id: "meter", en: "metres", ja: "メートル", "ms-MY": "meter", "zh-CN": "米", ru: "м" }, language)}</p>
                   </div>
                   <p className="text-cyan-300 mt-2"><strong>{t.answer}</strong> {t.ex9ans}</p>
                 </div>
