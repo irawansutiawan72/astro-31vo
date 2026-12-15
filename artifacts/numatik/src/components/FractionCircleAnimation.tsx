@@ -168,6 +168,102 @@ const ui = {
     step3title: (newN1: number, op: string, newN2: number, resNum: number, resDen: number) =>
       `🎉 結果：${newN1} ${op} ${newN2} = ${resDen} 等分のうち ${resNum} 個`,
   },
+  "ms-MY": {
+    header: "🎯 Animasi Interaktif: Mengapa Penyebut Mesti Disamakan?",
+    subheader: "Pilih contoh pecahan, kemudian ikut langkah-langkahnya!",
+    stepLabel: (n: number) => `Langkah ${n}:`,
+    steps: ["Lihat kedua-dua pecahan", "Cuba gabung terus...", "Samakan penyebut (GSTK)", "Lihat hasilnya!"],
+    btnTrySame: "✅ Gabungkan Terus →",
+    btnTry: "🤔 Cuba Gabung Terus →",
+    btnEqualize: "🔑 Samakan Penyebut →",
+    btnMergeAdd: "➕ Gabungkan Sekarang →",
+    btnMergeSub: "➖ Gabungkan Sekarang →",
+    reset: "🔄 Ulang",
+    step0msg: (n1: number, d1: number, n2: number, d2: number) => (
+      <>
+        Ini ialah{" "}
+        <span className="text-pink-400 font-semibold">{n1}/{d1}</span> dan{" "}
+        <span className="text-cyan-400 font-semibold">{n2}/{d2}</span>.{" "}
+        Perhatikan <strong className="text-white">saiz potongannya berbeza</strong> kerana penyebutnya berbeza ({d1} dan {d2}).
+      </>
+    ),
+    step1title: "❌ Tidak boleh! Saiz potongannya berbeza.",
+    step1body: "Seperti cuba menambah hirisan piza bersaiz ½ dengan hirisan kek bersaiz ⅓ — potongannya tidak sama saiz, jadi bilangannya tidak boleh terus ditambah!",
+    step2title: (d1: number, d2: number, common: number) => `✅ GSTK bagi ${d1} dan ${d2} = ${common}`,
+    step2body: (common: number) => `Kini kedua-dua bulatan dibahagi kepada ${common} potongan yang sama.`,
+    step2equal: (n1: number, d1: number, newN1: number, common: number, n2: number, d2: number, newN2: number) => (
+      <>
+        {" "}<span className="text-pink-400">{n1}/{d1} = {newN1}/{common}</span> dan{" "}
+        <span className="text-cyan-400">{n2}/{d2} = {newN2}/{common}</span> — potongannya sudah sama!
+      </>
+    ),
+    step3title: (newN1: number, op: string, newN2: number, resNum: number, resDen: number) =>
+      `🎉 Hasil: ${newN1} ${op} ${newN2} = ${resNum} potongan daripada ${resDen}`,
+  },
+  "zh-CN": {
+    header: "🎯 互动动画：为什么分母必须相同？",
+    subheader: "选择一个分数例子，然后按步骤操作！",
+    stepLabel: (n: number) => `第${n}步：`,
+    steps: ["观察两个分数", "尝试直接合并……", "通分（最小公倍数）", "查看结果！"],
+    btnTrySame: "✅ 直接合并 →",
+    btnTry: "🤔 尝试直接合并 →",
+    btnEqualize: "🔑 通分 →",
+    btnMergeAdd: "➕ 现在合并 →",
+    btnMergeSub: "➖ 现在合并 →",
+    reset: "🔄 重置",
+    step0msg: (n1: number, d1: number, n2: number, d2: number) => (
+      <>
+        这是{" "}
+        <span className="text-pink-400 font-semibold">{n1}/{d1}</span> 和{" "}
+        <span className="text-cyan-400 font-semibold">{n2}/{d2}</span>.{" "}
+        注意，因为分母不同（{d1} 和 {d2}），<strong className="text-white">每一份的大小也不同</strong>。
+      </>
+    ),
+    step1title: "❌ 不行！每一份的大小不同。",
+    step1body: "这就像把 ½ 块的比萨和 ⅓ 块的蛋糕相加——份的大小不一样，所以不能直接把份数相加！",
+    step2title: (d1: number, d2: number, common: number) => `✅ ${d1} 和 ${d2} 的最小公倍数 = ${common}`,
+    step2body: (common: number) => `现在两个圆都被分成了 ${common} 个相等的部分。`,
+    step2equal: (n1: number, d1: number, newN1: number, common: number, n2: number, d2: number, newN2: number) => (
+      <>
+        {" "}<span className="text-pink-400">{n1}/{d1} = {newN1}/{common}</span> 和{" "}
+        <span className="text-cyan-400">{n2}/{d2} = {newN2}/{common}</span> ——现在每份大小相同了！
+      </>
+    ),
+    step3title: (newN1: number, op: string, newN2: number, resNum: number, resDen: number) =>
+      `🎉 结果：${newN1} ${op} ${newN2} = ${resDen} 份中的 ${resNum} 份`,
+  },
+  ru: {
+    header: "🎯 Интерактивная анимация: зачем нужен общий знаменатель?",
+    subheader: "Выберите пример и следуйте шагам!",
+    stepLabel: (n: number) => `Шаг ${n}:`,
+    steps: ["Смотрим на обе дроби", "Пробуем объединить сразу...", "Общий знаменатель (НОК)", "Смотрим результат!"],
+    btnTrySame: "✅ Объединить сразу →",
+    btnTry: "🤔 Попробовать объединить сразу →",
+    btnEqualize: "🔑 Привести к общему знаменателю →",
+    btnMergeAdd: "➕ Объединить →",
+    btnMergeSub: "➖ Объединить →",
+    reset: "🔄 Сначала",
+    step0msg: (n1: number, d1: number, n2: number, d2: number) => (
+      <>
+        Это{" "}
+        <span className="text-pink-400 font-semibold">{n1}/{d1}</span> и{" "}
+        <span className="text-cyan-400 font-semibold">{n2}/{d2}</span>.{" "}
+        Заметьте: <strong className="text-white">размеры долей разные</strong>, потому что знаменатели различаются ({d1} и {d2}).
+      </>
+    ),
+    step1title: "❌ Так нельзя! Доли разного размера.",
+    step1body: "Это как складывать кусок пиццы размером ½ и кусок торта размером ⅓ — куски не равны, поэтому их количество нельзя сложить напрямую!",
+    step2title: (d1: number, d2: number, common: number) => `✅ НОК чисел ${d1} и ${d2} = ${common}`,
+    step2body: (common: number) => `Теперь оба круга разделены на ${common} равных частей.`,
+    step2equal: (n1: number, d1: number, newN1: number, common: number, n2: number, d2: number, newN2: number) => (
+      <>
+        {" "}<span className="text-pink-400">{n1}/{d1} = {newN1}/{common}</span> и{" "}
+        <span className="text-cyan-400">{n2}/{d2} = {newN2}/{common}</span> — теперь доли равны!
+      </>
+    ),
+    step3title: (newN1: number, op: string, newN2: number, resNum: number, resDen: number) =>
+      `🎉 Результат: ${newN1} ${op} ${newN2} = ${resNum} долей из ${resDen}`,
+  },
 };
 
 export default function FractionCircleAnimation() {
