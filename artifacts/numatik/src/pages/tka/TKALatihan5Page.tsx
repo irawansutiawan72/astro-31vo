@@ -7,6 +7,35 @@ import { InlineMath, BlockMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import TKAPredictionHeader from "./TKAPredictionHeader";
 
+const FrequencyTable = ({
+  frequencies,
+}: {
+  frequencies: [number, number, number, number, number, number];
+}) => (
+  <table className="border-collapse bg-white align-middle text-[10px] text-gray-800">
+    <thead>
+      <tr>
+        <th className="border border-gray-300 px-1 py-1">Berat Badan (kg)</th>
+        {[35, 38, 39, 40, 42, 45].map((weight) => (
+          <th key={weight} className="border border-gray-300 px-1 py-1">
+            {weight}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td className="border border-gray-300 px-1 py-1">Frekuensi</td>
+        {frequencies.map((frequency, index) => (
+          <td key={index} className="border border-gray-300 px-1 py-1 text-center">
+            {frequency}
+          </td>
+        ))}
+      </tr>
+    </tbody>
+  </table>
+);
+
 const TKALatihan5Page = () => {
   const navigate = useNavigate();
   const [expandedPembahasan, setExpandedPembahasan] = useState<Set<number>>(new Set());
@@ -172,7 +201,7 @@ const TKALatihan5Page = () => {
           {/* Q1 */}
           <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">1</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">3</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">Perhatikan gambar berikut! Bagian yang diarsir pada gambar senilai dengan ….</p>
                 <div className="flex justify-center mb-3">
@@ -215,7 +244,7 @@ const TKALatihan5Page = () => {
           {/* Q2 */}
           <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">2</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">4</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Pak Mardi membuat kartu bilangan untuk kelompok Candra yang terdiri 5 anak (Candra, Edi, Dirga, Andi, Budi). Setiap anak memegang satu kartu pecahan. Kelompok Candra diminta berdiri sesuai urutan dari kartu <strong className="text-yellow-300">terbesar</strong>. Urutan Kelompok Candra yang benar adalah ….
@@ -268,7 +297,7 @@ const TKALatihan5Page = () => {
           {/* Q3 */}
           <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">3</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">5</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Lanang membuat jus jambu, jus nanas, dan jus mangga. Banyaknya jus mangga <InlineMath math="1\frac{5}{16}"/> liter, jus nanas 1,37 liter, jus jambu 1,375 liter. Tentukan Benar atau Salah pernyataan berikut!
@@ -313,7 +342,7 @@ const TKALatihan5Page = () => {
           {/* Q4 */}
           <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">4</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">6</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Hasil dari <InlineMath math="7{,}2 - 3{,}375 \div \dfrac{7}{12} \times \dfrac{14}{15}"/> adalah ….
@@ -352,7 +381,7 @@ const TKALatihan5Page = () => {
           {/* Q5 */}
           <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">5</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">7</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Ello memiliki persediaan tepung terigu <InlineMath math="1\frac{3}{5}"/> kg, ia membeli lagi 3,2 kg. Untuk membuat gorengan dibutuhkan <InlineMath math="\frac{1}{4}"/> bagian, untuk membuat kue 30%. Ello memberikan tepung kepada Cinta sebanyak 0,75 kg. Sisa tepung terigu Ello adalah ….
@@ -389,9 +418,9 @@ const TKALatihan5Page = () => {
           </div>
 
           {/* Q6 */}
-          <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
+          <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5" style={{ order: -2 }}>
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">6</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">1</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Hasil dari <InlineMath math="65 + 5.035 \div 5 \times 8 - 521"/> = ….
@@ -427,9 +456,9 @@ const TKALatihan5Page = () => {
           </div>
 
           {/* Q7 */}
-          <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5">
+          <div className="bg-card/70 backdrop-blur border border-border rounded-xl p-5" style={{ order: -1 }}>
             <div className="flex gap-3 mb-3">
-              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">7</span>
+              <span className="bg-accent/20 text-accent font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">2</span>
               <div className="flex-1">
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Lembaga amal WargaMU berencana memberikan air bersih kepada 2.000 keluarga. Tahap I: 26 tangki, Tahap II: 27 tangki. Setiap tangki untuk 25 keluarga. Tentukan Benar atau Salah!
@@ -1234,10 +1263,10 @@ const TKALatihan5Page = () => {
                 </div>
                 <p className="font-body text-white/90 text-sm mb-3">Tabel yang tepat berdasarkan data tersebut adalah ….</p>
                 <MCQ qn={26} correct={2} cols={1} options={[
-                  <span className="block"><span className="font-bold mr-2">A.</span><img src="/tka-paket3-soal26-opsiA.png" alt="Opsi A" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
-                  <span className="block"><span className="font-bold mr-2">B.</span><img src="/tka-paket3-soal26-opsiB.png" alt="Opsi B" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
-                  <span className="block"><span className="font-bold mr-2">C.</span><table className="inline-table border-collapse text-[10px] text-gray-800 bg-white align-middle"><thead><tr><th className="border border-gray-300 px-1 py-1">Berat Badan (kg)</th><th className="border border-gray-300 px-1 py-1">35</th><th className="border border-gray-300 px-1 py-1">38</th><th className="border border-gray-300 px-1 py-1">39</th><th className="border border-gray-300 px-1 py-1">40</th><th className="border border-gray-300 px-1 py-1">42</th><th className="border border-gray-300 px-1 py-1">45</th></tr></thead><tbody><tr><td className="border border-gray-300 px-1 py-1">Frekuensi</td><td className="border border-gray-300 px-1 py-1 text-center">3</td><td className="border border-gray-300 px-1 py-1 text-center">5</td><td className="border border-gray-300 px-1 py-1 text-center">6</td><td className="border border-gray-300 px-1 py-1 text-center">4</td><td className="border border-gray-300 px-1 py-1 text-center">3</td><td className="border border-gray-300 px-1 py-1 text-center">5</td></tr></tbody></table></span>,
-                  <span className="block"><span className="font-bold mr-2">D.</span><img src="/tka-paket3-soal26-opsiD.png" alt="Opsi D" className="inline-block max-w-full rounded bg-white p-1 mt-1" /></span>,
+                  <span className="flex flex-col items-start gap-1"><span className="font-bold">A.</span><FrequencyTable frequencies={[3, 5, 4, 7, 3, 5]} /></span>,
+                  <span className="flex flex-col items-start gap-1"><span className="font-bold">B.</span><FrequencyTable frequencies={[3, 5, 5, 5, 3, 5]} /></span>,
+                  <span className="flex flex-col items-start gap-1"><span className="font-bold">C.</span><FrequencyTable frequencies={[3, 5, 6, 4, 3, 5]} /></span>,
+                  <span className="flex flex-col items-start gap-1"><span className="font-bold">D.</span><FrequencyTable frequencies={[3, 5, 6, 4, 4, 5]} /></span>,
                 ]}/>
               </div>
             </div>
