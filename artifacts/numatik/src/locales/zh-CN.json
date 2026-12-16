@@ -515,10 +515,9 @@
     "intensifUtbkSubtitle": "面向高中阶段的UTBK - SNBT备考。",
     "intensifUtbkSoon": "即将推出",
     "intensifUtbkTopics": {
-      "quantitative": "定量推理",
-      "mathReasoning": "数学推理",
-      "indonesianLiteracy": "印度尼西亚语读写能力",
-      "englishLiteracy": "英语读写能力"
+      "quantitativeKnowledge": "数量知识（PK）",
+      "mathReasoning": "数学推理（PM）",
+      "generalQuantitative": "一般推理 — 数量方向"
     },
     "backToHome": "返回主页",
     "calculator": "计算器",

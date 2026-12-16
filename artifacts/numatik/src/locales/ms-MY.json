@@ -515,10 +515,9 @@
     "intensifUtbkSubtitle": "Persediaan UTBK - SNBT untuk peringkat menengah atas.",
     "intensifUtbkSoon": "Akan datang",
     "intensifUtbkTopics": {
-      "quantitative": "Penalaran Kuantitatif",
-      "mathReasoning": "Penalaran Matematik",
-      "indonesianLiteracy": "Literasi Bahasa Indonesia",
-      "englishLiteracy": "Literasi Bahasa Inggeris"
+      "quantitativeKnowledge": "Pengetahuan Kuantitatif (PK)",
+      "mathReasoning": "Penalaran Matematik (PM)",
+      "generalQuantitative": "Penalaran Umum – Kuantitatif"
     },
     "backToHome": "Kembali ke Laman Utama",
     "calculator": "KALKULATOR",

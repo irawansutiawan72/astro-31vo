@@ -1651,6 +1651,43 @@
   text-align: center;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.jenjang-choice::after {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 35%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), rgba(255,255,255,.18), transparent);
+  transform: translateX(-180%) skewX(-18deg);
+  animation: jenjang-choice-shine 4.5s ease-in-out infinite;
+}
+
+.jenjang-choice.lv-smp::after {
+  animation-delay: 1.5s;
+}
+
+.jenjang-choice.lv-sma::after {
+  animation-delay: 3s;
+}
+
+@keyframes jenjang-choice-shine {
+  0%, 12% {
+    opacity: 0;
+    transform: translateX(-180%) skewX(-18deg);
+  }
+  20% {
+    opacity: .8;
+  }
+  38%, 100% {
+    opacity: 0;
+    transform: translateX(460%) skewX(-18deg);
+  }
 }
 
 .jenjang-choice:not(.is-disabled):hover {
@@ -1808,7 +1845,10 @@
   }
 
   .jenjang-choice {
-    padding: 12px 6px 10px;
+    min-height: 0;
+    aspect-ratio: 1;
+    justify-content: center;
+    padding: 4px;
     border-radius: 16px;
   }
 
@@ -1829,32 +1869,37 @@
   }
 
   .jenjang-choice-icon {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 8px;
-    border-radius: 13px;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+    border-radius: 10px;
   }
 
   .jenjang-choice-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
   }
 
   .jenjang-choice-name {
-    font-size: clamp(20px, 7vw, 28px);
+    font-size: clamp(18px, 6vw, 24px);
   }
 
   .jenjang-choice-tagline {
-    min-height: 68px;
-    margin: 6px 0 8px;
-    font-size: 10px;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
+    display: none;
   }
 
   .jenjang-choice-grades {
-    padding: 4px 5px;
-    font-size: 9px;
+    margin-top: 4px;
+    padding: 2px 3px;
+    font-size: 8px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jenjang-choice::after {
+    animation: none;
   }
 }
 

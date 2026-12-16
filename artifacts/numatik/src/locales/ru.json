@@ -515,10 +515,9 @@
     "intensifUtbkSubtitle": "Подготовка к UTBK - SNBT для старшей школы.",
     "intensifUtbkSoon": "Скоро",
     "intensifUtbkTopics": {
-      "quantitative": "Количественное мышление",
-      "mathReasoning": "Математическое мышление",
-      "indonesianLiteracy": "Грамотность на индонезийском языке",
-      "englishLiteracy": "Грамотность на английском языке"
+      "quantitativeKnowledge": "Количественные знания (PK)",
+      "mathReasoning": "Математические рассуждения (PM)",
+      "generalQuantitative": "Общие рассуждения — количественный компонент"
     },
     "backToHome": "Назад на главную",
     "calculator": "КАЛЬКУЛЯТОР",

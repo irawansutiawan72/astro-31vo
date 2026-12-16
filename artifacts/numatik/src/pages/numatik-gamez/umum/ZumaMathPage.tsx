@@ -5,7 +5,9 @@ import Starfield from "@/components/Starfield";
 import Snowfall from "@/components/Snowfall";
 import { playPopSound } from "@/hooks/useAudio";
 import { useGuruQuiz } from "@/hooks/useGuruQuiz";
+import type { GuruQuestion } from "@/hooks/useGuruQuiz";
 import GuruQuizOverlay from "@/components/GuruQuizOverlay";
+import type { QuizQuestion } from "@/components/MeteorShootingGame";
 
 // ── Canvas ─────────────────────────────────────────────────────────────────
 const CW = 480;
@@ -21,10 +23,10 @@ const FAST_SPEED = 1.8;          // when chain is being pushed back (on wrong)
 const PROJ_SPEED = 11;
 
 // ── Colors: 4 vivid saturated colors ──────────────────────────────────────
-const C_FILL  = ["#0040c0", "#c00000", "#006600", "#c05000"];
-const C_GLOW  = ["#1e90ff", "#ff1a1a", "#00cc00", "#ff7700"];
-const C_LIGHT = ["#b0d4ff", "#ffb3b3", "#b3ffb3", "#ffd0a0"];
-const C_NAME  = ["BIRU", "MERAH", "HIJAU", "ORANYE"];
+const C_FILL  = ["#0040c0", "#c00000", "#006600", "#c05000", "#6d28d9"];
+const C_GLOW  = ["#1e90ff", "#ff1a1a", "#00cc00", "#ff7700", "#a78bfa"];
+const C_LIGHT = ["#b0d4ff", "#ffb3b3", "#b3ffb3", "#ffd0a0", "#ddd6fe"];
+const C_NAME  = ["BIRU", "MERAH", "HIJAU", "ORANYE", "UNGU"];
 
 // ── Math questions ─────────────────────────────────────────────────────────
 interface MQ { q: string; ans: number }
@@ -118,7 +120,13 @@ interface Shockwave { x: number; y: number; r: number; maxR: number; a: number; 
 let _uid = 0;
 
 // ── Component ──────────────────────────────────────────────────────────────
-const ZumaMathPage = () => {
+const ZumaMathPage = ({
+  questions,
+  quizQuestions,
+}: {
+  questions?: QuizQuestion[];
+  quizQuestions?: GuruQuestion[];
+} = {}) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isLight = theme === "light";
@@ -132,7 +140,7 @@ const ZumaMathPage = () => {
   const [lives, setLives] = useState(3);
   const [level, setLevel] = useState(1);
   const [question, setQuestion] = useState("");
-  const [opts, setOpts] = useState<number[]>([0, 0, 0, 0]);
+  const [opts, setOpts] = useState<number[]>([0, 0, 0, 0, 0]);
   const [correctColor, setCorrectColor] = useState(0);
   const [flashMsg, setFlashMsg] = useState("");
   const [combo, setCombo] = useState(0);
@@ -140,7 +148,7 @@ const ZumaMathPage = () => {
 
   // Refs
   const phaseRef = useRef<"idle"|"playing"|"dead"|"win">("idle");
-  const guruQuiz = useGuruQuiz(phaseRef);
+  const guruQuiz = useGuruQuiz(phaseRef, "playing", 25_000, quizQuestions);
   const chainRef = useRef<ChainBall[]>([]);
   const projRef = useRef<Projectile | null>(null);
   const particlesRef = useRef<Particle[]>([]);
@@ -151,8 +159,9 @@ const ZumaMathPage = () => {
   const currentColorRef = useRef(0);
   const nextColorRef = useRef(0);
   const mqRef = useRef<MQ>({ q: "", ans: 0 });
-  const optsRef = useRef<number[]>([0, 0, 0, 0]);   // value for each color
+  const optsRef = useRef<number[]>([0, 0, 0, 0, 0]);   // value for each color
   const correctColorRef = useRef(0);
+  const questionIndexRef = useRef(0);
   const scoreRef = useRef(0);
   const bestRef = useRef(0);
   const livesRef = useRef(3);
@@ -167,29 +176,45 @@ const ZumaMathPage = () => {
   const joystickActiveRef = useRef(false);
   const joystickCenterRef = useRef({ x: 0, y: 0 });
 
+  useEffect(() => {
+    questionIndexRef.current = 0;
+  }, [questions]);
+
   // ── Question setup ─────────────────────────────────────────────────────
   const setupQuestion = useCallback(() => {
-    const mq = makeQ();
+    const selectedQuestion = questions?.length
+      ? questions[questionIndexRef.current++ % questions.length]
+      : undefined;
+    const mq = selectedQuestion
+      ? { q: selectedQuestion.question, ans: Number(selectedQuestion.options[selectedQuestion.correctIndex]) }
+      : makeQ();
     mqRef.current = mq;
-    const correctC = Math.floor(Math.random() * 4);
+    const correctC = selectedQuestion?.correctIndex ?? Math.floor(Math.random() * 4);
     correctColorRef.current = correctC;
-    const used = new Set<number>([mq.ans]);
-    const vals: number[] = [0, 0, 0, 0];
-    vals[correctC] = mq.ans;
-    for (let i = 0; i < 4; i++) {
-      if (i === correctC) continue;
-      const w = makeWrong(mq.ans, used);
-      used.add(w);
-      vals[i] = w;
+    const vals = selectedQuestion
+      ? selectedQuestion.options.map(Number)
+      : [0, 0, 0, 0];
+    if (!selectedQuestion) {
+      const used = new Set<number>([mq.ans]);
+      vals[correctC] = mq.ans;
+      for (let i = 0; i < vals.length; i++) {
+        if (i === correctC) continue;
+        const w = makeWrong(mq.ans, used);
+        used.add(w);
+        vals[i] = w;
+      }
     }
     optsRef.current = vals;
     setQuestion(mq.q);
     setOpts([...vals]);
     setCorrectColor(correctC);
-  }, []);
+  }, [questions]);
 
   // ── Random color (biased toward correct color slightly) ────────────────
-  const randomColor = useCallback(() => Math.floor(Math.random() * 4), []);
+  const randomColor = useCallback(
+    () => Math.floor(Math.random() * (questions?.[0]?.options.length ?? 4)),
+    [questions],
+  );
 
   // ── Initialize chain ───────────────────────────────────────────────────
   const initChain = useCallback((lv: number) => {

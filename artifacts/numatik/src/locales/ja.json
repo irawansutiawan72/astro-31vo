@@ -171,10 +171,9 @@
     "intensifUtbkSubtitle": "高校向けUTBK - SNBT対策です。",
     "intensifUtbkSoon": "近日公開",
     "intensifUtbkTopics": {
-      "quantitative": "量的推理",
-      "mathReasoning": "数学的推理",
-      "indonesianLiteracy": "インドネシア語リテラシー",
-      "englishLiteracy": "英語リテラシー"
+      "quantitativeKnowledge": "量的知識（PK）",
+      "mathReasoning": "数学的推理（PM）",
+      "generalQuantitative": "一般的推論 — 数量分野"
     },
     "backToHome": "ホームに戻る",
     "calculator": "電卓",

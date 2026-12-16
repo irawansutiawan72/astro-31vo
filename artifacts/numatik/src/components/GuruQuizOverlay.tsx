@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 import type { UseGuruQuizReturn } from "@/hooks/useGuruQuiz";
 
-const OPTION_LABELS = ["A", "B", "C", "D"];
 const OPTION_COLORS = [
   { base: "#3B82F6", light: "#BFDBFE", dark: "#1E40AF" },
   { base: "#10B981", light: "#A7F3D0", dark: "#065F46" },
   { base: "#F59E0B", light: "#FDE68A", dark: "#92400E" },
   { base: "#EF4444", light: "#FECACA", dark: "#991B1B" },
+  { base: "#8B5CF6", light: "#DDD6FE", dark: "#5B21B6" },
 ];
 
 const STAR_EMOJIS = ["⭐", "🌟", "✨", "💫", "🎉", "🏆", "🎊", "🥳"];
@@ -297,7 +297,7 @@ export default function GuruQuizOverlay({
 
         <div className="grid grid-cols-2 gap-3">
           {currentQuestion.options.map((opt, i) => {
-            const col = OPTION_COLORS[i];
+            const col = OPTION_COLORS[i % OPTION_COLORS.length];
             let bg = col.base;
             let border = col.base;
             let scale = "scale-100";
@@ -333,7 +333,7 @@ export default function GuruQuizOverlay({
                 >
                   {lastResult !== null && i === currentQuestion.correctIdx
                     ? "✓"
-                    : OPTION_LABELS[i]}
+                    : String.fromCharCode(65 + i)}
                 </span>
                 <span className="text-sm leading-tight">{opt}</span>
               </button>

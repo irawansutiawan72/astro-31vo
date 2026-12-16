@@ -6,6 +6,7 @@ import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { Play } from "lucide-react";
 import { getSubmaterial } from "@/data/mga-k7/registry";
+import type { SubmaterialEntry } from "@/data/mga-k7/types";
 
 interface GameVariant {
   name: string;
@@ -146,13 +147,21 @@ const VARIANTS: GameVariant[] = [
   },
 ];
 
-const SubmaterialGameVariantsChooser = () => {
+const SubmaterialGameVariantsChooser = ({
+  entryOverride,
+  gameBasePath,
+  parentPathOverride,
+}: {
+  entryOverride?: SubmaterialEntry;
+  gameBasePath?: string;
+  parentPathOverride?: string;
+} = {}) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isLight = theme !== "dark" && theme !== "ocean";
   const { parentSlug, slug } = useParams<{ parentSlug: string; slug: string }>();
 
-  const entry = parentSlug && slug ? getSubmaterial(parentSlug, slug) : undefined;
+  const entry = entryOverride ?? (parentSlug && slug ? getSubmaterial(parentSlug, slug) : undefined);
 
   if (!entry) {
     return (
@@ -172,7 +181,7 @@ const SubmaterialGameVariantsChooser = () => {
     );
   }
 
-  const parentPath = `/numatik-gamez/${entry.parentSlug}`;
+  const parentPath = parentPathOverride ?? `/numatik-gamez/${entry.parentSlug}`;
 
   return (
     <div className={`numatik-game-submaterial-chooser relative min-h-screen flex flex-col items-center overflow-hidden ${isLight ? "gradient-snow" : "gradient-space"}`}>
@@ -189,7 +198,7 @@ const SubmaterialGameVariantsChooser = () => {
             {entry.label}
           </h1>
           <p className="text-cyan-400/60 text-xs font-body tracking-widest uppercase">
-            Kelas 7 · Numatik Gamez
+            {entryOverride ? "SMA · Numatik Gamez" : "Kelas 7 · Numatik Gamez"}
           </p>
           <div className="mt-3 flex items-center justify-center gap-2 text-[11px] font-body" style={{ color: "var(--text-secondary)" }}>
             <span>🎮</span>
@@ -199,7 +208,9 @@ const SubmaterialGameVariantsChooser = () => {
 
         <div className="flex flex-col gap-3">
           {VARIANTS.map((v, i) => {
-            const path = `/numatik-gamez/${entry.parentSlug}/${entry.slug}/${v.variantSlug}`;
+            const path = gameBasePath
+              ? `${gameBasePath}/${v.variantSlug}`
+              : `/numatik-gamez/${entry.parentSlug}/${entry.slug}/${v.variantSlug}`;
             const isStrike = v.variantSlug === "numatik-strike";
             const isWorld = v.variantSlug === "numatik-world";
             const isCityRider = v.variantSlug === "city-rider";

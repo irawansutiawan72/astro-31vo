@@ -761,6 +761,7 @@ const PKPenerapanKontekstualPage = lazy(() => import("./pages/tugas-latihan-mand
 
 // Numatik Gamez Pages
 const NumatikGamezPage = lazy(() => import("./pages/NumatikGamezPage"));
+const SmaNumatikGamezPage = lazy(() => import("./pages/numatik-gamez/SmaNumatikGamezPage"));
 const NumatikGamezUmumPage = lazy(() => import("./pages/NumatikGamezUmumPage"));
 const TetrisGamePage = lazy(() => import("./pages/numatik-gamez/umum/TetrisGamePage"));
 const DinoRunGamePage = lazy(() => import("./pages/numatik-gamez/umum/DinoRunGamePage"));
@@ -2619,9 +2620,10 @@ const AppInner = () => {
           <Route path="/numatik-gamez/kelas-9" element={<LegacyNumatikGamezRedirect />} />
           <Route path="/numatik-gamez/kelas-9/*" element={<LegacyNumatikGamezRedirect />} />
           <Route path="/numatik-gamez" element={<NumatikGamezPage />} />
-          <Route path="/numatik-gamez/sma/:topicSlug/:subtopicSlug" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
-          <Route path="/numatik-gamez/sma/:topicSlug" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
-          <Route path="/numatik-gamez/sma/*" element={<Navigate to="/ruang-untuk-guru/sma" replace />} />
+          <Route path="/numatik-gamez/sma" element={<SmaNumatikGamezPage />} />
+          <Route path="/numatik-gamez/sma/:topicSlug" element={<SmaNumatikGamezPage />} />
+          <Route path="/numatik-gamez/sma/:topicSlug/:subtopicSlug" element={<SmaNumatikGamezPage />} />
+          <Route path="/numatik-gamez/sma/:topicSlug/:subtopicSlug/:variant" element={<SmaNumatikGamezPage />} />
           <Route path="/numatik-gamez/umum" element={<NumatikGamezUmumPage />} />
           <Route path="/numatik-gamez/umum/tetris" element={<TetrisGamePage />} />
           <Route path="/numatik-gamez/umum/dino-run" element={<DinoRunGamePage />} />

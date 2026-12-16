@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, Brain, Calculator, Languages, Target } from "lucide-react";
+import { ArrowLeft, Brain, Calculator, Target } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Starfield from "@/components/Starfield";
@@ -8,10 +8,9 @@ const SmaIntensifUtbkPage = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const topics = [
-    { key: "quantitative", icon: Calculator, title: t("menu.intensifUtbkTopics.quantitative") },
+    { key: "quantitativeKnowledge", icon: Calculator, title: t("menu.intensifUtbkTopics.quantitativeKnowledge") },
     { key: "mathReasoning", icon: Brain, title: t("menu.intensifUtbkTopics.mathReasoning") },
-    { key: "indonesianLiteracy", icon: Languages, title: t("menu.intensifUtbkTopics.indonesianLiteracy") },
-    { key: "englishLiteracy", icon: BookOpen, title: t("menu.intensifUtbkTopics.englishLiteracy") },
+    { key: "generalQuantitative", icon: Target, title: t("menu.intensifUtbkTopics.generalQuantitative") },
   ];
 
   return (

@@ -14,6 +14,7 @@ import NumatikStrikePage from "@/pages/numatik-gamez/umum/GamePage";
 import NumatikWorldPage from "@/pages/numatik-gamez/umum/NumatikWorldPage";
 import NumatikCityRiderPage from "@/pages/ruang-untuk-guru/NumatikCityRiderPage";
 import { getSubmaterial } from "@/data/mga-k7/registry";
+import type { SubmaterialEntry } from "@/data/mga-k7/types";
 import type { GuruQuestion } from "@/hooks/useGuruQuiz";
 import { useTranslation } from "react-i18next";
 
@@ -37,7 +38,13 @@ function gameSlice(questions: GuruQuestion[], variant: string): GuruQuestion[] {
   return questions.map((_, i) => questions[(i + offset) % n]);
 }
 
-const SubmaterialGameDispatcher = () => {
+const SubmaterialGameDispatcher = ({
+  entryOverride,
+  backPathOverride,
+}: {
+  entryOverride?: SubmaterialEntry;
+  backPathOverride?: string;
+} = {}) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { parentSlug, slug, variant } = useParams<{
@@ -46,7 +53,7 @@ const SubmaterialGameDispatcher = () => {
     variant: string;
   }>();
 
-  const entry = parentSlug && slug ? getSubmaterial(parentSlug, slug) : undefined;
+  const entry = entryOverride ?? (parentSlug && slug ? getSubmaterial(parentSlug, slug) : undefined);
 
   if (!entry || !variant) {
     return (
@@ -65,7 +72,7 @@ const SubmaterialGameDispatcher = () => {
     );
   }
 
-  const backPath = `/numatik-gamez/${entry.parentSlug}/${entry.slug}`;
+  const backPath = backPathOverride ?? `/numatik-gamez/${entry.parentSlug}/${entry.slug}`;
   const homePath = "/menu";
   const topicLabel = entry.label;
   const q = entry.questions;
@@ -165,9 +172,13 @@ const SubmaterialGameDispatcher = () => {
         />
       );
     case "zum-math":
-      return <ZumaMathPage />;
+      return entryOverride
+        ? <ZumaMathPage questions={q.meteor} quizQuestions={q.snake} />
+        : <ZumaMathPage />;
     case "pac-math":
-      return <PacmanMathPage variant="spider" topicLabel={topicLabel} />;
+      return entryOverride
+        ? <PacmanMathPage variant="spider" topicLabel={topicLabel} questions={q.meteor} quizQuestions={q.snake} />
+        : <PacmanMathPage variant="spider" topicLabel={topicLabel} />;
     default:
       return (
         <div className="relative min-h-screen flex flex-col items-center justify-center bg-slate-950">

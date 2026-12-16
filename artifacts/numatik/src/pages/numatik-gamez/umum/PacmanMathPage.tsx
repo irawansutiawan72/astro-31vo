@@ -5,7 +5,9 @@ import Starfield from "@/components/Starfield";
 import Snowfall from "@/components/Snowfall";
 import { playPopSound } from "@/hooks/useAudio";
 import { useGuruQuiz } from "@/hooks/useGuruQuiz";
+import type { GuruQuestion } from "@/hooks/useGuruQuiz";
 import GuruQuizOverlay from "@/components/GuruQuizOverlay";
+import type { QuizQuestion } from "@/components/MeteorShootingGame";
 
 // ── Layout ────────────────────────────────────────────────────────────────
 const COLS = 21;
@@ -84,9 +86,9 @@ function createSpiderNestMaze(): number[][] {
 
 const SPIDER_NEST_MAZE = createSpiderNestMaze();
 
-// Power-pellet positions and their answer-option index (0-3)
+// Power-pellet positions and their answer-option index (0-4)
 const POWER_SPOTS: [number, number, number][] = [
-  [3, 1, 0], [3, 19, 1], [15, 1, 2], [15, 19, 3],
+  [3, 1, 0], [3, 19, 1], [15, 1, 2], [15, 19, 3], [4, 10, 4],
 ];
 
 // ── Math questions ────────────────────────────────────────────────────────
@@ -94,6 +96,8 @@ interface MQ { q: string; ans: number }
 interface PacmanMathPageProps {
   variant?: "classic" | "spider" | "integer-addition";
   topicLabel?: string;
+  questions?: QuizQuestion[];
+  quizQuestions?: GuruQuestion[];
 }
 function gcd(a: number, b: number): number { return b === 0 ? a : gcd(b, a % b); }
 const makeQ = (variant: PacmanMathPageProps["variant"] = "classic"): MQ => {
@@ -153,6 +157,8 @@ function countDots(maze: number[][]): number {
 const PacmanMathPage = ({
   variant = "classic",
   topicLabel,
+  questions,
+  quizQuestions,
 }: PacmanMathPageProps = {}) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
@@ -168,14 +174,14 @@ const PacmanMathPage = ({
   const [lives, setLives] = useState(3);
   const [level, setLevel] = useState(1);
   const [question, setQuestion] = useState("");
-  const [opts, setOpts] = useState<number[]>([0, 0, 0, 0]);
+  const [opts, setOpts] = useState<number[]>([0, 0, 0, 0, 0]);
   const [correctOpt, setCorrectOpt] = useState(0);
   const [flashMsg, setFlashMsg] = useState("");
   const [joystickKnob, setJoystickKnob] = useState({ x: 0, y: 0 });
 
   // Game refs
   const phaseRef = useRef<Phase>("idle");
-  const guruQuiz = useGuruQuiz(phaseRef);
+  const guruQuiz = useGuruQuiz(phaseRef, "playing", 25_000, quizQuestions);
   const mazeRef = useRef<number[][]>(BASE_MAZE.map(r => [...r]));
   const pacRef = useRef<Entity & { ndx: number; ndy: number; mouthA: number }>({
     row: 15, col: 10, dx: 0, dy: 0, ndx: -1, ndy: 0, prog: 0, mouthA: 0.25
@@ -187,8 +193,9 @@ const PacmanMathPage = ({
   const livesRef = useRef(3);
   const levelRef = useRef(1);
   const mqRef = useRef<MQ>({ q: "", ans: 0 });
-  const optsRef = useRef<number[]>([0, 0, 0, 0]);
+  const optsRef = useRef<number[]>([0, 0, 0, 0, 0]);
   const correctOptRef = useRef(0);
+  const questionIndexRef = useRef(0);
   const dotsLeftRef = useRef(0);
   const flashTimerRef = useRef(0);
   const flashTextRef = useRef("");
@@ -199,25 +206,39 @@ const PacmanMathPage = ({
   const joystickActiveRef = useRef(false);
   const joystickCenterRef = useRef({ x: 0, y: 0 });
 
+  useEffect(() => {
+    questionIndexRef.current = 0;
+  }, [questions]);
+
   // ── Setup question ──────────────────────────────────────────────────────
   const setupQ = useCallback(() => {
-    const mq = makeQ(variant);
+    const selectedQuestion = questions?.length
+      ? questions[questionIndexRef.current++ % questions.length]
+      : undefined;
+    const mq = selectedQuestion
+      ? { q: selectedQuestion.question, ans: Number(selectedQuestion.options[selectedQuestion.correctIndex]) }
+      : makeQ(variant);
     mqRef.current = mq;
-    const ci = Math.floor(Math.random() * 4);
+    const ci = selectedQuestion?.correctIndex ?? Math.floor(Math.random() * 4);
     correctOptRef.current = ci;
-    const used = new Set([mq.ans]);
-    const vals = [0, 0, 0, 0];
-    vals[ci] = mq.ans;
-    for (let i = 0; i < 4; i++) {
-      if (i === ci) continue;
-      const w = makeWrong(mq.ans, used);
-      used.add(w); vals[i] = w;
+    const vals = selectedQuestion
+      ? selectedQuestion.options.map(Number)
+      : [0, 0, 0, 0];
+    if (!selectedQuestion) {
+      const used = new Set([mq.ans]);
+      vals[ci] = mq.ans;
+      for (let i = 0; i < vals.length; i++) {
+        if (i === ci) continue;
+        const w = makeWrong(mq.ans, used);
+        used.add(w);
+        vals[i] = w;
+      }
     }
     optsRef.current = vals;
     setQuestion(mq.q);
     setOpts([...vals]);
     setCorrectOpt(ci);
-  }, [variant]);
+  }, [questions, variant]);
 
   // ── Flash ───────────────────────────────────────────────────────────────
   const flash = useCallback((msg: string) => {
@@ -249,6 +270,7 @@ const PacmanMathPage = ({
   const startGame = useCallback((resetLives = true) => {
     const mazeSource = isSpider ? SPIDER_NEST_MAZE : BASE_MAZE;
     const maze = mazeSource.map(r => [...r]);
+    if (questions?.[0]?.options.length === 5) maze[4][10] = 2;
     mazeRef.current = maze;
     dotsLeftRef.current = countDots(maze);
     pacRef.current = { row: 15, col: 10, dx: 0, dy: 0, ndx: 0, ndy: 0, prog: 0, mouthA: 0.25 };
@@ -263,7 +285,7 @@ const PacmanMathPage = ({
     phaseRef.current = "playing";
     setPhase("playing");
     playPopSound();
-  }, [initGhosts, setupQ, isSpider, variant]);
+  }, [initGhosts, setupQ, isSpider, variant, questions]);
 
   // ── Ghost AI: choose next direction ─────────────────────────────────────
   const ghostAI = useCallback((g: Ghost, maze: number[][], pac: typeof pacRef.current) => {
@@ -589,8 +611,8 @@ const PacmanMathPage = ({
         } else if (v === 2) {
           const spot = POWER_SPOTS.find(([sr, sc]) => sr === r && sc === c);
           const optIdx = spot ? spot[2] : 0;
-          const colors = ["#22d3ee", "#f472b6", "#a3e635", "#fb923c"];
-          const glows  = ["#a5f3fc", "#fce7f3", "#ecfccb", "#ffedd5"];
+          const colors = ["#22d3ee", "#f472b6", "#a3e635", "#fb923c", "#a78bfa"];
+          const glows  = ["#a5f3fc", "#fce7f3", "#ecfccb", "#ffedd5", "#ddd6fe"];
           const pulse = 0.7 + 0.3 * Math.sin(Date.now() * 0.005 + optIdx);
           ctx.fillStyle = colors[optIdx];
           ctx.shadowColor = glows[optIdx]; ctx.shadowBlur = 14 * pulse;
@@ -598,7 +620,10 @@ const PacmanMathPage = ({
           ctx.shadowBlur = 0;
           ctx.font = "bold 8px monospace"; ctx.textAlign = "center";
           ctx.fillStyle = "#000";
-          ctx.fillText(String(optsRef.current[optIdx]), x + CELL / 2, y + CELL / 2 + 3);
+          const optionText = questions?.[0]?.options.length === 5
+            ? `${String.fromCharCode(65 + optIdx)}:${optsRef.current[optIdx]}`
+            : String(optsRef.current[optIdx]);
+          ctx.fillText(optionText, x + CELL / 2, y + CELL / 2 + 3);
           ctx.textAlign = "left";
         }
       }
@@ -1243,6 +1268,6 @@ const PacmanMathPage = ({
 };
 
 // ── Color option names (used in HUD) ──────────────────────────────────────
-const C_OPT_NAMES = ["Biru", "Merah", "Hijau", "Oranye"];
+const C_OPT_NAMES = ["Biru", "Merah", "Hijau", "Oranye", "Ungu"];
 
 export default PacmanMathPage;

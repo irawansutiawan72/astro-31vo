@@ -171,10 +171,9 @@
     "intensifUtbkSubtitle": "UTBK - SNBT preparation for high school.",
     "intensifUtbkSoon": "Coming soon",
     "intensifUtbkTopics": {
-      "quantitative": "Quantitative Reasoning",
-      "mathReasoning": "Mathematical Reasoning",
-      "indonesianLiteracy": "Indonesian Literacy",
-      "englishLiteracy": "English Literacy"
+      "quantitativeKnowledge": "Quantitative Knowledge (PK)",
+      "mathReasoning": "Mathematical Reasoning (PM)",
+      "generalQuantitative": "General Reasoning – Quantitative"
     },
     "backToHome": "Back to Home",
     "calculator": "CALCULATOR",
