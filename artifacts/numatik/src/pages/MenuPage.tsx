@@ -90,6 +90,14 @@ const MenuPage = () => {
     item.key === "ujiMandiri" && jenjang === "sma"
       ? t("menu.ujiMandiriSma")
       : t(`menuItems.${item.key}.label`);
+  const getSmaCardSwap = (item: MenuItemConfig): MenuItemConfig =>
+    jenjang !== "sma"
+      ? item
+      : item.key === "lkpd"
+        ? MENU_ITEMS.find((candidate) => candidate.key === "ujiMandiri") ?? item
+        : item.key === "ujiMandiri"
+          ? MENU_ITEMS.find((candidate) => candidate.key === "lkpd") ?? item
+          : item;
 
   useEffect(() => {
     if (location.state?.showLearningWelcome !== true) return;
@@ -122,7 +130,7 @@ const MenuPage = () => {
   }, [searchQuery, deepIndex]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredMenuItems = MENU_ITEMS.filter((item) => {
+  const filteredMenuItems = MENU_ITEMS.map(getSmaCardSwap).filter((item) => {
     if (!normalizedQuery) return true;
     const label = getMenuItemLabel(item).toLowerCase();
     const description = t(`menuItems.${item.key}.desc`).toLowerCase();
@@ -349,7 +357,9 @@ const MenuPage = () => {
   const renderPrimaryMenu = () => (
     <div className="menu-primary-home">
       {MENU_SECTIONS.map((section) => {
-        const sectionItems = MENU_ITEMS.filter((item) => item.group === section.group);
+        const sectionItems = MENU_ITEMS
+          .filter((item) => item.group === section.group)
+          .map(getSmaCardSwap);
         const sectionLabel = t(section.labelKey);
         return (
           <section key={section.group} className={`menu-primary-section menu-section-${section.group}`}>
