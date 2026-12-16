@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" role="img" aria-labelledby="title description">
+  <title id="title">Diagram sudut QOP siku-siku</title>
+  <desc id="description">Sinar OQ tegak lurus OP sehingga sudut QOP adalah 90 derajat. Sinar OR berada di antara keduanya dan sudut ROP adalah 18 derajat.</desc>
+  <rect width="380" height="280" rx="14" fill="#fff"/>
+  <path d="M75 220V38M75 220H340M75 220L334 137" fill="none" stroke="#172b3a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M75 190H105V207M105 214V220" fill="none" stroke="#172b3a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M128 220A53 53 0 0 0 125.5 204" fill="none" stroke="#e28a25" stroke-width="3"/>
+  <g fill="#172b3a" font-family="Arial,sans-serif" font-size="24" font-weight="700">
+    <text x="54" y="34">Q</text>
+    <text x="342" y="228">P</text>
+    <text x="339" y="138">R</text>
+    <text x="50" y="249">O</text>
+  </g>
+  <text x="150" y="215" fill="#b35f00" font-family="Arial,sans-serif" font-size="26" font-weight="700">18°</text>
+</svg>

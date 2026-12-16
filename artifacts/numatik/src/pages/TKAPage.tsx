@@ -11,15 +11,15 @@ import { useTheme } from "@/contexts/ThemeContext";
 
 const packages = [
   { id: 1, label: "Prediksi TKA Matematika 1", path: "/tka/paket-1", soal: 30 },
-  { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-15", soal: 30 },
-  { id: 3, label: "Prediksi TKA Matematika 3", path: "/tka/paket-2", soal: 30 },
-  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-17", soal: 30 },
-  { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-9", soal: 30 },
-  { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-7", soal: 30 },
-  { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-16", soal: 30 },
-  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-6", soal: 30 },
-  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-13", soal: 30 },
-  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-5", soal: 30 },
+  { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-2", soal: 30 },
+  { id: 3, label: "Prediksi TKA Matematika 3", path: "/tka/paket-17", soal: 30 },
+  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-9", soal: 30 },
+  { id: 5, label: "Prediksi TKA Matematika 5", path: "/tka/paket-7", soal: 30 },
+  { id: 6, label: "Prediksi TKA Matematika 6", path: "/tka/paket-16", soal: 30 },
+  { id: 7, label: "Prediksi TKA Matematika 7", path: "/tka/paket-6", soal: 30 },
+  { id: 8, label: "Prediksi TKA Matematika 8", path: "/tka/paket-13", soal: 30 },
+  { id: 9, label: "Prediksi TKA Matematika 9", path: "/tka/paket-5", soal: 30 },
+  { id: 10, label: "Prediksi TKA Matematika 10", path: "/tka/paket-15", soal: 30 },
 ];
 
 const tryOutPackages = [

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title description">
+  <title id="title">Perbandingan campuran air dan gula</title>
+  <desc id="description">Empat gelas dengan volume air 150, 200, 250, dan 300 mililiter serta gula 18, 28, 30, dan 45 gram.</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#dff7ff" stop-opacity=".36"/>
+      <stop offset=".18" stop-color="#fff" stop-opacity=".86"/>
+      <stop offset=".34" stop-color="#b9e8f4" stop-opacity=".24"/>
+      <stop offset=".76" stop-color="#fff" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#a9dce8" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="water-a" x2="0" y2="1">
+      <stop stop-color="#fde68a" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#d97706" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="water-b" x2="0" y2="1">
+      <stop stop-color="#fbbf24" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#b45309" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="water-c" x2="0" y2="1">
+      <stop stop-color="#fcd34d" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#c2410c" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="water-d" x2="0" y2="1">
+      <stop stop-color="#f59e0b" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#92400e" stop-opacity=".9"/>
+    </linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dy="7"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1100" height="520" rx="28" fill="#effaff"/>
+  <path d="M0 0h1100v78H0z" fill="#0f2942"/>
+  <text x="550" y="50" fill="#f8fafc" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="middle">CAMPURAN AIR DAN GULA</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(24)">
+      <rect x="0" y="100" width="248" height="385" rx="20" fill="#fff" stroke="#cfdfeb" stroke-width="2"/>
+      <text x="124" y="140" fill="#18324a" font-size="24" font-weight="700">GELAS A</text>
+      <ellipse cx="124" cy="396" rx="77" ry="15" fill="#9db5c4" opacity=".25"/>
+      <path d="M68 178h112l-12 202q-2 23-22 23h-44q-20 0-22-23z" fill="#eaf7fb" stroke="#85a6b8" stroke-width="4" filter="url(#shadow)"/>
+      <path d="M74 279h100l-6 100q-2 16-17 16h-46q-15 0-17-16z" fill="url(#water-a)"/>
+      <path d="M74 279q50-9 100 0" fill="none" stroke="#fff4c2" stroke-width="4" opacity=".9"/>
+      <path d="M84 190l8 185M163 190l-7 185" stroke="#fff" stroke-width="8" opacity=".62"/>
+      <path d="M82 242h15m-15 34h15m-15 34h15m-15 34h15" stroke="#7894a5" stroke-width="2" opacity=".8"/>
+      <text x="124" y="445" fill="#315166" font-size="19">Air 150 ml</text>
+      <text x="124" y="472" fill="#9a4f09" font-size="19" font-weight="700">Gula 18 g</text>
+    </g>
+    <g transform="translate(296)">
+      <rect x="0" y="100" width="248" height="385" rx="20" fill="#fff" stroke="#cfdfeb" stroke-width="2"/>
+      <text x="124" y="140" fill="#18324a" font-size="24" font-weight="700">GELAS B</text>
+      <ellipse cx="124" cy="396" rx="77" ry="15" fill="#9db5c4" opacity=".25"/>
+      <path d="M68 178h112l-12 202q-2 23-22 23h-44q-20 0-22-23z" fill="#eaf7fb" stroke="#85a6b8" stroke-width="4" filter="url(#shadow)"/>
+      <path d="M74 252h100l-6 127q-2 16-17 16h-46q-15 0-17-16z" fill="url(#water-b)"/>
+      <path d="M74 252q50-9 100 0" fill="none" stroke="#fff1b2" stroke-width="4" opacity=".9"/>
+      <path d="M84 190l8 185M163 190l-7 185" stroke="#fff" stroke-width="8" opacity=".62"/>
+      <path d="M82 242h15m-15 34h15m-15 34h15m-15 34h15" stroke="#7894a5" stroke-width="2" opacity=".8"/>
+      <text x="124" y="445" fill="#315166" font-size="19">Air 200 ml</text>
+      <text x="124" y="472" fill="#9a4f09" font-size="19" font-weight="700">Gula 28 g</text>
+    </g>
+    <g transform="translate(568)">
+      <rect x="0" y="100" width="248" height="385" rx="20" fill="#fff" stroke="#cfdfeb" stroke-width="2"/>
+      <text x="124" y="140" fill="#18324a" font-size="24" font-weight="700">GELAS C</text>
+      <ellipse cx="124" cy="396" rx="77" ry="15" fill="#9db5c4" opacity=".25"/>
+      <path d="M68 178h112l-12 202q-2 23-22 23h-44q-20 0-22-23z" fill="#eaf7fb" stroke="#85a6b8" stroke-width="4" filter="url(#shadow)"/>
+      <path d="M74 225h100l-6 154q-2 16-17 16h-46q-15 0-17-16z" fill="url(#water-c)"/>
+      <path d="M74 225q50-9 100 0" fill="none" stroke="#fff0a8" stroke-width="4" opacity=".9"/>
+      <path d="M84 190l8 185M163 190l-7 185" stroke="#fff" stroke-width="8" opacity=".62"/>
+      <path d="M82 242h15m-15 34h15m-15 34h15m-15 34h15" stroke="#7894a5" stroke-width="2" opacity=".8"/>
+      <text x="124" y="445" fill="#315166" font-size="19">Air 250 ml</text>
+      <text x="124" y="472" fill="#9a4f09" font-size="19" font-weight="700">Gula 30 g</text>
+    </g>
+    <g transform="translate(840)">
+      <rect x="0" y="100" width="248" height="385" rx="20" fill="#fff" stroke="#cfdfeb" stroke-width="2"/>
+      <text x="124" y="140" fill="#18324a" font-size="24" font-weight="700">GELAS D</text>
+      <ellipse cx="124" cy="396" rx="77" ry="15" fill="#9db5c4" opacity=".25"/>
+      <path d="M68 178h112l-12 202q-2 23-22 23h-44q-20 0-22-23z" fill="#eaf7fb" stroke="#85a6b8" stroke-width="4" filter="url(#shadow)"/>
+      <path d="M74 198h100l-6 181q-2 16-17 16h-46q-15 0-17-16z" fill="url(#water-d)"/>
+      <path d="M74 198q50-9 100 0" fill="none" stroke="#ffedaa" stroke-width="4" opacity=".9"/>
+      <path d="M84 190l8 185M163 190l-7 185" stroke="#fff" stroke-width="8" opacity=".62"/>
+      <path d="M82 242h15m-15 34h15m-15 34h15m-15 34h15" stroke="#7894a5" stroke-width="2" opacity=".8"/>
+      <text x="124" y="445" fill="#315166" font-size="19">Air 300 ml</text>
+      <text x="124" y="472" fill="#9a4f09" font-size="19" font-weight="700">Gula 45 g</text>
+    </g>
+  </g>
+</svg>

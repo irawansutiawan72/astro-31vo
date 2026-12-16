@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { BlockMath, InlineMath } from "react-katex";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
@@ -85,8 +86,16 @@ export const TKAPrediksiMatematikaPage = ({
     });
   };
 
-  const answerText = (question: TkaPredictionQuestion) => {
+  const answerText = (question: TkaPredictionQuestion): React.ReactNode => {
     if (question.kind === "single") {
+      if (question.optionMath?.[question.answer]) {
+        return (
+          <>
+            {String.fromCharCode(65 + question.answer)}.{" "}
+            <InlineMath math={question.optionMath[question.answer]} />
+          </>
+        );
+      }
       return `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
     }
     if (question.kind === "multiple") {
@@ -103,19 +112,21 @@ export const TKAPrediksiMatematikaPage = ({
     selected: boolean,
     result?: boolean,
     answered = false,
+    compact = false,
   ) => {
-    const base =
-      "w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left text-sm font-body transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 ";
+    const base = compact
+      ? "w-full cursor-pointer rounded border px-2 py-1 text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 "
+      : "w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left text-sm font-body transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 ";
     const hoverGlow =
       "hover:bg-cyan-500/20 hover:border-cyan-300/80 hover:text-white hover:shadow-[0_0_24px_rgba(34,211,238,0.32)]";
     if (!answered) {
       return `${base} bg-white/5 border-white/10 text-white/80 ${hoverGlow} active:scale-[0.98]`;
     }
     if (result === true) {
-      return `${base} border-amber-300/70 bg-gradient-to-r from-emerald-800/95 via-emerald-700/85 to-teal-800/90 text-white font-bold shadow-[0_0_20px_rgba(16,185,129,0.24)] ring-1 ring-amber-300/25 hover:brightness-110 hover:shadow-[0_0_28px_rgba(16,185,129,0.4)]`;
+      return `${base} border-amber-300/70 bg-gradient-to-r from-emerald-800/95 via-emerald-700/85 to-teal-800/90 text-amber-200 font-bold shadow-[0_0_20px_rgba(16,185,129,0.24)] ring-1 ring-amber-300/25 hover:brightness-110 hover:shadow-[0_0_28px_rgba(16,185,129,0.4)] ${hoverGlow}`;
     }
     if (result === false) {
-      return `${base} border-red-500/50 bg-red-900/30 text-red-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]`;
+      return `${base} border-red-500/50 bg-red-900/30 text-red-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(239,68,68,0.25)] ${hoverGlow}`;
     }
     if (selected) {
       return `${base} border-cyan-300/70 bg-cyan-500/20 text-cyan-100 shadow-[0_0_16px_rgba(34,211,238,0.18)] ${hoverGlow}`;
@@ -132,7 +143,7 @@ export const TKAPrediksiMatematikaPage = ({
         <p className="mb-0.5 text-[9px] font-bold uppercase tracking-widest text-amber-300">
           ① Jawaban
         </p>
-        <p className="text-xs font-bold leading-snug text-white">{children}</p>
+        <p className="text-xs font-bold leading-snug text-amber-100">{children}</p>
       </div>
     </div>
   );
@@ -240,6 +251,7 @@ export const TKAPrediksiMatematikaPage = ({
                     <p className="mb-3 whitespace-pre-line font-body text-sm leading-relaxed text-white/90">
                       {question.prompt}
                     </p>
+                    {question.promptMath && <BlockMath math={question.promptMath} />}
                     {question.table && (
                       <div className="mb-3 overflow-x-auto rounded-lg border border-white/10 bg-white/5 p-3">
                         <table className="w-full min-w-[400px] border-collapse text-xs font-body text-white/80">
@@ -331,7 +343,9 @@ export const TKAPrediksiMatematikaPage = ({
                               className="mx-auto max-h-14 max-w-full object-contain"
                             />
                           ) : (
-                            option
+                            question.kind === "single" && question.optionMath?.[index] ? (
+                              <InlineMath math={question.optionMath[index]} />
+                            ) : option
                           )}
                           {chosen && index === question.answer && (
                             <span className="ml-2 shrink-0 font-bold text-amber-300">✓ Benar!</span>
@@ -448,15 +462,7 @@ export const TKAPrediksiMatematikaPage = ({
                                       onClick={() =>
                                         selectTrueFalse(question.number, index, value)
                                       }
-                                      className={`w-full rounded px-2 py-1 text-xs font-bold ${
-                                        !rowAnswered
-                                          ? "cursor-pointer bg-white/5 text-white/50 hover:bg-cyan-500/20 hover:text-cyan-300"
-                                          : result === true
-                                            ? "bg-gradient-to-br from-emerald-700 to-emerald-900 text-white shadow-[0_0_14px_rgba(16,185,129,0.28)] ring-1 ring-amber-300/30"
-                                            : result === false
-                                              ? "bg-red-700/50 text-red-300"
-                                              : "bg-white/5 text-white/20"
-                                      }`}
+                                      className={choiceClass(chosen, result, rowAnswered, true)}
                                     >
                                       ○
                                       {chosen && result === true && " ✓"}

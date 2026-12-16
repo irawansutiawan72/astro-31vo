@@ -1,6 +1,7 @@
 type QuestionBase = {
   number: number;
   prompt: string;
+  promptMath?: string;
   explanation: string;
   passage?: {
     instruction: string;
@@ -17,6 +18,7 @@ export type TkaPredictionQuestion =
   | (QuestionBase & {
       kind: "single";
       options: string[];
+      optionMath?: string[];
       answer: number;
     })
   | (QuestionBase & {
@@ -123,7 +125,8 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
     kind: "single",
     number: 7,
     prompt:
-      "Gaya gravitasi dirumuskan F = G × m₁ × m₂ / r² dengan G = 6,7 × 10⁻¹¹ N m²/kg². Berdasarkan massa kedua benda dan jarak pada gambar, besar gaya gravitasi adalah ....",
+      "Gaya gravitasi dirumuskan dengan persamaan berikut. Dengan G = 6,7 × 10⁻¹¹ N m²/kg², berdasarkan massa kedua benda dan jarak pada gambar, besar gaya gravitasi adalah ....",
+    promptMath: "F = \\dfrac{Gm_1m_2}{r^2}",
     options: [
       "4,02 × 10⁻² N",
       "4,02 × 10⁻⁴ N",
@@ -144,11 +147,11 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
       "Lebar warung sebenarnya 7 m.",
       "Tinggi bagian atap sebenarnya 3 m.",
       "Luas pintu sebenarnya 2 m².",
-      "Jika kedua jendela kongruen, luas kedua jendela sebenarnya 3 m².",
+      "Jika kedua jendela kongruen, luas gabungan kedua jendela sebenarnya 3 m².",
     ],
     answers: [0, 2],
     explanation:
-      "Lebar sebenarnya 14 × 50 = 700 cm = 7 m (benar). Tinggi atap 3 × 50 = 150 cm = 1,5 m (salah). Luas pintu = 1 × 2 = 2 m² (benar). Kedua jendela luasnya 6 m², bukan 3 m².",
+      "Lebar sebenarnya 14 × 50 = 700 cm = 7 m (benar). Tinggi atap 3 × 50 = 150 cm = 1,5 m (salah). Luas pintu = 1 × 2 = 2 m² (benar). Luas gabungan kedua jendela = 6 m², bukan 3 m².",
     images: image(8),
   },
   {
@@ -160,6 +163,7 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
     answer: 3,
     explanation:
       "Bandingkan gula terhadap air: A = 0,12; B = 0,14; C = 0,12; D = 0,15. Larutan D paling pekat.",
+    images: ["/tka-prediksi-2026-2027/q09-01.svg"],
   },
   {
     kind: "true-false",
@@ -258,6 +262,7 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
     answers: [0, 1],
     explanation:
       "Untuk 3 jam, BikeKu Rp13.500 (termurah). Untuk 6 jam, PedalGo dan EcoRide sama-sama Rp26.000. Untuk 4 jam EcoRide paling mahal (Rp19.000). EcoRide 5 jam = Rp22.500, bukan Rp22.000.",
+    images: ["/tka-prediksi-2026-2027/q16-01.svg"],
   },
   {
     kind: "single",
@@ -424,6 +429,12 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
     prompt:
       "Bunga merah (M) dominan terhadap putih (m), dan batang tinggi (T) dominan terhadap pendek (t). Persilangan MmTt dengan mmTt menghasilkan keturunan seperti pada tabel. Peluang keturunan berbunga putih dan berbatang tinggi adalah ....",
     options: ["1/8", "1/4", "3/8", "1/2"],
+    optionMath: [
+      "\\dfrac{1}{8}",
+      "\\dfrac{1}{4}",
+      "\\dfrac{3}{8}",
+      "\\dfrac{1}{2}",
+    ],
     answer: 2,
     explanation:
       "Keturunan putih-tinggi adalah mmTT, mmTt, dan mmTt: 3 dari 8 kemungkinan, sehingga peluangnya 3/8.",

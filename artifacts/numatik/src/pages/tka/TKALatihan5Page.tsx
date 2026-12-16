@@ -151,7 +151,7 @@ const TKALatihan5Page = () => {
       <PageNavigation />
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
 
-        <TKAPredictionHeader packageNumber={2} />
+        <TKAPredictionHeader packageNumber={10} />
 
         {/* Petunjuk */}
         <div className="bg-blue-900/20 border border-blue-500/30 rounded-xl p-4 mb-6">
@@ -952,8 +952,8 @@ const TKALatihan5Page = () => {
                 <p className="font-body text-white/90 text-sm leading-relaxed mb-3">
                   Perhatikan gambar berikut! Besar sudut QOR berapa kali sudut ROP?
                 </p>
-                <div className="flex justify-center mb-3">
-                  <img src="/tka-paket3-soal19.png" alt="Gambar soal nomor 19" className="max-w-[220px] rounded-lg bg-white/5 p-2" />
+                <div className="mb-3 flex justify-center">
+                  <img src="/tka-paket3-soal19-siku.svg" alt="Diagram sudut QOP siku-siku 90 derajat, dengan sudut ROP 18 derajat" className="w-full max-w-[320px] rounded-lg bg-white p-2" />
                 </div>
                 <MCQ qn={19} correct={1} options={["A. 5 kali","B. 4 kali","C. 3 kali","D. 2 kali"]}/>
               </div>

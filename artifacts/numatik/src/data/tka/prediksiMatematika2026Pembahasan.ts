@@ -101,7 +101,7 @@ export const tkaPrediksiMatematika2026Pembahasan: Record<
       "Lebar warung: 14 cm × 50 = 700 cm = 7 m, jadi pernyataan pertama benar.",
       "Tinggi atap: 3 cm × 50 = 150 cm = 1,5 m, bukan 3 m.",
       "Ukuran pintu pada gambar menjadi 1 m × 2 m, luasnya 2 m².",
-      "Luas dua jendela = 2 × (2 × 1,5) = 6 m², bukan 3 m². Jadi pernyataan benar adalah 1 dan 3.",
+      "Luas gabungan kedua jendela = 2 × (2 × 1,5) = 6 m², bukan 3 m². Jadi pernyataan benar adalah 1 dan 3.",
     ],
   },
   9: {
@@ -123,7 +123,7 @@ export const tkaPrediksiMatematika2026Pembahasan: Record<
       "Hitung tiap bahan dan totalnya terpisah; jangan menyamakan jumlah mangkuk dengan jumlah kemasan.",
     steps: [
       "Satu resep donat memerlukan 4 mangkuk tepung, 1 gula, dan 2 susu.",
-      "Untuk 6 resep: tepung 24 mangkuk = 3 kantong; gula 6 mangkuk = 2 kemasan; susu 12 mangkuk = 3 karton.",
+      "Untuk 6 resep: tepung 24 mangkuk = 3 kantong; gula 6 mangkuk = 2 kemasan; susu 12 mangkuk ÷ 4 mangkuk per karton = 3 karton, jadi pernyataan ketiga benar.",
       "Pernyataan tepung 3 kantong benar, gula 3 kemasan salah, dan susu 3 karton benar.",
       "Total bahan = 24 + 6 + 12 = 42 mangkuk, bukan 36. Urutannya Benar, Salah, Benar, Salah.",
     ],

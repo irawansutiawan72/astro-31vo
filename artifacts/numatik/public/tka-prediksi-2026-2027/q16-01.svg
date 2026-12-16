@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+  <title id="title">Pilihan tarif sewa sepeda</title>
+  <desc id="description">Tiga penyedia sewa sepeda: PedalGo 10 ribu rupiah untuk dua jam pertama lalu 4 ribu per jam; EcoRide 12 ribu lalu 3.500 per jam; BikeKu 9 ribu lalu 4.500 per jam.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#f0f7fb"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#dce8ee"/>
+      <stop offset="1" stop-color="#b8cbd5"/>
+    </linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
+      <feOffset dy="5"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="bicycle" viewBox="0 0 370 210">
+      <g fill="none" stroke="#526978" stroke-width="5">
+        <circle cx="92" cy="123" r="52"/>
+        <circle cx="278" cy="123" r="52"/>
+        <path d="M92 123L182 123 148 56Z"/>
+        <path d="M148 56L226 58 182 123M182 123L232 82 278 123"/>
+      </g>
+      <g fill="none" stroke="#263b49" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M148 56L226 58 232 82M148 56L140 42M123 42H159"/>
+        <path d="M226 58L239 36M230 35H256"/>
+        <circle cx="182" cy="123" r="14" stroke-width="5"/>
+        <path d="M176 110L167 101M188 136L197 145"/>
+        <path d="M229 58L233 80"/>
+      </g>
+      <g stroke="#91a5b0" stroke-width="1.5" opacity=".8">
+        <path d="M92 71v104m-52-52h104m-89-37 74 74m0-74-74 74"/>
+        <path d="M278 71v104m-52-52h104m-89-37 74 74m0-74-74 74"/>
+      </g>
+      <circle cx="92" cy="123" r="4" fill="#fff"/>
+      <circle cx="278" cy="123" r="4" fill="#fff"/>
+    </symbol>
+  </defs>
+  <rect width="1200" height="650" rx="30" fill="#e9f2f7"/>
+  <path d="M0 0h1200v88H0z" fill="#132c43"/>
+  <text x="600" y="57" fill="#f8fafc" font-family="Arial,sans-serif" font-size="31" font-weight="700" text-anchor="middle">TARIF SEWA SEPEDA · MINIMAL 2 JAM</text>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(22)">
+      <rect x="0" y="112" width="370" height="510" rx="24" fill="url(#panel)" stroke="#c5d6e0" stroke-width="2" filter="url(#shadow)"/>
+      <path d="M0 136q0-24 24-24h322q24 0 24 24v54H0z" fill="#17a2a3"/>
+      <text x="185" y="160" fill="#fff" font-size="26" font-weight="700" text-anchor="middle">PedalGo</text>
+      <rect x="0" y="190" width="370" height="210" fill="url(#road)"/>
+      <path d="M0 365h370" stroke="#8399a6" stroke-width="3"/>
+      <path d="M15 389h340" stroke="#fff" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
+      <use href="#bicycle" x="0" y="190" width="370" height="210"/>
+      <text x="185" y="447" fill="#425b6b" font-size="17" font-weight="700" text-anchor="middle">BIAYA SEWA</text>
+      <text x="28" y="490" fill="#526b79" font-size="18">2 jam pertama</text>
+      <text x="342" y="490" fill="#153348" font-size="20" font-weight="700" text-anchor="end">Rp10.000</text>
+      <path d="M28 505h314" stroke="#cedbe2" stroke-width="2"/>
+      <text x="28" y="542" fill="#526b79" font-size="18">Setiap jam berikutnya</text>
+      <text x="342" y="576" fill="#147f80" font-size="23" font-weight="700" text-anchor="end">Rp4.000 / jam</text>
+    </g>
+    <g transform="translate(415)">
+      <rect x="0" y="112" width="370" height="510" rx="24" fill="url(#panel)" stroke="#c5d6e0" stroke-width="2" filter="url(#shadow)"/>
+      <path d="M0 136q0-24 24-24h322q24 0 24 24v54H0z" fill="#3678ba"/>
+      <text x="185" y="160" fill="#fff" font-size="26" font-weight="700" text-anchor="middle">EcoRide</text>
+      <rect x="0" y="190" width="370" height="210" fill="url(#road)"/>
+      <path d="M0 365h370" stroke="#8399a6" stroke-width="3"/>
+      <path d="M15 389h340" stroke="#fff" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
+      <use href="#bicycle" x="0" y="190" width="370" height="210"/>
+      <text x="185" y="447" fill="#425b6b" font-size="17" font-weight="700" text-anchor="middle">BIAYA SEWA</text>
+      <text x="28" y="490" fill="#526b79" font-size="18">2 jam pertama</text>
+      <text x="342" y="490" fill="#153348" font-size="20" font-weight="700" text-anchor="end">Rp12.000</text>
+      <path d="M28 505h314" stroke="#cedbe2" stroke-width="2"/>
+      <text x="28" y="542" fill="#526b79" font-size="18">Setiap jam berikutnya</text>
+      <text x="342" y="576" fill="#2867a3" font-size="23" font-weight="700" text-anchor="end">Rp3.500 / jam</text>
+    </g>
+    <g transform="translate(808)">
+      <rect x="0" y="112" width="370" height="510" rx="24" fill="url(#panel)" stroke="#c5d6e0" stroke-width="2" filter="url(#shadow)"/>
+      <path d="M0 136q0-24 24-24h322q24 0 24 24v54H0z" fill="#d87927"/>
+      <text x="185" y="160" fill="#fff" font-size="26" font-weight="700" text-anchor="middle">BikeKu</text>
+      <rect x="0" y="190" width="370" height="210" fill="url(#road)"/>
+      <path d="M0 365h370" stroke="#8399a6" stroke-width="3"/>
+      <path d="M15 389h340" stroke="#fff" stroke-width="3" stroke-dasharray="22 18" opacity=".8"/>
+      <use href="#bicycle" x="0" y="190" width="370" height="210"/>
+      <text x="185" y="447" fill="#425b6b" font-size="17" font-weight="700" text-anchor="middle">BIAYA SEWA</text>
+      <text x="28" y="490" fill="#526b79" font-size="18">2 jam pertama</text>
+      <text x="342" y="490" fill="#153348" font-size="20" font-weight="700" text-anchor="end">Rp9.000</text>
+      <path d="M28 505h314" stroke="#cedbe2" stroke-width="2"/>
+      <text x="28" y="542" fill="#526b79" font-size="18">Setiap jam berikutnya</text>
+      <text x="342" y="576" fill="#bd641b" font-size="23" font-weight="700" text-anchor="end">Rp4.500 / jam</text>
+    </g>
+  </g>
+</svg>
