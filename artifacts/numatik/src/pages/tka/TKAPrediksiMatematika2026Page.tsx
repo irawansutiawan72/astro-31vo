@@ -16,6 +16,7 @@ type PredictionPageProps = {
   discussions?: typeof tkaPrediksiMatematika2026Pembahasan;
   imagePrefix?: string;
   packageName?: string;
+  examTitle?: string;
   classLabel?: string;
   academicYear?: string;
   timeLabel?: string;
@@ -40,6 +41,7 @@ export const TKAPrediksiMatematikaPage = ({
   discussions = tkaPrediksiMatematika2026Pembahasan,
   imagePrefix = "/tka-prediksi-2026-2027",
   packageName,
+  examTitle,
   classLabel,
   academicYear,
   timeLabel,
@@ -235,6 +237,7 @@ export const TKAPrediksiMatematikaPage = ({
         <TKAPredictionHeader
           packageNumber={packageNumber}
           packageName={packageName}
+          examTitle={examTitle}
           classLabel={classLabel}
           academicYear={academicYear}
           timeLabel={timeLabel}

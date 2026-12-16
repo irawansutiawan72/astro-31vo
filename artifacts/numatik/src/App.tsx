@@ -95,6 +95,7 @@ const WebMenuRedirect = () => {
 
 const SMA_BOOKS_PATH = "/ruang-untuk-guru/sma/buku-animasi";
 const SMA_PRACTICE_PATH = "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri";
+const SMA_LKPD_PATH = "/ruang-untuk-guru/sma/lkpd";
 const CONTENT_PATHS = {
   books: "/buku-animasi-matematika",
   practice: "/tugas-latihan-mandiri",
@@ -128,8 +129,9 @@ const formatTopicSlug = (slug: string) =>
 
 const getSmaTopicName = (pathname: string) => {
   const isBook = isPathWithin(pathname, SMA_BOOKS_PATH);
-  const basePath = isBook ? SMA_BOOKS_PATH : SMA_PRACTICE_PATH;
-  const mode = isBook ? "buku-animasi" : "tugas-latihan-mandiri";
+  const isLkpd = isPathWithin(pathname, SMA_LKPD_PATH);
+  const basePath = isBook ? SMA_BOOKS_PATH : isLkpd ? SMA_LKPD_PATH : SMA_PRACTICE_PATH;
+  const mode = isBook ? "buku-animasi" : isLkpd ? "lkpd" : "tugas-latihan-mandiri";
   const [topicSlug, subtopicSlug] = pathname.slice(basePath.length).split("/").filter(Boolean);
   const topic = getSmaTopicsForMode(mode).find((item) => item.slug === topicSlug);
   return topic?.subtopics.find((item) => item.slug === subtopicSlug)?.title
@@ -140,6 +142,7 @@ const getContentPageType = (pathname: string) => {
   if (isPathWithin(pathname, CONTENT_PATHS.practice) || isPathWithin(pathname, SMA_PRACTICE_PATH)) {
     return "Latihan Matematika";
   }
+  if (isPathWithin(pathname, SMA_LKPD_PATH)) return "Lembar Kerja Peserta Didik";
   if (isPathWithin(pathname, SMA_BOOKS_PATH)) return "Matematika SMA";
   if (isPathWithin(pathname, CONTENT_PATHS.books)) return "Buku Animasi Matematika";
   return null;
@@ -297,6 +300,10 @@ const SmaIntensifUtbkPmPage = lazy(() => import("./pages/ruang-untuk-guru/SmaInt
 const SmaIntensifUtbkPm2026Page = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPm2026Page"));
 const SmaIntensifUtbkPuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPuPage"));
 const SmaIntensifUtbkPenalaranUmumPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPenalaranUmumPage"));
+const SmaPersiapanUjianMandiriPtnPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPersiapanUjianMandiriPtnPage"));
+const SmaUmUgmPage = lazy(() => import("./pages/ruang-untuk-guru/SmaUmUgmPage"));
+const SmaUmUgmTkdUmum2019Page = lazy(() => import("./pages/ruang-untuk-guru/SmaUmUgmTkdUmum2019Page"));
+const SmaLKPDPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLKPDPage"));
 const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaGeometriRuangKedudukanPage"));
 const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
 const SmaJarakGarisBidangBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakGarisBidangBangunRuangPage"));
@@ -1722,6 +1729,10 @@ const AppInner = () => {
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika/tahun-2026" element={<SmaIntensifUtbkPm2026Page />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif" element={<SmaIntensifUtbkPuPage />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum" element={<SmaIntensifUtbkPenalaranUmumPage />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn" element={<SmaPersiapanUjianMandiriPtnPage />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm" element={<SmaUmUgmPage />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm/tes-kemampuan-dasar-umum-2019" element={<SmaUmUgmTkdUmum2019Page />} />
+            <Route path="/ruang-untuk-guru/sma/lkpd/:topicSlug/:subtopicSlug" element={<SmaLKPDPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode" element={<SmaTopicMenuPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug" element={<SmaTopicMenuPage />} />
             <Route

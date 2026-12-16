@@ -1,6 +1,7 @@
 type TKAPredictionHeaderProps = {
   packageNumber: number;
   packageName?: string;
+  examTitle?: string;
   classLabel?: string;
   academicYear?: string;
   timeLabel?: string;
@@ -9,6 +10,7 @@ type TKAPredictionHeaderProps = {
 const TKAPredictionHeader = ({
   packageNumber,
   packageName = `Prediksi TKA Matematika ${packageNumber}`,
+  examTitle = "TES KEMAMPUAN AKADEMIK (TKA)",
   classLabel = "IX (Sembilan)",
   academicYear = "2026/2027",
   timeLabel = "60 Menit",
@@ -24,7 +26,7 @@ const TKAPredictionHeader = ({
         PEMANTAPAN DAN PERSIAPAN
       </p>
       <h1 className="mb-1 font-display text-lg font-bold text-primary text-glow-cyan">
-        TES KEMAMPUAN AKADEMIK (TKA)
+        {examTitle}
       </h1>
       <p className="mb-3 text-xs font-body text-white/60">
         TAHUN PELAJARAN {academicYear}

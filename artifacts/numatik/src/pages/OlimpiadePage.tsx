@@ -3,6 +3,7 @@ import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useJenjang } from "@/hooks/useJenjang";
 
 /* ── Route map ────────────────────────────────────────── */
 const routes: Record<string, string> = {
@@ -37,7 +38,7 @@ const routes: Record<string, string> = {
 };
 
 /* ── Category config ─────────────────────────────────── */
-type Topic = { name: string; emoji: string };
+type Topic = { name: string; emoji: string; path?: string };
 type Category = {
   label: string;
   emoji: string;
@@ -174,6 +175,58 @@ const categories: Category[] = [
   },
 ];
 
+const smaCategories: Category[] = [
+  {
+    ...categories[0],
+    label: "Teori Bilangan",
+    topics: [
+      { name: "Bilangan Bulat, Prima, dan Keterbagian", emoji: "ℤ", path: "/olimpiade/bilangan-bulat" },
+      { name: "KPK dan FPB", emoji: "÷", path: "/olimpiade/kpk-fpb" },
+      { name: "Modulo & Sisa Pembagian", emoji: "%", path: "/olimpiade/modulo" },
+      { name: "Kongruensi dan Kelas Residu", emoji: "≡" },
+      { name: "Persamaan Diophantine", emoji: "𝑥𝑦" },
+    ],
+  },
+  {
+    ...categories[1],
+    label: "Aljabar dan Fungsi",
+    topics: [
+      { name: "Teknik Aljabar dan Polinomial", emoji: "𝑥", path: "/olimpiade/aljabar" },
+      { name: "Persamaan dan Pertidaksamaan", emoji: "≤", path: "/olimpiade/plsv" },
+      { name: "Persamaan Kuadrat", emoji: "𝑥²", path: "/olimpiade/persamaan-kuadrat" },
+      { name: "Fungsi Kuadrat dan Grafik", emoji: "∪", path: "/olimpiade/fungsi-kuadrat" },
+      { name: "Sistem Persamaan", emoji: "𝑥𝑦", path: "/olimpiade/spldv" },
+      { name: "Persamaan Fungsional", emoji: "𝑓(𝑥)" },
+      { name: "Polinomial Lanjut dan Identitas", emoji: "P(𝑥)" },
+    ],
+  },
+  {
+    ...categories[2],
+    label: "Geometri",
+    topics: [
+      { name: "Geometri Segitiga dan Segiempat", emoji: "△", path: "/olimpiade/segitiga-segiempat" },
+      { name: "Lingkaran dan Kuasa Titik", emoji: "◉", path: "/olimpiade/lingkaran" },
+      { name: "Geometri Koordinat", emoji: "⊹", path: "/olimpiade/koordinat-cartesius" },
+      { name: "Kesebangunan dan Kekongruenan", emoji: "≅", path: "/olimpiade/kesebangunan" },
+      { name: "Transformasi Geometri", emoji: "↻", path: "/olimpiade/transformasi-geometri" },
+      { name: "Geometri Ruang", emoji: "⬡", path: "/olimpiade/bangun-ruang-sisi-datar" },
+      { name: "Ketaksamaan Geometri", emoji: "≥" },
+    ],
+  },
+  {
+    ...categories[3],
+    label: "Kombinatorika dan Peluang",
+    topics: [
+      { name: "Pola Bilangan dan Barisan", emoji: "…" , path: "/olimpiade/pola-bilangan" },
+      { name: "Peluang dan Pencacahan", emoji: "🎲", path: "/olimpiade/peluang" },
+      { name: "Himpunan dan Prinsip Inklusi-Eksklusi", emoji: "⊂", path: "/olimpiade/himpunan" },
+      { name: "Prinsip Pigeonhole", emoji: "▣" },
+      { name: "Invarians dan Monovariants", emoji: "↔" },
+      { name: "Graf dan Kombinatorika Lanjut", emoji: "⌘" },
+    ],
+  },
+];
+
 /* ── Medal SVG ───────────────────────────────────────── */
 const MedalSVG = () => (
   <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none">
@@ -209,7 +262,15 @@ const StarChip = ({ color }: { color: string }) => (
 /* ── Page ─────────────────────────────────────────────── */
 const OlimpiadePage = () => {
   const navigate = useNavigate();
+  const [jenjang] = useJenjang();
+  const isSma = jenjang === "sma";
   const { theme } = useTheme();
+  const activeCategories = isSma ? smaCategories : categories;
+  const topicCount = activeCategories.reduce((total, category) => total + category.topics.length, 0);
+  const activeTopicCount = activeCategories.reduce(
+    (total, category) => total + category.topics.filter((topic) => topic.path || routes[topic.name]).length,
+    0,
+  );
   const isLight = ["light", "forest", "sunset", "pastel"].includes(theme);
   const pageGradient = theme === "pastel"
     ? "gradient-pastel"
@@ -221,8 +282,7 @@ const OlimpiadePage = () => {
           ? "gradient-snow"
           : "gradient-space";
 
-  const handleClick = (name: string) => {
-    const path = routes[name];
+  const handleClick = (path?: string) => {
     if (path) { playPopSound(); navigate(path); }
   };
 
@@ -247,15 +307,15 @@ const OlimpiadePage = () => {
             Oleh : Irawan Sutiawan, M.Pd
           </h2>
           <p className={`${isLight ? "text-slate-600" : "text-white/50"} text-sm text-center font-body mb-4`}>
-            Latihan soal & materi tingkat olimpiade SMP
+            {isSma ? "Materi dan latihan Olimpiade Matematika SMA · Fase E–F" : "Latihan soal & materi tingkat olimpiade SMP"}
           </p>
 
           {/* Stats row */}
           <div className="flex flex-wrap items-center justify-center gap-2">
             {[
-              { v: "28", l: "Topik", color: isLight ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-amber-500/15 border-amber-400/30 text-amber-300" },
-              { v: "4", l: "Kategori", color: isLight ? "bg-blue-100 text-blue-800 border-blue-200" : "bg-blue-500/15 border-blue-400/30 text-blue-300" },
-              { v: "OSN", l: "2003–2026", color: isLight ? "bg-emerald-100 text-emerald-800 border-emerald-200" : "bg-emerald-500/15 border-emerald-400/30 text-emerald-300" },
+              { v: String(topicCount), l: "Topik", color: isLight ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-amber-500/15 border-amber-400/30 text-amber-300" },
+              { v: String(activeCategories.length), l: "Kategori", color: isLight ? "bg-blue-100 text-blue-800 border-blue-200" : "bg-blue-500/15 border-blue-400/30 text-blue-300" },
+              { v: isSma ? String(activeTopicCount) : "OSN", l: isSma ? "Materi tersedia" : "2003–2026", color: isLight ? "bg-emerald-100 text-emerald-800 border-emerald-200" : "bg-emerald-500/15 border-emerald-400/30 text-emerald-300" },
             ].map(({ v, l, color }) => (
               <div key={l} className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border font-body ${color}`}>
                 <span className="text-sm">{v}</span>
@@ -267,7 +327,7 @@ const OlimpiadePage = () => {
 
         {/* ── Category sections ── */}
         <div className="flex flex-col gap-5 animate-slide-up">
-          {categories.map((cat, ci) => (
+          {activeCategories.map((cat, ci) => (
             <div key={cat.label}
                className={`relative rounded-2xl overflow-hidden border ${isLight ? `${cat.light.surface} ${cat.light.border} shadow-lg shadow-slate-900/5` : cat.border}`}
               style={{
@@ -296,19 +356,22 @@ const OlimpiadePage = () => {
               {/* Topic grid */}
               <div className="relative px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {cat.topics.map((topic, ti) => {
-                  const hasRoute = !!routes[topic.name];
+                  const path = topic.path ?? routes[topic.name];
+                  const hasRoute = Boolean(path);
                   return (
                     <button
                       key={topic.name}
-                      onClick={() => handleClick(topic.name)}
+                      onClick={() => handleClick(path)}
                       disabled={!hasRoute}
+                      aria-disabled={!hasRoute}
+                      title={!hasRoute ? "Konten materi ini sedang disiapkan" : undefined}
                         className={`olympiad-topic-button group flex items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 shadow-md
                         ${hasRoute
                           ? isLight
                             ? `cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 ${cat.light.button}`
                             : "bg-white/20 hover:bg-white/30 border border-white/40 hover:border-white/70 cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
                           : isLight
-                            ? `cursor-not-allowed opacity-45 ${cat.light.button}`
+                            ? "bg-white/55 border border-slate-200 cursor-not-allowed opacity-50"
                             : "bg-white/5 border border-white/10 cursor-not-allowed opacity-40"
                         }`}
                       style={{
@@ -339,6 +402,11 @@ const OlimpiadePage = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
                       )}
+                      {!hasRoute && isSma && (
+                        <span className={`shrink-0 rounded-full border px-2 py-1 text-[9px] font-semibold ${isLight ? "border-slate-200 bg-slate-100 text-slate-500" : "border-white/10 bg-white/5 text-white/40"}`}>
+                          Segera hadir
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -352,9 +420,11 @@ const OlimpiadePage = () => {
            <div className={`w-full rounded-xl px-4 py-3 flex items-start gap-3 border ${isLight ? "bg-amber-50/90 border-amber-200 shadow-sm" : "bg-amber-500/8 border-amber-400/20"}`}>
             <span className="text-lg shrink-0">🏅</span>
              <p className={`font-body text-xs leading-relaxed ${isLight ? "text-slate-700" : "text-white/55"}`}>
-               Setiap topik memuat <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>materi ringkas</span>,{" "}
-               <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>latihan dasar</span>, dan{" "}
-               <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>soal OSN 2003–2026</span> dari tingkat kota hingga nasional.
+                {isSma
+                  ? "Materi SMA dikelompokkan ke dalam teori bilangan, aljabar dan fungsi, geometri, serta kombinatorika dan peluang. Tombol “Segera hadir” belum memiliki konten aktif. Materi Modulo & Sisa Pembagian tetap tersedia beserta materi dan latihannya."
+                  : <>Setiap topik memuat <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>materi ringkas</span>,{" "}
+                    <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>latihan dasar</span>, dan{" "}
+                    <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>soal OSN 2003–2026</span> dari tingkat kota hingga nasional.</>}
             </p>
           </div>
           <button

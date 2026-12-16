@@ -1,4 +1,5 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, BookOpen, ClipboardList, GraduationCap } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -28,13 +29,21 @@ const modeConfig: Record<SmaLearningMode, {
     accentClass: "text-accent",
     icon: ClipboardList,
   },
+  lkpd: {
+    title: "LKPD MATEMATIKA SMA",
+    subtitle: "Pilih materi untuk melihat submateri lembar kerja.",
+    actionLabel: "PILIH MATERI",
+    accentClass: "text-primary",
+    icon: ClipboardList,
+  },
 };
 
 const SmaTopicMenuPage = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { mode: modeParam, topicSlug } = useParams<{ mode: string; topicSlug?: string }>();
   const mode =
-    modeParam === "buku-animasi" || modeParam === "tugas-tugas-latihan-mandiri"
+    modeParam === "buku-animasi" || modeParam === "tugas-tugas-latihan-mandiri" || modeParam === "lkpd"
       ? modeParam
       : null;
   if (!mode) return <Navigate to={BASE_PATH} replace />;
@@ -46,6 +55,7 @@ const SmaTopicMenuPage = () => {
   if (topicSlug && !selectedTopic) return <Navigate to={BASE_PATH} replace />;
 
   const availableItems = selectedTopic?.subtopics ?? topics;
+  const isBookStyle = mode === "buku-animasi" || mode === "lkpd";
   const items =
     mode === "buku-animasi" && selectedTopic?.slug === "polinomial"
       ? availableItems.map((item) =>
@@ -65,10 +75,18 @@ const SmaTopicMenuPage = () => {
                 : item,
             )
         : availableItems;
-  const heading = selectedTopic ? selectedTopic.title : config.title;
+  const heading = selectedTopic
+    ? selectedTopic.title
+    : mode === "lkpd"
+      ? t("menu.smaLkpd.title")
+      : config.title;
   const subtitle = selectedTopic
-    ? `Pilih subtopik ${mode === "buku-animasi" ? "materi" : "latihan"} yang ingin dibuka.`
-    : config.subtitle;
+    ? mode === "lkpd"
+      ? t("menu.smaLkpd.subtopicSubtitle")
+      : `Pilih subtopik ${mode === "buku-animasi" ? "materi" : "latihan"} yang ingin dibuka.`
+    : mode === "lkpd"
+      ? t("menu.smaLkpd.subtitle")
+      : config.subtitle;
   const lightThemeClassByTopic: Record<string, string> = {
     statistika: "animation-submaterial-route sma-statistika-route",
     "eksponen-dan-logaritma": "animation-submaterial-route sma-exponent-logarithm-route",
@@ -80,7 +98,7 @@ const SmaTopicMenuPage = () => {
     "sistem-persamaan-dan-pertidaksamaan-linear": "animation-submaterial-route sma-linear-systems-route",
   };
   const lightThemeRouteClass =
-    mode === "buku-animasi" && selectedTopic
+    isBookStyle && selectedTopic
       ? lightThemeClassByTopic[selectedTopic.slug] ?? ""
       : "";
 
@@ -116,7 +134,13 @@ const SmaTopicMenuPage = () => {
               >
                 <Icon className={`w-5 h-5 shrink-0 ${config.accentClass} group-hover:scale-110 transition-transform`} />
                 <span className="font-body text-sm text-white">{item.title}</span>
-                <span className={`ml-auto text-xs font-display ${config.accentClass}`}>{selectedTopic ? "BUKA" : config.actionLabel}</span>
+                <span className={`ml-auto text-xs font-display ${config.accentClass}`}>
+                  {mode === "lkpd"
+                    ? t(selectedTopic ? "menu.smaLkpd.open" : "menu.smaLkpd.chooseTopic")
+                    : selectedTopic
+                      ? "BUKA"
+                      : config.actionLabel}
+                </span>
               </button>
             );
           })}
@@ -129,7 +153,13 @@ const SmaTopicMenuPage = () => {
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             <ArrowLeft className="w-4 h-4" />
-            {selectedTopic ? "Kembali ke Daftar Topik" : "Kembali ke Beranda"}
+            {mode === "lkpd"
+              ? selectedTopic
+                ? t("menu.smaLkpd.backToMaterials")
+                : t("menu.backToHome")
+              : selectedTopic
+                ? "Kembali ke Daftar Topik"
+                : "Kembali ke Beranda"}
           </button>
         </div>
       </main>

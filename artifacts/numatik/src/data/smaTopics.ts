@@ -1,4 +1,4 @@
-export type SmaLearningMode = "buku-animasi" | "tugas-latihan-mandiri";
+export type SmaLearningMode = "buku-animasi" | "tugas-latihan-mandiri" | "lkpd";
 
 export type SmaSubtopic = {
   title: string;
@@ -358,7 +358,7 @@ const SMA_PRACTICE_SUBTOPICS_WITH_CONTENT = new Set([
 
 export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] => {
   const topics = SMA_TOPICS.map((topic) =>
-    mode === "buku-animasi"
+    mode === "buku-animasi" || mode === "lkpd"
       ? topic.slug === "lingkaran"
         ? {
             ...topic,
@@ -379,6 +379,7 @@ export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] => {
       ...topic,
       subtopics: topic.subtopics.filter((subtopic) =>
         mode === "buku-animasi" ||
+        mode === "lkpd" ||
         SMA_PRACTICE_SUBTOPICS_WITH_CONTENT.has(`${topic.slug}/${subtopic.slug}`),
       ),
     }))

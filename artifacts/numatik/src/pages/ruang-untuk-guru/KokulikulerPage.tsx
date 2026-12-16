@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -20,22 +20,8 @@ import {
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
-
-type JenisAktivitas = "Proyek" | "Olimpiade" | "Eksplorasi" | "Investigasi" | "Permainan";
-
-type AktivitasKokulikuler = {
-  id: string;
-  judul: string;
-  materi: string;
-  semester: 1 | 2;
-  jenis: JenisAktivitas;
-  waktu: string;
-  deskripsi: string;
-  tujuan: string[];
-  langkah: string[];
-  alat: string[];
-  indikator: string;
-};
+import { useJenjang } from "@/hooks/useJenjang";
+import { AKTIVITAS_SMA, type AktivitasKokulikuler, type JenisAktivitas } from "@/data/smaKokurikuler";
 
 const JENIS_STYLE: Record<JenisAktivitas, { bg: string; text: string; icon: React.ElementType }> = {
   Proyek:      { bg: "bg-blue-500/15 border-blue-400/40",    text: "text-blue-300",    icon: Palette },
@@ -653,16 +639,30 @@ const SEMUA_AKTIVITAS = {
   "kelas7": AKTIVITAS_KELAS7,
   "kelas8": AKTIVITAS_KELAS8,
   "kelas9": AKTIVITAS_KELAS9,
-};
+  ...AKTIVITAS_SMA,
+} satisfies Record<string, AktivitasKokulikuler[]>;
 type KelasKey = keyof typeof SEMUA_AKTIVITAS;
 
 const KokulikulerPage = () => {
   const navigate = useNavigate();
-  const [kelas, setKelas] = useState<KelasKey>("kelas7");
+  const [jenjang] = useJenjang();
+  const isSma = jenjang === "sma";
+  const [kelas, setKelas] = useState<KelasKey>(() => (isSma ? "kelas10" : "kelas7"));
   const [filterJenis, setFilterJenis] = useState<JenisAktivitas | "Semua">("Semua");
   const [filterSem, setFilterSem] = useState<"Semua" | "1" | "2">("Semua");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
+  useEffect(() => {
+    setKelas(isSma ? "kelas10" : "kelas7");
+    setFilterJenis("Semua");
+    setFilterSem("Semua");
+    setExpanded({});
+  }, [isSma]);
+
+  const kelasOptions: KelasKey[] = isSma
+    ? ["kelas10", "kelas11", "kelas12"]
+    : ["kelas7", "kelas8", "kelas9"];
+  const jenjangAktivitas = kelasOptions.flatMap((kelasKey) => SEMUA_AKTIVITAS[kelasKey]);
   const data = SEMUA_AKTIVITAS[kelas];
   const filtered = data.filter(a => {
     const jenisOk = filterJenis === "Semua" || a.jenis === filterJenis;
@@ -691,25 +691,25 @@ const KokulikulerPage = () => {
         <div className="text-center mb-6 animate-slide-up">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-100 mb-4">
             <Trophy className="w-4 h-4" />
-            Ruang Untuk Guru · Kurikulum Merdeka
+            {isSma ? "SMA · Fase E–F · Kelas 10–12" : "Ruang Untuk Guru · Kurikulum Merdeka"}
           </div>
           <h1 className="font-display text-2xl md:text-4xl font-bold text-primary text-glow-cyan leading-tight">
-            KOKULIKULER MATEMATIKA
+            {isSma ? "KOKURIKULER MATEMATIKA SMA" : "KOKULIKULER MATEMATIKA"}
           </h1>
           <p className="mt-3 text-sm text-white/60 font-body max-w-3xl mx-auto">
-            Kegiatan kokulikuler adalah aktivitas di luar jam pelajaran reguler yang memperkaya dan memperdalam pembelajaran Matematika. Dirancang sesuai Kurikulum Merdeka untuk mengembangkan kompetensi, kreativitas, dan karakter peserta didik.
+            {isSma
+              ? "Rangkaian proyek dan aktivitas kelas 10–12 yang menghubungkan matematika dengan literasi digital, keuangan, lingkungan, data, teknologi, dan keputusan nyata. Setiap kegiatan memuat tujuan, langkah, alat, produk, asesmen, serta indikator yang dapat disesuaikan dengan kondisi sekolah."
+              : "Kegiatan kokulikuler adalah aktivitas di luar jam pelajaran reguler yang memperkaya dan memperdalam pembelajaran Matematika. Dirancang sesuai Kurikulum Merdeka untuk mengembangkan kompetensi, kreativitas, dan karakter peserta didik."}
           </p>
         </div>
 
         {/* Info Box */}
         <div className="bg-amber-900/20 border border-amber-500/30 rounded-2xl p-4 mb-6 animate-slide-up">
-          <div className="grid grid-cols-2 desktop:grid-cols-4 phone-land:grid-cols-2 gap-3">
-            {(["Proyek", "Olimpiade", "Eksplorasi", "Investigasi"] as JenisAktivitas[]).map(j => {
+          <div className="grid grid-cols-2 desktop:grid-cols-5 phone-land:grid-cols-2 gap-3">
+            {(["Proyek", "Olimpiade", "Eksplorasi", "Investigasi", "Permainan"] as JenisAktivitas[]).map(j => {
               const s = JENIS_STYLE[j];
               const Icon = s.icon;
-              const total = AKTIVITAS_KELAS7.filter(a => a.jenis === j).length +
-                            AKTIVITAS_KELAS8.filter(a => a.jenis === j).length +
-                            AKTIVITAS_KELAS9.filter(a => a.jenis === j).length;
+              const total = jenjangAktivitas.filter(a => a.jenis === j).length;
               return (
                 <div key={j} className={`rounded-xl border p-3 text-center ${s.bg}`}>
                   <Icon className={`w-5 h-5 mx-auto mb-1 ${s.text}`} />
@@ -723,7 +723,7 @@ const KokulikulerPage = () => {
 
         {/* Kelas Tabs */}
         <div className="flex justify-center gap-2 mb-4 animate-slide-up">
-          {(["kelas7", "kelas8", "kelas9"] as KelasKey[]).map(k => (
+          {kelasOptions.map(k => (
             <button key={k} onClick={() => { playPopSound(); setKelas(k); setExpanded({}); setFilterJenis("Semua"); setFilterSem("Semua"); }}
               className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${
                 kelas === k ? "bg-amber-500 text-white shadow-lg shadow-amber-500/30" : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/10"
@@ -877,6 +877,41 @@ const KokulikulerPage = () => {
                       </ol>
                     </div>
 
+                    {(akt.produk?.length || akt.asesmen?.length) ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {akt.produk && (
+                          <div className="bg-violet-900/15 border border-violet-400/20 rounded-xl p-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Palette className="w-4 h-4 text-violet-300" />
+                              <p className="text-violet-200 font-bold text-xs uppercase tracking-wider">Produk / Bukti Belajar</p>
+                            </div>
+                            <ul className="space-y-1">
+                              {akt.produk.map((item, i) => (
+                                <li key={i} className="flex items-start gap-2 text-xs text-white/70 font-body">
+                                  <span className="text-violet-300 shrink-0">•</span>{item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {akt.asesmen && (
+                          <div className="bg-amber-900/15 border border-amber-400/20 rounded-xl p-4">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Target className="w-4 h-4 text-amber-300" />
+                              <p className="text-amber-200 font-bold text-xs uppercase tracking-wider">Fokus Asesmen</p>
+                            </div>
+                            <ul className="space-y-1">
+                              {akt.asesmen.map((item, i) => (
+                                <li key={i} className="flex items-start gap-2 text-xs text-white/70 font-body">
+                                  <span className="text-amber-300 shrink-0">•</span>{item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    ) : null}
+
                     {/* Alat & Indikator */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="bg-white/3 border border-white/10 rounded-xl p-4">
@@ -916,11 +951,23 @@ const KokulikulerPage = () => {
         {/* Catatan */}
         <div className="bg-white/3 border border-white/10 rounded-xl p-5 mb-8 text-xs text-white/50 font-body space-y-1.5 animate-slide-up">
           <p className="text-white/70 font-bold text-[11px] uppercase mb-2">📌 Panduan Pelaksanaan Kokulikuler</p>
-          <p>• Kokulikuler bersifat <strong className="text-white/70">pengayaan</strong> dan dapat dilaksanakan di luar jam pelajaran reguler (sepulang sekolah, hari Sabtu, atau kegiatan khusus).</p>
-          <p>• Guru dapat memilih aktivitas yang paling relevan dengan materi yang sedang atau baru saja dipelajari.</p>
-          <p>• Aktivitas bisa dimodifikasi sesuai kondisi sekolah, jumlah siswa, dan ketersediaan alat.</p>
-          <p>• Hasil kokulikuler dapat dijadikan <strong className="text-white/70">portofolio</strong> peserta didik dalam asesmen Kurikulum Merdeka.</p>
-          <p>• Jenis Olimpiade direkomendasikan untuk peserta didik yang berminat mengikuti OSN/KSN Matematika.</p>
+          {isSma ? (
+            <>
+              <p>• Pilih aktivitas sesuai kelas, materi yang sedang dipelajari, alokasi waktu, dan kesiapan peserta didik; jadwal dapat disesuaikan dengan kalender sekolah.</p>
+              <p>• Produk dapat berupa laporan, poster, model, prototipe, atau presentasi; guru dapat menyediakan alternatif luring dan alat yang mudah diperoleh.</p>
+              <p>• Gunakan data publik, simulasi, atau data anonim. Hindari mengumpulkan alamat, akun, kondisi keuangan keluarga, dan informasi pribadi siswa.</p>
+              <p>• Asesmen menilai ketepatan matematika, proses bernalar, komunikasi, kolaborasi, refleksi, dan etika penggunaan data—bukan hanya hasil akhir.</p>
+              <p>• Kegiatan kompetisi bersifat pengayaan; sesuaikan tingkat tantangan dan sediakan petunjuk agar semua siswa dapat berpartisipasi.</p>
+            </>
+          ) : (
+            <>
+              <p>• Kokulikuler bersifat <strong className="text-white/70">pengayaan</strong> dan dapat dilaksanakan di luar jam pelajaran reguler (sepulang sekolah, hari Sabtu, atau kegiatan khusus).</p>
+              <p>• Guru dapat memilih aktivitas yang paling relevan dengan materi yang sedang atau baru saja dipelajari.</p>
+              <p>• Aktivitas bisa dimodifikasi sesuai kondisi sekolah, jumlah siswa, dan ketersediaan alat.</p>
+              <p>• Hasil kokulikuler dapat dijadikan <strong className="text-white/70">portofolio</strong> peserta didik dalam asesmen Kurikulum Merdeka.</p>
+              <p>• Jenis Olimpiade direkomendasikan untuk peserta didik yang berminat mengikuti OSN/KSN Matematika.</p>
+            </>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
@@ -934,11 +981,36 @@ const KokulikulerPage = () => {
           <button
             onClick={() => {
               playPopSound();
-              const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;font-size:11pt;margin:2cm}h1{text-align:center;font-size:14pt;font-weight:bold;margin:0 0 6pt 0}h2{font-size:12pt;font-weight:bold;margin:14pt 0 4pt 0}p{font-size:10pt;margin:3pt 0;text-align:justify}</style></head><body><h1>KOKULIKULER MATEMATIKA</h1><p style="text-align:center;font-size:10pt;margin:2pt 0 14pt 0">Kegiatan Kokulikuler Mata Pelajaran Matematika SMP — Fase D</p><p>Dokumen ini dicetak dari Aplikasi NUMATIK. Kokulikuler matematika mencakup berbagai kegiatan pengayaan seperti olimpiade, eksplorasi ilmiah, karya seni matematika, dan proyek berbasis masalah yang mendukung capaian pembelajaran Fase D.</p></body></html>`;
+              const htmlEscapeMap: Record<string, string> = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                "\"": "&quot;",
+                "'": "&#39;",
+              };
+              const escapeHtml = (value: string) =>
+                value.replace(/[&<>"']/g, (character) => htmlEscapeMap[character]);
+              const listHtml = (items: string[]) =>
+                `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+              const activitiesHtml = filtered.map((activity) => `
+                <article>
+                  <h2>${escapeHtml(activity.judul)}</h2>
+                  <p><strong>Jenis:</strong> ${escapeHtml(activity.jenis)} · <strong>Materi:</strong> ${escapeHtml(activity.materi)} · <strong>Semester:</strong> ${activity.semester} · <strong>Waktu:</strong> ${escapeHtml(activity.waktu)}</p>
+                  <p>${escapeHtml(activity.deskripsi)}</p>
+                  <h3>Tujuan</h3>${listHtml(activity.tujuan)}
+                  <h3>Langkah kegiatan</h3>${listHtml(activity.langkah)}
+                  <h3>Alat dan bahan</h3>${listHtml(activity.alat)}
+                  ${activity.produk ? `<h3>Produk / bukti belajar</h3>${listHtml(activity.produk)}` : ""}
+                  ${activity.asesmen ? `<h3>Fokus asesmen</h3>${listHtml(activity.asesmen)}` : ""}
+                  <h3>Indikator keberhasilan</h3><p>${escapeHtml(activity.indikator)}</p>
+                </article>`).join("");
+              const gradeLabel = isSma ? `SMA Kelas ${kelasNum} — Fase E–F` : `SMP Kelas ${kelasNum} — Fase D`;
+              const semesterLabel = filterSem === "Semua" ? "Ganjil dan Genap" : filterSem;
+              const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;font-size:11pt;margin:2cm;line-height:1.45}h1{text-align:center;font-size:18pt;margin:0 0 6pt}h2{font-size:14pt;margin:18pt 0 5pt;border-bottom:1px solid #bbb;padding-bottom:4pt}h3{font-size:11pt;margin:10pt 0 3pt}p{font-size:10pt;margin:4pt 0;text-align:justify}ul,ol{margin:4pt 0 8pt;padding-left:22pt}li{margin:2pt 0}article{page-break-inside:avoid}header{text-align:center;margin-bottom:18pt}</style></head><body><header><h1>KOKURIKULER MATEMATIKA ${isSma ? "SMA" : "SMP"}</h1><p>${gradeLabel} · Semester ${semesterLabel}</p><p>Dokumen kegiatan yang sedang ditampilkan di NUMATIK.</p></header>${activitiesHtml || "<p>Tidak ada aktivitas yang cocok dengan filter.</p>"}</body></html>`;
               const blob = new Blob(["\ufeff", html], { type: "application/msword" });
               const url = URL.createObjectURL(blob);
               const a = document.createElement("a");
-              a.href = url; a.download = "Kokulikuler_Matematika.doc";
+              a.href = url; a.download = `Kokurikuler_Matematika_${isSma ? "SMA" : "SMP"}_Kelas_${kelasNum}.doc`;
               document.body.appendChild(a); a.click();
               document.body.removeChild(a); URL.revokeObjectURL(url);
             }}
