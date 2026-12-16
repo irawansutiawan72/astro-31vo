@@ -168,6 +168,12 @@
     "ujiMandiriSma": "UTBK - SNBT集中対策",
     "intensifUtbkSubtitle": "高校向けUTBK - SNBT対策です。",
     "intensifUtbkSoon": "近日公開",
+    "intensifUtbkTopics": {
+      "quantitative": "量的推理",
+      "mathReasoning": "数学的推理",
+      "indonesianLiteracy": "インドネシア語リテラシー",
+      "englishLiteracy": "英語リテラシー"
+    },
     "backToHome": "ホームに戻る",
     "calculator": "電卓",
     "fastCalc": "暗算",

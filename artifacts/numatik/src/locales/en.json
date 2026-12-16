@@ -168,6 +168,12 @@
     "ujiMandiriSma": "INTENSIVE UTBK - SNBT",
     "intensifUtbkSubtitle": "UTBK - SNBT preparation for high school.",
     "intensifUtbkSoon": "Coming soon",
+    "intensifUtbkTopics": {
+      "quantitative": "Quantitative Reasoning",
+      "mathReasoning": "Mathematical Reasoning",
+      "indonesianLiteracy": "Indonesian Literacy",
+      "englishLiteracy": "English Literacy"
+    },
     "backToHome": "Back to Home",
     "calculator": "CALCULATOR",
     "fastCalc": "FAST CALC",

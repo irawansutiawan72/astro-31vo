@@ -319,10 +319,9 @@ const MenuPage = () => {
 
   const renderExpandedCard = (item: MenuItemConfig, desktop = false) => {
     const Icon = item.icon;
-    const disabledSmaUji = item.key === "ujiMandiri" && jenjang === "sma";
     const feedbackCardClass = item.key === "kritikSaran" && !desktop ? " menu-feedback-card" : "";
     const label = normalizeBrandName(getMenuItemLabel(item));
-    const className = `menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}${disabledSmaUji ? " menu-card-disabled" : ""}`;
+    const className = `menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}`;
     const content = (
       <>
         <span className="menu-card-icon-box">
@@ -336,16 +335,8 @@ const MenuPage = () => {
         </span>
       </>
     );
-    return isNativeApp || disabledSmaUji ? (
-      <button
-        key={item.path}
-        type="button"
-        onClick={disabledSmaUji ? undefined : () => handleOpenItem(item)}
-        aria-label={label}
-        aria-disabled={disabledSmaUji}
-        disabled={disabledSmaUji}
-        className={className}
-      >
+    return isNativeApp ? (
+      <button key={item.path} type="button" onClick={() => handleOpenItem(item)} aria-label={label} className={className}>
         {content}
       </button>
     ) : (
@@ -366,7 +357,6 @@ const MenuPage = () => {
             <div className="menu-app-grid">
               {sectionItems.map((item) => {
                 const Icon = item.icon;
-                const disabledSmaUji = item.key === "ujiMandiri" && jenjang === "sma";
                 const label = normalizeBrandName(getMenuItemLabel(item));
                 const content = (
                   <>
@@ -397,15 +387,13 @@ const MenuPage = () => {
                     </span>
                   </>
                 );
-                return isNativeApp || disabledSmaUji ? (
+                return isNativeApp ? (
                   <button
                     key={item.path}
                     type="button"
-                    onClick={disabledSmaUji ? undefined : () => handleOpenItem(item)}
+                    onClick={() => handleOpenItem(item)}
                     aria-label={label}
-                    aria-disabled={disabledSmaUji}
-                    disabled={disabledSmaUji}
-                    className={`menu-card menu-focusable menu-app-card${disabledSmaUji ? " menu-card-disabled" : ""}`}
+                    className="menu-card menu-focusable menu-app-card"
                   >
                     {content}
                   </button>

@@ -168,6 +168,12 @@
     "ujiMandiriSma": "INTENSIF UTBK - SNBT",
     "intensifUtbkSubtitle": "Persiapan UTBK - SNBT untuk jenjang SMA.",
     "intensifUtbkSoon": "Segera hadir",
+    "intensifUtbkTopics": {
+      "quantitative": "Penalaran Kuantitatif",
+      "mathReasoning": "Penalaran Matematika",
+      "indonesianLiteracy": "Literasi Bahasa Indonesia",
+      "englishLiteracy": "Literasi Bahasa Inggris"
+    },
     "backToHome": "Kembali ke Beranda",
     "calculator": "KALKULATOR",
     "fastCalc": "HITUNG CEPAT",
