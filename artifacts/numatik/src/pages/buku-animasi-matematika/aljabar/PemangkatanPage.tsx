@@ -154,6 +154,150 @@ const translations = {
     ex3S2: "パターンを適用する。",
     ex3S3: "各項を計算する：",
   },
+  "ms-MY": {
+    title: "KUASA BENTUK ALGEBRA",
+    subtitle: "Tingkatan 1 · Algebra · Buku Animasi Matematik",
+    back: "Kembali ke Algebra",
+
+    introTitle: "Eksponen = Pendaraban Berulang",
+    introPara: "Menaikkan kepada kuasa bermakna mendarab suatu bentuk algebra dengan dirinya sendiri sebanyak eksponen. Contohnya,",
+    hatiHati: "Awas! Perhatikan kedudukan eksponen:",
+    hati1: "→ hanya",
+    hati1b: "yang dikuasaduakan =",
+    hati2: "→ seluruh",
+    hati2b: "yang dikuasaduakan =",
+    hati3: "Jadi",
+    hati3b: "!",
+
+    konsepTitle: "Ringkasan Utama: Rumus dan Segi Tiga Pascal",
+    rumusTitle: "Kuasa Dua Binomial:",
+    pascalTitle: "Segi Tiga Pascal untuk Pekali:",
+    pascalNote: "Kuasa",
+    pascalNote2: "berkurang, kuasa",
+    pascalNote3: "bertambah.",
+    kubikTitle: "Contoh untuk Kuasa 3:",
+
+    tips: "Petua:",
+    tipsDesc: "Bagi bentuk negatif",
+    tipsDesc2: ", tanda berselang-seli: +, −, +, −, ... bermula daripada sebutan pertama.",
+
+    contohTitle: "Contoh dan Penyelesaian",
+    easy: "MUDAH",
+    medium: "SEDERHANA",
+    hard: "SUKAR",
+    example: "Contoh",
+    solution: "PENYELESAIAN:",
+    step: "Langkah",
+
+    ex1Q: "Cari:",
+    ex1S: "Naikkan setiap bahagian dalam kurungan kepada kuasa:",
+
+    ex2Q: "Kembangkan:",
+    ex2S: "Gunakan rumus",
+    ex2Swith: "dengan",
+
+    ex3Q: "Kembangkan",
+    ex3Q2: "menggunakan Segi Tiga Pascal!",
+    ex3S1: "Pekali untuk kuasa 3 daripada Segi Tiga Pascal:",
+    ex3S2: "Terapkan corak dengan",
+    ex3S3: "Hitung setiap sebutan:",
+  },
+  "zh-CN": {
+    title: "代数式的乘方",
+    subtitle: "七年级 · 代数 · 数学动画书",
+    back: "返回代数",
+
+    introTitle: "指数 = 重复相乘",
+    introPara: "乘方就是把一个代数式按指数的次数自乘。例如，",
+    hatiHati: "注意！留意指数的位置：",
+    hati1: "→ 只有",
+    hati1b: "被平方 =",
+    hati2: "→ 整个",
+    hati2b: "被平方 =",
+    hati3: "所以",
+    hati3b: "!",
+
+    konsepTitle: "重点总结：公式与杨辉三角（帕斯卡三角）",
+    rumusTitle: "二项式的平方：",
+    pascalTitle: "求系数的杨辉三角：",
+    pascalNote: "幂次：",
+    pascalNote2: "递减，",
+    pascalNote3: "递增。",
+    kubikTitle: "三次幂的例子：",
+
+    tips: "小提示：",
+    tipsDesc: "对于负号形式",
+    tipsDesc2: "，符号交替出现：+、−、+、−……从第一项开始。",
+
+    contohTitle: "例题与解答",
+    easy: "简单",
+    medium: "中等",
+    hard: "困难",
+    example: "例题",
+    solution: "解答：",
+    step: "步骤",
+
+    ex1Q: "求：",
+    ex1S: "把括号内的每一部分都乘方：",
+
+    ex2Q: "展开：",
+    ex2S: "使用公式",
+    ex2Swith: "与",
+
+    ex3Q: "展开",
+    ex3Q2: "利用杨辉三角！",
+    ex3S1: "杨辉三角中三次幂的系数：",
+    ex3S2: "按规律套用",
+    ex3S3: "计算每一项：",
+  },
+  "ru": {
+    title: "СТЕПЕНИ АЛГЕБРАИЧЕСКИХ ВЫРАЖЕНИЙ",
+    subtitle: "7 класс · Алгебра · Анимированная книга по математике",
+    back: "Назад к алгебре",
+
+    introTitle: "Показатель = повторное умножение",
+    introPara: "Возведение в степень означает умножение алгебраического выражения само на себя столько раз, сколько указывает показатель. Например,",
+    hatiHati: "Осторожно! Следите за тем, где стоит показатель:",
+    hati1: "→ в квадрат возводится только",
+    hati1b: "=",
+    hati2: "→ всё выражение",
+    hati2b: "=",
+    hati3: "Значит",
+    hati3b: "!",
+
+    konsepTitle: "Кратко: формулы и треугольник Паскаля",
+    rumusTitle: "Квадрат двучлена:",
+    pascalTitle: "Треугольник Паскаля для коэффициентов:",
+    pascalNote: "Степень",
+    pascalNote2: "убывает, степень",
+    pascalNote3: "возрастает.",
+    kubikTitle: "Пример для третьей степени:",
+
+    tips: "Советы:",
+    tipsDesc: "Для отрицательного вида",
+    tipsDesc2: "знаки чередуются: +, −, +, −, ... начиная с первого слагаемого.",
+
+    contohTitle: "Примеры и решения",
+    easy: "ЛЕГКО",
+    medium: "СРЕДНЕ",
+    hard: "СЛОЖНО",
+    example: "Пример",
+    solution: "РЕШЕНИЕ:",
+    step: "Шаг",
+
+    ex1Q: "Найти:",
+    ex1S: "Возведите в степень каждую часть в скобках:",
+
+    ex2Q: "Раскройте:",
+    ex2S: "Используйте формулу",
+    ex2Swith: "и",
+
+    ex3Q: "Раскройте",
+    ex3Q2: "с помощью треугольника Паскаля!",
+    ex3S1: "Коэффициенты для 3-й степени из треугольника Паскаля:",
+    ex3S2: "Примените закономерность с",
+    ex3S3: "Вычислите каждое слагаемое:",
+  },
 };
 
 const PemangkatanAljabarPage = () => {
@@ -236,9 +380,9 @@ const PemangkatanAljabarPage = () => {
                   <div className="bg-slate-900/50 rounded p-3 font-mono text-xs text-center text-white/70 space-y-1">
                     <p>1</p>
                     <p>1  1</p>
-                    <p>1  2  1  {language === "en" ? "→ for power 2" : language === "ja" ? "→ 2乗用" : "→ untuk pangkat 2"}</p>
-                    <p>1  3  3  1  {language === "en" ? "→ for power 3" : language === "ja" ? "→ 3乗用" : "→ untuk pangkat 3"}</p>
-                    <p>1  4  6  4  1  {language === "en" ? "→ for power 4" : language === "ja" ? "→ 4乗用" : "→ untuk pangkat 4"}</p>
+                    <p>1  2  1  {pickLang({ id: "→ untuk pangkat 2", en: "→ for power 2", ja: "→ 2乗用", "ms-MY": "→ untuk kuasa 2", "zh-CN": "→ 用于2次幂", ru: "→ для 2-й степени" }, language)}</p>
+                    <p>1  3  3  1  {pickLang({ id: "→ untuk pangkat 3", en: "→ for power 3", ja: "→ 3乗用", "ms-MY": "→ untuk kuasa 3", "zh-CN": "→ 用于3次幂", ru: "→ для 3-й степени" }, language)}</p>
+                    <p>1  4  6  4  1  {pickLang({ id: "→ untuk pangkat 4", en: "→ for power 4", ja: "→ 4乗用", "ms-MY": "→ untuk kuasa 4", "zh-CN": "→ 用于4次幂", ru: "→ для 4-й степени" }, language)}</p>
                   </div>
                   <p className="font-body text-xs text-white/60 mt-2">
                     {t.pascalNote} <InlineMath math={pascalALabel} /> {t.pascalNote2} <InlineMath math={pascalBLabel} /> {t.pascalNote3}
