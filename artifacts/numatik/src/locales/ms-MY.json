@@ -404,6 +404,22 @@
   "menu": {
     "title": "MENU UTAMA",
     "subtitle": "Pilih menu untuk diterokai",
+    "jenjang": {
+      "eyebrow": "Mula di sini",
+      "title": "Anda belajar di peringkat mana?",
+      "info": "Pilihan anda disimpan secara automatik. Kini memaparkan bahan {{level}}.",
+      "soon": "Akan datang",
+      "grades": {
+        "sd": "Darjah 1–6",
+        "smp": "Tingkatan 1–3",
+        "sma": "Tingkatan 4–5"
+      },
+      "tagline": {
+        "sd": "Mengira yang seronok, asas yang kukuh, hingga persediaan TKA",
+        "smp": "Algebra, Geometri, hingga persediaan TKA",
+        "sma": "Fungsi, trigonometri, hingga persediaan UTBK"
+      }
+    },
     "searchAriaLabel": "Cari dalam aplikasi",
     "searchPlaceholder": "Cari menu, bahan, latihan atau ciri...",
     "clearSearch": "Kosongkan carian",
@@ -443,7 +459,7 @@
     "webIntro": {
       "logoAlt": "Logo NUMATIK",
       "title": "Jom kuasai matematik dengan cara yang menyeronokkan!",
-      "description": "NUMATIK ialah platform pembelajaran matematik untuk pelajar sekolah menengah. Terokai buku animasi 3D, latihan soalan dan permainan 3D. Belajar dengan ceria, bersemangat dan terarah!"
+      "description": "NUMATIK ialah platform pembelajaran matematik untuk sekolah rendah, menengah rendah dan menengah atas. Terokai buku animasi 3D, latihan soalan dan permainan 3D. Belajar dengan ceria, bersemangat dan terarah!"
     },
     "webInfo": {
       "eyebrow": "Belajar, berlatih, berkembang",

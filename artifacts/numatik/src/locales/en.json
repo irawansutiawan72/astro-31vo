@@ -60,6 +60,22 @@
   "menu": {
     "title": "MAIN MENU",
     "subtitle": "Choose a menu to explore",
+    "jenjang": {
+      "eyebrow": "Start here",
+      "title": "Which level are you studying?",
+      "info": "Your choice is saved automatically. Now showing {{level}} materials.",
+      "soon": "Coming soon",
+      "grades": {
+        "sd": "Grades 1–6",
+        "smp": "Grades 7–9",
+        "sma": "Grades 10–12"
+      },
+      "tagline": {
+        "sd": "Fun counting, strong basics, up to TKA prep",
+        "smp": "Algebra, Geometry, up to TKA prep",
+        "sma": "Functions, trigonometry, up to UTBK prep"
+      }
+    },
     "searchAriaLabel": "Search the app",
     "searchPlaceholder": "Search menus, lessons, practice, or features...",
     "clearSearch": "Clear search",
@@ -99,7 +115,7 @@
     "webIntro": {
       "logoAlt": "NUMATIK logo",
       "title": "Make learning math an exciting adventure!",
-      "description": "NUMATIK is a math-learning platform for middle and high school students. Explore 3D animated books, practice questions, and 3D games. Learn with joy, confidence, and a clear path forward!"
+      "description": "NUMATIK is a math-learning platform for elementary, middle, and high school students. Explore 3D animated books, practice questions, and 3D games. Learn with joy, confidence, and a clear path forward!"
     },
     "webInfo": {
       "eyebrow": "Learn, practice, grow",

@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
-  BookOpen,
-  ClipboardList,
   Bot,
   Calculator,
   GraduationCap,
@@ -22,18 +20,6 @@ const smaMenuItems = [
     icon: Info,
     path: "/petunjuk",
     desc: "Panduan penggunaan",
-  },
-  {
-    label: "BUKU ANIMASI MATEMATIKA SMA",
-    icon: BookOpen,
-    path: "/ruang-untuk-guru/sma/buku-animasi",
-    desc: "Pelajari konsep matematika secara visual dan interaktif",
-  },
-  {
-    label: "TUGAS-LATIHAN MANDIRI SMA",
-    icon: ClipboardList,
-    path: "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri",
-    desc: "Latihan soal untuk memperkuat pemahaman materi",
   },
   {
     label: "NUMATIK ARTIFICIAL INTELLIGENCE (AI)",

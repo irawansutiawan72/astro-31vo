@@ -404,6 +404,22 @@
   "menu": {
     "title": "主菜单",
     "subtitle": "选择要浏览的菜单",
+    "jenjang": {
+      "eyebrow": "从这里开始",
+      "title": "你在哪个学段学习？",
+      "info": "你的选择会自动保存。当前显示{{level}}的内容。",
+      "soon": "即将推出",
+      "grades": {
+        "sd": "1–6年级",
+        "smp": "7–9年级",
+        "sma": "10–12年级"
+      },
+      "tagline": {
+        "sd": "有趣的计算、扎实的基础，直到TKA备考",
+        "smp": "代数、几何，直到TKA备考",
+        "sma": "函数、三角函数，直到UTBK备考"
+      }
+    },
     "searchAriaLabel": "搜索应用",
     "searchPlaceholder": "搜索菜单、课程、练习或功能...",
     "clearSearch": "清除搜索",
@@ -443,7 +459,7 @@
     "webIntro": {
       "logoAlt": "NUMATIK 标志",
       "title": "用有趣的方式攻克数学！",
-      "description": "NUMATIK 是面向初高中学生的数学学习平台，提供 3D 动画教材、练习题和 3D 游戏，让学习充满乐趣、动力并且循序渐进。"
+      "description": "NUMATIK 是面向小学、初中和高中学生的数学学习平台，提供 3D 动画教材、练习题和 3D 游戏，让学习充满乐趣、动力并且循序渐进。"
     },
     "webInfo": {
       "eyebrow": "学习、练习、成长",

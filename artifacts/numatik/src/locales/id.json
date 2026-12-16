@@ -60,6 +60,22 @@
   "menu": {
     "title": "MENU UTAMA",
     "subtitle": "Pilih menu yang ingin kamu jelajahi",
+    "jenjang": {
+      "eyebrow": "Mulai dari sini",
+      "title": "Kamu belajar di jenjang mana?",
+      "info": "Pilihanmu disimpan otomatis. Sekarang menampilkan materi {{level}}.",
+      "soon": "Segera hadir",
+      "grades": {
+        "sd": "Kelas 1–6",
+        "smp": "Kelas 7–9",
+        "sma": "Kelas 10–12"
+      },
+      "tagline": {
+        "sd": "Berhitung seru, dasar yang kuat, sampai persiapan TKA",
+        "smp": "Aljabar, Geometri, sampai persiapan TKA",
+        "sma": "Fungsi, trigonometri, sampai persiapan UTBK"
+      }
+    },
     "searchAriaLabel": "Cari di aplikasi",
     "searchPlaceholder": "Cari menu, materi, latihan, atau fitur...",
     "clearSearch": "Hapus pencarian",
@@ -99,7 +115,7 @@
     "webIntro": {
       "logoAlt": "Logo NUMATIK",
       "title": "Yuk, taklukkan matematika dengan cara yang seru!",
-      "description": "NUMATIK adalah platform pembelajaran matematika untuk SMP dan SMA. Ada buku animasi 3D, latihan soal, sampai game 3D. Belajar jadi ceria, semangat, dan tetap terarah!"
+      "description": "NUMATIK adalah platform pembelajaran matematika untuk SD, SMP, dan SMA. Ada buku animasi 3D, latihan soal, sampai game 3D. Belajar jadi ceria, semangat, dan tetap terarah!"
     },
     "webInfo": {
       "eyebrow": "Belajar, berlatih, berkembang",

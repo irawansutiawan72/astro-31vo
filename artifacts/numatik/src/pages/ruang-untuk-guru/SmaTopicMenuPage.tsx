@@ -92,7 +92,7 @@ const SmaTopicMenuPage = () => {
   return (
     <div className={`relative min-h-screen flex flex-col items-center overflow-hidden gradient-space ${lightThemeRouteClass}`}>
       <Starfield />
-      <PageNavigation prevPath={selectedTopic ? `${BASE_PATH}/${mode}` : BASE_PATH} />
+      <PageNavigation prevPath={selectedTopic ? `${BASE_PATH}/${mode}` : "/menu"} />
       <main className="relative z-10 max-w-3xl w-full px-4 py-10">
         <Icon className={`w-12 h-12 mx-auto mb-4 ${config.accentClass}`} />
         <h1 className="font-display text-2xl md:text-3xl font-bold text-primary text-glow-cyan mb-2 text-center">
@@ -125,11 +125,11 @@ const SmaTopicMenuPage = () => {
         <div className="mt-8 text-center">
           <button
             type="button"
-            onClick={() => handleClick(selectedTopic ? `${BASE_PATH}/${mode}` : BASE_PATH)}
+            onClick={() => handleClick(selectedTopic ? `${BASE_PATH}/${mode}` : "/menu")}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             <ArrowLeft className="w-4 h-4" />
-            {selectedTopic ? "Kembali ke Daftar Topik" : "Kembali ke Menu SMA"}
+            {selectedTopic ? "Kembali ke Daftar Topik" : "Kembali ke Beranda"}
           </button>
         </div>
       </main>

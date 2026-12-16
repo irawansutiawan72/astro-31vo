@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { CircleHelp, Heart, Home, Menu } from "lucide-react";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
 import { markGuideSeen } from "@/lib/guideVisit";
+import { resolveJenjangPath } from "@/lib/resolveJenjangPath";
+import { useJenjang } from "@/hooks/useJenjang";
 
 type MenuSidebarProps = {
   activePath?: string;
@@ -35,11 +37,12 @@ const MenuSidebar = ({
   const location = useLocation();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
+  const [jenjang] = useJenjang();
   const homePath = isNativeApp ? "/menu" : "/";
 
   const openItem = (item: MenuItemConfig) => {
     if (onOpenItem) onOpenItem(item);
-    else if (isNativeApp) navigate(item.path);
+    else if (isNativeApp) navigate(resolveJenjangPath(item.path, jenjang));
   };
 
   return (
@@ -129,7 +132,7 @@ const MenuSidebar = ({
           ) : (
             <Link
               key={item.path}
-              to={item.path}
+              to={resolveJenjangPath(item.path, jenjang)}
               onClick={() => onOpenItem?.(item)}
               aria-current={isActive ? "page" : undefined}
               aria-label={label}

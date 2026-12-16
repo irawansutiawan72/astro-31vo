@@ -24,6 +24,8 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useResponsiveSidebarVisibility } from "@/hooks/useResponsiveSidebarVisibility";
 import { hasSeenGuide, markGuideSeen } from "@/lib/guideVisit";
 import { readRecentMenuPaths, recordRecentMenuPath } from "@/lib/menuRecent";
+import { resolveJenjangPath } from "@/lib/resolveJenjangPath";
+import { useJenjang } from "@/hooks/useJenjang";
 import { useSound } from "@/contexts/SoundContext";
 
 type DeepSearchItem = { path: string; title: string; content: string };
@@ -83,6 +85,7 @@ const MenuPage = () => {
   const [guideSeen, setGuideSeen] = useState(hasSeenGuide);
   const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
+  const [jenjang, setJenjang] = useJenjang();
 
   useEffect(() => {
     if (location.state?.showLearningWelcome !== true) return;
@@ -158,7 +161,7 @@ const MenuPage = () => {
 
   const handleOpenPath = (path: string, routeState?: { skipIntroAnimation?: boolean }) => {
     recordOpenPath(path);
-    navigate(path, routeState ? { state: routeState } : undefined);
+    navigate(resolveJenjangPath(path, jenjang), routeState ? { state: routeState } : undefined);
   };
 
   const handleOpenItem = (item: MenuItemConfig) => handleOpenPath(item.path);
@@ -198,6 +201,74 @@ const MenuPage = () => {
     );
   };
 
+  const JenjangIcon = ({ level }: { level: "sd" | "smp" | "sma" }) => {
+    if (level === "sd") {
+      return (
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="10" cy="10" r="5.5" />
+          <rect x="18" y="4.5" width="10" height="10" rx="2" />
+          <path d="M16 18l7.5 10h-15z" />
+        </svg>
+      );
+    }
+    if (level === "smp") {
+      return (
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 25a13 13 0 0 1 26 0z" />
+          <path d="M16 25V12" />
+          <path d="M16 25l8-9" />
+        </svg>
+      );
+    }
+    return (
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M24 6H9l9 10-9 10h15" />
+      </svg>
+    );
+  };
+
+  const renderJenjangPicker = () => (
+    <section className="jenjang-picker" aria-labelledby="jenjang-picker-title">
+      <p className="jenjang-picker-eyebrow">{t("menu.jenjang.eyebrow")}</p>
+      <h2 id="jenjang-picker-title" className="jenjang-picker-title">{t("menu.jenjang.title")}</h2>
+      <div className="jenjang-picker-grid">
+        {(["sd", "smp", "sma"] as const).map((level) => {
+          const disabled = level === "sd";
+          const selected = jenjang === level;
+          return (
+            <button
+              key={level}
+              type="button"
+              className={`jenjang-choice lv-${level}${selected ? " is-selected" : ""}${disabled ? " is-disabled" : ""}`}
+              disabled={disabled}
+              aria-disabled={disabled}
+              aria-pressed={selected}
+              onClick={() => {
+                if (!disabled) setJenjang(level);
+              }}
+            >
+              {!disabled && (
+                <span className={`jenjang-choice-radio${selected ? " is-selected" : ""}`} aria-hidden="true">
+                  {selected && <span className="jenjang-choice-check">✓</span>}
+                </span>
+              )}
+              <span className="jenjang-choice-icon"><JenjangIcon level={level} /></span>
+              <span className="jenjang-choice-name">{level.toUpperCase()}</span>
+              <span className="jenjang-choice-tagline">{t(`menu.jenjang.tagline.${level}`)}</span>
+              <span className="jenjang-choice-grades">
+                {disabled ? t("menu.jenjang.soon") : t(`menu.jenjang.grades.${level}`)}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="jenjang-picker-info">
+        <span aria-hidden="true" className="jenjang-picker-info-icon">✓</span>
+        <span>{t("menu.jenjang.info", { level: jenjang.toUpperCase() })}</span>
+      </p>
+    </section>
+  );
+
   const handleHomeClick = () => {
     setSearchQuery("");
     document.getElementById("menu-mobile-main")?.scrollTo({ top: 0, behavior: "smooth" });
@@ -229,7 +300,7 @@ const MenuPage = () => {
         ) : (
           <Link
             key={item.path}
-            to={item.path}
+            to={resolveJenjangPath(item.path, jenjang)}
             onClick={() => recordOpenPath(item.path)}
             className="menu-recent-chip menu-focusable"
             aria-label={label}
@@ -265,7 +336,7 @@ const MenuPage = () => {
         {content}
       </button>
     ) : (
-      <Link key={item.path} to={item.path} onClick={() => recordOpenPath(item.path)} aria-label={label} className={className}>
+      <Link key={item.path} to={resolveJenjangPath(item.path, jenjang)} onClick={() => recordOpenPath(item.path)} aria-label={label} className={className}>
         {content}
       </Link>
     );
@@ -285,6 +356,11 @@ const MenuPage = () => {
                 const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
                 const content = (
                   <>
+                    {(section.group === "learn" || section.group === "practice") && (
+                      <span className="menu-level-pill">
+                        {jenjang.toUpperCase()}
+                      </span>
+                    )}
                     <span className="menu-app-icon">
                       <Icon aria-hidden="true" />
                     </span>
@@ -320,7 +396,7 @@ const MenuPage = () => {
                 ) : (
                   <Link
                     key={item.path}
-                    to={item.path}
+                    to={resolveJenjangPath(item.path, jenjang)}
                     onClick={() => recordOpenPath(item.path)}
                     aria-label={label}
                     className="menu-card menu-focusable menu-app-card"
@@ -373,7 +449,7 @@ const MenuPage = () => {
               ) : (
                 <Link
                   key={result.path}
-                  to={result.path}
+                  to={resolveJenjangPath(result.path, jenjang)}
                   onClick={() => recordOpenPath(result.path)}
                   className="menu-deep-result menu-focusable"
                 >
@@ -405,7 +481,7 @@ const MenuPage = () => {
   );
 
   return (
-    <div className={`menu-page menu-app-root${isNativeApp ? "" : " menu-web"}`} data-tab-active={isPageVisible}>
+    <div className={`menu-page menu-app-root lv-${jenjang}${isNativeApp ? "" : " menu-web"}`} data-tab-active={isPageVisible}>
       <StarfieldVisibilityContext.Provider value={isPageVisible}>
         <Starfield />
       </StarfieldVisibilityContext.Provider>
@@ -504,6 +580,7 @@ const MenuPage = () => {
           </div>
 
           {guideSeen && renderRecentItems()}
+          {!normalizedQuery && renderJenjangPicker()}
 
           <div className={`menu-mobile-content${normalizedQuery ? " menu-mobile-search-content" : ""}`}>
             {normalizedQuery
@@ -611,6 +688,7 @@ const MenuPage = () => {
             </div>
             {renderRecentItems()}
             {renderDesktopAnnouncement()}
+            {!normalizedQuery && renderJenjangPicker()}
             {normalizedQuery
               ? renderSearchResults(true)
               : renderPrimaryMenu()}
