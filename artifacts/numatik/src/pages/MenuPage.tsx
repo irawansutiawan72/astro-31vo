@@ -37,7 +37,7 @@ const formatMenuLabel = (label: string) => {
     return label.charAt(0) + label.slice(1).toLocaleLowerCase("ru");
   }
   if (!/[A-Za-z]/.test(label)) return label;
-  const acronyms = new Set(["AI", "LKPD", "TKA", "RPP", "SD", "SMP", "SMA"]);
+  const acronyms = new Set(["AI", "LKPD", "TKA", "UTBK", "SNBT", "RPP", "SD", "SMP", "SMA"]);
   return label
     .toLowerCase()
     .replace(/\b([a-z])/g, (letter) => letter.toUpperCase())
@@ -299,7 +299,7 @@ const MenuPage = () => {
             aria-label={label}
             title={label}
           >
-            {formatMenuLabel(t(`menu.${item.key}`))}
+            {formatMenuLabel(getMenuItemLabel(item))}
           </button>
         ) : (
           <Link
@@ -310,7 +310,7 @@ const MenuPage = () => {
             aria-label={label}
             title={label}
           >
-            {formatMenuLabel(t(`menu.${item.key}`))}
+            {formatMenuLabel(getMenuItemLabel(item))}
           </Link>
         );
       })}
