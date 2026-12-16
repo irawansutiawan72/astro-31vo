@@ -1,13 +1,82 @@
 export const SD_ANIMATED_BOOK_TOPICS = [
   {
     grade: 1,
-    topics: [
-      "Bilangan: membilang, membaca, dan menulis bilangan sampai 10, 20, lalu 100",
-      "Membandingkan dan mengurutkan bilangan",
-      "Penjumlahan dan pengurangan (sampai 20/100)",
-      "Mengenal bentuk bangun datar dan bangun ruang",
-      "Pengukuran panjang dengan satuan tidak baku",
-      "Pola sederhana dan pengelompokan benda",
+    chapters: [
+      {
+        title: "Bab 1: Membilang sampai 10",
+        topics: [
+          "Membilang benda 1 sampai 5",
+          "Membilang benda 6 sampai 10",
+          "Membaca dan menulis lambang bilangan 1 sampai 10",
+          "Membandingkan banyak benda (lebih banyak, lebih sedikit, sama banyak)",
+          "Mengurutkan bilangan",
+        ],
+      },
+      {
+        title: "Bab 2: Membilang sampai 20",
+        topics: [
+          "Membilang 11 sampai 15",
+          "Membilang 16 sampai 20",
+          "Membaca dan menulis lambang bilangan 11 sampai 20",
+          "Membandingkan dan mengurutkan bilangan sampai 20",
+        ],
+      },
+      {
+        title: "Bab 3: Penjumlahan dan pengurangan sampai 10",
+        topics: [
+          "Konsep menjumlah (menggabung benda)",
+          "Penjumlahan dengan gambar dan garis bilangan",
+          "Fakta dasar penjumlahan sampai 10",
+          "Konsep mengurang (mengambil dan memisah)",
+          "Fakta dasar pengurangan sampai 10",
+          "Cerita sederhana",
+        ],
+      },
+      {
+        title: "Bab 4: Mengenal bentuk",
+        topics: [
+          "Mengenal bangun datar (lingkaran, segitiga, persegi, persegi panjang)",
+          "Ciri-ciri tiap bangun datar",
+          "Mengenal bangun ruang (kubus, balok, bola, tabung, kerucut)",
+          "Mengelompokkan benda berdasarkan bentuk",
+        ],
+      },
+      {
+        title: "Bab 5: Membilang sampai 100",
+        topics: [
+          "Membilang 21 sampai 50",
+          "Membilang 51 sampai 100",
+          "Membaca dan menulis bilangan sampai 100",
+          "Nilai tempat (puluhan dan satuan)",
+          "Membandingkan dan mengurutkan bilangan",
+        ],
+      },
+      {
+        title: "Bab 6: Penjumlahan dan pengurangan sampai 20",
+        topics: [
+          "Penjumlahan tanpa menyimpan",
+          "Penjumlahan dengan strategi (garis bilangan, pecahan bilangan)",
+          "Pengurangan tanpa meminjam",
+          "Pengurangan dengan strategi",
+          "Soal cerita",
+        ],
+      },
+      {
+        title: "Bab 7: Pengukuran panjang",
+        topics: [
+          "Membandingkan panjang dan pendek",
+          "Mengukur dengan satuan tidak baku (jengkal, hasta, langkah)",
+          "Mengukur dengan benda lain (pensil, klip)",
+        ],
+      },
+      {
+        title: "Bab 8: Pola dan data sederhana",
+        topics: [
+          "Mengenal pola gambar dan warna",
+          "Pola bilangan sederhana",
+          "Mengumpulkan dan membaca data dengan gambar",
+        ],
+      },
     ],
   },
   {

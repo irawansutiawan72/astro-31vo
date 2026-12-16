@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import Snowfall from "@/components/Snowfall";
 import PageNavigation from "@/components/PageNavigation";
-import { BookOpen, Gamepad2, ClipboardList } from "lucide-react";
+import { BookOpen, ChevronDown, Gamepad2, ClipboardList } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
@@ -75,6 +76,7 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [jenjang] = useJenjang();
+  const [openSdChapters, setOpenSdChapters] = useState<Set<string>>(new Set());
   const isSdAnimatedBook = kind === "materi" && jenjang === "sd";
   const light = theme !== "dark" && theme !== "ocean";
   const base =
@@ -113,7 +115,14 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
       : kind === "latihan"
         ? t("practice.openButton")
         : "BUKA";
-
+  const toggleSdChapter = (chapter: string) => {
+    setOpenSdChapters((previous) => {
+      const next = new Set(previous);
+      if (next.has(chapter)) next.delete(chapter);
+      else next.add(chapter);
+      return next;
+    });
+  };
   return (
     <div
       className={`relative min-h-screen flex flex-col items-center overflow-hidden ${light && kind === "game" ? "gradient-snow" : "gradient-space"}`}
@@ -136,33 +145,81 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
               <p className={`${light ? "text-slate-600" : "text-white/60"} text-center text-sm`}>
                 Materi dikelompokkan berdasarkan kelas. Tombol akan diaktifkan setelah konten submaterinya tersedia.
               </p>
-              {SD_ANIMATED_BOOK_TOPICS.map(({ grade, topics: gradeTopics }) => (
-                <section key={grade} aria-labelledby={`sd-grade-${grade}`}>
+              {SD_ANIMATED_BOOK_TOPICS.map((gradeItem) => (
+                <section key={gradeItem.grade} aria-labelledby={`sd-grade-${gradeItem.grade}`}>
                   <h2
-                    id={`sd-grade-${grade}`}
+                    id={`sd-grade-${gradeItem.grade}`}
                     className={`mb-3 text-lg font-bold ${light ? "text-slate-800" : "text-white"}`}
                   >
-                    Kelas {grade}
+                    Kelas {gradeItem.grade}
                   </h2>
-                  <div className="flex flex-col gap-3">
-                    {gradeTopics.map((topic) => (
-                      <button
-                        key={topic}
-                        type="button"
-                        disabled
-                        aria-disabled="true"
-                        className={`group flex w-full items-center gap-4 rounded-xl px-5 py-4 text-left opacity-60 cursor-not-allowed ${light ? "bg-white/70 border border-slate-200" : "bg-card/50 border border-border"}`}
-                      >
-                        <BookOpen className="w-5 h-5 shrink-0 text-primary" />
-                        <span className={`font-body text-sm ${light ? "text-slate-800" : "text-white"}`}>
-                          {topic}
-                        </span>
-                        <span className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
-                          Segera hadir
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                  {"chapters" in gradeItem ? (
+                    <div className="flex flex-col gap-3">
+                      {gradeItem.chapters.map((chapter) => {
+                        const isOpen = openSdChapters.has(chapter.title);
+                        return (
+                          <div key={chapter.title} className="flex flex-col gap-2">
+                            <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              onClick={() => toggleSdChapter(chapter.title)}
+                              className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all ${light ? "border border-slate-200 bg-white/80 hover:border-cyan-300 hover:bg-cyan-50" : "border border-border bg-card/70 hover:border-primary/60"}`}
+                            >
+                              <BookOpen className="h-5 w-5 shrink-0 text-primary" />
+                              <span className={`flex-1 font-body text-sm font-semibold ${light ? "text-slate-800" : "text-white"}`}>
+                                {chapter.title}
+                              </span>
+                              <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
+                                {chapter.topics.length} submateri
+                              </span>
+                              <ChevronDown className={`h-4 w-4 shrink-0 text-primary transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                            </button>
+                            {isOpen && (
+                              <div className="ml-3 flex flex-col gap-2 border-l pl-3">
+                                {chapter.topics.map((topic) => (
+                                  <button
+                                    key={topic}
+                                    type="button"
+                                    disabled
+                                    aria-disabled="true"
+                                    className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left opacity-60 cursor-not-allowed ${light ? "border border-slate-200 bg-slate-50" : "border border-white/10 bg-white/[0.04]"}`}
+                                  >
+                                    <span className={`h-2 w-2 shrink-0 rounded-full ${light ? "bg-slate-300" : "bg-white/20"}`} />
+                                    <span className={`flex-1 font-body text-xs leading-relaxed ${light ? "text-slate-700" : "text-white/75"}`}>
+                                      {topic}
+                                    </span>
+                                    <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
+                                      Segera hadir
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-3">
+                      {gradeItem.topics.map((topic) => (
+                        <button
+                          key={topic}
+                          type="button"
+                          disabled
+                          aria-disabled="true"
+                          className={`group flex w-full items-center gap-4 rounded-xl px-5 py-4 text-left opacity-60 cursor-not-allowed ${light ? "bg-white/70 border border-slate-200" : "bg-card/50 border border-border"}`}
+                        >
+                          <BookOpen className="w-5 h-5 shrink-0 text-primary" />
+                          <span className={`font-body text-sm ${light ? "text-slate-800" : "text-white"}`}>
+                            {topic}
+                          </span>
+                          <span className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
+                            Segera hadir
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </section>
               ))}
             </div>
