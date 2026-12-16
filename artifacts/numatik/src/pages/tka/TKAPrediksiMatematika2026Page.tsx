@@ -15,13 +15,37 @@ type PredictionPageProps = {
   questions?: TkaPredictionQuestion[];
   discussions?: typeof tkaPrediksiMatematika2026Pembahasan;
   imagePrefix?: string;
+  packageName?: string;
+  classLabel?: string;
+  academicYear?: string;
+  timeLabel?: string;
+  discussionSectionTitle?: string;
+  stepsSectionTitle?: string;
+  backPath?: string;
 };
+
+const MathText = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(\$[^$]+\$)/g).map((part, index) =>
+      part.startsWith("$") && part.endsWith("$")
+        ? <InlineMath key={`${index}-${part}`} math={part.slice(1, -1)} />
+        : <span key={`${index}-${part}`}>{part}</span>,
+    )}
+  </>
+);
 
 export const TKAPrediksiMatematikaPage = ({
   packageNumber = 1,
   questions = tkaPrediksiMatematika2026Questions,
   discussions = tkaPrediksiMatematika2026Pembahasan,
   imagePrefix = "/tka-prediksi-2026-2027",
+  packageName,
+  classLabel,
+  academicYear,
+  timeLabel,
+  discussionSectionTitle = "Konsep & Trik",
+  stepsSectionTitle = "Step by Step",
+  backPath = "/tka",
 }: PredictionPageProps) => {
   const navigate = useNavigate();
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number[]>>({});
@@ -96,15 +120,31 @@ export const TKAPrediksiMatematikaPage = ({
           </>
         );
       }
-      return `${String.fromCharCode(65 + question.answer)}. ${question.options[question.answer]}`;
+      return (
+        <>
+          {String.fromCharCode(65 + question.answer)}.{" "}
+          <MathText text={question.options[question.answer]} />
+        </>
+      );
     }
     if (question.kind === "multiple") {
-      return question.answers
-        .map((index) => `${String.fromCharCode(65 + index)}. ${question.options[index]}`)
-        .join(" · ");
+      return (
+        <>
+      {question.answers.map((index, answerIndex) => (
+        <span key={index}>
+          {answerIndex > 0 && " · "}
+          {String.fromCharCode(65 + index)}. <MathText text={question.options[index]} />
+        </span>
+      ))}
+        </>
+      );
     }
     return question.answers
-      .map((answer, index) => `Pernyataan ${index + 1}: ${answer ? "Benar" : "Salah"}`)
+      .map((answer, index) =>
+        `Pernyataan ${index + 1}: ${answer
+      ? question.trueFalseLabels?.true ?? "Benar"
+      : question.trueFalseLabels?.false ?? "Salah"}`,
+      )
       .join(" · ");
   };
 
@@ -151,7 +191,7 @@ export const TKAPrediksiMatematikaPage = ({
   const PBKonsep = ({ children }: { children: React.ReactNode }) => (
     <div className="rounded-xl border border-violet-500/50 bg-gradient-to-r from-violet-900/50 to-purple-900/25 px-4 py-3">
       <p className="mb-2 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-violet-300">
-        🧠 ② Konsep &amp; Trik
+        🧠 ② {discussionSectionTitle}
       </p>
       <div className="space-y-1.5 text-xs text-white/80">{children}</div>
     </div>
@@ -160,7 +200,7 @@ export const TKAPrediksiMatematikaPage = ({
   const PBSteps = ({ children }: { children: React.ReactNode }) => (
     <div className="rounded-xl border border-cyan-500/40 bg-gradient-to-r from-cyan-900/40 to-sky-900/20 px-4 py-3">
       <p className="mb-2 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-cyan-300">
-        📐 ③ Step by Step
+        📐 ③ {stepsSectionTitle}
       </p>
       <div className="space-y-2 text-xs text-white/80">{children}</div>
     </div>
@@ -192,7 +232,13 @@ export const TKAPrediksiMatematikaPage = ({
       <Starfield />
       <PageNavigation />
       <main className="relative z-10 w-full max-w-3xl px-4 py-10">
-        <TKAPredictionHeader packageNumber={packageNumber} />
+        <TKAPredictionHeader
+          packageNumber={packageNumber}
+          packageName={packageName}
+          classLabel={classLabel}
+          academicYear={academicYear}
+          timeLabel={timeLabel}
+        />
 
         <div className="mb-6 rounded-xl border border-blue-500/30 bg-blue-900/20 p-4">
           <p className="mb-2 text-xs font-bold font-body text-blue-300">PETUNJUK UMUM</p>
@@ -239,7 +285,7 @@ export const TKAPrediksiMatematikaPage = ({
                       />
                     )}
                     <p className="whitespace-pre-line text-sm leading-relaxed text-white/85">
-                      {question.passage.text}
+                      <MathText text={question.passage.text} />
                     </p>
                   </div>
                 )}
@@ -249,7 +295,7 @@ export const TKAPrediksiMatematikaPage = ({
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="mb-3 whitespace-pre-line font-body text-sm leading-relaxed text-white/90">
-                      {question.prompt}
+                      <MathText text={question.prompt} />
                     </p>
                     {question.promptMath && <BlockMath math={question.promptMath} />}
                     {question.table && (
@@ -277,7 +323,7 @@ export const TKAPrediksiMatematikaPage = ({
                                       cellIndex === 0 ? "font-bold text-cyan-300" : ""
                                     }`}
                                   >
-                                    {cell}
+                                    <MathText text={cell} />
                                   </td>
                                 ))}
                               </tr>
@@ -290,7 +336,9 @@ export const TKAPrediksiMatematikaPage = ({
                 </div>
 
                 {question.images?.map((src, index) => (
-                  packageNumber === 1 && question.number === 18 ? (
+                  imagePrefix === "/tka-prediksi-2026-2027" &&
+                  packageNumber === 1 &&
+                  question.number === 18 ? (
                     <div
                       key={src}
                       className="mx-auto mb-4 w-full overflow-hidden rounded-xl border border-border bg-white"
@@ -345,7 +393,9 @@ export const TKAPrediksiMatematikaPage = ({
                           ) : (
                             question.kind === "single" && question.optionMath?.[index] ? (
                               <InlineMath math={question.optionMath[index]} />
-                            ) : option
+                            ) : (
+                              <MathText text={option} />
+                            )
                           )}
                           {chosen && index === question.answer && (
                             <span className="ml-2 shrink-0 font-bold text-amber-300">✓ Benar!</span>
@@ -388,7 +438,7 @@ export const TKAPrediksiMatematikaPage = ({
                                 className="mx-auto max-h-14 max-w-full object-contain"
                               />
                             ) : (
-                              option
+                              <MathText text={option} />
                             )}
                             {chosen && correctSelection && (
                               <span className="ml-2 shrink-0 font-bold text-amber-300">✓ Benar!</span>
@@ -412,8 +462,12 @@ export const TKAPrediksiMatematikaPage = ({
                             <th className="border border-white/10 px-3 py-2 text-left">
                               Pernyataan
                             </th>
-                            <th className="border border-white/10 px-2 py-2">Benar</th>
-                            <th className="border border-white/10 px-2 py-2">Salah</th>
+                            <th className="border border-white/10 px-2 py-2">
+                              {question.trueFalseLabels?.true ?? "Benar"}
+                            </th>
+                            <th className="border border-white/10 px-2 py-2">
+                              {question.trueFalseLabels?.false ?? "Salah"}
+                            </th>
                           </tr>
                         </thead>
                         <tbody>
@@ -438,7 +492,7 @@ export const TKAPrediksiMatematikaPage = ({
                               }
                             >
                               <td className="border border-white/10 px-3 py-2 text-white/80">
-                                {statement}
+                                <MathText text={statement} />
                               </td>
                               {[true, false].map((value) => {
                                 const encodedChoice = index * 2 + (value ? 0 : 1);
@@ -457,7 +511,9 @@ export const TKAPrediksiMatematikaPage = ({
                                   >
                                     <button
                                       type="button"
-                                      aria-label={`${value ? "Benar" : "Salah"}: ${statement}`}
+                                      aria-label={`${value
+                                        ? question.trueFalseLabels?.true ?? "Benar"
+                                        : question.trueFalseLabels?.false ?? "Salah"}: ${statement}`}
                                       aria-pressed={chosen}
                                       onClick={() =>
                                         selectTrueFalse(question.number, index, value)
@@ -485,19 +541,19 @@ export const TKAPrediksiMatematikaPage = ({
                   <div className="mt-3 flex flex-col gap-3">
                     <PBJawaban>{answerText(question)}</PBJawaban>
                     <PBKonsep>
-                      <p>{discussion.concept}</p>
+                      <p><MathText text={discussion.concept} /></p>
                       <p className="text-yellow-300/80">
-                        🔑 Trik: {discussion.trick}
+                        🔑 Trik: <MathText text={discussion.trick} />
                       </p>
                     </PBKonsep>
                     <PBSteps>
                       {discussion.steps.map((step, index) => (
                         <Step key={`${question.number}-${index}`} number={index + 1}>
-                          <p>{step}</p>
+                          <p><MathText text={step} /></p>
                         </Step>
                       ))}
                       <p className="border-t border-white/10 pt-2 text-white/60">
-                        Ringkasan: {question.explanation}
+                        Ringkasan: <MathText text={question.explanation} />
                       </p>
                     </PBSteps>
                   </div>
@@ -511,11 +567,11 @@ export const TKAPrediksiMatematikaPage = ({
           type="button"
           onClick={() => {
             playPopSound();
-            navigate("/tka");
+            navigate(backPath);
           }}
           className="mx-auto mt-8 flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
         >
-          Kembali ke TKA <ChevronRight className="h-4 w-4 rotate-180" />
+          Kembali <ChevronRight className="h-4 w-4 rotate-180" />
         </button>
       </main>
     </div>

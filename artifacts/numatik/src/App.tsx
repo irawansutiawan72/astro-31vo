@@ -506,6 +506,7 @@ const TKALatihan5Page = lazy(() => import("./pages/tka/TKALatihan5Page"));
 const TKALatihan6Page = lazy(() => import("./pages/tka/TKALatihan6Page"));
 const TKALatihan7Page = lazy(() => import("./pages/tka/TKALatihan7Page"));
 const TKASoalAsli2025Page = lazy(() => import("./pages/tka/TKASoalAsli2025Page"));
+const TKASmaSoalAsli2025Page = lazy(() => import("./pages/tka/TKASmaSoalAsli2025Page"));
 const TKATipsPage = lazy(() => import("./pages/tka/TKATipsPage"));
 const TKAModulPemantapanPage = lazy(() => import("./pages/tka/TKAModulPemantapanPage"));
 const TKAPemantapanBilanganBulatPage = lazy(() => import("./pages/tka/modul-pemantapan/BilanganBulatPage"));
@@ -2343,6 +2344,9 @@ const AppInner = () => {
           <Route path="/tka/paket-16" element={<TKALatihan6Page />} />
           <Route path="/tka/paket-17" element={<TKALatihan7Page />} />
           <Route path="/tka/soal-asli-2025" element={<TKASoalAsli2025Page />} />
+          <Route path="/tka/sma-soal-asli-2025" element={<TKASmaSoalAsli2025Page />} />
+          <Route path="/tka/sma-soal-asli-2025/paket-1" element={<TKASmaSoalAsli2025Page />} />
+          <Route path="/tka/sma-soal-asli-2025/paket-2" element={<TKASmaSoalAsli2025Page />} />
           <Route path="/tka/modul-pemantapan" element={<TKAModulPemantapanPage />} />
           <Route path="/tka/modul-pemantapan/bilangan-bulat" element={<TKAPemantapanBilanganBulatPage />} />
           <Route path="/tka/modul-pemantapan/bilangan-rasional" element={<TKAPemantapanBilanganRasionalPage />} />

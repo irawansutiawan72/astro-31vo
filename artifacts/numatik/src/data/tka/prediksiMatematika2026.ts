@@ -30,6 +30,7 @@ export type TkaPredictionQuestion =
       kind: "true-false";
       statements: string[];
       answers: boolean[];
+      trueFalseLabels?: { true: string; false: string };
     });
 
 const image = (number: number, count = 1) =>

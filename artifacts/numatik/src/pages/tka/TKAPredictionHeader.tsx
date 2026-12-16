@@ -1,8 +1,18 @@
 type TKAPredictionHeaderProps = {
   packageNumber: number;
+  packageName?: string;
+  classLabel?: string;
+  academicYear?: string;
+  timeLabel?: string;
 };
 
-const TKAPredictionHeader = ({ packageNumber }: TKAPredictionHeaderProps) => (
+const TKAPredictionHeader = ({
+  packageNumber,
+  packageName = `Prediksi TKA Matematika ${packageNumber}`,
+  classLabel = "IX (Sembilan)",
+  academicYear = "2026/2027",
+  timeLabel = "60 Menit",
+}: TKAPredictionHeaderProps) => (
   <div className="mb-6 rounded-2xl border border-accent/30 bg-card/80 p-5 backdrop-blur">
     <div className="text-center">
       <img
@@ -17,7 +27,7 @@ const TKAPredictionHeader = ({ packageNumber }: TKAPredictionHeaderProps) => (
         TES KEMAMPUAN AKADEMIK (TKA)
       </h1>
       <p className="mb-3 text-xs font-body text-white/60">
-        TAHUN PELAJARAN 2026/2027
+        TAHUN PELAJARAN {academicYear}
       </p>
     </div>
     <div className="grid grid-cols-2 gap-2 text-left text-xs font-body">
@@ -27,17 +37,17 @@ const TKAPredictionHeader = ({ packageNumber }: TKAPredictionHeaderProps) => (
       </div>
       <div className="rounded-lg bg-white/5 p-2">
         <span className="text-white/40">Kelas:</span>
-        <span className="ml-1 text-white">IX (Sembilan)</span>
+        <span className="ml-1 text-white">{classLabel}</span>
       </div>
       <div className="rounded-lg bg-white/5 p-2">
         <span className="block text-white/40">Nama Paket:</span>
         <span className="mt-1 block break-words font-bold text-accent">
-          Prediksi TKA Matematika {packageNumber}
+          {packageName}
         </span>
       </div>
       <div className="rounded-lg bg-white/5 p-2">
         <span className="text-white/40">Waktu:</span>
-        <span className="ml-1 text-white">60 Menit</span>
+        <span className="ml-1 text-white">{timeLabel}</span>
       </div>
     </div>
   </div>

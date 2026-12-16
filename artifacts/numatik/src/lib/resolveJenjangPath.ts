@@ -7,6 +7,9 @@ const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
   "/tugas-latihan-mandiri": {
     sma: "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri",
   },
+  "/tka": {
+    sma: "/tka/sma-soal-asli-2025",
+  },
   "/uji-mandiri": {
     sma: "/ruang-untuk-guru/sma/intensif-utbk-snbt",
   },
