@@ -37,7 +37,7 @@ const formatMenuLabel = (label: string) => {
     return label.charAt(0) + label.slice(1).toLocaleLowerCase("ru");
   }
   if (!/[A-Za-z]/.test(label)) return label;
-  const acronyms = new Set(["AI", "LKPD", "TKA", "UTBK", "SNBT", "RPP", "SD", "SMP", "SMA"]);
+  const acronyms = new Set(["AI", "LKPD", "TKA", "UTBK", "SNBT", "PTN", "RPP", "SD", "SMP", "SMA"]);
   return label
     .toLowerCase()
     .replace(/\b([a-z])/g, (letter) => letter.toUpperCase())
@@ -89,6 +89,8 @@ const MenuPage = () => {
   const getMenuItemLabel = (item: MenuItemConfig) =>
     item.key === "ujiMandiri" && jenjang === "sma"
       ? t("menu.ujiMandiriSma")
+      : item.key === "questionBank" && jenjang === "sma"
+        ? t("menu.questionBankSma")
       : t(`menuItems.${item.key}.label`);
   const getSmaCardSwap = (item: MenuItemConfig): MenuItemConfig =>
     jenjang !== "sma"

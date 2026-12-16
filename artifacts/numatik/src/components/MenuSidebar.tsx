@@ -41,6 +41,8 @@ const MenuSidebar = ({
   const getSidebarItemLabel = (item: MenuItemConfig) =>
     item.key === "ujiMandiri" && jenjang === "sma"
       ? t("menu.ujiMandiriSma")
+      : item.key === "questionBank" && jenjang === "sma"
+        ? t("menu.questionBankSma")
       : t(`menuItems.${item.key}.label`);
   const homePath = isNativeApp ? "/menu" : "/";
 
@@ -122,6 +124,8 @@ const MenuSidebar = ({
               <span>{normalizeMenuLabel(
                 item.key === "ujiMandiri" && jenjang === "sma"
                   ? t("menu.ujiMandiriSma")
+                  : item.key === "questionBank" && jenjang === "sma"
+                    ? t("menu.questionBankSma")
                   : t(`menu.${item.key}`),
                 i18n.language,
               )}</span>
