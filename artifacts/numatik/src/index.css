@@ -7922,7 +7922,28 @@ html.light-mode .tka-pemantapan [class*="text-violet-"],
 html.light-mode .tka-pemantapan [class*="text-purple-"],
 html.light-mode .tka-pemantapan [class*="text-indigo-"],
 html.light-mode .tka-pemantapan [class*="text-fuchsia-"] {
-  color: #1e293b !important;
+  color: #0f172a !important;
+}
+
+/* Deep TKA content is the part users read most. On all bright themes,
+   keep prose, option text, explanations, and KaTeX formulas near-black
+   while leaving colored action/status text distinguishable. */
+html.light-mode .tka-pemantapan :is(
+  .text-slate-700,
+  .text-slate-800,
+  .text-slate-900,
+  .text-gray-900
+) {
+  color: #0f172a !important;
+}
+
+html.light-mode .tka-pemantapan [style*="var(--text-primary)"],
+html.light-mode .tka-pemantapan [style*="var(--text-secondary)"] {
+  color: #0f172a !important;
+}
+
+html.light-mode :is(.tka-pemantapan, .tka-exam-page) :is(.katex, .katex .base) {
+  color: #0f172a;
 }
 
 html.light-mode .tka-pemantapan .tka-pemantapan-header [class*="text-"] {

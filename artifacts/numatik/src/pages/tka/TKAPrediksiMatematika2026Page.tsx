@@ -105,26 +105,34 @@ export const TKAPrediksiMatematikaPage = ({
     answered = false,
   ) => {
     const base =
-      "w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left text-sm font-body transition-colors ";
+      "w-full cursor-pointer rounded-lg border px-3 py-2.5 text-left text-sm font-body transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 ";
+    const hoverGlow =
+      "hover:bg-cyan-500/20 hover:border-cyan-300/80 hover:text-white hover:shadow-[0_0_24px_rgba(34,211,238,0.32)]";
     if (!answered) {
-      return `${base} cursor-pointer bg-white/5 border-white/10 text-white/80 hover:bg-white/10 hover:border-cyan-500/40 active:scale-95`;
+      return `${base} bg-white/5 border-white/10 text-white/80 ${hoverGlow} active:scale-[0.98]`;
     }
-    if (result === true) return `${base} border-green-500/50 bg-green-900/30 text-green-300 font-bold`;
-    if (result === false) return `${base} border-red-500/50 bg-red-900/30 text-red-300`;
-    if (selected) return `${base} border-cyan-400/60 bg-cyan-500/15 text-cyan-100`;
-    return `${base} border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:border-cyan-500/40`;
+    if (result === true) {
+      return `${base} border-amber-300/70 bg-gradient-to-r from-emerald-800/95 via-emerald-700/85 to-teal-800/90 text-white font-bold shadow-[0_0_20px_rgba(16,185,129,0.24)] ring-1 ring-amber-300/25 hover:brightness-110 hover:shadow-[0_0_28px_rgba(16,185,129,0.4)]`;
+    }
+    if (result === false) {
+      return `${base} border-red-500/50 bg-red-900/30 text-red-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]`;
+    }
+    if (selected) {
+      return `${base} border-cyan-300/70 bg-cyan-500/20 text-cyan-100 shadow-[0_0_16px_rgba(34,211,238,0.18)] ${hoverGlow}`;
+    }
+    return `${base} border-white/10 bg-white/5 text-white/80 ${hoverGlow}`;
   };
 
   const PBJawaban = ({ children }: { children: React.ReactNode }) => (
-    <div className="flex items-center gap-3 rounded-xl border border-green-500/60 bg-gradient-to-r from-green-900/60 to-emerald-900/30 px-4 py-3">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 text-base">
+    <div className="flex items-center gap-3 rounded-xl border border-amber-300/50 bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 px-4 py-3 shadow-[0_8px_24px_rgba(16,185,129,0.18)] ring-1 ring-amber-300/15">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-300/50 bg-amber-400/15 text-base">
         ✅
       </div>
       <div>
-        <p className="mb-0.5 text-[9px] font-bold uppercase tracking-widest text-green-400">
+        <p className="mb-0.5 text-[9px] font-bold uppercase tracking-widest text-amber-300">
           ① Jawaban
         </p>
-        <p className="text-xs font-bold leading-snug text-green-200">{children}</p>
+        <p className="text-xs font-bold leading-snug text-white">{children}</p>
       </div>
     </div>
   );
@@ -326,7 +334,7 @@ export const TKAPrediksiMatematikaPage = ({
                             option
                           )}
                           {chosen && index === question.answer && (
-                            <span className="ml-2 shrink-0 font-bold text-green-400">✓ Benar!</span>
+                            <span className="ml-2 shrink-0 font-bold text-amber-300">✓ Benar!</span>
                           )}
                           {chosen && index !== question.answer && (
                             <span className="ml-2 shrink-0 font-bold text-red-400">✗ Salah</span>
@@ -369,7 +377,7 @@ export const TKAPrediksiMatematikaPage = ({
                               option
                             )}
                             {chosen && correctSelection && (
-                              <span className="ml-2 shrink-0 font-bold text-green-400">✓ Benar!</span>
+                              <span className="ml-2 shrink-0 font-bold text-amber-300">✓ Benar!</span>
                             )}
                             {chosen && !correctSelection && (
                               <span className="ml-2 shrink-0 font-bold text-red-400">✗ Salah</span>
@@ -444,7 +452,7 @@ export const TKAPrediksiMatematikaPage = ({
                                         !rowAnswered
                                           ? "cursor-pointer bg-white/5 text-white/50 hover:bg-cyan-500/20 hover:text-cyan-300"
                                           : result === true
-                                            ? "bg-green-700/50 text-green-300"
+                                            ? "bg-gradient-to-br from-emerald-700 to-emerald-900 text-white shadow-[0_0_14px_rgba(16,185,129,0.28)] ring-1 ring-amber-300/30"
                                             : result === false
                                               ? "bg-red-700/50 text-red-300"
                                               : "bg-white/5 text-white/20"
