@@ -92,6 +92,10 @@ const MenuPage = () => {
       : item.key === "questionBank" && jenjang === "sma"
         ? t("menu.questionBankSma")
       : t(`menuItems.${item.key}.label`);
+  const getMenuItemDescription = (item: MenuItemConfig) =>
+    item.key === "gameArena" && jenjang === "sma"
+      ? t("menu.gameArenaSmaDesc")
+      : t(`menuItems.${item.key}.desc`);
   const getSmaCardSwap = (item: MenuItemConfig): MenuItemConfig =>
     jenjang !== "sma"
       ? item
@@ -139,7 +143,7 @@ const MenuPage = () => {
   const filteredMenuItems = MENU_ITEMS.map(getSmaCardSwap).filter((item) => {
     if (!normalizedQuery) return true;
     const label = getMenuItemLabel(item).toLowerCase();
-    const description = t(`menuItems.${item.key}.desc`).toLowerCase();
+    const description = getMenuItemDescription(item).toLowerCase();
     return `${label} ${description}`.includes(normalizedQuery);
   });
 
@@ -343,8 +347,8 @@ const MenuPage = () => {
         </span>
         <span className="menu-expanded-copy">
           <span className="menu-card-title menu-expanded-title">{formatMenuLabel(getMenuItemLabel(item))}</span>
-          <span className="menu-card-description menu-expanded-description" title={desktop ? normalizeBrandName(t(`menuItems.${item.key}.desc`)) : undefined}>
-            {normalizeBrandName(t(`menuItems.${item.key}.desc`))}
+          <span className="menu-card-description menu-expanded-description" title={desktop ? normalizeBrandName(getMenuItemDescription(item)) : undefined}>
+            {normalizeBrandName(getMenuItemDescription(item))}
           </span>
         </span>
       </>
@@ -398,7 +402,7 @@ const MenuPage = () => {
                         ) : formatMenuLabel(getMenuItemLabel(item))}
                       </span>
                       <span className="menu-app-description">
-                        {normalizeBrandName(t(`menuItems.${item.key}.desc`))}
+                        {normalizeBrandName(getMenuItemDescription(item))}
                       </span>
                     </span>
                   </>
