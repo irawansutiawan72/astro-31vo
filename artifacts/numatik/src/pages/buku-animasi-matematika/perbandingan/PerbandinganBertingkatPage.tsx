@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -225,6 +226,222 @@ const translations = {
     c3Math5: "\\text{合計} = (9+12+10) \\times 35 = 31 \\times 35 = \\$1{,}085",
     c3Check: "差の確認：350 − 315 = 35 ✓",
   },
+  "ms-MY": {
+    title: "NISBAH BERGABUNG",
+    subtitle: "Tingkatan 1 · Nisbah · Matematik",
+    back: "← Kembali ke Nisbah",
+    introTitle: "Apakah Nisbah Bergabung?",
+    introBody: "Nisbah bergabung timbul apabila dua nisbah berasingan dihubungkan melalui satu pemboleh ubah sepunya (penghubung). Contohnya, jika A : B dan B : C diberi, maka B ialah penghubung antara A dan C.",
+    introCard1Title: "Contoh Soalan",
+    introCard1Body: "A : B = 2 : 3 dan B : C = 4 : 5. Apakah A : B : C?",
+    introCard2Title: "Idea Utama",
+    introCard2Body: "Samakan nilai B dalam kedua-dua nisbah menggunakan GSTK, kemudian gabungkan menjadi satu nisbah A : B : C.",
+    introNote: "Nota: Jika nilai penghubung sudah sama dalam kedua-dua nisbah, GSTK tidak diperlukan — gabungkan terus!",
+    konsepTitle: "Ringkasan: Penyelesaian Langkah demi Langkah",
+    langkah: "Langkah",
+    step1h: "Cari pemboleh ubah penghubung",
+    step1b: "iaitu pemboleh ubah yang terdapat dalam kedua-dua nisbah.",
+    step2h: "Cari GSTK",
+    step2b: "bagi nilai pemboleh ubah penghubung dalam kedua-dua nisbah.",
+    step3h: "Darabkan",
+    step3b: "setiap nisbah supaya nilai penghubung menjadi sama (= GSTK).",
+    step4h: "Gabungkan",
+    step4b: "menjadi satu nisbah A : B : C.",
+    step5h: "Gunakan",
+    step5b: "hasil tambah atau beza bahagian nisbah untuk mencari nilai yang tidak diketahui.",
+    rumusCepatTitle: "Rumus Pantas:",
+    cardJumlah: "Jika JUMLAH diberi:",
+    cardJumlahBody: "Gunakan jumlah semua bahagian nisbah sebagai pembahagi.",
+    cardSelisih: "Jika BEZA diberi:",
+    cardSelisihBody: "Gunakan beza dua bahagian nisbah yang berkenaan sebagai pembahagi.",
+    contohTitle: "Contoh dan Penyelesaian",
+    badgeMudah: "MUDAH",
+    badgeSedang: "SEDERHANA",
+    badgeSulit: "SUKAR",
+    pembahasan: "PENYELESAIAN:",
+    c1Title: "Contoh 1 – Nilai Penghubung Sudah Sama",
+    c1Q: "Wang Taylor : wang Riley = 2 : 3 dan wang Riley : wang Casey = 3 : 4. Jika jumlah wang ketiga-tiganya ialah $180, cari wang setiap orang!",
+    c1S1: "Pemboleh ubah penghubung = Riley. Nilai Riley dalam kedua-dua nisbah = 3 (sudah sama, GSTK tidak diperlukan).",
+    c1S2: "Gabungkan terus:",
+    c1S3: "Jumlah nisbah = 2 + 3 + 4 = 9 bahagian.",
+    c1Math1: "1 \\text{ bahagian} = \\frac{180}{9} = \\$20",
+    c1S4: "Hitung wang setiap orang:",
+    c1Math2: "\\text{Taylor} = 2 \\times 20 = \\$40",
+    c1Math3: "\\text{Riley} = 3 \\times 20 = \\$60",
+    c1Math4: "\\text{Casey} = 4 \\times 20 = \\$80",
+    c1Check: "Semak: 40 + 60 + 80 = 180 ✓",
+    c2Title: "Contoh 2 – GSTK Diperlukan, Beza Diberi",
+    c2Q: "Guli Devon : guli Parker = 3 : 4 dan guli Parker : guli Cameron = 2 : 5. Jika beza antara guli Devon dan guli Cameron ialah 14, cari guli Parker!",
+    c2S1: "Pemboleh ubah penghubung = Parker. Nilai Parker dalam kedua-dua nisbah: 4 dan 2. GSTK(4, 2) = 4.",
+    c2S2: "Laraskan kedua-dua nisbah:",
+    c2Note1: "Devon : Parker = 3 : 4 (sudah 4, tidak perlu didarab)",
+    c2Note2: "Parker : Cameron = 2 : 5 → darab dengan 2 → (Parker menjadi 4)",
+    c2S3: "Gabung → Devon : Parker : Cameron = 3 : 4 : 10",
+    c2S4: "Beza Cameron − Devon: 10 − 3 = 7 bahagian = 14 biji guli.",
+    c2S5: "Guli Parker:",
+    c2Result: "Guli Parker = 8. Semak: Devon = 6, Cameron = 20, beza = 14 ✓",
+    c3Title: "Contoh 3 – GSTK, Beza Nilai Hujung, Cari Jumlah",
+    c3Q: "Modal Taylor : modal Riley = 3 : 4 dan modal Riley : modal Casey = 6 : 5. Jika beza antara modal Taylor dan modal Casey ialah $35, cari:",
+    c3Sub1: "Modal setiap orang",
+    c3Sub2: "Jumlah modal ketiga-tiganya",
+    c3S1: "Pemboleh ubah penghubung = Riley. Nilai Riley: 4 dan 6. GSTK(4, 6) = 12.",
+    c3S2: "Laraskan nisbah supaya nilai Riley menjadi 12:",
+    c3Note1: "Taylor : Riley = 3 : 4 → darab dengan 3 → 9 : 12",
+    c3Note2: "Riley : Casey = 6 : 5 → darab dengan 2 → 12 : 10",
+    c3S3: "Beza Casey − Taylor: 10 − 9 = 1 bahagian = $35.",
+    c3Math1: "1 \\text{ bahagian} = \\$35",
+    c3S4: "Modal setiap orang:",
+    c3Math2: "\\text{Taylor} = 9 \\times 35 = \\$315",
+    c3Math3: "\\text{Riley} = 12 \\times 35 = \\$420",
+    c3Math4: "\\text{Casey} = 10 \\times 35 = \\$350",
+    c3S5: "Jumlah modal:",
+    c3Math5: "\\text{Jumlah} = (9+12+10) \\times 35 = 31 \\times 35 = \\$1{,}085",
+    c3Check: "Semak beza: 350 − 315 = 35 ✓",
+  },
+  "zh-CN": {
+    title: "复合比",
+    subtitle: "七年级 · 比和比例 · 数学",
+    back: "← 返回比",
+    introTitle: "什么是复合比？",
+    introBody: "当两个独立的比通过一个共同的（桥梁）变量联系起来时，就产生了复合比。例如，已知 A : B 和 B : C，那么 B 就是连接 A 和 C 的桥梁。",
+    introCard1Title: "例题",
+    introCard1Body: "A : B = 2 : 3，B : C = 4 : 5。求 A : B : C？",
+    introCard2Title: "关键思路",
+    introCard2Body: "用最小公倍数（LCM）使两个比中 B 的值相等，然后合并成一个比 A : B : C。",
+    introNote: "注意：如果两个比中桥梁的值已经相等，就不需要求最小公倍数——直接合并即可！",
+    konsepTitle: "总结：分步解法",
+    langkah: "步骤",
+    step1h: "找出桥梁变量",
+    step1b: "即同时出现在两个比中的变量。",
+    step2h: "求最小公倍数",
+    step2b: "即两个比中桥梁变量的值的最小公倍数。",
+    step3h: "相乘",
+    step3b: "每个比，使桥梁的值相等（= 最小公倍数）。",
+    step4h: "合并",
+    step4b: "成一个比 A : B : C。",
+    step5h: "运用",
+    step5b: "比的各份之和或之差来求未知量。",
+    rumusCepatTitle: "速记公式：",
+    cardJumlah: "如果已知总量：",
+    cardJumlahBody: "用所有比的份数之和作除数。",
+    cardSelisih: "如果已知差：",
+    cardSelisihBody: "用相关两个比的份数之差作除数。",
+    contohTitle: "例题与解答",
+    badgeMudah: "简单",
+    badgeSedang: "中等",
+    badgeSulit: "困难",
+    pembahasan: "解答：",
+    c1Title: "例 1 – 桥梁的值已经相等",
+    c1Q: "Taylor 的钱 : Riley 的钱 = 2 : 3，Riley 的钱 : Casey 的钱 = 3 : 4。如果三人的钱共 180 美元，求每个人的钱数！",
+    c1S1: "桥梁变量 = Riley。Riley 在两个比中的值 = 3（已经相等，不需要最小公倍数）。",
+    c1S2: "直接合并：",
+    c1S3: "总比 = 2 + 3 + 4 = 9 份。",
+    c1Math1: "1 \\text{ 份} = \\frac{180}{9} = \\$20",
+    c1S4: "计算每个人的钱数：",
+    c1Math2: "\\text{Taylor} = 2 \\times 20 = \\$40",
+    c1Math3: "\\text{Riley} = 3 \\times 20 = \\$60",
+    c1Math4: "\\text{Casey} = 4 \\times 20 = \\$80",
+    c1Check: "检验：40 + 60 + 80 = 180 ✓",
+    c2Title: "例 2 – 需要最小公倍数，已知差",
+    c2Q: "Devon 的弹珠 : Parker 的弹珠 = 3 : 4，Parker 的弹珠 : Cameron 的弹珠 = 2 : 5。如果 Devon 和 Cameron 的弹珠数之差是 14，求 Parker 的弹珠数！",
+    c2S1: "桥梁变量 = Parker。Parker 在两个比中的值：4 和 2。LCM(4, 2) = 4。",
+    c2S2: "调整两个比：",
+    c2Note1: "Devon : Parker = 3 : 4（已经是 4，不需要乘）",
+    c2Note2: "Parker : Cameron = 2 : 5 → 乘以 2 →（Parker 变成 4）",
+    c2S3: "合并 → Devon : Parker : Cameron = 3 : 4 : 10",
+    c2S4: "Cameron − Devon 的差：10 − 3 = 7 份 = 14 颗弹珠。",
+    c2S5: "Parker 的弹珠数：",
+    c2Result: "Parker 的弹珠 = 8。检验：Devon = 6，Cameron = 20，差 = 14 ✓",
+    c3Title: "例 3 – 最小公倍数，两端之差，求总量",
+    c3Q: "Taylor 的资本 : Riley 的资本 = 3 : 4，Riley 的资本 : Casey 的资本 = 6 : 5。如果 Taylor 和 Casey 的资本之差是 35 美元，求：",
+    c3Sub1: "每个人的资本",
+    c3Sub2: "三人的总资本",
+    c3S1: "桥梁变量 = Riley。Riley 的值：4 和 6。LCM(4, 6) = 12。",
+    c3S2: "调整比，使 Riley 的值变成 12：",
+    c3Note1: "Taylor : Riley = 3 : 4 → 乘以 3 → 9 : 12",
+    c3Note2: "Riley : Casey = 6 : 5 → 乘以 2 → 12 : 10",
+    c3S3: "Casey − Taylor 的差：10 − 9 = 1 份 = 35 美元。",
+    c3Math1: "1 \\text{ 份} = \\$35",
+    c3S4: "每个人的资本：",
+    c3Math2: "\\text{Taylor} = 9 \\times 35 = \\$315",
+    c3Math3: "\\text{Riley} = 12 \\times 35 = \\$420",
+    c3Math4: "\\text{Casey} = 10 \\times 35 = \\$350",
+    c3S5: "总资本：",
+    c3Math5: "\\text{总计} = (9+12+10) \\times 35 = 31 \\times 35 = \\$1{,}085",
+    c3Check: "检验差：350 − 315 = 35 ✓",
+  },
+  "ru": {
+    title: "СОСТАВНОЕ ОТНОШЕНИЕ",
+    subtitle: "7 класс · Отношения · Математика",
+    back: "← Назад к отношениям",
+    introTitle: "Что такое составное отношение?",
+    introBody: "Составное отношение возникает, когда два отдельных отношения связаны одной общей (связующей) переменной. Например, если даны A : B и B : C, то B — связующее звено между A и C.",
+    introCard1Title: "Пример задачи",
+    introCard1Body: "A : B = 2 : 3 и B : C = 4 : 5. Чему равно A : B : C?",
+    introCard2Title: "Главная идея",
+    introCard2Body: "Уравняйте значение B в обоих отношениях с помощью НОК, затем объедините в одно отношение A : B : C.",
+    introNote: "Примечание: если значение связующей переменной уже одинаково в обоих отношениях, НОК не нужен — просто объедините!",
+    konsepTitle: "Кратко: решение по шагам",
+    langkah: "Шаг",
+    step1h: "Найдите связующую переменную",
+    step1b: "— переменную, которая есть в обоих отношениях.",
+    step2h: "Найдите НОК",
+    step2b: "значений связующей переменной в обоих отношениях.",
+    step3h: "Умножаем",
+    step3b: "каждое отношение так, чтобы значение связующей переменной стало одинаковым (= НОК).",
+    step4h: "Объедините",
+    step4b: "в одно отношение A : B : C.",
+    step5h: "Используйте",
+    step5b: "сумму или разность частей отношения, чтобы найти неизвестное.",
+    rumusCepatTitle: "Быстрая формула:",
+    cardJumlah: "Если дана СУММА:",
+    cardJumlahBody: "Используйте сумму всех частей отношения как делитель.",
+    cardSelisih: "Если дана РАЗНОСТЬ:",
+    cardSelisihBody: "Используйте разность двух нужных частей отношения как делитель.",
+    contohTitle: "Примеры и решения",
+    badgeMudah: "ЛЕГКО",
+    badgeSedang: "СРЕДНЕ",
+    badgeSulit: "СЛОЖНО",
+    pembahasan: "РЕШЕНИЕ:",
+    c1Title: "Пример 1 – значение связующей переменной уже одинаково",
+    c1Q: "Деньги Taylor : деньги Riley = 2 : 3 и деньги Riley : деньги Casey = 3 : 4. Если у всех троих вместе $180, найдите сумму каждого!",
+    c1S1: "Связующая переменная = Riley. Значение Riley в обоих отношениях = 3 (уже одинаково, НОК не нужен).",
+    c1S2: "Объединяем напрямую:",
+    c1S3: "Всего частей = 2 + 3 + 4 = 9.",
+    c1Math1: "1 \\text{ часть} = \\frac{180}{9} = \\$20",
+    c1S4: "Вычислите сумму каждого:",
+    c1Math2: "\\text{Taylor} = 2 \\times 20 = \\$40",
+    c1Math3: "\\text{Riley} = 3 \\times 20 = \\$60",
+    c1Math4: "\\text{Casey} = 4 \\times 20 = \\$80",
+    c1Check: "Проверка: 40 + 60 + 80 = 180 ✓",
+    c2Title: "Пример 2 – нужен НОК, дана разность",
+    c2Q: "Шарики Devon : шарики Parker = 3 : 4 и шарики Parker : шарики Cameron = 2 : 5. Если разность между числом шариков Devon и Cameron равна 14, найдите число шариков Parker!",
+    c2S1: "Связующая переменная = Parker. Значения Parker в обоих отношениях: 4 и 2. НОК(4, 2) = 4.",
+    c2S2: "Приведём оба отношения:",
+    c2Note1: "Devon : Parker = 3 : 4 (уже 4, умножать не нужно)",
+    c2Note2: "Parker : Cameron = 2 : 5 → умножаем на 2 → (Parker становится 4)",
+    c2S3: "Объединяем → Devon : Parker : Cameron = 3 : 4 : 10",
+    c2S4: "Разность Cameron − Devon: 10 − 3 = 7 частей = 14 шариков.",
+    c2S5: "Шарики Parker:",
+    c2Result: "Шарики Parker = 8. Проверка: Devon = 6, Cameron = 20, разность = 14 ✓",
+    c3Title: "Пример 3 – НОК, разность крайних, найти сумму",
+    c3Q: "Капитал Taylor : капитал Riley = 3 : 4 и капитал Riley : капитал Casey = 6 : 5. Если разность капиталов Taylor и Casey равна $35, найдите:",
+    c3Sub1: "Капитал каждого",
+    c3Sub2: "Общий капитал всех троих",
+    c3S1: "Связующая переменная = Riley. Значения Riley: 4 и 6. НОК(4, 6) = 12.",
+    c3S2: "Приведём отношения так, чтобы значение Riley стало 12:",
+    c3Note1: "Taylor : Riley = 3 : 4 → умножаем на 3 → 9 : 12",
+    c3Note2: "Riley : Casey = 6 : 5 → умножаем на 2 → 12 : 10",
+    c3S3: "Разность Casey − Taylor: 10 − 9 = 1 часть = $35.",
+    c3Math1: "1 \\text{ часть} = \\$35",
+    c3S4: "Капитал каждого:",
+    c3Math2: "\\text{Taylor} = 9 \\times 35 = \\$315",
+    c3Math3: "\\text{Riley} = 12 \\times 35 = \\$420",
+    c3Math4: "\\text{Casey} = 10 \\times 35 = \\$350",
+    c3S5: "Общий капитал:",
+    c3Math5: "\\text{Итого} = (9+12+10) \\times 35 = 31 \\times 35 = \\$1{,}085",
+    c3Check: "Проверка разности: 350 − 315 = 35 ✓",
+  },
 };
 
 const PerbandinganBertingkatPage = () => {
@@ -276,9 +493,9 @@ const PerbandinganBertingkatPage = () => {
                   <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
                     <p className="font-body text-sm font-semibold text-blue-300 mb-2">{t.introCard1Title}</p>
                     <p className="font-body text-sm text-white/70">
-                      <InlineMath math="A : B = 2 : 3" /> {language === "id" ? "dan" : language === "ja" ? "かつ" : "and"} <InlineMath math="B : C = 4 : 5" />.
+                      <InlineMath math="A : B = 2 : 3" /> {pickLang({ id: "dan", en: "and", ja: "かつ", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, language)} <InlineMath math="B : C = 4 : 5" />.
                       {" "}{t.introCard1Body.split("A : B = 2 : 3")[0].includes("Berapakah") ? "" : ""}
-                      {" "}{language === "id" ? "Berapakah" : language === "ja" ? "" : "What is"} <InlineMath math="A : B : C" />{language === "ja" ? "は？" : "?"}
+                      {" "}{pickLang({ id: "Berapakah", en: "What is", ja: "", "ms-MY": "Berapakah", "zh-CN": "求", ru: "Чему равно" }, language)} <InlineMath math="A : B : C" />{pickLang({ id: "?", en: "?", ja: "は？", "ms-MY": "?", "zh-CN": "？", ru: "?" }, language)}
                     </p>
                   </div>
                   <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
@@ -290,7 +507,7 @@ const PerbandinganBertingkatPage = () => {
                 </div>
                 <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
                   <p className="font-body text-sm text-yellow-200 leading-relaxed">
-                    <strong>{language === "id" ? "Catatan:" : language === "ja" ? "注意：" : "Note:"}</strong> {t.introNote.replace(/^Catatan: |^Note: |^注意：/, "")}
+                    <strong>{pickLang({ id: "Catatan:", en: "Note:", ja: "注意：", "ms-MY": "Nota:", "zh-CN": "注意：", ru: "Примечание:" }, language)}</strong> {t.introNote.replace(/^Catatan: |^Note: |^注意：/, "")}
                   </p>
                 </div>
               </div>
@@ -312,7 +529,7 @@ const PerbandinganBertingkatPage = () => {
             {true && (
               <div className="px-5 pb-5 space-y-4">
                 <div className="bg-slate-800/50 rounded-lg p-4">
-                  <p className="font-body text-xs font-semibold text-white/60 mb-3">{language === "id" ? "LANGKAH-LANGKAH:" : language === "ja" ? "ステップ：" : "STEPS:"}</p>
+                  <p className="font-body text-xs font-semibold text-white/60 mb-3">{pickLang({ id: "LANGKAH-LANGKAH:", en: "STEPS:", ja: "ステップ：", "ms-MY": "LANGKAH:", "zh-CN": "步骤：", ru: "ШАГИ:" }, language)}</p>
                   <div className="space-y-3 font-body text-sm text-white/80">
                     {[
                       { h: t.step1h, b: t.step1b },
@@ -331,7 +548,7 @@ const PerbandinganBertingkatPage = () => {
                 <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-green-300">{t.rumusCepatTitle}</p>
                   <div className="bg-slate-900/50 rounded p-3">
-                    <BlockMath math="\text{Nilai}_x = \frac{\text{rasio}_x}{\text{jumlah/selisih rasio}} \times \text{jumlah/selisih yang diketahui}" />
+                    <BlockMath math={pickLang({ id: "\\text{Nilai}_x = \\frac{\\text{rasio}_x}{\\text{jumlah/selisih rasio}} \\times \\text{jumlah/selisih yang diketahui}", en: "\\text{Value}_x = \\frac{\\text{ratio}_x}{\\text{sum/difference of ratio}} \\times \\text{known sum/difference}", ja: "\\text{値}_x = \\frac{\\text{比}_x}{\\text{比の和/差}} \\times \\text{既知の和/差}", "ms-MY": "\\text{Nilai}_x = \\frac{\\text{nisbah}_x}{\\text{jumlah/beza nisbah}} \\times \\text{jumlah/beza diketahui}", "zh-CN": "\\text{值}_x = \\frac{\\text{比}_x}{\\text{比的和/差}} \\times \\text{已知的和/差}", ru: "\\text{Значение}_x = \\frac{\\text{отн.}_x}{\\text{сумма/разность отношений}} \\times \\text{известная сумма/разность}" }, language)} />
                   </div>
                   <div className="grid grid-cols-2 gap-2 font-body text-xs text-white/70">
                     <div className="bg-slate-800/50 rounded p-2">
@@ -418,11 +635,11 @@ const PerbandinganBertingkatPage = () => {
                       <p><strong>{t.langkah} 3:</strong> {t.c2S3}</p>
                       <p><strong>{t.langkah} 4:</strong> {t.c2S4}</p>
                       <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math={language === "id" ? "1 \\text{ bagian} = \\frac{14}{7} = 2 \\text{ butir}" : language === "ja" ? "1 \\text{ パート} = \\frac{14}{7} = 2 \\text{ 個}" : "1 \\text{ part} = \\frac{14}{7} = 2 \\text{ marbles}"} />
+                        <BlockMath math={pickLang({ id: "1 \\text{ bagian} = \\frac{14}{7} = 2 \\text{ butir}", en: "1 \\text{ part} = \\frac{14}{7} = 2 \\text{ marbles}", ja: "1 \\text{ パート} = \\frac{14}{7} = 2 \\text{ 個}", "ms-MY": "1 \\text{ bahagian} = \\frac{14}{7} = 2 \\text{ biji guli}", "zh-CN": "1 \\text{ 份} = \\frac{14}{7} = 2 \\text{ 颗弹珠}", ru: "1 \\text{ часть} = \\frac{14}{7} = 2 \\text{ шарика}" }, language)} />
                       </div>
                       <p><strong>{t.langkah} 5:</strong> {t.c2S5}</p>
                       <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math={language === "id" ? "\\text{Budi} = 4 \\times 2 = 8 \\text{ butir}" : language === "ja" ? "\\text{Parker} = 4 \\times 2 = 8 \\text{ 個}" : "\\text{Parker} = 4 \\times 2 = 8 \\text{ marbles}"} />
+                        <BlockMath math={pickLang({ id: "\\text{Budi} = 4 \\times 2 = 8 \\text{ butir}", en: "\\text{Parker} = 4 \\times 2 = 8 \\text{ marbles}", ja: "\\text{Parker} = 4 \\times 2 = 8 \\text{ 個}", "ms-MY": "\\text{Parker} = 4 \\times 2 = 8 \\text{ biji guli}", "zh-CN": "\\text{Parker} = 4 \\times 2 = 8 \\text{ 颗弹珠}", ru: "\\text{Parker} = 4 \\times 2 = 8 \\text{ шариков}" }, language)} />
                       </div>
                       <p className="text-primary font-semibold">{t.c2Result}</p>
                     </div>

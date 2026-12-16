@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -192,6 +193,189 @@ const translations = {
     c3ResultA: "実際のグラウンド面積 = 1,200m²",
     c3ResultB: "図面上のフットサルコート面積 = 8cm²",
   },
+  "ms-MY": {
+    title: "SKALA",
+    subtitle: "Tingkatan 1 · Nisbah · Matematik",
+    back: "← Kembali ke Nisbah",
+    introTitle: "Mengapa Kita Perlukan Skala?",
+    introBody: "Bayangkan diminta melukis peta sebuah negara pada sehelai kertas A4. Mustahil melukisnya pada saiz sebenar! Di sinilah skala berguna — ia membolehkan kita mewakili objek besar dalam saiz yang jauh lebih kecil, atau objek kecil dalam saiz lebih besar, tanpa mengubah kadar.",
+    cat1Title: "Peta & Pelan Lantai",
+    cat1Body: "Kawasan luas muat di atas kertas",
+    cat2Title: "Seni Bina",
+    cat2Body: "Pelan rumah atau bangunan",
+    cat3Title: "Miniatur",
+    cat3Body: "Model skala dan replika",
+    introNote: "Penting: Skala sentiasa memerlukan unit yang sama sebelum membandingkan. Tukarkan kepada unit yang sama (biasanya cm) dahulu, kemudian hitung nisbahnya!",
+    konsepTitle: "Ringkasan: Rumus Skala",
+    konsepBody: "Skala ialah nisbah antara ukuran pada lukisan/peta dengan ukuran sebenar di dunia nyata. Secara matematik:",
+    formulaTitle: "Rumus Asas Skala:",
+    sLabel: "= Skala (biasanya ditulis sebagai",
+    jpLabel: "= Jarak/saiz pada peta atau lukisan",
+    jsLabel: "= Jarak/saiz sebenar di dunia nyata",
+    findJs: "Mencari Jarak Sebenar:",
+    findJp: "Mencari Jarak pada Peta:",
+    readNote: "Membaca Skala 1 : 500,000: Setiap 1 cm pada peta = 500,000 cm (atau 5 km) di dunia nyata. Semakin besar nombor selepas tanda titik bertindih, semakin kecil lukisan berbanding kenyataan.",
+    luasTitle: "Konsep Khas: Skala untuk Luas",
+    luasBody: "Apabila berurusan dengan luas (bukan panjang), skala mesti dikuasaduakan dahulu, kerana luas ialah hasil darab dua dimensi panjang.",
+    luasFormulaTitle: "Rumus Skala untuk Luas:",
+    findLs: "Mencari Luas Sebenar:",
+    findLp: "Mencari Luas pada Peta:",
+    luasExample: "Contoh Pantas:",
+    luasExQ: "Skala peta 1:500. Luas taman pada peta = 6 cm². Berapakah luas sebenar?",
+    contohTitle: "Contoh dan Penyelesaian",
+    badgeMudah: "MUDAH",
+    badgeSedang: "SEDERHANA",
+    badgeSulit: "SUKAR",
+    pembahasan: "PENYELESAIAN:",
+    langkah: "Langkah",
+    diketahui: "Diberi:",
+    ubah: "Tukar dahulu:",
+    bagiana: "Bahagian (a) – Mencari Skala:",
+    bagianb: "Bahagian (b) – Mencari Jarak pada Peta:",
+    bagianaLuas: "Bahagian (a) – Mencari Luas Sebenar:",
+    bagianbLuas: "Bahagian (b) – Mencari Luas pada Peta:",
+    skalaDenah: "Skala =",
+    jarakDenah: "Jarak pada peta =",
+    luasSebenarnya: "Luas padang sebenar =",
+    luasDenah: "Luas padang futsal pada peta =",
+    c1Title: "Contoh 1 – Mencari Jarak Sebenar",
+    c1Q: "Sebuah peta mempunyai skala 1 : 2,000,000. Jarak antara Bandar A dengan Bandar B pada peta ialah 4.5 cm. Berapakah jarak sebenar antara kedua-dua bandar itu dalam kilometer?",
+    c1Result: "Jarak sebenar dari Bandar A ke Bandar B = 90 km",
+    c2Title: "Contoh 2 – Mencari Skala & Jarak pada Peta",
+    c2Q: "Jarak antara dua buah kampung ialah 15 km. Pada peta wilayah, jarak ini dilukis sebagai 3 cm.\n(a) Cari skala peta itu!\n(b) Jika sebuah kampung ketiga berjarak 24 km dari kampung pertama, berapa cm jaraknya pada peta?",
+    c2UbahA: "15 km = 15 × 100,000 cm = 1,500,000 cm",
+    c2UbahB: "24 km = 2,400,000 cm",
+    c2ResultA: "Skala = 1 : 500,000",
+    c2ResultB: "Jarak pada peta = 4.8 cm",
+    c3Title: "Contoh 3 – Skala untuk Luas",
+    c3Q: "Pelan lantai sebuah padang sukan menggunakan skala 1 : 1,000. Pada pelan itu, luas padang ialah 12 cm².\n(a) Cari luas sebenar padang itu dalam m²!\n(b) Jika padang futsal bersebelahan mempunyai luas sebenar 800 m², berapakah luasnya pada pelan dalam cm²?",
+    c3NoteA: "Skala panjang 1:1,000, maka skala luas = 1 : 1,000² = 1 : 1,000,000",
+    c3NoteB: "800 m² = 800 × 10,000 = 8,000,000 cm²",
+    c3ResultA: "Luas padang sebenar = 1,200 m²",
+    c3ResultB: "Luas padang futsal pada pelan = 8 cm²",
+  },
+  "zh-CN": {
+    title: "比例尺",
+    subtitle: "七年级 · 比和比例 · 数学",
+    back: "← 返回比",
+    introTitle: "为什么需要比例尺？",
+    introBody: "想象一下，要你在一张 A4 纸上画一个国家的地图。按实际大小是不可能画下的！这时就要用比例尺——它让我们把大的物体缩小，或把小的物体放大，同时不改变比例。",
+    cat1Title: "地图与平面图",
+    cat1Body: "广大的地区也能画在纸上",
+    cat2Title: "建筑",
+    cat2Body: "房屋或建筑物的蓝图",
+    cat3Title: "模型",
+    cat3Body: "比例模型和复制品",
+    introNote: "重要：比例尺在比较之前，必须先使用相同的单位。先换算成相同的单位（通常是厘米），再计算比！",
+    konsepTitle: "总结：比例尺公式",
+    konsepBody: "比例尺是图纸/地图上的尺寸与现实世界中实际尺寸的比。用数学表示：",
+    formulaTitle: "比例尺基本公式：",
+    sLabel: "= 比例尺（通常写作",
+    jpLabel: "= 地图或图纸上的距离/尺寸",
+    jsLabel: "= 现实世界中的实际距离/尺寸",
+    findJs: "求实际距离：",
+    findJp: "求图上距离：",
+    readNote: "读比例尺 1 : 500,000：地图上每 1 厘米 = 现实中 500,000 厘米（即 5 公里）。冒号后面的数越大，图相对于实际就越小。",
+    luasTitle: "特殊概念：面积的比例尺",
+    luasBody: "涉及面积（而不是长度）时，必须先把比例尺平方，因为面积是两个长度维度的乘积。",
+    luasFormulaTitle: "面积比例尺公式：",
+    findLs: "求实际面积：",
+    findLp: "求图上面积：",
+    luasExample: "快速例子：",
+    luasExQ: "地图比例尺 1:500。图上公园的面积 = 6 平方厘米。实际面积是多少？",
+    contohTitle: "例题与解答",
+    badgeMudah: "简单",
+    badgeSedang: "中等",
+    badgeSulit: "困难",
+    pembahasan: "解答：",
+    langkah: "步骤",
+    diketahui: "已知：",
+    ubah: "先换算：",
+    bagiana: "（a）部分 – 求比例尺：",
+    bagianb: "（b）部分 – 求图上距离：",
+    bagianaLuas: "（a）部分 – 求实际面积：",
+    bagianbLuas: "（b）部分 – 求图上面积：",
+    skalaDenah: "比例尺 =",
+    jarakDenah: "图上距离 =",
+    luasSebenarnya: "球场实际面积 =",
+    luasDenah: "图上五人制足球场面积 =",
+    c1Title: "例 1 – 求实际距离",
+    c1Q: "一幅地图的比例尺是 1 : 2,000,000。图上 A 市到 B 市的距离是 4.5 厘米。两市之间的实际距离是多少公里？",
+    c1Result: "A 市到 B 市的实际距离 = 90 公里",
+    c2Title: "例 2 – 求比例尺和图上距离",
+    c2Q: "两个村庄之间的距离是 15 公里。在一幅地区地图上，这段距离画成 3 厘米。\n（a）求这幅地图的比例尺！\n（b）如果第三个村庄距第一个村庄 24 公里，它在图上是多少厘米？",
+    c2UbahA: "15 公里 = 15 × 100,000 厘米 = 1,500,000 厘米",
+    c2UbahB: "24 公里 = 2,400,000 厘米",
+    c2ResultA: "比例尺 = 1 : 500,000",
+    c2ResultB: "图上距离 = 4.8 厘米",
+    c3Title: "例 3 – 面积的比例尺",
+    c3Q: "一张运动场平面图的比例尺是 1 : 1,000。图上运动场的面积是 12 平方厘米。\n（a）求运动场的实际面积（单位：平方米）！\n（b）如果相邻的五人制足球场实际面积是 800 平方米，它在图上的面积是多少平方厘米？",
+    c3NoteA: "长度比例尺 1:1,000，所以面积比例尺 = 1 : 1,000² = 1 : 1,000,000",
+    c3NoteB: "800 平方米 = 800 × 10,000 = 8,000,000 平方厘米",
+    c3ResultA: "球场实际面积 = 1,200 平方米",
+    c3ResultB: "图上五人制足球场面积 = 8 平方厘米",
+  },
+  "ru": {
+    title: "МАСШТАБ",
+    subtitle: "7 класс · Отношения · Математика",
+    back: "← Назад к отношениям",
+    introTitle: "Зачем нужен масштаб?",
+    introBody: "Представьте, что вас просят нарисовать карту страны на листе A4. В натуральную величину это невозможно! Тут и помогает масштаб — он позволяет изобразить большие объекты в гораздо меньшем размере, а маленькие — в большем, не меняя пропорций.",
+    cat1Title: "Карты и планы этажей",
+    cat1Body: "Большие территории умещаются на бумаге",
+    cat2Title: "Архитектура",
+    cat2Body: "Чертежи домов и зданий",
+    cat3Title: "Миниатюры",
+    cat3Body: "Масштабные модели и копии",
+    introNote: "Важно: перед сравнением масштаб всегда требует одинаковых единиц. Сначала переведите всё в одну единицу (обычно см), а потом вычисляйте отношение!",
+    konsepTitle: "Кратко: формулы масштаба",
+    konsepBody: "Масштаб — это отношение размера на чертеже/карте к реальному размеру в действительности. Математически:",
+    formulaTitle: "Основная формула масштаба:",
+    sLabel: "= масштаб (обычно записывается как",
+    jpLabel: "= расстояние/размер на карте или чертеже",
+    jsLabel: "= реальное расстояние/размер в действительности",
+    findJs: "Нахождение реального расстояния:",
+    findJp: "Нахождение расстояния на карте:",
+    readNote: "Чтение масштаба 1 : 500 000: каждый 1 см на карте = 500 000 см (или 5 км) на местности. Чем больше число после двоеточия, тем меньше рисунок по сравнению с реальностью.",
+    luasTitle: "Особое понятие: масштаб для площади",
+    luasBody: "Для площади (а не длины) масштаб сначала нужно возвести в квадрат, ведь площадь — это произведение двух линейных измерений.",
+    luasFormulaTitle: "Формула масштаба для площади:",
+    findLs: "Нахождение реальной площади:",
+    findLp: "Нахождение площади на карте:",
+    luasExample: "Быстрый пример:",
+    luasExQ: "Масштаб карты 1:500. Площадь парка на карте = 6 см². Какова реальная площадь?",
+    contohTitle: "Примеры и решения",
+    badgeMudah: "ЛЕГКО",
+    badgeSedang: "СРЕДНЕ",
+    badgeSulit: "СЛОЖНО",
+    pembahasan: "РЕШЕНИЕ:",
+    langkah: "Шаг",
+    diketahui: "Дано:",
+    ubah: "Сначала переведите:",
+    bagiana: "Часть (а) – нахождение масштаба:",
+    bagianb: "Часть (б) – нахождение расстояния на карте:",
+    bagianaLuas: "Часть (а) – нахождение реальной площади:",
+    bagianbLuas: "Часть (б) – нахождение площади на карте:",
+    skalaDenah: "Масштаб =",
+    jarakDenah: "Расстояние на карте =",
+    luasSebenarnya: "Реальная площадь поля =",
+    luasDenah: "Площадь футзального поля на карте =",
+    c1Title: "Пример 1 – нахождение реального расстояния",
+    c1Q: "Масштаб карты 1 : 2 000 000. Расстояние между городом A и городом B на карте равно 4,5 см. Каково реальное расстояние между этими городами в километрах?",
+    c1Result: "Реальное расстояние от города A до города B = 90 км",
+    c2Title: "Пример 2 – нахождение масштаба и расстояния на карте",
+    c2Q: "Расстояние между двумя деревнями — 15 км. На карте региона это расстояние нарисовано как 3 см.\n(а) Найдите масштаб карты!\n(б) Если третья деревня находится в 24 км от первой, сколько это в см на карте?",
+    c2UbahA: "15 км = 15 × 100 000 см = 1 500 000 см",
+    c2UbahB: "24 км = 2 400 000 см",
+    c2ResultA: "Масштаб = 1 : 500 000",
+    c2ResultB: "Расстояние на карте = 4,8 см",
+    c3Title: "Пример 3 – масштаб для площади",
+    c3Q: "На плане спортивного поля используется масштаб 1 : 1 000. На плане площадь поля равна 12 см².\n(а) Найдите реальную площадь поля в м²!\n(б) Если соседнее футзальное поле имеет реальную площадь 800 м², какова его площадь на плане в см²?",
+    c3NoteA: "Масштаб длины 1:1 000, значит масштаб площади = 1 : 1 000² = 1 : 1 000 000",
+    c3NoteB: "800 м² = 800 × 10 000 = 8 000 000 см²",
+    c3ResultA: "Реальная площадь поля = 1 200 м²",
+    c3ResultB: "Площадь футзального поля на плане = 8 см²",
+  },
 };
 
 const SkalaPage = () => {
@@ -264,7 +448,7 @@ const SkalaPage = () => {
                 </div>
                 <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
                   <p className="font-body text-sm text-yellow-200">
-                    <strong>{language === "id" ? "Penting:" : language === "ja" ? "重要：" : "Important:"}</strong>{" "}
+                    <strong>{pickLang({ id: "Penting:", en: "Important:", ja: "重要：", "ms-MY": "Penting:", "zh-CN": "重要：", ru: "Важно:" }, language)}</strong>{" "}
                     {t.introNote.replace(/^Penting: |^Important: |^重要：/, "")}
                   </p>
                 </div>
@@ -287,7 +471,7 @@ const SkalaPage = () => {
             {true && (
               <div className="px-5 pb-5 space-y-4">
                 <p className="font-body text-sm text-white/80 leading-relaxed">
-                  <strong className="text-primary">{language === "id" ? "Skala" : language === "ja" ? "縮尺" : "Scale"}</strong>{" "}
+                  <strong className="text-primary">{pickLang({ id: "Skala", en: "Scale", ja: "縮尺", "ms-MY": "Skala", "zh-CN": "比例尺", ru: "Масштаб" }, language)}</strong>{" "}
                   {t.konsepBody.replace(/^Skala |^A scale |^縮尺/, "")}
                 </p>
                 <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4">
@@ -411,15 +595,15 @@ const SkalaPage = () => {
                     <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.pembahasan}</p>
                     <div className="space-y-3 font-body text-sm text-white/80">
                       <p><strong>{t.bagiana}</strong></p>
-                      <p>{t.ubah} <InlineMath math={language === "id" ? "J_s = 15 \\text{ km} = 15 \\times 100.000 \\text{ cm} = 1.500.000 \\text{ cm}" : "J_s = 15 \\text{ km} = 1{,}500{,}000 \\text{ cm}"} /></p>
+                      <p>{t.ubah} <InlineMath math={pickLang({ id: "J_s = 15 \\text{ km} = 15 \\times 100.000 \\text{ cm} = 1.500.000 \\text{ cm}", en: "J_s = 15 \\text{ km} = 1{,}500{,}000 \\text{ cm}", ja: "J_s = 15 \\text{ km} = 1{,}500{,}000 \\text{ cm}", "ms-MY": "J_s = 15 \\text{ km} = 1{,}500{,}000 \\text{ cm}", "zh-CN": "J_s = 15 \\text{ km} = 1{,}500{,}000 \\text{ cm}", ru: "J_s = 15 \\text{ км} = 1\\,500\\,000 \\text{ см}" }, language)} /></p>
                       <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math={language === "id" ? "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1.500.000 \\text{ cm}} = \\frac{1}{500.000}" : "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1{,}500{,}000 \\text{ cm}} = \\frac{1}{500{,}000}"} />
+                        <BlockMath math={pickLang({ id: "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1.500.000 \\text{ cm}} = \\frac{1}{500.000}", en: "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1{,}500{,}000 \\text{ cm}} = \\frac{1}{500{,}000}", ja: "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1{,}500{,}000 \\text{ cm}} = \\frac{1}{500{,}000}", "ms-MY": "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1{,}500{,}000 \\text{ cm}} = \\frac{1}{500{,}000}", "zh-CN": "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ cm}}{1{,}500{,}000 \\text{ cm}} = \\frac{1}{500{,}000}", ru: "S = \\frac{J_p}{J_s} = \\frac{3 \\text{ см}}{1\\,500\\,000 \\text{ см}} = \\frac{1}{500\\,000}" }, language)} />
                       </div>
                       <p className="text-yellow-300"><strong>{t.c2ResultA}</strong></p>
                       <p><strong>{t.bagianb}</strong></p>
-                      <p><InlineMath math={language === "id" ? "J_s = 24 \\text{ km} = 2.400.000 \\text{ cm}" : "J_s = 24 \\text{ km} = 2{,}400{,}000 \\text{ cm}"} /></p>
+                      <p><InlineMath math={pickLang({ id: "J_s = 24 \\text{ km} = 2.400.000 \\text{ cm}", en: "J_s = 24 \\text{ km} = 2{,}400{,}000 \\text{ cm}", ja: "J_s = 24 \\text{ km} = 2{,}400{,}000 \\text{ cm}", "ms-MY": "J_s = 24 \\text{ km} = 2{,}400{,}000 \\text{ cm}", "zh-CN": "J_s = 24 \\text{ km} = 2{,}400{,}000 \\text{ cm}", ru: "J_s = 24 \\text{ км} = 2\\,400\\,000 \\text{ см}" }, language)} /></p>
                       <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math={language === "id" ? "J_p = S \\times J_s = \\frac{1}{500.000} \\times 2.400.000 = 4{,}8 \\text{ cm}" : "J_p = S \\times J_s = \\frac{1}{500{,}000} \\times 2{,}400{,}000 = 4{.}8 \\text{ cm}"} />
+                        <BlockMath math={pickLang({ id: "J_p = S \\times J_s = \\frac{1}{500.000} \\times 2.400.000 = 4{,}8 \\text{ cm}", en: "J_p = S \\times J_s = \\frac{1}{500{,}000} \\times 2{,}400{,}000 = 4{.}8 \\text{ cm}", ja: "J_p = S \\times J_s = \\frac{1}{500{,}000} \\times 2{,}400{,}000 = 4{.}8 \\text{ cm}", "ms-MY": "J_p = S \\times J_s = \\frac{1}{500{,}000} \\times 2{,}400{,}000 = 4{.}8 \\text{ cm}", "zh-CN": "J_p = S \\times J_s = \\frac{1}{500{,}000} \\times 2{,}400{,}000 = 4{.}8 \\text{ cm}", ru: "J_p = S \\times J_s = \\frac{1}{500\\,000} \\times 2\\,400\\,000 = 4{,}8 \\text{ см}" }, language)} />
                       </div>
                       <p className="text-primary font-semibold">{t.c2ResultB}</p>
                     </div>

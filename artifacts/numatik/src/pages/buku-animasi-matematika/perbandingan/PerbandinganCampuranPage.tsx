@@ -1,3 +1,4 @@
+import { pickLang } from "@/lib/pickLang";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
@@ -162,6 +163,159 @@ const translations = {
     c3AnalysisLabel: "論理確認：",
     c3Result: "480個を作るには約9日かかります。",
   },
+  "ms-MY": {
+    title: "PERKADARAN GABUNGAN (PENGAYAAN)",
+    subtitle: "Tingkatan 1 · Nisbah · Matematik",
+    back: "← Kembali ke Nisbah",
+    introTitle: "Apakah Perkadaran Gabungan?",
+    introBody: "Perkadaran gabungan muncul apabila tiga atau lebih pemboleh ubah saling berkait serentak — melibatkan perkadaran langsung dan songsang dalam satu soalan. Ini paling kerap muncul dalam soalan Pekerja–Masa–Hasil.",
+    rel1Title: "Pekerja lawan Hasil (Langsung):",
+    rel1Body: "Lebih ramai pekerja → lebih banyak hasil dihasilkan.",
+    rel2Title: "Pekerja lawan Masa (Songsang):",
+    rel2Body: "Lebih ramai pekerja → kurang masa diperlukan.",
+    rel3Title: "Masa lawan Hasil (Langsung):",
+    rel3Body: "Lebih lama masa → lebih banyak hasil dihasilkan.",
+    introNote: "Ingat: Perkadaran gabungan tidak boleh diselesaikan dengan satu jenis perkadaran sahaja. Kita perlukan rumus gabungan!",
+    konsepTitle: "Ringkasan: Rumus Gabungan",
+    konsepBody: "Cara paling cekap untuk menyelesaikan soalan perkadaran gabungan ialah dengan Rumus Kerja di bawah. Ia menggabungkan ketiga-tiga pemboleh ubah serentak:",
+    formulaTitle: "Rumus Perkadaran Gabungan:",
+    symO: "O",
+    symT: "T",
+    symH: "H",
+    nameO: "Objek / Orang",
+    nameT: "Masa",
+    nameH: "Hasil",
+    exO: "Pekerja, mesin, haiwan",
+    exT: "Jam, hari, minggu",
+    exH: "Baju, meter dinding, lubang",
+    formulaNote: "Membaca rumus: \"Satu pasukan (O pekerja dalam masa T) menghasilkan H hasil.\" Kedua-dua keadaan dibandingkan menggunakan perkadaran. Yang tidak diketahui (biasanya satu pemboleh ubah) dicari dengan pendaraban silang.",
+    contohTitle: "Contoh dan Penyelesaian",
+    badgeMudah: "MUDAH",
+    badgeSedang: "SEDERHANA",
+    badgeSulit: "SUKAR",
+    pembahasan: "PENYELESAIAN:",
+    identifikasi: "Kenal pasti:",
+    langkah: "Langkah",
+    analisis: "Nota:",
+    c1Title: "Contoh 1 – Mencari Hasil",
+    c1Q: "4 orang tukang jahit boleh menghasilkan 48 helai baju dalam 6 hari. Jika bilangan tukang jahit bertambah kepada 6 orang dan masa bekerja dilanjutkan kepada 9 hari, berapa helai baju boleh dihasilkan?",
+    c1Id: "O₁ = 4, T₁ = 6, H₁ = 48, O₂ = 6, T₂ = 9, H₂ = x",
+    c1Result: "Hasil = 108 helai baju",
+    c2Title: "Contoh 2 – Mencari Bilangan Pekerja",
+    c2Q: "8 orang pekerja boleh membina dinding sepanjang 120 meter dalam 10 hari. Jika seorang kontraktor mahu membina dinding sepanjang 300 meter dalam 15 hari, berapa orang pekerja diperlukan?",
+    c2Id: "O₁ = 8, T₁ = 10, H₁ = 120, O₂ = x, T₂ = 15, H₂ = 300",
+    c2Round: "Oleh sebab ini keperluan minimum, kita sentiasa membundarkan KE ATAS (siling), bukan kepada integer terdekat. Membundarkan ke bawah kepada 13 pekerja tidak mencukupi untuk siap tepat pada masanya. Inilah fungsi siling: ⌈13.3⌉ = 14.",
+    c2Result: "14 orang pekerja diperlukan ⌈13.3⌉ = 14.",
+    c3Title: "Contoh 3 – Mencari Masa yang Diperlukan",
+    c3Q: "Sebuah kilang dengan 12 mesin boleh menghasilkan 360 unit dalam 5 hari. Jika 3 mesin rosak dan tidak dapat beroperasi, berapa hari diperlukan untuk tetap menghasilkan 480 unit?",
+    c3Note: "Mesin yang beroperasi berkurang kepada 12 − 3 = 9 mesin.",
+    c3Id: "O₁ = 12, T₁ = 5, H₁ = 360, O₂ = 9, T₂ = x, H₂ = 480",
+    c3Analysis: "Mesin lebih sedikit (12 → 9) dan sasaran lebih tinggi (360 → 480 unit). Kedua-dua faktor menambah masa yang diperlukan. Hasilnya munasabah: daripada 5 hari kepada ~9 hari.",
+    c3AnalysisLabel: "Semakan logik:",
+    c3Result: "Kira-kira 9 hari diperlukan untuk menghasilkan 480 unit.",
+  },
+  "zh-CN": {
+    title: "复合比例（拓展）",
+    subtitle: "七年级 · 比和比例 · 数学",
+    back: "← 返回比",
+    introTitle: "什么是复合比例？",
+    introBody: "当三个或更多变量同时相互关联时，就出现复合比例——在一道题中同时涉及正比例和反比例。最常见于工人–时间–产量问题。",
+    rel1Title: "工人与产量（正比例）：",
+    rel1Body: "工人越多 → 产量越多。",
+    rel2Title: "工人与时间（反比例）：",
+    rel2Body: "工人越多 → 所需时间越少。",
+    rel3Title: "时间与产量（正比例）：",
+    rel3Body: "时间越长 → 产量越多。",
+    introNote: "记住：复合比例不能只用一种比例来解。我们需要复合公式！",
+    konsepTitle: "总结：复合公式",
+    konsepBody: "解复合比例问题最有效的方法是使用下面的工作公式。它同时把三个变量结合起来：",
+    formulaTitle: "复合比例公式：",
+    symO: "O",
+    symT: "T",
+    symH: "H",
+    nameO: "对象 / 人员",
+    nameT: "时间",
+    nameH: "产量",
+    exO: "工人、机器、动物",
+    exT: "小时、天、周",
+    exH: "衬衫、墙的米数、孔数",
+    formulaNote: "公式的读法：“一个团队（O 个工人用时 T）完成 H 的产量。”两种情况用比例来比较。未知量（通常是一个变量）通过交叉相乘求出。",
+    contohTitle: "例题与解答",
+    badgeMudah: "简单",
+    badgeSedang: "中等",
+    badgeSulit: "困难",
+    pembahasan: "解答：",
+    identifikasi: "找出：",
+    langkah: "步骤",
+    analisis: "注意：",
+    c1Title: "例 1 – 求产量",
+    c1Q: "4 名裁缝 6 天可以做 48 件衬衫。如果裁缝增加到 6 人，工作时间延长到 9 天，可以做多少件衬衫？",
+    c1Id: "O₁ = 4, T₁ = 6, H₁ = 48, O₂ = 6, T₂ = 9, H₂ = x",
+    c1Result: "产量 = 108 件衬衫",
+    c2Title: "例 2 – 求工人人数",
+    c2Q: "8 名工人 10 天可以建成 120 米长的墙。如果承包商想在 15 天内建成 300 米长的墙，需要多少名工人？",
+    c2Id: "O₁ = 8, T₁ = 10, H₁ = 120, O₂ = x, T₂ = 15, H₂ = 300",
+    c2Round: "因为这是最低需求，所以我们总是向上取整（取上整），而不是四舍五入。向下取整成 13 名工人不足以按时完成。这就是上取整函数：⌈13.3⌉ = 14。",
+    c2Result: "需要 14 名工人 ⌈13.3⌉ = 14。",
+    c3Title: "例 3 – 求所需时间",
+    c3Q: "一家有 12 台机器的工厂 5 天可以生产 360 件产品。如果 3 台机器坏了无法运转，要生产 480 件产品还需要多少天？",
+    c3Note: "运转的机器减少为 12 − 3 = 9 台。",
+    c3Id: "O₁ = 12, T₁ = 5, H₁ = 360, O₂ = 9, T₂ = x, H₂ = 480",
+    c3Analysis: "机器更少（12 → 9），目标更高（360 → 480 件）。这两个因素都使所需时间增加。结果合理：从 5 天增加到约 9 天。",
+    c3AnalysisLabel: "逻辑检验：",
+    c3Result: "生产 480 件产品大约需要 9 天。",
+  },
+  "ru": {
+    title: "СОСТАВНАЯ ПРОПОРЦИЯ (УГЛУБЛЕНИЕ)",
+    subtitle: "7 класс · Отношения · Математика",
+    back: "← Назад к отношениям",
+    introTitle: "Что такое составная пропорция?",
+    introBody: "Составная пропорция возникает, когда три или более переменных связаны одновременно — в одной задаче сочетаются прямая и обратная пропорциональность. Чаще всего встречается в задачах «рабочие–время–объём работы».",
+    rel1Title: "Рабочие и объём работы (прямая):",
+    rel1Body: "Больше рабочих → больше выпуск.",
+    rel2Title: "Рабочие и время (обратная):",
+    rel2Body: "Больше рабочих → меньше нужно времени.",
+    rel3Title: "Время и объём работы (прямая):",
+    rel3Body: "Больше времени → больше выпуск.",
+    introNote: "Помните: составную пропорцию нельзя решить только одним видом пропорциональности. Нужна составная формула!",
+    konsepTitle: "Кратко: составная формула",
+    konsepBody: "Самый эффективный способ решать задачи на составную пропорцию — формула работы ниже. Она связывает сразу все три переменные:",
+    formulaTitle: "Формула составной пропорции:",
+    symO: "O",
+    symT: "T",
+    symH: "H",
+    nameO: "Объект / люди",
+    nameT: "Время",
+    nameH: "Результат",
+    exO: "Рабочие, машины, животные",
+    exT: "Часы, дни, недели",
+    exH: "Рубашки, метры стены, отверстия",
+    formulaNote: "Как читать формулу: «Одна бригада (O рабочих за время T) даёт H продукции». Оба условия сравниваются через пропорцию. Неизвестное (обычно одна переменная) находят перекрёстным умножением.",
+    contohTitle: "Примеры и решения",
+    badgeMudah: "ЛЕГКО",
+    badgeSedang: "СРЕДНЕ",
+    badgeSulit: "СЛОЖНО",
+    pembahasan: "РЕШЕНИЕ:",
+    identifikasi: "Определите:",
+    langkah: "Шаг",
+    analisis: "Заметьте:",
+    c1Title: "Пример 1 – нахождение объёма работы",
+    c1Q: "4 портных шьют 48 рубашек за 6 дней. Если число портных увеличится до 6, а время работы — до 9 дней, сколько рубашек они сошьют?",
+    c1Id: "O₁ = 4, T₁ = 6, H₁ = 48, O₂ = 6, T₂ = 9, H₂ = x",
+    c1Result: "Результат = 108 рубашек",
+    c2Title: "Пример 2 – нахождение числа рабочих",
+    c2Q: "8 рабочих строят стену длиной 120 метров за 10 дней. Если подрядчик хочет построить стену длиной 300 метров за 15 дней, сколько рабочих нужно?",
+    c2Id: "O₁ = 8, T₁ = 10, H₁ = 120, O₂ = x, T₂ = 15, H₂ = 300",
+    c2Round: "Так как это минимальная потребность, мы всегда округляем ВВЕРХ (потолок), а не до ближайшего целого. Округление вниз до 13 рабочих не позволит закончить вовремя. Это функция потолка: ⌈13,3⌉ = 14.",
+    c2Result: "Нужно 14 рабочих ⌈13,3⌉ = 14.",
+    c3Title: "Пример 3 – нахождение нужного времени",
+    c3Q: "Завод с 12 станками выпускает 360 изделий за 5 дней. Если 3 станка сломались и не работают, сколько дней понадобится, чтобы всё равно выпустить 480 изделий?",
+    c3Note: "Работающих станков становится 12 − 3 = 9.",
+    c3Id: "O₁ = 12, T₁ = 5, H₁ = 360, O₂ = 9, T₂ = x, H₂ = 480",
+    c3Analysis: "Станков меньше (12 → 9), а цель больше (360 → 480 изделий). Оба фактора увеличивают нужное время. Результат логичен: с 5 дней до ~9 дней.",
+    c3AnalysisLabel: "Проверка на здравый смысл:",
+    c3Result: "Примерно 9 дней нужно, чтобы выпустить 480 изделий.",
+  },
 };
 
 const PerbandinganCampuranPage = () => {
@@ -211,7 +365,7 @@ const PerbandinganCampuranPage = () => {
                 </p>
                 <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-white mb-1">
-                    {language === "id" ? "Logika di Balik Perbandingan Campuran:" : language === "ja" ? "複合比の考え方：" : "The Logic Behind Combined Proportion:"}
+                    {pickLang({ id: "Logika di Balik Perbandingan Campuran:", en: "The Logic Behind Combined Proportion:", ja: "複合比の考え方：", "ms-MY": "Logik di Sebalik Perkadaran Gabungan:", "zh-CN": "复合比例背后的逻辑：", ru: "Логика составной пропорции:" }, language)}
                   </p>
                   <div className="space-y-2 font-body text-sm text-white/70">
                     <div className="flex items-start gap-2">
@@ -230,7 +384,7 @@ const PerbandinganCampuranPage = () => {
                 </div>
                 <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
                   <p className="font-body text-sm text-yellow-200">
-                    <strong>{language === "id" ? "Ingat:" : language === "ja" ? "注意：" : "Remember:"}</strong> {t.introNote.replace(/^Ingat: |^Remember: |^注意：/, "")}
+                    <strong>{pickLang({ id: "Ingat:", en: "Remember:", ja: "注意：", "ms-MY": "Ingat:", "zh-CN": "记住：", ru: "Помните:" }, language)}</strong> {t.introNote.replace(/^Ingat: |^Remember: |^注意：/, "")}
                   </p>
                 </div>
               </div>
@@ -263,13 +417,13 @@ const PerbandinganCampuranPage = () => {
                     <thead>
                       <tr className="bg-purple-500/20">
                         <th className="px-3 py-2 text-purple-300 text-left border border-purple-500/30">
-                          {language === "id" ? "Simbol" : language === "ja" ? "記号" : "Symbol"}
+                          {pickLang({ id: "Simbol", en: "Symbol", ja: "記号", "ms-MY": "Simbol", "zh-CN": "符号", ru: "Символ" }, language)}
                         </th>
                         <th className="px-3 py-2 text-purple-300 text-left border border-purple-500/30">
-                          {language === "id" ? "Nama" : language === "ja" ? "名称" : "Name"}
+                          {pickLang({ id: "Nama", en: "Name", ja: "名称", "ms-MY": "Nama", "zh-CN": "名称", ru: "Название" }, language)}
                         </th>
                         <th className="px-3 py-2 text-purple-300 text-left border border-purple-500/30">
-                          {language === "id" ? "Contoh" : language === "ja" ? "例" : "Example"}
+                          {pickLang({ id: "Contoh", en: "Example", ja: "例", "ms-MY": "Contoh", "zh-CN": "例子", ru: "Пример" }, language)}
                         </th>
                       </tr>
                     </thead>
