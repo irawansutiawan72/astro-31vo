@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 
 export type Jenjang = "sd" | "smp" | "sma";
-export type JenjangAktif = "smp" | "sma";
+export type JenjangAktif = Jenjang;
 
 export const JENJANG_STORAGE_KEY = "numatik_jenjang";
 export const JENJANG_CHANGE_EVENT = "numatik:jenjang-change";
 
 const normalizeJenjang = (value: unknown): JenjangAktif =>
-  value === "sma" ? "sma" : "smp";
+  value === "sd" || value === "sma" ? value : "smp";
 
 const readJenjang = (): JenjangAktif => {
   try {

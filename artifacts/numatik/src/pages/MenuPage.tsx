@@ -86,6 +86,12 @@ const MenuPage = () => {
   const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
   const [jenjang, setJenjang] = useJenjang();
+  const isMenuItemDisabled = (item: MenuItemConfig) =>
+    jenjang === "sd" &&
+    (item.group === "learn" || item.group === "practice") &&
+    item.key !== "animatedBook" &&
+    item.key !== "kokurikuler";
+  const soonLabel = t("menu.jenjang.soon");
   const getMenuItemLabel = (item: MenuItemConfig) =>
     item.key === "ujiMandiri" && jenjang === "sma"
       ? t("menu.ujiMandiriSma")
@@ -255,31 +261,24 @@ const MenuPage = () => {
       <h2 id="jenjang-picker-title" className="jenjang-picker-title">{t("menu.jenjang.title")}</h2>
       <div className="jenjang-picker-grid">
         {(["sd", "smp", "sma"] as const).map((level) => {
-          const disabled = level === "sd";
           const selected = jenjang === level;
           return (
             <button
               key={level}
               type="button"
-              className={`jenjang-choice lv-${level}${selected ? " is-selected" : ""}${disabled ? " is-disabled" : ""}`}
-              disabled={disabled}
-              aria-disabled={disabled}
+              className={`jenjang-choice lv-${level}${selected ? " is-selected" : ""}`}
               aria-pressed={selected}
               onClick={() => {
-                if (!disabled) setJenjang(level);
+                setJenjang(level);
               }}
             >
-              {!disabled && (
-                <span className={`jenjang-choice-radio${selected ? " is-selected" : ""}`} aria-hidden="true">
-                  {selected && <span className="jenjang-choice-check">✓</span>}
-                </span>
-              )}
+              <span className={`jenjang-choice-radio${selected ? " is-selected" : ""}`} aria-hidden="true">
+                {selected && <span className="jenjang-choice-check">✓</span>}
+              </span>
               <span className="jenjang-choice-icon"><JenjangIcon level={level} /></span>
               <span className="jenjang-choice-name">{level.toUpperCase()}</span>
               <span className="jenjang-choice-tagline">{t(`menu.jenjang.tagline.${level}`)}</span>
-              <span className="jenjang-choice-grades">
-                {disabled ? t("menu.jenjang.soon") : t(`menu.jenjang.grades.${level}`)}
-              </span>
+              <span className="jenjang-choice-grades">{t(`menu.jenjang.grades.${level}`)}</span>
             </button>
           );
         })}
@@ -308,16 +307,21 @@ const MenuPage = () => {
       <span className="menu-recent-label">{t("menu.lastOpened")}</span>
       {recentItems.map((item) => {
         const label = normalizeBrandName(getMenuItemLabel(item));
-        return isNativeApp ? (
+        const disabled = isMenuItemDisabled(item);
+        const accessibleLabel = disabled ? `${label}. ${soonLabel}.` : label;
+        const formattedLabel = formatMenuLabel(getMenuItemLabel(item));
+        const visibleLabel = disabled ? `${soonLabel} · ${formattedLabel}` : formattedLabel;
+        return isNativeApp || disabled ? (
           <button
             key={item.path}
             type="button"
+            disabled={disabled}
             onClick={() => handleOpenItem(item)}
-            className="menu-recent-chip menu-focusable"
-            aria-label={label}
-            title={label}
+            className={`menu-recent-chip menu-focusable${disabled ? " is-disabled" : ""}`}
+            aria-label={accessibleLabel}
+            title={accessibleLabel}
           >
-            {formatMenuLabel(getMenuItemLabel(item))}
+            {visibleLabel}
           </button>
         ) : (
           <Link
@@ -339,7 +343,9 @@ const MenuPage = () => {
     const Icon = item.icon;
     const feedbackCardClass = item.key === "kritikSaran" && !desktop ? " menu-feedback-card" : "";
     const label = normalizeBrandName(getMenuItemLabel(item));
-    const className = `menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}`;
+    const disabled = isMenuItemDisabled(item);
+    const accessibleLabel = disabled ? `${label}. ${soonLabel}.` : label;
+    const className = `menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}${disabled ? " is-disabled" : ""}`;
     const content = (
       <>
         <span className="menu-card-icon-box">
@@ -350,11 +356,12 @@ const MenuPage = () => {
           <span className="menu-card-description menu-expanded-description" title={desktop ? normalizeBrandName(getMenuItemDescription(item)) : undefined}>
             {normalizeBrandName(getMenuItemDescription(item))}
           </span>
+          {disabled && <span className="menu-disabled-label">{soonLabel}</span>}
         </span>
       </>
     );
-    return isNativeApp ? (
-      <button key={item.path} type="button" onClick={() => handleOpenItem(item)} aria-label={label} className={className}>
+    return isNativeApp || disabled ? (
+      <button key={item.path} type="button" disabled={disabled} onClick={() => handleOpenItem(item)} aria-label={accessibleLabel} className={className}>
         {content}
       </button>
     ) : (
@@ -378,6 +385,8 @@ const MenuPage = () => {
               {sectionItems.map((item) => {
                 const Icon = item.icon;
                 const label = normalizeBrandName(getMenuItemLabel(item));
+                const disabled = isMenuItemDisabled(item);
+                const accessibleLabel = disabled ? `${label}. ${soonLabel}.` : label;
                 const content = (
                   <>
                     {(section.group === "learn" || section.group === "practice") && (
@@ -404,16 +413,18 @@ const MenuPage = () => {
                       <span className="menu-app-description">
                         {normalizeBrandName(getMenuItemDescription(item))}
                       </span>
+                      {disabled && <span className="menu-disabled-label">{soonLabel}</span>}
                     </span>
                   </>
                 );
-                return isNativeApp ? (
+                return isNativeApp || disabled ? (
                   <button
                     key={item.path}
                     type="button"
+                    disabled={disabled}
                     onClick={() => handleOpenItem(item)}
-                    aria-label={label}
-                    className="menu-card menu-focusable menu-app-card"
+                    aria-label={accessibleLabel}
+                    className={`menu-card menu-focusable menu-app-card${disabled ? " is-disabled" : ""}`}
                   >
                     {content}
                   </button>

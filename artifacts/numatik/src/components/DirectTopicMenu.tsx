@@ -6,6 +6,8 @@ import { BookOpen, Gamepad2, ClipboardList } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
+import { useJenjang } from "@/hooks/useJenjang";
+import { SD_ANIMATED_BOOK_TOPICS } from "@/data/sdAnimatedBookTopics";
 
 type MenuKind = "materi" | "latihan" | "game" | "lkpd";
 
@@ -72,6 +74,8 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const [jenjang] = useJenjang();
+  const isSdAnimatedBook = kind === "materi" && jenjang === "sd";
   const light = theme !== "dark" && theme !== "ocean";
   const base =
     kind === "materi"
@@ -127,7 +131,42 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
           {subtitle}
         </p>
         <div className="flex flex-col gap-3">
-          {topics.map(([grade, topicKey, label, slug]) => {
+          {isSdAnimatedBook ? (
+            <div className="space-y-6">
+              <p className={`${light ? "text-slate-600" : "text-white/60"} text-center text-sm`}>
+                Materi dikelompokkan berdasarkan kelas. Tombol akan diaktifkan setelah konten submaterinya tersedia.
+              </p>
+              {SD_ANIMATED_BOOK_TOPICS.map(({ grade, topics: gradeTopics }) => (
+                <section key={grade} aria-labelledby={`sd-grade-${grade}`}>
+                  <h2
+                    id={`sd-grade-${grade}`}
+                    className={`mb-3 text-lg font-bold ${light ? "text-slate-800" : "text-white"}`}
+                  >
+                    Kelas {grade}
+                  </h2>
+                  <div className="flex flex-col gap-3">
+                    {gradeTopics.map((topic) => (
+                      <button
+                        key={topic}
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        className={`group flex w-full items-center gap-4 rounded-xl px-5 py-4 text-left opacity-60 cursor-not-allowed ${light ? "bg-white/70 border border-slate-200" : "bg-card/50 border border-border"}`}
+                      >
+                        <BookOpen className="w-5 h-5 shrink-0 text-primary" />
+                        <span className={`font-body text-sm ${light ? "text-slate-800" : "text-white"}`}>
+                          {topic}
+                        </span>
+                        <span className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
+                          Segera hadir
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : topics.map(([grade, topicKey, label, slug]) => {
             const path = `${base}/${slug}`;
             const topicLabel =
               kind === "materi" || kind === "latihan"
