@@ -96,10 +96,14 @@ const MenuPage = () => {
     jenjang !== "sma"
       ? item
       : item.key === "lkpd"
-        ? MENU_ITEMS.find((candidate) => candidate.key === "ujiMandiri") ?? item
-        : item.key === "ujiMandiri"
-          ? MENU_ITEMS.find((candidate) => candidate.key === "lkpd") ?? item
-          : item;
+        ? MENU_ITEMS.find((candidate) => candidate.key === "questionBank") ?? item
+        : item.key === "kokurikuler"
+          ? MENU_ITEMS.find((candidate) => candidate.key === "ujiMandiri") ?? item
+          : item.key === "ujiMandiri"
+            ? MENU_ITEMS.find((candidate) => candidate.key === "lkpd") ?? item
+            : item.key === "questionBank"
+              ? MENU_ITEMS.find((candidate) => candidate.key === "kokurikuler") ?? item
+              : item;
 
   useEffect(() => {
     if (location.state?.showLearningWelcome !== true) return;
