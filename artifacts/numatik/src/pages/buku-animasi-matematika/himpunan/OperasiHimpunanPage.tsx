@@ -418,6 +418,405 @@ const translations = {
     s4e3s3: "n(A ∪ B) = 30 + 25 − 10 = 45",
     s4e3ans: "n((A∪B)ᶜ) = 50 − 45 = 5",
   },
+  "ms-MY": {
+    title: "OPERASI SET PADA RAJAH VENN",
+    subtitle: "Kesatuan · Persilangan · Beza · Pelengkap",
+    breadcrumb: "Tingkatan 1 · Set · Matematik",
+    back: "Kembali ke Set",
+    easy: "Mudah", medium: "Sederhana", hard: "Sukar",
+    summary: "📌 Ringkasan",
+    problems: "📝 Soalan Latihan & Penyelesaian",
+    solution: "PENYELESAIAN",
+    step: "Langkah",
+    example: "Contoh",
+
+    sub1: "Bahagian 1: Kesatuan — A ∪ B",
+    sub2: "Bahagian 2: Persilangan — A ∩ B",
+    sub3: "Bahagian 3: Beza Set — A − B",
+    sub4: "Bahagian 4: Pelengkap — Aᶜ",
+
+    s1defPre: "Kesatuan set A dan B, ditulis",
+    s1defPost: "ialah set semua ahli dalam A, dalam B, atau dalam kedua-duanya.",
+    s1formula: "📐 Rumus Kardinal:",
+    s1tip: "💡 Petua: Kata kunci bagi 'kesatuan' = 'atau'. Gabungkan semuanya daripada kedua-dua bekas — tanpa pengulangan!",
+    s1vennTitle: "A ∪ B (kedua-dua bulatan berlorek)",
+    s1table: ["Set", "Ahli", "Catatan"],
+    s1rows: [
+      ["A = {1,2,3,4}", "1,2,3,4", "set pertama"],
+      ["B = {3,4,5,6}", "3,4,5,6", "set kedua"],
+      ["A ∪ B", "1,2,3,4,5,6", "semua ahli, tanpa pengulangan"],
+    ],
+
+    s1e1q: "Diberi A = {nombor perdana ≤ 10} dan B = {nombor ganjil ≤ 10}. Cari A ∪ B!",
+    s1e1s1: "Langkah 1 — Senaraikan ahli:",
+    s1e1aMath: "A = \\{2, 3, 5, 7\\}",
+    s1e1bMath: "B = \\{1, 3, 5, 7, 9\\}",
+    s1e1s2: "Langkah 2 — Kesatuan (semua, tanpa pengulangan):",
+    s1e1ans: "A ∪ B = {1, 2, 3, 5, 7, 9}",
+    s1e1note: "Ahli 3, 5, 7 terdapat dalam kedua-duanya — ditulis sekali sahaja.",
+
+    s1e2q: "Daripada 40 murid, 25 suka sukan (S), 20 suka muzik (M), dan 12 suka kedua-duanya. Berapa orang dalam S ∪ M dan berapa orang tidak suka kedua-duanya?",
+    s1e2s1: "Langkah 1 — Kesatuan:",
+    s1e2s2: "Langkah 2 — Tidak suka kedua-duanya:",
+    s1e2ans1: "n(S ∪ M) = 25 + 20 − 12 = 33 murid",
+    s1e2ans2: "Tidak suka kedua-duanya = 40 − 33 = 7 murid",
+
+    s1e3q: "Diberi n(A) = 15, n(B) = 12, n(A ∩ B) = 5. Cari n(A ∪ B)!",
+    s1e3ans: "n(A ∪ B) = 15 + 12 − 5 = 22",
+
+    s2defPre: "Persilangan set A dan B, ditulis",
+    s2defPost: "ialah set ahli yang berada dalam A dan juga dalam B serentak.",
+    s2formula: "📐 Takrif:",
+    s2tip: "💡 Petua: Kata kunci bagi 'persilangan' = 'dan'. Hanya ahli yang terdapat dalam kedua-dua set layak!",
+    s2vennTitle: "A ∩ B (bahagian tengah berlorek)",
+    s2table: ["Set", "Ahli", "Catatan"],
+    s2rows: [
+      ["A = {1,2,3,4}", "1,2,3,4", "set pertama"],
+      ["B = {3,4,5,6}", "3,4,5,6", "set kedua"],
+      ["A ∩ B", "3,4", "hanya yang ada dalam kedua-duanya"],
+    ],
+
+    s2e1q: "Diberi P = {gandaan 3 dari 1–20} dan Q = {gandaan 4 dari 1–20}. Cari P ∩ Q!",
+    s2e1s1: "Langkah 1 — Senaraikan ahli:",
+    s2e1pMath: "P = \\{3, 6, 9, 12, 15, 18\\}",
+    s2e1qMath: "Q = \\{4, 8, 12, 16, 20\\}",
+    s2e1s2: "Langkah 2 — Persilangan (dalam kedua-duanya):",
+    s2e1ans: "P ∩ Q = {12}",
+    s2e1note: "Hanya 12 ialah gandaan 3 dan 4.",
+
+    s2e2q: "Satu tinjauan terhadap 40 murid: 20 minum teh setiap hari, 18 minum kopi setiap hari, 5 tidak minum kedua-duanya. Berapa orang minum kedua-duanya?",
+    s2e2s1: "Langkah 1 — Sekurang-kurangnya satu:",
+    s2e2s2: "Langkah 2 — Gunakan rumus kesatuan:",
+    s2e2ans1: "n(T ∪ C) = 40 − 5 = 35",
+    s2e2ans2: "n(T ∩ C) = n(T) + n(C) − n(T ∪ C) = 20 + 18 − 35 = 3 murid",
+
+    s2e3q: "Diberi n(A ∪ B) = 30, n(A) = 20, n(B) = 18. Cari n(A ∩ B)!",
+    s2e3ans: "n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 20 + 18 − 30 = 8",
+
+    s3defPre: "Beza set A tolak B, ditulis",
+    s3defPost: "ialah set ahli dalam A yang TIDAK terdapat dalam B.",
+    s3formula: "📐 Takrif:",
+    s3tip: "💡 Petua: A − B ≠ B − A! Beza set tidak kalis tukar tertib. Set pertama ialah 'asas'; set kedua ialah yang 'ditolak'.",
+    s3vennABTitle: "A − B (hanya kiri berlorek)",
+    s3vennBATitle: "B − A (hanya kanan berlorek)",
+    s3table: ["Ungkapan", "Ahli", "Penjelasan"],
+    s3rows: [
+      ["A = {1,2,3,4,5}", "1,2,3,4,5", "set pertama"],
+      ["B = {3,4,5,6,7}", "3,4,5,6,7", "set kedua"],
+      ["A − B", "1,2", "dalam A, tiada dalam B"],
+      ["B − A", "6,7", "dalam B, tiada dalam A"],
+    ],
+
+    s3e1q: "Diberi A = {vokal} dan B = {a,b,c,d,e}. Cari A − B dan B − A!",
+    s3e1s1: "A = {a,e,i,o,u},  B = {a,b,c,d,e}",
+    s3e1ans1: "A − B = {i,o,u}  (vokal yang tiada dalam B)",
+    s3e1ans2: "B − A = {b,c,d}  (ahli B yang bukan vokal)",
+
+    s3e2q: "S = {1–15}, P = {gandaan 3}, Q = {gandaan 5}. Cari P−Q, Q−P, dan (P−Q) ∪ (Q−P)!",
+    s3e2s1: "Langkah 1 — Senaraikan ahli:",
+    s3e2pMath: "P = \\{3, 6, 9, 12, 15\\}",
+    s3e2qMath: "Q = \\{5, 10, 15\\}",
+    s3e2ans1: "P − Q = {3, 6, 9, 12}",
+    s3e2ans2: "Q − P = {5, 10}",
+    s3e2ans3: "(P−Q) ∪ (Q−P) = {3,5,6,9,10,12}  ← Beza Simetri",
+
+    s3e3q: "Jika n(A) = 20, n(B) = 15, dan n(A ∩ B) = 8, cari n(A−B) dan n(B−A).",
+    s3e3ans1: "n(A − B) = n(A) − n(A ∩ B) = 20 − 8 = 12",
+    s3e3ans2: "n(B − A) = n(B) − n(A ∩ B) = 15 − 8 = 7",
+
+    s4defPre: "Pelengkap set A, ditulis",
+    s4defMid: "atau",
+    s4defPost: "ialah set semua ahli set semesta S yang TIDAK terdapat dalam A.",
+    s4formula: "📐 Rumus:",
+    s4tip: "💡 Petua: n(A) + n(Aᶜ) = n(S). Sesuatu set dan pelengkapnya sentiasa melengkapkan set semesta!",
+    s4vennTitle: "Aᶜ (luar A berlorek)",
+    s4table: ["Tatatanda", "Maksud", "Contoh (S = {1..10})"],
+    s4rows: [
+      ["A = {2,4,6,8,10}", "nombor genap", "n(A) = 5"],
+      ["Aᶜ", "ahli S yang tiada dalam A", "{1,3,5,7,9}, n(Aᶜ) = 5"],
+      ["n(A) + n(Aᶜ)", "= n(S)", "5 + 5 = 10 ✓"],
+    ],
+
+    s4e1q: "S = {1,2,...,10}, A = {nombor perdana}. Cari Aᶜ!",
+    s4e1s1: "A = {2,3,5,7}",
+    s4e1ans: "Aᶜ = {1,4,6,8,9,10}  ← ahli S yang bukan perdana",
+
+    s4e2q: "S = {huruf dalam MATHEMATICS}, B = {vokal}. Cari Bᶜ!",
+    s4e2s1: "S = {M,A,T,H,E,I,C,S} (unik), B = {A,E,I}",
+    s4e2ans: "Bᶜ = {M,T,H,C,S}  ← konsonan dalam S",
+
+    s4e3q: "n(S) = 50, n(A) = 30, n(B) = 25, n(A ∩ B) = 10. Cari n(Aᶜ), n(Bᶜ), dan n((A ∪ B)ᶜ)!",
+    s4e3s1: "n(Aᶜ) = n(S) − n(A) = 50 − 30 = 20",
+    s4e3s2: "n(Bᶜ) = n(S) − n(B) = 50 − 25 = 25",
+    s4e3s3: "n(A ∪ B) = 30 + 25 − 10 = 45",
+    s4e3ans: "n((A ∪ B)ᶜ) = n(S) − n(A ∪ B) = 50 − 45 = 5",
+  },
+  "zh-CN": {
+    title: "维恩图上的集合运算",
+    subtitle: "并集 · 交集 · 差集 · 补集",
+    breadcrumb: "七年级 · 集合 · 数学",
+    back: "返回集合",
+    easy: "简单", medium: "中等", hard: "困难",
+    summary: "📌 要点",
+    problems: "📝 练习题与解答",
+    solution: "解答",
+    step: "步骤",
+    example: "例题",
+
+    sub1: "第1节：并集 — A ∪ B",
+    sub2: "第2节：交集 — A ∩ B",
+    sub3: "第3节：差集 — A − B",
+    sub4: "第4节：补集 — Aᶜ",
+
+    s1defPre: "集合A和B的并集，记作",
+    s1defPost: "是属于A、属于B或同时属于两者的所有元素的集合。",
+    s1formula: "📐 基数公式：",
+    s1tip: "💡 小贴士：“并集”的关键词是“或”。把两个容器里的全部东西合在一起——不重复！",
+    s1vennTitle: "A ∪ B（两个圆都涂色）",
+    s1table: ["集合", "元素", "备注"],
+    s1rows: [
+      ["A = {1,2,3,4}", "1,2,3,4", "第一个集合"],
+      ["B = {3,4,5,6}", "3,4,5,6", "第二个集合"],
+      ["A ∪ B", "1,2,3,4,5,6", "所有元素，不重复"],
+    ],
+
+    s1e1q: "已知 A = {≤ 10的质数}，B = {≤ 10的奇数}。求 A ∪ B！",
+    s1e1s1: "第1步——列出元素：",
+    s1e1aMath: "A = \\{2, 3, 5, 7\\}",
+    s1e1bMath: "B = \\{1, 3, 5, 7, 9\\}",
+    s1e1s2: "第2步——并集（全部，不重复）：",
+    s1e1ans: "A ∪ B = {1, 2, 3, 5, 7, 9}",
+    s1e1note: "元素3、5、7同时出现在两个集合中——只写一次。",
+
+    s1e2q: "40名学生中，25人喜欢运动（S），20人喜欢音乐（M），12人两者都喜欢。S ∪ M 有多少人？有多少人两者都不喜欢？",
+    s1e2s1: "第1步——并集：",
+    s1e2s2: "第2步——两者都不喜欢：",
+    s1e2ans1: "n(S ∪ M) = 25 + 20 − 12 = 33名学生",
+    s1e2ans2: "两者都不喜欢 = 40 − 33 = 7名学生",
+
+    s1e3q: "已知 n(A) = 15，n(B) = 12，n(A ∩ B) = 5。求 n(A ∪ B)！",
+    s1e3ans: "n(A ∪ B) = 15 + 12 − 5 = 22",
+
+    s2defPre: "集合A和B的交集，记作",
+    s2defPost: "是同时属于A和B的元素的集合。",
+    s2formula: "📐 定义：",
+    s2tip: "💡 小贴士：“交集”的关键词是“且”。只有同时在两个集合里的元素才算！",
+    s2vennTitle: "A ∩ B（中间涂色）",
+    s2table: ["集合", "元素", "备注"],
+    s2rows: [
+      ["A = {1,2,3,4}", "1,2,3,4", "第一个集合"],
+      ["B = {3,4,5,6}", "3,4,5,6", "第二个集合"],
+      ["A ∩ B", "3,4", "只取同时属于两者的"],
+    ],
+
+    s2e1q: "已知 P = {1–20中3的倍数}，Q = {1–20中4的倍数}。求 P ∩ Q！",
+    s2e1s1: "第1步——列出元素：",
+    s2e1pMath: "P = \\{3, 6, 9, 12, 15, 18\\}",
+    s2e1qMath: "Q = \\{4, 8, 12, 16, 20\\}",
+    s2e1s2: "第2步——交集（同时属于两者）：",
+    s2e1ans: "P ∩ Q = {12}",
+    s2e1note: "只有12既是3的倍数又是4的倍数。",
+
+    s2e2q: "对40名学生的调查：20人每天喝茶，18人每天喝咖啡，5人两者都不喝。有多少人两者都喝？",
+    s2e2s1: "第1步——至少喝一种：",
+    s2e2s2: "第2步——使用并集公式：",
+    s2e2ans1: "n(T ∪ C) = 40 − 5 = 35",
+    s2e2ans2: "n(T ∩ C) = n(T) + n(C) − n(T ∪ C) = 20 + 18 − 35 = 3名学生",
+
+    s2e3q: "已知 n(A ∪ B) = 30，n(A) = 20，n(B) = 18。求 n(A ∩ B)！",
+    s2e3ans: "n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 20 + 18 − 30 = 8",
+
+    s3defPre: "集合A与B的差集，记作",
+    s3defPost: "是属于A但不属于B的元素的集合。",
+    s3formula: "📐 定义：",
+    s3tip: "💡 小贴士：A − B ≠ B − A！差集不满足交换律。第一个集合是“被减集”，第二个是“减去的集合”。",
+    s3vennABTitle: "A − B（仅左边涂色）",
+    s3vennBATitle: "B − A（仅右边涂色）",
+    s3table: ["表达式", "元素", "说明"],
+    s3rows: [
+      ["A = {1,2,3,4,5}", "1,2,3,4,5", "第一个集合"],
+      ["B = {3,4,5,6,7}", "3,4,5,6,7", "第二个集合"],
+      ["A − B", "1,2", "属于A，不属于B"],
+      ["B − A", "6,7", "属于B，不属于A"],
+    ],
+
+    s3e1q: "已知 A = {元音字母}，B = {a,b,c,d,e}。求 A − B 和 B − A！",
+    s3e1s1: "A = {a,e,i,o,u},  B = {a,b,c,d,e}",
+    s3e1ans1: "A − B = {i,o,u}  （不在B中的元音字母）",
+    s3e1ans2: "B − A = {b,c,d}  （B中不是元音的元素）",
+
+    s3e2q: "S = {1–15}，P = {3的倍数}，Q = {5的倍数}。求 P−Q，Q−P 和 (P−Q) ∪ (Q−P)！",
+    s3e2s1: "第1步——列出元素：",
+    s3e2pMath: "P = \\{3, 6, 9, 12, 15\\}",
+    s3e2qMath: "Q = \\{5, 10, 15\\}",
+    s3e2ans1: "P − Q = {3, 6, 9, 12}",
+    s3e2ans2: "Q − P = {5, 10}",
+    s3e2ans3: "(P−Q) ∪ (Q−P) = {3,5,6,9,10,12}  ← 对称差",
+
+    s3e3q: "若 n(A) = 20，n(B) = 15，n(A ∩ B) = 8，求 n(A−B) 和 n(B−A)。",
+    s3e3ans1: "n(A − B) = n(A) − n(A ∩ B) = 20 − 8 = 12",
+    s3e3ans2: "n(B − A) = n(B) − n(A ∩ B) = 15 − 8 = 7",
+
+    s4defPre: "集合A的补集，记作",
+    s4defMid: "或",
+    s4defPost: "是全集S中所有不属于A的元素的集合。",
+    s4formula: "📐 公式：",
+    s4tip: "💡 小贴士：n(A) + n(Aᶜ) = n(S)。一个集合与它的补集总能补全全集！",
+    s4vennTitle: "Aᶜ（A的外部涂色）",
+    s4table: ["记号", "含义", "示例（S = {1..10}）"],
+    s4rows: [
+      ["A = {2,4,6,8,10}", "偶数", "n(A) = 5"],
+      ["Aᶜ", "S中不属于A的元素", "{1,3,5,7,9}, n(Aᶜ) = 5"],
+      ["n(A) + n(Aᶜ)", "= n(S)", "5 + 5 = 10 ✓"],
+    ],
+
+    s4e1q: "S = {1,2,...,10}，A = {质数}。求 Aᶜ！",
+    s4e1s1: "A = {2,3,5,7}",
+    s4e1ans: "Aᶜ = {1,4,6,8,9,10}  ← S中不是质数的元素",
+
+    s4e2q: "S = {MATHEMATICS中的字母}，B = {元音字母}。求 Bᶜ！",
+    s4e2s1: "S = {M,A,T,H,E,I,C,S}（去重），B = {A,E,I}",
+    s4e2ans: "Bᶜ = {M,T,H,C,S}  ← S中的辅音字母",
+
+    s4e3q: "n(S) = 50，n(A) = 30，n(B) = 25，n(A ∩ B) = 10。求 n(Aᶜ)，n(Bᶜ) 和 n((A ∪ B)ᶜ)！",
+    s4e3s1: "n(Aᶜ) = n(S) − n(A) = 50 − 30 = 20",
+    s4e3s2: "n(Bᶜ) = n(S) − n(B) = 50 − 25 = 25",
+    s4e3s3: "n(A ∪ B) = 30 + 25 − 10 = 45",
+    s4e3ans: "n((A ∪ B)ᶜ) = n(S) − n(A ∪ B) = 50 − 45 = 5",
+  },
+  "ru": {
+    title: "ОПЕРАЦИИ НАД МНОЖЕСТВАМИ НА ДИАГРАММАХ ВЕННА",
+    subtitle: "Объединение · Пересечение · Разность · Дополнение",
+    breadcrumb: "7 класс · Множества · Математика",
+    back: "Назад к множествам",
+    easy: "Легко", medium: "Средне", hard: "Сложно",
+    summary: "📌 Кратко",
+    problems: "📝 Задачи для практики и решения",
+    solution: "РЕШЕНИЕ",
+    step: "Шаг",
+    example: "Пример",
+
+    sub1: "Раздел 1: Объединение — A ∪ B",
+    sub2: "Раздел 2: Пересечение — A ∩ B",
+    sub3: "Раздел 3: Разность — A − B",
+    sub4: "Раздел 4: Дополнение — Aᶜ",
+
+    s1defPre: "Объединение множеств A и B, записывается",
+    s1defPost: "— это множество всех элементов, которые есть в A, в B или в обоих.",
+    s1formula: "📐 Формула мощности:",
+    s1tip: "💡 Совет: ключевое слово для «объединения» — «или». Соберите всё из обеих коробок — без повторов!",
+    s1vennTitle: "A ∪ B (оба круга закрашены)",
+    s1table: ["Множество", "Элементы", "Примечание"],
+    s1rows: [
+      ["A = {1,2,3,4}", "1,2,3,4", "первое множество"],
+      ["B = {3,4,5,6}", "3,4,5,6", "второе множество"],
+      ["A ∪ B", "1,2,3,4,5,6", "все элементы, без повторов"],
+    ],
+
+    s1e1q: "Даны A = {простые числа ≤ 10} и B = {нечётные числа ≤ 10}. Найдите A ∪ B!",
+    s1e1s1: "Шаг 1 — Выписываем элементы:",
+    s1e1aMath: "A = \\{2, 3, 5, 7\\}",
+    s1e1bMath: "B = \\{1, 3, 5, 7, 9\\}",
+    s1e1s2: "Шаг 2 — Объединение (всё, без повторов):",
+    s1e1ans: "A ∪ B = {1, 2, 3, 5, 7, 9}",
+    s1e1note: "Элементы 3, 5, 7 есть в обоих множествах — записываются один раз.",
+
+    s1e2q: "Из 40 учеников 25 любят спорт (S), 20 — музыку (M), 12 — и то и другое. Сколько учеников в S ∪ M и сколько не любят ничего из этого?",
+    s1e2s1: "Шаг 1 — Объединение:",
+    s1e2s2: "Шаг 2 — Не любят ничего из этого:",
+    s1e2ans1: "n(S ∪ M) = 25 + 20 − 12 = 33 ученика",
+    s1e2ans2: "Не любят ничего = 40 − 33 = 7 учеников",
+
+    s1e3q: "Дано n(A) = 15, n(B) = 12, n(A ∩ B) = 5. Найдите n(A ∪ B)!",
+    s1e3ans: "n(A ∪ B) = 15 + 12 − 5 = 22",
+
+    s2defPre: "Пересечение множеств A и B, записывается",
+    s2defPost: "— это множество элементов, которые принадлежат и A, и B одновременно.",
+    s2formula: "📐 Определение:",
+    s2tip: "💡 Совет: ключевое слово для «пересечения» — «и». Подходят только элементы, которые есть в обоих множествах!",
+    s2vennTitle: "A ∩ B (середина закрашена)",
+    s2table: ["Множество", "Элементы", "Примечание"],
+    s2rows: [
+      ["A = {1,2,3,4}", "1,2,3,4", "первое множество"],
+      ["B = {3,4,5,6}", "3,4,5,6", "второе множество"],
+      ["A ∩ B", "3,4", "только те, что в обоих"],
+    ],
+
+    s2e1q: "Даны P = {числа, кратные 3, от 1 до 20} и Q = {числа, кратные 4, от 1 до 20}. Найдите P ∩ Q!",
+    s2e1s1: "Шаг 1 — Выписываем элементы:",
+    s2e1pMath: "P = \\{3, 6, 9, 12, 15, 18\\}",
+    s2e1qMath: "Q = \\{4, 8, 12, 16, 20\\}",
+    s2e1s2: "Шаг 2 — Пересечение (входят в оба):",
+    s2e1ans: "P ∩ Q = {12}",
+    s2e1note: "Только 12 кратно и 3, и 4.",
+
+    s2e2q: "Опрос 40 учеников: 20 пьют чай каждый день, 18 — кофе каждый день, 5 не пьют ни то ни другое. Сколько пьют и то и другое?",
+    s2e2s1: "Шаг 1 — Хотя бы что-то одно:",
+    s2e2s2: "Шаг 2 — Используем формулу объединения:",
+    s2e2ans1: "n(T ∪ C) = 40 − 5 = 35",
+    s2e2ans2: "n(T ∩ C) = n(T) + n(C) − n(T ∪ C) = 20 + 18 − 35 = 3 ученика",
+
+    s2e3q: "Дано n(A ∪ B) = 30, n(A) = 20, n(B) = 18. Найдите n(A ∩ B)!",
+    s2e3ans: "n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 20 + 18 − 30 = 8",
+
+    s3defPre: "Разность множеств A и B, записывается",
+    s3defPost: "— это множество элементов A, которые НЕ принадлежат B.",
+    s3formula: "📐 Определение:",
+    s3tip: "💡 Совет: A − B ≠ B − A! Разность не обладает переместительным свойством. Первое множество — «основа», второе — «вычитаемое».",
+    s3vennABTitle: "A − B (закрашена только левая часть)",
+    s3vennBATitle: "B − A (закрашена только правая часть)",
+    s3table: ["Выражение", "Элементы", "Пояснение"],
+    s3rows: [
+      ["A = {1,2,3,4,5}", "1,2,3,4,5", "первое множество"],
+      ["B = {3,4,5,6,7}", "3,4,5,6,7", "второе множество"],
+      ["A − B", "1,2", "в A, но не в B"],
+      ["B − A", "6,7", "в B, но не в A"],
+    ],
+
+    s3e1q: "Даны A = {гласные} и B = {a,b,c,d,e}. Найдите A − B и B − A!",
+    s3e1s1: "A = {a,e,i,o,u},  B = {a,b,c,d,e}",
+    s3e1ans1: "A − B = {i,o,u}  (гласные, не входящие в B)",
+    s3e1ans2: "B − A = {b,c,d}  (элементы B, не являющиеся гласными)",
+
+    s3e2q: "S = {1–15}, P = {кратные 3}, Q = {кратные 5}. Найдите P−Q, Q−P и (P−Q) ∪ (Q−P)!",
+    s3e2s1: "Шаг 1 — Выписываем элементы:",
+    s3e2pMath: "P = \\{3, 6, 9, 12, 15\\}",
+    s3e2qMath: "Q = \\{5, 10, 15\\}",
+    s3e2ans1: "P − Q = {3, 6, 9, 12}",
+    s3e2ans2: "Q − P = {5, 10}",
+    s3e2ans3: "(P−Q) ∪ (Q−P) = {3,5,6,9,10,12}  ← Симметрическая разность",
+
+    s3e3q: "Если n(A) = 20, n(B) = 15 и n(A ∩ B) = 8, найдите n(A−B) и n(B−A).",
+    s3e3ans1: "n(A − B) = n(A) − n(A ∩ B) = 20 − 8 = 12",
+    s3e3ans2: "n(B − A) = n(B) − n(A ∩ B) = 15 − 8 = 7",
+
+    s4defPre: "Дополнение множества A, записывается",
+    s4defMid: "или",
+    s4defPost: "— это множество всех элементов универсального множества S, которые НЕ принадлежат A.",
+    s4formula: "📐 Формула:",
+    s4tip: "💡 Совет: n(A) + n(Aᶜ) = n(S). Множество и его дополнение всегда дополняют друг друга до универсального!",
+    s4vennTitle: "Aᶜ (закрашено вне A)",
+    s4table: ["Запись", "Смысл", "Пример (S = {1..10})"],
+    s4rows: [
+      ["A = {2,4,6,8,10}", "чётные числа", "n(A) = 5"],
+      ["Aᶜ", "элементы S, не входящие в A", "{1,3,5,7,9}, n(Aᶜ) = 5"],
+      ["n(A) + n(Aᶜ)", "= n(S)", "5 + 5 = 10 ✓"],
+    ],
+
+    s4e1q: "S = {1,2,...,10}, A = {простые числа}. Найдите Aᶜ!",
+    s4e1s1: "A = {2,3,5,7}",
+    s4e1ans: "Aᶜ = {1,4,6,8,9,10}  ← элементы S, не являющиеся простыми",
+
+    s4e2q: "S = {буквы слова MATHEMATICS}, B = {гласные}. Найдите Bᶜ!",
+    s4e2s1: "S = {M,A,T,H,E,I,C,S} (уникальные), B = {A,E,I}",
+    s4e2ans: "Bᶜ = {M,T,H,C,S}  ← согласные в S",
+
+    s4e3q: "n(S) = 50, n(A) = 30, n(B) = 25, n(A ∩ B) = 10. Найдите n(Aᶜ), n(Bᶜ) и n((A ∪ B)ᶜ)!",
+    s4e3s1: "n(Aᶜ) = n(S) − n(A) = 50 − 30 = 20",
+    s4e3s2: "n(Bᶜ) = n(S) − n(B) = 50 − 25 = 25",
+    s4e3s3: "n(A ∪ B) = 30 + 25 − 10 = 45",
+    s4e3ans: "n((A ∪ B)ᶜ) = n(S) − n(A ∪ B) = 50 − 45 = 5",
+  },
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -631,7 +1030,7 @@ const OperasiHimpunanPage = () => {
                   </p>
                   <p className="text-white/60 text-xs font-body">{t.s2formula}</p>
                   <div className="bg-indigo-900/30 rounded-lg p-3 text-center">
-                    <BlockMath math="A \cap B = \{x \mid x \in A \text{ dan } x \in B\}" />
+                    <BlockMath math="A \cap B = \{x \mid x \in A \ \land\  x \in B\}" />
                   </div>
                   <p className="text-white/60 text-xs italic font-body">{t.s2tip}</p>
                   <div className="flex justify-center">
@@ -684,7 +1083,7 @@ const OperasiHimpunanPage = () => {
                   </p>
                   <p className="text-white/60 text-xs font-body">{t.s3formula}</p>
                   <div className="bg-amber-900/30 rounded-lg p-3 text-center">
-                    <BlockMath math="A - B = \{x \mid x \in A \text{ dan } x \notin B\}" />
+                    <BlockMath math="A - B = \{x \mid x \in A \ \land\  x \notin B\}" />
                   </div>
                   <p className="text-white/60 text-xs italic font-body">{t.s3tip}</p>
                   <div className="flex gap-4 justify-center flex-wrap">

@@ -656,6 +656,639 @@ const translations = {
     s5e3cCalc: "合計 − 「2」を含むもの =",
     s5e3cOr: "または：{1,3,4}の部分集合 =",
   },
+  "ms-MY": {
+    title: "SET TERHINGGA, SET KOSONG, SET TAK TERHINGGA, SUBSET, SET SEMESTA & SET KUASA",
+    subtitle: "Panduan Lengkap Jenis-jenis Set",
+    breadcrumb: "Tingkatan 1 · Set · Matematik",
+    back: "Kembali ke Set",
+    easy: "Mudah", medium: "Sederhana", hard: "Sukar",
+    summary: "📌 Ringkasan",
+    problems: "📝 Soalan Latihan & Penyelesaian",
+    solution: "PENYELESAIAN",
+    example: "Contoh",
+    step: "Langkah",
+    known: "Diberi",
+    type: "Jenis",
+    reason: "Sebab",
+    verify: "Semak",
+
+    sub1: "Bahagian 1: Set Terhingga & Set Kosong",
+    sub2: "Bahagian 2: Set Tak Terhingga",
+    sub3: "Bahagian 3: Subset",
+    sub4: "Bahagian 4: Set Semesta",
+    sub5: "Bahagian 5: Set Kuasa",
+
+    s1finDef: "Set Terhingga",
+    s1finDefText: "ialah set yang bilangan ahlinya tertentu dan boleh dikira. Kardinalnya ialah integer bukan negatif:",
+    s1emptyDef: "Set Kosong",
+    s1emptyDefText: "ialah set yang langsung tiada ahli. Ditulis",
+    s1emptyOr: "atau",
+    s1emptyCard: "dengan kardinal",
+    s1emptyWarn: "⚠️ Amaran:",
+    s1emptyWarnText: "ialah set yang mengandungi nombor sifar — ia BUKAN set kosong! Set kosong benar-benar tidak mempunyai sebarang ahli.",
+    s1tip: "💡 Petua: Cara mudah membezakan — jika anda boleh menyenaraikan semua ahli dan berhenti → terhingga. Jika senarai kosong (tiada apa untuk ditulis) → kosong!",
+    s1table: ["Jenis", "Tatatanda", "n(A)", "Contoh"],
+    s1rows: [
+      ["Terhingga", "A = {1,2,3}", "3", "{hari bekerja} = {Isn,...,Jum}"],
+      ["Kosong", "∅ atau {}", "0", "{nombor perdana genap > 2}"],
+    ],
+
+    s1e1q: "Kelaskan setiap set (terhingga atau kosong) dan beri sebabnya!",
+    s1e1aTitle: "a. A = {x | x ialah integer, 5 < x < 6}",
+    s1e1bTitle: "b. B = {x | x ialah nombor asli, x < 100}",
+    s1e1cTitle: "c. C = {x | x² = -9, x ∈ ℝ}",
+    s1e1aType: "Set Kosong", s1e1aReason: "Tiada integer terletak tepat di antara 5 dan 6. Jadi A = ∅.",
+    s1e1bType: "Set Terhingga", s1e1bReason: "Nombor asli kurang daripada 100: 1, 2, 3, ..., 99. Terdapat 99 ahli — terhingga.",
+    s1e1cType: "Set Kosong", s1e1cReason: "Kuasa dua sebarang nombor nyata ialah ≥ 0, maka x² = −9 tiada penyelesaian nyata. C = ∅.",
+
+    s1e2q: "Cari n(A) bagi setiap set:",
+    s1e2aMath: "A = \\{\\text{merah, kuning, hijau}\\}",
+    s1e2bMath: "B = \\{\\text{Isn, Rab, Jum}\\}",
+    s1e2cMath: "C = \\{x \\mid x \\in \\mathbb{N},\\ 10 < x < 20\\}",
+    s1e2dMath: "D = \\{x \\mid x^2 = 4,\\ x \\in \\mathbb{Z}\\}",
+    s1e2a: "a. Merah, kuning, hijau → 3 ahli",
+    s1e2b: "b. Isn, Rab, Jum → 3 ahli",
+    s1e2c: "c. Nombor asli antara 10 dan 20 (tidak termasuk): 11,12,...,19 → 9 ahli",
+    s1e2d: "d. Integer yang kuasa duanya = 4: x = 2 atau x = −2 → 2 ahli",
+    s1e2ans: ["n(A) = 3", "n(B) = 3", "n(C) = 9", "n(D) = 2"],
+
+    s1e3q: "Tentukan sama ada setiap pernyataan BENAR atau PALSU, dan jelaskan!",
+    s1e3opts: [
+      "{0} = ∅",
+      "Set nombor perdana antara 14 dan 16 ialah set kosong",
+      "n(∅) = 0",
+      "Set {∅} ialah set kosong",
+    ],
+    s1e3a: "PALSU. {0} mengandungi sifar sebagai ahli, manakala ∅ tiada ahli. {0} ≠ ∅",
+    s1e3b: "BENAR. Nombor perdana antara 14 dan 16: tiada (15 = 3×5, bukan perdana).",
+    s1e3c: "BENAR. Set kosong tiada ahli, jadi kardinalnya = 0.",
+    s1e3d: "PALSU. {∅} ialah set yang mengandungi satu ahli (set kosong itu sendiri). n({∅}) = 1.",
+
+    s2def: "ialah set yang bilangan ahlinya tidak terhad. Apabila disenaraikan, ia sentiasa menggunakan",
+    s2defEnd: "untuk menunjukkan pola yang berterusan tanpa penghujung.",
+    s2examples: ["Nombor asli: ℕ = {1, 2, 3, 4, ...}", "Integer: ℤ = {..., −2, −1, 0, 1, 2, ...}", "Nombor genap positif: {2, 4, 6, 8, ...}", "Nombor perdana: {2, 3, 5, 7, 11, 13, ...}"],
+    s2tip: "💡 Petua: Bagaimana membezakan set tak terhingga daripada set terhingga? Tanya: 'Adakah ahli yang paling besar?' Jika tidak → tak terhingga!",
+    s2infOrFin: [
+      ["Set nombor asli ganjil", "TAK TERHINGGA", "Tiada nombor ganjil terbesar"],
+      ["Set nombor perdana ≤ 100", "TERHINGGA", "Had atas wujud (100), ahli boleh dikira"],
+      ["Set gandaan negatif bagi 3", "TAK TERHINGGA", "Tiada gandaan negatif 3 yang terkecil"],
+    ],
+
+    s2e1q: "Kelaskan setiap set (terhingga atau tak terhingga):",
+    s2e1opts: [
+      "K = {x | x ialah nombor asli, x boleh dibahagi dengan 4}",
+      "L = {x | x ialah integer, -1000 ≤ x ≤ 1000}",
+      "M = {x | x² < 100, x ∈ ℕ}",
+    ],
+    s2e1a: "K = gandaan positif 4 = {4, 8, 12, ...} → tiada had atas.",
+    s2e1aType: "Tak terhingga",
+    s2e1b: "L = integer dari -1000 hingga 1000 → terbatas, boleh dikira (2001 ahli).",
+    s2e1bType: "Terhingga, n(L) = 2001",
+    s2e1c: "M: Nombor asli dengan x² < 100 → x < 10 → x ∈ {1,2,3,...,9}.",
+    s2e1cType: "Terhingga, n(M) = 9",
+
+    s2e2q: "Set P = {x | x ialah nombor perdana}. Set Q = {x | x ialah nombor perdana, x < 20}. Bandingkan P dan Q!",
+    s2e2pType: "P: Tak terhingga",
+    s2e2pReason: "Terdapat nombor perdana yang tidak terhingga banyaknya (dibuktikan oleh Euclid ~300 SM).",
+    s2e2qType: "Q: Terhingga",
+    s2e2qReason: "Had atas x < 20 wujud.",
+    s2e2qMembers: "Ahli Q: {2,3,5,7,11,13,17,19} → n(Q) = 8.",
+    s2e2note: "Walaupun kedua-duanya mengandungi nombor perdana, P tak terhingga dan Q terhingga kerana Q mempunyai had atas!",
+
+    s2e3q: "Set G = {x | x ialah integer, x boleh dibahagi dengan 3 atau 5}. Adakah G terhingga atau tak terhingga? Senaraikan 5 ahli!",
+    s2e3katex: "G = \\{x \\in \\mathbb{Z} \\mid x \\text{ boleh dibahagi dengan 3 atau 5}\\}",
+    s2e3type: "Tak terhingga",
+    s2e3reason: "Integer yang boleh dibahagi dengan 3 atau 5 tiada had atas mahupun had bawah.",
+    s2e3positive: "Contoh positif:",
+    s2e3negative: "Contoh negatif:",
+    s2e3members5: "Lima ahli contoh bagi G:",
+
+    s3def: "Set A dipanggil",
+    s3defBold: "subset",
+    s3def2: "bagi set B, ditulis",
+    s3def3: "jika dan hanya jika setiap ahli A juga ahli B.",
+    s3defFormal: "📌 Takrif Formal:",
+    s3defFormalText: "jika bagi setiap",
+    s3defFormalText2: "kita ada",
+    s3notSubset: "A BUKAN subset bagi B, ditulis",
+    s3notSubsetText: "jika wujud sekurang-kurangnya satu ahli A yang tiada dalam B.",
+    s3prop: "Sifat Penting:",
+    s3props: [
+      "Setiap set ialah subset bagi dirinya sendiri: A ⊆ A",
+      "Set kosong ialah subset bagi setiap set: ∅ ⊆ A",
+      "Jika A ⊆ B dan B ⊆ A, maka A = B",
+      "Jika A ⊆ B dan B ⊆ C, maka A ⊆ C (transitif)",
+    ],
+    s3tip: "💡 Petua: Konsep utama — A ⊆ B bermaksud 'setiap ahli A mesti ada dalam B'. Untuk membuktikan A ⊆ B, semak SETIAP ahli A. Jika satu pun tiada dalam B → A ⊄ B!",
+    s3proper: "Subset Wajar:",
+    s3properText: "A ⊂ B bermaksud A ⊆ B DAN A ≠ B. Dengan kata lain, A ialah subset bagi B, tetapi B mempunyai ahli yang tiada dalam A.",
+
+    s3e1q: "Tentukan yang mana subset bagi yang mana:",
+    s3e1opts: ["A = {1,2,3} dan B = {1,2,3,4,5}", "C = {a,b,c} dan D = {a,c,e}", "E = {2,4,6} dan F = {1,2,3,4,5,6}"],
+    s3e1aRes: "A ⊆ B (semua ahli A ada dalam B). A ⊂ B (wajar, kerana B ada 4 dan 5 yang tiada dalam A).",
+    s3e1bRes: "C ⊄ D. 'b' ada dalam C tetapi tiada dalam D. D ⊄ C. 'e' ada dalam D tetapi tiada dalam C.",
+    s3e1cRes: "E ⊆ F (2,4,6 semuanya ada dalam F). E ⊂ F (subset wajar).",
+
+    s3e2q: "Senaraikan SEMUA subset bagi A = {p, q, r}!",
+    s3e2hint: "Petunjuk: Set dengan 3 ahli mempunyai 2³ = 8 subset.",
+    s3e2org: "Disusun mengikut bilangan ahli:",
+    s3e2noMem: "0 ahli:", s3e2oneMem: "1 ahli:", s3e2twoMem: "2 ahli:", s3e2threeMem: "3 ahli:",
+    s3e2total: "Jumlah: 8 subset ✓",
+
+    s3e3q: "Diberi S = {1,2,3,4}. Cari:",
+    s3e3opts: ["Berapakah bilangan subset bagi S?", "Berapakah bilangan subset wajar bagi S?", "Berapakah bilangan subset bagi S yang mempunyai tepat 2 ahli?"],
+    s3e3aAns: "n(𝒫(S)) = 2⁴ = 16 subset.",
+    s3e3bAns: "Subset wajar = semua kecuali S itu sendiri = 16 − 1 = 15.",
+    s3e3cAns: "Pilih 2 daripada 4: C(4,2) = 4!/(2!·2!) = 6 subset.",
+    s3e3cList: "{1,2}, {1,3}, {1,4}, {2,3}, {2,4}, {3,4}",
+
+    s4def: "ialah set yang mengandungi semua objek yang dibincangkan dalam sesuatu konteks. Dilambangkan dengan",
+    s4def2: "dan ditunjukkan sebagai segi empat tepat dalam Rajah Venn.",
+    s4note: "⚠️ Penting: Set semesta bergantung pada konteks! Jika kita membincangkan integer, S = ℤ. Jika membincangkan huruf abjad, S = {a,b,c,...,z}.",
+    s4examples: ["Konteks integer: S = ℤ = {..., −2, −1, 0, 1, 2, ...}", "Konteks nombor asli ≤ 10: S = {1,2,...,10}", "Konteks abjad: S = {a,b,c,...,z}"],
+    s4tip: "💡 Petua: Set semesta menentukan 'dunia' bagi masalah yang sedang anda selesaikan. Baca soalan dengan teliti untuk menentukan set semesta yang betul!",
+
+    s4e1q: "Tentukan set semesta yang sesuai bagi setiap situasi:",
+    s4e1opts: [
+      "P = {2,4,6,8,10} ialah set nombor genap positif ≤ 10",
+      "Q = {merah, biru, kuning} dalam perbincangan tentang warna primer",
+      "R = {1,4,9,16,25} ialah set kuasa dua sempurna",
+    ],
+    s4e1aAns: "S = {1,2,...,10} atau S = {nombor asli ≤ 10}. P ialah set nombor genap dalam S.",
+    s4e1bAns: "S = {semua warna}, atau lebih sempit S = {warna primer} = {merah, biru, kuning}.",
+    s4e1cAns: "S = {nombor asli ≤ 25} atau S = {semua kuasa dua sempurna}. Bergantung pada konteks.",
+
+    s4e2q: "Diberi S = {nombor asli 1 hingga 10}, A = {nombor perdana}, B = {nombor genap}. Cari: Aᶜ, Bᶜ, A∩B, dan (A∩B)ᶜ.",
+    s4e2s1: "Langkah 1 — Senaraikan ahli:",
+    s4e2prime: "A (nombor perdana):", s4e2even: "B (nombor genap):",
+    s4e2s2: "Langkah 2 — Pelengkap:",
+    s4e2acText: "Aᶜ = ahli S yang bukan perdana:",
+    s4e2bcText: "Bᶜ = ahli S yang bukan genap:",
+    s4e2s3: "Langkah 3 — Persilangan dan pelengkap:",
+    s4e2abText: "A∩B = perdana DAN genap:",
+    s4e2abcText: "(A∩B)ᶜ = S tolak {2}:",
+
+    s4e3q: "Dalam sebuah kelas 30 murid (Tingkatan 1A), S = semua murid. P = murid kelab piano, Q = murid kelab sulaman. Jika n(P)=12, n(Q)=8, n(P∩Q)=3, cari n(Pᶜ), n(Qᶜ), dan n((P∪Q)ᶜ).",
+    s4e3pc: "Pᶜ = murid bukan kelab piano:",
+    s4e3qc: "Qᶜ = murid bukan kelab sulaman:",
+    s4e3puq: "Pertama: cari n(P∪Q):",
+    s4e3pqc: "(P∪Q)ᶜ = murid yang tidak menyertai kedua-dua kelab:",
+
+    s5def: "Set Kuasa bagi A, ditulis",
+    s5def2: "atau",
+    s5def3: "ialah set yang mengandungi",
+    s5defBold: "semua subset",
+    s5def4: "bagi A, termasuk set kosong dan A itu sendiri.",
+    s5formula: "📐 Rumus Kardinal Set Kuasa:",
+    s5tip: "💡 Petua: Perbezaan antara subset dan set kuasa: Subset ialah satu 'unsur' dalam set kuasa. Set kuasa ialah 'bekas' yang menempatkan semua subset.",
+    s5tableHead: ["n(A)", "n(𝒫(A)) = 2ⁿ", "Nilai"],
+    s5pascalTitle: "Segi Tiga Pascal untuk mengira subset:",
+    s5pascalNote: "Baris n Segi Tiga Pascal = bilangan subset dengan k ahli (k = 0,1,...,n).",
+
+    s5e1q: "Cari set kuasa bagi A = {x, y} dan n(𝒫(A))!",
+    s5e1s1: "Langkah 1 — Senaraikan semua subset A:",
+    s5e1s2: "Langkah 2 — Bentuk set kuasa:",
+    s5e1count: "0 ahli:", s5e1one: "1 ahli:", s5e1two: "2 ahli:",
+
+    s5e2q: "Diberi n(𝒫(M)) = 32. Cari n(M) dan berapa subset M yang mempunyai tepat 2 ahli!",
+    s5e2s1: "Langkah 1 — Cari n(M):",
+    s5e2s2: "Langkah 2 — Subset dengan tepat 2 ahli (daripada 5 ahli):",
+    s5e2pascal: "Gunakan baris 5 Segi Tiga Pascal:",
+    s5e2pascalRow: "1 — 5 — 10 — 10 — 5 — 1",
+    s5e2ans: "Terdapat 10 subset dengan tepat 2 ahli.",
+
+    s5e3q: "Set A = {1,2,3,4}. Cari: (a) n(𝒫(A)), (b) ahli 𝒫(A) yang mengandungi '2', (c) ahli 𝒫(A) yang TIDAK mengandungi '2'.",
+    s5e3a: "(a) n(𝒫(A)):",
+    s5e3b: "(b) Subset yang mengandungi '2':",
+    s5e3bText: "Jika '2' ditetapkan ada, 3 ahli selebihnya ({1,3,4}) masing-masing boleh ada atau tiada.",
+    s5e3bCalc: "Bilangan cara =",
+    s5e3bEx: "Contoh:",
+    s5e3c: "(c) Subset yang TIDAK mengandungi '2':",
+    s5e3cCalc: "Jumlah − yang mengandungi '2' =",
+    s5e3cOr: "Atau: subset bagi {1,3,4} =",
+  },
+  "zh-CN": {
+    title: "有限集、空集、无限集、子集、全集与幂集",
+    subtitle: "集合类型完全指南",
+    breadcrumb: "七年级 · 集合 · 数学",
+    back: "返回集合",
+    easy: "简单", medium: "中等", hard: "困难",
+    summary: "📌 要点",
+    problems: "📝 练习题与解答",
+    solution: "解答",
+    example: "例题",
+    step: "步骤",
+    known: "已知",
+    type: "类型",
+    reason: "理由",
+    verify: "验证",
+
+    sub1: "第1节：有限集与空集",
+    sub2: "第2节：无限集",
+    sub3: "第3节：子集",
+    sub4: "第4节：全集",
+    sub5: "第5节：幂集",
+
+    s1finDef: "有限集",
+    s1finDefText: "是元素个数确定且可数的集合。它的基数是非负整数：",
+    s1emptyDef: "空集",
+    s1emptyDefText: "是完全没有元素的集合。记作",
+    s1emptyOr: "或",
+    s1emptyCard: "基数为",
+    s1emptyWarn: "⚠️ 注意：",
+    s1emptyWarnText: "是包含数字零的集合——它不是空集！空集真正没有任何元素。",
+    s1tip: "💡 小贴士：简单的区分方法——如果能列出所有元素并结束 → 有限集；如果列表是空白（没有可写的内容）→ 空集！",
+    s1table: ["类型", "记号", "n(A)", "例题"],
+    s1rows: [
+      ["有限集", "A = {1,2,3}", "3", "{工作日} = {周一,...,周五}"],
+      ["空集", "∅ 或 {}", "0", "{大于2的偶质数}"],
+    ],
+
+    s1e1q: "判断每个集合是有限集还是空集，并说明理由！",
+    s1e1aTitle: "a. A = {x | x 是整数，5 < x < 6}",
+    s1e1bTitle: "b. B = {x | x 是自然数，x < 100}",
+    s1e1cTitle: "c. C = {x | x² = -9, x ∈ ℝ}",
+    s1e1aType: "空集", s1e1aReason: "5和6之间没有整数。所以 A = ∅。",
+    s1e1bType: "有限集", s1e1bReason: "小于100的自然数：1, 2, 3, ..., 99。共99个元素——有限集。",
+    s1e1cType: "空集", s1e1cReason: "任何实数的平方都 ≥ 0，所以 x² = −9 没有实数解。C = ∅。",
+
+    s1e2q: "求下列各集合的 n(A)：",
+    s1e2aMath: "A = \\{\\text{红, 黄, 绿}\\}",
+    s1e2bMath: "B = \\{\\text{周一, 周三, 周五}\\}",
+    s1e2cMath: "C = \\{x \\mid x \\in \\mathbb{N},\\ 10 < x < 20\\}",
+    s1e2dMath: "D = \\{x \\mid x^2 = 4,\\ x \\in \\mathbb{Z}\\}",
+    s1e2a: "a. 红、黄、绿 → 3个元素",
+    s1e2b: "b. 周一、周三、周五 → 3个元素",
+    s1e2c: "c. 10和20之间（不含）的自然数：11,12,...,19 → 9个元素",
+    s1e2d: "d. 平方等于4的整数：x = 2 或 x = −2 → 2个元素",
+    s1e2ans: ["n(A) = 3", "n(B) = 3", "n(C) = 9", "n(D) = 2"],
+
+    s1e3q: "判断每个说法是对还是错，并说明理由！",
+    s1e3opts: [
+      "{0} = ∅",
+      "14和16之间的质数构成的集合是空集",
+      "n(∅) = 0",
+      "集合 {∅} 是空集",
+    ],
+    s1e3a: "错。{0} 含有元素0，而 ∅ 没有元素。{0} ≠ ∅",
+    s1e3b: "对。14和16之间的质数：没有（15 = 3×5，不是质数）。",
+    s1e3c: "对。空集没有元素，所以基数 = 0。",
+    s1e3d: "错。{∅} 是含有一个元素（空集本身）的集合。n({∅}) = 1。",
+
+    s2def: "是元素个数没有限制的集合。列举时总是用",
+    s2defEnd: "表示规律无止境地延续下去。",
+    s2examples: ["自然数：ℕ = {1, 2, 3, 4, ...}", "整数：ℤ = {..., −2, −1, 0, 1, 2, ...}", "正偶数：{2, 4, 6, 8, ...}", "质数：{2, 3, 5, 7, 11, 13, ...}"],
+    s2tip: "💡 小贴士：如何区分无限集和有限集？问问自己：“有没有最大的元素？”如果没有 → 无限集！",
+    s2infOrFin: [
+      ["奇自然数集合", "无限集", "没有最大的奇数"],
+      ["≤ 100 的质数集合", "有限集", "有上界（100），元素可数"],
+      ["3的负倍数集合", "无限集", "3的负倍数没有最小值"],
+    ],
+
+    s2e1q: "判断每个集合是有限集还是无限集：",
+    s2e1opts: [
+      "K = {x | x 是自然数，x 能被4整除}",
+      "L = {x | x 是整数，-1000 ≤ x ≤ 1000}",
+      "M = {x | x² < 100, x ∈ ℕ}",
+    ],
+    s2e1a: "K = 4的正倍数 = {4, 8, 12, ...} → 没有上界。",
+    s2e1aType: "无限集",
+    s2e1b: "L = -1000到1000的整数 → 有界，可数（2001个元素）。",
+    s2e1bType: "有限集，n(L) = 2001",
+    s2e1c: "M：满足 x² < 100 的自然数 → x < 10 → x ∈ {1,2,3,...,9}。",
+    s2e1cType: "有限集，n(M) = 9",
+
+    s2e2q: "集合 P = {x | x 是质数}。集合 Q = {x | x 是质数，x < 20}。比较P和Q！",
+    s2e2pType: "P：无限集",
+    s2e2pReason: "质数有无穷多个（欧几里得约在公元前300年证明）。",
+    s2e2qType: "Q：有限集",
+    s2e2qReason: "存在上界 x < 20。",
+    s2e2qMembers: "Q的元素：{2,3,5,7,11,13,17,19} → n(Q) = 8。",
+    s2e2note: "虽然两者都是质数的集合，但P是无限集，Q是有限集，因为Q有上界！",
+
+    s2e3q: "集合 G = {x | x 是整数，x 能被3或5整除}。G是有限集还是无限集？列出5个元素！",
+    s2e3katex: "G = \\{x \\in \\mathbb{Z} \\mid x \\text{ 能被3或5整除}\\}",
+    s2e3type: "无限集",
+    s2e3reason: "能被3或5整除的整数既没有上界也没有下界。",
+    s2e3positive: "正数例子：",
+    s2e3negative: "负数例子：",
+    s2e3members5: "G的五个示例元素：",
+
+    s3def: "集合A称为集合B的",
+    s3defBold: "子集",
+    s3def2: "，记作",
+    s3def3: "当且仅当A的每个元素也是B的元素。",
+    s3defFormal: "📌 正式定义：",
+    s3defFormalText: "当且仅当对每个",
+    s3defFormalText2: "都有",
+    s3notSubset: "A不是B的子集，记作",
+    s3notSubsetText: "当且仅当A中至少存在一个不属于B的元素。",
+    s3prop: "重要性质：",
+    s3props: [
+      "每个集合都是它自身的子集：A ⊆ A",
+      "空集是任何集合的子集：∅ ⊆ A",
+      "若 A ⊆ B 且 B ⊆ A，则 A = B",
+      "若 A ⊆ B 且 B ⊆ C，则 A ⊆ C（传递性）",
+    ],
+    s3tip: "💡 小贴士：关键概念——A ⊆ B 表示“A的每个元素都在B中”。要证明 A ⊆ B，要检查A的每一个元素。只要有一个不在B中 → A ⊄ B！",
+    s3proper: "真子集：",
+    s3properText: "A ⊂ B 表示 A ⊆ B 且 A ≠ B。也就是说，A是B的子集，但B中有A没有的元素。",
+
+    s3e1q: "判断谁是谁的子集：",
+    s3e1opts: ["A = {1,2,3} 和 B = {1,2,3,4,5}", "C = {a,b,c} 和 D = {a,c,e}", "E = {2,4,6} 和 F = {1,2,3,4,5,6}"],
+    s3e1aRes: "A ⊆ B（A的所有元素都在B中）。A ⊂ B（真子集，因为B有A没有的4和5）。",
+    s3e1bRes: "C ⊄ D。'b' 在C中但不在D中。D ⊄ C。'e' 在D中但不在C中。",
+    s3e1cRes: "E ⊆ F（2,4,6都在F中）。E ⊂ F（真子集）。",
+
+    s3e2q: "列出 A = {p, q, r} 的所有子集！",
+    s3e2hint: "提示：含3个元素的集合有 2³ = 8 个子集。",
+    s3e2org: "按元素个数分类：",
+    s3e2noMem: "0个元素：", s3e2oneMem: "1个元素：", s3e2twoMem: "2个元素：", s3e2threeMem: "3个元素：",
+    s3e2total: "共计：8个子集 ✓",
+
+    s3e3q: "已知 S = {1,2,3,4}。求：",
+    s3e3opts: ["S有多少个子集？", "S有多少个真子集？", "S有多少个恰好含2个元素的子集？"],
+    s3e3aAns: "n(𝒫(S)) = 2⁴ = 16 个子集。",
+    s3e3bAns: "真子集 = 除S本身以外的所有子集 = 16 − 1 = 15。",
+    s3e3cAns: "从4个中选2个：C(4,2) = 4!/(2!·2!) = 6 个子集。",
+    s3e3cList: "{1,2}, {1,3}, {1,4}, {2,3}, {2,4}, {3,4}",
+
+    s4def: "是包含某一情境中所讨论的所有对象的集合。记作",
+    s4def2: "在维恩图中用矩形表示。",
+    s4note: "⚠️ 重要：全集取决于情境！如果讨论整数，S = ℤ。如果讨论字母表中的字母，S = {a,b,c,...,z}。",
+    s4examples: ["整数情境：S = ℤ = {..., −2, −1, 0, 1, 2, ...}", "≤ 10 的自然数情境：S = {1,2,...,10}", "字母表情境：S = {a,b,c,...,z}"],
+    s4tip: "💡 小贴士：全集规定了你所解决问题的“世界”。一定要仔细读题，确定正确的全集！",
+
+    s4e1q: "为每种情况确定一个合适的全集：",
+    s4e1opts: [
+      "P = {2,4,6,8,10} 是 ≤ 10 的正偶数集合",
+      "Q = {红, 蓝, 黄}，讨论的是三原色",
+      "R = {1,4,9,16,25} 是完全平方数的集合",
+    ],
+    s4e1aAns: "S = {1,2,...,10} 或 S = {≤ 10的自然数}。P是S中偶数的集合。",
+    s4e1bAns: "S = {所有颜色}，或更窄些 S = {三原色} = {红, 蓝, 黄}。",
+    s4e1cAns: "S = {≤ 25的自然数} 或 S = {所有完全平方数}。取决于情境。",
+
+    s4e2q: "已知 S = {1到10的自然数}，A = {质数}，B = {偶数}。求：Aᶜ、Bᶜ、A∩B 和 (A∩B)ᶜ。",
+    s4e2s1: "第1步——列出元素：",
+    s4e2prime: "A（质数）：", s4e2even: "B（偶数）：",
+    s4e2s2: "第2步——补集：",
+    s4e2acText: "Aᶜ = S中不是质数的元素：",
+    s4e2bcText: "Bᶜ = S中不是偶数的元素：",
+    s4e2s3: "第3步——交集与补集：",
+    s4e2abText: "A∩B = 既是质数又是偶数：",
+    s4e2abcText: "(A∩B)ᶜ = S去掉{2}：",
+
+    s4e3q: "某班有30名学生（七年级A班），S = 全体学生。P = 钢琴社学生，Q = 刺绣社学生。若 n(P)=12，n(Q)=8，n(P∩Q)=3，求 n(Pᶜ)，n(Qᶜ) 和 n((P∪Q)ᶜ)。",
+    s4e3pc: "Pᶜ = 不在钢琴社的学生：",
+    s4e3qc: "Qᶜ = 不在刺绣社的学生：",
+    s4e3puq: "首先：求 n(P∪Q)：",
+    s4e3pqc: "(P∪Q)ᶜ = 两个社团都没参加的学生：",
+
+    s5def: "集合A的幂集，记作",
+    s5def2: "或",
+    s5def3: "是包含",
+    s5defBold: "所有子集",
+    s5def4: "的集合，包括空集和A本身。",
+    s5formula: "📐 幂集基数公式：",
+    s5tip: "💡 小贴士：子集与幂集的区别：子集是幂集中的一个“元素”，幂集是装着所有子集的“容器”。",
+    s5tableHead: ["n(A)", "n(𝒫(A)) = 2ⁿ", "值"],
+    s5pascalTitle: "用杨辉（帕斯卡）三角形数子集个数：",
+    s5pascalNote: "杨辉三角形第n行 = 含k个元素的子集个数（k = 0,1,...,n）。",
+
+    s5e1q: "求 A = {x, y} 的幂集及 n(𝒫(A))！",
+    s5e1s1: "第1步——列出A的所有子集：",
+    s5e1s2: "第2步——组成幂集：",
+    s5e1count: "0个元素：", s5e1one: "1个元素：", s5e1two: "2个元素：",
+
+    s5e2q: "已知 n(𝒫(M)) = 32。求 n(M)，以及M中恰好含2个元素的子集有多少个！",
+    s5e2s1: "第1步——求 n(M)：",
+    s5e2s2: "第2步——恰含2个元素的子集（共5个元素）：",
+    s5e2pascal: "使用杨辉三角形第5行：",
+    s5e2pascalRow: "1 — 5 — 10 — 10 — 5 — 1",
+    s5e2ans: "恰好含2个元素的子集有10个。",
+
+    s5e3q: "集合 A = {1,2,3,4}。求：(a) n(𝒫(A))，(b) 𝒫(A)中含“2”的元素个数，(c) 𝒫(A)中不含“2”的元素个数。",
+    s5e3a: "(a) n(𝒫(A)):",
+    s5e3b: "(b) 含“2”的子集：",
+    s5e3bText: "如果固定包含“2”，其余3个元素（{1,3,4}）每个都可以选或不选。",
+    s5e3bCalc: "方法数 =",
+    s5e3bEx: "例如：",
+    s5e3c: "(c) 不含“2”的子集：",
+    s5e3cCalc: "总数 − 含“2”的 =",
+    s5e3cOr: "或：{1,3,4}的子集数 =",
+  },
+  "ru": {
+    title: "КОНЕЧНЫЕ, ПУСТЫЕ, БЕСКОНЕЧНЫЕ МНОЖЕСТВА, ПОДМНОЖЕСТВА, УНИВЕРСАЛЬНОЕ МНОЖЕСТВО И БУЛЕАН",
+    subtitle: "Полное руководство по видам множеств",
+    breadcrumb: "7 класс · Множества · Математика",
+    back: "Назад к множествам",
+    easy: "Легко", medium: "Средне", hard: "Сложно",
+    summary: "📌 Кратко",
+    problems: "📝 Задачи для практики и решения",
+    solution: "РЕШЕНИЕ",
+    example: "Пример",
+    step: "Шаг",
+    known: "Дано",
+    type: "Вид",
+    reason: "Причина",
+    verify: "Проверка",
+
+    sub1: "Раздел 1: Конечные и пустые множества",
+    sub2: "Раздел 2: Бесконечные множества",
+    sub3: "Раздел 3: Подмножества",
+    sub4: "Раздел 4: Универсальное множество",
+    sub5: "Раздел 5: Булеан (множество всех подмножеств)",
+
+    s1finDef: "Конечное множество",
+    s1finDefText: "— это множество с определённым, поддающимся подсчёту числом элементов. Его мощность — неотрицательное целое число:",
+    s1emptyDef: "Пустое множество",
+    s1emptyDefText: "— это множество, в котором совсем нет элементов. Записывается",
+    s1emptyOr: "или",
+    s1emptyCard: "с мощностью",
+    s1emptyWarn: "⚠️ Внимание:",
+    s1emptyWarnText: "— это множество, содержащее число нуль, оно НЕ является пустым! У пустого множества нет вообще никаких элементов.",
+    s1tip: "💡 Совет: простой способ различить: если можно выписать все элементы и остановиться → конечное. Если список пуст (писать нечего) → пустое!",
+    s1table: ["Вид", "Запись", "n(A)", "Пример"],
+    s1rows: [
+      ["Конечное", "A = {1,2,3}", "3", "{рабочие дни} = {Пн,...,Пт}"],
+      ["Пустое", "∅ или {}", "0", "{чётные простые числа > 2}"],
+    ],
+
+    s1e1q: "Определите вид каждого множества (конечное или пустое) и объясните почему!",
+    s1e1aTitle: "а. A = {x | x — целое число, 5 < x < 6}",
+    s1e1bTitle: "б. B = {x | x — натуральное число, x < 100}",
+    s1e1cTitle: "c. C = {x | x² = -9, x ∈ ℝ}",
+    s1e1aType: "Пустое множество", s1e1aReason: "Между 5 и 6 нет целых чисел. Значит, A = ∅.",
+    s1e1bType: "Конечное множество", s1e1bReason: "Натуральные числа меньше 100: 1, 2, 3, ..., 99. Всего 99 элементов — конечное.",
+    s1e1cType: "Пустое множество", s1e1cReason: "Квадрат любого вещественного числа ≥ 0, поэтому x² = −9 не имеет вещественных решений. C = ∅.",
+
+    s1e2q: "Найдите n(A) для каждого множества:",
+    s1e2aMath: "A = \\{\\text{красный, жёлтый, зелёный}\\}",
+    s1e2bMath: "B = \\{\\text{Пн, Ср, Пт}\\}",
+    s1e2cMath: "C = \\{x \\mid x \\in \\mathbb{N},\\ 10 < x < 20\\}",
+    s1e2dMath: "D = \\{x \\mid x^2 = 4,\\ x \\in \\mathbb{Z}\\}",
+    s1e2a: "а. Красный, жёлтый, зелёный → 3 элемента",
+    s1e2b: "б. Пн, Ср, Пт → 3 элемента",
+    s1e2c: "в. Натуральные числа между 10 и 20 (не включая): 11,12,...,19 → 9 элементов",
+    s1e2d: "г. Целые числа с квадратом 4: x = 2 или x = −2 → 2 элемента",
+    s1e2ans: ["n(A) = 3", "n(B) = 3", "n(C) = 9", "n(D) = 2"],
+
+    s1e3q: "Определите, верно или неверно каждое утверждение, и объясните!",
+    s1e3opts: [
+      "{0} = ∅",
+      "Множество простых чисел между 14 и 16 — пустое множество",
+      "n(∅) = 0",
+      "Множество {∅} — пустое множество",
+    ],
+    s1e3a: "НЕВЕРНО. {0} содержит нуль как элемент, а у ∅ элементов нет. {0} ≠ ∅",
+    s1e3b: "ВЕРНО. Простых чисел между 14 и 16 нет (15 = 3×5, не простое).",
+    s1e3c: "ВЕРНО. В пустом множестве нет элементов, значит, его мощность = 0.",
+    s1e3d: "НЕВЕРНО. {∅} — множество, содержащее один элемент (само пустое множество). n({∅}) = 1.",
+
+    s2def: "— это множество с неограниченным числом элементов. При перечислении всегда используют",
+    s2defEnd: "чтобы показать закономерность, продолжающуюся бесконечно.",
+    s2examples: ["Натуральные числа: ℕ = {1, 2, 3, 4, ...}", "Целые числа: ℤ = {..., −2, −1, 0, 1, 2, ...}", "Положительные чётные числа: {2, 4, 6, 8, ...}", "Простые числа: {2, 3, 5, 7, 11, 13, ...}"],
+    s2tip: "💡 Совет: как отличить бесконечное множество от конечного? Спросите: «Есть ли наибольший элемент?» Если нет → бесконечное!",
+    s2infOrFin: [
+      ["Множество нечётных натуральных чисел", "БЕСКОНЕЧНОЕ", "Наибольшего нечётного числа нет"],
+      ["Множество простых чисел ≤ 100", "КОНЕЧНОЕ", "Есть верхняя граница (100), элементы можно сосчитать"],
+      ["Множество отрицательных чисел, кратных 3", "БЕСКОНЕЧНОЕ", "Наименьшего отрицательного числа, кратного 3, нет"],
+    ],
+
+    s2e1q: "Определите, конечное или бесконечное каждое множество:",
+    s2e1opts: [
+      "K = {x | x — натуральное число, x делится на 4}",
+      "L = {x | x — целое число, -1000 ≤ x ≤ 1000}",
+      "M = {x | x² < 100, x ∈ ℕ}",
+    ],
+    s2e1a: "K = положительные числа, кратные 4 = {4, 8, 12, ...} → верхней границы нет.",
+    s2e1aType: "Бесконечное",
+    s2e1b: "L = целые числа от -1000 до 1000 → ограничено, можно сосчитать (2001 элемент).",
+    s2e1bType: "Конечное, n(L) = 2001",
+    s2e1c: "M: натуральные числа с x² < 100 → x < 10 → x ∈ {1,2,3,...,9}.",
+    s2e1cType: "Конечное, n(M) = 9",
+
+    s2e2q: "Множество P = {x | x — простое число}. Множество Q = {x | x — простое число, x < 20}. Сравните P и Q!",
+    s2e2pType: "P: бесконечное",
+    s2e2pReason: "Простых чисел бесконечно много (доказал Евклид около 300 г. до н. э.).",
+    s2e2qType: "Q: конечное",
+    s2e2qReason: "Есть верхняя граница x < 20.",
+    s2e2qMembers: "Элементы Q: {2,3,5,7,11,13,17,19} → n(Q) = 8.",
+    s2e2note: "Хотя оба состоят из простых чисел, P бесконечно, а Q конечно, потому что у Q есть верхняя граница!",
+
+    s2e3q: "Множество G = {x | x — целое число, x делится на 3 или на 5}. Конечно ли G или бесконечно? Выпишите 5 элементов!",
+    s2e3katex: "G = \\{x \\in \\mathbb{Z} \\mid x \\text{ делится на 3 или на 5}\\}",
+    s2e3type: "Бесконечное",
+    s2e3reason: "У целых чисел, делящихся на 3 или на 5, нет ни верхней, ни нижней границы.",
+    s2e3positive: "Положительные примеры:",
+    s2e3negative: "Отрицательные примеры:",
+    s2e3members5: "Пять элементов G:",
+
+    s3def: "Множество A называется",
+    s3defBold: "подмножеством",
+    s3def2: "множества B, записывается",
+    s3def3: "тогда и только тогда, когда каждый элемент A является также элементом B.",
+    s3defFormal: "📌 Формальное определение:",
+    s3defFormalText: "если для каждого",
+    s3defFormalText2: "выполняется",
+    s3notSubset: "A НЕ является подмножеством B, записывается",
+    s3notSubsetText: "если существует хотя бы один элемент A, которого нет в B.",
+    s3prop: "Важные свойства:",
+    s3props: [
+      "Каждое множество — подмножество самого себя: A ⊆ A",
+      "Пустое множество — подмножество любого множества: ∅ ⊆ A",
+      "Если A ⊆ B и B ⊆ A, то A = B",
+      "Если A ⊆ B и B ⊆ C, то A ⊆ C (транзитивность)",
+    ],
+    s3tip: "💡 Совет: главное — A ⊆ B означает «каждый элемент A должен быть в B». Чтобы доказать A ⊆ B, проверьте КАЖДЫЙ элемент A. Если хотя бы одного нет в B → A ⊄ B!",
+    s3proper: "Собственное подмножество:",
+    s3properText: "A ⊂ B означает A ⊆ B И A ≠ B. Иначе говоря, A — подмножество B, но в B есть элементы, которых нет в A.",
+
+    s3e1q: "Определите, какое множество является подмножеством какого:",
+    s3e1opts: ["A = {1,2,3} и B = {1,2,3,4,5}", "C = {a,b,c} и D = {a,c,e}", "E = {2,4,6} и F = {1,2,3,4,5,6}"],
+    s3e1aRes: "A ⊆ B (все элементы A есть в B). A ⊂ B (собственное, так как в B есть 4 и 5, которых нет в A).",
+    s3e1bRes: "C ⊄ D. 'b' есть в C, но нет в D. D ⊄ C. 'e' есть в D, но нет в C.",
+    s3e1cRes: "E ⊆ F (2,4,6 все есть в F). E ⊂ F (собственное подмножество).",
+
+    s3e2q: "Выпишите ВСЕ подмножества A = {p, q, r}!",
+    s3e2hint: "Подсказка: у множества из 3 элементов 2³ = 8 подмножеств.",
+    s3e2org: "Сгруппируем по числу элементов:",
+    s3e2noMem: "0 элементов:", s3e2oneMem: "1 элемент:", s3e2twoMem: "2 элемента:", s3e2threeMem: "3 элемента:",
+    s3e2total: "Всего: 8 подмножеств ✓",
+
+    s3e3q: "Дано S = {1,2,3,4}. Найдите:",
+    s3e3opts: ["Сколько подмножеств у S?", "Сколько собственных подмножеств у S?", "Сколько подмножеств S содержат ровно 2 элемента?"],
+    s3e3aAns: "n(𝒫(S)) = 2⁴ = 16 подмножеств.",
+    s3e3bAns: "Собственные подмножества = все, кроме самого S = 16 − 1 = 15.",
+    s3e3cAns: "Выбираем 2 из 4: C(4,2) = 4!/(2!·2!) = 6 подмножеств.",
+    s3e3cList: "{1,2}, {1,3}, {1,4}, {2,3}, {2,4}, {3,4}",
+
+    s4def: "— это множество, содержащее все объекты, рассматриваемые в данном контексте. Обозначается",
+    s4def2: "и изображается прямоугольником на диаграмме Венна.",
+    s4note: "⚠️ Важно: универсальное множество зависит от контекста! Если речь о целых числах, S = ℤ. Если о буквах алфавита, S = {a,b,c,...,z}.",
+    s4examples: ["Контекст целых чисел: S = ℤ = {..., −2, −1, 0, 1, 2, ...}", "Контекст натуральных чисел ≤ 10: S = {1,2,...,10}", "Контекст алфавита: S = {a,b,c,...,z}"],
+    s4tip: "💡 Совет: универсальное множество задаёт «мир» задачи. Внимательно читайте условие, чтобы выбрать правильное универсальное множество!",
+
+    s4e1q: "Определите подходящее универсальное множество для каждой ситуации:",
+    s4e1opts: [
+      "P = {2,4,6,8,10} — множество положительных чётных чисел ≤ 10",
+      "Q = {красный, синий, жёлтый} при обсуждении основных цветов",
+      "R = {1,4,9,16,25} — множество полных квадратов",
+    ],
+    s4e1aAns: "S = {1,2,...,10} или S = {натуральные числа ≤ 10}. P — множество чётных чисел в S.",
+    s4e1bAns: "S = {все цвета} или уже: S = {основные цвета} = {красный, синий, жёлтый}.",
+    s4e1cAns: "S = {натуральные числа ≤ 25} или S = {все полные квадраты}. Зависит от контекста.",
+
+    s4e2q: "Дано S = {натуральные числа от 1 до 10}, A = {простые}, B = {чётные}. Найдите: Aᶜ, Bᶜ, A∩B и (A∩B)ᶜ.",
+    s4e2s1: "Шаг 1 — Выписываем элементы:",
+    s4e2prime: "A (простые):", s4e2even: "B (чётные):",
+    s4e2s2: "Шаг 2 — Дополнения:",
+    s4e2acText: "Aᶜ = элементы S, не являющиеся простыми:",
+    s4e2bcText: "Bᶜ = элементы S, не являющиеся чётными:",
+    s4e2s3: "Шаг 3 — Пересечение и дополнение:",
+    s4e2abText: "A∩B = простые И чётные:",
+    s4e2abcText: "(A∩B)ᶜ = S без {2}:",
+
+    s4e3q: "В классе 30 учеников (7 «А»), S = все ученики. P = ученики кружка игры на фортепиано, Q = ученики кружка вышивания. Если n(P)=12, n(Q)=8, n(P∩Q)=3, найдите n(Pᶜ), n(Qᶜ) и n((P∪Q)ᶜ).",
+    s4e3pc: "Pᶜ = ученики не из кружка фортепиано:",
+    s4e3qc: "Qᶜ = ученики не из кружка вышивания:",
+    s4e3puq: "Сначала найдём n(P∪Q):",
+    s4e3pqc: "(P∪Q)ᶜ = ученики, не посещающие ни один из кружков:",
+
+    s5def: "Булеан множества A, записывается",
+    s5def2: "или",
+    s5def3: "— это множество, содержащее",
+    s5defBold: "все подмножества",
+    s5def4: "множества A, включая пустое множество и само A.",
+    s5formula: "📐 Формула мощности булеана:",
+    s5tip: "💡 Совет: чем подмножество отличается от булеана: подмножество — это один «элемент» булеана. Булеан — это «контейнер», в котором лежат все подмножества.",
+    s5tableHead: ["n(A)", "n(𝒫(A)) = 2ⁿ", "Значение"],
+    s5pascalTitle: "Треугольник Паскаля для подсчёта подмножеств:",
+    s5pascalNote: "Строка n треугольника Паскаля = число подмножеств с k элементами (k = 0,1,...,n).",
+
+    s5e1q: "Найдите булеан множества A = {x, y} и n(𝒫(A))!",
+    s5e1s1: "Шаг 1 — Выписываем все подмножества A:",
+    s5e1s2: "Шаг 2 — Составляем булеан:",
+    s5e1count: "0 элементов:", s5e1one: "1 элемент:", s5e1two: "2 элемента:",
+
+    s5e2q: "Дано n(𝒫(M)) = 32. Найдите n(M) и сколько подмножеств M содержат ровно 2 элемента!",
+    s5e2s1: "Шаг 1 — Находим n(M):",
+    s5e2s2: "Шаг 2 — Подмножества ровно с 2 элементами (из 5 элементов):",
+    s5e2pascal: "Используем строку 5 треугольника Паскаля:",
+    s5e2pascalRow: "1 — 5 — 10 — 10 — 5 — 1",
+    s5e2ans: "Существует 10 подмножеств ровно с 2 элементами.",
+
+    s5e3q: "Множество A = {1,2,3,4}. Найдите: (а) n(𝒫(A)), (б) элементы 𝒫(A), содержащие «2», (в) элементы 𝒫(A), НЕ содержащие «2».",
+    s5e3a: "(a) n(𝒫(A)):",
+    s5e3b: "(б) Подмножества, содержащие «2»:",
+    s5e3bText: "Если «2» обязательно входит, остальные 3 элемента ({1,3,4}) могут быть включены или нет.",
+    s5e3bCalc: "Число способов =",
+    s5e3bEx: "Примеры:",
+    s5e3c: "(в) Подмножества, НЕ содержащие «2»:",
+    s5e3cCalc: "Всего − содержащие «2» =",
+    s5e3cOr: "Или: подмножества {1,3,4} =",
+  },
 };
 
 const JenisHimpunanPage = () => {
@@ -826,7 +1459,7 @@ const JenisHimpunanPage = () => {
                 <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-blue-300">{t.summary}</p>
                   <p className="font-body text-sm text-white/80">
-                    <strong className="text-blue-300">{lang === "id" ? "Himpunan Tak Hingga" : lang === "en" ? "An Infinite Set" : "無限集合"}</strong>{" "}
+                    <strong className="text-blue-300">{pickLang({ id: "Himpunan Tak Hingga", en: "An Infinite Set", ja: "無限集合", "ms-MY": "Set Tak Terhingga", "zh-CN": "无限集合", ru: "Бесконечное множество" }, lang)}</strong>{" "}
                     {t.s2def} <InlineMath math="..."/> {t.s2defEnd}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -840,9 +1473,9 @@ const JenisHimpunanPage = () => {
                     <table className="w-full text-xs font-body border-collapse">
                       <thead>
                         <tr className="bg-slate-800">
-                          <th className="border border-slate-600/50 px-3 py-2 text-cyan-300 text-left">{lang === "id" ? "Himpunan" : lang === "en" ? "Set" : "集合"}</th>
-                          <th className="border border-slate-600/50 px-3 py-2 text-cyan-300 text-left">{lang === "id" ? "Jenis" : lang === "en" ? "Type" : "種類"}</th>
-                          <th className="border border-slate-600/50 px-3 py-2 text-cyan-300 text-left">{lang === "id" ? "Alasan" : lang === "en" ? "Reason" : "理由"}</th>
+                          <th className="border border-slate-600/50 px-3 py-2 text-cyan-300 text-left">{pickLang({ id: "Himpunan", en: "Set", ja: "集合", "ms-MY": "Set", "zh-CN": "集合", ru: "Множество" }, lang)}</th>
+                          <th className="border border-slate-600/50 px-3 py-2 text-cyan-300 text-left">{pickLang({ id: "Jenis", en: "Type", ja: "種類", "ms-MY": "Jenis", "zh-CN": "类型", ru: "Вид" }, lang)}</th>
+                          <th className="border border-slate-600/50 px-3 py-2 text-cyan-300 text-left">{pickLang({ id: "Alasan", en: "Reason", ja: "理由", "ms-MY": "Sebab", "zh-CN": "理由", ru: "Причина" }, lang)}</th>
                         </tr>
                       </thead>
                       <tbody className="text-white/80">
@@ -880,7 +1513,7 @@ const JenisHimpunanPage = () => {
                     ].map(({ l, text, type, blue }) => (
                       <div key={l} className="bg-slate-900/50 rounded p-3">
                         <p className="font-body text-xs text-white/70">{l} {text}</p>
-                        <p className={`font-body text-xs font-bold mt-1 ${blue ? "text-blue-400" : "text-green-400"}`}>{lang === "id" ? "→ Jenis: " : lang === "en" ? "→ Type: " : "→ 種類："}{type}</p>
+                        <p className={`font-body text-xs font-bold mt-1 ${blue ? "text-blue-400" : "text-green-400"}`}>{pickLang({ id: "→ Jenis: ", en: "→ Type: ", ja: "→ 種類：", "ms-MY": "→ Jenis: ", "zh-CN": "→ 类型：", ru: "→ Вид: " }, lang)}{type}</p>
                       </div>
                     ))}
                   </div>
@@ -922,7 +1555,7 @@ const JenisHimpunanPage = () => {
                     <p className="font-body text-xs font-semibold text-red-400">{t.solution}:</p>
                     <div className="space-y-2 font-body text-sm text-white/80">
                       <div className="overflow-x-auto"><BlockMath math={t.s2e3katex}/></div>
-                      <p><strong className="text-blue-400">{lang === "id" ? "Jenis: " : lang === "en" ? "Type: " : "種類："}{t.s2e3type}</strong></p>
+                      <p><strong className="text-blue-400">{pickLang({ id: "Jenis: ", en: "Type: ", ja: "種類：", "ms-MY": "Jenis: ", "zh-CN": "类型：", ru: "Вид: " }, lang)}{t.s2e3type}</strong></p>
                       <p className="text-xs text-white/70">{t.s2e3reason}</p>
                       <div className="bg-slate-900/50 rounded p-3 space-y-1 text-xs">
                         <p className="text-cyan-300 font-semibold">{t.s2e3members5}</p>
@@ -961,7 +1594,7 @@ const JenisHimpunanPage = () => {
                   <div className="bg-indigo-900/30 border border-indigo-500/30 rounded-lg p-3">
                     <p className="font-body text-xs font-semibold text-indigo-300">{t.s3proper}</p>
                     <p className="font-body text-xs text-white/70 mt-1">{t.s3properText}</p>
-                    <div className="overflow-x-auto mt-2"><BlockMath math="A \subset B \iff (A \subseteq B \text{ and } A \neq B)"/></div>
+                    <div className="overflow-x-auto mt-2"><BlockMath math="A \subset B \iff (A \subseteq B \ \land\  A \neq B)"/></div>
                   </div>
                   <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
                     <p className="font-body text-xs text-yellow-200">{t.s3tip}</p>
@@ -1052,7 +1685,7 @@ const JenisHimpunanPage = () => {
                 <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-cyan-300">{t.summary}</p>
                   <p className="font-body text-sm text-white/80">
-                    <strong className="text-cyan-300">{lang === "id" ? "Himpunan Semesta" : lang === "en" ? "The Universal Set" : "全体集合"}</strong>{" "}
+                    <strong className="text-cyan-300">{pickLang({ id: "Himpunan Semesta", en: "The Universal Set", ja: "全体集合", "ms-MY": "Set Semesta", "zh-CN": "全集", ru: "Универсальное множество" }, lang)}</strong>{" "}
                     <InlineMath math="S"/> {t.s4def} <InlineMath math="S"/> {t.s4def2}
                   </p>
                   <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3">
@@ -1222,8 +1855,8 @@ const JenisHimpunanPage = () => {
                       <div className="bg-slate-900/50 rounded p-3">
                         <p>{t.s5e2pascal}</p>
                         <p className="text-primary font-mono">{t.s5e2pascalRow}</p>
-                        <p className="mt-1">{lang === "id" ? "Nilai ke-3 (untuk 2 anggota dari 5) = " : lang === "en" ? "3rd value (for 2 members from 5) = " : "3番目の値（5つから2つ選ぶ）= "}<strong className="text-primary">10</strong></p>
-                        <p className="text-xs text-white/60">{lang === "id" ? "Verifikasi: C(5,2) = 5!/(2!·3!) = 10 ✓" : lang === "en" ? "Verify: C(5,2) = 5!/(2!·3!) = 10 ✓" : "検証：C(5,2) = 5!/(2!·3!) = 10 ✓"}</p>
+                        <p className="mt-1">{pickLang({ id: "Nilai ke-3 (untuk 2 anggota dari 5) = ", en: "3rd value (for 2 members from 5) = ", ja: "3番目の値（5つから2つ選ぶ）= ", "ms-MY": "Nilai ke-3 (untuk 2 ahli daripada 5) = ", "zh-CN": "第 3 个值（从 5 个中选 2 个）= ", ru: "3-е значение (2 элемента из 5) = " }, lang)}<strong className="text-primary">10</strong></p>
+                        <p className="text-xs text-white/60">{pickLang({ id: "Verifikasi: C(5,2) = 5!/(2!·3!) = 10 ✓", en: "Verify: C(5,2) = 5!/(2!·3!) = 10 ✓", ja: "検証：C(5,2) = 5!/(2!·3!) = 10 ✓", "ms-MY": "Pengesahan: C(5,2) = 5!/(2!·3!) = 10 ✓", "zh-CN": "验证：C(5,2) = 5!/(2!·3!) = 10 ✓", ru: "Проверка: C(5,2) = 5!/(2!·3!) = 10 ✓" }, lang)}</p>
                       </div>
                       <p className="text-primary font-semibold">{t.s5e2ans}</p>
                     </div>
@@ -1258,7 +1891,7 @@ const JenisHimpunanPage = () => {
                         <div className="bg-slate-900/50 rounded p-3 mt-1">
                           <p>{t.s5e3cCalc} <InlineMath math="16 - 8 = 8"/></p>
                           <p>{t.s5e3cOr} <InlineMath math="2^3 = 8"/></p>
-                          <p className="text-primary font-semibold mt-1">{lang === "id" ? "Ada 8 himpunan bagian yang tidak memuat '2'." : lang === "en" ? "There are 8 subsets not containing '2'." : "「2」を含まない部分集合は8個あります。"}</p>
+                          <p className="text-primary font-semibold mt-1">{pickLang({ id: "Ada 8 himpunan bagian yang tidak memuat '2'.", en: "There are 8 subsets not containing '2'.", ja: "「2」を含まない部分集合は8個あります。", "ms-MY": "Terdapat 8 subset yang tidak mengandungi '2'.", "zh-CN": "不含“2”的子集有 8 个。", ru: "Существует 8 подмножеств, не содержащих «2»." }, lang)}</p>
                         </div>
                       </div>
                     </div>

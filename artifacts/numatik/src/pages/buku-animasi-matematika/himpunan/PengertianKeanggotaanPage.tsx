@@ -741,6 +741,726 @@ const translations = {
     s4e3cText: "上限（50）があるので、要素を数え終わることができます。",
     s4e3cType: "種類：有限集合",
   },
+  "ms-MY": {
+    title: "TAKRIF & KEAHLIAN SESUATU SET",
+    breadcrumb: "Tingkatan 1 · Set · Matematik",
+    back: "Kembali ke Set",
+    easy: "Mudah", medium: "Sederhana", hard: "Sukar",
+    summary: "📌 Ringkasan",
+    problems: "📝 Soalan Latihan & Penyelesaian",
+    solution: "PENYELESAIAN",
+    example: "Contoh",
+    step: "Langkah",
+
+    introTitle: "Apakah Set? Mengapa Penting?",
+    introP: "Bayangkan anda mengemas bilik dengan mengumpulkan barang: semua buku di rak, semua pakaian di almari, semua mainan dalam kotak. Tanpa sedar, anda baru sahaja membuat",
+    introHimpunan: "set",
+    introP2: "! Dalam matematik, konsep ini mempunyai peraturan yang lebih jelas dan sangat berguna dalam kehidupan harian.",
+    introFact: "🚀 Tahukah Anda: Teori set mula dibangunkan oleh ahli matematik Jerman",
+    introCantor: "Georg Cantor",
+    introFactEnd: "pada tahun 1870-an. Beliau dianggap \"Bapa Teori Set Moden\"!",
+
+    sub1: "Bahagian 1: Takrif Set",
+    s1defTitle: "📌 Ringkasan",
+    s1def: "ialah kumpulan objek yang mempunyai",
+    s1def2: "takrif yang jelas dan tepat",
+    s1def3: "supaya dapat ditentukan sama ada sesuatu objek tergolong dalam kumpulan itu atau tidak.",
+    s1yes: "✅ Ini ialah Set:",
+    s1no: "❌ Ini BUKAN Set:",
+    s1yesList: ["Koleksi nombor perdana", "Koleksi huruf vokal", "Koleksi murid Tingkatan 1A", "Koleksi nombor genap positif"],
+    s1noList: ["Koleksi murid pandai (subjektif!)", "Koleksi makanan sedap (tidak jelas)", "Koleksi orang tinggi (relatif)", "Koleksi warna cantik (tidak pasti)"],
+    s1memberTitle: "Simbol Keahlian:",
+    s1memberIn: "tergolong dalam",
+    s1memberInText: "ialah ahli bagi",
+    s1memberOut: "tidak tergolong dalam",
+    s1memberOutText: "bukan ahli bagi",
+    s1tip: "💡 Petua: Kunci set ialah \"kejelasan\". Tanya dahulu: \"Bolehkah kita tentukan dengan pasti sama ada objek ini tergolong?\" Jika ya → set. Jika bergantung pada pendapat → bukan set!",
+
+    s1e1q: "Antara kumpulan berikut, yang manakah set?",
+    s1e1opts: ["Koleksi nombor asli kurang daripada 6", "Koleksi selebriti yang cantik", "Koleksi warna pelangi", "Koleksi makanan yang sedap"],
+    s1e1s1: "Langkah 1 — Semak kejelasan takrif setiap kumpulan:",
+    s1e1aYes: "A — Set ✓:",
+    s1e1aNo: "B — Bukan set ✗:",
+    s1e1cYes: "C — Set ✓:",
+    s1e1dNo: "D — Bukan set ✗:",
+    s1e1aYesText: "Nombor asli kurang daripada 6 → pasti:",
+    s1e1aNoText: "\"Cantik\" bersifat subjektif — setiap orang mempunyai pendapat berbeza.",
+    s1e1cYesText: "Warna pelangi adalah pasti: merah, jingga, kuning, hijau, biru, nila, ungu.",
+    s1e1dNoText: "\"Sedap\" sangat relatif dan subjektif.",
+    s1e1ans: "Jawapan: A dan C ialah set.",
+
+    s1e2q: "Diberi set",
+    s1e2q2: "Tentukan sama ada setiap pernyataan benar atau palsu:",
+    s1e2s1: "Langkah 1 — Kenal pasti ahli set P:",
+    s1e2s1text: "Ahli",
+    s1e2s1text2: "ialah",
+    s1e2s1text3: "(nombor genap dari 2 hingga 10).",
+    s1e2s2: "Langkah 2 — Semak setiap pernyataan:",
+    s1e2a: "→ BENAR (4 ialah ahli P)",
+    s1e2b: "→ PALSU (7 bukan ahli P; 7 ialah nombor ganjil)",
+    s1e2c: "→ PALSU (10 sememangnya ahli P, bukan \"bukan ahli\")",
+    s1e2d: "→ BENAR (3 sememangnya bukan ahli P)",
+
+    s1e3q: "Dalam sebuah kelas 30 murid, set",
+    s1e3q2: "= murid yang suka bola sepak, set",
+    s1e3q3: "= murid yang suka bola keranjang. Diberi",
+    s1e3q4: "dan",
+    s1e3q5: "Cari: (a) ahli yang suka kedua-dua sukan, (b) sama ada 'Lane'",
+    s1e3q6: "atau",
+    s1e3q7: "(c) berapa ahli dalam",
+    s1e3q8: "dan berapa dalam",
+    s1e3s1: "Langkah 1 — Ahli dalam A dan B:",
+    s1e3memberA: "Ahli",
+    s1e3memberB: "Ahli",
+    s1e3both: "Dalam kedua-duanya:",
+    s1e3bothAns: "River dan Ash",
+    s1e3s2: "Langkah 2 — Status 'Lane':",
+    s1e3laneNot: "'Lane' tiada dalam senarai ahli",
+    s1e3laneMath: "\\text{Lane} \notin A",
+    s1e3s3: "Langkah 3 — Kira ahli:",
+    s1e3notation: "Tatatanda kardinal:",
+    s1e3nA: "(5 ahli dalam A)",
+    s1e3nB: "(4 ahli dalam B)",
+
+    sub2: "Bahagian 2: Tatatanda & Perwakilan Set",
+    s2p1: "Set biasanya dinamakan dengan",
+    s2p1b: "huruf besar",
+    s2p2: "seperti",
+    s2p3: "dan ahlinya ditulis menggunakan",
+    s2p4: "tanda kurung kerinting",
+    s2p5: ". Terdapat",
+    s2p6: "dua cara utama",
+    s2p7: "untuk mewakili set:",
+    s2way1title: "① Secara Perkataan (Penerangan)",
+    s2way1desc: "Menerangkan keahlian menggunakan ayat.",
+    s2way1ex: "Contoh:",
+    s2way1exText: "\"Set nombor asli kurang daripada 5\"",
+    s2way1means: "Maksud:",
+    s2way2title: "② Secara Penyenaraian (Roster)",
+    s2way2desc: "Menyenaraikan semua ahli satu demi satu dalam tanda kurung kerinting.",
+    s2way2ex: "Contoh:",
+    s2way2note: "(tertib tidak penting, tiada pengulangan)",
+    s2rulesTitle: "Peraturan Penulisan Penting:",
+    s2rules: [
+      "Setiap ahli ditulis sekali sahaja (tiada pengulangan)",
+      "Ahli dipisahkan dengan koma",
+      "Tertib ahli tidak menjejaskan set",
+    ],
+    s2rulesEnd: "sama dengan",
+    s2tip: "💡 Petua: Untuk set yang mempunyai ahli sangat banyak atau tak terhingga, gunakan elipsis (...) untuk mewakili pola yang berterusan. Contoh: {2, 4, 6, 8, ...} bagi semua nombor genap positif.",
+
+    s2e1q: "Nyatakan set berikut dengan penyenaraian:",
+    s2e1opts: ["Set huruf vokal dalam abjad", "Set nombor asli kurang daripada 8"],
+    s2e1aTitle: "a. Vokal:",
+    s2e1aDesc: "Penerangan: \"Set huruf vokal dalam abjad\"",
+    s2e1aRoster: "Secara penyenaraian:",
+    s2e1bTitle: "b. Nombor asli kurang daripada 8:",
+    s2e1bDesc: "Penerangan: \"Set nombor asli kurang daripada 8\"",
+    s2e1bRoster: "Secara penyenaraian:",
+
+    s2e2q1: "Diberi",
+    s2e2q2: "Nyatakan set",
+    s2e2q3: "dengan perkataan! Kemudian cari",
+    s2e2s1: "Langkah 1 — Cari pola:",
+    s2e2s2: "Langkah 2 — Rumuskan penerangan:",
+    s2e2pattern: "Pola: gandaan 3 dari 3 hingga 15",
+    s2e2words: "Dengan perkataan:",
+    s2e2wordsText: "\"Set gandaan 3 yang kurang daripada atau sama dengan 15\"",
+    s2e2s3: "Langkah 3 — Kira ahli:",
+    s2e2count: "Terdapat 5 ahli, maka",
+
+    s2e3q1: "Set",
+    s2e3q2: "ditakrifkan dengan perkataan sebagai:",
+    s2e3q3: "\"Set nombor perdana antara 1 dan 20\"",
+    s2e3q4: "Set",
+    s2e3q5: "ialah set nombor genap antara 10 dan 20 (tidak termasuk 10 dan 20). Nyatakan",
+    s2e3q6: "dan",
+    s2e3q7: "dengan penyenaraian, kemudian cari ahli yang terdapat dalam kedua-dua set!",
+    s2e3s1: "Langkah 1 — Senaraikan nombor perdana antara 1 dan 20:",
+    s2e3primeNote: "Perdana = hanya boleh dibahagi dengan 1 dan dirinya sendiri.",
+    s2e3s2: "Langkah 2 — Senaraikan nombor genap antara 10 dan 20 (tidak termasuk):",
+    s2e3between: "Nombor antara 10 dan 20 (tidak termasuk): 11, 12, 13, 14, 15, 16, 17, 18, 19",
+    s2e3even: "Yang genap: 12, 14, 16, 18",
+    s2e3s3: "Langkah 3 — Cari ahli dalam K dan L:",
+    s2e3kMember: "Ahli K: 2, 3, 5, 7, 11, 13, 17, 19",
+    s2e3lMember: "Ahli L: 12, 14, 16, 18",
+    s2e3ans: "Tiada ahli sepunya! (Set K dan L ialah set saling lenyap)",
+    s2e3ansNote: "Kerana nombor perdana > 2 sentiasa ganjil, manakala semua ahli L ialah nombor genap.",
+
+    sub3: "Bahagian 3: Set Sama",
+    s3def: "Dua set dipanggil",
+    s3defSame: "sama",
+    s3def2: "jika dan hanya jika kedua-duanya mempunyai",
+    s3def3: "ahli yang tepat sama",
+    s3def4: "tanpa mengira tertib. Simbol yang digunakan ialah",
+    s3defFormal: "📌 Takrif Formal:",
+    s3defFormalText: "jika setiap ahli",
+    s3defFormalText2: "juga ahli",
+    s3defFormalText3: "dan sebaliknya.",
+    s3sameTitle: "✅ Set SAMA:",
+    s3notSameTitle: "❌ Set TIDAK SAMA:",
+    s3sameNote: "(ahli sama, tertib berbeza)",
+    s3notSameNote: "(ahli ke-3 berbeza)",
+    s3tip: "💡 Petua: Dua set sama jika bilangan ahlinya sama DAN setiap ahli adalah serupa. Jika satu pun berbeza, set itu tidak sama!",
+
+    s3e1q: "Tentukan sama ada setiap pasangan set sama atau tidak:",
+    s3e1a: "Ahlinya serupa, tertib berbeza.",
+    s3e1aConc: "✓",
+    s3e1b: "Ahli ke-3 berbeza.",
+    s3e1bConc: "✗",
+    s3e1andBoth: "ada dalam R tetapi tiada dalam S. Ahli",
+    s3e1andBoth2: "ada dalam S tetapi tiada dalam R.",
+
+    s3e2q1: "Set",
+    s3e2q2: "ialah set faktor bagi 12. Set",
+    s3e2q3: "Adakah",
+    s3e2q4: "? Jelaskan!",
+    s3e2s1: "Langkah 1 — Cari semua faktor bagi 12:",
+    s3e2s2: "Langkah 2 — Bandingkan M dan N:",
+    s3e2ans: "Semua ahli serupa, maka",
+
+    s3e3q1: "Set",
+    s3e3q2: "ialah set nombor asli yang kuasa duanya kurang daripada 30. Set",
+    s3e3q3: "Adakah",
+    s3e3q4: "?",
+    s3e3s1: "Langkah 1 — Tentukan ahli X:",
+    s3e3cond: "Cari nombor asli",
+    s3e3cond2: "supaya",
+    s3e3s2: "Langkah 2 — Bandingkan X dan Y:",
+    s3e3ans: "Kedua-dua set adalah sama!",
+
+    sub4: "Bahagian 4: Set Terhingga, Set Kosong & Set Tak Terhingga",
+    s4p1: "Berdasarkan",
+    s4p1b: "bilangan ahli",
+    s4p2: "set dibahagikan kepada tiga jenis:",
+    s4fin: "1️⃣ Set Terhingga",
+    s4finDef: "Set dengan bilangan ahli yang tertentu dan boleh dikira. Tatatanda:",
+    s4finEx: "bagi suatu integer bukan negatif",
+    s4empty: "2️⃣ Set Kosong",
+    s4emptyDef: "Set yang",
+    s4emptyDefB: "langsung tiada ahli",
+    s4emptyDef2: ". Ditulis",
+    s4emptyDef3: "dan",
+    s4emptyWarn: "⚠️ Amaran:",
+    s4emptyWarnText: "BUKAN set kosong! Ia mempunyai satu ahli: nombor 0.",
+    s4inf: "3️⃣ Set Tak Terhingga",
+    s4infDef: "Set yang",
+    s4infDefB: "bilangan ahli yang tidak terhad",
+    s4infDef2: ". Sentiasa menggunakan",
+    s4infDef3: "apabila disenaraikan.",
+    s4tip: "💡 Petua: Cara mudah membezakan: jika boleh dikira sampai habis → terhingga. Jika berterusan selama-lamanya → tak terhingga. Jika langsung tiada isi → kosong!",
+
+    s4e1q: "Kelaskan setiap set (terhingga, kosong, atau tak terhingga):",
+    s4e1opts: ["Set hari dalam seminggu", "Set integer negatif", "Set nombor asli antara 5 dan 6"],
+    s4e1a: "Hari dalam seminggu: Isn, Sel, Rab, Kha, Jum, Sab, Ahd → 7 hari.",
+    s4e1aType: "Terhingga",
+    s4e1b: "Integer negatif: ... berterusan selama-lamanya.",
+    s4e1bType: "Tak terhingga",
+    s4e1c: "Nombor asli antara 5 dan 6 → tiada.",
+    s4e1cType: "Set Kosong",
+
+    s4e2q1: "Set",
+    s4e2q2: "ialah set nombor ganjil antara 10 dan 22. Cari ahli",
+    s4e2q3: ", jenisnya, dan nilai",
+    s4e2s1: "Langkah 1 — Senaraikan nombor ganjil antara 10 dan 22:",
+    s4e2between: "Nombor antara 10 dan 22: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21",
+    s4e2odd: "Yang ganjil: 11, 13, 15, 17, 19, 21",
+    s4e2s2: "Langkah 2 — Tentukan jenis dan bilangan:",
+    s4e2canCount: "Set T mempunyai bilangan ahli yang boleh dikira dan terhingga.",
+    s4e2type: "Jenis: Set Terhingga",
+
+    s4e3q: "Bagi setiap takrif set di bawah, tentukan jenisnya (terhingga/kosong/tak terhingga) dan beri sebabnya!",
+    s4e3opts: ["Set integer yang kuasa duanya bersamaan", "Set gandaan 7 yang lebih besar daripada 0", "Set nombor perdana antara 1 dan 50"],
+    s4e3aTitle: "a. Integer yang kuasa duanya = -4:",
+    s4e3aText: "Kuasa dua sebarang nombor sentiasa ≥ 0, tidak pernah negatif. Tiada integer yang memenuhi",
+    s4e3aType: "Jenis: Set Kosong →",
+    s4e3bTitle: "b. Gandaan 7 yang lebih besar daripada 0:",
+    s4e3bText: "Gandaan 7 tidak terhad (7, 14, 21, ... berterusan tanpa penghujung).",
+    s4e3bType: "Jenis: Set Tak Terhingga",
+    s4e3cTitle: "c. Nombor perdana antara 1 dan 50:",
+    s4e3cText: "Terdapat had atas (50), maka ahlinya boleh dikira sepenuhnya.",
+    s4e3cType: "Jenis: Set Terhingga",
+  },
+  "zh-CN": {
+    title: "集合的定义与元素",
+    breadcrumb: "七年级 · 集合 · 数学",
+    back: "返回集合",
+    easy: "简单", medium: "中等", hard: "困难",
+    summary: "📌 要点",
+    problems: "📝 练习题与解答",
+    solution: "解答",
+    example: "例题",
+    step: "步骤",
+
+    introTitle: "什么是集合？为什么重要？",
+    introP: "想象你在整理房间，把东西分类：书架上所有的书，衣柜里所有的衣服，盒子里所有的玩具。你不知不觉就创造了",
+    introHimpunan: "集合",
+    introP2: "！在数学中，这个概念有更清晰的规则，在日常生活中非常有用。",
+    introFact: "🚀 趣闻：集合论由德国数学家",
+    introCantor: "格奥尔格·康托尔",
+    introFactEnd: "在19世纪70年代创立。他被称为“现代集合论之父”！",
+
+    sub1: "第1节：集合的定义",
+    s1defTitle: "📌 要点",
+    s1def: "是具有",
+    s1def2: "明确且精确定义",
+    s1def3: "的一组对象，使得能够判断任何一个对象是否属于这个组。",
+    s1yes: "✅ 这是集合：",
+    s1no: "❌ 这不是集合：",
+    s1yesList: ["质数的全体", "元音字母的全体", "七年级A班学生的全体", "正偶数的全体"],
+    s1noList: ["聪明学生的全体（主观的！）", "好吃的食物的全体（不明确）", "高个子的人的全体（相对的）", "漂亮的颜色的全体（不确定）"],
+    s1memberTitle: "属于关系的符号：",
+    s1memberIn: "属于",
+    s1memberInText: "是……的元素",
+    s1memberOut: "不属于",
+    s1memberOutText: "不是……的元素",
+    s1tip: "💡 小贴士：集合的关键是“确定性”。先问：“我们能明确判断这个对象是否属于它吗？”如果能 → 是集合。如果取决于个人看法 → 不是集合！",
+
+    s1e1q: "下列哪一组是集合？",
+    s1e1opts: ["小于6的自然数的全体", "漂亮的明星的全体", "彩虹的颜色的全体", "美味的食物的全体"],
+    s1e1s1: "第1步——检查每一组定义是否明确：",
+    s1e1aYes: "A — 是集合 ✓：",
+    s1e1aNo: "B — 不是集合 ✗：",
+    s1e1cYes: "C — 是集合 ✓：",
+    s1e1dNo: "D — 不是集合 ✗：",
+    s1e1aYesText: "小于6的自然数 → 确定：",
+    s1e1aNoText: "“漂亮”是主观的——每个人看法不同。",
+    s1e1cYesText: "彩虹的颜色是确定的：红、橙、黄、绿、蓝、靛、紫。",
+    s1e1dNoText: "“美味”非常相对且主观。",
+    s1e1ans: "答案：A和C是集合。",
+
+    s1e2q: "已知集合",
+    s1e2q2: "判断每个说法是对还是错：",
+    s1e2s1: "第1步——找出集合P的元素：",
+    s1e2s1text: "的元素",
+    s1e2s1text2: "即",
+    s1e2s1text3: "（2到10的偶数）。",
+    s1e2s2: "第2步——检查每个说法：",
+    s1e2a: "→ 对（4是P的元素）",
+    s1e2b: "→ 错（7不是P的元素；7是奇数）",
+    s1e2c: "→ 错（10确实是P的元素，并非“不是元素”）",
+    s1e2d: "→ 对（3确实不是P的元素）",
+
+    s1e3q: "某班有30名学生，集合",
+    s1e3q2: "= 喜欢足球的学生，集合",
+    s1e3q3: "= 喜欢篮球的学生。已知",
+    s1e3q4: "和",
+    s1e3q5: "求：(a) 两种运动都喜欢的成员，(b) “Lane”是否",
+    s1e3q6: "或",
+    s1e3q7: "(c) 集合",
+    s1e3q8: "的成员数，以及集合",
+    s1e3s1: "第1步——同属A和B的成员：",
+    s1e3memberA: "的元素",
+    s1e3memberB: "的元素",
+    s1e3both: "同属两者：",
+    s1e3bothAns: "River 和 Ash",
+    s1e3s2: "第2步——“Lane”的情况：",
+    s1e3laneNot: "“Lane”不在成员名单中",
+    s1e3laneMath: "\\text{Lane} \notin A",
+    s1e3s3: "第3步——数成员：",
+    s1e3notation: "基数记号：",
+    s1e3nA: "（A中有5个成员）",
+    s1e3nB: "（B中有4个成员）",
+
+    sub2: "第2节：集合的记号与表示",
+    s2p1: "集合通常用",
+    s2p1b: "大写字母",
+    s2p2: "如",
+    s2p3: "命名，其元素写在",
+    s2p4: "花括号",
+    s2p5: "内。表示集合有",
+    s2p6: "两种主要方法",
+    s2p7: "：",
+    s2way1title: "① 描述法（用文字）",
+    s2way1desc: "用一句话描述元素。",
+    s2way1ex: "例如：",
+    s2way1exText: "“小于5的自然数的集合”",
+    s2way1means: "含义：",
+    s2way2title: "② 列举法",
+    s2way2desc: "在花括号内逐个列出所有元素。",
+    s2way2ex: "例如：",
+    s2way2note: "（顺序无关，不重复）",
+    s2rulesTitle: "书写的重要规则：",
+    s2rules: [
+      "每个元素只写一次（不重复）",
+      "元素之间用逗号隔开",
+      "元素的顺序不影响集合",
+    ],
+    s2rulesEnd: "等同于",
+    s2tip: "💡 小贴士：对于元素很多或无限多的集合，用省略号（...）表示继续的规律。例如：{2, 4, 6, 8, ...} 表示所有正偶数。",
+
+    s2e1q: "用列举法表示下列集合：",
+    s2e1opts: ["字母表中元音字母的集合", "小于8的自然数的集合"],
+    s2e1aTitle: "a. 元音字母：",
+    s2e1aDesc: "描述：“字母表中元音字母的集合”",
+    s2e1aRoster: "列举法：",
+    s2e1bTitle: "b. 小于8的自然数：",
+    s2e1bDesc: "描述：“小于8的自然数的集合”",
+    s2e1bRoster: "列举法：",
+
+    s2e2q1: "已知",
+    s2e2q2: "用文字表示集合",
+    s2e2q3: "！然后求",
+    s2e2s1: "第1步——找规律：",
+    s2e2s2: "第2步——写出描述：",
+    s2e2pattern: "规律：3到15的3的倍数",
+    s2e2words: "用文字：",
+    s2e2wordsText: "“不大于15的3的倍数的集合”",
+    s2e2s3: "第3步——数元素个数：",
+    s2e2count: "共有5个元素，所以",
+
+    s2e3q1: "集合",
+    s2e3q2: "用文字定义为：",
+    s2e3q3: "“1到20之间的质数的集合”",
+    s2e3q4: "集合",
+    s2e3q5: "是10到20之间（不含10和20）的偶数的集合。用列举法表示",
+    s2e3q6: "和",
+    s2e3q7: "，然后求同属两个集合的元素！",
+    s2e3s1: "第1步——列出1到20之间的质数：",
+    s2e3primeNote: "质数 = 只能被1和它本身整除。",
+    s2e3s2: "第2步——列出10到20之间（不含）的偶数：",
+    s2e3between: "10到20之间（不含）的数：11, 12, 13, 14, 15, 16, 17, 18, 19",
+    s2e3even: "其中偶数：12, 14, 16, 18",
+    s2e3s3: "第3步——求同属K和L的元素：",
+    s2e3kMember: "K的元素：2, 3, 5, 7, 11, 13, 17, 19",
+    s2e3lMember: "L的元素：12, 14, 16, 18",
+    s2e3ans: "没有公共元素！（集合K和L互不相交）",
+    s2e3ansNote: "因为大于2的质数总是奇数，而L的所有元素都是偶数。",
+
+    sub3: "第3节：相等集合",
+    s3def: "两个集合称为",
+    s3defSame: "相等",
+    s3def2: "当且仅当它们",
+    s3def3: "元素完全相同",
+    s3def4: "，与顺序无关。所用符号是",
+    s3defFormal: "📌 正式定义：",
+    s3defFormalText: "如果",
+    s3defFormalText2: "的每个元素也是",
+    s3defFormalText3: "的元素，反之亦然。",
+    s3sameTitle: "✅ 相等的集合：",
+    s3notSameTitle: "❌ 不相等的集合：",
+    s3sameNote: "（元素相同，顺序不同）",
+    s3notSameNote: "（第3个元素不同）",
+    s3tip: "💡 小贴士：两个集合相等，需要元素个数相同且每个元素都一样。只要有一个不同，集合就不相等！",
+
+    s3e1q: "判断每一对集合是否相等：",
+    s3e1a: "元素相同，只是顺序不同。",
+    s3e1aConc: "✓",
+    s3e1b: "第3个元素不同。",
+    s3e1bConc: "✗",
+    s3e1andBoth: "在R中但不在S中。元素",
+    s3e1andBoth2: "在S中但不在R中。",
+
+    s3e2q1: "集合",
+    s3e2q2: "是12的因数的集合。集合",
+    s3e2q3: "是否",
+    s3e2q4: "？请说明！",
+    s3e2s1: "第1步——求12的所有因数：",
+    s3e2s2: "第2步——比较M和N：",
+    s3e2ans: "所有元素都相同，所以",
+
+    s3e3q1: "集合",
+    s3e3q2: "是平方小于30的自然数的集合。集合",
+    s3e3q3: "是否",
+    s3e3q4: "?",
+    s3e3s1: "第1步——确定X的元素：",
+    s3e3cond: "求自然数",
+    s3e3cond2: "使得",
+    s3e3s2: "第2步——比较X和Y：",
+    s3e3ans: "两个集合相等！",
+
+    sub4: "第4节：有限集、空集与无限集",
+    s4p1: "根据",
+    s4p1b: "元素的个数",
+    s4p2: "，集合分为三类：",
+    s4fin: "1️⃣ 有限集",
+    s4finDef: "元素个数确定且可数的集合。记号：",
+    s4finEx: "某个非负整数",
+    s4empty: "2️⃣ 空集",
+    s4emptyDef: "",
+    s4emptyDefB: "完全没有元素",
+    s4emptyDef2: "的集合。记作",
+    s4emptyDef3: "和",
+    s4emptyWarn: "⚠️ 注意：",
+    s4emptyWarnText: "不是空集！它有一个元素：数0。",
+    s4inf: "3️⃣ 无限集",
+    s4infDef: "",
+    s4infDefB: "元素个数没有限制",
+    s4infDef2: "。列举时总用",
+    s4infDef3: "表示。",
+    s4tip: "💡 小贴士：简单区分：能数到头 → 有限集。无休止地延续 → 无限集。里面什么都没有 → 空集！",
+
+    s4e1q: "判断每个集合是有限集、空集还是无限集：",
+    s4e1opts: ["一周中的天数的集合", "负整数的集合", "5和6之间的自然数的集合"],
+    s4e1a: "一周的天数：周一、周二、周三、周四、周五、周六、周日 → 7天。",
+    s4e1aType: "有限集",
+    s4e1b: "负整数：……无休止地延续。",
+    s4e1bType: "无限集",
+    s4e1c: "5和6之间的自然数 → 不存在。",
+    s4e1cType: "空集",
+
+    s4e2q1: "集合",
+    s4e2q2: "是10到22之间的奇数的集合。求",
+    s4e2q3: "的元素、类型以及基数",
+    s4e2s1: "第1步——列出10到22之间的奇数：",
+    s4e2between: "10到22之间的数：11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21",
+    s4e2odd: "其中奇数：11, 13, 15, 17, 19, 21",
+    s4e2s2: "第2步——确定类型和个数：",
+    s4e2canCount: "集合T的元素个数有限且可数。",
+    s4e2type: "类型：有限集",
+
+    s4e3q: "对下面每个集合的定义，判断其类型（有限/空/无限）并说明理由！",
+    s4e3opts: ["平方等于以下数值的整数的集合：", "大于0的7的倍数的集合", "1到50之间的质数的集合"],
+    s4e3aTitle: "a. 平方 = -4 的整数：",
+    s4e3aText: "任何数的平方总是 ≥ 0，不会是负数。没有整数满足",
+    s4e3aType: "类型：空集 →",
+    s4e3bTitle: "b. 大于0的7的倍数：",
+    s4e3bText: "7的倍数没有限制（7, 14, 21, ……无休止地延续）。",
+    s4e3bType: "类型：无限集",
+    s4e3cTitle: "c. 1到50之间的质数：",
+    s4e3cText: "存在上界（50），所以元素可以完全数清。",
+    s4e3cType: "类型：有限集",
+  },
+  "ru": {
+    title: "ПОНЯТИЕ МНОЖЕСТВА И ПРИНАДЛЕЖНОСТЬ ЕГО ЭЛЕМЕНТОВ",
+    breadcrumb: "7 класс · Множества · Математика",
+    back: "Назад к множествам",
+    easy: "Легко", medium: "Средне", hard: "Сложно",
+    summary: "📌 Кратко",
+    problems: "📝 Задачи для практики и решения",
+    solution: "РЕШЕНИЕ",
+    example: "Пример",
+    step: "Шаг",
+
+    introTitle: "Что такое множество? Зачем оно нужно?",
+    introP: "Представьте, что вы убираете в комнате и раскладываете вещи по группам: все книги на полке, вся одежда в шкафу, все игрушки в коробке. Сами того не замечая, вы создали",
+    introHimpunan: "множества",
+    introP2: "! В математике у этого понятия более чёткие правила, и оно очень полезно в повседневной жизни.",
+    introFact: "🚀 Интересный факт: теорию множеств создал в 1870-х годах немецкий математик",
+    introCantor: "Георг Кантор",
+    introFactEnd: ". Его считают «отцом современной теории множеств»!",
+
+    sub1: "Раздел 1: Определение множества",
+    s1defTitle: "📌 Кратко",
+    s1def: "— это совокупность объектов, имеющая",
+    s1def2: "чёткое и точное определение",
+    s1def3: "так, что для любого объекта можно определить, принадлежит он этой группе или нет.",
+    s1yes: "✅ Это множество:",
+    s1no: "❌ Это НЕ множество:",
+    s1yesList: ["Совокупность простых чисел", "Совокупность гласных букв", "Совокупность учеников 7 «А»", "Совокупность положительных чётных чисел"],
+    s1noList: ["Совокупность умных учеников (субъективно!)", "Совокупность вкусных блюд (нечётко)", "Совокупность высоких людей (относительно)", "Совокупность красивых цветов (неопределённо)"],
+    s1memberTitle: "Символы принадлежности:",
+    s1memberIn: "принадлежит",
+    s1memberInText: "является элементом",
+    s1memberOut: "не принадлежит",
+    s1memberOutText: "не является элементом",
+    s1tip: "💡 Совет: ключ к множеству — «чёткость». Сначала спросите: «Можем ли мы точно сказать, принадлежит ли объект?» Если да → множество. Если зависит от мнения → не множество!",
+
+    s1e1q: "Какая из следующих групп является множеством?",
+    s1e1opts: ["Совокупность натуральных чисел меньше 6", "Совокупность красивых знаменитостей", "Совокупность цветов радуги", "Совокупность вкусных блюд"],
+    s1e1s1: "Шаг 1 — Проверяем чёткость определения каждой группы:",
+    s1e1aYes: "A — множество ✓:",
+    s1e1aNo: "B — не множество ✗:",
+    s1e1cYes: "C — множество ✓:",
+    s1e1dNo: "D — не множество ✗:",
+    s1e1aYesText: "Натуральные числа меньше 6 → определённо:",
+    s1e1aNoText: "«Красивый» — субъективно, у каждого своё мнение.",
+    s1e1cYesText: "Цвета радуги определённы: красный, оранжевый, жёлтый, зелёный, голубой, синий, фиолетовый.",
+    s1e1dNoText: "«Вкусный» очень относительно и субъективно.",
+    s1e1ans: "Ответ: A и C — множества.",
+
+    s1e2q: "Дано множество",
+    s1e2q2: "Определите, верно или неверно каждое утверждение:",
+    s1e2s1: "Шаг 1 — Определяем элементы множества P:",
+    s1e2s1text: "Элементы",
+    s1e2s1text2: "— это",
+    s1e2s1text3: "(чётные числа от 2 до 10).",
+    s1e2s2: "Шаг 2 — Проверяем каждое утверждение:",
+    s1e2a: "→ ВЕРНО (4 — элемент P)",
+    s1e2b: "→ НЕВЕРНО (7 не элемент P; 7 нечётное)",
+    s1e2c: "→ НЕВЕРНО (10 действительно элемент P, а не «не элемент»)",
+    s1e2d: "→ ВЕРНО (3 действительно не элемент P)",
+
+    s1e3q: "В классе 30 учеников, множество",
+    s1e3q2: "= ученики, любящие футбол, множество",
+    s1e3q3: "= ученики, любящие баскетбол. Дано",
+    s1e3q4: "и",
+    s1e3q5: "Найдите: (а) элементы, любящие оба вида спорта, (б) входит ли «Lane»",
+    s1e3q6: "или",
+    s1e3q7: "(в) сколько элементов в",
+    s1e3q8: "и сколько в",
+    s1e3s1: "Шаг 1 — Элементы, входящие и в A, и в B:",
+    s1e3memberA: "Элементы",
+    s1e3memberB: "Элементы",
+    s1e3both: "В обоих:",
+    s1e3bothAns: "River и Ash",
+    s1e3s2: "Шаг 2 — Статус «Lane»:",
+    s1e3laneNot: "«Lane» нет в списке элементов",
+    s1e3laneMath: "\\text{Lane} \notin A",
+    s1e3s3: "Шаг 3 — Считаем элементы:",
+    s1e3notation: "Обозначение мощности:",
+    s1e3nA: "(5 элементов в A)",
+    s1e3nB: "(4 элемента в B)",
+
+    sub2: "Раздел 2: Запись и способы задания множества",
+    s2p1: "Множества обычно обозначают",
+    s2p1b: "заглавными буквами",
+    s2p2: "например",
+    s2p3: "а их элементы записывают в",
+    s2p4: "фигурных скобках",
+    s2p5: ". Есть",
+    s2p6: "два основных способа",
+    s2p7: "задать множество:",
+    s2way1title: "① Словами (описание)",
+    s2way1desc: "Описывает принадлежность предложением.",
+    s2way1ex: "Например:",
+    s2way1exText: "«Множество натуральных чисел меньше 5»",
+    s2way1means: "Значит:",
+    s2way2title: "② Перечислением",
+    s2way2desc: "Перечисляет все элементы по одному в фигурных скобках.",
+    s2way2ex: "Например:",
+    s2way2note: "(порядок не важен, повторов нет)",
+    s2rulesTitle: "Важные правила записи:",
+    s2rules: [
+      "Каждый элемент записывается только один раз (без повторов)",
+      "Элементы разделяются запятыми",
+      "Порядок элементов не влияет на множество",
+    ],
+    s2rulesEnd: "равно",
+    s2tip: "💡 Совет: для множеств с очень большим или бесконечным числом элементов используйте многоточие (...) для продолжающейся закономерности. Пример: {2, 4, 6, 8, ...} для всех положительных чётных чисел.",
+
+    s2e1q: "Задайте следующие множества перечислением:",
+    s2e1opts: ["Множество гласных букв алфавита", "Множество натуральных чисел меньше 8"],
+    s2e1aTitle: "а. Гласные:",
+    s2e1aDesc: "Описание: «Множество гласных букв алфавита»",
+    s2e1aRoster: "Перечислением:",
+    s2e1bTitle: "б. Натуральные числа меньше 8:",
+    s2e1bDesc: "Описание: «Множество натуральных чисел меньше 8»",
+    s2e1bRoster: "Перечислением:",
+
+    s2e2q1: "Дано",
+    s2e2q2: "Задайте множество",
+    s2e2q3: "словами! Затем найдите",
+    s2e2s1: "Шаг 1 — Находим закономерность:",
+    s2e2s2: "Шаг 2 — Формулируем описание:",
+    s2e2pattern: "Закономерность: числа, кратные 3, от 3 до 15",
+    s2e2words: "Словами:",
+    s2e2wordsText: "«Множество чисел, кратных 3, не больше 15»",
+    s2e2s3: "Шаг 3 — Считаем элементы:",
+    s2e2count: "Всего 5 элементов, значит",
+
+    s2e3q1: "Множество",
+    s2e3q2: "задаётся словами как:",
+    s2e3q3: "«Множество простых чисел между 1 и 20»",
+    s2e3q4: "Множество",
+    s2e3q5: "— это множество чётных чисел между 10 и 20 (не включая 10 и 20). Задайте",
+    s2e3q6: "и",
+    s2e3q7: "перечислением, затем найдите элементы, входящие в оба множества!",
+    s2e3s1: "Шаг 1 — Выписываем простые числа между 1 и 20:",
+    s2e3primeNote: "Простое число делится только на 1 и на себя.",
+    s2e3s2: "Шаг 2 — Выписываем чётные числа между 10 и 20 (не включая):",
+    s2e3between: "Числа между 10 и 20 (не включая): 11, 12, 13, 14, 15, 16, 17, 18, 19",
+    s2e3even: "Чётные: 12, 14, 16, 18",
+    s2e3s3: "Шаг 3 — Находим элементы, входящие и в K, и в L:",
+    s2e3kMember: "Элементы K: 2, 3, 5, 7, 11, 13, 17, 19",
+    s2e3lMember: "Элементы L: 12, 14, 16, 18",
+    s2e3ans: "Общих элементов нет! (Множества K и L не пересекаются)",
+    s2e3ansNote: "Потому что простые числа > 2 всегда нечётные, а все элементы L чётные.",
+
+    sub3: "Раздел 3: Равные множества",
+    s3def: "Два множества называются",
+    s3defSame: "равными",
+    s3def2: "тогда и только тогда, когда у них",
+    s3def3: "в точности одни и те же элементы",
+    s3def4: "независимо от порядка. Используется символ",
+    s3defFormal: "📌 Формальное определение:",
+    s3defFormalText: "если каждый элемент",
+    s3defFormalText2: "является также элементом",
+    s3defFormalText3: "и наоборот.",
+    s3sameTitle: "✅ РАВНЫЕ множества:",
+    s3notSameTitle: "❌ НЕ РАВНЫЕ множества:",
+    s3sameNote: "(те же элементы, другой порядок)",
+    s3notSameNote: "(3-й элемент отличается)",
+    s3tip: "💡 Совет: два множества равны, если число элементов одинаково И каждый элемент совпадает. Если хоть один отличается, множества не равны!",
+
+    s3e1q: "Определите, равны ли множества в каждой паре:",
+    s3e1a: "Элементы одинаковы, порядок разный.",
+    s3e1aConc: "✓",
+    s3e1b: "3-й элемент отличается.",
+    s3e1bConc: "✗",
+    s3e1andBoth: "есть в R, но нет в S. Элемент",
+    s3e1andBoth2: "есть в S, но нет в R.",
+
+    s3e2q1: "Множество",
+    s3e2q2: "— множество делителей числа 12. Множество",
+    s3e2q3: "Верно ли, что",
+    s3e2q4: "? Объясните!",
+    s3e2s1: "Шаг 1 — Находим все делители числа 12:",
+    s3e2s2: "Шаг 2 — Сравниваем M и N:",
+    s3e2ans: "Все элементы одинаковы, значит",
+
+    s3e3q1: "Множество",
+    s3e3q2: "— множество натуральных чисел, квадрат которых меньше 30. Множество",
+    s3e3q3: "Верно ли, что",
+    s3e3q4: "?",
+    s3e3s1: "Шаг 1 — Определяем элементы X:",
+    s3e3cond: "Найдите натуральные числа",
+    s3e3cond2: "такие, что",
+    s3e3s2: "Шаг 2 — Сравниваем X и Y:",
+    s3e3ans: "Оба множества равны!",
+
+    sub4: "Раздел 4: Конечные, пустые и бесконечные множества",
+    s4p1: "По",
+    s4p1b: "числу элементов",
+    s4p2: "множества делятся на три вида:",
+    s4fin: "1️⃣ Конечное множество",
+    s4finDef: "Множество с определённым, поддающимся подсчёту числом элементов. Запись:",
+    s4finEx: "для некоторого неотрицательного целого",
+    s4empty: "2️⃣ Пустое множество",
+    s4emptyDef: "Множество, в котором",
+    s4emptyDefB: "совсем нет элементов",
+    s4emptyDef2: "",
+    s4emptyDef3: "и",
+    s4emptyWarn: "⚠️ Внимание:",
+    s4emptyWarnText: ". Записывается",
+    s4inf: "НЕ является пустым множеством! В нём один элемент — число 0.",
+    s4infDef: "Множество, в котором",
+    s4infDefB: "3️⃣ Бесконечное множество",
+    s4infDef2: "неограниченное число элементов",
+    s4infDef3: ". При перечислении всегда используется",
+    s4tip: "💡 Совет: простой способ: если можно досчитать до конца → конечное. Если тянется бесконечно → бесконечное. Если внутри ничего нет → пустое!",
+
+    s4e1q: "Определите вид каждого множества (конечное, пустое или бесконечное):",
+    s4e1opts: ["Множество дней недели", "Множество отрицательных целых чисел", "Множество натуральных чисел между 5 и 6"],
+    s4e1a: "Дни недели: Пн, Вт, Ср, Чт, Пт, Сб, Вс → 7 дней.",
+    s4e1aType: "Конечное",
+    s4e1b: "Отрицательные целые числа: ... тянутся бесконечно.",
+    s4e1bType: "Бесконечное",
+    s4e1c: "Натуральных чисел между 5 и 6 → нет.",
+    s4e1cType: "Пустое множество",
+
+    s4e2q1: "Множество",
+    s4e2q2: "— множество нечётных чисел между 10 и 22. Найдите элементы",
+    s4e2q3: ", вид и значение",
+    s4e2s1: "Шаг 1 — Выписываем нечётные числа между 10 и 22:",
+    s4e2between: "Числа между 10 и 22: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21",
+    s4e2odd: "Нечётные: 11, 13, 15, 17, 19, 21",
+    s4e2s2: "Шаг 2 — Определяем вид и число элементов:",
+    s4e2canCount: "У множества T конечное, поддающееся подсчёту число элементов.",
+    s4e2type: "Вид: конечное множество",
+
+    s4e3q: "Для каждого определения множества ниже определите его вид (конечное/пустое/бесконечное) и обоснуйте!",
+    s4e3opts: ["Множество целых чисел, квадрат которых равен", "Множество положительных чисел, кратных 7", "Множество простых чисел между 1 и 50"],
+    s4e3aTitle: "а. Целые числа с квадратом = -4:",
+    s4e3aText: "Квадрат любого числа всегда ≥ 0, никогда не отрицателен. Ни одно целое число не удовлетворяет",
+    s4e3aType: "Вид: пустое множество →",
+    s4e3bTitle: "б. Положительные числа, кратные 7:",
+    s4e3bText: "Чисел, кратных 7, неограниченно много (7, 14, 21, ... без конца).",
+    s4e3bType: "Вид: бесконечное множество",
+    s4e3cTitle: "в. Простые числа между 1 и 50:",
+    s4e3cText: "Есть верхняя граница (50), поэтому элементы можно полностью сосчитать.",
+    s4e3cType: "Вид: конечное множество",
+  },
 };
 
 const PengertianKeanggotaanPage = () => {
@@ -822,7 +1542,7 @@ const PengertianKeanggotaanPage = () => {
                 <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-green-300">{t.s1defTitle}</p>
                   <p className="font-body text-sm text-white/80 leading-relaxed">
-                    <strong className="text-green-300">{lang === "id" ? "Himpunan" : lang === "en" ? "A set" : "集合"}</strong>{" "}
+                    <strong className="text-green-300">{pickLang({ id: "Himpunan", en: "A set", ja: "集合", "ms-MY": "Set", "zh-CN": "集合", ru: "Множество" }, lang)}</strong>{" "}
                     {t.s1def} <strong>{t.s1def2}</strong>, {t.s1def3}
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
@@ -842,20 +1562,20 @@ const PengertianKeanggotaanPage = () => {
                   <div className="bg-slate-900/50 rounded-lg p-3 space-y-2">
                     <p className="font-body text-xs font-semibold text-cyan-300">{t.s1memberTitle}</p>
                     <p className="font-body text-sm text-white/80">
-                      {lang === "id" ? "Jika objek" : lang === "en" ? "If object" : "物体"}{" "}
+                      {pickLang({ id: "Jika objek", en: "If object", ja: "物体", "ms-MY": "Jika objek", "zh-CN": "如果对象", ru: "Если объект" }, lang)}{" "}
                       <InlineMath math="x" />{" "}
                       <strong>{t.s1memberIn}</strong>{" "}
-                      {lang === "id" ? "dalam himpunan" : lang === "en" ? "the set" : "が集合"}{" "}
-                      <InlineMath math="A" />, {lang === "id" ? "ditulis:" : lang === "en" ? "written:" : "書き方："}{" "}
-                      <InlineMath math="x \in A" /> ({lang === "id" ? `"x ${t.s1memberInText} A"` : lang === "en" ? `"x ${t.s1memberInText} A"` : `「x は A ${t.s1memberInText}」`})
+                      {pickLang({ id: "dalam himpunan", en: "the set", ja: "が集合", "ms-MY": "set", "zh-CN": "属于集合", ru: "принадлежит множеству" }, lang)}{" "}
+                      <InlineMath math="A" />, {pickLang({ id: "ditulis:", en: "written:", ja: "書き方：", "ms-MY": "ditulis:", "zh-CN": "记作：", ru: "записывается:" }, lang)}{" "}
+                      <InlineMath math="x \in A" /> ({lang === "ja" ? `「x は A ${t.s1memberInText}」` : `"x ${t.s1memberInText} A"`})
                     </p>
                     <p className="font-body text-sm text-white/80">
-                      {lang === "id" ? "Jika objek" : lang === "en" ? "If object" : "物体"}{" "}
+                      {pickLang({ id: "Jika objek", en: "If object", ja: "物体", "ms-MY": "Jika objek", "zh-CN": "如果对象", ru: "Если объект" }, lang)}{" "}
                       <InlineMath math="x" />{" "}
                       <strong>{t.s1memberOut}</strong>{" "}
-                      {lang === "id" ? "dalam himpunan" : lang === "en" ? "the set" : "が集合"}{" "}
-                      <InlineMath math="A" />, {lang === "id" ? "ditulis:" : lang === "en" ? "written:" : "書き方："}{" "}
-                      <InlineMath math="x \notin A" /> ({lang === "id" ? `"x ${t.s1memberOutText} A"` : lang === "en" ? `"x ${t.s1memberOutText} A"` : `「x は A ${t.s1memberOutText}」`})
+                      {pickLang({ id: "dalam himpunan", en: "the set", ja: "が集合", "ms-MY": "set", "zh-CN": "属于集合", ru: "принадлежит множеству" }, lang)}{" "}
+                      <InlineMath math="A" />, {pickLang({ id: "ditulis:", en: "written:", ja: "書き方：", "ms-MY": "ditulis:", "zh-CN": "记作：", ru: "записывается:" }, lang)}{" "}
+                      <InlineMath math="x \notin A" /> ({lang === "ja" ? `「x は A ${t.s1memberOutText}」` : `"x ${t.s1memberOutText} A"`})
                     </p>
                   </div>
                   <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
@@ -941,12 +1661,12 @@ const PengertianKeanggotaanPage = () => {
                       </div>
                       <p><strong>{t.s1e3s2}</strong></p>
                       <div className="bg-slate-900/50 rounded p-3">
-                        <p>{t.s1e3laneNot} <InlineMath math="A" />{lang === "ja" ? "のリストにありません" : lang === "en" ? ", so:" : ", maka:"}</p>
+                        <p>{t.s1e3laneNot} <InlineMath math="A" />{pickLang({ id: ", maka:", en: ", so:", ja: "のリストにありません", "ms-MY": ", maka:", "zh-CN": "，所以：", ru: ", значит:" }, lang)}</p>
                         <p className="text-primary font-semibold"><InlineMath math={t.s1e3laneMath} /></p>
                       </div>
                       <p><strong>{t.s1e3s3}</strong></p>
                       <div className="bg-slate-900/50 rounded p-3">
-                        <p>{t.s1e3notation} <InlineMath math="n(A)" /> {lang === "ja" ? "と" : lang === "en" ? "and" : "dan"} <InlineMath math="n(B)" /></p>
+                        <p>{t.s1e3notation} <InlineMath math="n(A)" /> {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} <InlineMath math="n(B)" /></p>
                         <p><InlineMath math="n(A) = 5" /> {t.s1e3nA}</p>
                         <p><InlineMath math="n(B) = 4" /> {t.s1e3nB}</p>
                       </div>
@@ -1144,26 +1864,26 @@ const PengertianKeanggotaanPage = () => {
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">{t.s3e1q}</p>
                     <ul className="font-body text-sm text-white/80 mt-2 space-y-2 list-[lower-alpha] list-inside">
-                      <li><InlineMath math="P = \{a, b, c, d\}" /> {lang === "id" ? "dan" : lang === "en" ? "and" : "と"} <InlineMath math="Q = \{d, c, a, b\}" /></li>
-                      <li><InlineMath math="R = \{1, 2, 3, 4\}" /> {lang === "id" ? "dan" : lang === "en" ? "and" : "と"} <InlineMath math="S = \{1, 2, 3, 5\}" /></li>
+                      <li><InlineMath math="P = \{a, b, c, d\}" /> {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} <InlineMath math="Q = \{d, c, a, b\}" /></li>
+                      <li><InlineMath math="R = \{1, 2, 3, 4\}" /> {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} <InlineMath math="S = \{1, 2, 3, 5\}" /></li>
                     </ul>
                   </div>
                   <div className="bg-green-500/5 border border-green-500/20 rounded-lg p-4">
                     <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.solution}:</p>
                     <div className="space-y-3 font-body text-sm text-white/80">
                       <div>
-                        <p><strong>a. P {lang === "en" ? "vs" : "vs"} Q:</strong></p>
+                        <p><strong>a. P {pickLang({ id: "vs", en: "vs", ja: "vs", "ms-MY": "vs", "zh-CN": "vs", ru: "vs" }, lang)} Q:</strong></p>
                         <div className="bg-slate-900/50 rounded p-3 mt-1">
                           <p>{t.s3e1a}</p>
                           <p className="text-green-400 font-semibold"><InlineMath math="P = Q" /> {t.s3e1aConc}</p>
                         </div>
                       </div>
                       <div>
-                        <p><strong>b. R {lang === "en" ? "vs" : "vs"} S:</strong></p>
+                        <p><strong>b. R {pickLang({ id: "vs", en: "vs", ja: "vs", "ms-MY": "vs", "zh-CN": "vs", ru: "vs" }, lang)} S:</strong></p>
                         <div className="bg-slate-900/50 rounded p-3 mt-1">
                           <p>R: 1, 2, 3, <strong className="text-red-400">4</strong></p>
                           <p>S: 1, 2, 3, <strong className="text-red-400">5</strong></p>
-                          <p>{lang === "id" ? "Anggota" : lang === "en" ? "Member" : "要素"} "4" {t.s3e1andBoth} "5" {t.s3e1andBoth2}</p>
+                          <p>{pickLang({ id: "Anggota", en: "Member", ja: "要素", "ms-MY": "Ahli", "zh-CN": "元素", ru: "Элемент" }, lang)} "4" {t.s3e1andBoth} "5" {t.s3e1andBoth2}</p>
                           <p className="text-red-400 font-semibold"><InlineMath math="R \neq S" /> {t.s3e1bConc}</p>
                         </div>
                       </div>
@@ -1254,20 +1974,20 @@ const PengertianKeanggotaanPage = () => {
                     <div className="bg-green-900/30 border border-green-700/30 rounded-lg p-3">
                       <p className="font-body text-sm font-semibold text-green-400 mb-1">{t.s4fin}</p>
                       <p className="font-body text-sm text-white/80">
-                        {t.s4finDef} <InlineMath math="n(A) = k" /> {t.s4finEx} <InlineMath math="k" />{lang === "ja" ? "）。" : "."}</p>
+                        {t.s4finDef} <InlineMath math="n(A) = k" /> {t.s4finEx} <InlineMath math="k" />{pickLang({ id: ".", en: ".", ja: "）。", "ms-MY": ".", "zh-CN": "。", ru: "." }, lang)}</p>
                       <div className="bg-slate-900/50 rounded p-2 mt-2 space-y-1">
-                        <p className="font-body text-xs text-white/70">{lang === "id" ? "Contoh:" : lang === "en" ? "Example:" : "例："} <InlineMath math="A = \{2, 4, 6, 8\}" />, {lang === "id" ? "maka" : lang === "en" ? "so" : "よって"} <InlineMath math="n(A) = 4" /></p>
-                        <p className="font-body text-xs text-white/70">{lang === "id" ? "Contoh:" : lang === "en" ? "Example:" : "例："} <InlineMath math="B = \{a, b, c, d, e\}" />, {lang === "id" ? "maka" : lang === "en" ? "so" : "よって"} <InlineMath math="n(B) = 5" /></p>
+                        <p className="font-body text-xs text-white/70">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, lang)} <InlineMath math="A = \{2, 4, 6, 8\}" />, {pickLang({ id: "maka", en: "so", ja: "よって", "ms-MY": "maka", "zh-CN": "所以", ru: "значит" }, lang)} <InlineMath math="n(A) = 4" /></p>
+                        <p className="font-body text-xs text-white/70">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, lang)} <InlineMath math="B = \{a, b, c, d, e\}" />, {pickLang({ id: "maka", en: "so", ja: "よって", "ms-MY": "maka", "zh-CN": "所以", ru: "значит" }, lang)} <InlineMath math="n(B) = 5" /></p>
                       </div>
                     </div>
                     <div className="bg-slate-700/30 border border-slate-600/30 rounded-lg p-3">
                       <p className="font-body text-sm font-semibold text-slate-300 mb-1">{t.s4empty}</p>
                       <p className="font-body text-sm text-white/80">
-                        {t.s4emptyDef} <strong>{t.s4emptyDefB}</strong>{t.s4emptyDef2} <InlineMath math="\emptyset" /> {lang === "id" ? "atau" : lang === "en" ? "or" : "または"} <InlineMath math="\{\}" />{t.s4emptyDef3} <InlineMath math="n(\emptyset) = 0" />.
+                        {t.s4emptyDef} <strong>{t.s4emptyDefB}</strong>{t.s4emptyDef2} <InlineMath math="\emptyset" /> {pickLang({ id: "atau", en: "or", ja: "または", "ms-MY": "atau", "zh-CN": "或", ru: "или" }, lang)} <InlineMath math="\{\}" />{t.s4emptyDef3} <InlineMath math="n(\emptyset) = 0" />.
                       </p>
                       <div className="bg-slate-900/50 rounded p-2 mt-2 space-y-1">
-                        <p className="font-body text-xs text-white/70">{lang === "id" ? "Contoh:" : lang === "en" ? "Example:" : "例："} {lang === "id" ? "Himpunan bilangan prima yang genap selain 2 →" : lang === "en" ? "Set of even primes other than 2 →" : "2以外の偶数の素数の集合 →"} <InlineMath math="\emptyset" /></p>
-                        <p className="font-body text-xs text-white/70">{lang === "id" ? "Contoh:" : lang === "en" ? "Example:" : "例："} {lang === "id" ? "Himpunan bilangan asli antara 3 dan 4 →" : lang === "en" ? "Set of natural numbers between 3 and 4 →" : "3と4の間の自然数の集合 →"} <InlineMath math="\emptyset" /></p>
+                        <p className="font-body text-xs text-white/70">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, lang)} {pickLang({ id: "Himpunan bilangan prima yang genap selain 2 →", en: "Set of even primes other than 2 →", ja: "2以外の偶数の素数の集合 →", "ms-MY": "Set nombor perdana genap selain 2 →", "zh-CN": "除 2 以外的偶质数的集合 →", ru: "Множество чётных простых чисел, кроме 2 →" }, lang)} <InlineMath math="\emptyset" /></p>
+                        <p className="font-body text-xs text-white/70">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, lang)} {pickLang({ id: "Himpunan bilangan asli antara 3 dan 4 →", en: "Set of natural numbers between 3 and 4 →", ja: "3と4の間の自然数の集合 →", "ms-MY": "Set nombor asli antara 3 dan 4 →", "zh-CN": "3 和 4 之间的自然数的集合 →", ru: "Множество натуральных чисел между 3 и 4 →" }, lang)} <InlineMath math="\emptyset" /></p>
                         <p className="font-body text-xs text-red-400 mt-1">
                           {t.s4emptyWarn} <InlineMath math="\{0\}" /> {t.s4emptyWarnText}
                         </p>
@@ -1279,8 +1999,8 @@ const PengertianKeanggotaanPage = () => {
                         {t.s4infDef} <strong>{t.s4infDefB}</strong>{t.s4infDef2} <InlineMath math="..." /> {t.s4infDef3}
                       </p>
                       <div className="bg-slate-900/50 rounded p-2 mt-2 space-y-1">
-                        <p className="font-body text-xs text-white/70">{lang === "id" ? "Contoh:" : lang === "en" ? "Example:" : "例："} <InlineMath math="\mathbb{N} = \{1, 2, 3, 4, 5, ...\}" /></p>
-                        <p className="font-body text-xs text-white/70">{lang === "id" ? "Contoh:" : lang === "en" ? "Example:" : "例："} <InlineMath math="G = \{2, 4, 6, 8, ...\}" /></p>
+                        <p className="font-body text-xs text-white/70">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, lang)} <InlineMath math="\mathbb{N} = \{1, 2, 3, 4, 5, ...\}" /></p>
+                        <p className="font-body text-xs text-white/70">{pickLang({ id: "Contoh:", en: "Example:", ja: "例：", "ms-MY": "Contoh:", "zh-CN": "例：", ru: "Пример:" }, lang)} <InlineMath math="G = \{2, 4, 6, 8, ...\}" /></p>
                       </div>
                     </div>
                   </div>
@@ -1344,13 +2064,11 @@ const PengertianKeanggotaanPage = () => {
                     <p className="font-body text-sm text-white">{t.s4e3q}</p>
                     <ul className="font-body text-sm text-white/80 mt-2 space-y-1 list-[lower-alpha] list-inside">
                       <li>
-                        {lang === "id" ? "Himpunan bilangan bulat yang kuadratnya sama dengan" :
-                         lang === "en" ? "Set of integers whose square equals" :
-                         "二乗が"} <InlineMath math="-4" />
-                        {lang === "ja" ? "に等しい整数の集合" : ""}
+                        {pickLang({ id: "Himpunan bilangan bulat yang kuadratnya sama dengan", en: "Set of integers whose square equals", ja: "二乗が", "ms-MY": "Set integer yang kuasa duanya sama dengan", "zh-CN": "平方等于以下数值的整数的集合：", ru: "Множество целых чисел, квадрат которых равен" }, lang)} <InlineMath math="-4" />
+                        {pickLang({ id: "", en: "", ja: "に等しい整数の集合", "ms-MY": "", "zh-CN": "", ru: "" }, lang)}
                       </li>
-                      <li>{lang === "id" ? "Himpunan kelipatan 7 yang lebih dari 0" : lang === "en" ? "Set of multiples of 7 greater than 0" : "0より大きい7の倍数の集合"}</li>
-                      <li>{lang === "id" ? "Himpunan bilangan prima antara 1 dan 50" : lang === "en" ? "Set of prime numbers between 1 and 50" : "1から50の間の素数の集合"}</li>
+                      <li>{pickLang({ id: "Himpunan kelipatan 7 yang lebih dari 0", en: "Set of multiples of 7 greater than 0", ja: "0より大きい7の倍数の集合", "ms-MY": "Set gandaan 7 yang lebih besar daripada 0", "zh-CN": "大于 0 的 7 的倍数的集合", ru: "Множество положительных чисел, кратных 7" }, lang)}</li>
+                      <li>{pickLang({ id: "Himpunan bilangan prima antara 1 dan 50", en: "Set of prime numbers between 1 and 50", ja: "1から50の間の素数の集合", "ms-MY": "Set nombor perdana antara 1 dan 50", "zh-CN": "1 到 50 之间的质数的集合", ru: "Множество простых чисел между 1 и 50" }, lang)}</li>
                     </ul>
                   </div>
                   <div className="bg-red-500/5 border border-red-500/20 rounded-lg p-4">

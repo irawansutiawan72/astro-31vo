@@ -537,6 +537,522 @@ const translations = {
     s5e3unionFirst: "まず n(A∪B) を求める：",
     s5e3then: "次に：",
   },
+  "ms-MY": {
+    title: "RAJAH VENN",
+    subtitle: "Visualisasi Set · Operasi · Tafsiran",
+    breadcrumb: "Tingkatan 1 · Set · Matematik",
+    back: "Kembali ke Set",
+    easy: "Mudah", medium: "Sederhana", hard: "Sukar",
+    summary: "📌 Ringkasan",
+    problems: "📝 Soalan Latihan & Penyelesaian",
+    solution: "PENYELESAIAN",
+    step: "Langkah",
+    known: "Diberi",
+    example: "Contoh",
+
+    sub1: "Bahagian 1: Pengenalan Rajah Venn",
+    sub2: "Bahagian 2: Operasi Kesatuan",
+    sub3: "Bahagian 3: Operasi Persilangan",
+    sub4: "Bahagian 4: Operasi Beza Set",
+    sub5: "Bahagian 5: Operasi Pelengkap",
+
+    s1def: "ialah gambaran visual menggunakan bulatan bertindih (atau berasingan) untuk menunjukkan hubungan antara dua atau lebih set.",
+    s1rules: "Peraturan Melukis Rajah Venn:",
+    s1rulesList: [
+      "Set semesta (S) diwakili oleh segi empat tepat",
+      "Setiap set dilukis sebagai bulatan di dalam segi empat tepat",
+      "Ahli set ditulis di dalam bulatan yang sepadan",
+      "Ahli yang terdapat dalam dua set ditulis di kawasan bertindih",
+      "Ahli yang tidak terdapat dalam mana-mana set ditulis di luar semua bulatan",
+    ],
+    s1tip: "💡 Petua: Rajah Venn mula diperkenalkan oleh John Venn (1834–1923), seorang ahli matematik dan ahli falsafah British. Ia sangat berguna untuk menggambarkan hubungan set yang rumit!",
+    s1contextTitle: "Contoh Kontekstual: Ahli Kelab",
+    s1contextDesc: "30 murid Tingkatan 1C. Futsal = 8, Bola Keranjang = 7, Kedua-duanya = 5",
+    s1outsideLabel: "Di luar",
+    s1studentsLabel: "murid",
+    s1bothLabel: "Kedua-duanya",
+
+    s2def: "Kesatuan dua set A dan B, ditulis",
+    s2def2: "ialah set yang mengandungi semua ahli yang berada dalam A,",
+    s2def3: "atau",
+    s2def4: "dalam B, atau dalam kedua-duanya.",
+    s2formula: "📐 Rumus:",
+    s2tip: "💡 Petua: Kata kunci bagi 'kesatuan' = 'atau'. Bayangkan menggabungkan isi dua bekas menjadi satu — tanpa pengulangan!",
+    s2unionTitle: "A ∪ B (semua berlorek)",
+    s2pTitle: "Set semesta S dan soalan:",
+    s2primeLabel: "nombor perdana ≤ 10",
+    s2oddLabel: "nombor ganjil ≤ 10",
+
+    s2e1q: "Diberi",
+    s2e1q2: "Cari",
+    s2e1aTitle: "a. A ∪ B:",
+    s2e1bTitle: "b. A ∩ B:",
+    s2e1note: "Nota: Setiap ahli ditulis sekali sahaja dalam set, walaupun ia terdapat dalam kedua-dua set.",
+    s2e1s1: "Langkah 1 — Kenal pasti ahli setiap set:",
+    s2e1s2: "Langkah 2 — Kesatuan (semua ahli, tanpa pengulangan):",
+    s2e1s3: "Langkah 3 — Persilangan (ahli yang terdapat dalam kedua-duanya):",
+
+    s2e2q: "Diberi set semesta",
+    s2e2q2: "nombor asli ≤ 10,",
+    s2e2q3: "dan",
+    s2e2q4: "Cari",
+    s2e2p: "P = nombor perdana ≤ 10",
+    s2e2q_set: "Q = nombor ganjil ≤ 10",
+    s2e2s1: "Langkah 1 — Senaraikan ahli:",
+    s2e2s2: "Langkah 2 — Kesatuan P ∪ Q:",
+    s2e2s2desc: "(gabungkan semua, tanpa pengulangan)",
+    s2e2s3: "Langkah 3 — Persilangan P ∩ Q:",
+    s2e2s3desc: "(hanya ahli yang terdapat dalam P dan Q)",
+    s2e2primeMember: "Nombor perdana ≤ 10:",
+    s2e2oddMember: "Nombor ganjil ≤ 10:",
+    s2e2primeMath: "P = \\{2, 3, 5, 7\\}",
+    s2e2oddMath: "Q = \\{1, 3, 5, 7, 9\\}",
+
+    s2e3q: "Dalam sebuah kelas, 25 murid suka sukan, 20 suka muzik, dan 12 suka kedua-duanya. Jika jumlah murid ialah 40, berapa orang yang tidak suka kedua-duanya?",
+    s2e3s1: "Langkah 1 — Cari kesatuan:",
+    s2e3s2: "Langkah 2 — Cari yang tidak suka kedua-duanya:",
+    s2e3kw: "tidak suka kedua-duanya",
+    s2e3ans: "7 murid tidak suka sukan mahupun muzik.",
+
+    s3def: "Persilangan dua set A dan B, ditulis",
+    s3def2: "ialah set yang mengandungi ahli yang",
+    s3def3: "dalam A dan",
+    s3def4: "dan",
+    s3def5: "dalam B serentak.",
+    s3formula: "📐 Set:",
+    s3tip: "💡 Petua: Kata kunci bagi 'persilangan' = 'dan'. Cari siapa yang ada dalam kedua-dua kumpulan — berada dalam satu sahaja tidak cukup!",
+    s3intersTitle: "A ∩ B (bahagian tengah berlorek)",
+
+    s3e1q: "Cari persilangan set-set berikut:",
+    s3e1opts: ["A = {1,2,3,4,5} dan B = {3,4,5,6,7}", "C = {vokal} dan D = {a,b,c,d,e}"],
+    s3e1aTitle: "a. A ∩ B:",
+    s3e1bTitle: "b. C ∩ D:",
+    s3e1aText: "Ahli dalam A dan B:",
+    s3e1bText: "Vokal: {a,e,i,o,u}. Ahli dalam C dan D:",
+    s3e1note: "Hasil persilangan:",
+
+    s3e2q1: "Set semesta",
+    s3e2q2: "integer 1–20,",
+    s3e2q3: "dan",
+    s3e2q4: "Lukis Rajah Venn dan cari",
+    s3e2q5: "dan",
+    s3e2multOf4: "Gandaan 4 dari 1–20:",
+    s3e2multOf6: "Gandaan 6 dari 1–20:",
+    s3e2unionText: "Kesatuan (semua ahli):",
+    s3e2intersText: "Persilangan (dalam kedua-duanya):",
+    s3e2onlyP: "P sahaja:", s3e2onlyQ: "Q sahaja:", s3e2both: "P∩Q:",
+    s3e2outside: "Di luar P dan Q:",
+
+    s3e3q: "Satu tinjauan terhadap 40 murid: 20 minum teh setiap hari, 18 minum kopi setiap hari. Jika 5 murid tidak minum kedua-duanya, berapa orang minum kedua-duanya?",
+    s3e3s1: "Langkah 1 — Cari yang minum sekurang-kurangnya satu:",
+    s3e3s2: "Langkah 2 — Gunakan rumus kesatuan:",
+    s3e3ans: "Terdapat 3 murid yang minum teh dan kopi setiap hari.",
+
+    s4def: "Beza set A tolak B, ditulis",
+    s4def2: "ialah set yang mengandungi ahli dalam A",
+    s4def3: "tetapi BUKAN dalam",
+    s4def4: "B.",
+    s4formula: "📐 Rumus:",
+    s4tip: "💡 Petua: A − B ≠ B − A! Beza set tidak kalis tukar tertib. Tertib penting — set pertama ialah 'asas', set kedua ialah yang 'ditolak'.",
+    s4diffABTitle: "A − B (kiri berlorek)",
+    s4diffBATitle: "B − A (kanan berlorek)",
+
+    s4e1q: "Cari beza set bagi:",
+    s4e1opts: ["A = {1,2,3,4,5} dan B = {3,4,5,6,7}", ""],
+    s4e1a: "A − B (ahli A yang tiada dalam B):",
+    s4e1b: "B − A (ahli B yang tiada dalam A):",
+
+    s4e2q1: "Diberi",
+    s4e2q2: "dan",
+    s4e2q3: "Cari",
+    s4e2q4: "dan",
+    s4e2multOf3: "Gandaan 3 dari 1–15:", s4e2multOf5: "Gandaan 5 dari 1–15:",
+    s4e2a: "A − B (dalam A tetapi tidak dalam B):",
+    s4e2b: "B − A (dalam B tetapi tidak dalam A):",
+
+    s4e3q: "Daripada set semesta S = {a,b,c,d,e,f,g,h}, diberi M = {a,c,e,g} dan N = {b,c,d,e}. Cari (a) M−N, (b) N−M, (c) (M−N) ∪ (N−M).",
+    s4e3a: "(a) M − N (dalam M, tidak dalam N):",
+    s4e3b: "(b) N − M (dalam N, tidak dalam M):",
+    s4e3c: "(c) (M−N) ∪ (N−M):",
+    s4e3note: "Ini dinamakan Beza Simetri!",
+
+    s5def: "Pelengkap set A, ditulis",
+    s5def2: "atau",
+    s5def3: "ialah set yang mengandungi semua ahli set semesta",
+    s5def4: "yang BUKAN dalam A.",
+    s5formula: "📐 Rumus:",
+    s5tip: "💡 Petua: Sesuatu set dan pelengkapnya sentiasa 'melengkapkan' set semesta. Maka n(A) + n(Aᶜ) = n(S). Ini berguna untuk mencari satu apabila yang satu lagi diketahui!",
+    s5complTitle: "Aᶜ (luar A berlorek)",
+
+    s5e1q: "Diberi",
+    s5e1q2: "dan",
+    s5e1q3: "Cari",
+    s5e1qMath: "S = \\{1,2,3,4,5,6,7,8,9,10\\}",
+    s5e1aMath: "A = \\{2,4,6,8,10\\}",
+    s5e1s1: "Cari ahli S yang tiada dalam A:",
+    s5e1ans: "Pelengkap A mengandungi nombor ganjil dari 1 hingga 10.",
+
+    s5e2q1: "Set semesta",
+    s5e2q2: "huruf dalam perkataan MATHEMATICS,",
+    s5e2q3: "dan",
+    s5e2q4: "Cari",
+    s5e2s1: "Langkah 1 — Cari ahli S (tanpa pengulangan):",
+    s5e2wordNote: "Huruf dalam MATHEMATICS: M,A,T,H,E,M,A,T,I,C,S (ambil yang unik)",
+    s5e2s2: "Langkah 2 — Cari ahli B:",
+    s5e2s3: "Langkah 3 — Cari Bᶜ:",
+    s5e2BcText: "Ahli S yang tiada dalam B:",
+
+    s5e3q: "Diberi n(S) = 50, n(A) = 30, n(B) = 25, dan n(A ∩ B) = 10. Cari: (a) n(Aᶜ), (b) n(Bᶜ), (c) n((A∪B)ᶜ).",
+    s5e3a: "(a) n(Aᶜ):",
+    s5e3b: "(b) n(Bᶜ):",
+    s5e3c: "(c) n((A∪B)ᶜ):",
+    s5e3unionFirst: "Mula-mula cari n(A∪B):",
+    s5e3then: "Kemudian:",
+  },
+  "zh-CN": {
+    title: "维恩图",
+    subtitle: "集合的可视化 · 运算 · 解读",
+    breadcrumb: "七年级 · 集合 · 数学",
+    back: "返回集合",
+    easy: "简单", medium: "中等", hard: "困难",
+    summary: "📌 要点",
+    problems: "📝 练习题与解答",
+    solution: "解答",
+    step: "步骤",
+    known: "已知",
+    example: "例题",
+
+    sub1: "第1节：维恩图简介",
+    sub2: "第2节：并集运算",
+    sub3: "第3节：交集运算",
+    sub4: "第4节：差集运算",
+    sub5: "第5节：补集运算",
+
+    s1def: "是用相交（或分离）的圆圈直观表示两个或多个集合之间关系的图示。",
+    s1rules: "画维恩图的规则：",
+    s1rulesList: [
+      "全集（S）用矩形表示",
+      "每个集合在矩形内画成一个圆",
+      "集合的元素写在对应的圆内",
+      "同属两个集合的元素写在重叠区域",
+      "不属于任何集合的元素写在所有圆的外面",
+    ],
+    s1tip: "💡 小贴士：维恩图最早由英国数学家、哲学家约翰·维恩（1834–1923）提出。它非常适合表示复杂的集合关系！",
+    s1contextTitle: "情境示例：社团成员",
+    s1contextDesc: "七年级C班30名学生。足球 = 8人，篮球 = 7人，两项都参加 = 5人",
+    s1outsideLabel: "两项都不参加",
+    s1studentsLabel: "名学生",
+    s1bothLabel: "两项都参加",
+
+    s2def: "两个集合A和B的并集，记作",
+    s2def2: "是包含所有属于A、",
+    s2def3: "或",
+    s2def4: "属于B或同时属于两者的元素的集合。",
+    s2formula: "📐 公式：",
+    s2tip: "💡 小贴士：“并集”的关键词是“或”。想象把两个容器里的东西合在一起——重复的只算一次！",
+    s2unionTitle: "A ∪ B（全部涂色）",
+    s2pTitle: "全集S和题目：",
+    s2primeLabel: "≤ 10 的质数",
+    s2oddLabel: "≤ 10 的奇数",
+
+    s2e1q: "已知",
+    s2e1q2: "求",
+    s2e1aTitle: "a. A ∪ B:",
+    s2e1bTitle: "b. A ∩ B:",
+    s2e1note: "注意：每个元素在集合中只写一次，即使它同时出现在两个集合中。",
+    s2e1s1: "第1步——写出每个集合的元素：",
+    s2e1s2: "第2步——并集（所有元素，不重复）：",
+    s2e1s3: "第3步——交集（同时属于两者的元素）：",
+
+    s2e2q: "已知全集",
+    s2e2q2: "自然数 ≤ 10，",
+    s2e2q3: "和",
+    s2e2q4: "求",
+    s2e2p: "P = ≤ 10 的质数",
+    s2e2q_set: "Q = ≤ 10 的奇数",
+    s2e2s1: "第1步——列出元素：",
+    s2e2s2: "第2步——并集 P ∪ Q：",
+    s2e2s2desc: "（全部合并，不重复）",
+    s2e2s3: "第3步——交集 P ∩ Q：",
+    s2e2s3desc: "（只取同时属于P和Q的元素）",
+    s2e2primeMember: "≤ 10 的质数：",
+    s2e2oddMember: "≤ 10 的奇数：",
+    s2e2primeMath: "P = \\{2, 3, 5, 7\\}",
+    s2e2oddMath: "Q = \\{1, 3, 5, 7, 9\\}",
+
+    s2e3q: "某班有25名学生喜欢运动，20名喜欢音乐，12名两者都喜欢。如果全班共有40名学生，有多少人两者都不喜欢？",
+    s2e3s1: "第1步——求并集：",
+    s2e3s2: "第2步——求两者都不喜欢的人数：",
+    s2e3kw: "两者都不喜欢",
+    s2e3ans: "有7名学生既不喜欢运动也不喜欢音乐。",
+
+    s3def: "两个集合A和B的交集，记作",
+    s3def2: "是包含同时",
+    s3def3: "属于A且",
+    s3def4: "和",
+    s3def5: "属于B的元素的集合。",
+    s3formula: "📐 集合：",
+    s3tip: "💡 小贴士：“交集”的关键词是“且”。找出两个组里都有的人——只在其中一个组是不够的！",
+    s3intersTitle: "A ∩ B（中间涂色）",
+
+    s3e1q: "求下列集合的交集：",
+    s3e1opts: ["A = {1,2,3,4,5} 和 B = {3,4,5,6,7}", "C = {元音字母} 和 D = {a,b,c,d,e}"],
+    s3e1aTitle: "a. A ∩ B:",
+    s3e1bTitle: "b. C ∩ D:",
+    s3e1aText: "同属A和B的元素：",
+    s3e1bText: "元音字母：{a,e,i,o,u}。同属C和D的元素：",
+    s3e1note: "交集结果：",
+
+    s3e2q1: "全集",
+    s3e2q2: "1–20的整数，",
+    s3e2q3: "和",
+    s3e2q4: "画出维恩图并求",
+    s3e2q5: "和",
+    s3e2multOf4: "1–20中4的倍数：",
+    s3e2multOf6: "1–20中6的倍数：",
+    s3e2unionText: "并集（所有元素）：",
+    s3e2intersText: "交集（同时属于两者）：",
+    s3e2onlyP: "只属于P：", s3e2onlyQ: "只属于Q：", s3e2both: "P∩Q:",
+    s3e2outside: "在P和Q之外：",
+
+    s3e3q: "对40名学生的调查：20人每天喝茶，18人每天喝咖啡。如果有5人两者都不喝，有多少人两者都喝？",
+    s3e3s1: "第1步——求至少喝一种的人数：",
+    s3e3s2: "第2步——使用并集公式：",
+    s3e3ans: "有3名学生每天既喝茶又喝咖啡。",
+
+    s4def: "集合A与B的差集，记作",
+    s4def2: "是包含属于A",
+    s4def3: "但不属于",
+    s4def4: "B.",
+    s4formula: "📐 公式：",
+    s4tip: "💡 小贴士：A − B ≠ B − A！差集不满足交换律。顺序很重要——第一个集合是“被减集”，第二个是“减去的集合”。",
+    s4diffABTitle: "A − B（左边涂色）",
+    s4diffBATitle: "B − A（右边涂色）",
+
+    s4e1q: "求下列集合的差集：",
+    s4e1opts: ["A = {1,2,3,4,5} 和 B = {3,4,5,6,7}", ""],
+    s4e1a: "A − B（属于A但不属于B的元素）：",
+    s4e1b: "B − A（属于B但不属于A的元素）：",
+
+    s4e2q1: "已知",
+    s4e2q2: "和",
+    s4e2q3: "求",
+    s4e2q4: "和",
+    s4e2multOf3: "1–15中3的倍数：", s4e2multOf5: "1–15中5的倍数：",
+    s4e2a: "A − B（属于A但不属于B）：",
+    s4e2b: "B − A（属于B但不属于A）：",
+
+    s4e3q: "全集 S = {a,b,c,d,e,f,g,h}，已知 M = {a,c,e,g}，N = {b,c,d,e}。求 (a) M−N，(b) N−M，(c) (M−N) ∪ (N−M)。",
+    s4e3a: "(a) M − N（属于M但不属于N）：",
+    s4e3b: "(b) N − M（属于N但不属于M）：",
+    s4e3c: "(c) (M−N) ∪ (N−M):",
+    s4e3note: "这叫做对称差！",
+
+    s5def: "集合A的补集，记作",
+    s5def2: "或",
+    s5def3: "是包含全集中所有",
+    s5def4: "不属于A的元素的集合。",
+    s5formula: "📐 公式：",
+    s5tip: "💡 小贴士：一个集合与它的补集总能“补全”全集。所以 n(A) + n(Aᶜ) = n(S)。知道其中一个就能求另一个！",
+    s5complTitle: "Aᶜ（A的外部涂色）",
+
+    s5e1q: "已知",
+    s5e1q2: "和",
+    s5e1q3: "求",
+    s5e1qMath: "S = \\{1,2,3,4,5,6,7,8,9,10\\}",
+    s5e1aMath: "A = \\{2,4,6,8,10\\}",
+    s5e1s1: "求S中不属于A的元素：",
+    s5e1ans: "A的补集包含1到10中的奇数。",
+
+    s5e2q1: "全集",
+    s5e2q2: "单词 MATHEMATICS 中的字母，",
+    s5e2q3: "和",
+    s5e2q4: "求",
+    s5e2s1: "第1步——求S的元素（不重复）：",
+    s5e2wordNote: "MATHEMATICS中的字母：M,A,T,H,E,M,A,T,I,C,S（去掉重复）",
+    s5e2s2: "第2步——求B的元素：",
+    s5e2s3: "第3步——求Bᶜ：",
+    s5e2BcText: "S中不属于B的元素：",
+
+    s5e3q: "已知 n(S) = 50，n(A) = 30，n(B) = 25，n(A ∩ B) = 10。求：(a) n(Aᶜ)，(b) n(Bᶜ)，(c) n((A∪B)ᶜ)。",
+    s5e3a: "(a) n(Aᶜ):",
+    s5e3b: "(b) n(Bᶜ):",
+    s5e3c: "(c) n((A∪B)ᶜ):",
+    s5e3unionFirst: "先求 n(A∪B)：",
+    s5e3then: "然后：",
+  },
+  "ru": {
+    title: "ДИАГРАММА ВЕННА",
+    subtitle: "Наглядное представление множеств · Операции · Интерпретация",
+    breadcrumb: "7 класс · Множества · Математика",
+    back: "Назад к множествам",
+    easy: "Легко", medium: "Средне", hard: "Сложно",
+    summary: "📌 Кратко",
+    problems: "📝 Задачи для практики и решения",
+    solution: "РЕШЕНИЕ",
+    step: "Шаг",
+    known: "Дано",
+    example: "Пример",
+
+    sub1: "Раздел 1: Знакомство с диаграммами Венна",
+    sub2: "Раздел 2: Операция объединения",
+    sub3: "Раздел 3: Операция пересечения",
+    sub4: "Раздел 4: Операция разности",
+    sub5: "Раздел 5: Операция дополнения",
+
+    s1def: "— это наглядное изображение с помощью пересекающихся (или непересекающихся) кругов, показывающее связь между двумя и более множествами.",
+    s1rules: "Правила построения диаграммы Венна:",
+    s1rulesList: [
+      "Универсальное множество (S) изображается прямоугольником",
+      "Каждое множество рисуется кругом внутри прямоугольника",
+      "Элементы множества записываются внутри соответствующего круга",
+      "Элементы, принадлежащие двум множествам, записываются в области пересечения",
+      "Элементы, не входящие ни в одно множество, записываются вне всех кругов",
+    ],
+    s1tip: "💡 Совет: диаграммы Венна впервые предложил Джон Венн (1834–1923), британский математик и философ. Они очень помогают представить сложные отношения между множествами!",
+    s1contextTitle: "Пример из жизни: члены кружков",
+    s1contextDesc: "30 учеников 7 «В». Футбол = 8, баскетбол = 7, оба = 5",
+    s1outsideLabel: "Вне",
+    s1studentsLabel: "учеников",
+    s1bothLabel: "Оба",
+
+    s2def: "Объединение двух множеств A и B, записывается",
+    s2def2: "— это множество всех элементов, которые принадлежат A,",
+    s2def3: "или",
+    s2def4: "принадлежат B или принадлежат обоим.",
+    s2formula: "📐 Формула:",
+    s2tip: "💡 Совет: ключевое слово для «объединения» — «или». Представьте, что вы высыпаете содержимое двух коробок в одну — без повторов!",
+    s2unionTitle: "A ∪ B (всё закрашено)",
+    s2pTitle: "Универсальное множество S и задача:",
+    s2primeLabel: "простые числа ≤ 10",
+    s2oddLabel: "нечётные числа ≤ 10",
+
+    s2e1q: "Дано",
+    s2e1q2: "Найдите",
+    s2e1aTitle: "a. A ∪ B:",
+    s2e1bTitle: "b. A ∩ B:",
+    s2e1note: "Примечание: каждый элемент в множестве записывается один раз, даже если он есть в обоих множествах.",
+    s2e1s1: "Шаг 1 — Определяем элементы каждого множества:",
+    s2e1s2: "Шаг 2 — Объединение (все элементы, без повторов):",
+    s2e1s3: "Шаг 3 — Пересечение (элементы, входящие в оба):",
+
+    s2e2q: "Дано универсальное множество",
+    s2e2q2: "натуральные числа ≤ 10,",
+    s2e2q3: "и",
+    s2e2q4: "Найдите",
+    s2e2p: "P = простые числа ≤ 10",
+    s2e2q_set: "Q = нечётные числа ≤ 10",
+    s2e2s1: "Шаг 1 — Выписываем элементы:",
+    s2e2s2: "Шаг 2 — Объединение P ∪ Q:",
+    s2e2s2desc: "(объединяем всё, без повторов)",
+    s2e2s3: "Шаг 3 — Пересечение P ∩ Q:",
+    s2e2s3desc: "(только элементы, входящие и в P, и в Q)",
+    s2e2primeMember: "Простые числа ≤ 10:",
+    s2e2oddMember: "Нечётные числа ≤ 10:",
+    s2e2primeMath: "P = \\{2, 3, 5, 7\\}",
+    s2e2oddMath: "Q = \\{1, 3, 5, 7, 9\\}",
+
+    s2e3q: "В классе 25 учеников любят спорт, 20 — музыку, 12 — и то и другое. Если всего в классе 40 учеников, сколько не любят ни то ни другое?",
+    s2e3s1: "Шаг 1 — Находим объединение:",
+    s2e3s2: "Шаг 2 — Находим тех, кто не любит ничего из этого:",
+    s2e3kw: "не любят ни то ни другое",
+    s2e3ans: "7 учеников не любят ни спорт, ни музыку.",
+
+    s3def: "Пересечение двух множеств A и B, записывается",
+    s3def2: "— это множество элементов, которые принадлежат",
+    s3def3: "и A, и",
+    s3def4: "и",
+    s3def5: "B одновременно.",
+    s3formula: "📐 Множество:",
+    s3tip: "💡 Совет: ключевое слово для «пересечения» — «и». Ищите тех, кто есть в обеих группах: быть только в одной недостаточно!",
+    s3intersTitle: "A ∩ B (середина закрашена)",
+
+    s3e1q: "Найдите пересечение следующих множеств:",
+    s3e1opts: ["A = {1,2,3,4,5} и B = {3,4,5,6,7}", "C = {гласные} и D = {a,b,c,d,e}"],
+    s3e1aTitle: "a. A ∩ B:",
+    s3e1bTitle: "b. C ∩ D:",
+    s3e1aText: "Элементы, входящие и в A, и в B:",
+    s3e1bText: "Гласные: {a,e,i,o,u}. Элементы, входящие и в C, и в D:",
+    s3e1note: "Результат пересечения:",
+
+    s3e2q1: "Универсальное множество",
+    s3e2q2: "целые числа 1–20,",
+    s3e2q3: "и",
+    s3e2q4: "Постройте диаграмму Венна и найдите",
+    s3e2q5: "и",
+    s3e2multOf4: "Числа, кратные 4, от 1 до 20:",
+    s3e2multOf6: "Числа, кратные 6, от 1 до 20:",
+    s3e2unionText: "Объединение (все элементы):",
+    s3e2intersText: "Пересечение (входят в оба):",
+    s3e2onlyP: "Только P:", s3e2onlyQ: "Только Q:", s3e2both: "P∩Q:",
+    s3e2outside: "Вне P и Q:",
+
+    s3e3q: "Опрос 40 учеников: 20 пьют чай каждый день, 18 — кофе каждый день. Если 5 учеников не пьют ни то ни другое, сколько пьют и то и другое?",
+    s3e3s1: "Шаг 1 — Находим тех, кто пьёт хотя бы что-то одно:",
+    s3e3s2: "Шаг 2 — Используем формулу объединения:",
+    s3e3ans: "3 ученика каждый день пьют и чай, и кофе.",
+
+    s4def: "Разность множеств A и B, записывается",
+    s4def2: "— это множество элементов, принадлежащих A,",
+    s4def3: "но НЕ принадлежащих",
+    s4def4: "B.",
+    s4formula: "📐 Формула:",
+    s4tip: "💡 Совет: A − B ≠ B − A! Разность не обладает переместительным свойством. Порядок важен: первое множество — «основа», второе — «вычитаемое».",
+    s4diffABTitle: "A − B (закрашена левая часть)",
+    s4diffBATitle: "B − A (закрашена правая часть)",
+
+    s4e1q: "Найдите разность множеств:",
+    s4e1opts: ["A = {1,2,3,4,5} и B = {3,4,5,6,7}", ""],
+    s4e1a: "A − B (элементы A, не входящие в B):",
+    s4e1b: "B − A (элементы B, не входящие в A):",
+
+    s4e2q1: "Дано",
+    s4e2q2: "и",
+    s4e2q3: "Найдите",
+    s4e2q4: "и",
+    s4e2multOf3: "Числа, кратные 3, от 1 до 15:", s4e2multOf5: "Числа, кратные 5, от 1 до 15:",
+    s4e2a: "A − B (в A, но не в B):",
+    s4e2b: "B − A (в B, но не в A):",
+
+    s4e3q: "Универсальное множество S = {a,b,c,d,e,f,g,h}, даны M = {a,c,e,g} и N = {b,c,d,e}. Найдите (а) M−N, (б) N−M, (в) (M−N) ∪ (N−M).",
+    s4e3a: "(а) M − N (в M, но не в N):",
+    s4e3b: "(б) N − M (в N, но не в M):",
+    s4e3c: "(c) (M−N) ∪ (N−M):",
+    s4e3note: "Это называется симметрической разностью!",
+
+    s5def: "Дополнение множества A, записывается",
+    s5def2: "или",
+    s5def3: "— это множество всех элементов универсального множества",
+    s5def4: "которые НЕ принадлежат A.",
+    s5formula: "📐 Формула:",
+    s5tip: "💡 Совет: множество и его дополнение всегда «дополняют» друг друга до универсального. Поэтому n(A) + n(Aᶜ) = n(S). Это удобно: зная одно, находим другое!",
+    s5complTitle: "Aᶜ (закрашено вне A)",
+
+    s5e1q: "Дано",
+    s5e1q2: "и",
+    s5e1q3: "Найдите",
+    s5e1qMath: "S = \\{1,2,3,4,5,6,7,8,9,10\\}",
+    s5e1aMath: "A = \\{2,4,6,8,10\\}",
+    s5e1s1: "Находим элементы S, не входящие в A:",
+    s5e1ans: "Дополнение A состоит из нечётных чисел от 1 до 10.",
+
+    s5e2q1: "Универсальное множество",
+    s5e2q2: "буквы слова MATHEMATICS,",
+    s5e2q3: "и",
+    s5e2q4: "Найдите",
+    s5e2s1: "Шаг 1 — Находим элементы S (без повторов):",
+    s5e2wordNote: "Буквы слова MATHEMATICS: M,A,T,H,E,M,A,T,I,C,S (оставляем уникальные)",
+    s5e2s2: "Шаг 2 — Находим элементы B:",
+    s5e2s3: "Шаг 3 — Находим Bᶜ:",
+    s5e2BcText: "Элементы S, не входящие в B:",
+
+    s5e3q: "Дано n(S) = 50, n(A) = 30, n(B) = 25 и n(A ∩ B) = 10. Найдите: (а) n(Aᶜ), (б) n(Bᶜ), (в) n((A∪B)ᶜ).",
+    s5e3a: "(a) n(Aᶜ):",
+    s5e3b: "(b) n(Bᶜ):",
+    s5e3c: "(c) n((A∪B)ᶜ):",
+    s5e3unionFirst: "Сначала найдём n(A∪B):",
+    s5e3then: "Тогда:",
+  },
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -607,7 +1123,7 @@ const VennContextual = ({ t }: { t: T }) => (
       <text x="75" y="88" textAnchor="middle" fontSize="11" className="venn-text-a" fill="#a5f3fc" fontFamily="monospace">8 {t.s1studentsLabel}</text>
       <text x="75" y="103" textAnchor="middle" fontSize="10" className="venn-text-a" fill="#7dd3fc" fontFamily="monospace">→ 8−5=3</text>
       <text x="205" y="70" textAnchor="middle" fontSize="11" className="venn-text-b" fill="#c7d2fe" fontFamily="sans-serif" fontWeight="bold">
-        {t.lang === "ja" ? "バスケ" : "Basketball"}
+        {pickLang({ id: "Basketball", en: "Basketball", ja: "バスケ", "ms-MY": "Bola Keranjang", "zh-CN": "篮球", ru: "Баскетбол" }, (t as unknown as { lang: "id" }).lang)}
       </text>
       <text x="205" y="88" textAnchor="middle" fontSize="11" className="venn-text-b" fill="#c7d2fe" fontFamily="monospace">7 {t.s1studentsLabel}</text>
       <text x="205" y="103" textAnchor="middle" fontSize="10" className="venn-text-b" fill="#a5b4fc" fontFamily="monospace">→ 7−5=2</text>
@@ -664,7 +1180,7 @@ const DiagramVennPage = () => {
                 <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-cyan-300">{t.summary}</p>
                   <p className="font-body text-sm text-white/80">
-                    <strong className="text-cyan-300">{lang === "id" ? "Diagram Venn" : lang === "en" ? "A Venn Diagram" : "ベン図"}</strong>{" "}
+                    <strong className="text-cyan-300">{pickLang({ id: "Diagram Venn", en: "A Venn Diagram", ja: "ベン図", "ms-MY": "Rajah Venn", "zh-CN": "韦恩图", ru: "Диаграмма Венна" }, lang)}</strong>{" "}
                     {t.s1def}
                   </p>
                   <div className="bg-slate-900/50 rounded-lg p-3">
@@ -697,7 +1213,7 @@ const DiagramVennPage = () => {
                   </p>
                   <div className="bg-slate-900/50 rounded-lg p-3 space-y-2">
                     <p className="font-body text-xs font-semibold text-blue-300">{t.s2formula}</p>
-                    <div className="overflow-x-auto"><BlockMath math="A \cup B = \{x \mid x \in A \text{ or } x \in B\}"/></div>
+                    <div className="overflow-x-auto"><BlockMath math="A \cup B = \{x \mid x \in A \ \lor\  x \in B\}"/></div>
                     <div className="overflow-x-auto"><BlockMath math="n(A \cup B) = n(A) + n(B) - n(A \cap B)"/></div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -724,7 +1240,7 @@ const DiagramVennPage = () => {
                   <div className="flex items-center gap-2">{easyBadge}<span className="font-body font-semibold text-white">{t.example} 1</span></div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.s2e1q} <InlineMath math="A = \{1,2,3,4,5\}"/> {lang === "id" ? "dan" : lang === "en" ? "and" : "と"} <InlineMath math="B = \{3,4,5,6,7\}"/>. {t.s2e1q2} <InlineMath math="A \cup B"/> {lang === "id" ? "dan" : lang === "en" ? "and" : "と"} <InlineMath math="A \cap B"/>!
+                      {t.s2e1q} <InlineMath math="A = \{1,2,3,4,5\}"/> {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} <InlineMath math="B = \{3,4,5,6,7\}"/>. {t.s2e1q2} <InlineMath math="A \cup B"/> {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} <InlineMath math="A \cap B"/>!
                     </p>
                   </div>
                   <div className="bg-green-500/5 border border-green-500/20 rounded-lg p-4">
@@ -749,7 +1265,7 @@ const DiagramVennPage = () => {
                   <div className="flex items-center gap-2">{mediumBadge}<span className="font-body font-semibold text-white">{t.example} 2</span></div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.s2e2q} <InlineMath math="S"/> = {t.s2e2q2} <InlineMath math="{P}"/> = {t.s2e2p}, <InlineMath math="{Q}"/> = {t.s2e2q_set}. {t.s2e2q4} <InlineMath math="P \cup Q"/> {lang === "ja" ? "と" : lang === "en" ? "and" : "dan"} <InlineMath math="P \cap Q"/>!
+                      {t.s2e2q} <InlineMath math="S"/> = {t.s2e2q2} <InlineMath math="{P}"/> = {t.s2e2p}, <InlineMath math="{Q}"/> = {t.s2e2q_set}. {t.s2e2q4} <InlineMath math="P \cup Q"/> {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} <InlineMath math="P \cap Q"/>!
                     </p>
                   </div>
                   <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
@@ -769,9 +1285,7 @@ const DiagramVennPage = () => {
                         <BlockMath math="P \cap Q = \{3, 5, 7\}"/>
                       </div>
                       <p className="text-xs text-white/60">
-                        {lang === "id" ? "Catatan: 2 ada di P tapi bukan di Q (bukan ganjil), 1 dan 9 ada di Q tapi bukan di P (bukan prima)." :
-                         lang === "en" ? "Note: 2 is in P but not Q (not odd), 1 and 9 are in Q but not P (not prime)." :
-                         "注意：2はPにあるがQにはない（奇数でない）、1と9はQにあるがPにはない（素数でない）。"}
+                        {pickLang({ id: "Catatan: 2 ada di P tapi bukan di Q (bukan ganjil), 1 dan 9 ada di Q tapi bukan di P (bukan prima).", en: "Note: 2 is in P but not Q (not odd), 1 and 9 are in Q but not P (not prime).", ja: "注意：2はPにあるがQにはない（奇数でない）、1と9はQにあるがPにはない（素数でない）。", "ms-MY": "Catatan: 2 ada dalam P tetapi tidak dalam Q (bukan ganjil), 1 dan 9 ada dalam Q tetapi tidak dalam P (bukan perdana).", "zh-CN": "注意：2 在 P 中但不在 Q 中（不是奇数），1 和 9 在 Q 中但不在 P 中（不是质数）。", ru: "Примечание: 2 есть в P, но нет в Q (не нечётное), 1 и 9 есть в Q, но нет в P (не простые)." }, lang)}
                       </p>
                     </div>
                   </div>
@@ -816,7 +1330,7 @@ const DiagramVennPage = () => {
                   </p>
                   <div className="bg-slate-900/50 rounded-lg p-3 space-y-2">
                     <p className="font-body text-xs font-semibold text-green-300">{t.s3formula}</p>
-                    <div className="overflow-x-auto"><BlockMath math="A \cap B = \{x \mid x \in A \text{ and } x \in B\}"/></div>
+                    <div className="overflow-x-auto"><BlockMath math="A \cap B = \{x \mid x \in A \ \land\  x \in B\}"/></div>
                   </div>
                   <div className="flex justify-center">
                     <VennSvg title={t.s3intersTitle} shadeCenter/>
@@ -856,7 +1370,7 @@ const DiagramVennPage = () => {
                   <div className="flex items-center gap-2">{mediumBadge}<span className="font-body font-semibold text-white">{t.example} 2</span></div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.s3e2q1} <InlineMath math="S"/> = {t.s3e2q2} <InlineMath math="P"/> = {lang === "id" ? "kelipatan 4" : lang === "en" ? "multiples of 4" : "4の倍数"}, <InlineMath math="Q"/> = {lang === "id" ? "kelipatan 6" : lang === "en" ? "multiples of 6" : "6の倍数"}. {t.s3e2q4} <InlineMath math="P \cup Q"/> {t.s3e2q5} <InlineMath math="P \cap Q"/>!
+                      {t.s3e2q1} <InlineMath math="S"/> = {t.s3e2q2} <InlineMath math="P"/> = {pickLang({ id: "kelipatan 4", en: "multiples of 4", ja: "4の倍数", "ms-MY": "gandaan 4", "zh-CN": "4 的倍数", ru: "кратные 4" }, lang)}, <InlineMath math="Q"/> = {pickLang({ id: "kelipatan 6", en: "multiples of 6", ja: "6の倍数", "ms-MY": "gandaan 6", "zh-CN": "6 的倍数", ru: "кратные 6" }, lang)}. {t.s3e2q4} <InlineMath math="P \cup Q"/> {t.s3e2q5} <InlineMath math="P \cap Q"/>!
                     </p>
                   </div>
                   <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
@@ -872,7 +1386,7 @@ const DiagramVennPage = () => {
                       <div className="overflow-x-auto"><BlockMath math="P \cap Q = \{12\}"/></div>
                       <div className="bg-slate-800/60 rounded p-2 text-xs space-y-1 font-mono">
                         <p>{t.s3e2onlyP} 4,8,16,20 | {t.s3e2onlyQ} 6,18 | {t.s3e2both} 12</p>
-                        <p>{t.s3e2outside} {lang === "id" ? "bilangan 1–20 selain di P dan Q" : lang === "en" ? "numbers 1–20 not in P or Q" : "1〜20のうちPにもQにもない数"}</p>
+                        <p>{t.s3e2outside} {pickLang({ id: "bilangan 1–20 selain di P dan Q", en: "numbers 1–20 not in P or Q", ja: "1〜20のうちPにもQにもない数", "ms-MY": "nombor 1–20 yang bukan dalam P atau Q", "zh-CN": "1–20 中既不在 P 也不在 Q 中的数", ru: "числа 1–20, не входящие ни в P, ни в Q" }, lang)}</p>
                       </div>
                     </div>
                   </div>
@@ -911,11 +1425,11 @@ const DiagramVennPage = () => {
                 <div className="bg-orange-500/10 border border-orange-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-orange-300">{t.summary}</p>
                   <p className="font-body text-sm text-white/80">
-                    {t.s4def} <InlineMath math="A - B"/> {lang === "id" ? "atau" : lang === "en" ? "or" : "または"} <InlineMath math="A \setminus B"/>, {t.s4def2} <strong>{t.s4def3}</strong> {t.s4def4}
+                    {t.s4def} <InlineMath math="A - B"/> {pickLang({ id: "atau", en: "or", ja: "または", "ms-MY": "atau", "zh-CN": "或", ru: "или" }, lang)} <InlineMath math="A \setminus B"/>, {t.s4def2} <strong>{t.s4def3}</strong> {t.s4def4}
                   </p>
                   <div className="bg-slate-900/50 rounded-lg p-3 space-y-2">
                     <p className="font-body text-xs font-semibold text-orange-300">{t.s4formula}</p>
-                    <div className="overflow-x-auto"><BlockMath math="A - B = \{x \mid x \in A \text{ and } x \notin B\}"/></div>
+                    <div className="overflow-x-auto"><BlockMath math="A - B = \{x \mid x \in A \ \land\  x \notin B\}"/></div>
                     <div className="overflow-x-auto"><BlockMath math="n(A - B) = n(A) - n(A \cap B)"/></div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -933,8 +1447,8 @@ const DiagramVennPage = () => {
                   <div className="flex items-center gap-2">{easyBadge}<span className="font-body font-semibold text-white">{t.example} 1</span></div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.s4e1q} A = &#123;1,2,3,4,5&#125; {lang === "id" ? "dan" : lang === "en" ? "and" : "と"} B = &#123;3,4,5,6,7&#125;.{" "}
-                      {lang === "id" ? "Tentukan A−B dan B−A!" : lang === "en" ? "Find A−B and B−A!" : "A−B と B−A を求めなさい！"}
+                      {t.s4e1q} A = &#123;1,2,3,4,5&#125; {pickLang({ id: "dan", en: "and", ja: "と", "ms-MY": "dan", "zh-CN": "和", ru: "и" }, lang)} B = &#123;3,4,5,6,7&#125;.{" "}
+                      {pickLang({ id: "Tentukan A−B dan B−A!", en: "Find A−B and B−A!", ja: "A−B と B−A を求めなさい！", "ms-MY": "Cari A−B dan B−A!", "zh-CN": "求 A−B 和 B−A！", ru: "Найдите A−B и B−A!" }, lang)}
                     </p>
                   </div>
                   <div className="bg-green-500/5 border border-green-500/20 rounded-lg p-4">
@@ -953,7 +1467,7 @@ const DiagramVennPage = () => {
                   <div className="flex items-center gap-2">{mediumBadge}<span className="font-body font-semibold text-white">{t.example} 2</span></div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.s4e2q1}{lang !== "ja" && " "}<InlineMath math="A"/> = {lang === "id" ? "kelipatan 3 dari 1–15" : lang === "en" ? "multiples of 3 from 1–15" : "1〜15の3の倍数"} {t.s4e2q2} <InlineMath math="B"/> = {lang === "id" ? "kelipatan 5 dari 1–15" : lang === "en" ? "multiples of 5 from 1–15" : "1〜15の5の倍数"}. {t.s4e2q3} <InlineMath math="A - B"/> {t.s4e2q4} <InlineMath math="B - A"/>!
+                      {t.s4e2q1}{lang !== "ja" && " "}<InlineMath math="A"/> = {pickLang({ id: "kelipatan 3 dari 1–15", en: "multiples of 3 from 1–15", ja: "1〜15の3の倍数", "ms-MY": "gandaan 3 dari 1–15", "zh-CN": "1–15 中 3 的倍数", ru: "кратные 3 от 1 до 15" }, lang)} {t.s4e2q2} <InlineMath math="B"/> = {pickLang({ id: "kelipatan 5 dari 1–15", en: "multiples of 5 from 1–15", ja: "1〜15の5の倍数", "ms-MY": "gandaan 5 dari 1–15", "zh-CN": "1–15 中 5 的倍数", ru: "кратные 5 от 1 до 15" }, lang)}. {t.s4e2q3} <InlineMath math="A - B"/> {t.s4e2q4} <InlineMath math="B - A"/>!
                     </p>
                   </div>
                   <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
@@ -962,7 +1476,7 @@ const DiagramVennPage = () => {
                       <div className="bg-slate-900/50 rounded p-3 space-y-1">
                         <p>{t.s4e2multOf3} <InlineMath math="A = \{3, 6, 9, 12, 15\}"/></p>
                         <p>{t.s4e2multOf5} <InlineMath math="B = \{5, 10, 15\}"/></p>
-                        <p>{lang === "id" ? "Irisan A∩B:" : lang === "en" ? "Intersection A∩B:" : "共通部分A∩B:"} <InlineMath math="A \cap B = \{15\}"/></p>
+                        <p>{pickLang({ id: "Irisan A∩B:", en: "Intersection A∩B:", ja: "共通部分A∩B:", "ms-MY": "Persilangan A∩B:", "zh-CN": "交集 A∩B：", ru: "Пересечение A∩B:" }, lang)} <InlineMath math="A \cap B = \{15\}"/></p>
                       </div>
                       <p><strong>{t.s4e2a}</strong></p>
                       <div className="overflow-x-auto"><BlockMath math="A - B = \{3, 6, 9, 12\}"/></div>
@@ -1009,7 +1523,7 @@ const DiagramVennPage = () => {
                   </p>
                   <div className="bg-slate-900/50 rounded-lg p-3 space-y-2">
                     <p className="font-body text-xs font-semibold text-purple-300">{t.s5formula}</p>
-                    <div className="overflow-x-auto"><BlockMath math="A^c = \{x \mid x \in S \text{ and } x \notin A\}"/></div>
+                    <div className="overflow-x-auto"><BlockMath math="A^c = \{x \mid x \in S \ \land\  x \notin A\}"/></div>
                     <div className="overflow-x-auto"><BlockMath math="n(A^c) = n(S) - n(A)"/></div>
                   </div>
                   <div className="flex justify-center">
@@ -1044,7 +1558,7 @@ const DiagramVennPage = () => {
                   <div className="flex items-center gap-2">{mediumBadge}<span className="font-body font-semibold text-white">{t.example} 2</span></div>
                   <div className="bg-slate-800/50 rounded-lg p-4">
                     <p className="font-body text-sm text-white">
-                      {t.s5e2q1} <InlineMath math="S"/> = {t.s5e2q2} <InlineMath math="B"/> = {lang === "id" ? "huruf konsonan dalam kata MATEMATIKA" : lang === "en" ? "consonants in the word MATHEMATICS" : "MATHEMATICSの子音"}. {t.s5e2q4} <InlineMath math="B^c"/>!
+                      {t.s5e2q1} <InlineMath math="S"/> = {t.s5e2q2} <InlineMath math="B"/> = {pickLang({ id: "huruf konsonan dalam kata MATEMATIKA", en: "consonants in the word MATHEMATICS", ja: "MATHEMATICSの子音", "ms-MY": "huruf konsonan dalam perkataan MATHEMATICS", "zh-CN": "单词 MATHEMATICS 中的辅音字母", ru: "согласные буквы слова MATHEMATICS" }, lang)}. {t.s5e2q4} <InlineMath math="B^c"/>!
                     </p>
                   </div>
                   <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
@@ -1054,20 +1568,20 @@ const DiagramVennPage = () => {
                       <div className="bg-slate-900/50 rounded p-3">
                         <p className="text-xs">{t.s5e2wordNote}</p>
                         <p className="text-primary mt-1">
-                          {lang === "id" ? "S = {M, A, T, E, I, K}" : lang === "en" ? "S = {M, A, T, H, E, I, C, S}" : "S = {M, A, T, H, E, I, C, S}"}
+                          {pickLang({ id: "S = {M, A, T, E, I, K}", en: "S = {M, A, T, H, E, I, C, S}", ja: "S = {M, A, T, H, E, I, C, S}", "ms-MY": "S = {M, A, T, H, E, I, C, S}", "zh-CN": "S = {M, A, T, H, E, I, C, S}", ru: "S = {M, A, T, H, E, I, C, S}" }, lang)}
                         </p>
                       </div>
                       <p><strong>{t.s5e2s2}</strong></p>
                       <div className="bg-slate-900/50 rounded p-3">
                         <p>
-                          {lang === "id" ? "B = konsonan = {M, T, K}" : lang === "en" ? "B = consonants = {M, T, H, C, S}" : "B = 子音 = {M, T, H, C, S}"}
+                          {pickLang({ id: "B = konsonan = {M, T, K}", en: "B = consonants = {M, T, H, C, S}", ja: "B = 子音 = {M, T, H, C, S}", "ms-MY": "B = konsonan = {M, T, H, C, S}", "zh-CN": "B = 辅音 = {M, T, H, C, S}", ru: "B = согласные = {M, T, H, C, S}" }, lang)}
                         </p>
                       </div>
                       <p><strong>{t.s5e2s3}</strong></p>
                       <div className="bg-slate-900/50 rounded p-3">
                         <p>{t.s5e2BcText}</p>
                         <p className="text-primary mt-1">
-                          {lang === "id" ? "Bᶜ = vokal dalam S = {A, E, I}" : lang === "en" ? "Bᶜ = vowels in S = {A, E, I}" : "Bᶜ = Sの母音 = {A, E, I}"}
+                          {pickLang({ id: "Bᶜ = vokal dalam S = {A, E, I}", en: "Bᶜ = vowels in S = {A, E, I}", ja: "Bᶜ = Sの母音 = {A, E, I}", "ms-MY": "Bᶜ = vokal dalam S = {A, E, I}", "zh-CN": "Bᶜ = S 中的元音 = {A, E, I}", ru: "Bᶜ = гласные в S = {A, E, I}" }, lang)}
                         </p>
                       </div>
                     </div>
