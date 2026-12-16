@@ -519,7 +519,16 @@
       "quantitativeKnowledge2026": "Количественные знания — 2026",
       "quantitativeKnowledge2026Source": "44 задания с ответами и подробными решениями.",
       "mathReasoning": "Математические рассуждения (PM)",
-      "generalQuantitative": "Общие рассуждения — количественный компонент"
+      "mathReasoning2026": "Математические рассуждения — 2026",
+      "mathReasoning2026Description": "30 заданий с ответами и подробными решениями.",
+      "generalQuantitative": "Общие рассуждения — количественный компонент",
+      "generalQuantitativeButton": "Общие рассуждения",
+      "generalQuantitativeDescription": "4 задания с ответами и объяснениями.",
+      "showAnswerDiscussion": "Показать ответ и решение",
+      "hideAnswerDiscussion": "Скрыть решение",
+      "answer": "Ответ",
+      "tipsAndTricks": "Советы и приёмы",
+      "stepByStep": "Пошаговое решение"
     },
     "backToHome": "Назад на главную",
     "calculator": "КАЛЬКУЛЯТОР",

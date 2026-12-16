@@ -175,7 +175,16 @@
       "quantitativeKnowledge2026": "Quantitative Knowledge 2026",
       "quantitativeKnowledge2026Source": "44 questions with answers and explanations for each.",
       "mathReasoning": "Mathematical Reasoning (PM)",
-      "generalQuantitative": "General Reasoning – Quantitative"
+      "mathReasoning2026": "Mathematical Reasoning 2026",
+      "mathReasoning2026Description": "30 questions with answers and explanations for each.",
+      "generalQuantitative": "General Reasoning – Quantitative",
+      "generalQuantitativeButton": "General Reasoning",
+      "generalQuantitativeDescription": "4 questions with answers and explanations.",
+      "showAnswerDiscussion": "Show Answer and Explanation",
+      "hideAnswerDiscussion": "Hide Explanation",
+      "answer": "Answer",
+      "tipsAndTricks": "Tips and Tricks",
+      "stepByStep": "Step-by-Step Solution"
     },
     "backToHome": "Back to Home",
     "calculator": "CALCULATOR",

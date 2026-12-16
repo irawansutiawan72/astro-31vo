@@ -175,7 +175,16 @@
       "quantitativeKnowledge2026": "2026年 数量的知識",
       "quantitativeKnowledge2026Source": "全44問。各問に解答と解説があります。",
       "mathReasoning": "数学的推理（PM）",
-      "generalQuantitative": "一般的推論 — 数量分野"
+      "mathReasoning2026": "数学的推理 2026年",
+      "mathReasoning2026Description": "全30問。各問に解答と解説があります。",
+      "generalQuantitative": "一般的推論 — 数量分野",
+      "generalQuantitativeButton": "一般的推論",
+      "generalQuantitativeDescription": "解答と解説付きの4問。",
+      "showAnswerDiscussion": "解答と解説を表示",
+      "hideAnswerDiscussion": "解説を閉じる",
+      "answer": "解答",
+      "tipsAndTricks": "ヒントとコツ",
+      "stepByStep": "手順を追った解答"
     },
     "backToHome": "ホームに戻る",
     "calculator": "電卓",

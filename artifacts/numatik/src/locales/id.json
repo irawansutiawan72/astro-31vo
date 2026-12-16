@@ -175,7 +175,16 @@
       "quantitativeKnowledge2026": "Pengetahuan Kuantitatif Tahun 2026",
       "quantitativeKnowledge2026Source": "44 soal dengan jawaban dan pembahasan tiap soal.",
       "mathReasoning": "Penalaran Matematika (PM)",
-      "generalQuantitative": "Penalaran Umum – Kuantitatif"
+      "mathReasoning2026": "Penalaran Matematika Tahun 2026",
+      "mathReasoning2026Description": "30 soal dengan jawaban dan pembahasan tiap soal.",
+      "generalQuantitative": "Penalaran Umum – Kuantitatif",
+      "generalQuantitativeButton": "Penalaran Umum",
+      "generalQuantitativeDescription": "4 soal dengan jawaban dan pembahasan.",
+      "showAnswerDiscussion": "Lihat Jawaban dan Pembahasan",
+      "hideAnswerDiscussion": "Tutup Pembahasan",
+      "answer": "Jawaban",
+      "tipsAndTricks": "Tips dan Trik",
+      "stepByStep": "Step by Step Penyelesaian"
     },
     "backToHome": "Kembali ke Beranda",
     "calculator": "KALKULATOR",

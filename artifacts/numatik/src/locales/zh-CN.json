@@ -519,7 +519,16 @@
       "quantitativeKnowledge2026": "2026年数量知识",
       "quantitativeKnowledge2026Source": "共44题，每题附答案和解析。",
       "mathReasoning": "数学推理（PM）",
-      "generalQuantitative": "一般推理 — 数量方向"
+      "mathReasoning2026": "数学推理 2026年",
+      "mathReasoning2026Description": "共30题，每题附答案和解析。",
+      "generalQuantitative": "一般推理 — 数量方向",
+      "generalQuantitativeButton": "一般推理",
+      "generalQuantitativeDescription": "4道题，附答案和解析。",
+      "showAnswerDiscussion": "查看答案和解析",
+      "hideAnswerDiscussion": "收起解析",
+      "answer": "答案",
+      "tipsAndTricks": "技巧提示",
+      "stepByStep": "分步解答"
     },
     "backToHome": "返回主页",
     "calculator": "计算器",

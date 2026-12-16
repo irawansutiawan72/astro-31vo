@@ -293,6 +293,10 @@ const SmaTopicMenuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTopicMen
 const SmaIntensifUtbkPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPage"));
 const SmaIntensifUtbkPkPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPkPage"));
 const SmaIntensifUtbkPk2026Page = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPk2026Page"));
+const SmaIntensifUtbkPmPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPmPage"));
+const SmaIntensifUtbkPm2026Page = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPm2026Page"));
+const SmaIntensifUtbkPuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPuPage"));
+const SmaIntensifUtbkPenalaranUmumPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPenalaranUmumPage"));
 const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaGeometriRuangKedudukanPage"));
 const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
 const SmaJarakGarisBidangBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakGarisBidangBangunRuangPage"));
@@ -1714,6 +1718,10 @@ const AppInner = () => {
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt" element={<SmaIntensifUtbkPage />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif" element={<SmaIntensifUtbkPkPage />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2026" element={<SmaIntensifUtbkPk2026Page />} />
+            <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika" element={<SmaIntensifUtbkPmPage />} />
+            <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika/tahun-2026" element={<SmaIntensifUtbkPm2026Page />} />
+            <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif" element={<SmaIntensifUtbkPuPage />} />
+            <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum" element={<SmaIntensifUtbkPenalaranUmumPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode" element={<SmaTopicMenuPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug" element={<SmaTopicMenuPage />} />
             <Route
