@@ -8,6 +8,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useJenjang } from "@/hooks/useJenjang";
 
 const packages = [
   { id: 1, label: "Prediksi TKA Matematika 1", path: "/tka/paket-1", soal: 30 },
@@ -86,9 +87,89 @@ const allTopics: Topic[] = [
   { name: "Peluang", emoji: "🎲" },
 ];
 
+const TKASDMenuPage = () => {
+  const navigate = useNavigate();
+  const { isDark, theme } = useTheme();
+  const outerBg = isDark
+    ? "gradient-space"
+    : theme === "pastel"
+      ? "bg-gradient-to-br from-purple-50 via-white to-pink-50"
+      : theme === "forest"
+        ? "bg-gradient-to-br from-green-50 via-white to-emerald-50"
+        : theme === "sunset"
+          ? "bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50"
+          : "bg-gradient-to-br from-blue-50 via-white to-sky-50";
+
+  return (
+    <div className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
+      {isDark && <Starfield />}
+      <PageNavigation prevPath="/menu" />
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-4 py-10">
+        <header className={`relative mb-6 rounded-2xl border border-amber-500/30 p-5 text-center backdrop-blur ${isDark ? "bg-card/80" : "bg-white shadow-sm"}`}>
+          <img
+            src="/logo-numatik.png"
+            alt="Numatik"
+            className="absolute left-3 top-3 h-10 w-10 object-contain"
+          />
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-amber-500">
+            Tes Kemampuan Akademik
+          </p>
+          <h1 className="font-display text-xl font-bold text-amber-500">
+            MATEMATIKA — SD/MI
+          </h1>
+          <p className={`mt-2 text-xs ${isDark ? "text-white/60" : "text-gray-500"}`}>
+            Pilih paket soal dan pembahasan yang ingin dipelajari.
+          </p>
+        </header>
+
+        <section aria-label="Submenu Tes Kemampuan Akademik SD">
+          <button
+            type="button"
+            onClick={() => {
+              playPopSound();
+              navigate("/tka/sd/soal-pembahasan-2025-2026");
+            }}
+            className={`group flex w-full items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 ${
+              isDark
+                ? "border-amber-500/35 bg-card/70 text-white hover:bg-amber-500/10"
+                : "border-amber-300 bg-white text-gray-800 shadow-sm hover:bg-amber-50"
+            }`}
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
+              <Trophy className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-sm font-bold leading-snug text-amber-600">
+                Soal dan Pembahasan TKA Matematika 2025 - 2026
+              </span>
+              <span className={`mt-1 block text-xs ${isDark ? "text-white/55" : "text-gray-500"}`}>
+                30 soal · SD/MI
+              </span>
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-amber-500 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </button>
+        </section>
+
+        <button
+          type="button"
+          onClick={() => navigate("/menu")}
+          className={`mt-8 w-full rounded-xl border px-4 py-3 text-xs font-semibold transition ${
+            isDark
+              ? "border-white/10 bg-white/5 text-white/70 hover:border-amber-400"
+              : "border-gray-200 bg-white text-gray-600 hover:border-amber-400"
+          }`}
+        >
+          Kembali ke menu
+        </button>
+      </div>
+    </div>
+  );
+};
+
 
 const TKAPage = () => {
   const navigate = useNavigate();
+  const [jenjang] = useJenjang();
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
   const menuSurfaceStyle = {
@@ -163,11 +244,13 @@ const TKAPage = () => {
   };
 
   useLayoutEffect(() => {
-    if (lastPackageId === null) return;
+    if (jenjang === "sd" || lastPackageId === null) return;
     document.getElementById(`tka-prediction-package-${lastPackageId}`)
       ?.focus({ preventScroll: true });
     sessionStorage.removeItem("tka_last_package_v2");
-  }, [lastPackageId]);
+  }, [jenjang, lastPackageId]);
+
+  if (jenjang === "sd") return <TKASDMenuPage />;
 
   return (
     <div className="tka-menu-page relative min-h-screen flex flex-col items-center gradient-space overflow-x-hidden overflow-y-auto">

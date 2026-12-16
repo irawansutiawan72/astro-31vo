@@ -499,6 +499,7 @@ const OlimpiadeKesebangunanPage = lazy(() => import("./pages/OlimpiadeKesebangun
 const OlimpiadeTransformasiPage = lazy(() => import("./pages/OlimpiadeTransformasiPage"));
 const OlimpiadePeluangPage = lazy(() => import("./pages/OlimpiadePeluangPage"));
 const TKAPage = lazy(() => import("./pages/TKAPage"));
+const TKASD2026Page = lazy(() => import("./pages/tka/TKASD2026Page"));
 const TKAPrediksiMatematika2026Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Page"));
 const TKAPrediksiMatematika2026Paket2Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket2Page"));
 const TKAPrediksiMatematika2026Paket5Page = lazy(() => import("./pages/tka/TKAPrediksiMatematika2026Paket5Page"));
@@ -2348,6 +2349,7 @@ const AppInner = () => {
           <Route path="/olimpiade/transformasi-geometri" element={<OlimpiadeTransformasiPage />} />
           <Route path="/olimpiade/peluang" element={<OlimpiadePeluangPage />} />
           <Route path="/tka" element={<TKAPage />} />
+          <Route path="/tka/sd/soal-pembahasan-2025-2026" element={<TKASD2026Page />} />
           <Route path="/tka/tips" element={<TKATipsPage />} />
           <Route path="/tka/paket-1" element={<TKAPrediksiMatematika2026Page />} />
           <Route path="/tka/paket-2" element={<TKAPrediksiMatematika2026Paket2Page />} />

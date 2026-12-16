@@ -90,7 +90,8 @@ const MenuPage = () => {
     jenjang === "sd" &&
     (item.group === "learn" || item.group === "practice") &&
     item.key !== "animatedBook" &&
-    item.key !== "kokurikuler";
+    item.key !== "kokurikuler" &&
+    item.key !== "academic";
   const soonLabel = t("menu.jenjang.soon");
   const getMenuItemLabel = (item: MenuItemConfig) =>
     item.key === "ujiMandiri" && jenjang === "sma"
