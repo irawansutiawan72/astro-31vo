@@ -1797,6 +1797,67 @@
   font-weight: 900;
 }
 
+@media (max-width: 640px) and (orientation: portrait) {
+  .jenjang-picker {
+    padding: 12px;
+  }
+
+  .jenjang-picker-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .jenjang-choice {
+    padding: 12px 6px 10px;
+    border-radius: 16px;
+  }
+
+  .jenjang-choice-radio {
+    top: 6px;
+    right: 6px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .jenjang-choice-radio.is-selected {
+    width: 20px;
+    height: 20px;
+  }
+
+  .jenjang-choice-check {
+    font-size: 12px;
+  }
+
+  .jenjang-choice-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+    border-radius: 13px;
+  }
+
+  .jenjang-choice-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .jenjang-choice-name {
+    font-size: clamp(20px, 7vw, 28px);
+  }
+
+  .jenjang-choice-tagline {
+    min-height: 68px;
+    margin: 6px 0 8px;
+    font-size: 10px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .jenjang-choice-grades {
+    padding: 4px 5px;
+    font-size: 9px;
+  }
+}
+
 .menu-app-icon {
   display: grid;
   width: 36px;
