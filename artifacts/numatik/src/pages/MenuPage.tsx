@@ -86,6 +86,10 @@ const MenuPage = () => {
   const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
   const [jenjang, setJenjang] = useJenjang();
+  const getMenuItemLabel = (item: MenuItemConfig) =>
+    item.key === "ujiMandiri" && jenjang === "sma"
+      ? t("menu.ujiMandiriSma")
+      : t(`menuItems.${item.key}.label`);
 
   useEffect(() => {
     if (location.state?.showLearningWelcome !== true) return;
@@ -120,7 +124,7 @@ const MenuPage = () => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredMenuItems = MENU_ITEMS.filter((item) => {
     if (!normalizedQuery) return true;
-    const label = t(`menuItems.${item.key}.label`).toLowerCase();
+    const label = getMenuItemLabel(item).toLowerCase();
     const description = t(`menuItems.${item.key}.desc`).toLowerCase();
     return `${label} ${description}`.includes(normalizedQuery);
   });
@@ -285,7 +289,7 @@ const MenuPage = () => {
     <div className="menu-recent-strip" aria-label={t("menu.lastOpened")}>
       <span className="menu-recent-label">{t("menu.lastOpened")}</span>
       {recentItems.map((item) => {
-        const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
+        const label = normalizeBrandName(getMenuItemLabel(item));
         return isNativeApp ? (
           <button
             key={item.path}
@@ -316,7 +320,7 @@ const MenuPage = () => {
   const renderExpandedCard = (item: MenuItemConfig, desktop = false) => {
     const Icon = item.icon;
     const feedbackCardClass = item.key === "kritikSaran" && !desktop ? " menu-feedback-card" : "";
-    const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
+    const label = normalizeBrandName(getMenuItemLabel(item));
     const className = `menu-card menu-focusable menu-expanded-card${desktop ? " menu-expanded-card-desktop" : ""}${feedbackCardClass}`;
     const content = (
       <>
@@ -324,7 +328,7 @@ const MenuPage = () => {
           <Icon aria-hidden="true" className="menu-card-icon" />
         </span>
         <span className="menu-expanded-copy">
-          <span className="menu-card-title menu-expanded-title">{formatMenuLabel(t(`menuItems.${item.key}.label`))}</span>
+          <span className="menu-card-title menu-expanded-title">{formatMenuLabel(getMenuItemLabel(item))}</span>
           <span className="menu-card-description menu-expanded-description" title={desktop ? normalizeBrandName(t(`menuItems.${item.key}.desc`)) : undefined}>
             {normalizeBrandName(t(`menuItems.${item.key}.desc`))}
           </span>
@@ -353,7 +357,7 @@ const MenuPage = () => {
             <div className="menu-app-grid">
               {sectionItems.map((item) => {
                 const Icon = item.icon;
-                const label = normalizeBrandName(t(`menuItems.${item.key}.label`));
+                const label = normalizeBrandName(getMenuItemLabel(item));
                 const content = (
                   <>
                     {(section.group === "learn" || section.group === "practice") && (
@@ -369,13 +373,13 @@ const MenuPage = () => {
                         {item.key === "academic" ? (
                           <span className="menu-academic-label">
                             <span className="menu-academic-label-full">
-                              {formatMenuLabel(t(`menuItems.${item.key}.label`))}
+                              {formatMenuLabel(getMenuItemLabel(item))}
                             </span>
                             <span className="menu-academic-label-short">
                               {formatMenuLabel(t("menu.academic"))}
                             </span>
                           </span>
-                        ) : formatMenuLabel(t(`menuItems.${item.key}.label`))}
+                        ) : formatMenuLabel(getMenuItemLabel(item))}
                       </span>
                       <span className="menu-app-description">
                         {normalizeBrandName(t(`menuItems.${item.key}.desc`))}

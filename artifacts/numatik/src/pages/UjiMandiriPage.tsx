@@ -5,6 +5,8 @@ import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { useTheme } from "@/contexts/ThemeContext";
 import { playPopSound } from "@/hooks/useAudio";
+import { useJenjang } from "@/hooks/useJenjang";
+import { useTranslation } from "react-i18next";
 
 type Question = { question: string; options: string[]; answer: number };
 type Package = { level: number; title: string; description: string; color: string; questions: Question[] };
@@ -50,6 +52,8 @@ const packages: Package[] = [
 
 const UjiMandiriPage = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const [jenjang] = useJenjang();
   const { theme } = useTheme();
   const isLight = ["light", "forest", "pastel"].includes(theme);
   const [student, setStudent] = useState({ name: "", className: "" });
@@ -70,7 +74,7 @@ const UjiMandiriPage = () => {
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 md:px-8">
         <header className="rounded-3xl border p-6 md:p-8" style={{ background: isLight ? "var(--bg-card)" : "rgba(15,23,42,.72)", borderColor: "var(--border)" }}>
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div><div className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold" style={{ color: "#67e8f9", borderColor: "rgba(103,232,249,.3)" }}><ClipboardCheck className="size-4" /> UJI MATEMATIKA DASAR</div><h1 className="font-display text-3xl font-black tracking-tight md:text-5xl" style={{ color: "var(--text-primary)" }}>Cek level matematikamu</h1><p className="mt-2 max-w-2xl font-body text-sm leading-6" style={{ color: "var(--text-secondary)" }}>Pilih paket sesuai tantanganmu. Setiap paket berisi 5 soal pilihan ganda dan hasilnya tercatat di raport sesi ini.</p></div>
+            <div><div className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold" style={{ color: "#67e8f9", borderColor: "rgba(103,232,249,.3)" }}><ClipboardCheck className="size-4" /> {jenjang === "sma" ? t("menu.ujiMandiriSma") : t("menu.ujiMandiri")}</div><h1 className="font-display text-3xl font-black tracking-tight md:text-5xl" style={{ color: "var(--text-primary)" }}>Cek level matematikamu</h1><p className="mt-2 max-w-2xl font-body text-sm leading-6" style={{ color: "var(--text-secondary)" }}>Pilih paket sesuai tantanganmu. Setiap paket berisi 5 soal pilihan ganda dan hasilnya tercatat di raport sesi ini.</p></div>
             <div className="flex items-center gap-3 rounded-2xl border p-4" style={{ borderColor: "var(--border)", background: "var(--bg-secondary)" }}><UserRound className="size-7" style={{ color: "#22d3ee" }} /><div><p className="text-xs" style={{ color: "var(--text-secondary)" }}>Peserta</p><p className="font-display font-bold" style={{ color: "var(--text-primary)" }}>{student.name || "Nama belum diisi"}</p><p className="text-xs" style={{ color: "var(--text-secondary)" }}>{student.className || "Kelas belum diisi"}</p></div></div>
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2"><label className="flex flex-col gap-2 text-xs font-bold" style={{ color: "var(--text-secondary)" }}>Nama siswa<input value={student.name} onChange={(event) => setStudent({ ...student, name: event.target.value })} placeholder="Contoh: Aisyah" className="rounded-xl border px-4 py-3 text-sm outline-none" style={{ background: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text-primary)" }} /></label><label className="flex flex-col gap-2 text-xs font-bold" style={{ color: "var(--text-secondary)" }}>Kelas<input value={student.className} onChange={(event) => setStudent({ ...student, className: event.target.value })} placeholder="Contoh: VIII A" className="rounded-xl border px-4 py-3 text-sm outline-none" style={{ background: "var(--bg-secondary)", borderColor: "var(--border)", color: "var(--text-primary)" }} /></label></div>

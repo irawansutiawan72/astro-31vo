@@ -38,6 +38,10 @@ const MenuSidebar = ({
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const [jenjang] = useJenjang();
+  const getSidebarItemLabel = (item: MenuItemConfig) =>
+    item.key === "ujiMandiri" && jenjang === "sma"
+      ? t("menu.ujiMandiriSma")
+      : t(`menuItems.${item.key}.label`);
   const homePath = isNativeApp ? "/menu" : "/";
 
   const openItem = (item: MenuItemConfig) => {
@@ -110,12 +114,17 @@ const MenuSidebar = ({
         {MENU_ITEMS.filter((item) => item.group === "more" && item.key !== "donate" && item.key !== "settings" && item.key !== "biography" && (isNativeApp || !["kritikSaran", "gratitude", "reference"].includes(item.key))).map((item) => {
           const ItemIcon = item.icon;
           const isActive = activePath === item.path || location.pathname === item.path;
-          const label = normalizeMenuLabel(t(`menuItems.${item.key}.label`), i18n.language);
+          const label = normalizeMenuLabel(getSidebarItemLabel(item), i18n.language);
           const className = `menu-sidebar-link menu-focusable${isActive ? " is-active" : ""}`;
           const content = (
             <>
               <ItemIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
-              <span>{normalizeMenuLabel(t(`menu.${item.key}`), i18n.language)}</span>
+              <span>{normalizeMenuLabel(
+                item.key === "ujiMandiri" && jenjang === "sma"
+                  ? t("menu.ujiMandiriSma")
+                  : t(`menu.${item.key}`),
+                i18n.language,
+              )}</span>
             </>
           );
           const entry = isNativeApp ? (
