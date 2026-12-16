@@ -7,6 +7,9 @@ const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
   "/tugas-latihan-mandiri": {
     sma: "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri",
   },
+  "/uji-mandiri": {
+    sma: "/ruang-untuk-guru/sma/intensif-utbk-snbt",
+  },
 };
 
 export const resolveJenjangPath = (path: string, jenjang: JenjangAktif): string =>
