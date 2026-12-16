@@ -291,6 +291,8 @@ const GuruLayout = lazy(() => import("./components/GuruLayout"));
 const SmaPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPage"));
 const SmaTopicMenuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaTopicMenuPage"));
 const SmaIntensifUtbkPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPage"));
+const SmaIntensifUtbkPkPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPkPage"));
+const SmaIntensifUtbkPk2026Page = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPk2026Page"));
 const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaGeometriRuangKedudukanPage"));
 const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
 const SmaJarakGarisBidangBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakGarisBidangBangunRuangPage"));
@@ -1710,6 +1712,8 @@ const AppInner = () => {
             <Route path="/ruang-untuk-guru/sma" element={<SmaPage />} />
             <Route path="/ruang-untuk-guru/sd/*" element={<Navigate to="/ruang-untuk-guru" replace />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt" element={<SmaIntensifUtbkPage />} />
+            <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif" element={<SmaIntensifUtbkPkPage />} />
+            <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2026" element={<SmaIntensifUtbkPk2026Page />} />
             <Route path="/ruang-untuk-guru/sma/:mode" element={<SmaTopicMenuPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug" element={<SmaTopicMenuPage />} />
             <Route

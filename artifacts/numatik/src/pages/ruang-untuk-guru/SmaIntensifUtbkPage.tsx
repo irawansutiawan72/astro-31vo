@@ -1,4 +1,4 @@
-import { ArrowLeft, Brain, Calculator, Target } from "lucide-react";
+import { ArrowLeft, Brain, Calculator, ChevronRight, Target } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Starfield from "@/components/Starfield";
@@ -8,7 +8,12 @@ const SmaIntensifUtbkPage = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const topics = [
-    { key: "quantitativeKnowledge", icon: Calculator, title: t("menu.intensifUtbkTopics.quantitativeKnowledge") },
+    {
+      key: "quantitativeKnowledge",
+      icon: Calculator,
+      title: t("menu.intensifUtbkTopics.quantitativeKnowledge"),
+      path: "/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif",
+    },
     { key: "mathReasoning", icon: Brain, title: t("menu.intensifUtbkTopics.mathReasoning") },
     { key: "generalQuantitative", icon: Target, title: t("menu.intensifUtbkTopics.generalQuantitative") },
   ];
@@ -32,13 +37,21 @@ const SmaIntensifUtbkPage = () => {
               <button
                 key={topic.key}
                 type="button"
-                disabled
-                aria-disabled="true"
-                className="group flex cursor-not-allowed items-center gap-4 rounded-xl border border-border bg-card/80 px-5 py-4 text-left opacity-55"
+                disabled={!topic.path}
+                onClick={() => topic.path && navigate(topic.path)}
+                className={`group flex items-center gap-4 rounded-xl border border-border bg-card/80 px-5 py-4 text-left transition-all ${
+                  topic.path
+                    ? "cursor-pointer hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10"
+                    : "cursor-not-allowed opacity-55"
+                }`}
               >
                 <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
                 <span className="flex-1 font-body text-sm text-white">{topic.title}</span>
-                <span className="ml-auto text-xs font-display text-primary">{t("menu.intensifUtbkSoon")}</span>
+                {topic.path ? (
+                  <ChevronRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                ) : (
+                  <span className="ml-auto text-xs font-display text-primary">{t("menu.intensifUtbkSoon")}</span>
+                )}
               </button>
             );
           })}
