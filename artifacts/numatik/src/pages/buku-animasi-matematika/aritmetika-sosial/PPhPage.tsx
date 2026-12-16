@@ -12,6 +12,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const PPhPage = () => {
@@ -584,10 +585,526 @@ const PPhPage = () => {
 
       backBtn: "← 社会算数に戻る",
     },
+  "ms-MY": {
+      pageTitle: "CUKAI PENDAPATAN (PPh)",
+      pageSub: "Tingkatan 1 · Aritmetik Sosial · Matematik",
+      taxName: "Cukai Pendapatan",
+      taxFull: "Cukai Pendapatan",
+      note: "Nota: Halaman ini menggunakan sistem cukai pendapatan Indonesia (PPh) sebagai contoh ilustrasi bagi konsep cukai pendapatan.",
+
+      introTitle: "💡 Apakah Cukai Pendapatan?",
+      introText: "Cukai pendapatan ialah cukai yang dikenakan ke atas setiap bentuk manfaat ekonomi yang diterima pembayar cukai — termasuk gaji, pendapatan perniagaan, pelaburan, dan sumber lain.",
+      imageAlt: "Ilustrasi tentang perkhidmatan dan maklumat cukai pendapatan",
+      imageSource: "Sumber gambar: detikFinance",
+      introBullets: [
+        "Cukai pendapatan ialah cukai langsung — dibayar oleh orang yang memperoleh pendapatan",
+        "Pendapatan di bawah ambang bebas cukai (PTKP) tidak dicukai langsung",
+        "Pendapatan Bercukai (PKP) = Pendapatan Kasar − Ambang Bebas Cukai",
+      ],
+      introFormulas: [
+        "Pendapatan Bercukai (PKP) = Pendapatan Kasar − Ambang Bebas Cukai (PTKP)",
+        "Cukai Pendapatan = %Kadar × Pendapatan Bercukai",
+        "Gaji Bersih = Gaji Kasar − Cukai Pendapatan",
+      ],
+
+      konsepTitle: "🔑 Istilah Utama Cukai Pendapatan",
+      konsep: [
+        { icon: "💰", judul: "Pendapatan Kasar",           isi: "Jumlah gaji atau pendapatan sebelum sebarang potongan." },
+        { icon: "🛡️", judul: "Ambang Bebas Cukai (PTKP)", isi: "Tahap pendapatan di bawahnya tiada cukai pendapatan dikenakan." },
+        { icon: "🎯", judul: "Pendapatan Bercukai (PKP)",   isi: "Pendapatan Bercukai = Kasar − PTKP. Cukai dikira atas jumlah ini." },
+        { icon: "📊", judul: "Kadar Cukai",               isi: "Peratusan yang dikenakan pada pendapatan bercukai. Progresif: 5%, 15%, 25%, 30%." },
+        { icon: "🏠", judul: "Gaji Bersih / Gaji Bawa Pulang", isi: "Jumlah yang diterima selepas potongan cukai pendapatan." },
+        { icon: "⚖️", judul: "Cukai Pendapatan lawan VAT",      isi: "Cukai pendapatan: daripada pendapatan (ada PTKP). VAT: daripada pembelian (tiada PTKP)." },
+      ],
+
+      caraTitle: "📐 Cara Mengira Cukai Pendapatan",
+      cara: [
+        { step: "1", label: "Tentukan Pendapatan Kasar", desc: "Gaji pokok + elaun + bonus (bulanan atau tahunan)." },
+        { step: "2", label: "Tolak Ambang Bebas Cukai", desc: "PTKP TK/0 = Rp54J/tahun. Ini melindungi pendapatan rendah daripada cukai." },
+        { step: "3", label: "Kira Pendapatan Bercukai", desc: "PKP = Kasar − PTKP. Jika PKP ≤ 0, tiada cukai dikenakan." },
+        { step: "4", label: "Kenakan Kadar Cukai", desc: "Cukai Pendapatan = %Kadar × PKP. Kadar bergantung pada pecahan pendapatan." },
+        { step: "5", label: "Kira Gaji Bersih", desc: "Gaji Bersih = Kasar − Cukai Pendapatan." },
+      ],
+
+      ptkpTableTitle: "📋 Ambang Bebas Cukai (setahun)",
+      ptkpTable: [
+        { status: "TK/0 – Bujang, tiada tanggungan",   nilai: "Rp 54,000,000" },
+        { status: "TK/1 – Bujang, 1 tanggungan",     nilai: "Rp 58,500,000" },
+        { status: "K/0  – Berkahwin, tiada tanggungan",  nilai: "Rp 58,500,000" },
+        { status: "K/1  – Berkahwin, 1 tanggungan",    nilai: "Rp 63,000,000" },
+        { status: "K/2  – Berkahwin, 2 tanggungan",   nilai: "Rp 67,500,000" },
+        { status: "K/3  – Berkahwin, 3 tanggungan",   nilai: "Rp 72,000,000" },
+      ],
+      tarifTableTitle: "📈 Kadar Cukai Progresif (Perkara 17)",
+      tarifTable: [
+        { pkp: "Hingga Rp60J",          tarif: "5%" },
+        { pkp: "Rp60J – Rp250J",       tarif: "15%" },
+        { pkp: "Rp250J – Rp500J",      tarif: "25%" },
+        { pkp: "Melebihi Rp500J",         tarif: "30%" },
+      ],
+
+      kalcTitle: "🧮 Kalkulator Cukai Pendapatan",
+      kalcPeriode: "Tempoh Pendapatan:",
+      kalcBulan: "Sebulan",
+      kalcTahun: "Setahun",
+      kalcLabelBruto: (p: string) => `Pendapatan Kasar (${p === "bulan" ? "sebulan" : "setahun"})`,
+      kalcLabelPtkp: "Ambang Bebas Cukai setahun",
+      kalcLabelTarif: "Kadar Cukai Pendapatan (%)",
+      kalcPhBruto: "masukkan jumlah",
+      kalcPhCustomTarif: "lain-lain",
+      kalcBtnHitung: "Kira Cukai Pendapatan",
+      kalcResultTitle: "✅ Hasil Pengiraan (setahun):",
+      kalcResBruto: "Pendapatan Kasar",
+      kalcResPtkp: "Ambang Bebas Cukai (ditolak)",
+      kalcResPkp: "Pendapatan Bercukai (PKP)",
+      kalcResPph: (tarif: string) => `Cukai Pendapatan (${tarif}% × PKP)`,
+      kalcResBersih: "Pendapatan Bersih / Gaji Bawa Pulang",
+      kalcDynZero: "PKP = 0 → Pendapatan sama atau di bawah ambang bebas cukai → Bebas cukai sepenuhnya!",
+      kalcDynFormula: (bruto: string, ptkpVal: string, pkp: string, tarif: string, pph: string) =>
+        `Pengiraan: PKP = ${bruto} − ${ptkpVal} = ${pkp} → Cukai = ${tarif}% × ${pkp} = ${pph}`,
+
+      kesalahanTitle: "⚠️ Kesilapan Lazim & Petua Penting",
+      kesalahan: [
+        {
+          salah: "Mengira cukai pendapatan terus daripada pendapatan kasar tanpa menolak ambang bebas cukai",
+          benar: "Cukai = %Kadar × PKP. PKP = Kasar − PTKP. Sentiasa tolak PTKP dahulu sebelum mengira cukai.",
+        },
+        {
+          salah: "Menganggap pendapatan di bawah ambang bebas cukai masih dicukai (walaupun sedikit)",
+          benar: "Jika PKP ≤ 0, maka Cukai Pendapatan = 0. Pendapatan di bawah ambang bebas cukai sepenuhnya.",
+        },
+        {
+          salah: "Menolak PTKP daripada gaji bersih dan bukannya gaji kasar",
+          benar: "PKP = Gaji Kasar − PTKP. Gaji Bersih = Gaji Kasar − Cukai. Urutan ini tidak boleh diterbalikkan.",
+        },
+        {
+          salah: "Mengelirukan cukai pendapatan dengan VAT — menggunakan rumus VAT untuk soalan cukai pendapatan",
+          benar: "Cukai Pendapatan ≠ VAT. Cukai pendapatan daripada pendapatan (dengan PTKP). VAT daripada pembelian (tanpa PTKP). Baca dengan teliti.",
+        },
+      ],
+
+      contohTitle: "📖 Contoh Soalan & Penyelesaian",
+      contoh: [
+        {
+          diff: "MUDAH", diffColor: "green",
+          judul: "Contoh 1 – Mengira Cukai Pendapatan dan Gaji Bersih",
+          soal: "Encik Hendra memperoleh gaji kasar $500 sebulan. PTKP ialah $300 sebulan. Kadar cukai pendapatan ialah 5% daripada PKP. Berapakah gaji bersih Encik Hendra?",
+          steps: "📌 Diberi: Kasar = $500, PTKP = $300, kadar = 5%",
+          maths: [
+            "PKP = \\text{\\$}500 - \\text{\\$}300 = \\text{\\$}200",
+            "\\text{Income Tax} = 5\\% \\times \\text{\\$}200 = \\text{\\$}10",
+            "\\text{Net Salary} = \\text{\\$}500 - \\text{\\$}10 = \\text{\\$}490",
+          ],
+          answer: "✅ Gaji bersih = $490",
+        },
+        {
+          diff: "SEDERHANA", diffColor: "yellow",
+          judul: "Contoh 2 – Pendapatan di Bawah Ambang Bebas Cukai",
+          soal: "Seorang pekerja sambilan memperoleh $220 sebulan. Jika PTKP ialah $250/bulan dan kadarnya 5%, berapakah cukai pendapatan yang perlu dibayar?",
+          steps: "📌 Kira PKP dahulu",
+          maths: ["PKP = \\text{\\$}220 - \\text{\\$}250 = -\\text{\\$}30"],
+          midNote: "Oleh sebab PKP negatif (pendapatan di bawah PTKP), PKP dianggap 0.",
+          maths2: ["\\text{Income Tax} = 5\\% \\times 0 = \\text{\\$}0"],
+          answer: "✅ Pekerja ini tidak membayar cukai pendapatan ($0) kerana pendapatannya di bawah ambang bebas cukai.",
+        },
+        {
+          diff: "SUKAR", diffColor: "red",
+          judul: "Contoh 3 – Mencari Gaji Kasar daripada Gaji Bersih",
+          soal: "Puan Kartini menerima gaji bersih $440 selepas cukai pendapatan 5%. PTKP ialah $250. Berapakah gaji kasar Puan Kartini sebelum cukai?",
+          warning: "⚡ Katakan gaji kasar = B",
+          maths: [
+            "PKP = B - 250",
+            "\\text{Tax} = 5\\% \\times (B - 250)",
+            "\\text{Net Salary} = B - \\text{Tax} = 440",
+            "B - 0{.}05(B - 250) = 440",
+            "B - 0{.}05B + 12{.}5 = 440",
+            "0{.}95B = 427{.}5",
+            "B = \\frac{427{.}5}{0{.}95} = \\text{\\$}450",
+          ],
+          answer: "✅ Gaji kasar Puan Kartini = $450",
+        },
+        {
+          diff: "BONUS", diffColor: "purple",
+          judul: "Contoh 4 – Mencari Kadar Cukai",
+          soal: "Encik Rudi memperoleh Rp8,000,000/bulan (kasar) dan PTKP Rp3,000,000/bulan. Selepas potongan cukai, dia menerima Rp4,750,000. Apakah kadar cukai pendapatan yang dikenakan?",
+          steps: "📌 Diberi: Kasar = Rp8,000,000, PTKP = Rp3,000,000, Bersih = Rp4,750,000",
+          maths: [
+            "PKP = 8{,}000{,}000 - 3{,}000{,}000 = \\text{Rp}5{,}000{,}000",
+            "\\text{Tax} = 8{,}000{,}000 - 4{,}750{,}000 = \\text{Rp}3{,}250{,}000",
+            "\\%\\text{Tax} = \\frac{3{,}250{,}000}{5{,}000{,}000} \\times 100\\% = 65\\%",
+          ],
+          warningNote: "⚠️ Kadar 65% tidak realistik! Semak sama ada nilai PTKP itu bulanan atau tahunan, atau ada kesilapan dalam data soalan.",
+          answer: "✅ Kadar cukai (berdasarkan data soalan) = 65% — ini menunjukkan betapa pentingnya menyemak sama ada jawapan anda munasabah!",
+        },
+      ],
+
+      rangkumanTitle: "⭐ Ringkasan: Cukai Pendapatan",
+      rangkuman: [
+        "Cukai pendapatan dikenakan atas pendapatan (gaji/perniagaan), bukan atas pembelian seperti VAT.",
+        "PKP = Pendapatan Kasar − PTKP. Jika PKP ≤ 0, tiada cukai dibayar.",
+        "Cukai Pendapatan = %Kadar × PKP. Gaji Bersih = Gaji Kasar − Cukai.",
+        "PTKP melindungi pendapatan rendah daripada cukai — semakin tinggi PTKP, semakin sedikit orang membayar cukai.",
+        "Untuk mencari gaji kasar daripada gaji bersih: bentuk persamaan algebra dan selesaikan.",
+        "Cukai Pendapatan ≠ VAT. Cukai pendapatan daripada pendapatan (ada PTKP & PKP). VAT daripada penggunaan (tiada PTKP).",
+      ],
+      rumusCards: [
+        { label: "Pendapatan Bercukai", math: "\\text{Kasar} - PTKP" },
+        { label: "Cukai Pendapatan",     math: "\\%\\text{Kadar} \\times PKP" },
+        { label: "Gaji Bersih",     math: "\\text{Kasar} - \\text{Cukai}" },
+        { label: "Kadar Cukai",       math: "\\frac{\\text{Cukai}}{PKP} \\times 100\\%" },
+      ],
+      realWorldNote: "🌍 Kaitan Dunia Sebenar: Apabila ibu bapa atau adik-beradik menerima slip gaji, ada satu baris tertulis 'Potongan Cukai Pendapatan'. Itulah cukai yang dipotong terus oleh majikan sebelum pekerja menerima gajinya — ini dipanggil cukai pegangan. Minta lihat slip gaji dan cari baris cukai pendapatan!",
+
+      backBtn: "← Kembali ke Aritmetik Sosial",
+    },
+  "zh-CN": {
+      pageTitle: "所得税（PPh）",
+      pageSub: "七年级 · 社会算术 · 数学",
+      taxName: "所得税",
+      taxFull: "所得税",
+      note: "注意：本页以印度尼西亚的所得税制度（PPh）作为所得税概念的示例。",
+
+      introTitle: "💡 什么是所得税？",
+      introText: "所得税是对纳税人取得的每一种经济利益征收的税——包括工资、经营收入、投资收益和其他来源。",
+      imageAlt: "关于所得税服务与信息的示意图",
+      imageSource: "图片来源：detikFinance",
+      introBullets: [
+        "所得税是直接税——由取得收入的人自己缴纳",
+        "低于免税额（PTKP）的收入完全不征税",
+        "应纳税所得额（PKP）= 总收入 − 免税额",
+      ],
+      introFormulas: [
+        "应纳税所得额（PKP）= 总收入 − 免税额（PTKP）",
+        "所得税 = 税率% × 应纳税所得额",
+        "净工资 = 总工资 − 所得税",
+      ],
+
+      konsepTitle: "🔑 所得税关键术语",
+      konsep: [
+        { icon: "💰", judul: "总收入",           isi: "任何扣除之前的工资或收入总额。" },
+        { icon: "🛡️", judul: "免税额（PTKP）", isi: "收入低于该水平时无需缴纳所得税。" },
+        { icon: "🎯", judul: "应纳税所得额（PKP）",   isi: "应纳税所得额 = 总收入 − PTKP。税是按这笔金额计算的。" },
+        { icon: "📊", judul: "税率",               isi: "适用于应纳税所得额的百分比。累进税率：5%、15%、25%、30%。" },
+        { icon: "🏠", judul: "净工资 / 到手工资", isi: "扣除所得税后收到的金额。" },
+        { icon: "⚖️", judul: "所得税与增值税",      isi: "所得税：针对收入（有 PTKP）。增值税：针对购买（没有 PTKP）。" },
+      ],
+
+      caraTitle: "📐 如何计算所得税",
+      cara: [
+        { step: "1", label: "确定总收入", desc: "基本工资 + 津贴 + 奖金（按月或按年）。" },
+        { step: "2", label: "减去免税额", desc: "PTKP TK/0 = 每年 Rp54M。这保护低收入者免于纳税。" },
+        { step: "3", label: "计算应纳税所得额", desc: "PKP = 总收入 − PTKP。如果 PKP ≤ 0，则无需纳税。" },
+        { step: "4", label: "适用税率", desc: "所得税 = 税率% × PKP。税率取决于收入档次。" },
+        { step: "5", label: "计算净工资", desc: "净工资 = 总收入 − 所得税。" },
+      ],
+
+      ptkpTableTitle: "📋 免税额（每年）",
+      ptkpTable: [
+        { status: "TK/0 – 单身，无家属",   nilai: "Rp 54,000,000" },
+        { status: "TK/1 – 单身，1 名家属",     nilai: "Rp 58,500,000" },
+        { status: "K/0  – 已婚，无家属",  nilai: "Rp 58,500,000" },
+        { status: "K/1  – 已婚，1 名家属",    nilai: "Rp 63,000,000" },
+        { status: "K/2  – 已婚，2 名家属",   nilai: "Rp 67,500,000" },
+        { status: "K/3  – 已婚，3 名家属",   nilai: "Rp 72,000,000" },
+      ],
+      tarifTableTitle: "📈 累进税率（第 17 条）",
+      tarifTable: [
+        { pkp: "至 Rp60M",          tarif: "5%" },
+        { pkp: "Rp60M – Rp250M",       tarif: "15%" },
+        { pkp: "Rp250M – Rp500M",      tarif: "25%" },
+        { pkp: "超过 Rp500M",         tarif: "30%" },
+      ],
+
+      kalcTitle: "🧮 所得税计算器",
+      kalcPeriode: "收入周期：",
+      kalcBulan: "每月",
+      kalcTahun: "每年",
+      kalcLabelBruto: (p: string) => `总收入（${p === "bulan" ? "每月" : "每年"}）`,
+      kalcLabelPtkp: "每年免税额",
+      kalcLabelTarif: "所得税税率（%）",
+      kalcPhBruto: "输入金额",
+      kalcPhCustomTarif: "其他",
+      kalcBtnHitung: "计算所得税",
+      kalcResultTitle: "✅ 计算结果（每年）：",
+      kalcResBruto: "总收入",
+      kalcResPtkp: "免税额（已扣除）",
+      kalcResPkp: "应纳税所得额（PKP）",
+      kalcResPph: (tarif: string) => `所得税（${tarif}% × PKP）`,
+      kalcResBersih: "净收入 / 到手收入",
+      kalcDynZero: "PKP = 0 → 收入等于或低于免税额 → 完全免税！",
+      kalcDynFormula: (bruto: string, ptkpVal: string, pkp: string, tarif: string, pph: string) =>
+        `计算：PKP = ${bruto} − ${ptkpVal} = ${pkp} → 税 = ${tarif}% × ${pkp} = ${pph}`,
+
+      kesalahanTitle: "⚠️ 常见错误与重要提示",
+      kesalahan: [
+        {
+          salah: "直接按总收入计算所得税，而不减去免税额",
+          benar: "税 = 税率% × PKP。PKP = 总收入 − PTKP。计算税之前一定要先减去 PTKP。",
+        },
+        {
+          salah: "以为低于免税额的收入仍要缴税（哪怕只是一点点）",
+          benar: "如果 PKP ≤ 0，那么所得税 = 0。低于免税额的收入完全免税。",
+        },
+        {
+          salah: "从净工资而不是总工资中减去 PTKP",
+          benar: "PKP = 总工资 − PTKP。净工资 = 总工资 − 税。这个顺序不能颠倒。",
+        },
+        {
+          salah: "混淆所得税与增值税——用增值税公式去做所得税题",
+          benar: "所得税 ≠ 增值税。所得税来自收入（有 PTKP）。增值税来自购买（没有 PTKP）。要仔细读题。",
+        },
+      ],
+
+      contohTitle: "📖 例题与解答",
+      contoh: [
+        {
+          diff: "简单", diffColor: "green",
+          judul: "例 1 – 计算所得税和净工资",
+          soal: "Hendra 先生每月总工资 $500。PTKP 为每月 $300。所得税税率是 PKP 的 5%。Hendra 先生的净工资是多少？",
+          steps: "📌 已知：总收入 = $500，PTKP = $300，税率 = 5%",
+          maths: [
+            "PKP = \\text{\\$}500 - \\text{\\$}300 = \\text{\\$}200",
+            "\\text{Income Tax} = 5\\% \\times \\text{\\$}200 = \\text{\\$}10",
+            "\\text{Net Salary} = \\text{\\$}500 - \\text{\\$}10 = \\text{\\$}490",
+          ],
+          answer: "✅ 净工资 = $490",
+        },
+        {
+          diff: "中等", diffColor: "yellow",
+          judul: "例 2 – 收入低于免税额",
+          soal: "一名兼职员工每月收入 $220。如果 PTKP 为每月 $250，税率为 5%，需要缴多少所得税？",
+          steps: "📌 先计算 PKP",
+          maths: ["PKP = \\text{\\$}220 - \\text{\\$}250 = -\\text{\\$}30"],
+          midNote: "因为 PKP 为负数（收入低于 PTKP），所以 PKP 按 0 处理。",
+          maths2: ["\\text{Income Tax} = 5\\% \\times 0 = \\text{\\$}0"],
+          answer: "✅ 这名员工无需缴纳所得税（$0），因为他的收入低于免税额。",
+        },
+        {
+          diff: "困难", diffColor: "red",
+          judul: "例 3 – 由净工资求总工资",
+          soal: "Kartini 女士缴纳 5% 所得税后，净工资为 $440。PTKP 为 $250。Kartini 女士税前的总工资是多少？",
+          warning: "⚡ 设总工资 = B",
+          maths: [
+            "PKP = B - 250",
+            "\\text{Tax} = 5\\% \\times (B - 250)",
+            "\\text{Net Salary} = B - \\text{Tax} = 440",
+            "B - 0{.}05(B - 250) = 440",
+            "B - 0{.}05B + 12{.}5 = 440",
+            "0{.}95B = 427{.}5",
+            "B = \\frac{427{.}5}{0{.}95} = \\text{\\$}450",
+          ],
+          answer: "✅ Kartini 女士的总工资 = $450",
+        },
+        {
+          diff: "加分题", diffColor: "purple",
+          judul: "例 4 – 求税率",
+          soal: "Rudi 先生每月总收入 Rp8,000,000，PTKP 为每月 Rp3,000,000。扣税后，他收到 Rp4,750,000。适用的所得税税率是多少？",
+          steps: "📌 已知：总收入 = Rp8,000,000，PTKP = Rp3,000,000，净收入 = Rp4,750,000",
+          maths: [
+            "PKP = 8{,}000{,}000 - 3{,}000{,}000 = \\text{Rp}5{,}000{,}000",
+            "\\text{Tax} = 8{,}000{,}000 - 4{,}750{,}000 = \\text{Rp}3{,}250{,}000",
+            "\\%\\text{Tax} = \\frac{3{,}250{,}000}{5{,}000{,}000} \\times 100\\% = 65\\%",
+          ],
+          warningNote: "⚠️ 65% 的税率不现实！要检查 PTKP 的数值是按月还是按年，或者题目数据是否有误。",
+          answer: "✅ 税率（根据题目数据）= 65%——这说明了检查答案是否合理的重要性！",
+        },
+      ],
+
+      rangkumanTitle: "⭐ 小结：所得税",
+      rangkuman: [
+        "所得税针对收入（工资/经营），而不是像增值税那样针对购买。",
+        "PKP = 总收入 − PTKP。如果 PKP ≤ 0，则不缴税。",
+        "所得税 = 税率% × PKP。净工资 = 总工资 − 税。",
+        "PTKP 保护低收入者免于纳税——PTKP 越高，纳税的人越少。",
+        "由净工资求总工资：列出代数方程并求解。",
+        "所得税 ≠ 增值税。所得税来自收入（有 PTKP 和 PKP）。增值税来自消费（没有 PTKP）。",
+      ],
+      rumusCards: [
+        { label: "应纳税所得额", math: "\\text{总收入} - PTKP" },
+        { label: "所得税",     math: "\\%\\text{税率} \\times PKP" },
+        { label: "净工资",     math: "\\text{总收入} - \\text{税}" },
+        { label: "税率",       math: "\\frac{\\text{税}}{PKP} \\times 100\\%" },
+      ],
+      realWorldNote: "🌍 现实联系：当父母或兄姐领到工资单时，上面有一行写着“所得税扣除”。这就是雇主在员工拿到工资之前直接代扣的税——叫作代扣税。请他们给你看看工资单，找找所得税那一行吧！",
+
+      backBtn: "← 返回社会算术",
+    },
+  "ru": {
+      pageTitle: "ПОДОХОДНЫЙ НАЛОГ (PPh)",
+      pageSub: "7 класс · Социальная арифметика · Математика",
+      taxName: "Подоходный налог",
+      taxFull: "Подоходный налог",
+      note: "Примечание: на этой странице система подоходного налога Индонезии (PPh) используется как иллюстративный пример понятия подоходного налога.",
+
+      introTitle: "💡 Что такое подоходный налог?",
+      introText: "Подоходный налог — это налог на любую экономическую выгоду, получаемую налогоплательщиком, включая зарплату, доход от бизнеса, инвестиции и другие источники.",
+      imageAlt: "Иллюстрация о услугах и информации по подоходному налогу",
+      imageSource: "Источник изображения: detikFinance",
+      introBullets: [
+        "Подоходный налог — прямой налог: его платит тот, кто получает доход",
+        "Доход ниже необлагаемого минимума (PTKP) вообще не облагается налогом",
+        "Налогооблагаемый доход (PKP) = валовой доход − необлагаемый минимум",
+      ],
+      introFormulas: [
+        "Налогооблагаемый доход (PKP) = валовой доход − необлагаемый минимум (PTKP)",
+        "Подоходный налог = %ставка × налогооблагаемый доход",
+        "Чистая зарплата = валовая зарплата − подоходный налог",
+      ],
+
+      konsepTitle: "🔑 Ключевые термины подоходного налога",
+      konsep: [
+        { icon: "💰", judul: "Валовой доход",           isi: "Общая зарплата или доход до любых вычетов." },
+        { icon: "🛡️", judul: "Необлагаемый минимум (PTKP)", isi: "Уровень дохода, ниже которого подоходный налог не применяется." },
+        { icon: "🎯", judul: "Налогооблагаемый доход (PKP)",   isi: "Налогооблагаемый доход = валовой − PTKP. Налог считается с этой суммы." },
+        { icon: "📊", judul: "Налоговая ставка",               isi: "Процент, применяемый к налогооблагаемому доходу. Прогрессивная: 5%, 15%, 25%, 30%." },
+        { icon: "🏠", judul: "Чистая зарплата / на руки", isi: "Сумма, получаемая после удержания подоходного налога." },
+        { icon: "⚖️", judul: "Подоходный налог и НДС",      isi: "Подоходный налог: с доходов (есть PTKP). НДС: с покупок (нет PTKP)." },
+      ],
+
+      caraTitle: "📐 Как рассчитать подоходный налог",
+      cara: [
+        { step: "1", label: "Определите валовой доход", desc: "Базовая зарплата + надбавки + премии (за месяц или за год)." },
+        { step: "2", label: "Вычтите необлагаемый минимум", desc: "PTKP TK/0 = Rp54M/год. Это защищает людей с низким доходом от налога." },
+        { step: "3", label: "Рассчитайте налогооблагаемый доход", desc: "PKP = валовой − PTKP. Если PKP ≤ 0, налог не применяется." },
+        { step: "4", label: "Примените налоговую ставку", desc: "Подоходный налог = %ставка × PKP. Ставка зависит от диапазона дохода." },
+        { step: "5", label: "Рассчитайте чистую зарплату", desc: "Чистая зарплата = валовая − подоходный налог." },
+      ],
+
+      ptkpTableTitle: "📋 Необлагаемые минимумы (в год)",
+      ptkpTable: [
+        { status: "TK/0 – холост(а), без иждивенцев",   nilai: "Rp 54,000,000" },
+        { status: "TK/1 – холост(а), 1 иждивенец",     nilai: "Rp 58,500,000" },
+        { status: "K/0  – в браке, без иждивенцев",  nilai: "Rp 58,500,000" },
+        { status: "K/1  – в браке, 1 иждивенец",    nilai: "Rp 63,000,000" },
+        { status: "K/2  – в браке, 2 иждивенца",   nilai: "Rp 67,500,000" },
+        { status: "K/3  – в браке, 3 иждивенца",   nilai: "Rp 72,000,000" },
+      ],
+      tarifTableTitle: "📈 Прогрессивные налоговые ставки (статья 17)",
+      tarifTable: [
+        { pkp: "До Rp60M",          tarif: "5%" },
+        { pkp: "Rp60M – Rp250M",       tarif: "15%" },
+        { pkp: "Rp250M – Rp500M",      tarif: "25%" },
+        { pkp: "Свыше Rp500M",         tarif: "30%" },
+      ],
+
+      kalcTitle: "🧮 Калькулятор подоходного налога",
+      kalcPeriode: "Период дохода:",
+      kalcBulan: "В месяц",
+      kalcTahun: "В год",
+      kalcLabelBruto: (p: string) => `Валовой доход (${p === "bulan" ? "в месяц" : "в год"})`,
+      kalcLabelPtkp: "Необлагаемый минимум в год",
+      kalcLabelTarif: "Ставка подоходного налога (%)",
+      kalcPhBruto: "введите сумму",
+      kalcPhCustomTarif: "другое",
+      kalcBtnHitung: "Рассчитать подоходный налог",
+      kalcResultTitle: "✅ Результат расчёта (за год):",
+      kalcResBruto: "Валовой доход",
+      kalcResPtkp: "Необлагаемый минимум (вычитается)",
+      kalcResPkp: "Налогооблагаемый доход (PKP)",
+      kalcResPph: (tarif: string) => `Подоходный налог (${tarif}% × PKP)`,
+      kalcResBersih: "Чистый доход / на руки",
+      kalcDynZero: "PKP = 0 → доход равен необлагаемому минимуму или ниже → полностью освобождён от налога!",
+      kalcDynFormula: (bruto: string, ptkpVal: string, pkp: string, tarif: string, pph: string) =>
+        `Расчёт: PKP = ${bruto} − ${ptkpVal} = ${pkp} → налог = ${tarif}% × ${pkp} = ${pph}`,
+
+      kesalahanTitle: "⚠️ Частые ошибки и важные советы",
+      kesalahan: [
+        {
+          salah: "Считать подоходный налог прямо с валового дохода, не вычитая необлагаемый минимум",
+          benar: "Налог = %ставка × PKP. PKP = валовой − PTKP. Всегда сначала вычитайте PTKP, а потом считайте налог.",
+        },
+        {
+          salah: "Думать, что доход ниже необлагаемого минимума всё равно облагается (хотя бы немного)",
+          benar: "Если PKP ≤ 0, то подоходный налог = 0. Доход ниже минимума полностью освобождён от налога.",
+        },
+        {
+          salah: "Вычитать PTKP из чистой зарплаты, а не из валовой",
+          benar: "PKP = валовая зарплата − PTKP. Чистая зарплата = валовая зарплата − налог. Этот порядок нельзя менять.",
+        },
+        {
+          salah: "Путать подоходный налог с НДС — применять формулу НДС в задачах на подоходный налог",
+          benar: "Подоходный налог ≠ НДС. Подоходный налог — с доходов (с PTKP). НДС — с покупок (без PTKP). Читайте внимательно.",
+        },
+      ],
+
+      contohTitle: "📖 Примеры задач и решения",
+      contoh: [
+        {
+          diff: "ЛЕГКО", diffColor: "green",
+          judul: "Пример 1 – расчёт подоходного налога и чистой зарплаты",
+          soal: "Господин Hendra получает валовую зарплату $500 в месяц. PTKP равен $300 в месяц. Ставка подоходного налога — 5% от PKP. Какова чистая зарплата господина Hendra?",
+          steps: "📌 Дано: валовая = $500, PTKP = $300, ставка = 5%",
+          maths: [
+            "PKP = \\text{\\$}500 - \\text{\\$}300 = \\text{\\$}200",
+            "\\text{Income Tax} = 5\\% \\times \\text{\\$}200 = \\text{\\$}10",
+            "\\text{Net Salary} = \\text{\\$}500 - \\text{\\$}10 = \\text{\\$}490",
+          ],
+          answer: "✅ Чистая зарплата = $490",
+        },
+        {
+          diff: "СРЕДНЕ", diffColor: "yellow",
+          judul: "Пример 2 – доход ниже необлагаемого минимума",
+          soal: "Сотрудник на неполной занятости получает $220 в месяц. Если PTKP равен $250/месяц, а ставка 5%, сколько подоходного налога нужно заплатить?",
+          steps: "📌 Сначала вычислите PKP",
+          maths: ["PKP = \\text{\\$}220 - \\text{\\$}250 = -\\text{\\$}30"],
+          midNote: "Так как PKP отрицательный (доход ниже PTKP), PKP считается равным 0.",
+          maths2: ["\\text{Income Tax} = 5\\% \\times 0 = \\text{\\$}0"],
+          answer: "✅ Этот сотрудник не платит подоходный налог ($0), потому что его доход ниже необлагаемого минимума.",
+        },
+        {
+          diff: "СЛОЖНО", diffColor: "red",
+          judul: "Пример 3 – нахождение валовой зарплаты по чистой",
+          soal: "Госпожа Kartini получает чистую зарплату $440 после удержания 5% подоходного налога. PTKP равен $250. Какова валовая зарплата госпожи Kartini до налога?",
+          warning: "⚡ Пусть валовая зарплата = B",
+          maths: [
+            "PKP = B - 250",
+            "\\text{Tax} = 5\\% \\times (B - 250)",
+            "\\text{Net Salary} = B - \\text{Tax} = 440",
+            "B - 0{.}05(B - 250) = 440",
+            "B - 0{.}05B + 12{.}5 = 440",
+            "0{.}95B = 427{.}5",
+            "B = \\frac{427{.}5}{0{.}95} = \\text{\\$}450",
+          ],
+          answer: "✅ Валовая зарплата госпожи Kartini = $450",
+        },
+        {
+          diff: "БОНУС", diffColor: "purple",
+          judul: "Пример 4 – нахождение налоговой ставки",
+          soal: "Господин Rudi зарабатывает Rp8,000,000/месяц (валовой доход), PTKP Rp3,000,000/месяц. После удержания налога он получает Rp4,750,000. Какая ставка подоходного налога была применена?",
+          steps: "📌 Дано: валовой = Rp8,000,000, PTKP = Rp3,000,000, чистый = Rp4,750,000",
+          maths: [
+            "PKP = 8{,}000{,}000 - 3{,}000{,}000 = \\text{Rp}5{,}000{,}000",
+            "\\text{Tax} = 8{,}000{,}000 - 4{,}750{,}000 = \\text{Rp}3{,}250{,}000",
+            "\\%\\text{Tax} = \\frac{3{,}250{,}000}{5{,}000{,}000} \\times 100\\% = 65\\%",
+          ],
+          warningNote: "⚠️ Ставка 65% нереалистична! Проверьте, месячные или годовые значения PTKP, или нет ли ошибки в данных задачи.",
+          answer: "✅ Налоговая ставка (по данным задачи) = 65% — это показывает, как важно проверять, разумен ли ваш ответ!",
+        },
+      ],
+
+      rangkumanTitle: "⭐ Итоги: подоходный налог",
+      rangkuman: [
+        "Подоходный налог применяется к доходам (зарплата/бизнес), а не к покупкам, как НДС.",
+        "PKP = валовой доход − PTKP. Если PKP ≤ 0, налог не платится.",
+        "Подоходный налог = %ставка × PKP. Чистая зарплата = валовая зарплата − налог.",
+        "PTKP защищает людей с низким доходом от налога — чем выше PTKP, тем меньше людей платят налог.",
+        "Чтобы найти валовую зарплату по чистой: составьте алгебраическое уравнение и решите его.",
+        "Подоходный налог ≠ НДС. Подоходный налог — с доходов (есть PTKP и PKP). НДС — с потребления (нет PTKP).",
+      ],
+      rumusCards: [
+        { label: "Налогооблагаемый доход", math: "\\text{Валовой} - PTKP" },
+        { label: "Подоходный налог",     math: "\\%\\text{Ставка} \\times PKP" },
+        { label: "Чистая зарплата",     math: "\\text{Валовой} - \\text{Налог}" },
+        { label: "Налоговая ставка",       math: "\\frac{\\text{Налог}}{PKP} \\times 100\\%" },
+      ],
+      realWorldNote: "🌍 Связь с реальным миром: когда родители или старшие братья и сёстры получают расчётный листок, в нём есть строка «Удержание подоходного налога». Это налог, который работодатель удерживает напрямую, прежде чем сотрудник получит зарплату, — он называется налогом у источника выплаты. Попросите показать расчётный листок и найдите строку подоходного налога!",
+
+      backBtn: "← Назад к социальной арифметике",
+    },
   };
 
   const Tr = T[lang as keyof typeof T] ?? T.id;
-  const curr = lang === "id" ? "Rp" : "$";
+  const curr = pickLang({ id: "Rp", en: "$", ja: "$", "ms-MY": "$", "zh-CN": "$", ru: "$" }, lang);
 
   const diffColorMap: Record<string, { bg: string; text: string; border: string }> = {
     green:  { bg: "bg-green-500/20",  text: "text-green-400",  border: "border-green-500" },
@@ -1027,7 +1544,7 @@ const PPhPage = () => {
 
               <div className="bg-slate-900/60 rounded-xl p-4">
                 <p className="font-body text-xs font-semibold text-white/60 mb-3 text-center">
-                  📐 {lang === "id" ? "Kartu Rumus Singkat" : lang === "ja" ? "公式カード" : "Formula Cards"}
+                  📐 {pickLang({ id: "Kartu Rumus Singkat", en: "Formula Cards", ja: "公式カード", "ms-MY": "Kad Rumus Ringkas", "zh-CN": "公式卡片", ru: "Карточки формул" }, lang)}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   {Tr.rumusCards.map((r) => (

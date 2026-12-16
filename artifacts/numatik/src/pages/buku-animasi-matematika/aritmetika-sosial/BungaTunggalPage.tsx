@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 import { useTheme } from "@/contexts/ThemeContext";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
@@ -402,6 +403,384 @@ const translations = {
     rangkumanKoneksiTitle: "実生活とのつながり：",
     rangkumanKoneksiBody: "銀行預金：銀行は最初の預金額に基づいて預金者に利息を支払う。\nローン・クレジット：借り手は固定された元金に基づいて利息を支払う。\n投資：債券（ボンド）はクーポン計算に単利の概念を使用する。",
   },
+  "ms-MY": {
+    title: "FAEDAH BIASA",
+    subtitle: "Tingkatan 1 · Aritmetik Sosial · Matematik",
+    back: "← Kembali ke Aritmetik Sosial",
+    secIntroTitle: "Apakah Faedah Biasa?",
+    introBody: "Apabila anda menyimpan wang di bank atau meminjam wang, terdapat tambahan jumlah yang dipanggil faedah. Faedah biasa ialah faedah yang dikira daripada modal asal sahaja — ia tidak berubah setiap tahun seperti faedah kompaun. Ini jenis faedah yang paling mudah dan menjadi asas literasi kewangan.",
+    imageAlt: "Ilustrasi menyimpan wang untuk memperkenalkan faedah biasa",
+    imageSource: "Sumber gambar: Kompasiana",
+    analogiTitle: "💡 Analogi Sebenar:",
+    analogiBody: "Bayangkan anda meminjam $500 daripada kawan dengan perjanjian membayar faedah 10% setiap bulan. Faedah bulan pertama ialah $50. Bulan kedua? Tetap $50 — kerana ia dikira daripada modal asal, bukan daripada jumlah terkumpul. Itulah faedah biasa.",
+    konsepCards: [
+      { judul: "Modal (M)", sub: "Pokok", desc: "Wang awal yang disimpan atau dipinjam. M tidak berubah sepanjang tempoh." },
+      { judul: "Faedah (B)", sub: "Jumlah Faedah", desc: "Wang tambahan yang diperoleh/dibayar. Ia kekal sama setiap tempoh." },
+      { judul: "Kadar Faedah (P)", sub: "Kadar setiap Tempoh", desc: "Saiz faedah setiap tempoh, dinyatakan dalam %. Contoh: 6% setahun." },
+      { judul: "Masa (W)", sub: "Tempoh Masa", desc: "Tempoh menyimpan/meminjam. Unitnya mesti sepadan dengan unit P." },
+    ],
+    secRumusTitle: "Rumus Faedah Biasa",
+    rumusIntro: "Terdapat 4 rumus penting untuk dikuasai:",
+    rumus: [
+      { warna: "amber", judul: "Mengira Jumlah Faedah", rumus: String.raw`I = P \times r \times t`, ket: "I = Faedah dalam dolar. t dalam tahun/bulan (sepadan dengan r). r dalam bentuk perpuluhan." },
+      { warna: "green", judul: "Mengira Baki Akhir", rumus: String.raw`A = P + I = P \times (1 + r \times t)`, ket: "Baki akhir = Pokok + semua faedah terkumpul." },
+      { warna: "blue", judul: "Mencari Pokok", rumus: String.raw`P = \frac{A}{1 + r \times t}`, ket: "Gunakan apabila pokok tidak diketahui tetapi baki akhir diketahui." },
+      { warna: "purple", judul: "Mencari Masa atau Kadar", rumus: String.raw`t = \frac{I}{P \times r}, \quad r = \frac{I}{P \times t}`, ket: "Susun semula rumus asas untuk mencari t atau r." },
+    ],
+    secSatuanTitle: "Unit Masa — Jangan Keliru!",
+    satuanIntro: "Ini punca kesilapan yang paling lazim! Unit masa (t) MESTI sepadan dengan unit tempoh faedah (r).",
+    satuanTable: [["Setahun", "Setahun", "年利", "Tahun","Tahun","年", "Jika t dalam bulan → ÷ 12. Hari → ÷ 365"],
+      ["Sebulan", "Sebulan", "月利", "Bulan","Bulan","ヶ月", "Jika t dalam tahun → × 12. Hari → ÷ 30"],
+      ["Sehari", "Sehari", "日利", "Hari","Hari","日", "Jika t dalam tahun → × 365. Bulan → × 30"]],
+    satuanEx: "📝 Contoh Penukaran:",
+    satuanExContent: "Kadar tahunan 12% selama 9 bulan → t = 9 ÷ 12 = 0.75 tahun\nKadar bulanan 2% selama 1.5 tahun → t = 1.5 × 12 = 18 bulan",
+    secKalkTitle: "Kalkulator Faedah Biasa",
+    kalkIntro: "Isi ruangan di bawah, kemudian tekan Kira untuk mendapat hasil serta-merta.",
+    modalLabel: "Pokok (Modal)",
+    bungaLabel: "Kadar Faedah (% setahun/sebulan)",
+    waktuLabel: "Masa (nombor sahaja)",
+    satuanLabel: "Unit Masa",
+    tahunLabel: "Tahun",
+    bulanLabel: "Bulan",
+    hitungLabel: "Kira Sekarang",
+    resetLabel: "Set Semula",
+    hasilLabel: "Hasil:",
+    hasilModal: "Pokok",
+    hasilBunga: "Faedah Diperoleh",
+    hasilTotal: "Jumlah Akhir",
+    carHitung: "Pengiraan: I =",
+    phModal: "e.g. 2000",
+    phBunga: "e.g. 6",
+    phWaktu: "e.g. 2",
+    secVisualTitle: "Visualisasi Pertumbuhan Wang",
+    visualDesc: "dengan faedah biasa",
+    visualCaption: "Modal Awal",
+    visualNote: "💡 Perhatikan: Faedah setahun sentiasa sama kerana ia dikira daripada modal awal yang tetap. Pertumbuhannya linear (garis lurus), bukan eksponen.",
+    tableTahun: "Tahun",
+    tableBunga: "Faedah Setahun",
+    tableTotalBunga: "Jumlah Faedah",
+    tableTotalUang: "Jumlah Baki",
+    secKesalahanTitle: "Kesilapan Lazim & Petua Utama",
+    kesalahan: [
+      { salah: "Tidak menukar unit masa — menggunakan 9 terus apabila kadar ialah tahunan dan masa 9 bulan", benar: "Tukar dahulu: t = 9 ÷ 12 = 0.75 tahun. Sentiasa padankan unit t dengan tempoh r." },
+      { salah: "Mengira faedah daripada jumlah terkumpul (seperti faedah kompaun)", benar: "Faedah biasa: setiap tempoh, faedah dikira daripada modal AWAL, bukan daripada jumlah baki." },
+      { salah: "Lupa menambah faedah kepada pokok apabila mencari baki akhir", benar: "Baki Akhir = Pokok + Faedah. Jangan lupa menjumlahkannya." },
+      { salah: "Memasukkan r sebagai peratusan (cth. 6) dan bukannya perpuluhan (0.06) dalam rumus", benar: "Tukar: r = 6% = 6/100 = 0.06 sebelum mendarab." },
+    ],
+    secContohTitle: "Contoh Berfungsi",
+    soalContoh: [
+      { level: "MUDAH", warna: "green", no: 1, judul: "Mengira Faedah & Baki Akhir",
+        soal: "Avery menyimpan $2,000 di bank dengan kadar faedah biasa 6% setahun. Berapakah faedah yang diperoleh dan jumlah simpanan selepas 2 tahun?",
+        langkah: [
+          { label: "Diberi", isi: "P = $2,000, r = 6% = 0.06, t = 2 tahun" },
+          { label: "Cari", isi: "Faedah (I) dan baki akhir (A)" },
+          { label: "Penyelesaian", rumus: String.raw`I = 2000 \times 2 \times 0.06 = \$240` },
+          { label: "", rumus: String.raw`A = 2000 + 240 = \$2{,}240` },
+        ],
+        jawaban: "Faedah = $240 · Baki akhir = $2,240" },
+      { level: "SEDERHANA", warna: "yellow", no: 2, judul: "Masa dalam Bulan, Kadar Tahunan",
+        soal: "Puan Ani meminjam $5,000 dengan kadar faedah biasa 18% setahun. Berapakah jumlah yang perlu dibayar balik selepas 8 bulan?",
+        langkah: [
+          { label: "Diberi", isi: "P = $5,000, r = 18% = 0.18 setahun, t = 8 bulan" },
+          { label: "Tukar Masa", isi: "Kadar tahunan → t mesti dalam tahun: t = 8 ÷ 12 = 2/3 tahun" },
+          { label: "Penyelesaian", rumus: String.raw`I = 5000 \times \frac{2}{3} \times 0.18 = \$600` },
+          { label: "", rumus: String.raw`A = 5000 + 600 = \$5{,}600` },
+        ],
+        jawaban: "Jumlah bayaran balik = $5,600" },
+      { level: "SUKAR", warna: "red", no: 3, judul: "Mencari Pokok daripada Baki Akhir",
+        soal: "Selepas 2.5 tahun dengan kadar faedah biasa tahunan 8%, jumlah simpanan Avery menjadi $3,600. Berapakah pokok asal?",
+        langkah: [
+          { label: "Diberi", isi: "A = $3,600, r = 0.08, t = 2.5 tahun · Cari P." },
+          { label: "Penyelesaian", rumus: String.raw`A = P \times (1 + t \times r)` },
+          { label: "", rumus: String.raw`3600 = P \times (1 + 2.5 \times 0.08) = P \times 1.2` },
+          { label: "", rumus: String.raw`P = \frac{3600}{1.2} = \$3{,}000` },
+        ],
+        jawaban: "Pokok awal = $3,000" },
+    ],
+    pembahasan: "LANGKAH PENYELESAIAN:",
+    secKuisTitle: "Kuiz Mini — Uji Kefahaman Anda!",
+    kuisIntro: "5 soalan tentang Faedah Biasa. Jawab dan lihat penjelasan serta-merta!",
+    soalLabel: "Soalan",
+    quizBenar: "✓ Betul!",
+    quizSalah: "✗ Kurang tepat.",
+    sebelumnya: "← Sebelumnya",
+    lanjut: "Seterusnya →",
+    lihatHasil: "Lihat Keputusan",
+    hasilKuis: "Keputusan Kuiz",
+    benar: "Betul",
+    cobaLagi: "Cuba Lagi",
+    quizPesan: ["Cemerlang! Anda sangat memahami Faedah Biasa.", "Bagus! Semak semula bahagian yang salah.", "Teruskan! Pelajari semula bahan ini."],
+    quiz: [
+      { soal: "Pokok $3,000, faedah tahunan 10%, 3 tahun. Berapakah baki akhir?", pilihan: ["$3,600","$3,900","$4,200","$4,500"], benar: 1, penjelasan: "I = 3000 × 3 × 0.10 = $900. A = 3000 + 900 = $3,900." },
+      { soal: "Pokok $4,000, faedah tahunan 12%, 9 bulan. Berapakah faedah yang diperoleh?", pilihan: ["$360","$400","$480","$540"], benar: 0, penjelasan: "t = 9 ÷ 12 = 0.75 tahun. I = 4000 × 0.75 × 0.12 = $360." },
+      { soal: "Pokok $2,500 pada faedah tahunan 8%. Selepas berapa tahun jumlahnya mencapai $3,300?", pilihan: ["3 tahun","3.5 tahun","4 tahun","4.5 tahun"], benar: 2, penjelasan: "I = 3300 − 2500 = $800. t = 800 ÷ (2500 × 0.08) = 4 tahun." },
+      { soal: "Selepas 5 tahun pada faedah biasa 10%/tahun, baki ialah $6,000. Berapakah pokok asal?", pilihan: ["$3,500","$3,800","$4,000","$4,200"], benar: 2, penjelasan: "A = P × (1 + 5 × 0.10) = 1.5P. P = 6000 ÷ 1.5 = $4,000." },
+      { soal: "Pokok $5,000, faedah tahunan 15%, 2 tahun. Jumlah faedah terkumpul?", pilihan: ["$1,000","$1,500","$2,000","$2,500"], benar: 1, penjelasan: "I = 5000 × 2 × 0.15 = $1,500." },
+    ],
+    secRangkumanTitle: "Ringkasan Faedah Biasa",
+    rangkuman: [
+      "Faedah biasa sentiasa dikira daripada modal AWAL — ia tidak pernah dikompaunkan.",
+      "I = P × r × t. Pastikan unit t sepadan dengan unit r (tahun lawan bulan).",
+      "Baki Akhir = Pokok + Faedah (jangan lupa menjumlahkan!).",
+      "Untuk mencari pokok: P = A ÷ (1 + r × t).",
+      "Penukaran masa: bulan ÷ 12 = tahun; tahun × 12 = bulan.",
+      "Faedah biasa tumbuh secara linear (sama setiap tempoh), tidak seperti faedah kompaun yang eksponen.",
+    ],
+    rangkumanKoneksiTitle: "Kaitan dalam Kehidupan Sebenar:",
+    rangkumanKoneksiBody: "Simpanan Bank: Bank membayar faedah kepada penyimpan berdasarkan deposit awal.\nPinjaman/Kredit: Peminjam membayar faedah berdasarkan jumlah pokok tetap.\nPelaburan: Bon menggunakan konsep faedah biasa dalam pengiraan kupon.",
+  },
+  "zh-CN": {
+    title: "单利",
+    subtitle: "七年级 · 社会算术 · 数学",
+    back: "← 返回社会算术",
+    secIntroTitle: "什么是单利？",
+    introBody: "当你把钱存进银行或借钱时，会产生一笔额外的金额，叫作利息。单利是只按最初本金计算的利息——它不会像复利那样每年变化。这是最简单的一种利息，也是金融素养的基础。",
+    imageAlt: "介绍单利的存钱示意图",
+    imageSource: "图片来源：Kompasiana",
+    analogiTitle: "💡 生活中的类比：",
+    analogiBody: "想象你向朋友借了 $500，约定每月付 10% 的利息。第一个月的利息是 $50。第二个月呢？仍然是 $50——因为它是按原始本金计算的，而不是按累积的总额。这就是单利。",
+    konsepCards: [
+      { judul: "本金（M）", sub: "本金", desc: "最初存入或借出的钱。M 在整个期间内不变。" },
+      { judul: "利息（B）", sub: "利息金额", desc: "额外赚取/支付的钱。每个期间保持不变。" },
+      { judul: "利率（P）", sub: "每期利率", desc: "每个期间的利息大小，用 % 表示。例如：每年 6%。" },
+      { judul: "时间（W）", sub: "时间期限", desc: "存款/借款的时长。单位必须与 P 的单位一致。" },
+    ],
+    secRumusTitle: "单利公式",
+    rumusIntro: "需要掌握 4 个重要公式：",
+    rumus: [
+      { warna: "amber", judul: "计算利息金额", rumus: String.raw`I = P \times r \times t`, ket: "I = 以美元计的利息。t 以年/月计（与 r 一致）。r 用小数形式。" },
+      { warna: "green", judul: "计算最终余额", rumus: String.raw`A = P + I = P \times (1 + r \times t)`, ket: "最终余额 = 本金 + 所有累积的利息。" },
+      { warna: "blue", judul: "求本金", rumus: String.raw`P = \frac{A}{1 + r \times t}`, ket: "本金未知但最终余额已知时使用。" },
+      { warna: "purple", judul: "求时间或利率", rumus: String.raw`t = \frac{I}{P \times r}, \quad r = \frac{I}{P \times t}`, ket: "把基本公式变形，求 t 或 r。" },
+    ],
+    secSatuanTitle: "时间单位——不要搞混！",
+    satuanIntro: "这是最常见的出错原因！时间单位（t）必须与利息期间的单位（r）一致。",
+    satuanTable: [["每年", "每年", "年利", "年","年","年", "如果 t 以月计 → ÷ 12。以天计 → ÷ 365"],
+      ["每月", "每月", "月利", "月","月","ヶ月", "如果 t 以年计 → × 12。以天计 → ÷ 30"],
+      ["每天", "每天", "日利", "天","天","日", "如果 t 以年计 → × 365。以月计 → × 30"]],
+    satuanEx: "📝 换算示例：",
+    satuanExContent: "年利率 12%，9 个月 → t = 9 ÷ 12 = 0.75 年\n月利率 2%，1.5 年 → t = 1.5 × 12 = 18 个月",
+    secKalkTitle: "单利计算器",
+    kalkIntro: "请填写下面的栏目，然后按“计算”立即得到结果。",
+    modalLabel: "本金（本钱）",
+    bungaLabel: "利率（每年/每月 %）",
+    waktuLabel: "时间（只填数字）",
+    satuanLabel: "时间单位",
+    tahunLabel: "年",
+    bulanLabel: "月",
+    hitungLabel: "立即计算",
+    resetLabel: "重置",
+    hasilLabel: "结果：",
+    hasilModal: "本金",
+    hasilBunga: "所得利息",
+    hasilTotal: "最终总额",
+    carHitung: "计算：I =",
+    phModal: "e.g. 2000",
+    phBunga: "e.g. 6",
+    phWaktu: "e.g. 2",
+    secVisualTitle: "资金增长可视化",
+    visualDesc: "按单利计算",
+    visualCaption: "初始本金",
+    visualNote: "💡 注意：每年的利息始终相同，因为它是按固定的初始本金计算的。增长是线性的（直线），而不是指数式的。",
+    tableTahun: "年",
+    tableBunga: "每年利息",
+    tableTotalBunga: "总利息",
+    tableTotalUang: "总余额",
+    secKesalahanTitle: "常见错误与关键提示",
+    kesalahan: [
+      { salah: "没有换算时间单位——利率是年利率、时间是 9 个月，却直接用 9", benar: "先换算：t = 9 ÷ 12 = 0.75 年。始终让 t 的单位与 r 的期间一致。" },
+      { salah: "按累积的总额计算利息（像复利那样）", benar: "单利：每个期间的利息都是按“最初”本金计算的，而不是按总余额。" },
+      { salah: "求最终余额时忘记把利息加到本金上", benar: "最终余额 = 本金 + 利息。别忘了把它们加起来。" },
+      { salah: "在公式中把 r 写成百分数（如 6）而不是小数（0.06）", benar: "先换算：r = 6% = 6/100 = 0.06，再相乘。" },
+    ],
+    secContohTitle: "例题",
+    soalContoh: [
+      { level: "简单", warna: "green", no: 1, judul: "计算利息与最终余额",
+        soal: "Avery 在银行存了 $2,000，年单利率为 6%。2 年后所得利息和存款总额是多少？",
+        langkah: [
+          { label: "已知", isi: "P = $2,000，r = 6% = 0.06，t = 2 年" },
+          { label: "求", isi: "利息（I）和最终余额（A）" },
+          { label: "解答", rumus: String.raw`I = 2000 \times 2 \times 0.06 = \$240` },
+          { label: "", rumus: String.raw`A = 2000 + 240 = \$2{,}240` },
+        ],
+        jawaban: "利息 = $240 · 最终余额 = $2,240" },
+      { level: "中等", warna: "yellow", no: 2, judul: "时间以月计，年利率",
+        soal: "Ani 女士借了 $5,000，年单利率为 18%。8 个月后一共要还多少？",
+        langkah: [
+          { label: "已知", isi: "P = $5,000，r = 18% = 每年 0.18，t = 8 个月" },
+          { label: "换算时间", isi: "年利率 → t 必须以年计：t = 8 ÷ 12 = 2/3 年" },
+          { label: "解答", rumus: String.raw`I = 5000 \times \frac{2}{3} \times 0.18 = \$600` },
+          { label: "", rumus: String.raw`A = 5000 + 600 = \$5{,}600` },
+        ],
+        jawaban: "需偿还总额 = $5,600" },
+      { level: "困难", warna: "red", no: 3, judul: "由最终余额求本金",
+        soal: "按 8% 的年单利率，2.5 年后 Avery 的存款总额变成了 $3,600。最初的本金是多少？",
+        langkah: [
+          { label: "已知", isi: "A = $3,600，r = 0.08，t = 2.5 年 · 求 P。" },
+          { label: "解答", rumus: String.raw`A = P \times (1 + t \times r)` },
+          { label: "", rumus: String.raw`3600 = P \times (1 + 2.5 \times 0.08) = P \times 1.2` },
+          { label: "", rumus: String.raw`P = \frac{3600}{1.2} = \$3{,}000` },
+        ],
+        jawaban: "初始本金 = $3,000" },
+    ],
+    pembahasan: "解题步骤：",
+    secKuisTitle: "迷你测验——检验你的理解！",
+    kuisIntro: "5 道关于单利的题。作答后立即查看解析！",
+    soalLabel: "题目",
+    quizBenar: "✓ 正确！",
+    quizSalah: "✗ 不太对。",
+    sebelumnya: "← 上一题",
+    lanjut: "下一题 →",
+    lihatHasil: "查看结果",
+    hasilKuis: "测验结果",
+    benar: "正确",
+    cobaLagi: "再试一次",
+    quizPesan: ["太棒了！你对单利理解得很好。", "不错！复习一下做错的部分。", "继续加油！请再学一遍这部分内容。"],
+    quiz: [
+      { soal: "本金 $3,000，年利率 10%，3 年。最终余额是多少？", pilihan: ["$3,600","$3,900","$4,200","$4,500"], benar: 1, penjelasan: "I = 3000 × 3 × 0.10 = $900. A = 3000 + 900 = $3,900." },
+      { soal: "本金 $4,000，年利率 12%，9 个月。所得利息是多少？", pilihan: ["$360","$400","$480","$540"], benar: 0, penjelasan: "t = 9 ÷ 12 = 0.75 年。I = 4000 × 0.75 × 0.12 = $360。" },
+      { soal: "本金 $2,500，年利率 8%。多少年后总额达到 $3,300？", pilihan: ["3 年","3.5 年","4 年","4.5 年"], benar: 2, penjelasan: "I = 3300 − 2500 = $800。t = 800 ÷ (2500 × 0.08) = 4 年。" },
+      { soal: "按 10%/年的单利计算 5 年后，余额是 $6,000。本金是多少？", pilihan: ["$3,500","$3,800","$4,000","$4,200"], benar: 2, penjelasan: "A = P × (1 + 5 × 0.10) = 1.5P. P = 6000 ÷ 1.5 = $4,000." },
+      { soal: "本金 $5,000，年利率 15%，2 年。累计总利息是多少？", pilihan: ["$1,000","$1,500","$2,000","$2,500"], benar: 1, penjelasan: "I = 5000 × 2 × 0.15 = $1,500." },
+    ],
+    secRangkumanTitle: "单利小结",
+    rangkuman: [
+      "单利始终按“最初”本金计算——从不滚入本金。",
+      "I = P × r × t。确保 t 的单位与 r 的单位一致（年与月）。",
+      "最终余额 = 本金 + 利息（别忘了相加！）。",
+      "求本金：P = A ÷ (1 + r × t)。",
+      "时间换算：月 ÷ 12 = 年；年 × 12 = 月。",
+      "单利呈线性增长（每期相等），不像复利那样指数增长。",
+    ],
+    rangkumanKoneksiTitle: "与现实生活的联系：",
+    rangkumanKoneksiBody: "银行存款：银行按最初的存款额向储户支付利息。\n贷款/信贷：借款人按固定的本金支付利息。\n投资：债券在息票计算中使用单利的概念。",
+  },
+  "ru": {
+    title: "ПРОСТЫЕ ПРОЦЕНТЫ",
+    subtitle: "7 класс · Социальная арифметика · Математика",
+    back: "← Назад к социальной арифметике",
+    secIntroTitle: "Что такое простые проценты?",
+    introBody: "Когда вы кладёте деньги в банк или берёте в долг, появляется дополнительная сумма — проценты. Простые проценты считаются только от начального капитала — они не меняются каждый год, как сложные проценты. Это самый простой вид процентов, основа финансовой грамотности.",
+    imageAlt: "Иллюстрация вклада для знакомства с простыми процентами",
+    imageSource: "Источник изображения: Kompasiana",
+    analogiTitle: "💡 Пример из жизни:",
+    analogiBody: "Представьте, что вы заняли у друга $500 с условием платить 10% каждый месяц. Проценты за первый месяц — $50. А за второй? Тоже $50 — потому что они считаются от исходной суммы, а не от накопленного итога. Это и есть простые проценты.",
+    konsepCards: [
+      { judul: "Капитал (M)", sub: "Основная сумма", desc: "Первоначальные деньги, внесённые или взятые в долг. M не меняется в течение всего срока." },
+      { judul: "Проценты (B)", sub: "Сумма процентов", desc: "Дополнительные заработанные/выплаченные деньги. Остаётся одинаковой в каждом периоде." },
+      { judul: "Процентная ставка (P)", sub: "Ставка за период", desc: "Размер процентов за период, выраженный в %. Пример: 6% в год." },
+      { judul: "Время (W)", sub: "Срок", desc: "Длительность вклада/займа. Единица измерения должна совпадать с единицей P." },
+    ],
+    secRumusTitle: "Формулы простых процентов",
+    rumusIntro: "Нужно освоить 4 важные формулы:",
+    rumus: [
+      { warna: "amber", judul: "Вычисление суммы процентов", rumus: String.raw`I = P \times r \times t`, ket: "I = проценты в долларах. t в годах/месяцах (в соответствии с r). r в виде десятичной дроби." },
+      { warna: "green", judul: "Вычисление итоговой суммы", rumus: String.raw`A = P + I = P \times (1 + r \times t)`, ket: "Итоговая сумма = основная сумма + все начисленные проценты." },
+      { warna: "blue", judul: "Нахождение основной суммы", rumus: String.raw`P = \frac{A}{1 + r \times t}`, ket: "Используйте, когда основная сумма неизвестна, а итоговая известна." },
+      { warna: "purple", judul: "Нахождение срока или ставки", rumus: String.raw`t = \frac{I}{P \times r}, \quad r = \frac{I}{P \times t}`, ket: "Преобразуйте основную формулу, чтобы найти t или r." },
+    ],
+    secSatuanTitle: "Единицы времени — не путайте!",
+    satuanIntro: "Это самая частая причина ошибок! Единица времени (t) ДОЛЖНА совпадать с единицей периода процентов (r).",
+    satuanTable: [["В год", "В год", "年利", "Год","Год","年", "Если t в месяцах → ÷ 12. Дни → ÷ 365"],
+      ["В месяц", "В месяц", "月利", "Месяц","Месяц","ヶ月", "Если t в годах → × 12. Дни → ÷ 30"],
+      ["В день", "В день", "日利", "День","День","日", "Если t в годах → × 365. Месяцы → × 30"]],
+    satuanEx: "📝 Примеры перевода:",
+    satuanExContent: "Годовая ставка 12% на 9 месяцев → t = 9 ÷ 12 = 0,75 года\nМесячная ставка 2% на 1,5 года → t = 1,5 × 12 = 18 месяцев",
+    secKalkTitle: "Калькулятор простых процентов",
+    kalkIntro: "Заполните поля ниже, затем нажмите «Рассчитать», чтобы сразу получить результат.",
+    modalLabel: "Основная сумма (капитал)",
+    bungaLabel: "Процентная ставка (% в год/месяц)",
+    waktuLabel: "Срок (только число)",
+    satuanLabel: "Единица срока",
+    tahunLabel: "Год",
+    bulanLabel: "Месяц",
+    hitungLabel: "Рассчитать",
+    resetLabel: "Сбросить",
+    hasilLabel: "Результаты:",
+    hasilModal: "Основная сумма",
+    hasilBunga: "Начисленные проценты",
+    hasilTotal: "Итоговая сумма",
+    carHitung: "Расчёт: I =",
+    phModal: "e.g. 2000",
+    phBunga: "e.g. 6",
+    phWaktu: "e.g. 2",
+    secVisualTitle: "Визуализация роста денег",
+    visualDesc: "при простых процентах",
+    visualCaption: "Начальный капитал",
+    visualNote: "💡 Обратите внимание: проценты за год всегда одинаковы, потому что считаются от неизменного начального капитала. Рост линейный (прямая линия), а не экспоненциальный.",
+    tableTahun: "Год",
+    tableBunga: "Проценты за год",
+    tableTotalBunga: "Общие проценты",
+    tableTotalUang: "Общий баланс",
+    secKesalahanTitle: "Частые ошибки и главные советы",
+    kesalahan: [
+      { salah: "Не перевели единицы времени — взяли 9 напрямую, когда ставка годовая, а срок 9 месяцев", benar: "Сначала переведите: t = 9 ÷ 12 = 0,75 года. Всегда согласуйте единицу t с периодом r." },
+      { salah: "Считают проценты от накопленной суммы (как сложные проценты)", benar: "Простые проценты: в каждом периоде проценты считаются от НАЧАЛЬНОГО капитала, а не от общего баланса." },
+      { salah: "Забывают прибавить проценты к основной сумме при поиске итоговой суммы", benar: "Итоговая сумма = основная сумма + проценты. Не забудьте сложить их." },
+      { salah: "Подставляют r в процентах (например, 6) вместо десятичной дроби (0,06) в формуле", benar: "Переведите: r = 6% = 6/100 = 0,06 перед умножением." },
+    ],
+    secContohTitle: "Разобранные примеры",
+    soalContoh: [
+      { level: "ЛЕГКО", warna: "green", no: 1, judul: "Вычисление процентов и итоговой суммы",
+        soal: "Avery положил в банк $2 000 под простые проценты 6% годовых. Каковы проценты и общая сумма вклада через 2 года?",
+        langkah: [
+          { label: "Дано", isi: "P = $2 000, r = 6% = 0,06, t = 2 года" },
+          { label: "Найдите", isi: "Проценты (I) и итоговая сумма (A)" },
+          { label: "Решение", rumus: String.raw`I = 2000 \times 2 \times 0.06 = \$240` },
+          { label: "", rumus: String.raw`A = 2000 + 240 = \$2{,}240` },
+        ],
+        jawaban: "Проценты = $240 · Итоговая сумма = $2 240" },
+      { level: "СРЕДНЕ", warna: "yellow", no: 2, judul: "Срок в месяцах, годовая ставка",
+        soal: "Госпожа Ani берёт $5 000 под простые проценты 18% годовых. Сколько нужно вернуть через 8 месяцев?",
+        langkah: [
+          { label: "Дано", isi: "P = $5 000, r = 18% = 0,18 в год, t = 8 месяцев" },
+          { label: "Перевод времени", isi: "Годовая ставка → t должно быть в годах: t = 8 ÷ 12 = 2/3 года" },
+          { label: "Решение", rumus: String.raw`I = 5000 \times \frac{2}{3} \times 0.18 = \$600` },
+          { label: "", rumus: String.raw`A = 5000 + 600 = \$5{,}600` },
+        ],
+        jawaban: "Сумма к возврату = $5 600" },
+      { level: "СЛОЖНО", warna: "red", no: 3, judul: "Нахождение основной суммы по итоговой",
+        soal: "Через 2,5 года при простых процентах 8% годовых общий вклад Avery стал $3 600. Какой была первоначальная сумма?",
+        langkah: [
+          { label: "Дано", isi: "A = $3 600, r = 0,08, t = 2,5 года · Найдите P." },
+          { label: "Решение", rumus: String.raw`A = P \times (1 + t \times r)` },
+          { label: "", rumus: String.raw`3600 = P \times (1 + 2.5 \times 0.08) = P \times 1.2` },
+          { label: "", rumus: String.raw`P = \frac{3600}{1.2} = \$3{,}000` },
+        ],
+        jawaban: "Первоначальная сумма = $3 000" },
+    ],
+    pembahasan: "ШАГИ РЕШЕНИЯ:",
+    secKuisTitle: "Мини-тест — проверьте себя!",
+    kuisIntro: "5 вопросов о простых процентах. Отвечайте и сразу смотрите пояснения!",
+    soalLabel: "Вопрос",
+    quizBenar: "✓ Верно!",
+    quizSalah: "✗ Не совсем.",
+    sebelumnya: "← Назад",
+    lanjut: "Далее →",
+    lihatHasil: "Смотреть результат",
+    hasilKuis: "Результаты теста",
+    benar: "Верно",
+    cobaLagi: "Попробовать снова",
+    quizPesan: ["Отлично! Вы очень хорошо понимаете простые проценты.", "Хорошо! Повторите то, где ошиблись.", "Продолжайте! Изучите материал ещё раз."],
+    quiz: [
+      { soal: "Основная сумма $3 000, 10% годовых, 3 года. Какова итоговая сумма?", pilihan: ["$3,600","$3,900","$4,200","$4,500"], benar: 1, penjelasan: "I = 3000 × 3 × 0.10 = $900. A = 3000 + 900 = $3,900." },
+      { soal: "Основная сумма $4 000, 12% годовых, 9 месяцев. Каковы начисленные проценты?", pilihan: ["$360","$400","$480","$540"], benar: 0, penjelasan: "t = 9 ÷ 12 = 0,75 года. I = 4000 × 0,75 × 0,12 = $360." },
+      { soal: "Основная сумма $2 500 под 8% годовых. Через сколько лет итог достигнет $3 300?", pilihan: ["3 года","3,5 года","4 года","4,5 года"], benar: 2, penjelasan: "I = 3300 − 2500 = $800. t = 800 ÷ (2500 × 0,08) = 4 года." },
+      { soal: "Через 5 лет при простых процентах 10% в год баланс составил $6 000. Какова была основная сумма?", pilihan: ["$3,500","$3,800","$4,000","$4,200"], benar: 2, penjelasan: "A = P × (1 + 5 × 0.10) = 1.5P. P = 6000 ÷ 1.5 = $4,000." },
+      { soal: "Основная сумма $5 000, 15% годовых, 2 года. Каковы общие накопленные проценты?", pilihan: ["$1,000","$1,500","$2,000","$2,500"], benar: 1, penjelasan: "I = 5000 × 2 × 0.15 = $1,500." },
+    ],
+    secRangkumanTitle: "Итоги: простые проценты",
+    rangkuman: [
+      "Простые проценты всегда считаются от НАЧАЛЬНОГО капитала — они никогда не капитализируются.",
+      "I = P × r × t. Следите, чтобы единица t совпадала с единицей r (годы или месяцы).",
+      "Итоговая сумма = основная сумма + проценты (не забудьте сложить!).",
+      "Чтобы найти основную сумму: P = A ÷ (1 + r × t).",
+      "Перевод времени: месяцы ÷ 12 = годы; годы × 12 = месяцы.",
+      "Простые проценты растут линейно (поровну в каждом периоде), в отличие от сложных, которые растут экспоненциально.",
+    ],
+    rangkumanKoneksiTitle: "Связь с реальной жизнью:",
+    rangkumanKoneksiBody: "Банковские вклады: банки платят вкладчикам проценты от первоначального вклада.\nКредиты/займы: заёмщики платят проценты от фиксированной основной суммы.\nИнвестиции: облигации используют понятие простых процентов при расчёте купонов.",
+  },
 };
 
 const MiniKuis = ({ t }: { t: typeof translations.id }) => {
@@ -570,9 +949,9 @@ const BungaTunggalPage = () => {
                 <table className="w-full font-body text-sm border-collapse">
                   <thead>
                     <tr className="bg-orange-500/20">
-                      <th className="px-3 py-2 text-orange-300 text-left border border-orange-500/30 text-xs">{lang === "id" ? "Bunga Per..." : lang === "ja" ? "利率..." : "Rate Per..."}</th>
-                      <th className="px-3 py-2 text-orange-300 text-left border border-orange-500/30 text-xs">{lang === "id" ? "Satuan W" : lang === "ja" ? "単位" : "Unit of t"}</th>
-                      <th className="px-3 py-2 text-orange-300 text-left border border-orange-500/30 text-xs">{lang === "id" ? "Konversi Jika Perlu" : lang === "ja" ? "変換が必要な場合" : "Conversion if Needed"}</th>
+                      <th className="px-3 py-2 text-orange-300 text-left border border-orange-500/30 text-xs">{pickLang({ id: "Bunga Per...", en: "Rate Per...", ja: "利率...", "ms-MY": "Kadar Per...", "zh-CN": "每...的利率", ru: "Ставка за..." }, lang)}</th>
+                      <th className="px-3 py-2 text-orange-300 text-left border border-orange-500/30 text-xs">{pickLang({ id: "Satuan W", en: "Unit of t", ja: "単位", "ms-MY": "Unit t", "zh-CN": "t 的单位", ru: "Единица t" }, lang)}</th>
+                      <th className="px-3 py-2 text-orange-300 text-left border border-orange-500/30 text-xs">{pickLang({ id: "Konversi Jika Perlu", en: "Conversion if Needed", ja: "変換が必要な場合", "ms-MY": "Tukar Jika Perlu", "zh-CN": "必要时换算", ru: "Преобразуйте при необходимости" }, lang)}</th>
                     </tr>
                   </thead>
                   <tbody className="text-white/70">
@@ -621,7 +1000,7 @@ const BungaTunggalPage = () => {
                   <span className="font-body font-bold text-amber-200 block leading-tight">🧮 {t.secKalkTitle}</span>
                   <span className={`font-body text-[10px] ${isBrightTheme ? "text-amber-800/80" : "text-amber-400/70"}`}>{t.kalkIntro}</span>
                 </div>
-                <span className="ml-1 bg-amber-400 text-black text-[10px] font-black px-2 py-0.5 rounded-full tracking-wide">{lang === "id" ? "COBA!" : lang === "ja" ? "試す!" : "TRY!"}</span>
+                <span className="ml-1 bg-amber-400 text-black text-[10px] font-black px-2 py-0.5 rounded-full tracking-wide">{pickLang({ id: "COBA!", en: "TRY!", ja: "試す!", "ms-MY": "CUBA!", "zh-CN": "试试!", ru: "ПОПРОБУЙ!" }, lang)}</span>
               </div>
               {expandedSections.includes("kalkulator") ? <ChevronUp className="w-5 h-5 text-amber-400" /> : <ChevronDown className="w-5 h-5 text-amber-400" />}
             </button>
@@ -692,7 +1071,7 @@ const BungaTunggalPage = () => {
             icon={<TrendingUp className="w-5 h-5 text-green-400" />} title={t.secVisualTitle}>
             <div className="space-y-4">
               <p className="font-body text-xs text-white/60">
-                {lang === "id" ? `Ilustrasi di bawah ini menunjukkan bagaimana uang Rp1.000.000 ${t.visualDesc} 20% per tahun tumbuh selama 5 tahun.` : lang === "ja" ? `$1,000の元金が${t.visualDesc}年利20%で5年間成長する様子。` : `Illustration of how $1,000 grows ${t.visualDesc} at 20% per year over 5 years.`}
+                {pickLang({ id: `Ilustrasi di bawah ini menunjukkan bagaimana uang Rp1.000.000 ${t.visualDesc} 20% per tahun tumbuh selama 5 tahun.`, en: `Illustration of how $1,000 grows ${t.visualDesc} at 20% per year over 5 years.`, ja: `$1,000の元金が${t.visualDesc}年利20%で5年間成長する様子。`, "ms-MY": `Ilustrasi di bawah menunjukkan bagaimana wang $1,000 ${t.visualDesc} pada 20% setahun bertambah selama 5 tahun.`, "zh-CN": `下图展示了 $1,000 ${t.visualDesc}以每年 20% 的利率在 5 年内的增长情况。`, ru: `Иллюстрация ниже показывает, как $1,000 ${t.visualDesc} растут при 20% в год за 5 лет.` }, lang)}
               </p>
               <div className="bg-slate-800/50 rounded-xl p-4">
                 <div className="flex items-end gap-2 h-40 justify-around">
@@ -704,12 +1083,12 @@ const BungaTunggalPage = () => {
                       <div key={y} className="flex flex-col items-center gap-1 flex-1">
                         <span className="font-body text-[10px] text-green-300 font-bold">{label}</span>
                         <div className="w-full rounded-t-md bg-gradient-to-t from-green-600 to-green-400" style={{height:`${pct}%`,minHeight:"8px"}} />
-                        <span className="font-body text-[10px] text-white/50">{lang === "id" ? `Th-${y}` : lang === "ja" ? `${y}年` : `Yr ${y}`}</span>
+                        <span className="font-body text-[10px] text-white/50">{pickLang({ id: `Th-${y}`, en: `Yr ${y}`, ja: `${y}年`, "ms-MY": `Thn-${y}`, "zh-CN": `第${y}年`, ru: `${y} г.` }, lang)}</span>
                       </div>
                     );
                   })}
                 </div>
-                <p className="font-body text-[10px] text-white/40 text-center mt-2">{t.visualCaption} {lang === "id" ? "Rp1.000.000" : "$1,000"} · {lang === "id" ? "Bunga 20%/tahun" : lang === "ja" ? "年利20%" : "20%/year"}</p>
+                <p className="font-body text-[10px] text-white/40 text-center mt-2">{t.visualCaption} {pickLang({ id: "Rp1.000.000", en: "$1,000", ja: "$1,000", "ms-MY": "$1,000", "zh-CN": "$1,000", ru: "$1,000" }, lang)} · {pickLang({ id: "Bunga 20%/tahun", en: "20%/year", ja: "年利20%", "ms-MY": "Faedah 20%/tahun", "zh-CN": "年利率 20%", ru: "20% в год" }, lang)}</p>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full font-body text-xs border-collapse">
@@ -757,7 +1136,7 @@ const BungaTunggalPage = () => {
                 <div key={c.no} className={`border-l-4 border-${c.warna}-500 pl-4 space-y-3`}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className={`bg-${c.warna}-500/20 text-${c.warna}-400 text-xs font-bold px-2 py-1 rounded`}>{c.level}</span>
-                    <span className="font-body font-semibold text-white text-sm">{lang === "id" ? `Contoh ${c.no}` : lang === "ja" ? `例題${c.no}` : `Example ${c.no}`} – {c.judul}</span>
+                    <span className="font-body font-semibold text-white text-sm">{pickLang({ id: `Contoh ${c.no}`, en: `Example ${c.no}`, ja: `例題${c.no}`, "ms-MY": `Contoh ${c.no}`, "zh-CN": `例题 ${c.no}`, ru: `Пример ${c.no}` }, lang)} – {c.judul}</span>
                   </div>
                   <div className="bg-slate-800/50 rounded-lg p-4"><p className="font-body text-sm text-white">{c.soal}</p></div>
                   <div className={`bg-${c.warna}-500/5 border border-${c.warna}-500/20 rounded-xl p-4 space-y-3`}>

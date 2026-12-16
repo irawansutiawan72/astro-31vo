@@ -427,6 +427,399 @@ const translations = {
     untungBarPrefix: "📈 利益",
     rugiBarPrefix: "📉 損失",
   },
+  "ms-MY": {
+    title: "BELI & JUAL — UNTUNG DAN RUGI",
+    subtitle: "Tingkatan 1 — Aritmetik Sosial — Matematik",
+    back: "← Kembali ke Aritmetik Sosial",
+    secIntroTitle: "Mengapa Perlu Memahami Untung & Rugi?",
+    secIntroBody: "Bayangkan anda membeli sepasang kasut dengan harga $150 dan menjualnya kepada kawan dengan harga $180. Adakah anda untung atau rugi? Daripada kedai kecil, kedai dalam talian, hingga syarikat besar — setiap perdagangan sentiasa berkisar pada dua angka utama:",
+    hbLabel: "Harga Kos (CP) = Modal",
+    hbDesc: "Wang yang anda belanjakan untuk mendapatkan atau menghasilkan sesuatu barang. Juga dipanggil modal. Ini titik rujukan bagi semua pengiraan.",
+    hjLabel: "Harga Jual (SP)",
+    hjDesc: "Wang yang anda terima apabila menjual barang kepada pembeli. Boleh lebih tinggi, sama, atau lebih rendah daripada harga kos.",
+    kunciUtama: "🔑 Prinsip Utama:",
+    kunciDesc: "Beza antara SP dan CP menentukan sama ada transaksi menghasilkan untung, rugi, atau pulang modal.",
+    untungCond: "SP > CP → UNTUNG",
+    rugiCond: "SP < CP → RUGI",
+    impasCond: "SP = CP → PULANG MODAL",
+    secKonsepTitle: "Rumus Untung & Rugi",
+    untungTitle: "Untung",
+    untungWhen: "Untung berlaku apabila harga jual lebih tinggi daripada harga kos.",
+    untungHJ: "SP = Harga Jual (wang diterima)",
+    untungHB: "CP = Harga Kos / Modal (wang dibelanjakan)",
+    untungNote: "Rumus ini hanya terpakai apabila SP > CP. Hasilnya sentiasa positif.",
+    rugiTitle: "Rugi",
+    rugiWhen: "Rugi berlaku apabila harga jual lebih rendah daripada harga kos.",
+    rugiHB: "CP = Harga Kos / Modal (wang dibelanjakan)",
+    rugiHJ: "SP = Harga Jual (wang diterima)",
+    rugiNote: "CP dan SP ditukar ganti berbanding rumus untung! Hasilnya sentiasa positif kerana CP > SP apabila berlaku kerugian.",
+    cariHJTitle: "Mencari Harga Jual daripada Peratusan",
+    targetUntung: "Jika sasaran untung ialah U%:",
+    batasRugi: "Jika kerugian maksimum ialah R%:",
+    warningPersen: "Amaran: Peratusan untung dan rugi sentiasa dikira berdasarkan harga kos (modal), bukan harga jual. Ini kesilapan paling lazim dalam soalan aritmetik sosial!",
+    secImpasTitle: "Keadaan Pulang Modal",
+    impasDesc: "Pulang modal ialah keadaan apabila harga jual sama tepat dengan harga kos. Penjual tidak untung dan tidak rugi.",
+    impasUntung: "Untung",
+    impasImpas: "Pulang Modal",
+    impasRugi: "Rugi",
+    impasContoh: "Contoh pulang modal: Sebuah kedai membeli sebuah buku dengan harga $25. Untuk mengelakkan kerugian, harga jual minimum ialah $25. Pada titik ini penjual pulang modal — belum untung, tetapi modal telah dikembalikan.",
+    secPersenTitle: "% Untung/Rugi & Mencari Harga Kos",
+    persenIntro: "Nilai wang untung/rugi sahaja tidak selalunya mencukupi. Peratusan menunjukkan sebesar mana untung atau rugi berbanding modal.",
+    pctUntungTitle: "Peratusan Untung",
+    pctUntungEx: "Contoh: untung $20 daripada modal $100 →",
+    pctRugiTitle: "Peratusan Rugi",
+    pctRugiEx: "Rugi dikira daripada CP − SP, kemudian dibahagi dengan modal × 100%. Hasilnya sentiasa positif.",
+    cariHBTitle: "Mencari Harga Kos daripada Harga Jual & Peratusan",
+    jikaUntung: "Jika untung U% diketahui:",
+    jikaRugi: "Jika rugi R% diketahui:",
+    secKalkTitle: "Kalkulator Perdagangan Interaktif",
+    kalkIntro: "Gunakan kalkulator ini untuk menyemak pengiraan anda. Pilih mod, masukkan nilai yang diketahui — hasil muncul serta-merta.",
+    modeHitung: "Kira Untung/Rugi",
+    modeCariHJ: "Cari Harga Jual",
+    modeCariHB: "Cari Harga Kos",
+    modeCariPersen: "Cari % Untung/Rugi",
+    hbInput: "Harga Kos / Modal",
+    hjInput: "Harga Jual",
+    persenInput: "Peratusan (%)",
+    hbInputPH: "e.g. 200",
+    hjInputPH: "e.g. 250",
+    pctPH: "e.g. 25",
+    targetUntungBtn: "📈 Sasaran Untung",
+    batasRugiBtn: "📉 Rugi Maksimum",
+    adaUntungBtn: "📈 Ada Untung",
+    adaRugiBtn: "📉 Ada Rugi",
+    modeDeskHitung: "Masukkan harga kos (modal) dan harga jual → kalkulator akan menentukan secara automatik untung, rugi, atau pulang modal beserta peratusan.",
+    modeDeskCariHJ: "Masukkan modal dan peratusan sasaran untung/rugi → kira harga jual yang betul.",
+    modeDeskCariHB: "Ketahui harga jual dan peratusan untung/rugi → cari modal asal (harga kos).",
+    modeDeskCariPersen: "Masukkan harga kos dan harga jual → kalkulator mengira peratusan untung atau rugi berbanding modal.",
+    hbLabel2: "Harga Kos",
+    hjLabel2: "Harga Jual",
+    modalLabel: "Modal (CP)",
+    impasPct: "⚖️ PULANG MODAL — Peratusan = 0%",
+    impasMsg: "Harga jual sama dengan modal. Tiada untung, tiada rugi.",
+    caraMenghitung: "Kaedah pengiraan:",
+    langkahPenyelesaian: "Langkah penyelesaian:",
+    pctUntungLabel: "% Untung",
+    pctRugiLabel: "% Rugi",
+    pctImpasLabel: "% Pulang Modal",
+    rumusRingkasan: "Ringkasan Semua Rumus",
+    secTipsTitle: "Petua & Strategi Menyelesaikan Soalan",
+    tips: [
+      { n: "01", judul: "Tentukan dahulu: Untung atau Rugi?", isi: "Sebelum mengira, bandingkan SP dan CP. Jika SP > CP → gunakan rumus untung. Jika SP < CP → gunakan rumus rugi. Jangan bercampur aduk!" },
+      { n: "02", judul: "Peratusan sentiasa berdasarkan modal (CP)", isi: "Ingat: %U dan %R dibahagi dengan CP, bukan SP. Pembahagi yang salah = peratusan yang salah." },
+      { n: "03", judul: "Cara pantas mencari SP daripada peratusan", isi: "Gunakan pendarab: untung 20% → darab modal dengan 1.2. Rugi 15% → darab modal dengan 0.85." },
+      { n: "04", judul: "Semak semula dengan logik mudah", isi: "Selepas mendapat jawapan, tanya: 'Adakah masuk akal?' Jika modal $100 dan dijual dengan untung 20%, SP mesti lebih daripada $100." },
+    ],
+    secKuisTitle: "Kuiz Mini — Uji Kefahaman Anda!",
+    soalLabel: "Soalan",
+    quizBenar: "✓ Betul!",
+    quizSalah: "✗ Kurang tepat.",
+    sebelumnya: "← Sebelumnya",
+    lanjut: "Seterusnya →",
+    lihatHasil: "Lihat Keputusan",
+    hasilKuis: "Keputusan Kuiz",
+    benar: "Betul",
+    cobaLagi: "Cuba Lagi",
+    quizPesan: ["Cemerlang! Anda sangat memahami untung & rugi.", "Bagus! Semak semula bahagian yang salah.", "Teruskan! Baca semula bahan dan cuba lagi."],
+    quiz: [
+      { soal: "Seorang peniaga membeli sebuah buku dengan harga $80 dan menjualnya $100. Berapakah peratusan untung?", pilihan: ["20%","25%","30%","35%"], benar: 1, penjelasan: "Untung = $100 − $80 = $20. % Untung = $20 ÷ $80 × 100% = 25%" },
+      { soal: "Modal $500, sasaran untung 30%. Berapakah harga jual?", pilihan: ["$550","$600","$650","$700"], benar: 2, penjelasan: "SP = (100 + 30)% × $500 = 1.3 × $500 = $650" },
+      { soal: "Sebuah beg dijual pada $340 dengan kerugian 15%. Berapakah harga kosnya?", pilihan: ["$380","$390","$400","$420"], benar: 2, penjelasan: "CP = $340 ÷ (100−15)% = $340 ÷ 0.85 = $400" },
+      { soal: "CP $200, SP $170. Apa yang berlaku dan berapakah peratusannya?", pilihan: ["Untung 15%","Rugi 15%","Untung 17%","Rugi 17%"], benar: 1, penjelasan: "SP < CP → RUGI. Rugi = $200 − $170 = $30. % Rugi = $30 ÷ $200 × 100% = 15%" },
+      { soal: "Seorang peniaga menjual sebuah basikal dengan untung 20%; harga jualnya $480. Berapakah harga kosnya?", pilihan: ["$380","$390","$400","$420"], benar: 2, penjelasan: "CP = 100/(100+20) × $480 = 100/120 × $480 = $400" },
+    ],
+    secContohTitle: "Contoh Berfungsi",
+    badgeMudah: "MUDAH", badgeSedang: "SEDERHANA", badgeSulit: "SUKAR", badgeBonus: "BONUS",
+    pembahasan: "PENYELESAIAN:",
+    diketahui: "✦ Diberi:",
+    langkah1: "Langkah 1 — Cari Harga Kos:",
+    langkah2: "Langkah 2 — Cari Rugi dalam dolar:",
+    verifikasi: "✦ Pengesahan:",
+    c1Title: "Contoh 1 – Mengira Untung & Peratusan",
+    c1Q: "Seorang peniaga membeli sekarung beras dengan harga $180 dan menjualnya $225. Hitung untung dan peratusan untung!",
+    c1Known: "CP = $180, SP = $225",
+    c1Cond: "Oleh sebab SP > CP, peniaga itu UNTUNG",
+    c1Result: "✅ Peniaga untung $45, atau 25% daripada modal.",
+    c2Title: "Contoh 2 – Mencari Harga Jual daripada Peratusan Untung",
+    c2Q: "Seorang penjual buah membeli sebiji durian dengan harga $240. Dia mahu untung 35% daripada modalnya. Berapakah harga jual yang patut ditetapkan?",
+    c2Known: "CP = $240, untung U = 35%",
+    c2Result: "✅ Harga jual yang ditetapkan = $324",
+    c3Title: "Contoh 3 – Mencari Harga Kos daripada Harga Jual & Peratusan Rugi",
+    c3Q: "Sebuah basikal dijual pada $680 dan penjual mengalami kerugian 15%. Berapakah harga kosnya? Berapakah kerugian dalam dolar?",
+    c3Known: "SP = $680, rugi R = 15%",
+    c3Result: "✅ Harga kos basikal = $800. Rugi = $120.",
+    c4Title: "Contoh 4 – Keadaan Pulang Modal",
+    c4Q: "Seorang peniaga membeli 10 biji mangga dengan harga $50. Dia menjual 7 biji pada harga $6 sebiji dan selebihnya rosak. Adakah peniaga itu untung, rugi, atau pulang modal?",
+    c4Known1: "✦ CP (modal) = $50",
+    c4Known2: "✦ SP (jumlah hasil) = 7 × $6 = $42",
+    c4Note: "Untuk pulang modal, peniaga perlu memperoleh $50 keseluruhannya → mesti menjual sekurang-kurangnya ⌈50 ÷ 6⌉ = 9 biji mangga.",
+    c4Result: "✅ Peniaga rugi $8. Untuk pulang modal, dia mesti menjual sekurang-kurangnya 9 biji mangga.",
+    impasBarLabel: "⚖️ PULANG MODAL — Tiada untung, tiada rugi",
+    untungBarPrefix: "📈 UNTUNG",
+    rugiBarPrefix: "📉 RUGI",
+  },
+  "zh-CN": {
+    title: "买卖——盈利与亏损",
+    subtitle: "七年级 — 社会算术 — 数学",
+    back: "← 返回社会算术",
+    secIntroTitle: "为什么要理解盈利与亏损？",
+    secIntroBody: "想象你以 $150 买了一双鞋，再以 $180 卖给朋友。你是赚了还是亏了？从小商店、网店到大公司——每一笔交易都围绕两个关键数字：",
+    hbLabel: "成本价（CP）= 本钱",
+    hbDesc: "你为获得或生产某件物品所花的钱。也叫本钱。它是所有计算的参照点。",
+    hjLabel: "售价（SP）",
+    hjDesc: "你把物品卖给买家时收到的钱。可以高于、等于或低于成本价。",
+    kunciUtama: "🔑 关键原则：",
+    kunciDesc: "售价与成本价之间的差，决定了一笔交易是盈利、亏损还是持平。",
+    untungCond: "SP > CP → 盈利",
+    rugiCond: "SP < CP → 亏损",
+    impasCond: "SP = CP → 保本",
+    secKonsepTitle: "盈利与亏损公式",
+    untungTitle: "盈利",
+    untungWhen: "当售价高于成本价时就会盈利。",
+    untungHJ: "SP = 售价（收到的钱）",
+    untungHB: "CP = 成本价 / 本钱（花出的钱）",
+    untungNote: "这个公式只在 SP > CP 时适用。结果始终为正。",
+    rugiTitle: "亏损",
+    rugiWhen: "当售价低于成本价时就会亏损。",
+    rugiHB: "CP = 成本价 / 本钱（花出的钱）",
+    rugiHJ: "SP = 售价（收到的钱）",
+    rugiNote: "与盈利公式相比，CP 和 SP 的位置对调了！结果始终为正，因为亏损时 CP > SP。",
+    cariHJTitle: "由百分比求售价",
+    targetUntung: "如果目标盈利为 U%：",
+    batasRugi: "如果最大亏损为 R%：",
+    warningPersen: "警告：盈利和亏损的百分比始终是相对于成本价（本钱）计算的，而不是售价。这是社会算术题中最常见的错误！",
+    secImpasTitle: "保本条件",
+    impasDesc: "保本是指售价恰好等于成本价的情况。卖家既不赚也不亏。",
+    impasUntung: "盈利",
+    impasImpas: "保本",
+    impasRugi: "亏损",
+    impasContoh: "保本示例：一家商店以 $25 买进一本书。为避免亏损，最低售价是 $25。此时卖家保本——还没有利润，但本钱收回来了。",
+    secPersenTitle: "盈亏% 与求成本价",
+    persenIntro: "仅有盈亏的金额并不总是够用。百分比能显示盈利或亏损相对于本钱有多大。",
+    pctUntungTitle: "盈利百分比",
+    pctUntungEx: "例：本钱 $100 赚 $20 →",
+    pctRugiTitle: "亏损百分比",
+    pctRugiEx: "亏损按 CP − SP 计算，再除以本钱 × 100%。结果始终为正。",
+    cariHBTitle: "由售价和百分比求成本价",
+    jikaUntung: "如果已知盈利 U%：",
+    jikaRugi: "如果已知亏损 R%：",
+    secKalkTitle: "互动交易计算器",
+    kalkIntro: "用这个计算器来检验你的计算。选择模式，输入已知数值——结果立即显示。",
+    modeHitung: "计算盈亏",
+    modeCariHJ: "求售价",
+    modeCariHB: "求成本价",
+    modeCariPersen: "求盈亏%",
+    hbInput: "成本价 / 本钱",
+    hjInput: "售价",
+    persenInput: "百分比（%）",
+    hbInputPH: "e.g. 200",
+    hjInputPH: "e.g. 250",
+    pctPH: "e.g. 25",
+    targetUntungBtn: "📈 目标盈利",
+    batasRugiBtn: "📉 最大亏损",
+    adaUntungBtn: "📈 有盈利",
+    adaRugiBtn: "📉 有亏损",
+    modeDeskHitung: "输入成本价（本钱）和售价 → 计算器会自动判断是盈利、亏损还是保本，并给出百分比。",
+    modeDeskCariHJ: "输入本钱和目标盈利/亏损百分比 → 计算正确的售价。",
+    modeDeskCariHB: "已知售价和盈利/亏损百分比 → 求原来的本钱（成本价）。",
+    modeDeskCariPersen: "输入成本价和售价 → 计算器算出相对于本钱的盈利或亏损百分比。",
+    hbLabel2: "成本价",
+    hjLabel2: "售价",
+    modalLabel: "本钱（CP）",
+    impasPct: "⚖️ 保本——百分比 = 0%",
+    impasMsg: "售价等于本钱。没有盈利，也没有亏损。",
+    caraMenghitung: "计算方法：",
+    langkahPenyelesaian: "解题步骤：",
+    pctUntungLabel: "盈利%",
+    pctRugiLabel: "亏损%",
+    pctImpasLabel: "保本%",
+    rumusRingkasan: "全部公式汇总",
+    secTipsTitle: "解题提示与策略",
+    tips: [
+      { n: "01", judul: "先判断：是盈利还是亏损？", isi: "计算之前，先比较 SP 和 CP。如果 SP > CP → 用盈利公式。如果 SP < CP → 用亏损公式。不要弄混！" },
+      { n: "02", judul: "百分比始终相对于本钱（CP）", isi: "记住：盈利% 和亏损% 都是除以 CP，而不是 SP。除数错了，百分比就错了。" },
+      { n: "03", judul: "由百分比快速求 SP 的方法", isi: "用乘数：盈利 20% → 本钱乘以 1.2。亏损 15% → 本钱乘以 0.85。" },
+      { n: "04", judul: "用简单的逻辑再检查一遍", isi: "得到答案后，问问自己：“合理吗？”如果本钱是 $100，以盈利 20% 出售，SP 一定要大于 $100。" },
+    ],
+    secKuisTitle: "迷你测验——检验你的理解！",
+    soalLabel: "题目",
+    quizBenar: "✓ 正确！",
+    quizSalah: "✗ 不太对。",
+    sebelumnya: "← 上一题",
+    lanjut: "下一题 →",
+    lihatHasil: "查看结果",
+    hasilKuis: "测验结果",
+    benar: "正确",
+    cobaLagi: "再试一次",
+    quizPesan: ["太棒了！你对盈亏理解得很好。", "不错！复习一下做错的部分。", "继续加油！重新阅读内容再试一次。"],
+    quiz: [
+      { soal: "一位商人以 $80 买进一本书，以 $100 卖出。盈利百分比是多少？", pilihan: ["20%","25%","30%","35%"], benar: 1, penjelasan: "盈利 = $100 − $80 = $20。盈利% = $20 ÷ $80 × 100% = 25%" },
+      { soal: "本钱 $500，目标盈利 30%。售价是多少？", pilihan: ["$550","$600","$650","$700"], benar: 2, penjelasan: "SP = (100 + 30)% × $500 = 1.3 × $500 = $650" },
+      { soal: "一个包以 $340 出售，亏损 15%。成本价是多少？", pilihan: ["$380","$390","$400","$420"], benar: 2, penjelasan: "CP = $340 ÷ (100−15)% = $340 ÷ 0.85 = $400" },
+      { soal: "CP $200，SP $170。发生了什么？百分比是多少？", pilihan: ["盈利 15%","亏损 15%","盈利 17%","亏损 17%"], benar: 1, penjelasan: "SP < CP → 亏损。亏损 = $200 − $170 = $30。亏损% = $30 ÷ $200 × 100% = 15%" },
+      { soal: "一位商人以盈利 20% 卖出一辆自行车；售价是 $480。成本价是多少？", pilihan: ["$380","$390","$400","$420"], benar: 2, penjelasan: "CP = 100/(100+20) × $480 = 100/120 × $480 = $400" },
+    ],
+    secContohTitle: "例题",
+    badgeMudah: "简单", badgeSedang: "中等", badgeSulit: "困难", badgeBonus: "加分题",
+    pembahasan: "解答：",
+    diketahui: "✦ 已知：",
+    langkah1: "第 1 步 — 求成本价：",
+    langkah2: "第 2 步 — 求以美元计的亏损：",
+    verifikasi: "✦ 验证：",
+    c1Title: "例 1 – 计算盈利与百分比",
+    c1Q: "一位商人以 $180 买进一袋米，以 $225 卖出。计算利润和盈利百分比！",
+    c1Known: "CP = $180，SP = $225",
+    c1Cond: "因为 SP > CP，商人盈利",
+    c1Result: "✅ 商人赚了 $45，即本钱的 25%。",
+    c2Title: "例 2 – 由盈利百分比求售价",
+    c2Q: "一位水果商以 $240 买进一个榴莲。他想在本钱上赚 35%。他应该定什么售价？",
+    c2Known: "CP = $240，盈利 U = 35%",
+    c2Result: "✅ 应定的售价 = $324",
+    c3Title: "例 3 – 由售价和亏损百分比求成本价",
+    c3Q: "一辆自行车以 $680 出售，卖家亏损 15%。成本价是多少？亏损多少美元？",
+    c3Known: "SP = $680，亏损 R = 15%",
+    c3Result: "✅ 自行车的成本价 = $800。亏损 = $120。",
+    c4Title: "例 4 – 保本条件",
+    c4Q: "一位商人以 $50 买进 10 个芒果。他以每个 $6 的价格卖出 7 个，其余的都坏了。这位商人是盈利、亏损还是保本？",
+    c4Known1: "✦ CP（本钱）= $50",
+    c4Known2: "✦ SP（总收入）= 7 × $6 = $42",
+    c4Note: "要保本，商人总共需要赚到 $50 → 至少要卖出 ⌈50 ÷ 6⌉ = 9 个芒果。",
+    c4Result: "✅ 商人亏了 $8。要保本，他至少要卖出 9 个芒果。",
+    impasBarLabel: "⚖️ 保本——没有盈利，也没有亏损",
+    untungBarPrefix: "📈 盈利",
+    rugiBarPrefix: "📉 亏损",
+  },
+  "ru": {
+    title: "ПОКУПКА И ПРОДАЖА — ПРИБЫЛЬ И УБЫТОК",
+    subtitle: "7 класс — Социальная арифметика — Математика",
+    back: "← Назад к социальной арифметике",
+    secIntroTitle: "Зачем разбираться в прибыли и убытке?",
+    secIntroBody: "Представьте, что вы купили пару обуви за $150 и продали другу за $180. Вы получили прибыль или убыток? От маленьких магазинов и интернет-магазинов до крупных корпораций — любая торговля всегда вращается вокруг двух ключевых чисел:",
+    hbLabel: "Себестоимость (CP) = капитал",
+    hbDesc: "Деньги, которые вы потратили, чтобы приобрести или произвести товар. Также называется капиталом. Это точка отсчёта для всех расчётов.",
+    hjLabel: "Цена продажи (SP)",
+    hjDesc: "Деньги, которые вы получаете, продавая товар покупателю. Может быть выше, равна или ниже себестоимости.",
+    kunciUtama: "🔑 Ключевой принцип:",
+    kunciDesc: "Разница между SP и CP определяет, приводит ли сделка к прибыли, убытку или к нулю.",
+    untungCond: "SP > CP → ПРИБЫЛЬ",
+    rugiCond: "SP < CP → УБЫТОК",
+    impasCond: "SP = CP → БЕЗУБЫТОЧНОСТЬ",
+    secKonsepTitle: "Формулы прибыли и убытка",
+    untungTitle: "Прибыль",
+    untungWhen: "Прибыль возникает, когда цена продажи выше себестоимости.",
+    untungHJ: "SP = цена продажи (полученные деньги)",
+    untungHB: "CP = себестоимость / капитал (потраченные деньги)",
+    untungNote: "Эта формула применима только при SP > CP. Результат всегда положительный.",
+    rugiTitle: "Убыток",
+    rugiWhen: "Убыток возникает, когда цена продажи ниже себестоимости.",
+    rugiHB: "CP = себестоимость / капитал (потраченные деньги)",
+    rugiHJ: "SP = цена продажи (полученные деньги)",
+    rugiNote: "CP и SP поменялись местами по сравнению с формулой прибыли! Результат всегда положительный, потому что при убытке CP > SP.",
+    cariHJTitle: "Нахождение цены продажи по проценту",
+    targetUntung: "Если целевая прибыль U%:",
+    batasRugi: "Если максимальный убыток R%:",
+    warningPersen: "Внимание: проценты прибыли и убытка всегда считаются от себестоимости (капитала), а не от цены продажи. Это самая частая ошибка в задачах на социальную арифметику!",
+    secImpasTitle: "Условие безубыточности",
+    impasDesc: "Безубыточность — это состояние, когда цена продажи в точности равна себестоимости. Продавец не получает ни прибыли, ни убытка.",
+    impasUntung: "Прибыль",
+    impasImpas: "Безубыточность",
+    impasRugi: "Убыток",
+    impasContoh: "Пример безубыточности: магазин покупает книгу за $25. Чтобы избежать убытка, минимальная цена продажи — $25. В этой точке продавец выходит в ноль — прибыли пока нет, но капитал возвращён.",
+    secPersenTitle: "% прибыли/убытка и нахождение себестоимости",
+    persenIntro: "Одной денежной суммы прибыли/убытка не всегда достаточно. Проценты показывают, насколько велика прибыль или убыток относительно капитала.",
+    pctUntungTitle: "Процент прибыли",
+    pctUntungEx: "Пример: прибыль $20 при капитале $100 →",
+    pctRugiTitle: "Процент убытка",
+    pctRugiEx: "Убыток считается как CP − SP, затем делится на капитал × 100%. Результат всегда положительный.",
+    cariHBTitle: "Нахождение себестоимости по цене продажи и проценту",
+    jikaUntung: "Если известна прибыль U%:",
+    jikaRugi: "Если известен убыток R%:",
+    secKalkTitle: "Интерактивный торговый калькулятор",
+    kalkIntro: "Используйте этот калькулятор, чтобы проверить свои расчёты. Выберите режим, введите известные значения — результат появится сразу.",
+    modeHitung: "Рассчитать прибыль/убыток",
+    modeCariHJ: "Найти цену продажи",
+    modeCariHB: "Найти себестоимость",
+    modeCariPersen: "Найти % прибыли/убытка",
+    hbInput: "Себестоимость / капитал",
+    hjInput: "Цена продажи",
+    persenInput: "Процент (%)",
+    hbInputPH: "e.g. 200",
+    hjInputPH: "e.g. 250",
+    pctPH: "e.g. 25",
+    targetUntungBtn: "📈 Целевая прибыль",
+    batasRugiBtn: "📉 Макс. убыток",
+    adaUntungBtn: "📈 Есть прибыль",
+    adaRugiBtn: "📉 Есть убыток",
+    modeDeskHitung: "Введите себестоимость (капитал) и цену продажи → калькулятор сам определит прибыль, убыток или безубыточность с процентом.",
+    modeDeskCariHJ: "Введите капитал и целевой процент прибыли/убытка → вычислите правильную цену продажи.",
+    modeDeskCariHB: "Известны цена продажи и процент прибыли/убытка → найдите исходный капитал (себестоимость).",
+    modeDeskCariPersen: "Введите себестоимость и цену продажи → калькулятор вычислит процент прибыли или убытка относительно капитала.",
+    hbLabel2: "Себестоимость",
+    hjLabel2: "Цена продажи",
+    modalLabel: "Капитал (CP)",
+    impasPct: "⚖️ БЕЗУБЫТОЧНОСТЬ — процент = 0%",
+    impasMsg: "Цена продажи равна капиталу. Нет ни прибыли, ни убытка.",
+    caraMenghitung: "Способ расчёта:",
+    langkahPenyelesaian: "Шаги решения:",
+    pctUntungLabel: "% прибыли",
+    pctRugiLabel: "% убытка",
+    pctImpasLabel: "% безубыточности",
+    rumusRingkasan: "Сводка всех формул",
+    secTipsTitle: "Советы и стратегии решения задач",
+    tips: [
+      { n: "01", judul: "Сначала определите: прибыль или убыток?", isi: "Перед расчётом сравните SP и CP. Если SP > CP → используйте формулу прибыли. Если SP < CP → формулу убытка. Не путайте!" },
+      { n: "02", judul: "Процент всегда считается от капитала (CP)", isi: "Помните: %П и %У делятся на CP, а не на SP. Неверный делитель = неверный процент." },
+      { n: "03", judul: "Быстрый способ найти SP по проценту", isi: "Используйте множитель: прибыль 20% → умножьте капитал на 1,2. Убыток 15% → умножьте капитал на 0,85." },
+      { n: "04", judul: "Перепроверьте простой логикой", isi: "Получив ответ, спросите себя: «Есть ли в этом смысл?» Если капитал $100 и продано с прибылью 20%, SP должна быть больше $100." },
+    ],
+    secKuisTitle: "Мини-тест — проверьте себя!",
+    soalLabel: "Вопрос",
+    quizBenar: "✓ Верно!",
+    quizSalah: "✗ Не совсем.",
+    sebelumnya: "← Назад",
+    lanjut: "Далее →",
+    lihatHasil: "Смотреть результат",
+    hasilKuis: "Результаты теста",
+    benar: "Верно",
+    cobaLagi: "Попробовать снова",
+    quizPesan: ["Отлично! Вы очень хорошо понимаете прибыль и убыток.", "Хорошо! Повторите то, где ошиблись.", "Продолжайте! Перечитайте материал и попробуйте снова."],
+    quiz: [
+      { soal: "Торговец купил книгу за $80 и продал за $100. Каков процент прибыли?", pilihan: ["20%","25%","30%","35%"], benar: 1, penjelasan: "Прибыль = $100 − $80 = $20. % прибыли = $20 ÷ $80 × 100% = 25%" },
+      { soal: "Капитал $500, целевая прибыль 30%. Какова цена продажи?", pilihan: ["$550","$600","$650","$700"], benar: 2, penjelasan: "SP = (100 + 30)% × $500 = 1,3 × $500 = $650" },
+      { soal: "Сумка продана за $340 с убытком 15%. Какова была себестоимость?", pilihan: ["$380","$390","$400","$420"], benar: 2, penjelasan: "CP = $340 ÷ (100−15)% = $340 ÷ 0,85 = $400" },
+      { soal: "CP $200, SP $170. Что произошло и каков процент?", pilihan: ["Прибыль 15%","Убыток 15%","Прибыль 17%","Убыток 17%"], benar: 1, penjelasan: "SP < CP → УБЫТОК. Убыток = $200 − $170 = $30. % убытка = $30 ÷ $200 × 100% = 15%" },
+      { soal: "Торговец продаёт велосипед с прибылью 20%; цена продажи $480. Какова была себестоимость?", pilihan: ["$380","$390","$400","$420"], benar: 2, penjelasan: "CP = 100/(100+20) × $480 = 100/120 × $480 = $400" },
+    ],
+    secContohTitle: "Разобранные примеры",
+    badgeMudah: "ЛЕГКО", badgeSedang: "СРЕДНЕ", badgeSulit: "СЛОЖНО", badgeBonus: "БОНУС",
+    pembahasan: "РЕШЕНИЕ:",
+    diketahui: "✦ Дано:",
+    langkah1: "Шаг 1 — найдите себестоимость:",
+    langkah2: "Шаг 2 — найдите убыток в долларах:",
+    verifikasi: "✦ Проверка:",
+    c1Title: "Пример 1 – расчёт прибыли и процента",
+    c1Q: "Торговец купил мешок риса за $180 и продал за $225. Вычислите прибыль и процент прибыли!",
+    c1Known: "CP = $180, SP = $225",
+    c1Cond: "Так как SP > CP, торговец получил ПРИБЫЛЬ",
+    c1Result: "✅ Торговец получил прибыль $45, или 25% от капитала.",
+    c2Title: "Пример 2 – нахождение цены продажи по проценту прибыли",
+    c2Q: "Торговец фруктами покупает дуриан за $240. Он хочет получить 35% прибыли от капитала. Какую цену продажи установить?",
+    c2Known: "CP = $240, прибыль U = 35%",
+    c2Result: "✅ Цена продажи = $324",
+    c3Title: "Пример 3 – нахождение себестоимости по цене продажи и проценту убытка",
+    c3Q: "Велосипед продан за $680, продавец понёс убыток 15%. Какова была себестоимость? Каков убыток в долларах?",
+    c3Known: "SP = $680, убыток R = 15%",
+    c3Result: "✅ Себестоимость велосипеда = $800. Убыток = $120.",
+    c4Title: "Пример 4 – условие безубыточности",
+    c4Q: "Торговец купил 10 манго за $50. Он продал 7 по $6 за штуку, остальные испортились. Получил ли торговец прибыль, убыток или вышел в ноль?",
+    c4Known1: "✦ CP (капитал) = $50",
+    c4Known2: "✦ SP (общая выручка) = 7 × $6 = $42",
+    c4Note: "Чтобы выйти в ноль, торговцу нужно заработать $50 в сумме → нужно продать не менее ⌈50 ÷ 6⌉ = 9 манго.",
+    c4Result: "✅ Торговец потерял $8. Чтобы выйти в ноль, он должен продать не менее 9 манго.",
+    impasBarLabel: "⚖️ БЕЗУБЫТОЧНОСТЬ — ни прибыли, ни убытка",
+    untungBarPrefix: "📈 ПРИБЫЛЬ",
+    rugiBarPrefix: "📉 УБЫТОК",
+  },
 };
 
 const UntungRugiBar = ({ hb, hj, lang, t }: { hb: number; hj: number; lang: Lang; t: typeof translations.id }) => {
@@ -492,9 +885,9 @@ const KalkulatorJualBeli = ({ lang, t }: { lang: Lang; t: typeof translations.id
 
   const inputCls = "w-full bg-slate-900/70 border border-border rounded-lg px-3 py-2 text-sm text-white font-body focus:outline-none focus:border-primary";
   const labelCls = "font-body text-xs text-white/60 mb-1 block";
-  const untungLabel = lang === "id" ? "Untung" : lang === "ja" ? "利益" : "Profit";
-  const rugiLabel = lang === "id" ? "Rugi" : lang === "ja" ? "損失" : "Loss";
-  const impasLabel = lang === "id" ? "Impas" : lang === "ja" ? "損益分岐" : "Break Even";
+  const untungLabel = pickLang({ id: "Untung", en: "Profit", ja: "利益", "ms-MY": "Untung", "zh-CN": "盈利", ru: "Прибыль" }, lang);
+  const rugiLabel = pickLang({ id: "Rugi", en: "Loss", ja: "損失", "ms-MY": "Rugi", "zh-CN": "亏损", ru: "Убыток" }, lang);
+  const impasLabel = pickLang({ id: "Impas", en: "Break Even", ja: "損益分岐", "ms-MY": "Pulang Modal", "zh-CN": "保本", ru: "Безубыточность" }, lang);
 
   return (
     <div className="space-y-4">
@@ -642,8 +1035,8 @@ const KalkulatorJualBeli = ({ lang, t }: { lang: Lang; t: typeof translations.id
               {selisih4 !== 0 && (
                 <div className={`rounded-lg p-3 border ${selisih4 > 0 ? "bg-green-500/5 border-green-500/20" : "bg-red-500/5 border-red-500/20"}`}>
                   <p className="font-body text-xs text-white/50 mb-2">{t.caraMenghitung}</p>
-                  <p className="font-body text-sm text-white/80">{lang === "id" ? "Selisih" : "Difference"} = {fmt(HJ4)} − {fmt(HB4)} = {selisih4 > 0 ? "" : "−"}{fmt(Math.abs(selisih4))}</p>
-                  <p className="font-body text-sm text-white/80">% {selisih4 > 0 ? (lang === "id" ? "Untung" : lang === "ja" ? "利益" : "Profit") : (lang === "id" ? "Rugi" : lang === "ja" ? "損失" : "Loss")} = {fmt(Math.abs(selisih4))} ÷ {fmt(HB4)} × 100% = <strong className={selisih4 > 0 ? "text-green-300" : "text-red-300"}>{pct4.toFixed(2)}%</strong></p>
+                  <p className="font-body text-sm text-white/80">{pickLang({ id: "Selisih", en: "Difference", ja: "Difference", "ms-MY": "Beza", "zh-CN": "差额", ru: "Разница" }, lang)} = {fmt(HJ4)} − {fmt(HB4)} = {selisih4 > 0 ? "" : "−"}{fmt(Math.abs(selisih4))}</p>
+                  <p className="font-body text-sm text-white/80">% {selisih4 > 0 ? (pickLang({ id: "Untung", en: "Profit", ja: "利益", "ms-MY": "Untung", "zh-CN": "盈利", ru: "Прибыль" }, lang)) : (pickLang({ id: "Rugi", en: "Loss", ja: "損失", "ms-MY": "Rugi", "zh-CN": "亏损", ru: "Убыток" }, lang))} = {fmt(Math.abs(selisih4))} ÷ {fmt(HB4)} × 100% = <strong className={selisih4 > 0 ? "text-green-300" : "text-red-300"}>{pct4.toFixed(2)}%</strong></p>
                 </div>
               )}
               {selisih4 === 0 && (
@@ -797,18 +1190,18 @@ const JualBeliUntungRugiPage = () => {
     setExpandedSections(prev => prev.includes(section) ? prev.filter(s => s !== section) : [...prev, section]);
   };
 
-  const profitLabel = lang === "id" ? "Untung" : lang === "ja" ? "利益" : "Profit";
-  const lossLabel = lang === "id" ? "Rugi" : lang === "ja" ? "損失" : "Loss";
-  const bELabel = lang === "id" ? "Impas" : lang === "ja" ? "損益分岐" : "Break Even";
-  const untungMath = lang === "id" ? "\\text{Untung}" : lang === "ja" ? "\\text{利益}" : "\\text{Profit}";
-  const rugiMath = lang === "id" ? "\\text{Rugi}" : lang === "ja" ? "\\text{損失}" : "\\text{Loss}";
-  const imapasMath = lang === "id" ? "\\text{Impas}" : lang === "ja" ? "\\text{損益分岐}" : "\\text{Break Even}";
-  const cpLabel = lang === "id" ? "HB" : "CP";
-  const spLabel = lang === "id" ? "HJ" : "SP";
-  const hbText = lang === "id" ? "\\text{Untung} = HJ - HB" : lang === "ja" ? "\\text{利益} = SP - CP" : "\\text{Profit} = SP - CP";
-  const rugiText = lang === "id" ? "\\text{Rugi} = HB - HJ" : lang === "ja" ? "\\text{損失} = CP - SP" : "\\text{Loss} = CP - SP";
-  const pctUText = lang === "id" ? "\\%U = \\frac{\\text{Untung}}{HB} \\times 100\\%" : lang === "ja" ? "\\%P = \\frac{\\text{利益}}{CP} \\times 100\\%" : "\\%P = \\frac{\\text{Profit}}{CP} \\times 100\\%";
-  const pctRText = lang === "id" ? "\\%R = \\frac{\\text{Rugi}}{HB} \\times 100\\%" : lang === "ja" ? "\\%L = \\frac{\\text{損失}}{CP} \\times 100\\%" : "\\%L = \\frac{\\text{Loss}}{CP} \\times 100\\%";
+  const profitLabel = pickLang({ id: "Untung", en: "Profit", ja: "利益", "ms-MY": "Untung", "zh-CN": "盈利", ru: "Прибыль" }, lang);
+  const lossLabel = pickLang({ id: "Rugi", en: "Loss", ja: "損失", "ms-MY": "Rugi", "zh-CN": "亏损", ru: "Убыток" }, lang);
+  const bELabel = pickLang({ id: "Impas", en: "Break Even", ja: "損益分岐", "ms-MY": "Pulang Modal", "zh-CN": "保本", ru: "Безубыточность" }, lang);
+  const untungMath = pickLang({ id: "\\text{Untung}", en: "\\text{Profit}", ja: "\\text{利益}", "ms-MY": "\\text{Untung}", "zh-CN": "\\text{盈利}", ru: "\\text{Прибыль}" }, lang);
+  const rugiMath = pickLang({ id: "\\text{Rugi}", en: "\\text{Loss}", ja: "\\text{損失}", "ms-MY": "\\text{Rugi}", "zh-CN": "\\text{亏损}", ru: "\\text{Убыток}" }, lang);
+  const imapasMath = pickLang({ id: "\\text{Impas}", en: "\\text{Break Even}", ja: "\\text{損益分岐}", "ms-MY": "\\text{Pulang Modal}", "zh-CN": "\\text{保本}", ru: "\\text{Безубыточность}" }, lang);
+  const cpLabel = pickLang({ id: "HB", en: "CP", ja: "CP", "ms-MY": "CP", "zh-CN": "CP", ru: "ЗЦ" }, lang);
+  const spLabel = pickLang({ id: "HJ", en: "SP", ja: "SP", "ms-MY": "SP", "zh-CN": "SP", ru: "ЦП" }, lang);
+  const hbText = pickLang({ id: "\\text{Untung} = HJ - HB", en: "\\text{Profit} = SP - CP", ja: "\\text{利益} = SP - CP", "ms-MY": "\\text{Untung} = SP - CP", "zh-CN": "\\text{盈利} = \\text{SP} - \\text{CP}", ru: "\\text{Прибыль} = ЦП - ЗЦ" }, lang);
+  const rugiText = pickLang({ id: "\\text{Rugi} = HB - HJ", en: "\\text{Loss} = CP - SP", ja: "\\text{損失} = CP - SP", "ms-MY": "\\text{Rugi} = CP - SP", "zh-CN": "\\text{亏损} = \\text{CP} - \\text{SP}", ru: "\\text{Убыток} = ЗЦ - ЦП" }, lang);
+  const pctUText = pickLang({ id: "\\%U = \\frac{\\text{Untung}}{HB} \\times 100\\%", en: "\\%P = \\frac{\\text{Profit}}{CP} \\times 100\\%", ja: "\\%P = \\frac{\\text{利益}}{CP} \\times 100\\%", "ms-MY": "\\%U = \\frac{\\text{Untung}}{CP} \\times 100\\%", "zh-CN": "\\%\\text{盈利} = \\frac{\\text{盈利}}{\\text{CP}} \\times 100\\%", ru: "\\%П = \\frac{\\text{Прибыль}}{ЗЦ} \\times 100\\%" }, lang);
+  const pctRText = pickLang({ id: "\\%R = \\frac{\\text{Rugi}}{HB} \\times 100\\%", en: "\\%L = \\frac{\\text{Loss}}{CP} \\times 100\\%", ja: "\\%L = \\frac{\\text{損失}}{CP} \\times 100\\%", "ms-MY": "\\%R = \\frac{\\text{Rugi}}{CP} \\times 100\\%", "zh-CN": "\\%\\text{亏损} = \\frac{\\text{亏损}}{\\text{CP}} \\times 100\\%", ru: "\\%У = \\frac{\\text{Убыток}}{ЗЦ} \\times 100\\%" }, lang);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">
@@ -1028,20 +1421,35 @@ const JualBeliUntungRugiPage = () => {
                   <p className="font-body text-sm text-white leading-relaxed">{t.c1Q}</p>
                 </div>
                 <figure>
-                  <img src="https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795934589/image_1775640978525_yktw8g.png" alt={lang === "id" ? "Pedagang beras di pasar" : lang === "ja" ? "市場の米商人" : "Rice merchant at market"} className="w-full rounded-xl object-cover" />
+                  <img src="https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795934589/image_1775640978525_yktw8g.png" alt={pickLang({ id: "Pedagang beras di pasar", en: "Rice merchant at market", ja: "市場の米商人", "ms-MY": "Peniaga beras di pasar", "zh-CN": "市场上的大米商贩", ru: "Торговец рисом на рынке" }, lang)} className="w-full rounded-xl object-cover" />
                   <figcaption className="font-body text-xs text-white/50 text-center mt-2">
-                    <a href="https://infoburuh.com/wp-content/uploads/2022/12/Harga_Beras_Indonesia_Disebut_Bank_Dunia_Paling_Mahal_di_Asia_Tenggara.jpg" target="_blank" rel="noopener noreferrer" className="underline hover:text-white/80">{lang === "id" ? "sumber gambar" : lang === "ja" ? "画像出典" : "image source"}</a>
+                    <a href="https://infoburuh.com/wp-content/uploads/2022/12/Harga_Beras_Indonesia_Disebut_Bank_Dunia_Paling_Mahal_di_Asia_Tenggara.jpg" target="_blank" rel="noopener noreferrer" className="underline hover:text-white/80">{pickLang({ id: "sumber gambar", en: "image source", ja: "画像出典", "ms-MY": "sumber gambar", "zh-CN": "图片来源", ru: "источник изображения" }, lang)}</a>
                   </figcaption>
                 </figure>
                 <div className="bg-green-500/5 border border-green-500/20 rounded-lg p-4">
                   <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.pembahasan}</p>
                   <div className="space-y-3 font-body text-sm text-white/80">
                     <div className="text-xs text-white/60 space-y-1">
-                      <p>{t.diketahui} {lang === "id" ? "HB = Rp180.000, HJ = Rp225.000" : lang === "ja" ? "CP = $180、SP = $225" : "CP = $180, SP = $225"}</p>
+                      <p>{t.diketahui} {pickLang({ id: "HB = Rp180.000, HJ = Rp225.000", en: "CP = $180, SP = $225", ja: "CP = $180、SP = $225", "ms-MY": "CP = $180, SP = $225", "zh-CN": "CP = $180，SP = $225", ru: "ЗЦ = $180, ЦП = $225" }, lang)}</p>
                       <p>✦ {t.c1Cond}</p>
                     </div>
                     <div className="bg-slate-900/50 rounded p-3">
-                      {lang === "id" ? (
+                      {lang === "ms-MY" ? (
+                        <>
+                          <BlockMath math="\\text{Untung} = SP - CP = 225 - 180 = \\$45" />
+                          <BlockMath math="\\%U = \\frac{45}{180} \\times 100\\% = 25\\%" />
+                        </>
+                      ) : lang === "zh-CN" ? (
+                        <>
+                          <BlockMath math="\\text{盈利} = SP - CP = 225 - 180 = \\$45" />
+                          <BlockMath math="\\%\\text{盈利} = \\frac{45}{180} \\times 100\\% = 25\\%" />
+                        </>
+                      ) : lang === "ru" ? (
+                        <>
+                          <BlockMath math="\\text{Прибыль} = SP - CP = 225 - 180 = \\$45" />
+                          <BlockMath math="\\%П = \\frac{45}{180} \\times 100\\% = 25\\%" />
+                        </>
+                      ) : lang === "id" ? (
                         <>
                           <BlockMath math="\\text{Untung} = HJ - HB = 225.000 - 180.000 = \\text{Rp}45.000" />
                           <BlockMath math="\\%U = \\frac{\\text{Untung}}{HB} \\times 100\\% = \\frac{45.000}{180.000} \\times 100\\% = 25\\%" />
@@ -1105,14 +1513,20 @@ const JualBeliUntungRugiPage = () => {
                     </div>
                     <p className="text-xs font-semibold text-white/80">{t.langkah2}</p>
                     <div className="bg-slate-900/50 rounded p-3">
-                      {lang === "id"
+                      {lang === "ms-MY"
+                        ? <BlockMath math="\\text{Rugi} = CP - SP = 800 - 680 = \\$120" />
+                        : lang === "zh-CN"
+                        ? <BlockMath math="\\text{亏损} = CP - SP = 800 - 680 = \\$120" />
+                        : lang === "ru"
+                        ? <BlockMath math="\\text{Убыток} = CP - SP = 800 - 680 = \\$120" />
+                        : lang === "id"
                         ? <BlockMath math="\\text{Rugi} = HB - HJ = 800.000 - 680.000 = \\text{Rp}120.000" />
                         : lang === "ja"
                         ? <BlockMath math="\\text{損失} = CP - SP = 800 - 680 = \\$120" />
                         : <BlockMath math="\\text{Loss} = CP - SP = 800 - 680 = \\$120" />}
                     </div>
                     <div className="text-xs text-white/60">
-                      <p>✦ {t.verifikasi} <InlineMath math={lang === "id" ? "\\%R = \\frac{120.000}{800.000} \\times 100\\% = 15\\%" : "\\%L = \\frac{120}{800} \\times 100\\% = 15\\%"} /> ✓</p>
+                      <p>✦ {t.verifikasi} <InlineMath math={pickLang({ id: "\\%R = \\frac{120.000}{800.000} \\times 100\\% = 15\\%", en: "\\%L = \\frac{120}{800} \\times 100\\% = 15\\%", ja: "\\%L = \\frac{120}{800} \\times 100\\% = 15\\%", "ms-MY": "\\%R = \\frac{120}{800} \\times 100\\% = 15\\%", "zh-CN": "\\%\\text{亏损} = \\frac{120}{800} \\times 100\\% = 15\\%", ru: "\\%У = \\frac{120}{800} \\times 100\\% = 15\\%" }, lang)} /> ✓</p>
                     </div>
                     <p className="text-red-300 font-semibold text-xs">✅ {t.c3Result}</p>
                   </div>
@@ -1134,7 +1548,22 @@ const JualBeliUntungRugiPage = () => {
                       <p>{t.c4Known1}</p><p>{t.c4Known2}</p>
                     </div>
                     <div className="bg-slate-900/50 rounded p-3">
-                      {lang === "id" ? (
+                      {lang === "ms-MY" ? (
+                        <>
+                          <BlockMath math="SP < CP \\implies \\text{RUGI}" />
+                          <BlockMath math="\\text{Rugi} = 50 - 42 = \\$8" />
+                        </>
+                      ) : lang === "zh-CN" ? (
+                        <>
+                          <BlockMath math="SP < CP \\implies \\text{亏损}" />
+                          <BlockMath math="\\text{亏损} = 50 - 42 = \\$8" />
+                        </>
+                      ) : lang === "ru" ? (
+                        <>
+                          <BlockMath math="SP < CP \\implies \\text{УБЫТОК}" />
+                          <BlockMath math="\\text{Убыток} = 50 - 42 = \\$8" />
+                        </>
+                      ) : lang === "id" ? (
                         <>
                           <BlockMath math="HJ < HB \\implies \\text{RUGI}" />
                           <BlockMath math="\\text{Rugi} = 50.000 - 42.000 = \\text{Rp}8.000" />

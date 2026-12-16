@@ -532,6 +532,504 @@ const translations = {
     kalkDesc4: "2段階の割引率を入力 → 実際の実効割引を確認。",
     contoRumus: "例：",
   },
+  "ms-MY": {
+    title: "DISKAUN",
+    subtitle: "Tingkatan 1 · Aritmetik Sosial · Matematik",
+    back: "← Kembali ke Aritmetik Sosial",
+    secIntroTitle: "Apakah Diskaun?",
+    introBody: "Apabila membeli-belah dalam talian atau di pusat membeli-belah, kita sering melihat harga yang dicoret dengan harga baharu di bawahnya. Itulah diskaun — pengurangan harga yang diberikan oleh penjual, dinyatakan sebagai peratusan daripada harga asal.",
+    cardHargaAwal: "Harga Asal", cardHargaAwalDesc: "Harga sebelum sebarang pengurangan (biasanya dicoret)",
+    cardBesarDiskon: "Jumlah Diskaun", cardBesarDiskonDesc: "Jumlah dolar yang ditolak daripada harga asal",
+    cardHargaBayar: "Harga Dibayar", cardHargaBayarDesc: "Harga sebenar yang dibayar pembeli",
+    prinsipTitle: "🔑 Prinsip Terpenting:",
+    prinsipBody: "Diskaun sentiasa dikira daripada harga ASAL, bukan harga yang dibayar. Ini peraturan asas yang tidak boleh dikelirukan!",
+    contohLabel: "Contoh kehidupan sebenar:",
+    hematLabel: "Jimat",
+    bayarHanya: "bayar hanya",
+    diskonBadge: "DISKAUN",
+    secRumusTitle: "Semua Rumus Diskaun",
+    rumusIntro: "Terdapat 4 jenis rumus untuk dikuasai:",
+    rumus: [
+      { no: "1", warna: "green", judul: "Mengira Jumlah Diskaun (dalam dolar)",
+        rumus: String.raw`\text{Discount} = \frac{\%\text{Discount}}{100} \times \text{Original Price}`,
+        contoh: "Diskaun 25% atas $400 = 0.25 × $400 = $100" },
+      { no: "2", warna: "cyan", judul: "Mengira Harga Dibayar",
+        rumus: String.raw`\text{Price Paid} = \left(1 - \frac{\%\text{Discount}}{100}\right) \times \text{Original Price}`,
+        contoh: "Diskaun 25%: Harga Dibayar = (1 − 0.25) × $400 = 0.75 × $400 = $300" },
+      { no: "3", warna: "purple", judul: "Mencari Harga Asal (apabila harga dibayar diketahui)",
+        rumus: String.raw`\text{Original Price} = \frac{\text{Price Paid}}{1 - \frac{\%\text{Discount}}{100}}`,
+        contoh: "Harga dibayar $300 selepas diskaun 25%: Asal = $300 ÷ 0.75 = $400" },
+      { no: "4", warna: "orange", judul: "Mencari Peratusan Diskaun",
+        rumus: String.raw`\%\text{Discount} = \frac{\text{Original} - \text{Price Paid}}{\text{Original}} \times 100\%`,
+        contoh: "Asal $400, dibayar $300: % diskaun = (100 ÷ 400) × 100% = 25%" },
+    ],
+    tipsCepat: "Petua Pantas: Jika diskaun ialah",
+    tipsCepatMid: "anda hanya membayar",
+    tipsCepatEnd: "daripada harga asal. Diskaun 30% → bayar 70%. Diskaun 15% → bayar 85%. Darabkan terus sahaja!",
+    secVisualTitle: "Visualisasi: Memahami Diskaun secara Visual",
+    visualDesc: "Anggap harga asal sebagai 100%. Bahagian merah ditolak (diskaun), bahagian biru ialah apa yang anda bayar.",
+    visualBarLabel: "Diskaun {p}% → Bayar {q}%",
+    visualNote: "Perhatikan: Semakin besar diskaun (merah), semakin sedikit anda bayar (biru). Jumlahnya sentiasa 100% — diskaun + dibayar tidak pernah melebihi atau kurang daripada harga asal.",
+    secKalkTitle: "Kalkulator Diskaun Interaktif",
+    kalkIntro: "Cuba sendiri! Pilih jenis pengiraan, masukkan nilai, dan lihat hasilnya serta-merta.",
+    secGandaTitle: "Diskaun Berganda",
+    gandaBody: "Promosi \"Diskaun 20% + 10%\" BUKAN sama dengan diskaun 30%!",
+    gandaRumusTitle: "Rumus Diskaun Berganda (Kaedah Pantas):",
+    gandaD1: "diskaun pertama (%),",
+    gandaD2: "diskaun kedua (%)",
+    gandaIlust: "ILUSTRASI PENUH: Diskaun 20% + 10% daripada",
+    gandaHargaAwal: "Harga Asal",
+    gandaSetelah1: "Selepas diskaun 20%: 80% ×",
+    gandaSetelah2: "Selepas diskaun 10%: 90% ×",
+    gandaSalahLabel: "Jika dijumlahkan (SALAH)",
+    gandaBenarLabel: "Diskaun Berganda (BETUL)",
+    gandaSelisih: "Diskaun efektif = 28%, bukan 30%! (Beza",
+    secPersenDiskonTitle: "Mencari % Diskaun daripada Dua Harga",
+    persenDiskonBody: "Kadangkala kita tahu harga asal dan harga jualan, kemudian perlu mencari peratusan diskaun. Ini sering muncul dalam soalan cerita.",
+    persenDiskonRumusTitle: "Rumus untuk mencari peratusan diskaun:",
+    persenDiskonContohLabel: "SOALAN CONTOH:",
+    persenDiskonContohSoal: "Kasut berharga asal $750 dijual pada $525. Berapakah peratusan diskaun?",
+    persenDiskonResult: "Diskaunnya ialah 30%.",
+    secContohTitle: "Contoh Berfungsi",
+    soalContoh: [
+      { level: "MUDAH", warna: "green", no: 1, judul: "Diskaun Tunggal – Mencari Harga Dibayar",
+        soal: "Sehelai baju berharga $280 mendapat diskaun 25%. Berapakah harga yang perlu dibayar?",
+        langkah: [
+          { label: "Diberi", isi: "Harga asal = $280, Diskaun = 25%" },
+          { label: "Cari", isi: "Harga dibayar = ?" },
+          { label: "Penyelesaian", rumus: String.raw`\text{Price Paid} = (100\% - 25\%) \times 280 = 75\% \times 280 = \$210` },
+        ],
+        jawaban: "Harga dibayar = $210 (jimat $70)" },
+      { level: "MUDAH", warna: "green", no: 2, judul: "Diskaun Tunggal – Mencari % Diskaun",
+        soal: "Harga asal sehelai jaket ialah $600 dan dijual pada $420. Berapakah peratusan diskaun?",
+        langkah: [
+          { label: "Diberi", isi: "Asal = $600, Harga dibayar = $420" },
+          { label: "Cari", isi: "% Diskaun = ?" },
+          { label: "Penyelesaian", rumus: String.raw`\%\text{Discount} = \frac{600 - 420}{600} \times 100\% = 30\%` },
+        ],
+        jawaban: "Diskaunnya ialah 30%" },
+      { level: "SEDERHANA", warna: "yellow", no: 3, judul: "Mencari Harga Asal daripada Harga Dibayar",
+        soal: "Sebuah beg dijual dengan diskaun 35% dan anda membayar $312. Berapakah harga asal beg itu?",
+        langkah: [
+          { label: "Diberi", isi: "Harga dibayar = $312, Diskaun = 35%" },
+          { label: "Cari", isi: "Harga asal = ?" },
+          { label: "Penyelesaian", rumus: String.raw`\text{Original} = \frac{312}{0.65} = \$480` },
+        ],
+        jawaban: "Harga asal beg = $480" },
+      { level: "SEDERHANA", warna: "yellow", no: 4, judul: "Diskaun Berganda",
+        soal: "Sebuah kedai menawarkan \"Diskaun 15% + 10%\" untuk kasut berharga asal $500. Berapakah harga yang dibayar? Berapakah diskaun efektif?",
+        langkah: [
+          { label: "Diberi", isi: "Asal = $500, d₁ = 15%, d₂ = 10%" },
+          { label: "Cari", isi: "Harga dibayar dan % diskaun efektif" },
+          { label: "Langkah 1 – Selepas diskaun 15%", rumus: String.raw`85\% \times 500 = \$425` },
+          { label: "Langkah 2 – Selepas diskaun 10%", rumus: String.raw`90\% \times 425 = \$382.50` },
+          { label: "Diskaun Efektif", rumus: String.raw`\%\text{eff} = \frac{500 - 382.50}{500} \times 100\% = 23.5\%` },
+        ],
+        jawaban: "Harga dibayar = $382.50 | Diskaun efektif = 23.5% (bukan 25%!)" },
+      { level: "SUKAR", warna: "red", no: 5, judul: "Diskaun Berganda + Untung/Rugi",
+        soal: "Seorang peniaga membeli sehelai jaket dengan harga $400. Dia melabelkannya $650, kemudian menawarkan diskaun 20% + 10%. Adakah peniaga itu untung atau rugi? Berapa banyak?",
+        langkah: [
+          { label: "Diberi", isi: "Kos = $400, Harga label = $650, Diskaun berganda 20% + 10%" },
+          { label: "Langkah 1 – Selepas diskaun 20%", rumus: String.raw`80\% \times 650 = \$520` },
+          { label: "Langkah 2 – Selepas diskaun 10%", rumus: String.raw`90\% \times 520 = \$468` },
+          { label: "Langkah 3 – Untung/Rugi", rumus: String.raw`\text{Profit} = 468 - 400 = \$68` },
+        ],
+        jawaban: "Peniaga masih UNTUNG $68 walaupun diskaun berganda." },
+    ],
+    pembahasan: "PENYELESAIAN:",
+    secKesalahanTitle: "Kesilapan Lazim",
+    kesalahan: [
+      { salah: "Menganggap diskaun 20% + 10% sebagai diskaun 30%", benar: "Diskaun berganda TIDAK dijumlahkan. Kira langkah demi langkah: diskaun kedua dikenakan pada harga selepas diskaun pertama. Diskaun efektif = 28%, bukan 30%." },
+      { salah: "Mengira diskaun daripada harga dibayar dan bukannya harga asal", benar: "Diskaun sentiasa dikira daripada harga ASAL (sebelum diskaun). Harga dibayar hanyalah hasil akhir." },
+      { salah: "Lupa menukar % kepada perpuluhan (cth., menulis 25 dan bukannya 0.25)", benar: "Sentiasa bahagi dengan 100: 25% = 25 ÷ 100 = 0.25. Darabkan harga asal dengan 0.25, bukan 25." },
+      { salah: "Mencari harga asal dengan menambah semula diskaun kepada harga dibayar", benar: "Untuk mencari harga asal: Asal = Harga Dibayar ÷ (1 − %Diskaun). Jangan tambah atau tolak terus." },
+    ],
+    secKuisTitle: "Uji Kefahaman Anda — Kuiz Mini (5 Soalan)",
+    kuisIntro: "Lengkapkan 5 soalan ini untuk menyemak kefahaman anda. Jawapan dan penjelasan muncul serta-merta selepas anda memilih!",
+    soalLabel: "Soalan",
+    quizBenar: "✓ Betul!",
+    quizSalah: "✗ Kurang tepat.",
+    sebelumnya: "← Sebelumnya",
+    lanjut: "Seterusnya →",
+    lihatHasil: "Lihat Keputusan",
+    hasilKuis: "Keputusan Kuiz",
+    benar: "Betul",
+    cobaLagi: "Cuba Lagi",
+    quizPesan: ["Cemerlang! Anda sangat memahami diskaun.", "Bagus! Semak semula bahagian yang salah.", "Teruskan! Baca semula bahan dan cuba lagi."],
+    quiz: [
+      { soal: "Sepasang kasut berharga $450 mendapat diskaun 20%. Berapakah harga yang perlu dibayar?", pilihan: ["$90","$360","$380","$400"], benar: 1, penjelasan: "Harga Dibayar = (100% − 20%) × $450 = 80% × $450 = $360" },
+      { soal: "Sebuah beg dijual pada $312 selepas diskaun 35%. Berapakah harga asalnya?", pilihan: ["$420","$460","$480","$500"], benar: 2, penjelasan: "Asal = $312 ÷ (100% − 35%) = $312 ÷ 0.65 = $480" },
+      { soal: "Promosi \"Diskaun 20% + 10%\" daripada harga $200. Berapakah harga yang dibayar?", pilihan: ["$140","$144","$160","$180"], benar: 1, penjelasan: "Diskaun 20%: $200 × 80% = $160. Diskaun 10%: $160 × 90% = $144." },
+      { soal: "Sehelai jaket berharga asal $600 dijual pada $420. Berapakah peratusan diskaun?", pilihan: ["25%","28%","30%","35%"], benar: 2, penjelasan: "Beza = $600 − $420 = $180. % Diskaun = $180 ÷ $600 × 100% = 30%" },
+      { soal: "Seluar berharga $225 selepas diskaun 25%. Berapakah harga asalnya?", pilihan: ["$280","$300","$320","$350"], benar: 1, penjelasan: "Asal = $225 ÷ (100% − 25%) = $225 ÷ 0.75 = $300" },
+    ],
+    secRangkumanTitle: "Ringkasan Diskaun",
+    rangkuman: [
+      "Diskaun = pengurangan harga yang dinyatakan sebagai peratusan, sentiasa dikira daripada harga ASAL.",
+      "Jumlah Diskaun ($) = (%Diskaun ÷ 100) × Harga Asal.",
+      "Harga Dibayar = (100% − %Diskaun) × Harga Asal. Kaedah pantas: darab dengan peratusan yang tinggal.",
+      "Harga Asal = Harga Dibayar ÷ (1 − %Diskaun). Gunakan apabila harga dibayar diketahui.",
+      "%Diskaun = (Beza ÷ Harga Asal) × 100%. Gunakan apabila kedua-dua harga diketahui.",
+      "Diskaun berganda (cth. 20%+10%) TIDAK sama dengan 30%. Kira langkah demi langkah; diskaun efektif = 28%.",
+      "Diskaun sering digabungkan dengan cukai (VAT) dan untung/rugi dalam soalan cerita.",
+    ],
+    rangkumanKoneksiTitle: "Kaitan dengan Topik Lain:",
+    rangkumanKoneksiBody: "VAT: Diskaun dikira dahulu, VAT dikira daripada harga SELEPAS diskaun.\nUntung/Rugi: Peniaga memberi diskaun tetapi harga akhir yang dibayar mesti melebihi modal.\nPeratusan: Diskaun ialah aplikasi sebenar peratusan dan perkadaran.",
+    kalkModeHarga: "Kira Harga Dibayar",
+    kalkModeCari: "Cari Harga Asal",
+    kalkModePersen: "Cari % Diskaun",
+    kalkModeGanda: "Diskaun Berganda",
+    kalkHargaAwalLabel: "Harga Asal",
+    kalkHargaBayarLabel: "Harga Dibayar",
+    kalkDiskonLabel: "Diskaun (%)",
+    kalkD1Label: "Diskaun 1 (%)",
+    kalkD2Label: "Diskaun 2 (%)",
+    kalkHasilDiskon: "Diskaun",
+    kalkHasilBayar: "Harga Dibayar",
+    kalkHasilAsli: "Harga Asal",
+    kalkHasilPersen: "% Diskaun",
+    kalkEfektif: "Diskaun Efektif",
+    kalkPH: "e.g. 300",
+    kalkPHBayar: "e.g. 240",
+    kalkPHPersen: "e.g. 25",
+    kalkDesc1: "Masukkan harga asal dan % diskaun → dapatkan jumlah diskaun & harga dibayar.",
+    kalkDesc2: "Masukkan harga dibayar dan % diskaun → cari harga asal sebelum diskaun.",
+    kalkDesc3: "Masukkan harga asal dan harga dibayar → kira peratusan diskaun.",
+    kalkDesc4: "Masukkan dua diskaun berperingkat → lihat diskaun efektif yang sebenar.",
+    contoRumus: "Contoh:",
+  },
+  "zh-CN": {
+    title: "折扣",
+    subtitle: "七年级 · 社会算术 · 数学",
+    back: "← 返回社会算术",
+    secIntroTitle: "什么是折扣？",
+    introBody: "在网上或商场购物时，我们常看到一个被划掉的价格，下面是新的价格。这就是折扣——卖家给出的降价，用占原价的百分比表示。",
+    cardHargaAwal: "原价", cardHargaAwalDesc: "任何减价之前的价格（通常被划掉）",
+    cardBesarDiskon: "折扣金额", cardBesarDiskonDesc: "从原价中扣除的金额",
+    cardHargaBayar: "实付价格", cardHargaBayarDesc: "买家实际支付的价格",
+    prinsipTitle: "🔑 最重要的原则：",
+    prinsipBody: "折扣始终按“原价”计算，而不是实付价格。这是绝对不能混淆的基本规则！",
+    contohLabel: "生活中的例子：",
+    hematLabel: "节省",
+    bayarHanya: "只需支付",
+    diskonBadge: "折扣",
+    secRumusTitle: "所有折扣公式",
+    rumusIntro: "需要掌握 4 类公式：",
+    rumus: [
+      { no: "1", warna: "green", judul: "计算折扣金额（美元）",
+        rumus: String.raw`\text{Discount} = \frac{\%\text{Discount}}{100} \times \text{Original Price}`,
+        contoh: "$400 打 25% 折扣 = 0.25 × $400 = $100" },
+      { no: "2", warna: "cyan", judul: "计算实付价格",
+        rumus: String.raw`\text{Price Paid} = \left(1 - \frac{\%\text{Discount}}{100}\right) \times \text{Original Price}`,
+        contoh: "25% 折扣：实付价格 = (1 − 0.25) × $400 = 0.75 × $400 = $300" },
+      { no: "3", warna: "purple", judul: "求原价（已知实付价格时）",
+        rumus: String.raw`\text{Original Price} = \frac{\text{Price Paid}}{1 - \frac{\%\text{Discount}}{100}}`,
+        contoh: "打 25% 折扣后实付 $300：原价 = $300 ÷ 0.75 = $400" },
+      { no: "4", warna: "orange", judul: "求折扣百分比",
+        rumus: String.raw`\%\text{Discount} = \frac{\text{Original} - \text{Price Paid}}{\text{Original}} \times 100\%`,
+        contoh: "原价 $400，实付 $300：折扣% = (100 ÷ 400) × 100% = 25%" },
+    ],
+    tipsCepat: "速算小窍门：如果折扣是",
+    tipsCepatMid: "你只需支付",
+    tipsCepatEnd: "原价。减 30% → 付 70%。减 15% → 付 85%。直接相乘就行！",
+    secVisualTitle: "可视化：直观理解折扣",
+    visualDesc: "把原价看作 100%。红色部分是被扣除的（折扣），蓝色部分是你要支付的。",
+    visualBarLabel: "折扣 {p}% → 支付 {q}%",
+    visualNote: "注意：折扣（红色）越大，你付的（蓝色）越少。总和始终是 100%——折扣 + 实付永远不会超过或低于原价。",
+    secKalkTitle: "互动折扣计算器",
+    kalkIntro: "自己试一试！选择计算类型，输入数值，立即看到结果。",
+    secGandaTitle: "双重折扣",
+    gandaBody: "“20% + 10% 折扣”的促销并不等于 30% 折扣！",
+    gandaRumusTitle: "双重折扣公式（速算法）：",
+    gandaD1: "第一次折扣（%），",
+    gandaD2: "第二次折扣（%）",
+    gandaIlust: "完整图示：从原价打 20% + 10% 折扣",
+    gandaHargaAwal: "原价",
+    gandaSetelah1: "打 20% 折扣后：80% ×",
+    gandaSetelah2: "打 10% 折扣后：90% ×",
+    gandaSalahLabel: "如果直接相加（错误）",
+    gandaBenarLabel: "双重折扣（正确）",
+    gandaSelisih: "实际折扣 = 28%，不是 30%！（相差",
+    secPersenDiskonTitle: "由两个价格求折扣百分比",
+    persenDiskonBody: "有时我们知道原价和售价，需要求折扣百分比。这在应用题中经常出现。",
+    persenDiskonRumusTitle: "求折扣百分比的公式：",
+    persenDiskonContohLabel: "例题：",
+    persenDiskonContohSoal: "原价 $750 的鞋以 $525 出售。折扣百分比是多少？",
+    persenDiskonResult: "折扣为 30%。",
+    secContohTitle: "例题",
+    soalContoh: [
+      { level: "简单", warna: "green", no: 1, judul: "单次折扣——求实付价格",
+        soal: "一件标价 $280 的衬衫打 25% 折扣。应付多少钱？",
+        langkah: [
+          { label: "已知", isi: "原价 = $280，折扣 = 25%" },
+          { label: "求", isi: "实付价格 = ？" },
+          { label: "解答", rumus: String.raw`\text{Price Paid} = (100\% - 25\%) \times 280 = 75\% \times 280 = \$210` },
+        ],
+        jawaban: "实付价格 = $210（节省 $70）" },
+      { level: "简单", warna: "green", no: 2, judul: "单次折扣——求折扣%",
+        soal: "一件夹克原价 $600，以 $420 出售。折扣百分比是多少？",
+        langkah: [
+          { label: "已知", isi: "原价 = $600，实付价格 = $420" },
+          { label: "求", isi: "折扣% = ？" },
+          { label: "解答", rumus: String.raw`\%\text{Discount} = \frac{600 - 420}{600} \times 100\% = 30\%` },
+        ],
+        jawaban: "折扣为 30%" },
+      { level: "中等", warna: "yellow", no: 3, judul: "由实付价格求原价",
+        soal: "一个包打 35% 折扣出售，你付了 $312。这个包的原价是多少？",
+        langkah: [
+          { label: "已知", isi: "实付价格 = $312，折扣 = 35%" },
+          { label: "求", isi: "原价 = ？" },
+          { label: "解答", rumus: String.raw`\text{Original} = \frac{312}{0.65} = \$480` },
+        ],
+        jawaban: "包的原价 = $480" },
+      { level: "中等", warna: "yellow", no: 4, judul: "双重折扣",
+        soal: "一家商店对原价 $500 的鞋推出“15% + 10% 折扣”。实付价格是多少？实际折扣是多少？",
+        langkah: [
+          { label: "已知", isi: "原价 = $500，d₁ = 15%，d₂ = 10%" },
+          { label: "求", isi: "实付价格和实际折扣%" },
+          { label: "第 1 步 – 打 15% 折扣后", rumus: String.raw`85\% \times 500 = \$425` },
+          { label: "第 2 步 – 打 10% 折扣后", rumus: String.raw`90\% \times 425 = \$382.50` },
+          { label: "实际折扣", rumus: String.raw`\%\text{eff} = \frac{500 - 382.50}{500} \times 100\% = 23.5\%` },
+        ],
+        jawaban: "实付价格 = $382.50 | 实际折扣 = 23.5%（不是 25%！）" },
+      { level: "困难", warna: "red", no: 5, judul: "双重折扣 + 盈亏",
+        soal: "一位商人以 $400 买进一件夹克。他标价 $650，然后推出 20% + 10% 折扣。这位商人是赚了还是亏了？赚或亏了多少？",
+        langkah: [
+          { label: "已知", isi: "成本 = $400，标价 = $650，双重折扣 20% + 10%" },
+          { label: "第 1 步 – 打 20% 折扣后", rumus: String.raw`80\% \times 650 = \$520` },
+          { label: "第 2 步 – 打 10% 折扣后", rumus: String.raw`90\% \times 520 = \$468` },
+          { label: "第 3 步 – 盈亏", rumus: String.raw`\text{Profit} = 468 - 400 = \$68` },
+        ],
+        jawaban: "尽管有双重折扣，商人仍然盈利 $68。" },
+    ],
+    pembahasan: "解答：",
+    secKesalahanTitle: "常见错误",
+    kesalahan: [
+      { salah: "把 20% + 10% 折扣当成 30% 折扣", benar: "双重折扣不能直接相加。要一步一步算：第二次折扣是在第一次折扣后的价格上进行的。实际折扣 = 28%，不是 30%。" },
+      { salah: "按实付价格而不是原价来计算折扣", benar: "折扣始终按“原价”（折扣前）计算。实付价格只是最终结果。" },
+      { salah: "忘记把 % 化成小数（例如写成 25 而不是 0.25）", benar: "一定要除以 100：25% = 25 ÷ 100 = 0.25。用原价乘以 0.25，而不是 25。" },
+      { salah: "把折扣加回实付价格来求原价", benar: "求原价：原价 = 实付价格 ÷ (1 − 折扣%)。不要直接加或减。" },
+    ],
+    secKuisTitle: "检验你的理解——迷你测验（5 题）",
+    kuisIntro: "完成这 5 道题来检查你的理解。选择后立即显示答案和解析！",
+    soalLabel: "题目",
+    quizBenar: "✓ 正确！",
+    quizSalah: "✗ 不太对。",
+    sebelumnya: "← 上一题",
+    lanjut: "下一题 →",
+    lihatHasil: "查看结果",
+    hasilKuis: "测验结果",
+    benar: "正确",
+    cobaLagi: "再试一次",
+    quizPesan: ["太棒了！你对折扣理解得很好。", "不错！复习一下做错的部分。", "继续加油！重新阅读内容再试一次。"],
+    quiz: [
+      { soal: "一双原价 $450 的鞋打 20% 折扣。应付多少钱？", pilihan: ["$90","$360","$380","$400"], benar: 1, penjelasan: "实付价格 = (100% − 20%) × $450 = 80% × $450 = $360" },
+      { soal: "一个包打 35% 折扣后售价 $312。原价是多少？", pilihan: ["$420","$460","$480","$500"], benar: 2, penjelasan: "原价 = $312 ÷ (100% − 35%) = $312 ÷ 0.65 = $480" },
+      { soal: "价格 $200 的商品推出“20% + 10% 折扣”。实付价格是多少？", pilihan: ["$140","$144","$160","$180"], benar: 1, penjelasan: "打 20% 折扣：$200 × 80% = $160。再打 10% 折扣：$160 × 90% = $144。" },
+      { soal: "一件原价 $600 的夹克以 $420 出售。折扣百分比是多少？", pilihan: ["25%","28%","30%","35%"], benar: 2, penjelasan: "差额 = $600 − $420 = $180。折扣% = $180 ÷ $600 × 100% = 30%" },
+      { soal: "一条裤子打 25% 折扣后是 $225。原价是多少？", pilihan: ["$280","$300","$320","$350"], benar: 1, penjelasan: "原价 = $225 ÷ (100% − 25%) = $225 ÷ 0.75 = $300" },
+    ],
+    secRangkumanTitle: "折扣小结",
+    rangkuman: [
+      "折扣 = 用百分比表示的降价，始终按“原价”计算。",
+      "折扣金额（$）= (折扣% ÷ 100) × 原价。",
+      "实付价格 = (100% − 折扣%) × 原价。速算法：乘以剩下的百分比。",
+      "原价 = 实付价格 ÷ (1 − 折扣%)。已知实付价格时使用。",
+      "折扣% = (差额 ÷ 原价) × 100%。两个价格都已知时使用。",
+      "双重折扣（如 20%+10%）不等于 30%。要分步计算；实际折扣 = 28%。",
+      "折扣常与税（VAT）和盈亏一起出现在应用题中。",
+    ],
+    rangkumanKoneksiTitle: "与其他主题的联系：",
+    rangkumanKoneksiBody: "VAT：先算折扣，VAT 按折扣“之后”的价格计算。\n盈亏：商人给了折扣，但最终实付价格仍必须高于成本。\n百分数：折扣是百分数和比例在现实中的应用。",
+    kalkModeHarga: "计算实付价格",
+    kalkModeCari: "求原价",
+    kalkModePersen: "求折扣%",
+    kalkModeGanda: "双重折扣",
+    kalkHargaAwalLabel: "原价",
+    kalkHargaBayarLabel: "实付价格",
+    kalkDiskonLabel: "折扣（%）",
+    kalkD1Label: "折扣 1（%）",
+    kalkD2Label: "折扣 2（%）",
+    kalkHasilDiskon: "折扣",
+    kalkHasilBayar: "实付价格",
+    kalkHasilAsli: "原价",
+    kalkHasilPersen: "折扣%",
+    kalkEfektif: "实际折扣",
+    kalkPH: "e.g. 300",
+    kalkPHBayar: "e.g. 240",
+    kalkPHPersen: "e.g. 25",
+    kalkDesc1: "输入原价和折扣% → 得到折扣金额和实付价格。",
+    kalkDesc2: "输入实付价格和折扣% → 求折扣前的原价。",
+    kalkDesc3: "输入原价和实付价格 → 计算折扣百分比。",
+    kalkDesc4: "输入两次连续折扣 → 看看真正的实际折扣。",
+    contoRumus: "例如：",
+  },
+  "ru": {
+    title: "СКИДКА",
+    subtitle: "7 класс · Социальная арифметика · Математика",
+    back: "← Назад к социальной арифметике",
+    secIntroTitle: "Что такое скидка?",
+    introBody: "Когда мы покупаем онлайн или в торговом центре, мы часто видим зачёркнутую цену, а под ней новую. Это скидка — снижение цены, которое даёт продавец, выраженное в процентах от первоначальной цены.",
+    cardHargaAwal: "Первоначальная цена", cardHargaAwalDesc: "Цена до любого снижения (обычно зачёркнута)",
+    cardBesarDiskon: "Сумма скидки", cardBesarDiskonDesc: "Сумма в долларах, вычитаемая из первоначальной цены",
+    cardHargaBayar: "Цена к оплате", cardHargaBayarDesc: "Фактическая цена, которую платит покупатель",
+    prinsipTitle: "🔑 Самый важный принцип:",
+    prinsipBody: "Скидка всегда считается от ПЕРВОНАЧАЛЬНОЙ цены, а не от цены к оплате. Это основное правило, которое нельзя путать!",
+    contohLabel: "Пример из жизни:",
+    hematLabel: "Экономия",
+    bayarHanya: "платите всего",
+    diskonBadge: "СКИДКА",
+    secRumusTitle: "Все формулы скидки",
+    rumusIntro: "Нужно освоить 4 вида формул:",
+    rumus: [
+      { no: "1", warna: "green", judul: "Вычисление суммы скидки (в долларах)",
+        rumus: String.raw`\text{Discount} = \frac{\%\text{Discount}}{100} \times \text{Original Price}`,
+        contoh: "Скидка 25% на $400 = 0,25 × $400 = $100" },
+      { no: "2", warna: "cyan", judul: "Вычисление цены к оплате",
+        rumus: String.raw`\text{Price Paid} = \left(1 - \frac{\%\text{Discount}}{100}\right) \times \text{Original Price}`,
+        contoh: "Скидка 25%: цена к оплате = (1 − 0,25) × $400 = 0,75 × $400 = $300" },
+      { no: "3", warna: "purple", judul: "Нахождение первоначальной цены (когда известна цена к оплате)",
+        rumus: String.raw`\text{Original Price} = \frac{\text{Price Paid}}{1 - \frac{\%\text{Discount}}{100}}`,
+        contoh: "Цена к оплате $300 после скидки 25%: первоначальная = $300 ÷ 0,75 = $400" },
+      { no: "4", warna: "orange", judul: "Нахождение процента скидки",
+        rumus: String.raw`\%\text{Discount} = \frac{\text{Original} - \text{Price Paid}}{\text{Original}} \times 100\%`,
+        contoh: "Первоначальная $400, оплачено $300: % скидки = (100 ÷ 400) × 100% = 25%" },
+    ],
+    tipsCepat: "Быстрый совет: если скидка",
+    tipsCepatMid: "вы платите только",
+    tipsCepatEnd: "от первоначальной цены. Скидка 30% → платите 70%. Скидка 15% → платите 85%. Просто умножайте напрямую!",
+    secVisualTitle: "Визуализация: наглядно о скидках",
+    visualDesc: "Представьте первоначальную цену как 100%. Красная часть вычитается (скидка), синяя — то, что вы платите.",
+    visualBarLabel: "Скидка {p}% → платите {q}%",
+    visualNote: "Обратите внимание: чем больше скидка (красное), тем меньше вы платите (синее). Сумма всегда равна 100% — скидка + оплата никогда не больше и не меньше первоначальной цены.",
+    secKalkTitle: "Интерактивный калькулятор скидок",
+    kalkIntro: "Попробуйте сами! Выберите тип расчёта, введите значения и сразу увидите результат.",
+    secGandaTitle: "Двойная скидка",
+    gandaBody: "Акция «Скидка 20% + 10%» — это НЕ то же самое, что скидка 30%!",
+    gandaRumusTitle: "Формула двойной скидки (быстрый способ):",
+    gandaD1: "первая скидка (%),",
+    gandaD2: "вторая скидка (%)",
+    gandaIlust: "ПОЛНАЯ ИЛЛЮСТРАЦИЯ: скидка 20% + 10% от",
+    gandaHargaAwal: "Первоначальная цена",
+    gandaSetelah1: "После скидки 20%: 80% ×",
+    gandaSetelah2: "После скидки 10%: 90% ×",
+    gandaSalahLabel: "Если сложить (НЕВЕРНО)",
+    gandaBenarLabel: "Двойная скидка (ВЕРНО)",
+    gandaSelisih: "Эффективная скидка = 28%, а не 30%! (Разница",
+    secPersenDiskonTitle: "Нахождение % скидки по двум ценам",
+    persenDiskonBody: "Иногда мы знаем первоначальную цену и цену продажи и нужно найти процент скидки. Это часто встречается в текстовых задачах.",
+    persenDiskonRumusTitle: "Формула для нахождения процента скидки:",
+    persenDiskonContohLabel: "ПРИМЕР ЗАДАЧИ:",
+    persenDiskonContohSoal: "Обувь первоначальной ценой $750 продаётся за $525. Каков процент скидки?",
+    persenDiskonResult: "Скидка составляет 30%.",
+    secContohTitle: "Разобранные примеры",
+    soalContoh: [
+      { level: "ЛЕГКО", warna: "green", no: 1, judul: "Одинарная скидка – нахождение цены к оплате",
+        soal: "Рубашка стоимостью $280 продаётся со скидкой 25%. Какую цену нужно заплатить?",
+        langkah: [
+          { label: "Дано", isi: "Первоначальная цена = $280, скидка = 25%" },
+          { label: "Найдите", isi: "Цена к оплате = ?" },
+          { label: "Решение", rumus: String.raw`\text{Price Paid} = (100\% - 25\%) \times 280 = 75\% \times 280 = \$210` },
+        ],
+        jawaban: "Цена к оплате = $210 (экономия $70)" },
+      { level: "ЛЕГКО", warna: "green", no: 2, judul: "Одинарная скидка – нахождение % скидки",
+        soal: "Первоначальная цена куртки $600, продаётся за $420. Каков процент скидки?",
+        langkah: [
+          { label: "Дано", isi: "Первоначальная = $600, цена к оплате = $420" },
+          { label: "Найдите", isi: "% скидки = ?" },
+          { label: "Решение", rumus: String.raw`\%\text{Discount} = \frac{600 - 420}{600} \times 100\% = 30\%` },
+        ],
+        jawaban: "Скидка составляет 30%" },
+      { level: "СРЕДНЕ", warna: "yellow", no: 3, judul: "Нахождение первоначальной цены по цене к оплате",
+        soal: "Сумка продаётся со скидкой 35%, и вы платите $312. Какова была первоначальная цена сумки?",
+        langkah: [
+          { label: "Дано", isi: "Цена к оплате = $312, скидка = 35%" },
+          { label: "Найдите", isi: "Первоначальная цена = ?" },
+          { label: "Решение", rumus: String.raw`\text{Original} = \frac{312}{0.65} = \$480` },
+        ],
+        jawaban: "Первоначальная цена сумки = $480" },
+      { level: "СРЕДНЕ", warna: "yellow", no: 4, judul: "Двойная скидка",
+        soal: "Магазин предлагает «Скидка 15% + 10%» на обувь с первоначальной ценой $500. Какова цена к оплате? Какова эффективная скидка?",
+        langkah: [
+          { label: "Дано", isi: "Первоначальная = $500, d₁ = 15%, d₂ = 10%" },
+          { label: "Найдите", isi: "Цена к оплате и эффективный % скидки" },
+          { label: "Шаг 1 – после скидки 15%", rumus: String.raw`85\% \times 500 = \$425` },
+          { label: "Шаг 2 – после скидки 10%", rumus: String.raw`90\% \times 425 = \$382.50` },
+          { label: "Эффективная скидка", rumus: String.raw`\%\text{eff} = \frac{500 - 382.50}{500} \times 100\% = 23.5\%` },
+        ],
+        jawaban: "Цена к оплате = $382,50 | Эффективная скидка = 23,5% (не 25%!)" },
+      { level: "СЛОЖНО", warna: "red", no: 5, judul: "Двойная скидка + прибыль/убыток",
+        soal: "Торговец покупает куртку за $400. Он ставит ценник $650, затем предлагает скидку 20% + 10%. Получил ли торговец прибыль или убыток? Какой?",
+        langkah: [
+          { label: "Дано", isi: "Себестоимость = $400, цена по ценнику = $650, двойная скидка 20% + 10%" },
+          { label: "Шаг 1 – после скидки 20%", rumus: String.raw`80\% \times 650 = \$520` },
+          { label: "Шаг 2 – после скидки 10%", rumus: String.raw`90\% \times 520 = \$468` },
+          { label: "Шаг 3 – прибыль/убыток", rumus: String.raw`\text{Profit} = 468 - 400 = \$68` },
+        ],
+        jawaban: "Торговец всё равно получил ПРИБЫЛЬ $68, несмотря на двойную скидку." },
+    ],
+    pembahasan: "РЕШЕНИЕ:",
+    secKesalahanTitle: "Частые ошибки",
+    kesalahan: [
+      { salah: "Считать скидку 20% + 10% как скидку 30%", benar: "Двойные скидки НЕ складываются. Считайте по шагам: вторая скидка применяется к цене после первой скидки. Эффективная скидка = 28%, а не 30%." },
+      { salah: "Считать скидку от цены к оплате, а не от первоначальной цены", benar: "Скидка всегда считается от ПЕРВОНАЧАЛЬНОЙ цены (до скидки). Цена к оплате — лишь конечный результат." },
+      { salah: "Забывать переводить % в десятичную дробь (например, писать 25 вместо 0,25)", benar: "Всегда делите на 100: 25% = 25 ÷ 100 = 0,25. Умножайте первоначальную цену на 0,25, а не на 25." },
+      { salah: "Находить первоначальную цену, прибавляя скидку обратно к цене к оплате", benar: "Чтобы найти первоначальную цену: первоначальная = цена к оплате ÷ (1 − %скидки). Не складывайте и не вычитайте напрямую." },
+    ],
+    secKuisTitle: "Проверьте себя — мини-тест (5 вопросов)",
+    kuisIntro: "Ответьте на эти 5 вопросов, чтобы проверить понимание. Ответы и пояснения появляются сразу после выбора!",
+    soalLabel: "Вопрос",
+    quizBenar: "✓ Верно!",
+    quizSalah: "✗ Не совсем.",
+    sebelumnya: "← Назад",
+    lanjut: "Далее →",
+    lihatHasil: "Смотреть результат",
+    hasilKuis: "Результаты теста",
+    benar: "Верно",
+    cobaLagi: "Попробовать снова",
+    quizPesan: ["Отлично! Вы очень хорошо понимаете скидки.", "Хорошо! Повторите то, где ошиблись.", "Продолжайте! Перечитайте материал и попробуйте снова."],
+    quiz: [
+      { soal: "Пара обуви стоимостью $450 продаётся со скидкой 20%. Какую цену нужно заплатить?", pilihan: ["$90","$360","$380","$400"], benar: 1, penjelasan: "Цена к оплате = (100% − 20%) × $450 = 80% × $450 = $360" },
+      { soal: "Сумка продана за $312 после скидки 35%. Какова была первоначальная цена?", pilihan: ["$420","$460","$480","$500"], benar: 2, penjelasan: "Первоначальная = $312 ÷ (100% − 35%) = $312 ÷ 0,65 = $480" },
+      { soal: "Акция «Скидка 20% + 10%» с цены $200. Какова цена к оплате?", pilihan: ["$140","$144","$160","$180"], benar: 1, penjelasan: "Скидка 20%: $200 × 80% = $160. Скидка 10%: $160 × 90% = $144." },
+      { soal: "Куртка с первоначальной ценой $600 продаётся за $420. Каков процент скидки?", pilihan: ["25%","28%","30%","35%"], benar: 2, penjelasan: "Разница = $600 − $420 = $180. % скидки = $180 ÷ $600 × 100% = 30%" },
+      { soal: "Брюки стоят $225 после скидки 25%. Какова была первоначальная цена?", pilihan: ["$280","$300","$320","$350"], benar: 1, penjelasan: "Первоначальная = $225 ÷ (100% − 25%) = $225 ÷ 0,75 = $300" },
+    ],
+    secRangkumanTitle: "Итоги: скидка",
+    rangkuman: [
+      "Скидка = снижение цены, выраженное в процентах, всегда считается от ПЕРВОНАЧАЛЬНОЙ цены.",
+      "Сумма скидки ($) = (%скидки ÷ 100) × первоначальная цена.",
+      "Цена к оплате = (100% − %скидки) × первоначальная цена. Быстрый способ: умножить на оставшийся процент.",
+      "Первоначальная цена = цена к оплате ÷ (1 − %скидки). Используйте, когда известна цена к оплате.",
+      "%скидки = (разница ÷ первоначальная цена) × 100%. Используйте, когда известны обе цены.",
+      "Двойная скидка (например, 20%+10%) — НЕ то же самое, что 30%. Считайте по шагам; эффективная скидка = 28%.",
+      "Скидки часто сочетаются с налогом (VAT) и прибылью/убытком в текстовых задачах.",
+    ],
+    rangkumanKoneksiTitle: "Связь с другими темами:",
+    rangkumanKoneksiBody: "VAT: сначала считается скидка, VAT считается от цены ПОСЛЕ скидки.\nПрибыль/убыток: торговец даёт скидку, но итоговая цена всё равно должна превышать себестоимость.\nПроценты: скидки — реальное применение процентов и пропорций.",
+    kalkModeHarga: "Рассчитать цену к оплате",
+    kalkModeCari: "Найти первоначальную цену",
+    kalkModePersen: "Найти % скидки",
+    kalkModeGanda: "Двойная скидка",
+    kalkHargaAwalLabel: "Первоначальная цена",
+    kalkHargaBayarLabel: "Цена к оплате",
+    kalkDiskonLabel: "Скидка (%)",
+    kalkD1Label: "Скидка 1 (%)",
+    kalkD2Label: "Скидка 2 (%)",
+    kalkHasilDiskon: "Скидка",
+    kalkHasilBayar: "Цена к оплате",
+    kalkHasilAsli: "Первоначальная цена",
+    kalkHasilPersen: "% скидки",
+    kalkEfektif: "Эффективная скидка",
+    kalkPH: "e.g. 300",
+    kalkPHBayar: "e.g. 240",
+    kalkPHPersen: "e.g. 25",
+    kalkDesc1: "Введите первоначальную цену и % скидки → получите сумму скидки и цену к оплате.",
+    kalkDesc2: "Введите цену к оплате и % скидки → найдите первоначальную цену до скидки.",
+    kalkDesc3: "Введите первоначальную цену и цену к оплате → вычислите процент скидки.",
+    kalkDesc4: "Введите две последовательные скидки → увидите реальную эффективную скидку.",
+    contoRumus: "Например:",
+  },
 };
 
 const DiskonBar = ({ persen }: { persen: number }) => (
@@ -665,18 +1163,18 @@ const KalkulatorDiskon = ({ lang, t }: { lang: Lang; t: typeof translations.id }
                   <p className="font-bold text-blue-300">{fmt(HA)}</p>
                 </div>
                 <div className="bg-orange-500/10 border border-orange-500/30 rounded-lg p-2">
-                  <p className="text-orange-400 mb-1">{lang === "id" ? "Setelah D1" : lang === "ja" ? "D1後" : "After D1"}</p>
+                  <p className="text-orange-400 mb-1">{pickLang({ id: "Setelah D1", en: "After D1", ja: "D1後", "ms-MY": "Selepas D1", "zh-CN": "D1 之后", ru: "После D1" }, lang)}</p>
                   <p className="font-bold text-orange-300">{fmt(afterD1)}</p>
                 </div>
                 <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-2">
-                  <p className="text-green-400 mb-1">{lang === "id" ? "Setelah D2" : lang === "ja" ? "D2後" : "After D2"}</p>
+                  <p className="text-green-400 mb-1">{pickLang({ id: "Setelah D2", en: "After D2", ja: "D2後", "ms-MY": "Selepas D2", "zh-CN": "D2 之后", ru: "После D2" }, lang)}</p>
                   <p className="font-bold text-green-300">{fmt(afterD2)}</p>
                 </div>
               </div>
               <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-center">
-                <p className="font-body text-xs text-white/60 mb-1">{lang === "id" ? `Diskon ${D1}% + ${D2}% ≠ diskon ${D1 + D2}%` : lang === "ja" ? `${D1}%割引 + ${D2}%割引 ≠ ${D1+D2}%割引` : `${D1}% + ${D2}% off ≠ ${D1+D2}% off`}</p>
+                <p className="font-body text-xs text-white/60 mb-1">{pickLang({ id: `Diskon ${D1}% + ${D2}% ≠ diskon ${D1 + D2}%`, en: `${D1}% + ${D2}% off ≠ ${D1+D2}% off`, ja: `${D1}%割引 + ${D2}%割引 ≠ ${D1+D2}%割引`, "ms-MY": `Diskaun ${D1}% + ${D2}% ≠ diskaun ${D1 + D2}%`, "zh-CN": `折扣 ${D1}% + ${D2}% ≠ 折扣 ${D1 + D2}%`, ru: `Скидка ${D1}% + ${D2}% ≠ скидка ${D1 + D2}%` }, lang)}</p>
                 <p className="font-body text-sm text-red-300 font-semibold">{t.kalkEfektif}: <strong>{efektif.toFixed(2)}%</strong></p>
-                <p className="font-body text-xs text-white/40 mt-1">({lang === "id" ? `Bukan ${D1+D2}%` : lang === "ja" ? `${D1+D2}%ではない` : `Not ${D1+D2}%`})</p>
+                <p className="font-body text-xs text-white/40 mt-1">({pickLang({ id: `Bukan ${D1+D2}%`, en: `Not ${D1+D2}%`, ja: `${D1+D2}%ではない`, "ms-MY": `Bukan ${D1+D2}%`, "zh-CN": `不是 ${D1+D2}%`, ru: `Не ${D1+D2}%` }, lang)})</p>
               </div>
             </div>
           )}
@@ -881,7 +1379,7 @@ const DiskonPage = () => {
               ))}
               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
                 <p className="font-body text-sm text-yellow-200">
-                  <strong>{t.tipsCepat}</strong> <InlineMath math="d\%" />{lang === "id" ? "," : ","} {t.tipsCepatMid} <InlineMath math="(100 - d)\%" /> {t.tipsCepatEnd}
+                  <strong>{t.tipsCepat}</strong> <InlineMath math="d\%" />{pickLang({ id: ",", en: ",", ja: ",", "ms-MY": ",", "zh-CN": "，", ru: "," }, lang)} {t.tipsCepatMid} <InlineMath math="(100 - d)\%" /> {t.tipsCepatEnd}
                 </p>
               </div>
             </div>
@@ -894,7 +1392,7 @@ const DiskonPage = () => {
               <div className="space-y-5">
                 {[10,25,40,60,75].map(p => (
                   <div key={p} className="space-y-1">
-                    <p className="font-body text-xs text-white/50">{lang === "id" ? `Diskon ${p}% → Bayar ${100-p}%` : lang === "ja" ? `${p}%割引 → ${100-p}%支払い` : `${p}% Off → Pay ${100-p}%`}</p>
+                    <p className="font-body text-xs text-white/50">{pickLang({ id: `Diskon ${p}% → Bayar ${100-p}%`, en: `${p}% Off → Pay ${100-p}%`, ja: `${p}%割引 → ${100-p}%支払い`, "ms-MY": `Diskaun ${p}% → Bayar ${100-p}%`, "zh-CN": `折扣 ${p}% → 支付 ${100-p}%`, ru: `Скидка ${p}% → Оплата ${100-p}%` }, lang)}</p>
                     <DiskonBar persen={p} />
                   </div>
                 ))}
@@ -920,20 +1418,26 @@ const DiskonPage = () => {
             <div className="space-y-4">
               <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4">
                 <p className="font-body text-sm text-white/80 leading-relaxed">
-                  {lang === "id" ? (
+                  {lang === "ms-MY" ? (
+                    <>Promosi <strong className="text-orange-300">"Diskaun 20% + 10%"</strong> <strong className="text-red-400">TIDAK SAMA</strong> dengan diskaun 30%!</>
+                  ) : lang === "zh-CN" ? (
+                    <><strong className="text-orange-300">"折扣 20% + 10%"</strong> 的促销<strong className="text-red-400">不等于</strong>折扣 30%！</>
+                  ) : lang === "ru" ? (
+                    <>Акция <strong className="text-orange-300">"Скидка 20% + 10%"</strong> <strong className="text-red-400">НЕ РАВНА</strong> скидке 30%!</>
+                  ) : lang === "id" ? (
                     <>Promo <strong className="text-orange-300">"Diskon 20% + 10%"</strong> <strong className="text-red-400">TIDAK SAMA</strong> dengan diskon 30%!</>
                   ) : lang === "ja" ? (
                     <><strong className="text-orange-300">"20%割引+10%割引"</strong>のプロモは<strong className="text-red-400">30%割引とは異なります！</strong></>
                   ) : (
                     <><strong className="text-orange-300">"20% + 10% Off"</strong> promo is <strong className="text-red-400">NOT</strong> the same as 30% off!</>
                   )}
-                  <br />{lang === "id" ? "Diskon kedua dihitung dari harga setelah diskon pertama, bukan dari harga aslinya." : lang === "ja" ? "2つ目の割引は1つ目の割引後の価格から計算します。" : "The second discount is applied to the price after the first discount, not the original price."}
+                  <br />{pickLang({ id: "Diskon kedua dihitung dari harga setelah diskon pertama, bukan dari harga aslinya.", en: "The second discount is applied to the price after the first discount, not the original price.", ja: "2つ目の割引は1つ目の割引後の価格から計算します。", "ms-MY": "Diskaun kedua dikira daripada harga selepas diskaun pertama, bukan harga asal.", "zh-CN": "第二次折扣是按第一次折扣后的价格计算的，而不是原价。", ru: "Вторая скидка считается от цены после первой скидки, а не от исходной цены." }, lang)}
                 </p>
               </div>
               <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4 space-y-3">
                 <p className="font-body text-sm font-semibold text-orange-300">{t.gandaRumusTitle}</p>
                 <div className="bg-slate-900/50 rounded-lg p-3">
-                  <BlockMath math={lang === "id"
+                  <BlockMath math={lang === "ms-MY" ? String.raw`\text{Harga Bayar} = \frac{100 - d_1}{100} \times \frac{100 - d_2}{100} \times \text{Harga Asal}` : lang === "zh-CN" ? String.raw`\text{实付价} = \frac{100 - d_1}{100} \times \frac{100 - d_2}{100} \times \text{原价}` : lang === "ru" ? String.raw`\text{К оплате} = \frac{100 - d_1}{100} \times \frac{100 - d_2}{100} \times \text{Исходная цена}` : lang === "id"
                     ? String.raw`\text{Harga Bayar} = \frac{100 - d_1}{100} \times \frac{100 - d_2}{100} \times \text{Harga Awal}`
                     : lang === "ja"
                     ? String.raw`\text{支払額} = \frac{100 - d_1}{100} \times \frac{100 - d_2}{100} \times \text{元の価格}`
@@ -965,11 +1469,11 @@ const DiskonPage = () => {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-center">
                     <p className="font-body text-xs text-red-400 mb-1">{t.gandaSalahLabel}</p>
-                    <p className="font-body text-sm font-bold text-red-300">{lang === "id" ? `Diskon 30% → ${fmt(350000)}` : `30% off → ${fmt(350)}`}</p>
+                    <p className="font-body text-sm font-bold text-red-300">{pickLang({ id: `Diskon 30% → ${fmt(350000)}`, en: `30% off → ${fmt(350)}`, ja: `30% off → ${fmt(350)}`, "ms-MY": `Diskaun 30% → ${fmt(350)}`, "zh-CN": `折扣 30% → ${fmt(350)}`, ru: `Скидка 30% → ${fmt(350)}` }, lang)}</p>
                   </div>
                   <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-3 text-center">
                     <p className="font-body text-xs text-green-400 mb-1">{t.gandaBenarLabel}</p>
-                    <p className="font-body text-sm font-bold text-green-300">{lang === "id" ? `Diskon 28% → ${fmt(360000)}` : `28% eff. → ${fmt(360)}`}</p>
+                    <p className="font-body text-sm font-bold text-green-300">{pickLang({ id: `Diskon 28% → ${fmt(360000)}`, en: `28% eff. → ${fmt(360)}`, ja: `28% eff. → ${fmt(360)}`, "ms-MY": `Berkesan 28% → ${fmt(360)}`, "zh-CN": `实际 28% → ${fmt(360)}`, ru: `Эфф. 28% → ${fmt(360)}` }, lang)}</p>
                   </div>
                 </div>
                 <p className="font-body text-xs text-white/50 text-center">{t.gandaSelisih} {lang === "id" ? `Rp${(10000).toLocaleString("id-ID")}` : `$10`})</p>
@@ -984,7 +1488,7 @@ const DiskonPage = () => {
               <div className="bg-purple-500/10 border border-purple-500/30 rounded-xl p-4 space-y-3">
                 <p className="font-body text-sm font-semibold text-purple-300">{t.persenDiskonRumusTitle}</p>
                 <div className="bg-slate-900/50 rounded-lg p-3">
-                  <BlockMath math={lang === "id"
+                  <BlockMath math={lang === "ms-MY" ? String.raw`\%\text{Diskaun} = \frac{\text{Harga Asal} - \text{Harga Bayar}}{\text{Harga Asal}} \times 100\%` : lang === "zh-CN" ? String.raw`\%\text{折扣} = \frac{\text{原价} - \text{实付价}}{\text{原价}} \times 100\%` : lang === "ru" ? String.raw`\%\text{Скидка} = \frac{\text{Исходная цена} - \text{К оплате}}{\text{Исходная цена}} \times 100\%` : lang === "id"
                     ? String.raw`\%\text{Diskon} = \frac{\text{Harga Awal} - \text{Harga Bayar}}{\text{Harga Awal}} \times 100\%`
                     : lang === "ja"
                     ? String.raw`\%\text{割引} = \frac{\text{元の価格} - \text{支払額}}{\text{元の価格}} \times 100\%`
@@ -995,12 +1499,12 @@ const DiskonPage = () => {
                 <p className="font-body text-xs font-semibold text-white/60">{t.persenDiskonContohLabel}</p>
                 <p className="font-body text-sm text-white">{t.persenDiskonContohSoal}</p>
                 <div className="bg-slate-900/50 rounded-lg p-3 space-y-1">
-                  <BlockMath math={lang === "id"
+                  <BlockMath math={lang === "ms-MY" ? String.raw`\text{Beza} = 750 - 525 = \$225` : lang === "zh-CN" ? String.raw`\text{差额} = 750 - 525 = \$225` : lang === "ru" ? String.raw`\text{Разница} = 750 - 525 = \$225` : lang === "id"
                     ? String.raw`\text{Selisih} = 750.000 - 525.000 = \text{Rp}225.000`
                     : lang === "ja"
                     ? String.raw`\text{差額} = 750 - 525 = \$225`
                     : String.raw`\text{Difference} = 750 - 525 = \$225`} />
-                  <BlockMath math={lang === "id"
+                  <BlockMath math={lang === "ms-MY" ? String.raw`\%\text{Diskaun} = \frac{225}{750} \times 100\% = 30\%` : lang === "zh-CN" ? String.raw`\%\text{折扣} = \frac{225}{750} \times 100\% = 30\%` : lang === "ru" ? String.raw`\%\text{Скидка} = \frac{225}{750} \times 100\% = 30\%` : lang === "id"
                     ? String.raw`\%\text{Diskon} = \frac{225.000}{750.000} \times 100\% = 30\%`
                     : lang === "ja"
                     ? String.raw`\%\text{割引} = \frac{225}{750} \times 100\% = 30\%`
@@ -1018,7 +1522,7 @@ const DiskonPage = () => {
                 <div key={c.no} className={`border-l-4 border-${c.warna}-500 pl-4 space-y-3`}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className={`bg-${c.warna}-500/20 text-${c.warna}-400 text-xs font-bold px-2 py-1 rounded`}>{c.level}</span>
-                    <span className="font-body font-semibold text-white text-sm">{lang === "id" ? `Contoh ${c.no}` : lang === "ja" ? `例題${c.no}` : `Example ${c.no}`} – {c.judul}</span>
+                    <span className="font-body font-semibold text-white text-sm">{pickLang({ id: `Contoh ${c.no}`, en: `Example ${c.no}`, ja: `例題${c.no}`, "ms-MY": `Contoh ${c.no}`, "zh-CN": `例题 ${c.no}`, ru: `Пример ${c.no}` }, lang)} – {c.judul}</span>
                   </div>
                   <div className="bg-slate-800/50 rounded-lg p-4"><p className="font-body text-sm text-white">{c.soal}</p></div>
                   <div className={`bg-${c.warna}-500/5 border border-${c.warna}-500/20 rounded-lg p-4 space-y-3`}>

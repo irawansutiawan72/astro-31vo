@@ -12,6 +12,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const PPNPage = () => {
@@ -508,10 +509,460 @@ const PPNPage = () => {
 
       backBtn: "← 社会算数に戻る",
     },
+  "ms-MY": {
+      pageTitle: "CUKAI NILAI TAMBAH (VAT)",
+      pageSub: "Tingkatan 1 · Aritmetik Sosial · Matematik",
+      taxName: "VAT",
+      taxFull: "Cukai Nilai Tambah",
+      note: "Nota: Halaman ini menggunakan sistem VAT Indonesia sebagai contoh ilustrasi bagi konsep cukai penggunaan.",
+
+      introTitle: "💡 Apakah VAT?",
+      introText: "VAT (Cukai Nilai Tambah) ialah cukai yang dikenakan ke atas penggunaan barangan dan perkhidmatan. Setiap kali anda membeli makanan di restoran, membeli-belah dalam talian, atau membeli gajet, anda membayar VAT.",
+      introBullets: [
+        "VAT ialah cukai tidak langsung — dikenakan kepada pengguna, dikutip oleh penjual",
+        "Di Indonesia: 11% (barangan biasa) atau 12% (barangan mewah)",
+        "VAT biasanya sudah termasuk dalam harga yang dipaparkan pada resit anda",
+      ],
+      introFormula1: "Jumlah = Harga Asal + VAT = Harga Asal × (1 + %VAT)",
+      introFormula2: "Harga Asal = Jumlah ÷ (1 + %VAT)",
+
+      konsepTitle: "🔑 Konsep Utama VAT",
+      konsep: [
+        { icon: "💰", judul: "Harga Asal (Sebelum Cukai)", isi: "Harga sebelum VAT dikenakan." },
+        { icon: "🧾", judul: "Jumlah VAT",                  isi: "Cukai yang ditambah = %VAT × Harga Asal." },
+        { icon: "🛒", judul: "Jumlah Perlu Dibayar",                isi: "Jumlah yang dibayar pengguna = Harga Asal + VAT." },
+        { icon: "🔍", judul: "Mencari Harga Asal",      isi: "Jika jumlah sudah termasuk VAT: Asal = Jumlah ÷ (1 + %VAT)." },
+      ],
+
+      kapanTitle: "📍 Bilakah VAT Dikenakan?",
+      kapanItems: [
+        { icon: "🍽️", label: "Makan di restoran",      yes: true },
+        { icon: "🛒", label: "Membeli-belah di pasar raya",   yes: true },
+        { icon: "📱", label: "Membeli gajet/elektronik",  yes: true },
+        { icon: "🌾", label: "Makanan asasi (beras, dll.)", yes: false },
+        { icon: "📚", label: "Buku teks",                   yes: false },
+        { icon: "💊", label: "Ubat-ubatan",                   yes: false },
+      ],
+      kapanYes: "✅ Dikenakan VAT",
+      kapanNo:  "❌ Dikecualikan VAT",
+
+      imgCaption: "Resit Burger Express yang menunjukkan baris VAT 11% — perhatikan pecahan jumlah yang terperinci!",
+      imgAlt: "Resit Burger Express — contoh VAT dikenakan pada makan di restoran",
+
+      kalcTitle: "🧮 Kalkulator VAT",
+      kalcMode1: "➕ Harga Sebelum VAT → Kira Jumlah",
+      kalcMode2: "🔍 Jumlah Termasuk VAT → Cari Harga Asal",
+      kalcLabelMode1: "Harga Asal (sebelum VAT)",
+      kalcLabelMode2: "Jumlah Dibayar (termasuk VAT)",
+      kalcPh1: "Masukkan harga asal",
+      kalcPh2: "Masukkan jumlah dibayar",
+      kalcPreset: "Kadar pratetap:",
+      kalcBtnHitung: "Kira VAT",
+      kalcBtnReset: "Set Semula",
+      kalcResHarga: "Harga Asal",
+      kalcResPPN: "Jumlah VAT",
+      kalcResTotal: "Jumlah Perlu Dibayar",
+      kalcResAsli: "Harga Asal",
+      kalcDynTambah: (asli: string, pct: string, ppn: string, total: string) =>
+        `Pengiraan: ${asli} × ${pct}% = ${ppn} (VAT) → Jumlah = ${total}`,
+      kalcDynCari: (total: string, pct: string, asli: string) =>
+        `Pengiraan: ${total} ÷ 1.${pct} = ${asli} (harga asal)`,
+
+      kesalahanTitle: "⚠️ Kesilapan Lazim & Petua Penting",
+      kesalahan: [
+        {
+          salah: "Mengira VAT daripada jumlah yang sudah termasuk VAT",
+          benar: "VAT = %VAT × Harga Asal. Jika jumlah sudah termasuk VAT, bahagikan dengan (1 + %VAT) dahulu untuk mencari harga asal.",
+        },
+        {
+          salah: "Mengenakan VAT pada harga sebelum diskaun apabila diskaun diberi dahulu",
+          benar: "Urutan betul: kenakan diskaun dahulu → kemudian kenakan VAT pada harga selepas diskaun, BUKAN harga asal!",
+        },
+        {
+          salah: "Lupa menambah VAT kepada harga asal — melaporkan jumlah VAT sahaja sebagai jawapan",
+          benar: "Jumlah = Harga Asal + Jumlah VAT. Jika soalan meminta 'jumlah perlu dibayar', pastikan VAT ditambah kepada harga asal.",
+        },
+        {
+          salah: "Mengelirukan 11% dan 12% dan menggunakan kadar yang salah tanpa membaca soalan dengan teliti",
+          benar: "Baca dengan teliti. Kadar mesti dinyatakan dalam soalan. 11% untuk barangan biasa, 12% untuk barangan mewah.",
+        },
+      ],
+
+      contohTitle: "📖 Contoh Soalan & Penyelesaian",
+      contoh: [
+        {
+          diff: "MUDAH", diffColor: "green",
+          judul: "Contoh 1 – Jumlah Perlu Dibayar dengan VAT",
+          soal: "Sebuah e-buku dijual pada Rp120,000 tidak termasuk VAT. Jika kadar VAT yang terpakai ialah 11%, berapakah jumlah yang perlu dibayar?",
+          steps: "📌 Diberi: Harga = Rp120,000, VAT = 11%. Harga tidak termasuk VAT.",
+          maths: [
+            "\\text{VAT} = 11\\% \\times 120{,}000 = \\text{Rp}13{,}200",
+            "\\text{Total} = 120{,}000 + 13{,}200 = \\text{Rp}133{,}200",
+          ],
+          note: "Kaedah pantas: 120,000 × 1.11 = Rp133,200",
+          noteKatex: "120{,}000 \\times 1{.}11 = \\text{Rp}133{,}200",
+          answer: "✅ Jumlah perlu dibayar = Rp133,200",
+        },
+        {
+          diff: "SEDERHANA", diffColor: "yellow",
+          judul: "Contoh 2 – Mencari Harga Asal",
+          soal: "Dani membayar Rp555,000 untuk kasut, termasuk VAT 11%. Berapakah harga kasut sebelum VAT?",
+          steps: "📌 Jumlah Rp555,000 sudah termasuk VAT. Jadi jumlah = 111% daripada harga asal.",
+          maths: [
+            "\\text{Original Price} = \\frac{555{,}000}{1{.}11} = \\text{Rp}500{,}000",
+          ],
+          note: "Pengesahan: 500,000 × 1.11 = Rp555,000 ✓",
+          noteKatex: null,
+          answer: "✅ Harga sebelum VAT = Rp500,000",
+        },
+        {
+          diff: "SUKAR", diffColor: "red",
+          judul: "Contoh 3 – Diskaun + VAT",
+          soal: "Sebuah restoran memberi diskaun 15% untuk semua menu, kemudian mengenakan VAT 11%. Jika harga asal ialah Rp120,000, berapakah jumlah yang perlu dibayar?",
+          steps: null,
+          warning: "⚡ Urutan: kenakan diskaun dahulu → kemudian VAT daripada harga selepas diskaun!",
+          step1: "Langkah 1: Harga selepas diskaun:",
+          math1: "120{,}000 \\times (100\\% - 15\\%) = 120{,}000 \\times 85\\% = \\text{Rp}102{,}000",
+          step2: "Langkah 2: Jumlah dengan VAT 11%:",
+          math2: "102{,}000 \\times 1{.}11 = \\text{Rp}113{,}220",
+          answer: "✅ Jumlah perlu dibayar = Rp113,220",
+        },
+        {
+          diff: "BONUS", diffColor: "purple",
+          judul: "Contoh 4 – Mencari Kadar VAT",
+          soal: "Siti membeli sebuah beg dengan harga Rp400,000 (harga asal) dan membayar Rp448,000. Apakah kadar VAT yang dikenakan?",
+          steps: null,
+          maths: [
+            "\\text{VAT Amount} = 448{,}000 - 400{,}000 = \\text{Rp}48{,}000",
+            "\\%\\text{VAT} = \\frac{48{,}000}{400{,}000} \\times 100\\% = 12\\%",
+          ],
+          answer: "✅ Kadar VAT yang dikenakan = 12%",
+        },
+      ],
+
+      rangkumanTitle: "⭐ Ringkasan: VAT",
+      rangkuman: [
+        "VAT ialah cukai ke atas penggunaan barangan dan perkhidmatan, dibayar oleh pengguna akhir.",
+        "Kadar: 11% (barangan biasa) atau 12% (barangan mewah). Sentiasa semak kadar yang diberi dalam soalan.",
+        "Jumlah = Harga Asal × (1 + %VAT). Untuk VAT 11%: darab dengan 1.11.",
+        "Untuk mencari harga asal apabila jumlah termasuk VAT: bahagi dengan (1 + %VAT). Untuk 11%: ÷1.11.",
+        "Jika diskaun + VAT: kenakan diskaun dahulu, kemudian kenakan VAT pada harga selepas diskaun.",
+        "VAT ≠ Cukai Pendapatan (PPh). VAT dikenakan atas pembelian barangan/perkhidmatan; Cukai Pendapatan atas pendapatan.",
+      ],
+      rumusCards: [
+        { label: "Jumlah VAT",      math: "\\%\\text{VAT} \\times \\text{Harga}" },
+        { label: "Jumlah Perlu Dibayar",    math: "\\text{Harga} \\times (1 + \\%\\text{VAT})" },
+        { label: "Harga Asal",  math: "\\frac{\\text{Jumlah}}{1 + \\%\\text{VAT}}" },
+        { label: "Kadar VAT",        math: "\\frac{\\text{VAT}}{\\text{Asal}} \\times 100\\%" },
+      ],
+      realWorldNote: "🌍 Kaitan Dunia Sebenar: Setiap kali anda makan di restoran, membeli-belah dalam talian, atau membeli gajet, VAT sudah termasuk dalam harga yang anda bayar. Semak resit anda — ada baris VAT di situ!",
+
+      backBtn: "← Kembali ke Aritmetik Sosial",
+    },
+  "zh-CN": {
+      pageTitle: "增值税（VAT）",
+      pageSub: "七年级 · 社会算术 · 数学",
+      taxName: "VAT",
+      taxFull: "增值税",
+      note: "注意：本页以印度尼西亚的增值税制度作为消费税概念的示例。",
+
+      introTitle: "💡 什么是增值税？",
+      introText: "增值税（VAT）是对商品和服务的消费征收的税。每次你在餐厅吃饭、网上购物或买电子产品时，都要付增值税。",
+      introBullets: [
+        "增值税是间接税——向消费者征收，由卖家代收",
+        "在印度尼西亚：11%（普通商品）或 12%（奢侈品）",
+        "增值税通常已包含在你收据上显示的价格中",
+      ],
+      introFormula1: "总额 = 原价 + 增值税 = 原价 × (1 + 增值税%)",
+      introFormula2: "原价 = 总额 ÷ (1 + 增值税%)",
+
+      konsepTitle: "🔑 增值税关键概念",
+      konsep: [
+        { icon: "💰", judul: "原价（税前）", isi: "征收增值税之前的价格。" },
+        { icon: "🧾", judul: "增值税额",                  isi: "增加的税 = 增值税% × 原价。" },
+        { icon: "🛒", judul: "应付总额",                isi: "消费者支付的金额 = 原价 + 增值税。" },
+        { icon: "🔍", judul: "求原价",      isi: "如果总额已含增值税：原价 = 总额 ÷ (1 + 增值税%)。" },
+      ],
+
+      kapanTitle: "📍 什么时候征收增值税？",
+      kapanItems: [
+        { icon: "🍽️", label: "在餐厅用餐",      yes: true },
+        { icon: "🛒", label: "在超市购物",   yes: true },
+        { icon: "📱", label: "购买电子产品/小工具",  yes: true },
+        { icon: "🌾", label: "基本主食（大米等）", yes: false },
+        { icon: "📚", label: "教科书",                   yes: false },
+        { icon: "💊", label: "药品",                   yes: false },
+      ],
+      kapanYes: "✅ 征收增值税",
+      kapanNo:  "❌ 免征增值税",
+
+      imgCaption: "Burger Express 的收据，显示一行 11% 的增值税——注意明细的总额构成！",
+      imgAlt: "Burger Express 收据——餐厅用餐征收增值税的示例",
+
+      kalcTitle: "🧮 增值税计算器",
+      kalcMode1: "➕ 税前价格 → 计算总额",
+      kalcMode2: "🔍 含税总额 → 求原价",
+      kalcLabelMode1: "原价（增值税前）",
+      kalcLabelMode2: "实付总额（含增值税）",
+      kalcPh1: "输入原价",
+      kalcPh2: "输入实付总额",
+      kalcPreset: "预设税率：",
+      kalcBtnHitung: "计算增值税",
+      kalcBtnReset: "重置",
+      kalcResHarga: "原价",
+      kalcResPPN: "增值税额",
+      kalcResTotal: "应付总额",
+      kalcResAsli: "原价",
+      kalcDynTambah: (asli: string, pct: string, ppn: string, total: string) =>
+        `计算：${asli} × ${pct}% = ${ppn}（增值税）→ 总额 = ${total}`,
+      kalcDynCari: (total: string, pct: string, asli: string) =>
+        `计算：${total} ÷ 1.${pct} = ${asli}（原价）`,
+
+      kesalahanTitle: "⚠️ 常见错误与重要提示",
+      kesalahan: [
+        {
+          salah: "按已含增值税的总额来计算增值税",
+          benar: "增值税 = 增值税% × 原价。如果总额已含增值税，要先除以 (1 + 增值税%) 来求原价。",
+        },
+        {
+          salah: "先给折扣时，仍对折扣前的价格征收增值税",
+          benar: "正确顺序：先打折 → 再对折扣后的价格征收增值税，而不是对原价！",
+        },
+        {
+          salah: "忘记把增值税加到原价上——只把增值税额当作答案",
+          benar: "总额 = 原价 + 增值税额。如果题目问“应付总额”，一定要把增值税加到原价上。",
+        },
+        {
+          salah: "混淆 11% 和 12%，没仔细读题就用错税率",
+          benar: "要仔细读题。税率必须在题目中给出。普通商品 11%，奢侈品 12%。",
+        },
+      ],
+
+      contohTitle: "📖 例题与解答",
+      contoh: [
+        {
+          diff: "简单", diffColor: "green",
+          judul: "例 1 – 含增值税的应付总额",
+          soal: "一本电子书不含增值税售价 Rp120,000。如果适用增值税税率为 11%，应付总额是多少？",
+          steps: "📌 已知：价格 = Rp120,000，增值税 = 11%。价格不含增值税。",
+          maths: [
+            "\\text{VAT} = 11\\% \\times 120{,}000 = \\text{Rp}13{,}200",
+            "\\text{Total} = 120{,}000 + 13{,}200 = \\text{Rp}133{,}200",
+          ],
+          note: "速算法：120,000 × 1.11 = Rp133,200",
+          noteKatex: "120{,}000 \\times 1{.}11 = \\text{Rp}133{,}200",
+          answer: "✅ 应付总额 = Rp133,200",
+        },
+        {
+          diff: "中等", diffColor: "yellow",
+          judul: "例 2 – 求原价",
+          soal: "Dani 买鞋付了 Rp555,000，含 11% 增值税。鞋子增值税前的价格是多少？",
+          steps: "📌 总额 Rp555,000 已含增值税。所以总额 = 原价的 111%。",
+          maths: [
+            "\\text{Original Price} = \\frac{555{,}000}{1{.}11} = \\text{Rp}500{,}000",
+          ],
+          note: "验证：500,000 × 1.11 = Rp555,000 ✓",
+          noteKatex: null,
+          answer: "✅ 增值税前的价格 = Rp500,000",
+        },
+        {
+          diff: "困难", diffColor: "red",
+          judul: "例 3 – 折扣 + 增值税",
+          soal: "一家餐厅对所有菜品打 15% 折扣，然后征收 11% 增值税。如果原价是 Rp120,000，应付总额是多少？",
+          steps: null,
+          warning: "⚡ 顺序：先打折 → 再对折扣后的价格计算增值税！",
+          step1: "第 1 步：折扣后的价格：",
+          math1: "120{,}000 \\times (100\\% - 15\\%) = 120{,}000 \\times 85\\% = \\text{Rp}102{,}000",
+          step2: "第 2 步：含 11% 增值税的总额：",
+          math2: "102{,}000 \\times 1{.}11 = \\text{Rp}113{,}220",
+          answer: "✅ 应付总额 = Rp113,220",
+        },
+        {
+          diff: "加分题", diffColor: "purple",
+          judul: "例 4 – 求增值税税率",
+          soal: "Siti 买了一个包，原价 Rp400,000，实付 Rp448,000。适用的增值税税率是多少？",
+          steps: null,
+          maths: [
+            "\\text{VAT Amount} = 448{,}000 - 400{,}000 = \\text{Rp}48{,}000",
+            "\\%\\text{VAT} = \\frac{48{,}000}{400{,}000} \\times 100\\% = 12\\%",
+          ],
+          answer: "✅ 适用的增值税税率 = 12%",
+        },
+      ],
+
+      rangkumanTitle: "⭐ 小结：增值税",
+      rangkuman: [
+        "增值税是对商品和服务消费征收的税，由最终消费者承担。",
+        "税率：11%（普通商品）或 12%（奢侈品）。一定要核对题目给出的税率。",
+        "总额 = 原价 × (1 + 增值税%)。对于 11% 增值税：乘以 1.11。",
+        "总额含增值税时求原价：除以 (1 + 增值税%)。对于 11%：÷1.11。",
+        "如果既有折扣又有增值税：先打折，再对折扣后的价格计算增值税。",
+        "增值税 ≠ 所得税（PPh）。增值税针对购买商品/服务；所得税针对收入。",
+      ],
+      rumusCards: [
+        { label: "增值税额",      math: "\\%\\text{增值税} \\times \\text{价格}" },
+        { label: "应付总额",    math: "\\text{价格} \\times (1 + \\%\\text{增值税})" },
+        { label: "原价",  math: "\\frac{\\text{总额}}{1 + \\%\\text{增值税}}" },
+        { label: "增值税税率",        math: "\\frac{\\text{增值税}}{\\text{原价}} \\times 100\\%" },
+      ],
+      realWorldNote: "🌍 现实联系：每次你在餐厅吃饭、网上购物或买电子产品时，你付的价格里都包含增值税。看看你的收据——上面就有一行增值税！",
+
+      backBtn: "← 返回社会算术",
+    },
+  "ru": {
+      pageTitle: "НАЛОГ НА ДОБАВЛЕННУЮ СТОИМОСТЬ (НДС)",
+      pageSub: "7 класс · Социальная арифметика · Математика",
+      taxName: "НДС",
+      taxFull: "Налог на добавленную стоимость",
+      note: "Примечание: на этой странице система НДС Индонезии используется как иллюстративный пример понятия налога на потребление.",
+
+      introTitle: "💡 Что такое НДС?",
+      introText: "НДС (налог на добавленную стоимость) — это налог на потребление товаров и услуг. Каждый раз, когда вы едите в ресторане, покупаете онлайн или берёте гаджет, вы платите НДС.",
+      introBullets: [
+        "НДС — косвенный налог: взимается с потребителя, собирается продавцом",
+        "В Индонезии: 11% (обычные товары) или 12% (товары класса люкс)",
+        "НДС обычно уже включён в цену, указанную в вашем чеке",
+      ],
+      introFormula1: "Итого = первоначальная цена + НДС = первоначальная цена × (1 + %НДС)",
+      introFormula2: "Первоначальная цена = итого ÷ (1 + %НДС)",
+
+      konsepTitle: "🔑 Ключевые понятия НДС",
+      konsep: [
+        { icon: "💰", judul: "Первоначальная цена (до налога)", isi: "Цена до начисления НДС." },
+        { icon: "🧾", judul: "Сумма НДС",                  isi: "Добавленный налог = %НДС × первоначальная цена." },
+        { icon: "🛒", judul: "Итого к оплате",                isi: "Сумма, которую платит потребитель = первоначальная цена + НДС." },
+        { icon: "🔍", judul: "Нахождение первоначальной цены",      isi: "Если итог уже включает НДС: первоначальная = итого ÷ (1 + %НДС)." },
+      ],
+
+      kapanTitle: "📍 Когда применяется НДС?",
+      kapanItems: [
+        { icon: "🍽️", label: "Обед в ресторане",      yes: true },
+        { icon: "🛒", label: "Покупки в супермаркете",   yes: true },
+        { icon: "📱", label: "Покупка гаджетов/электроники",  yes: true },
+        { icon: "🌾", label: "Основные продукты (рис и др.)", yes: false },
+        { icon: "📚", label: "Учебники",                   yes: false },
+        { icon: "💊", label: "Лекарства",                   yes: false },
+      ],
+      kapanYes: "✅ НДС применяется",
+      kapanNo:  "❌ Освобождено от НДС",
+
+      imgCaption: "Чек Burger Express со строкой НДС 11% — обратите внимание на подробную разбивку итога!",
+      imgAlt: "Чек Burger Express — пример НДС в ресторане",
+
+      kalcTitle: "🧮 Калькулятор НДС",
+      kalcMode1: "➕ Цена без НДС → рассчитать итог",
+      kalcMode2: "🔍 Итог с НДС → найти первоначальную цену",
+      kalcLabelMode1: "Первоначальная цена (без НДС)",
+      kalcLabelMode2: "Всего оплачено (с НДС)",
+      kalcPh1: "Введите первоначальную цену",
+      kalcPh2: "Введите оплаченную сумму",
+      kalcPreset: "Готовые ставки:",
+      kalcBtnHitung: "Рассчитать НДС",
+      kalcBtnReset: "Сбросить",
+      kalcResHarga: "Первоначальная цена",
+      kalcResPPN: "Сумма НДС",
+      kalcResTotal: "Итого к оплате",
+      kalcResAsli: "Первоначальная цена",
+      kalcDynTambah: (asli: string, pct: string, ppn: string, total: string) =>
+        `Расчёт: ${asli} × ${pct}% = ${ppn} (НДС) → Итого = ${total}`,
+      kalcDynCari: (total: string, pct: string, asli: string) =>
+        `Расчёт: ${total} ÷ 1.${pct} = ${asli} (первоначальная цена)`,
+
+      kesalahanTitle: "⚠️ Частые ошибки и важные советы",
+      kesalahan: [
+        {
+          salah: "Считать НДС от итога, который уже включает НДС",
+          benar: "НДС = %НДС × первоначальная цена. Если итог уже включает НДС, сначала разделите на (1 + %НДС), чтобы найти первоначальную цену.",
+        },
+        {
+          salah: "Применять НДС к цене до скидки, когда сначала даётся скидка",
+          benar: "Правильный порядок: сначала скидка → затем НДС на цену после скидки, а НЕ на первоначальную цену!",
+        },
+        {
+          salah: "Забывать прибавить НДС к первоначальной цене — писать в ответе только сумму НДС",
+          benar: "Итого = первоначальная цена + сумма НДС. Если в задаче спрашивают «итого к оплате», обязательно прибавьте НДС к первоначальной цене.",
+        },
+        {
+          salah: "Путать 11% и 12% и брать не ту ставку, не прочитав задачу внимательно",
+          benar: "Читайте внимательно. Ставка должна быть указана в задаче. 11% — для обычных товаров, 12% — для товаров класса люкс.",
+        },
+      ],
+
+      contohTitle: "📖 Примеры задач и решения",
+      contoh: [
+        {
+          diff: "ЛЕГКО", diffColor: "green",
+          judul: "Пример 1 – итого к оплате с НДС",
+          soal: "Электронная книга продаётся за Rp120,000 без НДС. Если применимая ставка НДС равна 11%, какова сумма к оплате?",
+          steps: "📌 Дано: цена = Rp120,000, НДС = 11%. Цена не включает НДС.",
+          maths: [
+            "\\text{VAT} = 11\\% \\times 120{,}000 = \\text{Rp}13{,}200",
+            "\\text{Total} = 120{,}000 + 13{,}200 = \\text{Rp}133{,}200",
+          ],
+          note: "Быстрый способ: 120,000 × 1,11 = Rp133,200",
+          noteKatex: "120{,}000 \\times 1{.}11 = \\text{Rp}133{,}200",
+          answer: "✅ Итого к оплате = Rp133,200",
+        },
+        {
+          diff: "СРЕДНЕ", diffColor: "yellow",
+          judul: "Пример 2 – нахождение первоначальной цены",
+          soal: "Dani заплатил Rp555,000 за обувь, включая НДС 11%. Какова цена обуви до НДС?",
+          steps: "📌 Итого Rp555,000 уже включает НДС. Значит, итого = 111% первоначальной цены.",
+          maths: [
+            "\\text{Original Price} = \\frac{555{,}000}{1{.}11} = \\text{Rp}500{,}000",
+          ],
+          note: "Проверка: 500,000 × 1,11 = Rp555,000 ✓",
+          noteKatex: null,
+          answer: "✅ Цена до НДС = Rp500,000",
+        },
+        {
+          diff: "СЛОЖНО", diffColor: "red",
+          judul: "Пример 3 – скидка + НДС",
+          soal: "Ресторан даёт скидку 15% на все блюда, затем начисляет НДС 11%. Если первоначальная цена Rp120,000, какова сумма к оплате?",
+          steps: null,
+          warning: "⚡ Порядок: сначала скидка → затем НДС от цены после скидки!",
+          step1: "Шаг 1: цена после скидки:",
+          math1: "120{,}000 \\times (100\\% - 15\\%) = 120{,}000 \\times 85\\% = \\text{Rp}102{,}000",
+          step2: "Шаг 2: итог с НДС 11%:",
+          math2: "102{,}000 \\times 1{.}11 = \\text{Rp}113{,}220",
+          answer: "✅ Итого к оплате = Rp113,220",
+        },
+        {
+          diff: "БОНУС", diffColor: "purple",
+          judul: "Пример 4 – нахождение ставки НДС",
+          soal: "Siti купила сумку за Rp400,000 (первоначальная цена) и заплатила Rp448,000. Какая ставка НДС была применена?",
+          steps: null,
+          maths: [
+            "\\text{VAT Amount} = 448{,}000 - 400{,}000 = \\text{Rp}48{,}000",
+            "\\%\\text{VAT} = \\frac{48{,}000}{400{,}000} \\times 100\\% = 12\\%",
+          ],
+          answer: "✅ Применённая ставка НДС = 12%",
+        },
+      ],
+
+      rangkumanTitle: "⭐ Итоги: НДС",
+      rangkuman: [
+        "НДС — налог на потребление товаров и услуг, который платит конечный потребитель.",
+        "Ставки: 11% (обычные товары) или 12% (товары класса люкс). Всегда проверяйте ставку, указанную в задаче.",
+        "Итого = первоначальная цена × (1 + %НДС). Для НДС 11%: умножьте на 1,11.",
+        "Чтобы найти первоначальную цену, когда итог включает НДС: разделите на (1 + %НДС). Для 11%: ÷1,11.",
+        "Если скидка + НДС: сначала применяйте скидку, затем НДС к цене после скидки.",
+        "НДС ≠ подоходный налог (PPh). НДС — на покупку товаров/услуг; подоходный налог — на доходы.",
+      ],
+      rumusCards: [
+        { label: "Сумма НДС",      math: "\\%\\text{НДС} \\times \\text{Цена}" },
+        { label: "Итого к оплате",    math: "\\text{Цена} \\times (1 + \\%\\text{НДС})" },
+        { label: "Первоначальная цена",  math: "\\frac{\\text{Итого}}{1 + \\%\\text{НДС}}" },
+        { label: "Ставка НДС",        math: "\\frac{\\text{НДС}}{\\text{Исходная}} \\times 100\\%" },
+      ],
+      realWorldNote: "🌍 Связь с реальным миром: каждый раз, когда вы едите в ресторане, покупаете онлайн или берёте гаджет, НДС уже включён в цену, которую вы платите. Посмотрите свой чек — там есть строка НДС!",
+
+      backBtn: "← Назад к социальной арифметике",
+    },
   };
 
   const Tr = T[lang as keyof typeof T] ?? T.id;
-  const curr = lang === "id" ? "Rp" : "$";
+  const curr = pickLang({ id: "Rp", en: "$", ja: "$", "ms-MY": "$", "zh-CN": "$", ru: "$" }, lang);
 
   const diffColorMap: Record<string, { bg: string; text: string; border: string }> = {
     green:  { bg: "bg-green-500/20",  text: "text-green-400",  border: "border-green-500" },
@@ -754,7 +1205,7 @@ const PPNPage = () => {
 
                 {kalcResult && (
                   <div className="rounded-xl p-4 space-y-2" style={{ background: "rgba(251,191,36,0.07)", border: "1.5px solid rgba(251,191,36,0.35)" }}>
-                    <p className={`font-body text-xs font-bold ${isBrightTheme ? "text-slate-900" : "text-amber-300"}`}>✅ {lang === "id" ? "Hasil Perhitungan" : lang === "ja" ? "計算結果" : "Calculation Result"}:</p>
+                    <p className={`font-body text-xs font-bold ${isBrightTheme ? "text-slate-900" : "text-amber-300"}`}>✅ {pickLang({ id: "Hasil Perhitungan", en: "Calculation Result", ja: "計算結果", "ms-MY": "Hasil Pengiraan", "zh-CN": "计算结果", ru: "Результат расчёта" }, lang)}:</p>
                     <div className="space-y-2">
                       {[
                         { label: Tr.kalcResHarga, val: formatRupiah(kalcResult.asli), color: isBrightTheme ? "text-slate-900" : "text-white" },
@@ -897,7 +1348,7 @@ const PPNPage = () => {
               </div>
 
               <div className="bg-slate-900/60 rounded-xl p-4">
-                <p className="font-body text-xs font-semibold text-white/60 mb-3 text-center">📐 {lang === "id" ? "Kartu Rumus Singkat" : lang === "ja" ? "公式カード" : "Formula Cards"}</p>
+                <p className="font-body text-xs font-semibold text-white/60 mb-3 text-center">📐 {pickLang({ id: "Kartu Rumus Singkat", en: "Formula Cards", ja: "公式カード", "ms-MY": "Kad Rumus Ringkas", "zh-CN": "公式卡片", ru: "Карточки формул" }, lang)}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {Tr.rumusCards.map((r) => (
                     <div key={r.label} className="bg-slate-800/60 rounded-lg p-2 text-center">

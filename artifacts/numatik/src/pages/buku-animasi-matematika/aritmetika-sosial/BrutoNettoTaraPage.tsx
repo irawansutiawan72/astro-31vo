@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 
@@ -414,6 +415,405 @@ const T = {
     multiHitung: "計算",
     multiResult: "合計純量",
   },
+  "ms-MY": {
+    title: "KASAR, BERSIH DAN TARA",
+    subtitle: "Tingkatan 1 · Aritmetik Sosial · Matematik",
+    back: "← Kembali ke Aritmetik Sosial",
+    secIntroTitle: "Berat Kasar lawan Berat Bersih — Apakah Bezanya?",
+    introBody: "Pernahkah anda melihat label pada bungkusan makanan? Tertulis \"Berat Bersih: 500 g\". Itu bermakna berat isi sahaja — tanpa bungkusan. Konsep ini dipanggil berat bersih. Bersama berat kasar (jumlah berat) dan tara (berat bungkusan), ketiga-tiganya membentuk sistem penimbangan yang adil dalam perdagangan.",
+    figcaption: "Ilustrasi: Kasar (bungkusan + isi), Bersih (isi), dan Tara (bungkusan) pada produk sebenar",
+    cards: [
+      { judul: "KASAR", sub: "Berat Kasar", desc: "Jumlah berat: isi + bungkusan. Berat pertama yang diukur sebelum bungkusan dibuka." },
+      { judul: "BERSIH", sub: "Berat Bersih", desc: "Berat ISI sahaja. Apa yang sebenarnya anda beli. Dilabelkan \"Berat Bersih\" pada bungkusan." },
+      { judul: "TARA", sub: "Berat Bungkusan", desc: "Berat BUNGKUSAN sahaja: kotak, botol, guni, tin, pembungkus plastik." },
+    ],
+    secKonsepTitle: "Semua Rumus Kasar, Bersih dan Tara",
+    rumusDasar: "Hubungan Asas (Rumus Teras):",
+    rumusDasarNote: "Semua rumus terbitan datang daripada satu persamaan ini.",
+    rumusList: [
+      { warna: "green", judul: "Mencari Bersih", rumus: String.raw`\text{Net} = \text{Gross} - \text{Tare}`, ket: "Gunakan apabila Kasar & Tara diketahui → cari isi." },
+      { warna: "blue", judul: "Mencari Tara", rumus: String.raw`\text{Tare} = \text{Gross} - \text{Net}`, ket: "Gunakan apabila Kasar & Bersih diketahui → cari bungkusan." },
+      { warna: "orange", judul: "Mencari Kasar", rumus: String.raw`\text{Gross} = \text{Net} + \text{Tare}`, ket: "Gunakan apabila Bersih & Tara diketahui → cari jumlah." },
+      { warna: "cyan", judul: "Tara % daripada Kasar", rumus: String.raw`\%\text{Tare} = \frac{\text{Tare}}{\text{Gross}} \times 100\%`, ket: "Tara sentiasa dikira daripada Kasar, bukan Bersih!" },
+    ],
+    persenTaraTitle: "Jika % Tara diketahui → cari nilai Tara & Bersih:",
+    persenTaraEx: "Contoh: Kasar 60 kg, %Tara 5% → Tara = 3 kg → Bersih = 57 kg",
+    secKalkulatorTitle: "Kalkulator Interaktif Kasar, Bersih, Tara",
+    kalkIntro: "Pilih jenis pengiraan, masukkan nilai, dan lihat hasilnya dengan visualisasi serta-merta.",
+    secPersenTitle: "Tara sebagai Peratusan — Mengapa Penting?",
+    persenBody: "Dalam perdagangan borong dan import/eksport, tara sering dinyatakan sebagai peratusan daripada berat Kasar. Ini memudahkan pengiraan untuk pelbagai saiz bungkusan.",
+    persenContohLabel: "CONTOH PERATUS TARA:",
+    persenExamples: [
+      { konteks: "Guni beras 50 kg, tara 2%", tara: "1 kg", netto: "49 kg", warna: "green" },
+      { konteks: "Peti oren 30 kg, tara 8%", tara: "2.4 kg", netto: "27.6 kg", warna: "yellow" },
+      { konteks: "Dram minyak 200 kg, tara 5%", tara: "10 kg", netto: "190 kg", warna: "orange" },
+    ],
+    persenWarning: "Penting: % Tara sentiasa dikira berdasarkan Kasar, bukan Bersih! Ini peraturan piawai dalam perdagangan dan punca kesilapan pelajar yang lazim.",
+    secKonteksTitle: "Kasar, Bersih dan Tara dalam Kehidupan Sebenar",
+    konteksBody: "Konsep ini digunakan setiap hari dalam pelbagai bidang. Mari kita lihat beberapa contoh!",
+    konteksCards: [
+      { judul: "Pasar Raya & Kedai Serbaneka", isi: "Label \"Berat Bersih 250 g\" pada makanan ringan = bersih. Berat pembungkus plastik = tara. Jumlah berat apabila ditimbang = kasar." },
+      { judul: "Pasar Tradisional", isi: "Apabila membeli buah, peniaga menimbang semuanya (kasar) kemudian menolak berat plastik/bekas (tara) supaya pembeli mendapat harga yang adil." },
+      { judul: "Logistik & Kargo", isi: "Kos penghantaran dikira berdasarkan berat kasar (termasuk bungkusan). Syarikat logistik merekod berat bersih dan tara secara berasingan." },
+      { judul: "Pertanian & Agroperniagaan", isi: "Komoditi seperti beras, kopi dan koko dijual mengikut tan bersih. Guni/peti (tara) diukur dan ditolak daripada jumlah berat (kasar) dalam urus niaga." },
+    ],
+    faktaMenarik: "💡 Fakta Menarik:",
+    faktaBody: "Di Indonesia, label \"Berat Bersih\" pada bungkusan makanan dikawal selia oleh Badan Standardisasi Nasional (BSN) dan Badan Pengawas Obat dan Makanan (BPOM). Pengeluar mesti menyatakan berat bersih dengan tepat untuk melindungi pengguna.",
+    secMultiTitle: "Simulasi: Mengira Beberapa Bungkusan Sekali Gus",
+    secContohTitle: "Contoh Berfungsi",
+    soalContoh: [
+      { level: "MUDAH", warna: "green", no: 1, judul: "Mencari Bersih",
+        soal: "Sebuah balang biskut mempunyai berat kasar 850 g. Balang kosong (tara) beratnya 120 g. Berapakah berat bersih biskut itu?",
+        langkah: [
+          { label: "Diberi", isi: "Kasar = 850 g, Tara = 120 g" },
+          { label: "Cari", isi: "Bersih = ?" },
+          { label: "Penyelesaian", rumus: String.raw`\text{Net} = \text{Gross} - \text{Tare} = 850 - 120 = 730 \text{ g}` },
+        ],
+        jawaban: "Berat bersih biskut = 730 g" },
+      { level: "MUDAH", warna: "green", no: 2, judul: "Mencari Kasar",
+        soal: "Sebuah kotak teh mempunyai berat bersih 200 g dan tara 25 g. Berapakah berat kasar kotak teh itu?",
+        langkah: [
+          { label: "Diberi", isi: "Bersih = 200 g, Tara = 25 g" },
+          { label: "Cari", isi: "Kasar = ?" },
+          { label: "Penyelesaian", rumus: String.raw`\text{Gross} = \text{Net} + \text{Tare} = 200 + 25 = 225 \text{ g}` },
+        ],
+        jawaban: "Berat kasar kotak teh = 225 g" },
+      { level: "SEDERHANA", warna: "yellow", no: 3, judul: "Tara % → Bersih",
+        soal: "Seorang peniaga membeli 1 peti mangga dengan berat kasar 30 kg. Peti itu mempunyai tara 6%. Berapa kg mangga bersih yang diperolehnya?",
+        langkah: [
+          { label: "Diberi", isi: "Kasar = 30 kg, %Tara = 6%" },
+          { label: "Cari", isi: "Tara (kg) dan Bersih = ?" },
+          { label: "Langkah 1 – Nilai tara", rumus: String.raw`\text{Tare} = 6\% \times 30 = 1.8 \text{ kg}` },
+          { label: "Langkah 2 – Bersih", rumus: String.raw`\text{Net} = 30 - 1.8 = 28.2 \text{ kg}` },
+        ],
+        jawaban: "Mangga bersih = 28.2 kg" },
+      { level: "SEDERHANA", warna: "yellow", no: 4, judul: "Mencari Tara %",
+        soal: "Sebuah dram minyak mempunyai berat kasar 55 kg. Dram kosong beratnya 5 kg. Berapakah peratusan tara?",
+        langkah: [
+          { label: "Diberi", isi: "Kasar = 55 kg, Tara = 5 kg" },
+          { label: "Cari", isi: "%Tara = ?" },
+          { label: "Penyelesaian", rumus: String.raw`\%\text{Tare} = \frac{5}{55} \times 100\% \approx 9.09\%` },
+        ],
+        jawaban: "% Tara ≈ 9.09%" },
+      { level: "SUKAR", warna: "red", no: 5, judul: "Berbilang Bungkusan + Untung/Rugi",
+        soal: "Seorang peniaga membeli 6 guni kopi, setiap satu berat kasar 20 kg dan tara 4%. Harga beli $90/kg bersih, harga jual $100/kg bersih. Berapakah jumlah untungnya?",
+        langkah: [
+          { label: "Diberi", isi: "6 guni, kasar/guni = 20 kg, tara = 4%, beli $90/kg, jual $100/kg" },
+          { label: "Langkah 1 – Tara & Bersih setiap guni", rumus: String.raw`\text{Tare} = 4\% \times 20 = 0.8 \text{ kg},\quad \text{Net} = 19.2 \text{ kg}` },
+          { label: "Langkah 2 – Jumlah Bersih", rumus: String.raw`\text{Total Net} = 6 \times 19.2 = 115.2 \text{ kg}` },
+          { label: "Langkah 3 – Untung", rumus: String.raw`\text{Profit} = 115.2 \times (100 - 90) = \$1{,}152` },
+        ],
+        jawaban: "Jumlah untung = $1,152" },
+    ],
+    pembahasan: "PENYELESAIAN:",
+    secKesalahanTitle: "Kesilapan Lazim",
+    kesalahan: [
+      { salah: "Mengira %Tara daripada Bersih dan bukannya Kasar", benar: "%Tara sentiasa dikira daripada Kasar! Bahagikan Tara dengan Kasar × 100%, bukan dengan Bersih." },
+      { salah: "Menukar ganti Kasar dan Bersih dalam rumus", benar: "Kasar > Bersih sentiasa. Rumus: Bersih = Kasar − Tara. Jangan bercampur aduk!" },
+      { salah: "Lupa menukar %Tara kepada perpuluhan sebelum mendarab", benar: "Tara = (%Tara ÷ 100) × Kasar. Jika lupa membahagi dengan 100, hasilnya 100× terlalu besar." },
+    ],
+    secKuisTitle: "Kuiz Mini — Uji Kefahaman Anda!",
+    kuisIntro: "5 soalan tentang Kasar, Bersih dan Tara. Jawab dan lihat penjelasan serta-merta!",
+    soalLabel: "Soalan",
+    quizBenar: "✓ Betul!",
+    quizSalah: "✗ Kurang tepat.",
+    sebelumnya: "← Sebelumnya",
+    lanjut: "Seterusnya →",
+    lihatHasil: "Lihat Keputusan",
+    hasilKuis: "Keputusan Kuiz",
+    benar: "Betul",
+    cobaLagi: "Cuba Lagi",
+    quizPesan: ["Anda sangat memahami Kasar, Bersih dan Tara!", "Bagus! Semak semula bahagian yang salah.", "Teruskan! Pelajari semula bahan ini."],
+    quiz: [
+      { soal: "Sebuah kotak coklat mempunyai berat kasar 500 g dan tara 50 g. Berapakah berat bersihnya?", pilihan: ["400 g","450 g","480 g","550 g"], benar: 1, penjelasan: "Bersih = Kasar − Tara = 500 − 50 = 450 g." },
+      { soal: "Berat bersih gula 2 kg, tara bungkusan 200 g. Berapakah berat kasarnya?", pilihan: ["1,800 g","2,000 g","2,100 g","2,200 g"], benar: 3, penjelasan: "Kasar = Bersih + Tara = 2,000 + 200 = 2,200 g." },
+      { soal: "Berat kasar peti epal = 25 kg, %Tara = 8%. Berapakah berat bersih epal?", pilihan: ["17 kg","22 kg","23 kg","24.5 kg"], benar: 2, penjelasan: "Tara = 8% × 25 = 2 kg. Bersih = 25 − 2 = 23 kg." },
+      { soal: "Guni beras berat kasar 50 kg, bersih 47 kg. Berapakah peratusan tara?", pilihan: ["4%","5%","6%","7%"], benar: 2, penjelasan: "Tara = 50 − 47 = 3 kg. %Tara = 3/50 × 100% = 6%." },
+      { soal: "10 kotak sabun, kasar 2 kg setiap satu, tara 5%. Jumlah berat bersih semua 10 kotak?", pilihan: ["18 kg","19 kg","19.5 kg","20 kg"], benar: 1, penjelasan: "Bersih setiap kotak = (1 − 0.05) × 2 = 1.9 kg. Jumlah = 10 × 1.9 = 19 kg." },
+    ],
+    kalkModeNetto: "Cari Bersih",
+    kalkModeTara: "Cari Tara",
+    kalkModeBruto: "Cari Kasar",
+    kalkModePersen: "Cari %Tara",
+    kalkBrutoLabel: "Kasar (kg/g)",
+    kalkNettoLabel: "Bersih (kg/g)",
+    kalkTaraLabel: "Tara (kg/g)",
+    kalkPersenTaraLabel: "%Tara",
+    kalkPH: "e.g. 50",
+    kalkPHPersen: "e.g. 5",
+    multiKemasan: "Simulasi Berbilang Bungkusan",
+    multiJumlah: "Bilangan bungkusan",
+    multiBruto: "Kasar setiap bungkusan (kg)",
+    multiTara: "Tara (%)",
+    multiHitung: "Kira",
+    multiResult: "Jumlah Bersih",
+  },
+  "zh-CN": {
+    title: "毛重、净重与皮重",
+    subtitle: "七年级 · 社会算术 · 数学",
+    back: "← 返回社会算术",
+    secIntroTitle: "毛重与净重——有什么区别？",
+    introBody: "你有没有看过食品包装上的标签？上面写着“净重：500 克”。这表示只有内容物的重量——不含包装。这个概念叫作净重。它与毛重（总重量）和皮重（包装的重量）一起，构成商业中公平的称重体系。",
+    figcaption: "图示：真实商品上的毛重（包装 + 内容物）、净重（内容物）和皮重（包装）",
+    cards: [
+      { judul: "毛重", sub: "毛重", desc: "总重量：内容物 + 包装。拆开包装前先称得的第一个重量。" },
+      { judul: "净重", sub: "净重", desc: "仅内容物的重量。也就是你真正买到的东西。包装上标注为“净重”。" },
+      { judul: "皮重", sub: "包装重量", desc: "仅包装的重量：盒子、瓶子、麻袋、罐子、塑料包装。" },
+    ],
+    secKonsepTitle: "毛重、净重、皮重的全部公式",
+    rumusDasar: "基本关系（核心公式）：",
+    rumusDasarNote: "所有派生公式都来自这一个等式。",
+    rumusList: [
+      { warna: "green", judul: "求净重", rumus: String.raw`\text{Net} = \text{Gross} - \text{Tare}`, ket: "已知毛重和皮重时使用 → 求内容物。" },
+      { warna: "blue", judul: "求皮重", rumus: String.raw`\text{Tare} = \text{Gross} - \text{Net}`, ket: "已知毛重和净重时使用 → 求包装。" },
+      { warna: "orange", judul: "求毛重", rumus: String.raw`\text{Gross} = \text{Net} + \text{Tare}`, ket: "已知净重和皮重时使用 → 求总重量。" },
+      { warna: "cyan", judul: "皮重占毛重的百分比", rumus: String.raw`\%\text{Tare} = \frac{\text{Tare}}{\text{Gross}} \times 100\%`, ket: "皮重始终按毛重计算，而不是净重！" },
+    ],
+    persenTaraTitle: "如果已知皮重百分比 → 求皮重和净重：",
+    persenTaraEx: "例：毛重 60 千克，皮重 5% → 皮重 = 3 千克 → 净重 = 57 千克",
+    secKalkulatorTitle: "毛重、净重、皮重互动计算器",
+    kalkIntro: "选择计算类型，输入数值，立即看到结果和可视化图示。",
+    secPersenTitle: "以百分比表示皮重——为什么重要？",
+    persenBody: "在批发贸易和进出口中，皮重常常表示为毛重的百分比。这样可以简化不同包装规格的计算。",
+    persenContohLabel: "皮重百分比示例：",
+    persenExamples: [
+      { konteks: "50 千克米袋，皮重 2%", tara: "1 千克", netto: "49 千克", warna: "green" },
+      { konteks: "30 千克橙子箱，皮重 8%", tara: "2.4 千克", netto: "27.6 千克", warna: "yellow" },
+      { konteks: "200 千克油桶，皮重 5%", tara: "10 千克", netto: "190 千克", warna: "orange" },
+    ],
+    persenWarning: "重要：皮重百分比始终按毛重计算，而不是净重！这是商业中的标准规则，也是学生常犯的错误。",
+    secKonteksTitle: "现实生活中的毛重、净重和皮重",
+    konteksBody: "这个概念每天都用在各个领域。我们来看几个例子！",
+    konteksCards: [
+      { judul: "超市和便利店", isi: "零食上的“净重 250 克”标签 = 净重。塑料包装的重量 = 皮重。称出的总重量 = 毛重。" },
+      { judul: "传统市场", isi: "买水果时，商贩把所有东西一起称重（毛重），再扣除塑料袋/容器的重量（皮重），让买家得到公平的价格。" },
+      { judul: "物流与货运", isi: "运费按毛重（含包装）计算。物流公司会分别记录净重和皮重。" },
+      { judul: "农业与农产品贸易", isi: "大米、咖啡、可可等商品按净吨出售。交易中会称出麻袋/箱子（皮重）的重量，并从总重量（毛重）中扣除。" },
+    ],
+    faktaMenarik: "💡 有趣的事实：",
+    faktaBody: "在印度尼西亚，食品包装上的“净重”标签由国家标准化机构（BSN）和食品药品监督管理局（BPOM）监管。生产者必须准确标明净重，以保护消费者。",
+    secMultiTitle: "模拟：一次计算多个包装",
+    secContohTitle: "例题",
+    soalContoh: [
+      { level: "简单", warna: "green", no: 1, judul: "求净重",
+        soal: "一罐饼干的毛重为 850 克。空罐（皮重）重 120 克。饼干的净重是多少？",
+        langkah: [
+          { label: "已知", isi: "毛重 = 850 克，皮重 = 120 克" },
+          { label: "求", isi: "净重 = ？" },
+          { label: "解答", rumus: String.raw`\text{Net} = \text{Gross} - \text{Tare} = 850 - 120 = 730 \text{ g}` },
+        ],
+        jawaban: "饼干的净重 = 730 克" },
+      { level: "简单", warna: "green", no: 2, judul: "求毛重",
+        soal: "一盒茶叶的净重为 200 克，皮重为 25 克。这盒茶叶的毛重是多少？",
+        langkah: [
+          { label: "已知", isi: "净重 = 200 克，皮重 = 25 克" },
+          { label: "求", isi: "毛重 = ？" },
+          { label: "解答", rumus: String.raw`\text{Gross} = \text{Net} + \text{Tare} = 200 + 25 = 225 \text{ g}` },
+        ],
+        jawaban: "茶叶盒的毛重 = 225 克" },
+      { level: "中等", warna: "yellow", no: 3, judul: "皮重百分比 → 净重",
+        soal: "一位商贩买了 1 箱芒果，毛重 30 千克。这个箱子的皮重是 6%。他得到多少千克净芒果？",
+        langkah: [
+          { label: "已知", isi: "毛重 = 30 千克，皮重% = 6%" },
+          { label: "求", isi: "皮重（千克）和净重 = ？" },
+          { label: "第 1 步 – 皮重的值", rumus: String.raw`\text{Tare} = 6\% \times 30 = 1.8 \text{ kg}` },
+          { label: "第 2 步 – 净重", rumus: String.raw`\text{Net} = 30 - 1.8 = 28.2 \text{ kg}` },
+        ],
+        jawaban: "净芒果 = 28.2 千克" },
+      { level: "中等", warna: "yellow", no: 4, judul: "求皮重百分比",
+        soal: "一个油桶的毛重为 55 千克。空桶重 5 千克。皮重百分比是多少？",
+        langkah: [
+          { label: "已知", isi: "毛重 = 55 千克，皮重 = 5 千克" },
+          { label: "求", isi: "皮重% = ？" },
+          { label: "解答", rumus: String.raw`\%\text{Tare} = \frac{5}{55} \times 100\% \approx 9.09\%` },
+        ],
+        jawaban: "皮重百分比 ≈ 9.09%" },
+      { level: "困难", warna: "red", no: 5, judul: "多个包装 + 盈亏",
+        soal: "一位商贩买了 6 袋咖啡，每袋毛重 20 千克，皮重 4%。进价每千克净重 $90，售价每千克净重 $100。总利润是多少？",
+        langkah: [
+          { label: "已知", isi: "6 袋，每袋毛重 = 20 千克，皮重 = 4%，进价 $90/千克，售价 $100/千克" },
+          { label: "第 1 步 – 每袋的皮重和净重", rumus: String.raw`\text{Tare} = 4\% \times 20 = 0.8 \text{ kg},\quad \text{Net} = 19.2 \text{ kg}` },
+          { label: "第 2 步 – 总净重", rumus: String.raw`\text{Total Net} = 6 \times 19.2 = 115.2 \text{ kg}` },
+          { label: "第 3 步 – 利润", rumus: String.raw`\text{Profit} = 115.2 \times (100 - 90) = \$1{,}152` },
+        ],
+        jawaban: "总利润 = $1,152" },
+    ],
+    pembahasan: "解答：",
+    secKesalahanTitle: "常见错误",
+    kesalahan: [
+      { salah: "按净重而不是毛重来计算皮重百分比", benar: "皮重百分比始终按毛重计算！应当用皮重除以毛重 × 100%，而不是除以净重。" },
+      { salah: "在公式中把毛重和净重弄反", benar: "毛重始终大于净重。公式：净重 = 毛重 − 皮重。不要弄混！" },
+      { salah: "相乘前忘记把皮重百分比化为小数", benar: "皮重 = (皮重% ÷ 100) × 毛重。忘记除以 100，结果就会大 100 倍。" },
+    ],
+    secKuisTitle: "迷你测验——检验你的理解！",
+    kuisIntro: "5 道关于毛重、净重和皮重的题。作答后立即查看解析！",
+    soalLabel: "题目",
+    quizBenar: "✓ 正确！",
+    quizSalah: "✗ 不太对。",
+    sebelumnya: "← 上一题",
+    lanjut: "下一题 →",
+    lihatHasil: "查看结果",
+    hasilKuis: "测验结果",
+    benar: "正确",
+    cobaLagi: "再试一次",
+    quizPesan: ["你对毛重、净重和皮重理解得很好！", "不错！复习一下做错的部分。", "继续加油！请再学一遍这部分内容。"],
+    quiz: [
+      { soal: "一盒巧克力的毛重为 500 克，皮重为 50 克。净重是多少？", pilihan: ["400 g","450 g","480 g","550 g"], benar: 1, penjelasan: "净重 = 毛重 − 皮重 = 500 − 50 = 450 克。" },
+      { soal: "糖的净重 2 千克，包装皮重 200 克。毛重是多少？", pilihan: ["1,800 g","2,000 g","2,100 g","2,200 g"], benar: 3, penjelasan: "毛重 = 净重 + 皮重 = 2,000 + 200 = 2,200 克。" },
+      { soal: "一箱苹果毛重 = 25 千克，皮重% = 8%。苹果的净重是多少？", pilihan: ["17 千克","22 千克","23 千克","24.5 千克"], benar: 2, penjelasan: "皮重 = 8% × 25 = 2 千克。净重 = 25 − 2 = 23 千克。" },
+      { soal: "一袋米毛重 50 千克，净重 47 千克。皮重百分比是多少？", pilihan: ["4%","5%","6%","7%"], benar: 2, penjelasan: "皮重 = 50 − 47 = 3 千克。皮重% = 3/50 × 100% = 6%。" },
+      { soal: "10 盒肥皂，每盒毛重 2 千克，皮重 5%。10 盒的总净重是多少？", pilihan: ["18 千克","19 千克","19.5 千克","20 千克"], benar: 1, penjelasan: "每盒净重 = (1 − 0.05) × 2 = 1.9 千克。总计 = 10 × 1.9 = 19 千克。" },
+    ],
+    kalkModeNetto: "求净重",
+    kalkModeTara: "求皮重",
+    kalkModeBruto: "求毛重",
+    kalkModePersen: "求皮重%",
+    kalkBrutoLabel: "毛重（千克/克）",
+    kalkNettoLabel: "净重（千克/克）",
+    kalkTaraLabel: "皮重（千克/克）",
+    kalkPersenTaraLabel: "皮重%",
+    kalkPH: "e.g. 50",
+    kalkPHPersen: "e.g. 5",
+    multiKemasan: "多个包装模拟",
+    multiJumlah: "包装数量",
+    multiBruto: "每个包装的毛重（千克）",
+    multiTara: "皮重（%）",
+    multiHitung: "计算",
+    multiResult: "总净重",
+  },
+  "ru": {
+    title: "БРУТТО, НЕТТО И ТАРА",
+    subtitle: "7 класс · Социальная арифметика · Математика",
+    back: "← Назад к социальной арифметике",
+    secIntroTitle: "Вес брутто и вес нетто — в чём разница?",
+    introBody: "Вы когда-нибудь смотрели на этикетку пищевой упаковки? На ней написано «Масса нетто: 500 г». Это вес только содержимого — без упаковки. Это понятие называется весом нетто. Вместе с весом брутто (общим весом) и тарой (весом упаковки) они образуют честную систему взвешивания в торговле.",
+    figcaption: "Иллюстрация: брутто (упаковка + содержимое), нетто (содержимое) и тара (упаковка) на реальном товаре",
+    cards: [
+      { judul: "БРУТТО", sub: "Вес брутто", desc: "ОБЩИЙ вес: содержимое + упаковка. Первый вес, измеряемый до снятия упаковки." },
+      { judul: "НЕТТО", sub: "Вес нетто", desc: "Вес только СОДЕРЖИМОГО. То, что вы на самом деле покупаете. На упаковке подписано «Масса нетто»." },
+      { judul: "ТАРА", sub: "Вес упаковки", desc: "Вес только УПАКОВКИ: коробка, бутылка, мешок, банка, пластиковая обёртка." },
+    ],
+    secKonsepTitle: "Все формулы брутто, нетто и тары",
+    rumusDasar: "Основное соотношение (главная формула):",
+    rumusDasarNote: "Все остальные формулы выводятся из этого одного равенства.",
+    rumusList: [
+      { warna: "green", judul: "Нахождение нетто", rumus: String.raw`\text{Net} = \text{Gross} - \text{Tare}`, ket: "Используйте, когда известны брутто и тара → находим содержимое." },
+      { warna: "blue", judul: "Нахождение тары", rumus: String.raw`\text{Tare} = \text{Gross} - \text{Net}`, ket: "Используйте, когда известны брутто и нетто → находим упаковку." },
+      { warna: "orange", judul: "Нахождение брутто", rumus: String.raw`\text{Gross} = \text{Net} + \text{Tare}`, ket: "Используйте, когда известны нетто и тара → находим общий вес." },
+      { warna: "cyan", judul: "Тара в % от брутто", rumus: String.raw`\%\text{Tare} = \frac{\text{Tare}}{\text{Gross}} \times 100\%`, ket: "Тара всегда считается от брутто, а не от нетто!" },
+    ],
+    persenTaraTitle: "Если известен % тары → находим вес тары и нетто:",
+    persenTaraEx: "Пример: брутто 60 кг, %тары 5% → тара = 3 кг → нетто = 57 кг",
+    secKalkulatorTitle: "Интерактивный калькулятор брутто, нетто и тары",
+    kalkIntro: "Выберите тип расчёта, введите значения и сразу увидите результат с визуализацией.",
+    secPersenTitle: "Тара в процентах — почему это важно?",
+    persenBody: "В оптовой торговле и импорте/экспорте тару часто выражают в процентах от веса брутто. Это упрощает расчёты для упаковок разных размеров.",
+    persenContohLabel: "ПРИМЕРЫ ПРОЦЕНТА ТАРЫ:",
+    persenExamples: [
+      { konteks: "Мешок риса 50 кг, тара 2%", tara: "1 кг", netto: "49 кг", warna: "green" },
+      { konteks: "Ящик апельсинов 30 кг, тара 8%", tara: "2,4 кг", netto: "27,6 кг", warna: "yellow" },
+      { konteks: "Бочка масла 200 кг, тара 5%", tara: "10 кг", netto: "190 кг", warna: "orange" },
+    ],
+    persenWarning: "Важно: % тары всегда считается от брутто, а не от нетто! Это стандартное правило в торговле и частая причина ошибок учеников.",
+    secKonteksTitle: "Брутто, нетто и тара в реальной жизни",
+    konteksBody: "Это понятие используется каждый день в самых разных областях. Давайте разберём несколько примеров!",
+    konteksCards: [
+      { judul: "Супермаркеты и магазины у дома", isi: "Надпись «Масса нетто 250 г» на снеке = нетто. Вес пластиковой обёртки = тара. Общий вес при взвешивании = брутто." },
+      { judul: "Традиционные рынки", isi: "При покупке фруктов продавец взвешивает всё вместе (брутто), затем вычитает вес пакета/контейнера (тара), чтобы покупатель получил честную цену." },
+      { judul: "Логистика и грузоперевозки", isi: "Стоимость доставки считается по весу брутто (вместе с упаковкой). Логистические компании записывают нетто и тару отдельно." },
+      { judul: "Сельское хозяйство и агробизнес", isi: "Такие товары, как рис, кофе и какао, продаются по тоннам нетто. Мешки/ящики (тара) взвешивают и вычитают из общего веса (брутто) при сделке." },
+    ],
+    faktaMenarik: "💡 Интересный факт:",
+    faktaBody: "В Индонезии надписи «Масса нетто» на пищевой упаковке регулируются Национальным агентством по стандартизации (BSN) и Управлением по контролю за продуктами и лекарствами (BPOM). Производители обязаны точно указывать массу нетто, чтобы защитить потребителей.",
+    secMultiTitle: "Симуляция: расчёт сразу нескольких упаковок",
+    secContohTitle: "Разобранные примеры",
+    soalContoh: [
+      { level: "ЛЕГКО", warna: "green", no: 1, judul: "Нахождение нетто",
+        soal: "Банка печенья имеет вес брутто 850 г. Пустая банка (тара) весит 120 г. Каков вес нетто печенья?",
+        langkah: [
+          { label: "Дано", isi: "Брутто = 850 г, тара = 120 г" },
+          { label: "Найдите", isi: "Нетто = ?" },
+          { label: "Решение", rumus: String.raw`\text{Net} = \text{Gross} - \text{Tare} = 850 - 120 = 730 \text{ g}` },
+        ],
+        jawaban: "Вес нетто печенья = 730 г" },
+      { level: "ЛЕГКО", warna: "green", no: 2, judul: "Нахождение брутто",
+        soal: "Коробка чая имеет вес нетто 200 г и тару 25 г. Каков вес брутто коробки чая?",
+        langkah: [
+          { label: "Дано", isi: "Нетто = 200 г, тара = 25 г" },
+          { label: "Найдите", isi: "Брутто = ?" },
+          { label: "Решение", rumus: String.raw`\text{Gross} = \text{Net} + \text{Tare} = 200 + 25 = 225 \text{ g}` },
+        ],
+        jawaban: "Вес брутто коробки чая = 225 г" },
+      { level: "СРЕДНЕ", warna: "yellow", no: 3, judul: "Тара % → нетто",
+        soal: "Торговец купил 1 ящик манго с весом брутто 30 кг. Тара ящика составляет 6%. Сколько кг манго нетто он получит?",
+        langkah: [
+          { label: "Дано", isi: "Брутто = 30 кг, %тары = 6%" },
+          { label: "Найдите", isi: "Тара (кг) и нетто = ?" },
+          { label: "Шаг 1 – значение тары", rumus: String.raw`\text{Tare} = 6\% \times 30 = 1.8 \text{ kg}` },
+          { label: "Шаг 2 – нетто", rumus: String.raw`\text{Net} = 30 - 1.8 = 28.2 \text{ kg}` },
+        ],
+        jawaban: "Манго нетто = 28,2 кг" },
+      { level: "СРЕДНЕ", warna: "yellow", no: 4, judul: "Нахождение % тары",
+        soal: "Бочка масла имеет вес брутто 55 кг. Пустая бочка весит 5 кг. Каков процент тары?",
+        langkah: [
+          { label: "Дано", isi: "Брутто = 55 кг, тара = 5 кг" },
+          { label: "Найдите", isi: "%тары = ?" },
+          { label: "Решение", rumus: String.raw`\%\text{Tare} = \frac{5}{55} \times 100\% \approx 9.09\%` },
+        ],
+        jawaban: "% тары ≈ 9,09%" },
+      { level: "СЛОЖНО", warna: "red", no: 5, judul: "Несколько упаковок + прибыль/убыток",
+        soal: "Торговец купил 6 мешков кофе, у каждого брутто 20 кг и тара 4%. Закупочная цена $90/кг нетто, продажная цена $100/кг нетто. Какова общая прибыль?",
+        langkah: [
+          { label: "Дано", isi: "6 мешков, брутто/мешок = 20 кг, тара = 4%, покупка $90/кг, продажа $100/кг" },
+          { label: "Шаг 1 – тара и нетто на один мешок", rumus: String.raw`\text{Tare} = 4\% \times 20 = 0.8 \text{ kg},\quad \text{Net} = 19.2 \text{ kg}` },
+          { label: "Шаг 2 – общее нетто", rumus: String.raw`\text{Total Net} = 6 \times 19.2 = 115.2 \text{ kg}` },
+          { label: "Шаг 3 – прибыль", rumus: String.raw`\text{Profit} = 115.2 \times (100 - 90) = \$1{,}152` },
+        ],
+        jawaban: "Общая прибыль = $1 152" },
+    ],
+    pembahasan: "РЕШЕНИЕ:",
+    secKesalahanTitle: "Частые ошибки",
+    kesalahan: [
+      { salah: "Считать %тары от нетто, а не от брутто", benar: "%тары всегда считается от брутто! Делите тару на брутто × 100%, а не на нетто." },
+      { salah: "Путать брутто и нетто в формуле", benar: "Брутто всегда больше нетто. Формула: нетто = брутто − тара. Не путайте!" },
+      { salah: "Забывать перевести %тары в десятичную дробь перед умножением", benar: "Тара = (%тары ÷ 100) × брутто. Если забыть разделить на 100, результат окажется в 100 раз больше." },
+    ],
+    secKuisTitle: "Мини-тест — проверьте себя!",
+    kuisIntro: "5 вопросов о брутто, нетто и таре. Отвечайте и сразу смотрите пояснения!",
+    soalLabel: "Вопрос",
+    quizBenar: "✓ Верно!",
+    quizSalah: "✗ Не совсем.",
+    sebelumnya: "← Назад",
+    lanjut: "Далее →",
+    lihatHasil: "Смотреть результат",
+    hasilKuis: "Результаты теста",
+    benar: "Верно",
+    cobaLagi: "Попробовать снова",
+    quizPesan: ["Вы очень хорошо понимаете брутто, нетто и тару!", "Хорошо! Повторите то, где ошиблись.", "Продолжайте! Изучите материал ещё раз."],
+    quiz: [
+      { soal: "Коробка конфет имеет брутто 500 г и тару 50 г. Каков вес нетто?", pilihan: ["400 g","450 g","480 g","550 g"], benar: 1, penjelasan: "Нетто = брутто − тара = 500 − 50 = 450 г." },
+      { soal: "Нетто сахара 2 кг, тара упаковки 200 г. Каков вес брутто?", pilihan: ["1,800 g","2,000 g","2,100 g","2,200 g"], benar: 3, penjelasan: "Брутто = нетто + тара = 2 000 + 200 = 2 200 г." },
+      { soal: "Брутто ящика яблок = 25 кг, %тары = 8%. Каков вес нетто яблок?", pilihan: ["17 кг","22 кг","23 кг","24,5 кг"], benar: 2, penjelasan: "Тара = 8% × 25 = 2 кг. Нетто = 25 − 2 = 23 кг." },
+      { soal: "Брутто мешка риса 50 кг, нетто 47 кг. Каков процент тары?", pilihan: ["4%","5%","6%","7%"], benar: 2, penjelasan: "Тара = 50 − 47 = 3 кг. %тары = 3/50 × 100% = 6%." },
+      { soal: "10 коробок мыла, брутто по 2 кг, тара 5%. Каков общий вес нетто всех 10 коробок?", pilihan: ["18 кг","19 кг","19,5 кг","20 кг"], benar: 1, penjelasan: "Нетто одной коробки = (1 − 0,05) × 2 = 1,9 кг. Итого = 10 × 1,9 = 19 кг." },
+    ],
+    kalkModeNetto: "Найти нетто",
+    kalkModeTara: "Найти тару",
+    kalkModeBruto: "Найти брутто",
+    kalkModePersen: "Найти %тары",
+    kalkBrutoLabel: "Брутто (кг/г)",
+    kalkNettoLabel: "Нетто (кг/г)",
+    kalkTaraLabel: "Тара (кг/г)",
+    kalkPersenTaraLabel: "%тары",
+    kalkPH: "e.g. 50",
+    kalkPHPersen: "e.g. 5",
+    multiKemasan: "Симуляция нескольких упаковок",
+    multiJumlah: "Количество упаковок",
+    multiBruto: "Брутто на упаковку (кг)",
+    multiTara: "Тара (%)",
+    multiHitung: "Вычислите",
+    multiResult: "Общее нетто",
+  },
 };
 
 const parseW = (s: string) => parseFloat(s.replace(/[^0-9.]/g, "")) || 0;
@@ -576,9 +976,9 @@ const BrutoNettoTaraPage = () => {
   const [expandedSections, setExpandedSections] = useState<string[]>(["intro","konsep","kalkulator","persen","konteks","multikemasan","contoh","kesalahan","kuis","rangkuman"]);
   const toggleSection = (s: string) => { playPopSound(); setExpandedSections(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]); };
 
-  const brutoLabel = lang === "id" ? "Bruto" : lang === "ja" ? "総量" : "Gross";
-  const nettoLabel = lang === "id" ? "Netto" : lang === "ja" ? "純量" : "Net";
-  const taraLabel = lang === "id" ? "Tara" : lang === "ja" ? "風袋" : "Tare";
+  const brutoLabel = pickLang({ id: "Bruto", en: "Gross", ja: "総量", "ms-MY": "Kasar", "zh-CN": "毛重", ru: "Брутто" }, lang);
+  const nettoLabel = pickLang({ id: "Netto", en: "Net", ja: "純量", "ms-MY": "Bersih", "zh-CN": "净重", ru: "Нетто" }, lang);
+  const taraLabel = pickLang({ id: "Tara", en: "Tare", ja: "風袋", "ms-MY": "Tara", "zh-CN": "皮重", ru: "Тара" }, lang);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">
@@ -625,7 +1025,7 @@ const BrutoNettoTaraPage = () => {
               <div className="bg-purple-500/10 border border-purple-500/30 rounded-xl p-4">
                 <p className="font-body text-sm font-semibold text-purple-300 mb-3">{t.rumusDasar}</p>
                 <div className="bg-slate-900/60 rounded-lg p-3 text-center">
-                  <BlockMath math={lang === "id" ? "\\boxed{\\text{Bruto} = \\text{Netto} + \\text{Tara}}" : lang === "ja" ? "\\boxed{\\text{総量} = \\text{純量} + \\text{風袋}}" : "\\boxed{\\text{Gross} = \\text{Net} + \\text{Tare}}"} />
+                  <BlockMath math={pickLang({ id: "\\boxed{\\text{Bruto} = \\text{Netto} + \\text{Tara}}", en: "\\boxed{\\text{Gross} = \\text{Net} + \\text{Tare}}", ja: "\\boxed{\\text{総量} = \\text{純量} + \\text{風袋}}", "ms-MY": "\\boxed{\\text{Kasar} = \\text{Bersih} + \\text{Tara}}", "zh-CN": "\\boxed{\\text{毛重} = \\text{净重} + \\text{皮重}}", ru: "\\boxed{\\text{Брутто} = \\text{Нетто} + \\text{Тара}}" }, lang)} />
                 </div>
                 <p className="font-body text-xs text-white/50 mt-2 text-center">{t.rumusDasarNote}</p>
               </div>
@@ -641,10 +1041,10 @@ const BrutoNettoTaraPage = () => {
               <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-xl p-4 space-y-2">
                 <p className="font-body text-xs font-semibold text-cyan-300">{t.persenTaraTitle}</p>
                 <div className="bg-slate-900/50 rounded-lg p-2">
-                  <BlockMath math={lang === "id" ? String.raw`\text{Tara} = \%\text{Tara} \times \text{Bruto}` : lang === "ja" ? String.raw`\text{風袋} = \%\text{風袋} \times \text{総量}` : String.raw`\text{Tare} = \%\text{Tare} \times \text{Gross}`} />
+                  <BlockMath math={pickLang({ id: String.raw`\text{Tara} = \%\text{Tara} \times \text{Bruto}`, en: String.raw`\text{Tare} = \%\text{Tare} \times \text{Gross}`, ja: String.raw`\text{風袋} = \%\text{風袋} \times \text{総量}`, "ms-MY": String.raw`\text{Tara} = \%\text{Tara} \times \text{Kasar}`, "zh-CN": String.raw`\text{皮重} = \%\text{皮重} \times \text{毛重}`, ru: String.raw`\text{Тара} = \%\text{Тара} \times \text{Брутто}` }, lang)} />
                 </div>
                 <div className="bg-slate-900/50 rounded-lg p-2">
-                  <BlockMath math={lang === "id" ? String.raw`\text{Netto} = \text{Bruto} \times \left(1 - \frac{\%\text{Tara}}{100}\right)` : lang === "ja" ? String.raw`\text{純量} = \text{総量} \times \left(1 - \frac{\%\text{風袋}}{100}\right)` : String.raw`\text{Net} = \text{Gross} \times \left(1 - \frac{\%\text{Tare}}{100}\right)`} />
+                  <BlockMath math={pickLang({ id: String.raw`\text{Netto} = \text{Bruto} \times \left(1 - \frac{\%\text{Tara}}{100}\right)`, en: String.raw`\text{Net} = \text{Gross} \times \left(1 - \frac{\%\text{Tare}}{100}\right)`, ja: String.raw`\text{純量} = \text{総量} \times \left(1 - \frac{\%\text{風袋}}{100}\right)`, "ms-MY": String.raw`\text{Bersih} = \text{Kasar} \times \left(1 - \frac{\%\text{Tara}}{100}\right)`, "zh-CN": String.raw`\text{净重} = \text{毛重} \times \left(1 - \frac{\%\text{皮重}}{100}\right)`, ru: String.raw`\text{Нетто} = \text{Брутто} \times \left(1 - \frac{\%\text{Тара}}{100}\right)` }, lang)} />
                 </div>
                 <p className="font-body text-xs text-white/50">{t.persenTaraEx}</p>
               </div>
@@ -718,7 +1118,7 @@ const BrutoNettoTaraPage = () => {
                 <div key={c.no} className={`border-l-4 border-${c.warna}-500 pl-4 space-y-3`}>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className={`bg-${c.warna}-500/20 text-${c.warna}-400 text-xs font-bold px-2 py-1 rounded`}>{c.level}</span>
-                    <span className="font-body font-semibold text-white text-sm">{lang === "id" ? `Contoh ${c.no}` : lang === "ja" ? `例題${c.no}` : `Example ${c.no}`} – {c.judul}</span>
+                    <span className="font-body font-semibold text-white text-sm">{pickLang({ id: `Contoh ${c.no}`, en: `Example ${c.no}`, ja: `例題${c.no}`, "ms-MY": `Contoh ${c.no}`, "zh-CN": `例题 ${c.no}`, ru: `Пример ${c.no}` }, lang)} – {c.judul}</span>
                   </div>
                   <div className="bg-slate-800/50 rounded-lg p-4"><p className="font-body text-sm text-white">{c.soal}</p></div>
                   <div className={`bg-${c.warna}-500/5 border border-${c.warna}-500/20 rounded-xl p-4 space-y-3`}>
