@@ -19,9 +19,14 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { t } = useTranslation();
+  const isAnimatedBookSubtopic =
+    /^\/buku-animasi-matematika\/[^/]+\/[^/]+/.test(pathname);
   const resolvedPrevPath = pathname.startsWith("/tka/modul-pemantapan/")
     ? "/tka/modul-pemantapan"
-    : prevPath;
+    : isAnimatedBookSubtopic
+      ? "/buku-animasi-matematika"
+      : prevPath;
+  const resolvedNextPath = isAnimatedBookSubtopic ? undefined : nextPath;
 
   const deepGameRoute = (
     !pathname.includes("/numatik-gamez/pilih/")
@@ -53,9 +58,9 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        {nextPath && (
+        {resolvedNextPath && (
           <button
-            onClick={() => { playPopSound(); navigate(nextPath); }}
+            onClick={() => { playPopSound(); navigate(resolvedNextPath); }}
             aria-label={t("nav.next")}
             className="w-11 h-11 rounded-full bg-card/80 backdrop-blur border border-border 
               flex items-center justify-center text-primary hover:border-primary/60 

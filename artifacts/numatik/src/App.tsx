@@ -26,6 +26,9 @@ import PageLoader from "@/components/PageLoader";
 import MenuSidebar from "@/components/MenuSidebar";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
 import { GRADE_3_LESSON_ID_GROUPS } from "@/data/sdKelas3Shared";
+import { GRADE_4_LESSON_ID_GROUPS } from "@/data/sdKelas4";
+import { GRADE_5_LESSON_ID_GROUPS } from "@/data/sdKelas5";
+import { GRADE_6_LESSON_ID_GROUPS } from "@/data/sdKelas6";
 import { getSmaTopicsForMode } from "@/data/smaTopics";
 import { useSound } from "@/contexts/SoundContext";
 import { recordRecentMenuPath } from "@/lib/menuRecent";
@@ -165,6 +168,7 @@ const WelcomePage = lazy(() => import("./pages/WelcomePage"));
 const ExamBrowserPage = lazy(() => import("./pages/ExamBrowserPage"));
 
 const LKPDPage = lazy(() => import("./pages/LKPDPage"));
+const SDWorksheetPage = lazy(() => import("./pages/lkpd/sd/SDWorksheetPage"));
 const LKPDPerbandinganPage = lazy(() => import("./pages/LKPDPerbandinganPage"));
 const BertingkatLKPDPage = lazy(() => import("./pages/lkpd/perbandingan/BertingkatLKPDPage"));
 const SenilaiLKPDPage = lazy(() => import("./pages/lkpd/perbandingan/SenilaiLKPDPage"));
@@ -596,6 +600,7 @@ const GameLatihanHitungCepatPage = lazy(() => import("./pages/menghitung-cepat/G
 const TugasLatihanMandiriKelas7Page = lazy(() => import("./pages/TugasLatihanMandiriKelas7Page"));
 const TugasLatihanMandiriKelas8Page = lazy(() => import("./pages/TugasLatihanMandiriKelas8Page"));
 const TugasLatihanMandiriKelas9Page = lazy(() => import("./pages/TugasLatihanMandiriKelas9Page"));
+const SDPracticePage = lazy(() => import("./pages/tugas-latihan-mandiri/sd/SDPracticePage"));
 
 // Kelas 7 Topic Pages
 const BilanganBulatK7Page = lazy(() => import("./pages/tugas-latihan-mandiri/BilanganBulatPage"));
@@ -780,6 +785,7 @@ const PKPenerapanKontekstualPage = lazy(() => import("./pages/tugas-latihan-mand
 // Numatik Gamez Pages
 const NumatikGamezPage = lazy(() => import("./pages/NumatikGamezPage"));
 const SmaNumatikGamezPage = lazy(() => import("./pages/numatik-gamez/SmaNumatikGamezPage"));
+const SDGameTopicPage = lazy(() => import("./pages/numatik-gamez/SDGameTopicPage"));
 const NumatikGamezUmumPage = lazy(() => import("./pages/NumatikGamezUmumPage"));
 const TetrisGamePage = lazy(() => import("./pages/numatik-gamez/umum/TetrisGamePage"));
 const DinoRunGamePage = lazy(() => import("./pages/numatik-gamez/umum/DinoRunGamePage"));
@@ -1004,6 +1010,9 @@ const PengukuranPanjangBeratKelas2Page = lazy(() => import("./pages/buku-animasi
 const WaktuKelas2Page = lazy(() => import("./pages/buku-animasi-matematika/sd/WaktuKelas2Page"));
 const BangunRuangDataKelas2Page = lazy(() => import("./pages/buku-animasi-matematika/sd/BangunRuangDataKelas2Page"));
 const Kelas3Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Kelas3Page"));
+const Kelas4Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Kelas4Page"));
+const Kelas5Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Kelas5Page"));
+const Kelas6Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Kelas6Page"));
 const BilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/BilanganBulatPage"));
 const PenjumlahanBilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/PenjumlahanPage"));
 const BukuAnimasiPenjumlahanBilanganBulatPage = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/BukuAnimasiPenjumlahanPage"));
@@ -1601,6 +1610,8 @@ const AppInner = () => {
           <Route path="/exam-browser/try-out-1" element={<ExamBrowserTryOut1Page />} />
           <Route path="/exam-browser/try-out-2" element={<ExamBrowserTryOut2Page />} />
   <Route path="/uji-mandiri" element={<UjiMandiriPage />} />
+  <Route path="/lkpd/sd/:grade/:chapterIndex/:topicIndex" element={<SDWorksheetPage />} />
+  <Route path="/lkpd/sd" element={<LKPDMenuPage jenjangOverride="sd" />} />
           <Route path="/lkpd" element={<LKPDMenuPage />} />
           <Route path="/lkpd/kelas-7" element={<LegacyLKPDRedirect />} />
           <Route path="/lkpd/kelas-7/*" element={<LegacyLKPDRedirect />} />
@@ -2472,6 +2483,8 @@ const AppInner = () => {
 
           {/* Latihan Mandiri Routes */}
           <Route path="/latihan-mandiri" element={<Navigate to="/tugas-latihan-mandiri" replace />} />
+          <Route path="/tugas-latihan-mandiri/sd/:grade/:chapterIndex/:topicIndex" element={<SDPracticePage />} />
+          <Route path="/tugas-latihan-mandiri/sd" element={<TugasLatihanMandiriPage jenjangOverride="sd" />} />
           <Route path="/tugas-latihan-mandiri" element={<TugasLatihanMandiriPage />} />
           <Route path="/latihan-mandiri/kelas-7" element={<Navigate to="/tugas-latihan-mandiri" replace />} />
           <Route path="/latihan-mandiri/kelas-8" element={<Navigate to="/tugas-latihan-mandiri" replace />} />
@@ -2674,6 +2687,8 @@ const AppInner = () => {
           <Route path="/numatik-gamez/kelas-9" element={<LegacyNumatikGamezRedirect />} />
           <Route path="/numatik-gamez/kelas-9/*" element={<LegacyNumatikGamezRedirect />} />
           <Route path="/numatik-gamez" element={<NumatikGamezPage />} />
+          <Route path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex" element={<SDGameTopicPage />} />
+          <Route path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex/:variant" element={<SDGameTopicPage />} />
           <Route path="/numatik-gamez/sma" element={<SmaNumatikGamezPage />} />
           <Route path="/numatik-gamez/sma/:topicSlug" element={<SmaNumatikGamezPage />} />
           <Route path="/numatik-gamez/sma/:topicSlug/:subtopicSlug" element={<SmaNumatikGamezPage />} />
@@ -2865,6 +2880,27 @@ const AppInner = () => {
               key={lessonId}
               path={`/buku-animasi-matematika/sd/kelas-3/${lessonId}`}
               element={<Kelas3Page key={lessonId} lessonId={lessonId} />}
+            />
+          ))}
+          {GRADE_4_LESSON_ID_GROUPS.flat().map((lessonId) => (
+            <Route
+              key={lessonId}
+              path={`/buku-animasi-matematika/sd/kelas-4/${lessonId}`}
+              element={<Kelas4Page key={lessonId} lessonId={lessonId} />}
+            />
+          ))}
+          {GRADE_5_LESSON_ID_GROUPS.flat().map((lessonId) => (
+            <Route
+              key={lessonId}
+              path={`/buku-animasi-matematika/sd/kelas-5/${lessonId}`}
+              element={<Kelas5Page key={lessonId} lessonId={lessonId} />}
+            />
+          ))}
+          {GRADE_6_LESSON_ID_GROUPS.flat().map((lessonId) => (
+            <Route
+              key={lessonId}
+              path={`/buku-animasi-matematika/sd/kelas-6/${lessonId}`}
+              element={<Kelas6Page key={lessonId} lessonId={lessonId} />}
             />
           ))}
           <Route path="/buku-animasi-matematika/sd/mengenal-bangun-ruang" element={<MengenalBentukPage key="solid-shapes" lessonId="solid-shapes" />} />

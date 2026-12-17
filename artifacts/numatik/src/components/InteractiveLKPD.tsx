@@ -5,6 +5,8 @@ import PageNavigation from "@/components/PageNavigation";
 import LKPDGameZone, { LKPDGame } from "@/components/LKPDGameZone";
 import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { InlineMath } from "react-katex";
+import "katex/dist/katex.min.css";
 import {
   ArrowDown,
   ArrowLeft,
@@ -22,7 +24,18 @@ import {
 } from "lucide-react";
 
 const normalize = (value: string) =>
-  value.toLowerCase().replace(/\s+/g, "").replace(/,/g, ".").replace(/\./g, "");
+  value
+    .toLowerCase()
+    .replace(/\$+/g, "")
+    .replace(/\\(?:d)?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2")
+    .replace(/\\text\{([^{}]*)\}/g, "$1")
+    .replace(/\\times|\\cdot/g, "x")
+    .replace(/\\div/g, "/")
+    .replace(/\\,/g, "")
+    .replace(/[−–]/g, "-")
+    .replace(/\s+/g, "")
+    .replace(/,/g, ".")
+    .replace(/\./g, "");
 
 const answerMatches = (value: string, accepted: string[]) => {
   const cleanValue = normalize(value);
@@ -43,13 +56,14 @@ type BaseExpGuided = CommonGuided & { kind: "base-exp"; base: string; exp: strin
 
 type FillPractice = CommonPractice & { kind?: "fill"; answers: string[] };
 type ChoicePractice = CommonPractice & { kind: "choice"; options: string[]; correctIndex: number };
+type MultiChoicePractice = CommonPractice & { kind: "multi-choice"; options: string[]; correctIndices: number[] };
 type TFPractice = CommonPractice & { kind: "truefalse"; correct: boolean };
-type MatchPractice = CommonPractice & { kind: "match"; pairs: { left: string; right: string }[] };
+type MatchPractice = CommonPractice & { kind: "match"; pairs: { left: string; right: string }[]; shuffleOptions?: boolean };
 type SortPractice = CommonPractice & { kind: "sort"; items: string[]; correctOrder: string[] };
 type BaseExpPractice = CommonPractice & { kind: "base-exp"; base: string; exp: string };
 
 export type GuidedItem = FillGuided | ChoiceGuided | TFGuided | MatchGuided | SortGuided | BaseExpGuided;
-export type PracticeItem = FillPractice | ChoicePractice | TFPractice | MatchPractice | SortPractice | BaseExpPractice;
+export type PracticeItem = FillPractice | ChoicePractice | MultiChoicePractice | TFPractice | MatchPractice | SortPractice | BaseExpPractice;
 
 export type SummaryCard = { title: string; text: string; tone?: "cyan" | "yellow" | "emerald" | "violet" | "rose" };
 export type SituationCard = { title: string; visual: ReactNode; text: string };
@@ -71,6 +85,8 @@ type Props = {
   prevPath: string;
   backLabel: string;
   scoreMessages?: { perfect: string; high: string; medium: string; low: string };
+  summaryFirst?: boolean;
+  requireAllAnswered?: boolean;
 };
 
 const toneClass: Record<NonNullable<SummaryCard["tone"]>, string> = {
@@ -83,6 +99,28 @@ const toneClass: Record<NonNullable<SummaryCard["tone"]>, string> = {
 
 const stepIcons = { Compass, Lightbulb, Target };
 
+export const MathText = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(\$[^$]+\$)/g).map((part, index) =>
+      part.startsWith("$") && part.endsWith("$") ? (
+        <InlineMath key={index} math={part.slice(1, -1)} throwOnError={false} />
+      ) : (
+        part
+      ),
+    )}
+  </>
+);
+
+const plainMath = (text: string) =>
+  text
+    .replace(/\$([^$]+)\$/g, "$1")
+    .replace(/\\(?:d)?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2")
+    .replace(/\\times|\\cdot/g, "×")
+    .replace(/\\div/g, "÷")
+    .replace(/\\text\{([^{}]*)\}/g, "$1")
+    .replace(/\\,/g, "")
+    .replace(/\\/g, "");
+
 const DiscussionBox = ({ steps }: { steps: string[] }) => {
   const { language } = useLanguage();
   const label = language === "en" ? "See Discussion" : language === "ja" ? "解説を見る" : "Lihat Pembahasan";
@@ -93,7 +131,7 @@ const DiscussionBox = ({ steps }: { steps: string[] }) => {
       </summary>
       <ol className="mt-3 space-y-2 list-decimal pl-5 font-body">
         {steps.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}><MathText text={step} /></li>
         ))}
       </ol>
     </details>
@@ -106,8 +144,16 @@ const isAnswered = (item: ItemWithKind, value: unknown): boolean => {
   const kind = item.kind ?? "fill";
   if (kind === "fill") return hasText(value as string);
   if (kind === "choice") return typeof value === "number";
+  if (kind === "multi-choice") {
+    return Array.isArray(value)
+      && value.length >= (item as MultiChoicePractice).correctIndices.length;
+  }
   if (kind === "truefalse") return value === true || value === false;
-  if (kind === "match") return value !== undefined && Object.values(value as Record<string, string>).some((v) => Boolean(v));
+  if (kind === "match") {
+    const pairs = (item as MatchGuided | MatchPractice).pairs;
+    const map = (value as Record<string, string>) || {};
+    return pairs.every((pair) => hasText(map[pair.left]));
+  }
   if (kind === "sort") return Array.isArray(value);
   if (kind === "base-exp") {
     const v = value as { base?: string; exp?: string } | undefined;
@@ -123,6 +169,12 @@ const isCorrect = (item: ItemWithKind, value: unknown): boolean => {
   }
   if (kind === "choice") {
     return value === (item as ChoiceGuided | ChoicePractice).correctIndex;
+  }
+  if (kind === "multi-choice") {
+    const correctIndices = (item as MultiChoicePractice).correctIndices;
+    const selected = Array.isArray(value) ? value as number[] : [];
+    return selected.length === correctIndices.length
+      && correctIndices.every((index) => selected.includes(index));
   }
   if (kind === "truefalse") {
     return value === (item as TFGuided | TFPractice).correct;
@@ -196,7 +248,48 @@ const ChoiceInput = ({
             className={`text-left rounded-xl border px-4 py-2 text-sm text-white transition-colors outline-none focus:ring-2 ${ring} ${cls}`}
           >
             <span className="font-semibold text-white/60 mr-2">{String.fromCharCode(65 + i)}.</span>
-            {opt}
+            <MathText text={opt} />
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+const MultiChoiceInput = ({
+  options,
+  value,
+  onChange,
+  correctIndices,
+}: {
+  options: string[];
+  value: number[] | undefined;
+  onChange: (v: number[]) => void;
+  correctIndices: number[];
+}) => {
+  const selected = value ?? [];
+  return (
+    <div className="grid sm:grid-cols-2 gap-2 mt-2">
+      {options.map((option, index) => {
+        const isSelected = selected.includes(index);
+        const isCorrect = correctIndices.includes(index);
+        const style = isSelected
+          ? isCorrect
+            ? "border-emerald-300 bg-emerald-500/20"
+            : "border-rose-300 bg-rose-500/20"
+          : "border-white/15 bg-black/30 hover:bg-white/10";
+        return (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={isSelected}
+            onClick={() => onChange(
+              isSelected ? selected.filter((item) => item !== index) : [...selected, index],
+            )}
+            className={`text-left rounded-xl border px-4 py-2 text-sm text-white transition-colors ${style}`}
+          >
+            <span className="font-semibold text-white/60 mr-2">{String.fromCharCode(65 + index)}.</span>
+            <MathText text={option} />
           </button>
         );
       })}
@@ -242,14 +335,19 @@ const MatchInput = ({
   pairs,
   value,
   onChange,
+  shuffleOptions = false,
 }: {
   pairs: { left: string; right: string }[];
   value: Record<string, string> | undefined;
   onChange: (v: Record<string, string>) => void;
+  shuffleOptions?: boolean;
 }) => {
   const { language } = useLanguage();
   const placeholder = language === "en" ? "— select match —" : language === "ja" ? "— 選択 —" : "— pilih pasangan —";
-  const rights = useMemo(() => Array.from(new Set(pairs.map((p) => p.right))), [pairs]);
+  const rights = useMemo(() => {
+    const options = Array.from(new Set(pairs.map((p) => p.right)));
+    return shuffleOptions ? options.reverse() : options;
+  }, [pairs, shuffleOptions]);
   const map = value || {};
   return (
     <div className="space-y-2 mt-2">
@@ -258,7 +356,7 @@ const MatchInput = ({
         return (
           <div key={p.left} className="flex flex-col sm:flex-row sm:items-center gap-2">
             <div className="flex-1 rounded-xl border border-white/15 bg-black/20 px-4 py-2 text-sm text-white/85">
-              {p.left}
+              <MathText text={p.left} />
             </div>
             <span className="text-white/40 text-center">↔</span>
             <select
@@ -269,7 +367,7 @@ const MatchInput = ({
               <option value="">{placeholder}</option>
               {rights.map((r) => (
                 <option key={r} value={r}>
-                  {r}
+                  {plainMath(r)}
                 </option>
               ))}
             </select>
@@ -383,9 +481,9 @@ const BaseExpInput = ({
 const KindLabel = ({ kind }: { kind: NonNullable<ItemWithKind["kind"]> | "fill" }) => {
   const { language } = useLanguage();
   const maps: Record<string, Record<string, string>> = {
-    id: { fill: "Isian", choice: "Pilihan Ganda", truefalse: "Benar / Salah", match: "Menjodohkan", sort: "Mengurutkan", "base-exp": "Bentuk Pangkat" },
-    en: { fill: "Fill-in", choice: "Multiple Choice", truefalse: "True / False", match: "Matching", sort: "Ordering", "base-exp": "Exponent Form" },
-    ja: { fill: "穴埋め", choice: "選択問題", truefalse: "正誤問題", match: "組み合わせ", sort: "並べ替え", "base-exp": "累乗の形" },
+    id: { fill: "Isian", choice: "Pilihan Ganda", "multi-choice": "Pilihan Ganda Kompleks", truefalse: "Benar / Salah", match: "Menjodohkan", sort: "Mengurutkan", "base-exp": "Bentuk Pangkat" },
+    en: { fill: "Fill-in", choice: "Multiple Choice", "multi-choice": "Multiple Response", truefalse: "True / False", match: "Matching", sort: "Ordering", "base-exp": "Exponent Form" },
+    ja: { fill: "穴埋め", choice: "選択問題", "multi-choice": "複数選択", truefalse: "正誤問題", match: "組み合わせ", sort: "並べ替え", "base-exp": "累乗の形" },
   };
   const map = maps[language] ?? maps.id;
   return <span className="text-[10px] uppercase tracking-wider text-cyan-300/80 font-bold">{map[kind]}</span>;
@@ -408,6 +506,8 @@ const InteractiveLKPD = ({
   prevPath,
   backLabel,
   scoreMessages,
+  summaryFirst = false,
+  requireAllAnswered = false,
 }: Props) => {
   const navigate = useNavigate();
   const { language } = useLanguage();
@@ -446,6 +546,8 @@ const InteractiveLKPD = ({
 
   const score = useMemo(() => Object.values(results).filter(Boolean).length, [results]);
   const total = allItems.length;
+  const answeredCount = allItems.filter((item) => isAnswered(item, answers[item.id])).length;
+  const canCheckAnswers = !requireAllAnswered || answeredCount === total;
   const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
 
   const update = (id: string, value: unknown) => setAnswers((cur) => ({ ...cur, [id]: value }));
@@ -503,7 +605,17 @@ const InteractiveLKPD = ({
     checkOrder: language === "en" ? "check my order" : language === "ja" ? "順序を確認" : "periksa urutanku",
     guidedSection: language === "en" ? "A. Guided Discovery" : language === "ja" ? "A. 発見的学習" : "A. Penemuan Terbimbing",
     summaryTitle: language === "en" ? "Conclusions and Key Formulas" : language === "ja" ? "まとめと重要な公式" : "Kesimpulan dan Rumus Baku",
-    summaryDesc: language === "en" ? "Use the results above as a summary before solving problems." : language === "ja" ? "上記の結果を問題を解く前のまとめとして使いましょう。" : "Gunakan hasil isian di atas sebagai ringkasan sebelum mengerjakan soal.",
+    summaryDesc: summaryFirst
+      ? language === "en"
+        ? "Read these key ideas first, then explore the activity and solve the questions."
+        : language === "ja"
+          ? "まず要点を読み、その後に活動と問題に取り組みましょう。"
+          : "Baca inti materi berikut terlebih dahulu sebelum mencoba aktivitas dan menjawab soal."
+      : language === "en"
+        ? "Use the results above as a summary before solving problems."
+        : language === "ja"
+          ? "上記の結果を問題を解く前のまとめとして使いましょう。"
+          : "Gunakan hasil isian di atas sebagai ringkasan sebelum mengerjakan soal.",
     practiceSection: language === "en" ? "Practice Problems" : language === "ja" ? "練習問題" : "Soal Latihan",
     hint: language === "en" ? "Hint" : language === "ja" ? "ヒント" : "Petunjuk",
     finalScore: language === "en" ? "Final Score" : language === "ja" ? "最終スコア" : "Skor Akhir",
@@ -511,7 +623,32 @@ const InteractiveLKPD = ({
     grade: language === "en" ? "Grade" : language === "ja" ? "点数" : "Nilai",
     viewScore: language === "en" ? "View Final Score" : language === "ja" ? "最終スコアを見る" : "Lihat Skor Akhir",
     retry: language === "en" ? "Retry Worksheet" : language === "ja" ? "やり直す" : "Ulangi LKPD",
+    answeredProgress: language === "en"
+      ? `${answeredCount} of ${total} questions answered. Complete all questions to see your score.`
+      : language === "ja"
+        ? `${total}問中${answeredCount}問に回答しました。すべて回答するとスコアを確認できます。`
+        : `${answeredCount} dari ${total} soal terjawab. Lengkapi semua soal untuk melihat skor.`,
   };
+
+  const summarySection = (
+    <div className={`rounded-3xl border border-fuchsia-200/25 bg-fuchsia-500/10 p-5 ${summaryFirst ? "mb-6" : ""}`}>
+      <div className="flex items-start gap-3 mb-4">
+        <Sparkles className="w-7 h-7 text-fuchsia-200 shrink-0" />
+        <div>
+          <h3 className="font-display text-xl font-bold text-fuchsia-100">{t.summaryTitle}</h3>
+          <p className="text-sm text-white/70 font-body">{t.summaryDesc}</p>
+        </div>
+      </div>
+      <div className="grid desktop:grid-cols-3 phone-land:grid-cols-2 gap-4">
+        {summaryCards.map((card) => (
+          <div key={card.title} className={`rounded-2xl border p-4 text-white ${toneClass[card.tone ?? "cyan"]}`}>
+            <h4 className="font-bold mb-2"><MathText text={card.title} /></h4>
+            <p className="text-sm text-white/75"><MathText text={card.text} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   const practiceLabel = games && games.length > 0 ? `D. ${t.practiceSection}` : `B. ${t.practiceSection}`;
 
@@ -565,6 +702,24 @@ const InteractiveLKPD = ({
         </>
       );
     }
+    if (kind === "multi-choice") {
+      const multi = item as MultiChoicePractice;
+      return (
+        <>
+          <MultiChoiceInput
+            options={multi.options}
+            value={value as number[] | undefined}
+            onChange={(v) => update(item.id, v)}
+            correctIndices={multi.correctIndices}
+          />
+          {isAnswered(item, value) && (
+            <div className="mt-2">
+              <ResultBadge correct={results[item.id]} />
+            </div>
+          )}
+        </>
+      );
+    }
     if (kind === "truefalse") {
       return (
         <>
@@ -581,7 +736,12 @@ const InteractiveLKPD = ({
       const m = item as MatchGuided | MatchPractice;
       return (
         <>
-          <MatchInput pairs={m.pairs} value={value as Record<string, string> | undefined} onChange={(v) => update(item.id, v)} />
+          <MatchInput
+            pairs={m.pairs}
+            value={value as Record<string, string> | undefined}
+            onChange={(v) => update(item.id, v)}
+            shuffleOptions={"shuffleOptions" in m ? m.shuffleOptions : false}
+          />
           {isAnswered(item, value) && (
             <div className="mt-2">
               <ResultBadge correct={results[item.id]} />
@@ -640,7 +800,7 @@ const InteractiveLKPD = ({
           <h1 className="font-display text-3xl md:text-5xl font-bold text-primary text-glow-cyan leading-tight">
             {title}
           </h1>
-          <p className="mt-4 text-sm md:text-base text-white/70 max-w-3xl mx-auto font-body">{intro}</p>
+          <p className="mt-4 text-sm md:text-base text-white/70 max-w-3xl mx-auto font-body"><MathText text={intro} /></p>
         </div>
 
         <div className="grid desktop:grid-cols-3 phone-land:grid-cols-2 gap-4 mb-6">
@@ -650,7 +810,7 @@ const InteractiveLKPD = ({
               <div key={item.title} className="bg-card/80 backdrop-blur border border-border rounded-2xl p-5 shadow-lg">
                 <Icon className="w-8 h-8 text-yellow-300 mb-3" />
                 <h2 className="font-display font-bold text-lg text-white mb-1">{item.title}</h2>
-                <p className="text-sm text-white/65 font-body">{item.text}</p>
+                <p className="text-sm text-white/65 font-body"><MathText text={item.text} /></p>
               </div>
             );
           })}
@@ -659,6 +819,7 @@ const InteractiveLKPD = ({
         {headerSlot}
 
         <section className="bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-violet-500/15 border border-cyan-200/30 rounded-3xl p-5 md:p-7 mb-6 backdrop-blur">
+          {summaryFirst && summarySection}
           <div className="flex items-start gap-3 mb-5">
             <BookOpenCheck className="w-8 h-8 text-cyan-200 shrink-0" />
             <div>
@@ -671,9 +832,9 @@ const InteractiveLKPD = ({
             <div className="grid desktop:grid-cols-2 phone-land:grid-cols-2 gap-5 mb-6">
               {situations.map((situation) => (
                 <div key={situation.title} className="rounded-2xl bg-black/20 border border-white/10 p-5">
-                  <h3 className="font-display font-bold text-yellow-200 mb-3">{situation.title}</h3>
+                  <h3 className="font-display font-bold text-yellow-200 mb-3"><MathText text={situation.title} /></h3>
                   <div className="rounded-xl bg-white/5 p-4 mb-4">{situation.visual}</div>
-                  <p className="text-sm text-white/75 font-body">{situation.text}</p>
+                  <p className="text-sm text-white/75 font-body"><MathText text={situation.text} /></p>
                 </div>
               ))}
             </div>
@@ -686,7 +847,7 @@ const InteractiveLKPD = ({
                 <div key={item.id} className="rounded-2xl bg-card/80 border border-white/10 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <p className="flex-1 text-sm md:text-base text-white/85 font-body">
-                      <span className="font-bold text-cyan-200">{index + 1}.</span> {item.label}
+                      <span className="font-bold text-cyan-200">{index + 1}.</span> <MathText text={item.label} />
                     </p>
                     <KindLabel kind={kind} />
                   </div>
@@ -697,23 +858,7 @@ const InteractiveLKPD = ({
             })}
           </div>
 
-          <div className="rounded-3xl border border-fuchsia-200/25 bg-fuchsia-500/10 p-5">
-            <div className="flex items-start gap-3 mb-4">
-              <Sparkles className="w-7 h-7 text-fuchsia-200 shrink-0" />
-              <div>
-                <h3 className="font-display text-xl font-bold text-fuchsia-100">{t.summaryTitle}</h3>
-                <p className="text-sm text-white/70 font-body">{t.summaryDesc}</p>
-              </div>
-            </div>
-            <div className="grid desktop:grid-cols-3 phone-land:grid-cols-2 gap-4">
-              {summaryCards.map((card) => (
-                <div key={card.title} className={`rounded-2xl border p-4 text-white ${toneClass[card.tone ?? "cyan"]}`}>
-                  <h4 className="font-bold mb-2">{card.title}</h4>
-                  <p className="text-sm text-white/75">{card.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          {!summaryFirst && summarySection}
         </section>
 
         {midSlot}
@@ -736,13 +881,13 @@ const InteractiveLKPD = ({
                 <div key={item.id} className="rounded-2xl bg-card/80 border border-white/10 p-4">
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <p className="flex-1 text-sm md:text-base text-white/85 font-body">
-                      <span className="font-bold text-rose-200">{index + 1}.</span> {item.question}
+                      <span className="font-bold text-rose-200">{index + 1}.</span> <MathText text={item.question} />
                     </p>
                     <KindLabel kind={kind} />
                   </div>
                   {renderInput(item, "practice")}
                   {isAnswered(item, value) && !results[item.id] && (
-                    <p className="mt-2 text-xs text-yellow-200/90 font-body">{t.hint}: {item.hint}</p>
+                    <p className="mt-2 text-xs text-yellow-200/90 font-body">{t.hint}: <MathText text={item.hint} /></p>
                   )}
                   {checked && <DiscussionBox steps={item.discussion} />}
                 </div>
@@ -766,12 +911,18 @@ const InteractiveLKPD = ({
               <p className="text-sm text-white/75 max-w-2xl mx-auto">{getMessage()}</p>
             </>
           ) : (
-            <p className="text-sm text-white/70">{t.scoreDesc}</p>
+            <>
+              <p className="text-sm text-white/70">{t.scoreDesc}</p>
+              {requireAllAnswered && (
+                <p className="mt-2 text-xs text-cyan-100/80">{t.answeredProgress}</p>
+              )}
+            </>
           )}
           <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
             <button
               onClick={checkAnswers}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground hover:scale-105 transition-transform"
+              disabled={!canCheckAnswers || checked}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground hover:scale-105 transition-transform disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
             >
               <ClipboardCheck className="w-5 h-5" />
               {t.viewScore}

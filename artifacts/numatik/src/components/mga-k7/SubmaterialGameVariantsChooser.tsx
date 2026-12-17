@@ -151,10 +151,12 @@ const SubmaterialGameVariantsChooser = ({
   entryOverride,
   gameBasePath,
   parentPathOverride,
+  gradeLabelOverride,
 }: {
   entryOverride?: SubmaterialEntry;
   gameBasePath?: string;
   parentPathOverride?: string;
+  gradeLabelOverride?: string;
 } = {}) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
@@ -198,7 +200,7 @@ const SubmaterialGameVariantsChooser = ({
             {entry.label}
           </h1>
           <p className="text-cyan-400/60 text-xs font-body tracking-widest uppercase">
-            {entryOverride ? "SMA · Numatik Gamez" : "Kelas 7 · Numatik Gamez"}
+            {gradeLabelOverride ?? (entryOverride ? "SMA · Numatik Gamez" : "Kelas 7 · Numatik Gamez")}
           </p>
           <div className="mt-3 flex items-center justify-center gap-2 text-[11px] font-body" style={{ color: "var(--text-secondary)" }}>
             <span>🎮</span>

@@ -7,7 +7,7 @@ import { BookOpen, ChevronDown, Gamepad2, ClipboardList } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
-import { useJenjang } from "@/hooks/useJenjang";
+import { useJenjang, type JenjangAktif } from "@/hooks/useJenjang";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import {
@@ -16,6 +16,9 @@ import {
   SD_GRADE_2_CHAPTER_TRANSLATIONS,
   SD_GRADE_2_TOPIC_ROUTES,
   SD_GRADE_3_TOPIC_ROUTES,
+  SD_GRADE_4_TOPIC_ROUTES,
+  SD_GRADE_5_TOPIC_ROUTES,
+  SD_GRADE_6_TOPIC_ROUTES,
 } from "@/data/sdAnimatedBookTopics";
 
 type MenuKind = "materi" | "latihan" | "game" | "lkpd";
@@ -79,15 +82,26 @@ const topics = [
   [9, "fungsiKuadrat", "Fungsi Kuadrat", "fungsi-kuadrat"],
 ] as const;
 
-export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
+export default function DirectTopicMenu({
+  kind,
+  jenjangOverride,
+}: {
+  kind: MenuKind;
+  jenjangOverride?: JenjangAktif;
+}) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const [jenjang] = useJenjang();
+  const [storedJenjang] = useJenjang();
+  const jenjang = jenjangOverride ?? storedJenjang;
   const { language } = useLanguage();
   const [openSdChapters, setOpenSdChapters] = useState<Set<string>>(new Set());
   const grade2Chapters = pickLang(SD_GRADE_2_CHAPTER_TRANSLATIONS, language);
   const isSdAnimatedBook = kind === "materi" && jenjang === "sd";
+  const isSdPractice = kind === "latihan" && jenjang === "sd";
+  const isSdLkpd = kind === "lkpd" && jenjang === "sd";
+  const isSdGame = kind === "game" && jenjang === "sd";
+  const showSdHierarchy = isSdAnimatedBook || isSdPractice || isSdLkpd || isSdGame;
   const light = theme !== "dark" && theme !== "ocean";
   const base =
     kind === "materi"
@@ -117,8 +131,14 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
     kind === "materi"
       ? t("materiMatematika.topicSubtitle")
       : kind === "latihan"
-        ? t("practice.selectTopic")
-        : "Pilih materi secara langsung.";
+        ? isSdPractice
+          ? "Pilih kelas, bab, dan subtopik untuk berlatih."
+          : t("practice.selectTopic")
+        : isSdLkpd
+          ? "Pilih kelas, bab, dan subtopik LKPD untuk mulai belajar."
+          : isSdGame
+            ? "Pilih kelas, bab, dan subtopik untuk memainkan game matematika."
+            : "Pilih materi secara langsung.";
   const actionLabel =
     kind === "materi"
       ? t("materiMatematika.study")
@@ -150,10 +170,16 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
           {subtitle}
         </p>
         <div className="flex flex-col gap-3">
-          {isSdAnimatedBook ? (
+          {showSdHierarchy ? (
             <div className="space-y-6">
               <p className={`${light ? "text-slate-600" : "text-white/60"} text-center text-sm`}>
-                Materi dikelompokkan berdasarkan kelas. Tombol akan diaktifkan setelah konten submaterinya tersedia.
+                {isSdLkpd
+                  ? "Pilih kelas, bab, dan subtopik untuk membuka rangkuman serta LKPD interaktif."
+                  : isSdPractice
+                    ? "Pilih subtopik untuk memulai 10 soal latihan yang seru."
+                    : isSdGame
+                      ? "Setiap subtopik memiliki kuis game dan dua petualangan 3D dengan soal yang sesuai materi."
+                      : "Pilih kelas dan submateri untuk mulai menjelajah matematika."}
               </p>
               {SD_ANIMATED_BOOK_TOPICS.map((gradeItem) => (
                 <section key={gradeItem.grade} aria-labelledby={`sd-grade-${gradeItem.grade}`}>
@@ -186,14 +212,27 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
                             {isOpen && (
                               <div className="ml-3 flex flex-col gap-2 border-l pl-3">
                                 {chapter.topics.map((topic, topicIndex) => {
-                                  const topicPath =
+                                  const bookTopicPath =
                                     gradeItem.grade === 2
                                       ? SD_GRADE_2_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
                                       : gradeItem.grade === 1
                                         ? SD_ANIMATED_BOOK_TOPIC_ROUTES[topic]
                                         : gradeItem.grade === 3
                                           ? SD_GRADE_3_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
-                                          : undefined;
+                                          : gradeItem.grade === 4
+                                            ? SD_GRADE_4_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
+                                            : gradeItem.grade === 5
+                                              ? SD_GRADE_5_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
+                                              : gradeItem.grade === 6
+                                                ? SD_GRADE_6_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
+                                                : undefined;
+                                  const topicPath = isSdLkpd
+                                    ? `/lkpd/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
+                                    : isSdPractice
+                                      ? `/tugas-latihan-mandiri/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
+                                      : isSdGame
+                                        ? `/numatik-gamez/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
+                                        : bookTopicPath;
                                   return (
                                     <button
                                       key={topic}

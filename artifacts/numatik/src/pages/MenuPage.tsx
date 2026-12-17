@@ -86,13 +86,7 @@ const MenuPage = () => {
   const [isPageVisible, setIsPageVisible] = useState(() => !document.hidden);
   const [isSidebarVisible, setIsSidebarVisible] = useResponsiveSidebarVisibility();
   const [jenjang, setJenjang] = useJenjang();
-  const isMenuItemDisabled = (item: MenuItemConfig) =>
-    jenjang === "sd" &&
-    (item.group === "learn" || item.group === "practice") &&
-    item.key !== "animatedBook" &&
-    item.key !== "kokurikuler" &&
-    item.key !== "academic" &&
-    item.key !== "olympiad";
+  const isMenuItemDisabled = (_item: MenuItemConfig) => false;
   const soonLabel = t("menu.jenjang.soon");
   const getMenuItemLabel = (item: MenuItemConfig) =>
     item.key === "ujiMandiri" && jenjang === "sma"

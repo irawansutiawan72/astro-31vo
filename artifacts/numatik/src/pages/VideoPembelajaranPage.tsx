@@ -1,9 +1,10 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Starfield from "@/components/Starfield";
 import Snowfall from "@/components/Snowfall";
 import PageNavigation from "@/components/PageNavigation";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useJenjang } from "@/hooks/useJenjang";
 import { playPopSound } from "@/hooks/useAudio";
 import {
   ThumbsUp,
@@ -196,6 +197,27 @@ const ALL_VIDEOS = [
   },
 ];
 
+const SD_VIDEOS = [
+  {
+    id: "DN1WmSjQYjk",
+    playlistId: "",
+    title: "Video Pembelajaran Matematika SD",
+    subject: "Matematika SD",
+    kelas: "SD",
+    kelasNum: 0,
+    duration: "–",
+    views: "–",
+    likes: "0",
+    date: "",
+    channel: "YouTube",
+    color: "from-cyan-500 via-sky-600 to-violet-600",
+    colorAccent: "#0ea5e9",
+    icon: "📚",
+    emoji: "📚",
+    description: "Video pembelajaran yang ditambahkan untuk mode SD.",
+  },
+];
+
 const COMING_SOON = [
   { title: "Bilangan Pecahan & Operasinya", kelas: "Kelas 7", kelasNum: 7, duration: "–", views: "–", color: "from-violet-600 via-purple-600 to-fuchsia-700", colorAccent: "#8b5cf6", emoji: "➗" },
   { title: "Persamaan Linier Satu Variabel", kelas: "Kelas 7", kelasNum: 7, duration: "–", views: "–", color: "from-orange-500 via-amber-500 to-yellow-600", colorAccent: "#f59e0b", emoji: "📐" },
@@ -205,24 +227,35 @@ const COMING_SOON = [
 
 const VideoPembelajaranPage = () => {
   const { theme } = useTheme();
+  const [jenjang] = useJenjang();
   const isDark = theme === "dark";
   const isWhite = theme === "pastel";
+  const isSdMode = jenjang === "sd";
+  const videos = isSdMode ? SD_VIDEOS : ALL_VIDEOS;
+  const upcomingVideos = isSdMode ? [] : COMING_SOON;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(parseInt(ALL_VIDEOS[0].likes));
+  const [likeCount, setLikeCount] = useState(0);
   const [copied, setCopied] = useState(false);
   const [showDesc, setShowDesc] = useState(false);
   const playerRef = useRef<HTMLDivElement>(null);
 
-  const currentVideo = ALL_VIDEOS[activeIndex];
+  const currentVideo = videos[activeIndex] ?? videos[0] ?? SD_VIDEOS[0];
+
+  useEffect(() => {
+    setActiveIndex(0);
+    setLiked(false);
+    setLikeCount(parseInt(videos[0].likes, 10));
+    setShowDesc(false);
+  }, [isSdMode, videos]);
 
   const handleSelectVideo = (index: number) => {
     if (index === activeIndex) return;
     playPopSound();
     setActiveIndex(index);
     setLiked(false);
-    setLikeCount(parseInt(ALL_VIDEOS[index].likes));
+    setLikeCount(parseInt(videos[index].likes, 10));
     setShowDesc(false);
     playerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -287,9 +320,11 @@ const VideoPembelajaranPage = () => {
               {/* Stats pills */}
               <div className="flex flex-wrap items-center justify-center gap-3 mt-5">
                 {[
-                  { icon: Play, label: `${ALL_VIDEOS.length} Video`, color: d ? "text-cyan-400" : "text-blue-600" },
-                  { icon: Lock, label: `${COMING_SOON.length} Segera Hadir`, color: d ? "text-amber-400" : "text-amber-600" },
-                   { icon: BookOpen, label: "Materi SMP", color: d ? "text-violet-400" : "text-violet-600" },
+                  { icon: Play, label: `${videos.length} Video`, color: d ? "text-cyan-400" : "text-blue-600" },
+                  ...(upcomingVideos.length
+                    ? [{ icon: Lock, label: `${upcomingVideos.length} Segera Hadir`, color: d ? "text-amber-400" : "text-amber-600" }]
+                    : []),
+                  { icon: BookOpen, label: `Materi ${isSdMode ? "SD" : "SMP"}`, color: d ? "text-violet-400" : "text-violet-600" },
                 ].map(({ icon: Icon, label, color }) => (
                   <span key={label} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-display font-bold ${d ? "bg-white/5 border border-white/8" : "bg-white/80 border border-gray-200 shadow-sm"} ${color}`}>
                     <Icon className="w-3.5 h-3.5" /> {label}
@@ -313,7 +348,7 @@ const VideoPembelajaranPage = () => {
 
             {/* ── CINEMATIC PLAYER ── */}
             <motion.div
-              key={currentVideo.playlistId}
+              key={currentVideo.id || currentVideo.playlistId}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}
@@ -361,7 +396,7 @@ const VideoPembelajaranPage = () => {
 
             {/* ── VIDEO INFO CARD ── */}
             <motion.div
-              key={`info-${currentVideo.playlistId}`}
+              key={`info-${currentVideo.id || currentVideo.playlistId}`}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.1 }}
@@ -373,7 +408,7 @@ const VideoPembelajaranPage = () => {
                   {currentVideo.title}
                 </h2>
                 <p className={`font-body text-xs mb-4 ${d ? "text-white/35" : "text-gray-400"}`}>
-                  {currentVideo.channel} · {currentVideo.date}
+                  {currentVideo.date ? `${currentVideo.channel} · ${currentVideo.date}` : currentVideo.channel}
                 </p>
 
                 {/* Stats row */}
@@ -423,7 +458,7 @@ const VideoPembelajaranPage = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className={`font-display text-sm font-bold ${d ? "text-white" : "text-gray-900"}`}>{currentVideo.channel}</p>
-                    <p className={`font-body text-xs ${d ? "text-white/35" : "text-gray-400"}`}>Pembelajaran Matematika SMP Interaktif</p>
+                    <p className={`font-body text-xs ${d ? "text-white/35" : "text-gray-400"}`}>Pembelajaran Matematika {isSdMode ? "SD" : "SMP"} Interaktif</p>
                   </div>
                   <div className={`flex items-center gap-1 text-[10px] font-display font-bold px-2.5 py-1 rounded-lg ${d ? "bg-cyan-500/10 text-cyan-400" : "bg-blue-50 text-blue-500"}`}>
                     <Star className="w-3 h-3 fill-current" /> Resmi
@@ -471,17 +506,17 @@ const VideoPembelajaranPage = () => {
                 <Zap className="w-3.5 h-3.5" /> Episode
               </span>
               <span className={`text-[10px] font-body ${d ? "text-white/25" : "text-gray-400"}`}>
-                {ALL_VIDEOS.length} Video Tersedia
+                {videos.length} Video Tersedia
               </span>
             </div>
 
             {/* ── Playlist items ── */}
             <div className="flex flex-col gap-2.5">
-              {ALL_VIDEOS.map((vid, i) => {
+              {videos.map((vid, i) => {
                 const isActive = i === activeIndex;
                 return (
                   <motion.div
-                    key={vid.playlistId}
+                    key={vid.id || vid.playlistId}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.06 }}
@@ -559,6 +594,8 @@ const VideoPembelajaranPage = () => {
               })}
             </div>
 
+            {upcomingVideos.length > 0 && (
+              <>
             {/* ── Coming soon divider ── */}
             <div className="flex items-center gap-2 px-1 mt-2">
               <div className={`h-px flex-1 ${d ? "bg-white/6" : "bg-gray-100"}`} />
@@ -570,12 +607,12 @@ const VideoPembelajaranPage = () => {
 
             {/* ── Coming soon cards ── */}
             <div className="flex flex-col gap-2.5">
-              {COMING_SOON.map((vid, i) => (
+              {upcomingVideos.map((vid, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (ALL_VIDEOS.length + i) * 0.06 }}
+                  transition={{ delay: (videos.length + i) * 0.06 }}
                   className={`relative rounded-2xl overflow-hidden cursor-not-allowed transition-all duration-200 ${d ? "border border-white/4 bg-[#0a1428]/40" : "border border-gray-100 bg-white/70"}`}
                   style={{ opacity: 0.55 }}
                   title="Segera tersedia"
@@ -606,6 +643,8 @@ const VideoPembelajaranPage = () => {
                 </motion.div>
               ))}
             </div>
+              </>
+            )}
 
             {/* ── Footer teaser ── */}
             <motion.div

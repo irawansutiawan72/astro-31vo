@@ -34,7 +34,6 @@ type Props = { lessonId: Grade3LessonId };
 type Feedback = "correct" | "incorrect" | null;
 
 const LESSON_ORDER = GRADE_3_LESSON_ID_GROUPS.flat();
-const ROUTE_PREFIX = "/buku-animasi-matematika/sd/kelas-3/";
 
 const TRANSLATIONS = {
   id: {
@@ -360,8 +359,6 @@ const Kelas3Page = ({ lessonId }: Props) => {
   const lesson = pickLang(TRANSLATIONS, language)[lessonId];
   const common = pickLang(COMMON, language);
   const index = LESSON_ORDER.indexOf(lessonId);
-  const previousId = LESSON_ORDER[index - 1];
-  const nextId = LESSON_ORDER[index + 1];
   const [values, setValues] = useState<number[]>(lesson.game.values);
   const [gameFeedback, setGameFeedback] = useState<Feedback>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -410,10 +407,7 @@ const Kelas3Page = ({ lessonId }: Props) => {
   return (
     <main className={pageClass}>
       {isDark && <Starfield />}
-      <PageNavigation
-        prevPath={previousId ? `${ROUTE_PREFIX}${previousId}` : "/buku-animasi-matematika"}
-        nextPath={nextId ? `${ROUTE_PREFIX}${nextId}` : undefined}
-      />
+      <PageNavigation prevPath="/buku-animasi-matematika" />
       <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-24 sm:px-7">
         <motion.header
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}

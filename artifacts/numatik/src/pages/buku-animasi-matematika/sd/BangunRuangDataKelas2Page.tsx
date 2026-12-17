@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { ArrowRight, BarChart3, BookOpen, CheckCircle2, Minus, Plus, RotateCcw, RotateCw, Sparkles } from "lucide-react";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
@@ -47,20 +46,6 @@ const SHAPE_COLORS: Record<SolidShapeKey, { main: string; light: string; stroke:
   sphere: { main: "#ec4899", light: "#fbcfe8", stroke: "#be185d" },
   cone: { main: "#f97316", light: "#fed7aa", stroke: "#c2410c" },
 };
-
-const LESSON_ROUTES: Record<Grade2SolidDataLessonId, string> = {
-  "k2-solid-shapes": "/buku-animasi-matematika/sd/kelas-2-mengenal-bangun-ruang",
-  "k2-solid-features": "/buku-animasi-matematika/sd/kelas-2-ciri-bangun-ruang",
-  "k2-collect-display-data": "/buku-animasi-matematika/sd/kelas-2-mengumpulkan-menyajikan-data",
-  "k2-read-data": "/buku-animasi-matematika/sd/kelas-2-membaca-data-latihan",
-};
-
-const LESSON_ORDER: Grade2SolidDataLessonId[] = [
-  "k2-solid-shapes",
-  "k2-solid-features",
-  "k2-collect-display-data",
-  "k2-read-data",
-];
 
 const renderMath = (text: string) =>
   text.split(/(\$[^$\n]+\$)/g).map((part, index) => {
@@ -462,7 +447,6 @@ const InteractivePlayground = ({
 };
 
 const BangunRuangDataKelas2Page = ({ lessonId }: Props) => {
-  const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark, theme } = useTheme();
   const content = pickLang(SD_GRADE_2_SOLID_DATA_TRANSLATIONS, language);
@@ -472,9 +456,6 @@ const BangunRuangDataKelas2Page = ({ lessonId }: Props) => {
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [completedRounds, setCompletedRounds] = useState(0);
   const challenge = lesson.examples[roundIndex % lesson.examples.length];
-  const currentIndex = LESSON_ORDER.indexOf(lessonId);
-  const nextLessonId = LESSON_ORDER[(currentIndex + 1) % LESSON_ORDER.length];
-  const previousLessonId = LESSON_ORDER[(currentIndex - 1 + LESSON_ORDER.length) % LESSON_ORDER.length];
 
   const outerBg = isDark
     ? "gradient-space"
@@ -510,7 +491,7 @@ const BangunRuangDataKelas2Page = ({ lessonId }: Props) => {
   return (
     <main className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
       {isDark && <Starfield />}
-      <PageNavigation prevPath="/buku-animasi-matematika" nextPath={LESSON_ROUTES[nextLessonId]} />
+      <PageNavigation prevPath="/buku-animasi-matematika" />
       <style>{`
         @keyframes solidFloat {
           0%, 100% { transform: translateY(0) rotate(-1deg); }
@@ -700,22 +681,6 @@ const BangunRuangDataKelas2Page = ({ lessonId }: Props) => {
           </div>
         </section>
 
-        <nav className="flex flex-wrap justify-between gap-3" aria-label={lesson.title}>
-          <button
-            type="button"
-            onClick={() => navigate(LESSON_ROUTES[previousLessonId])}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold ${isDark ? "border-white/15 bg-white/5 text-white hover:bg-white/10" : "border-sky-200 bg-white text-slate-800 hover:bg-sky-50"}`}
-          >
-            <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />{content.lessons[previousLessonId].title}
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate(LESSON_ROUTES[nextLessonId])}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-cyan-800"
-          >
-            {content.lessons[nextLessonId].title}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </nav>
       </div>
     </main>
   );

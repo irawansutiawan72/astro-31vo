@@ -1,5 +1,16 @@
+import { Navigate } from "react-router-dom";
 import DirectTopicMenu from "@/components/DirectTopicMenu";
+import { useJenjang, type JenjangAktif } from "@/hooks/useJenjang";
 
-const TugasLatihanMandiriPage = () => <DirectTopicMenu kind="latihan" />;
+const TugasLatihanMandiriPage = ({ jenjangOverride }: { jenjangOverride?: JenjangAktif }) => {
+  const [selectedJenjang] = useJenjang();
+  const jenjang = jenjangOverride ?? selectedJenjang;
+
+  if (!jenjangOverride && jenjang === "sd") {
+    return <Navigate to="/tugas-latihan-mandiri/sd" replace />;
+  }
+
+  return <DirectTopicMenu kind="latihan" jenjangOverride={jenjang} />;
+};
 
 export default TugasLatihanMandiriPage;

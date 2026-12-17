@@ -5,6 +5,7 @@ const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
     sma: "/ruang-untuk-guru/sma/buku-animasi",
   },
   "/tugas-latihan-mandiri": {
+    sd: "/tugas-latihan-mandiri/sd",
     sma: "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri",
   },
   "/tka": {
@@ -17,6 +18,7 @@ const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
     sma: "/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn",
   },
   "/lkpd": {
+    sd: "/lkpd/sd",
     sma: "/ruang-untuk-guru/sma/lkpd",
   },
 };

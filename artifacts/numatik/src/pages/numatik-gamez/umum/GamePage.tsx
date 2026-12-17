@@ -343,8 +343,10 @@ const createSupplyQuestion = (waveNumber: number): SupplyQuestion => {
   return { prompt, answer: String(answer), options: options.map(String) };
 };
 const createTreasureQuestion = (questionNumber: number, questions?: QuizQuestion[]): SupplyQuestion => {
-  const question = questions?.[questionNumber - 1];
-  if (!question) return createSupplyQuestion(questionNumber);
+  const question = questions?.length
+    ? questions[(Math.max(1, questionNumber) - 1) % questions.length]
+    : undefined;
+  if (!question) return createSupplyQuestion(Math.max(1, questionNumber));
   return {
     prompt: question.question,
     answer: question.options[question.correctIndex] ?? "",
@@ -3933,7 +3935,7 @@ const GamePage = ({
       setAiming(false);
       setMobileSprintHeld(false);
       setPhase("supply");
-      const question = createSupplyQuestion(waveRef.current);
+      const question = createTreasureQuestion(waveRef.current, treasureQuestionsRef.current);
       supplyQuestionRef.current = question;
       setSupplyQuestion(question);
       setSupplyMessage(null);

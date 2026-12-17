@@ -1,5 +1,8 @@
 import type { Language } from "@/contexts/LanguageContext";
 import { GRADE_3_LESSON_ID_GROUPS } from "@/data/sdKelas3Shared";
+import { GRADE_4_LESSON_ID_GROUPS } from "@/data/sdKelas4";
+import { GRADE_5_LESSON_ID_GROUPS } from "@/data/sdKelas5";
+import { GRADE_6_LESSON_ID_GROUPS } from "@/data/sdKelas6";
 
 export const SD_ANIMATED_BOOK_TOPIC_ROUTES: Record<string, string> = {
   "Membilang benda 1 sampai 5": "/buku-animasi-matematika/sd/membilang-benda-1-sampai-5",
@@ -93,6 +96,18 @@ export const SD_GRADE_2_TOPIC_ROUTES: Record<number, readonly string[]> = {
 
 export const SD_GRADE_3_TOPIC_ROUTES = GRADE_3_LESSON_ID_GROUPS.map((lessonIds) =>
   lessonIds.map((lessonId) => `/buku-animasi-matematika/sd/kelas-3/${lessonId}`),
+);
+
+export const SD_GRADE_4_TOPIC_ROUTES = GRADE_4_LESSON_ID_GROUPS.map((lessonIds) =>
+  lessonIds.map((lessonId) => `/buku-animasi-matematika/sd/kelas-4/${lessonId}`),
+);
+
+export const SD_GRADE_5_TOPIC_ROUTES = GRADE_5_LESSON_ID_GROUPS.map((lessonIds) =>
+  lessonIds.map((lessonId) => `/buku-animasi-matematika/sd/kelas-5/${lessonId}`),
+);
+
+export const SD_GRADE_6_TOPIC_ROUTES = GRADE_6_LESSON_ID_GROUPS.map((lessonIds) =>
+  lessonIds.map((lessonId) => `/buku-animasi-matematika/sd/kelas-6/${lessonId}`),
 );
 
 type SDChapter = {
