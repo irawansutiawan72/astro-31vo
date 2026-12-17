@@ -123,6 +123,114 @@ const uiMap = {
     howTo4: "2本目の光線が目盛りと交わる数字を読む",
     resetBtn: "分度器を元の位置に戻す",
   },
+  "ms-MY": {
+    header: "Protraktor Mudah Alih — Simulasi Interaktif",
+    dragHint: "seret protraktor untuk menggerakkannya",
+    tabPelurus: "↔ Penggenap",
+    tabPenyiku: "⌐ Pelengkap",
+    tabBertolak: "✕ Bertentang Bucu",
+    svgDragGrip: "✥ seret",
+    svgBusurAt: (x: number, y: number) => `Protraktor @ (${x}, ${y})`,
+    sliderAngleLabel: "📐 Saiz Sudut α",
+    sliderTiltLabel: "🔄 Kecondongan Protraktor",
+    tiltLeft: "condong kiri −80°",
+    tiltCenter: "tegak 0°",
+    tiltRight: "condong kanan +80°",
+    modePelurusTitle: "↔ Sudut Penggenap",
+    modePenyikuTitle: "⌐ Sudut Pelengkap",
+    modeBertolakTitle: "✕ Sudut Bertentang Bucu",
+    betaPelurus: "β (penggenap)",
+    betaPenyiku: "β (pelengkap)",
+    bertolakLabel: "(sudut bertentang bucu)",
+    bertolakPelurus: "(penggenap)",
+    tipPelurus: (compl: number, a: number) =>
+      `Jika penggenap α diketahui, α = 180° − ${compl}° = ${a}°. Protraktor mengukur sudut secara terus.`,
+    tipPenyiku:
+      "Sudut pelengkap hanya wujud untuk sudut < 90°. Dua sudut pelengkap bersama-sama membentuk sudut tegak yang sempurna.",
+    tipBertolak:
+      "Dua garis bersilang sentiasa membentuk 2 pasang sudut bertentang bucu yang sama besar. Tidak perlu mengukur kesemuanya!",
+    howToTitle: "💡 Cara Menggunakan Protraktor:",
+    howTo1a: "Seret protraktor",
+    howTo1b: "ke titik bucu (O) untuk mengukur",
+    howTo2a: "Gelongsor α",
+    howTo2b: "untuk menukar saiz sudut yang diukur",
+    howTo3a: "Condongkan protraktor",
+    howTo3b: "untuk menyelaraskannya dengan sisi sudut",
+    howTo4: "Baca nombor pada protraktor di tempat sinar kedua bersilang dengan skala",
+    resetBtn: "Set Semula Protraktor ke Kedudukan Asal",
+  },
+  "zh-CN": {
+    header: "便携量角器——互动模拟",
+    dragHint: "拖动量角器可移动",
+    tabPelurus: "↔ 补角",
+    tabPenyiku: "⌐ 余角",
+    tabBertolak: "✕ 对顶角",
+    svgDragGrip: "✥ 拖动",
+    svgBusurAt: (x: number, y: number) => `量角器 @ (${x}, ${y})`,
+    sliderAngleLabel: "📐 角 α 的大小",
+    sliderTiltLabel: "🔄 量角器倾斜度",
+    tiltLeft: "向左倾斜 −80°",
+    tiltCenter: "竖直 0°",
+    tiltRight: "向右倾斜 +80°",
+    modePelurusTitle: "↔ 补角",
+    modePenyikuTitle: "⌐ 余角",
+    modeBertolakTitle: "✕ 对顶角",
+    betaPelurus: "β（补角）",
+    betaPenyiku: "β（余角）",
+    bertolakLabel: "（对顶角）",
+    bertolakPelurus: "（补角）",
+    tipPelurus: (compl: number, a: number) =>
+      `如果已知 α 的补角，则 α = 180° − ${compl}° = ${a}°。量角器可以直接测量角度。`,
+    tipPenyiku:
+      "余角只存在于小于 90° 的角。两个互余的角合在一起恰好是一个直角。",
+    tipBertolak:
+      "两条相交直线总是形成 2 对相等的对顶角。不需要把所有角都量一遍！",
+    howToTitle: "💡 量角器的使用方法：",
+    howTo1a: "拖动量角器",
+    howTo1b: "到顶点 (O) 来测量",
+    howTo2a: "滑动 α",
+    howTo2b: "来改变被测角的大小",
+    howTo3a: "倾斜量角器",
+    howTo3b: "使其与角的边对齐",
+    howTo4: "读出第二条射线与刻度相交处的数字",
+    resetBtn: "将量角器恢复到初始位置",
+  },
+  ru: {
+    header: "Портативный транспортир — интерактивная симуляция",
+    dragHint: "перетащите транспортир, чтобы переместить",
+    tabPelurus: "↔ Смежные",
+    tabPenyiku: "⌐ До 90°",
+    tabBertolak: "✕ Вертикальные",
+    svgDragGrip: "✥ тяните",
+    svgBusurAt: (x: number, y: number) => `Транспортир @ (${x}, ${y})`,
+    sliderAngleLabel: "📐 Величина угла α",
+    sliderTiltLabel: "🔄 Наклон транспортира",
+    tiltLeft: "наклон влево −80°",
+    tiltCenter: "прямо 0°",
+    tiltRight: "наклон вправо +80°",
+    modePelurusTitle: "↔ Смежные углы (в сумме 180°)",
+    modePenyikuTitle: "⌐ Углы, дополняющие до 90°",
+    modeBertolakTitle: "✕ Вертикальные углы",
+    betaPelurus: "β (до 180°)",
+    betaPenyiku: "β (до 90°)",
+    bertolakLabel: "(вертикальные углы)",
+    bertolakPelurus: "(смежные)",
+    tipPelurus: (compl: number, a: number) =>
+      `Если известен угол, дополняющий α до 180°, то α = 180° − ${compl}° = ${a}°. Транспортир измеряет угол напрямую.`,
+    tipPenyiku:
+      "Угол, дополняющий до 90°, существует только для углов < 90°. Два таких угла вместе образуют прямой угол.",
+    tipBertolak:
+      "Две пересекающиеся прямые всегда образуют 2 пары равных вертикальных углов. Не нужно измерять все!",
+    howToTitle: "💡 Как пользоваться транспортиром:",
+    howTo1a: "Перетащите транспортир",
+    howTo1b: "к вершине (O), чтобы измерить",
+    howTo2a: "Двигайте α",
+    howTo2b: "чтобы изменить измеряемый угол",
+    howTo3a: "Наклоните транспортир",
+    howTo3b: "чтобы совместить его со стороной угла",
+    howTo4: "Считайте число на шкале там, где её пересекает второй луч",
+    resetBtn: "Вернуть транспортир в исходное положение",
+  },
 };
 
 type UI = typeof uiMap.id;
@@ -244,7 +352,7 @@ function ProtractorBody({ angle, dragGripLabel }: { angle: number; dragGripLabel
 // ── Main Component ─────────────────────────────────────────────────────
 export default function ProtractorAnimation() {
   const { language } = useLanguage();
-  const ui: UI = uiMap[language as "id" | "en" | "ja"] ?? uiMap.id;
+  const ui: UI = (uiMap as Record<string, UI>)[language] ?? uiMap.id;
 
   const [angle, setAngle] = useState(55);
   const [mode, setMode] = useState<Mode>("pelurus");
