@@ -25,6 +25,7 @@ import { AnimationProvider, useAnimations } from "@/contexts/AnimationContext";
 import PageLoader from "@/components/PageLoader";
 import MenuSidebar from "@/components/MenuSidebar";
 import { MENU_ITEMS, type MenuItemConfig } from "@/data/menuConfig";
+import { GRADE_3_LESSON_ID_GROUPS } from "@/data/sdKelas3Shared";
 import { getSmaTopicsForMode } from "@/data/smaTopics";
 import { useSound } from "@/contexts/SoundContext";
 import { recordRecentMenuPath } from "@/lib/menuRecent";
@@ -996,6 +997,11 @@ const PengukuranPanjangPage = lazy(() => import("./pages/buku-animasi-matematika
 const PolaDanDataSederhanaPage = lazy(() => import("./pages/buku-animasi-matematika/sd/PolaDanDataSederhanaPage"));
 const MengenalBentukPage = lazy(() => import("./pages/buku-animasi-matematika/sd/MengenalBentukPage"));
 const MembilangSampai100Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembilangSampai100Page"));
+const PerkalianPembagianKelas2Page = lazy(() => import("./pages/buku-animasi-matematika/sd/PerkalianPembagianKelas2Page"));
+const PengukuranPanjangBeratKelas2Page = lazy(() => import("./pages/buku-animasi-matematika/sd/PengukuranPanjangBeratKelas2Page"));
+const WaktuKelas2Page = lazy(() => import("./pages/buku-animasi-matematika/sd/WaktuKelas2Page"));
+const BangunRuangDataKelas2Page = lazy(() => import("./pages/buku-animasi-matematika/sd/BangunRuangDataKelas2Page"));
+const Kelas3Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Kelas3Page"));
 const BilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/BilanganBulatPage"));
 const PenjumlahanBilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/PenjumlahanPage"));
 const BukuAnimasiPenjumlahanBilanganBulatPage = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/BukuAnimasiPenjumlahanPage"));
@@ -2817,6 +2823,11 @@ const AppInner = () => {
           <Route path="/buku-animasi-matematika/sd/pengurangan-tanpa-meminjam" element={<PenjumlahanPenguranganSampai20Page lessonId="subtraction-no-borrow" />} />
           <Route path="/buku-animasi-matematika/sd/pengurangan-dengan-strategi" element={<PenjumlahanPenguranganSampai20Page lessonId="subtraction-strategies" />} />
           <Route path="/buku-animasi-matematika/sd/soal-cerita-penjumlahan-pengurangan-sampai-20" element={<PenjumlahanPenguranganSampai20Page lessonId="story-problems" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-penjumlahan-tanpa-menyimpan" element={<PenjumlahanPenguranganSampai20Page key="k2-add-no-carry" lessonId="k2-add-no-carry" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-penjumlahan-dengan-menyimpan" element={<PenjumlahanPenguranganSampai20Page key="k2-add-with-carry" lessonId="k2-add-with-carry" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-pengurangan-tanpa-meminjam" element={<PenjumlahanPenguranganSampai20Page key="k2-subtract-no-borrow" lessonId="k2-subtract-no-borrow" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-pengurangan-dengan-meminjam" element={<PenjumlahanPenguranganSampai20Page key="k2-subtract-with-borrow" lessonId="k2-subtract-with-borrow" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-hubungan-penjumlahan-pengurangan" element={<PenjumlahanPenguranganSampai20Page key="k2-operation-family" lessonId="k2-operation-family" />} />
           <Route path="/buku-animasi-matematika/sd/membandingkan-panjang-pendek" element={<PengukuranPanjangPage lessonId="compare-lengths" />} />
           <Route path="/buku-animasi-matematika/sd/mengukur-satuan-tidak-baku" element={<PengukuranPanjangPage lessonId="nonstandard-units" />} />
           <Route path="/buku-animasi-matematika/sd/mengukur-dengan-benda-lain" element={<PengukuranPanjangPage lessonId="object-units" />} />
@@ -2825,6 +2836,33 @@ const AppInner = () => {
           <Route path="/buku-animasi-matematika/sd/mengumpulkan-membaca-data-gambar" element={<PolaDanDataSederhanaPage lessonId="picture-data" />} />
           <Route path="/buku-animasi-matematika/sd/mengenal-bangun-datar" element={<MengenalBentukPage key="plane-shapes" lessonId="plane-shapes" />} />
           <Route path="/buku-animasi-matematika/sd/ciri-ciri-bangun-datar" element={<MengenalBentukPage key="plane-features" lessonId="plane-features" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-mengenal-bangun-datar" element={<MengenalBentukPage key="k2-plane-shapes" lessonId="k2-plane-shapes" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-ciri-bangun-datar" element={<MengenalBentukPage key="k2-plane-features" lessonId="k2-plane-features" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-menyusun-membagi-bangun-datar" element={<MengenalBentukPage key="k2-plane-compose-split" lessonId="k2-plane-compose-split" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-perkalian-penjumlahan-berulang" element={<PerkalianPembagianKelas2Page key="k2-multiplication-as-repeated-addition" lessonId="k2-multiplication-as-repeated-addition" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-perkalian-2-3" element={<PerkalianPembagianKelas2Page key="k2-multiplication-2-3" lessonId="k2-multiplication-2-3" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-perkalian-4-5" element={<PerkalianPembagianKelas2Page key="k2-multiplication-4-5" lessonId="k2-multiplication-4-5" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-perkalian-6-10" element={<PerkalianPembagianKelas2Page key="k2-multiplication-6-10" lessonId="k2-multiplication-6-10" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-pembagian-sama-banyak" element={<PerkalianPembagianKelas2Page key="k2-equal-sharing-division" lessonId="k2-equal-sharing-division" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-hubungan-perkalian-pembagian" element={<PerkalianPembagianKelas2Page key="k2-multiplication-division-family" lessonId="k2-multiplication-division-family" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-pengukuran-panjang-cm-m" element={<PengukuranPanjangBeratKelas2Page key="k2-standard-length-units" lessonId="k2-standard-length-units" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-perbandingan-estimasi-panjang" element={<PengukuranPanjangBeratKelas2Page key="k2-compare-estimate-length" lessonId="k2-compare-estimate-length" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-berat-satuan-tidak-baku" element={<PengukuranPanjangBeratKelas2Page key="k2-nonstandard-weight" lessonId="k2-nonstandard-weight" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-berat-kg-gram" element={<PengukuranPanjangBeratKelas2Page key="k2-standard-weight-units" lessonId="k2-standard-weight-units" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-waktu-jam-penuh-setengah" element={<WaktuKelas2Page key="k2-read-hour-half-hour" lessonId="k2-read-hour-half-hour" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-waktu-membaca-menit" element={<WaktuKelas2Page key="k2-read-clock-minutes" lessonId="k2-read-clock-minutes" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-waktu-hari-minggu-bulan" element={<WaktuKelas2Page key="k2-days-weeks-months" lessonId="k2-days-weeks-months" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-mengenal-bangun-ruang" element={<BangunRuangDataKelas2Page key="k2-solid-shapes" lessonId="k2-solid-shapes" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-ciri-bangun-ruang" element={<BangunRuangDataKelas2Page key="k2-solid-features" lessonId="k2-solid-features" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-mengumpulkan-menyajikan-data" element={<BangunRuangDataKelas2Page key="k2-collect-display-data" lessonId="k2-collect-display-data" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-membaca-data-latihan" element={<BangunRuangDataKelas2Page key="k2-read-data" lessonId="k2-read-data" />} />
+          {GRADE_3_LESSON_ID_GROUPS.flat().map((lessonId) => (
+            <Route
+              key={lessonId}
+              path={`/buku-animasi-matematika/sd/kelas-3/${lessonId}`}
+              element={<Kelas3Page key={lessonId} lessonId={lessonId} />}
+            />
+          ))}
           <Route path="/buku-animasi-matematika/sd/mengenal-bangun-ruang" element={<MengenalBentukPage key="solid-shapes" lessonId="solid-shapes" />} />
           <Route path="/buku-animasi-matematika/sd/mengelompokkan-benda-berdasarkan-bentuk" element={<MengenalBentukPage key="shape-groups" lessonId="shape-groups" />} />
           <Route path="/buku-animasi-matematika/sd/membilang-21-sampai-50" element={<MembilangSampai100Page key="count-21-50" lessonId="count-21-50" />} />
@@ -2832,6 +2870,14 @@ const AppInner = () => {
           <Route path="/buku-animasi-matematika/sd/membaca-menulis-bilangan-sampai-100" element={<MembilangSampai100Page key="read-write-100" lessonId="read-write-100" />} />
           <Route path="/buku-animasi-matematika/sd/nilai-tempat-puluhan-satuan-sampai-100" element={<MembilangSampai100Page key="place-value-100" lessonId="place-value-100" />} />
           <Route path="/buku-animasi-matematika/sd/membandingkan-mengurutkan-bilangan-sampai-100" element={<MembilangSampai100Page key="compare-order-100" lessonId="compare-order-100" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-membaca-menulis-sampai-100" element={<MembilangSampai100Page key="k2-read-write-100" lessonId="k2-read-write-100" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-nilai-tempat-sampai-100" element={<MembilangSampai100Page key="k2-place-value-100" lessonId="k2-place-value-100" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-membandingkan-sampai-100" element={<MembilangSampai100Page key="k2-compare-100" lessonId="k2-compare-100" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-mengurutkan-pola-sampai-100" element={<MembilangSampai100Page key="k2-order-patterns-100" lessonId="k2-order-patterns-100" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-membilang-membaca-menulis-sampai-1000" element={<MembilangSampai100Page key="k2-read-write-1000" lessonId="k2-read-write-1000" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-nilai-tempat-sampai-1000" element={<MembilangSampai100Page key="k2-place-value-1000" lessonId="k2-place-value-1000" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-membandingkan-mengurutkan-sampai-1000" element={<MembilangSampai100Page key="k2-compare-order-1000" lessonId="k2-compare-order-1000" />} />
+          <Route path="/buku-animasi-matematika/sd/kelas-2-penjumlahan-pengurangan-sederhana-sampai-1000" element={<MembilangSampai100Page key="k2-add-subtract-1000" lessonId="k2-add-subtract-1000" />} />
           <Route path="/materi-matematika/kelas-7" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/materi-matematika/kelas-8" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/materi-matematika/kelas-9" element={<Navigate to="/buku-animasi-matematika" replace />} />

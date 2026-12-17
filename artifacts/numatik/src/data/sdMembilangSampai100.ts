@@ -1,11 +1,21 @@
 import type { Language } from "@/contexts/LanguageContext";
+import {
+  SD_GRADE_2_NUMBERS_TRANSLATIONS,
+  type Grade2NumbersLessonId,
+} from "@/data/sdBilanganCacahSampai100Kelas2";
+import {
+  SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS,
+  type Grade2NumbersTo1000LessonId,
+} from "@/data/sdBilanganCacahSampai1000Kelas2";
 
 export type CountingTo100LessonId =
   | "count-21-50"
   | "count-51-100"
   | "read-write-100"
   | "place-value-100"
-  | "compare-order-100";
+  | "compare-order-100"
+  | Grade2NumbersLessonId
+  | Grade2NumbersTo1000LessonId;
 
 type Difficulty = "easy" | "medium" | "hard";
 
@@ -27,6 +37,7 @@ const id = {
     back: "Kembali ke Buku Animasi Matematika",
     tensLabel: "Puluhan",
     onesLabel: "Satuan",
+    hundredsLabel: "Ratusan",
     numberLineLabel: "Garis bilangan sampai seratus",
     difficulty: { easy: "Mudah", medium: "Sedang", hard: "Sulit" },
   },
@@ -170,7 +181,7 @@ const en: Translation = {
     nextChallenge: "Next challenge", correct: "Great! That is correct.",
     incorrect: "Not quite. Look at the pattern and count again.",
     progressLabel: "Correct answers", back: "Back to Animated Math Book",
-    tensLabel: "Tens", onesLabel: "Ones", numberLineLabel: "Number line to one hundred",
+    tensLabel: "Tens", onesLabel: "Ones", hundredsLabel: "Hundreds", numberLineLabel: "Number line to one hundred",
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
   },
   lessons: {
@@ -268,7 +279,7 @@ const msMY: Translation = {
     nextChallenge: "Cabaran seterusnya", correct: "Bagus! Jawapan kamu betul.",
     incorrect: "Belum tepat. Perhatikan pola dan kira sekali lagi.",
     progressLabel: "Jawapan betul", back: "Kembali ke Buku Animasi Matematik",
-    tensLabel: "Puluh", onesLabel: "Unit", numberLineLabel: "Garis nombor hingga seratus",
+    tensLabel: "Puluh", onesLabel: "Unit", hundredsLabel: "Ratus", numberLineLabel: "Garis nombor hingga seratus",
     difficulty: { easy: "Mudah", medium: "Sederhana", hard: "Sukar" },
   },
   lessons: {
@@ -367,7 +378,7 @@ const ja: Translation = {
     nextChallenge: "次のチャレンジ", correct: "すごい！正解です。",
     incorrect: "もう一度、規則を見て数えてみましょう。",
     progressLabel: "正解数", back: "アニメーション数学ブックに戻る",
-    tensLabel: "十のまとまり", onesLabel: "一の位", numberLineLabel: "百までの数直線",
+    tensLabel: "十のまとまり", onesLabel: "一の位", hundredsLabel: "百の位", numberLineLabel: "百までの数直線",
     difficulty: { easy: "基本", medium: "標準", hard: "発展" },
   },
   lessons: {
@@ -465,7 +476,7 @@ const zhCN: Translation = {
     nextChallenge: "下一关", correct: "太棒了！答对了。",
     incorrect: "还不对，再看看规律并重新数一数吧。",
     progressLabel: "答对次数", back: "返回动画数学书",
-    tensLabel: "十位", onesLabel: "个位", numberLineLabel: "到一百的数轴",
+    tensLabel: "十位", onesLabel: "个位", hundredsLabel: "百位", numberLineLabel: "到一百的数轴",
     difficulty: { easy: "简单", medium: "中等", hard: "困难" },
   },
   lessons: {
@@ -562,7 +573,7 @@ const ru: Translation = {
     nextChallenge: "Следующее задание", correct: "Отлично! Ответ верный.",
     incorrect: "Пока неверно. Посмотри на закономерность и посчитай ещё раз.",
     progressLabel: "Верных ответов", back: "Назад к анимированной книге математики",
-    tensLabel: "Десятки", onesLabel: "Единицы", numberLineLabel: "Числовая прямая до ста",
+    tensLabel: "Десятки", onesLabel: "Единицы", hundredsLabel: "Сотни", numberLineLabel: "Числовая прямая до ста",
     difficulty: { easy: "Лёгкий", medium: "Средний", hard: "Сложный" },
   },
   lessons: {
@@ -652,11 +663,30 @@ const ru: Translation = {
   },
 };
 
+type Grade2Translation = (typeof SD_GRADE_2_NUMBERS_TRANSLATIONS)["id"];
+type Grade2ThousandsTranslation = (typeof SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS)["id"];
+type Grade2Lessons = Grade2Translation["lessons"] & Grade2ThousandsTranslation["lessons"];
+type ExtendedTranslation = Translation & {
+  common: Translation["common"] & { grade2Label: string; hundredsLabel: string };
+  lessons: Translation["lessons"] & Grade2Lessons;
+};
+
+const addGrade2Lessons = (
+  content: Translation,
+  grade2: Grade2Translation,
+  grade2Thousands: Grade2ThousandsTranslation,
+  gradeLabel: string,
+): ExtendedTranslation => ({
+  ...content,
+  common: { ...content.common, grade2Label: gradeLabel, hundredsLabel: content.common.hundredsLabel },
+  lessons: { ...content.lessons, ...grade2.lessons, ...grade2Thousands.lessons },
+});
+
 export const SD_COUNTING_TO_100_TRANSLATIONS = {
-  id,
-  en,
-  "ms-MY": msMY,
-  ja,
-  "zh-CN": zhCN,
-  ru,
-} satisfies Record<Language, Translation>;
+  id: addGrade2Lessons(id, SD_GRADE_2_NUMBERS_TRANSLATIONS.id, SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS.id, "KELAS 2 · BILANGAN"),
+  en: addGrade2Lessons(en, SD_GRADE_2_NUMBERS_TRANSLATIONS.en, SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS.en, "GRADE 2 · NUMBERS"),
+  "ms-MY": addGrade2Lessons(msMY, SD_GRADE_2_NUMBERS_TRANSLATIONS["ms-MY"], SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS["ms-MY"], "TAHUN 2 · NOMBOR"),
+  ja: addGrade2Lessons(ja, SD_GRADE_2_NUMBERS_TRANSLATIONS.ja, SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS.ja, "小学2年 · 数"),
+  "zh-CN": addGrade2Lessons(zhCN, SD_GRADE_2_NUMBERS_TRANSLATIONS["zh-CN"], SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS["zh-CN"], "二年级 · 数"),
+  ru: addGrade2Lessons(ru, SD_GRADE_2_NUMBERS_TRANSLATIONS.ru, SD_GRADE_2_NUMBERS_TO_1000_TRANSLATIONS.ru, "2 КЛАСС · ЧИСЛА"),
+} satisfies Record<Language, ExtendedTranslation>;

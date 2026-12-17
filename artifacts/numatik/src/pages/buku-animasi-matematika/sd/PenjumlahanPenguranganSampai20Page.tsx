@@ -13,19 +13,25 @@ import {
   SD_ADD_SUBTRACT_TO_20_TRANSLATIONS,
   type AdditionSubtractionTo20LessonId,
 } from "@/data/sdTambahKurangSampai20";
+import type { AdditionSubtractionTo100LessonId } from "@/data/sdTambahKurangSampai100Kelas2";
 
 type Props = { lessonId: AdditionSubtractionTo20LessonId };
 type Feedback = "correct" | "incorrect" | null;
 type CommonText = (typeof SD_ADD_SUBTRACT_TO_20_TRANSLATIONS)["id"]["common"];
 type Example = (typeof SD_ADD_SUBTRACT_TO_20_TRANSLATIONS)["id"]["lessons"][AdditionSubtractionTo20LessonId]["examples"][number];
 type SolutionKey = keyof CommonText["solutionTemplates"];
+type OriginalLessonId = Exclude<AdditionSubtractionTo20LessonId, AdditionSubtractionTo100LessonId>;
 
-const SOLUTION_KEYS: Record<Exclude<AdditionSubtractionTo20LessonId, "story-problems">, SolutionKey> = {
+const SOLUTION_KEYS: Record<Exclude<OriginalLessonId, "story-problems">, SolutionKey> = {
   "addition-no-carry": "addNoCarry",
   "addition-strategies": "addStrategy",
   "subtraction-no-borrow": "subtractNoBorrow",
   "subtraction-strategies": "subtractStrategy",
 };
+
+const isGrade2Lesson = (
+  lessonId: AdditionSubtractionTo20LessonId,
+): lessonId is AdditionSubtractionTo100LessonId => lessonId.startsWith("k2-");
 
 const ITEM_COLORS = ["#fb7185", "#f59e0b", "#22c55e", "#38bdf8", "#a78bfa", "#f472b6"];
 
@@ -43,10 +49,25 @@ const getResult = (example: Example) =>
 const getSolutionKey = (
   lessonId: AdditionSubtractionTo20LessonId,
   operation: "add" | "subtract",
-): SolutionKey =>
-  lessonId === "story-problems"
-    ? operation === "add" ? "storyAdd" : "storySubtract"
-    : SOLUTION_KEYS[lessonId];
+): SolutionKey => {
+  if (lessonId === "story-problems") {
+    return operation === "add" ? "storyAdd" : "storySubtract";
+  }
+  switch (lessonId) {
+    case "k2-add-no-carry":
+      return "addNoCarry";
+    case "k2-add-with-carry":
+      return "addWithCarry";
+    case "k2-subtract-no-borrow":
+      return "subtractNoBorrow";
+    case "k2-subtract-with-borrow":
+      return "subtractWithBorrow";
+    case "k2-operation-family":
+      return operation === "add" ? "factAdd" : "factSubtract";
+    default:
+      return SOLUTION_KEYS[lessonId];
+  }
+};
 
 const fillSolution = (text: string, a: number, b: number, operation: "add" | "subtract") => {
   const result = operation === "add" ? a + b : a - b;
@@ -65,6 +86,11 @@ const fillSolution = (text: string, a: number, b: number, operation: "add" | "su
     tensB,
     onesB,
     onesResult: operation === "add" ? onesA + onesB : onesA - onesB,
+    onesTotal: onesA + onesB,
+    onesRemainder: (onesA + onesB) % 10,
+    onesAfterBorrow: onesA + 10,
+    tensAfterBorrow: tensA - 10,
+    tensWithCarry: tensA + tensB + (onesA + onesB >= 10 ? 10 : 0),
     bridge,
     remainder,
   };
@@ -260,6 +286,187 @@ const lessonMascot = (operation: "add" | "subtract", xStart: number, xEnd: numbe
     </g>
   );
 
+const TensOnesVisual = ({
+  a,
+  b,
+  operation,
+  label,
+  animated = false,
+}: {
+  a: number;
+  b: number;
+  operation: "add" | "subtract";
+  label: string;
+  animated?: boolean;
+}) => {
+  const renderBlocks = (number: number, x: number, color: string, key: string) => (
+    <g key={key}>
+      <rect x={x} y="18" width="298" height="184" rx="20" fill="#ffffff" fillOpacity=".76" stroke={color} strokeOpacity=".5" strokeWidth="2" />
+      <text x={x + 149} y="46" textAnchor="middle" fill="#334155" fontSize="27" fontWeight="900">{number}</text>
+      <text x={x + 42} y="67" textAnchor="middle" fill="#64748b" fontSize="12" fontWeight="800">×10</text>
+      <text x={x + 149} y="176" textAnchor="middle" fill="#64748b" fontSize="12" fontWeight="800">×1</text>
+      {Array.from({ length: Math.floor(number / 10) }, (_, index) => (
+        <g key={`${key}-ten-${index}`} className={animated ? "math-item-pop" : undefined} style={{ animationDelay: `${index * 65}ms` }}>
+          <rect x={x + 31 + index * 25} y="77" width="18" height="76" rx="5" fill={color} stroke="#ffffff" strokeWidth="2" />
+          <path d={`M${x + 33 + index * 25} 94h14m-14 16h14m-14 16h14m-14 16h14`} stroke="#ffffff" strokeOpacity=".75" strokeWidth="2" />
+        </g>
+      ))}
+      {Array.from({ length: number % 10 }, (_, index) => (
+        <circle
+          key={`${key}-one-${index}`}
+          className={animated ? "math-item-slide-in" : undefined}
+          style={{ animationDelay: `${(Math.floor(number / 10) + index) * 70}ms` }}
+          cx={x + 64 + index * 21}
+          cy="160"
+          r="8"
+          fill={ITEM_COLORS[index % ITEM_COLORS.length]}
+          stroke="#ffffff"
+          strokeWidth="2"
+        />
+      ))}
+    </g>
+  );
+
+  return (
+    <figure className="mx-auto w-full max-w-3xl">
+      <svg viewBox="0 0 760 220" role="img" aria-label={label} className="mx-auto w-full">
+        <title>{label}</title>
+        <rect x="3" y="3" width="754" height="214" rx="24" fill="#f0f9ff" stroke="#bae6fd" strokeWidth="3" />
+        {renderBlocks(a, 32, "#38bdf8", "first")}
+        {renderBlocks(b, 430, "#a78bfa", "second")}
+        <circle cx="380" cy="111" r="31" fill={operation === "add" ? "#ede9fe" : "#ffedd5"} />
+        <text x="380" y="124" textAnchor="middle" fill={operation === "add" ? "#6d28d9" : "#c2410c"} fontSize="38" fontWeight="900">
+          {operation === "add" ? "+" : "−"}
+        </text>
+        {animated && <path className="math-twinkle" d="m380 56 4 9 10 1-8 6 3 10-9-5-8 5 3-10-8-6 10-1z" fill="#facc15" />}
+      </svg>
+    </figure>
+  );
+};
+
+const ColumnMethodVisual = ({
+  a,
+  b,
+  operation,
+  label,
+  animated = false,
+}: {
+  a: number;
+  b: number;
+  operation: "add" | "subtract";
+  label: string;
+  animated?: boolean;
+}) => {
+  const isAddition = operation === "add";
+  const result = isAddition ? a + b : a - b;
+  const carry = isAddition && (a % 10) + (b % 10) >= 10;
+  const borrow = !isAddition && a % 10 < b % 10;
+  const tensA = Math.floor(a / 10);
+  const onesA = a % 10;
+  const tensB = Math.floor(b / 10);
+  const onesB = b % 10;
+
+  return (
+    <figure className="mx-auto w-full max-w-2xl">
+      <svg viewBox="0 0 620 280" role="img" aria-label={label} className="mx-auto w-full">
+        <title>{label}</title>
+        <rect x="3" y="3" width="614" height="274" rx="24" fill={isAddition ? "#f5f3ff" : "#fff7ed"} stroke={isAddition ? "#c4b5fd" : "#fdba74"} strokeWidth="3" />
+        <text x="310" y="39" textAnchor="middle" fill="#64748b" fontSize="14" fontWeight="800">10</text>
+        <text x="411" y="39" textAnchor="middle" fill="#64748b" fontSize="14" fontWeight="800">1</text>
+        {carry && <text className={animated ? "math-twinkle" : undefined} x="310" y="66" textAnchor="middle" fill="#ea580c" fontSize="19" fontWeight="900">1</text>}
+        {borrow && (
+          <>
+            <text className={animated ? "math-twinkle" : undefined} x="310" y="66" textAnchor="middle" fill="#ea580c" fontSize="16" fontWeight="900">{tensA - 1}</text>
+            <text className={animated ? "math-twinkle" : undefined} x="411" y="66" textAnchor="middle" fill="#ea580c" fontSize="16" fontWeight="900">{onesA + 10}</text>
+          </>
+        )}
+        <g className={animated ? "math-item-pop" : undefined}>
+          <text x="310" y="111" textAnchor="middle" fill="#1e293b" fontSize="31" fontWeight="900">{tensA}</text>
+          <text x="411" y="111" textAnchor="middle" fill="#1e293b" fontSize="31" fontWeight="900">{onesA}</text>
+        </g>
+        <text x="235" y="158" textAnchor="middle" fill={isAddition ? "#6d28d9" : "#c2410c"} fontSize="30" fontWeight="900">{isAddition ? "+" : "−"}</text>
+        <g className={animated ? "math-item-slide-in" : undefined}>
+          <text x="310" y="158" textAnchor="middle" fill="#334155" fontSize="31" fontWeight="900">{tensB}</text>
+          <text x="411" y="158" textAnchor="middle" fill="#334155" fontSize="31" fontWeight="900">{onesB}</text>
+        </g>
+        <path d="M265 174h195" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+        <g className={animated ? "math-operation-badge" : undefined}>
+          <rect x="267" y="190" width="191" height="58" rx="17" fill={isAddition ? "#dcfce7" : "#dbeafe"} />
+          <text x="310" y="230" textAnchor="middle" fill="#166534" fontSize="31" fontWeight="900">{Math.floor(result / 10)}</text>
+          <text x="411" y="230" textAnchor="middle" fill="#166534" fontSize="31" fontWeight="900">{result % 10}</text>
+        </g>
+        {animated && <circle className="math-finish-pulse" cx="487" cy="218" r="9" fill="#facc15" />}
+      </svg>
+    </figure>
+  );
+};
+
+const FactFamilyVisual = ({
+  a,
+  b,
+  operation,
+  label,
+  animated = false,
+}: {
+  a: number;
+  b: number;
+  operation: "add" | "subtract";
+  label: string;
+  animated?: boolean;
+}) => {
+  const whole = operation === "add" ? a + b : a;
+  const firstPart = operation === "add" ? a : a - b;
+  const secondPart = b;
+  const check = operation === "add" ? `${whole} − ${b} = ${a}` : `${a - b} + ${b} = ${a}`;
+
+  return (
+    <figure className="mx-auto w-full max-w-3xl">
+      <svg viewBox="0 0 760 300" role="img" aria-label={label} className="mx-auto w-full">
+        <title>{label}</title>
+        <rect x="3" y="3" width="754" height="294" rx="24" fill="#fdf2f8" stroke="#fbcfe8" strokeWidth="3" />
+        <path d="M240 91 380 205 520 91" fill="none" stroke="#c084fc" strokeWidth="5" strokeDasharray="9 8" className={animated ? "math-hop-path" : undefined} />
+        <g className={animated ? "math-item-pop" : undefined}>
+          <rect x="154" y="47" width="172" height="78" rx="23" fill="#dbeafe" stroke="#38bdf8" strokeWidth="3" />
+          <text x="240" y="96" textAnchor="middle" fill="#075985" fontSize="31" fontWeight="900">{firstPart}</text>
+        </g>
+        <g className={animated ? "math-item-slide-in" : undefined}>
+          <rect x="434" y="47" width="172" height="78" rx="23" fill="#ede9fe" stroke="#8b5cf6" strokeWidth="3" />
+          <text x="520" y="96" textAnchor="middle" fill="#5b21b6" fontSize="31" fontWeight="900">{secondPart}</text>
+        </g>
+        <g className={animated ? "math-operation-badge" : undefined}>
+          <rect x="294" y="175" width="172" height="72" rx="22" fill="#dcfce7" stroke="#22c55e" strokeWidth="3" />
+          <text x="380" y="221" textAnchor="middle" fill="#166534" fontSize="31" fontWeight="900">{whole}</text>
+        </g>
+        <text x="380" y="274" textAnchor="middle" fill="#475569" fontSize="19" fontWeight="800">
+          {operation === "add" ? `${a} + ${b} = ${whole}` : `${a} − ${b} = ${whole - b}`}
+        </text>
+        {animated && <path className="math-twinkle" d="m675 49 5 11 12 1-9 7 3 12-11-6-10 6 3-12-9-7 12-1z" fill="#facc15" />}
+      </svg>
+      <p className="sr-only">{check}</p>
+    </figure>
+  );
+};
+
+const Grade2Visual = ({
+  lessonId,
+  example,
+  label,
+  animated = false,
+}: {
+  lessonId: AdditionSubtractionTo100LessonId;
+  example: Example;
+  label: string;
+  animated?: boolean;
+}) => {
+  if (lessonId === "k2-add-no-carry" || lessonId === "k2-subtract-no-borrow") {
+    return <TensOnesVisual a={example.a} b={example.b} operation={example.operation} label={label} animated={animated} />;
+  }
+  if (lessonId === "k2-add-with-carry" || lessonId === "k2-subtract-with-borrow") {
+    return <ColumnMethodVisual a={example.a} b={example.b} operation={example.operation} label={label} animated={animated} />;
+  }
+  return <FactFamilyVisual a={example.a} b={example.b} operation={example.operation} label={label} animated={animated} />;
+};
+
 const ExampleVisual = ({
   lessonId,
   example,
@@ -269,7 +476,9 @@ const ExampleVisual = ({
   example: Example;
   label: string;
 }) =>
-  lessonId === "addition-strategies" || lessonId === "subtraction-strategies" ? (
+  isGrade2Lesson(lessonId) ? (
+    <Grade2Visual lessonId={lessonId} example={example} label={label} />
+  ) : lessonId === "addition-strategies" || lessonId === "subtraction-strategies" ? (
     <NumberLineVisual a={example.a} b={example.b} operation={example.operation} label={label} />
   ) : (
     <CounterGroupsVisual a={example.a} b={example.b} operation={example.operation} label={label} />
@@ -287,7 +496,9 @@ const ChallengeVisual = ({
   replayKey: number;
 }) => (
   <div key={replayKey}>
-    {lessonId === "addition-strategies" || lessonId === "subtraction-strategies" ? (
+    {isGrade2Lesson(lessonId) ? (
+      <Grade2Visual lessonId={lessonId} example={example} label={label} animated />
+    ) : lessonId === "addition-strategies" || lessonId === "subtraction-strategies" ? (
       <NumberLineVisual a={example.a} b={example.b} operation={example.operation} label={label} animated />
     ) : (
       <CounterGroupsVisual a={example.a} b={example.b} operation={example.operation} label={label} animated />
@@ -309,9 +520,9 @@ const celebrate = (index: number) => (
   </svg>
 );
 
-const getChoices = (result: number) =>
+const getChoices = (result: number, maxValue = 20) =>
   [result, result - 1, result + 1, result + 2, result - 2, 0, 20]
-    .filter((choice, index, options) => choice >= 0 && choice <= 20 && options.indexOf(choice) === index)
+    .filter((choice, index, options) => choice >= 0 && choice <= maxValue && options.indexOf(choice) === index)
     .slice(0, 3);
 
 const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
@@ -320,6 +531,7 @@ const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
   const { isDark, theme } = useTheme();
   const content = pickLang(SD_ADD_SUBTRACT_TO_20_TRANSLATIONS, language);
   const lesson = content.lessons[lessonId];
+  const grade2Lesson = isGrade2Lesson(lessonId);
   const [roundIndex, setRoundIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
@@ -327,7 +539,7 @@ const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
   const [replayKey, setReplayKey] = useState(0);
   const challenge = lesson.examples[roundIndex % lesson.examples.length];
   const result = getResult(challenge);
-  const choices = getChoices(result);
+  const choices = getChoices(result, grade2Lesson ? 100 : 20);
   const outerBg = isDark
     ? "gradient-space"
     : theme === "pastel"
@@ -451,7 +663,7 @@ const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
         <header className={`mb-6 rounded-3xl border p-5 shadow-lg shadow-cyan-950/10 md:p-8 ${card}`}>
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-600 dark:text-cyan-300">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            {content.common.gradeLabel}
+            {grade2Lesson ? content.common.grade2Label : content.common.gradeLabel}
           </div>
           <h1 className="font-display text-2xl font-extrabold leading-tight md:text-4xl">{renderMath(lesson.title)}</h1>
           <p className={`mt-2 text-sm leading-relaxed md:text-base ${muted}`}>{lesson.subtitle}</p>
@@ -468,7 +680,14 @@ const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
           </blockquote>
           <div className={`mt-5 rounded-2xl border p-3 md:p-4 ${isDark ? "border-white/10 bg-white/5" : "border-cyan-100 bg-white/75"}`}>
             <p className={`mb-3 text-center text-sm font-bold ${muted}`}>{lesson.visualLabel}</p>
-            {lessonId === "addition-strategies" || lessonId === "subtraction-strategies" ? (
+            {grade2Lesson ? (
+              <Grade2Visual
+                lessonId={lessonId}
+                example={lesson.examples[0]}
+                label={lesson.visualLabel}
+                animated
+              />
+            ) : lessonId === "addition-strategies" || lessonId === "subtraction-strategies" ? (
               <NumberLineVisual
                 a={lesson.examples[0].a}
                 b={lesson.examples[0].b}

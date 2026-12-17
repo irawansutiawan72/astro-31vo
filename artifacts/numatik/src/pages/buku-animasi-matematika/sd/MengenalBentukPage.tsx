@@ -19,6 +19,7 @@ const PALETTE: Record<ShapeKey, { fill: string; accent: string; stroke: string }
   triangle: { fill: "#fde68a", accent: "#fbbf24", stroke: "#b45309" },
   square: { fill: "#86efac", accent: "#4ade80", stroke: "#15803d" },
   rectangle: { fill: "#7dd3fc", accent: "#38bdf8", stroke: "#0369a1" },
+  quadrilateral: { fill: "#c4b5fd", accent: "#a78bfa", stroke: "#6d28d9" },
   cube: { fill: "#c4b5fd", accent: "#a78bfa", stroke: "#6d28d9" },
   cuboid: { fill: "#93c5fd", accent: "#60a5fa", stroke: "#1d4ed8" },
   sphere: { fill: "#f9a8d4", accent: "#f472b6", stroke: "#be185d" },
@@ -47,7 +48,7 @@ const ShapeArtwork = ({
 }) => {
   const gradientId = `shape-fill-${useId().replace(/:/g, "")}`;
   const colors = PALETTE[shape];
-  const flat = shape === "circle" || shape === "triangle" || shape === "square" || shape === "rectangle";
+  const flat = shape === "circle" || shape === "triangle" || shape === "square" || shape === "rectangle" || shape === "quadrilateral";
 
   return (
     <figure className="mx-auto w-full max-w-[360px]">
@@ -74,6 +75,9 @@ const ShapeArtwork = ({
           )}
           {shape === "rectangle" && (
             <rect x="98" y="65" width="124" height="77" rx="8" fill={`url(#${gradientId})`} stroke={colors.stroke} strokeWidth="4" />
+          )}
+          {shape === "quadrilateral" && (
+            <polygon points="119,58 220,58 201,148 100,148" fill={`url(#${gradientId})`} stroke={colors.stroke} strokeWidth="4" strokeLinejoin="round" />
           )}
           {shape === "cube" && (
             <g stroke={colors.stroke} strokeWidth="3" strokeLinejoin="round">
@@ -111,11 +115,27 @@ const ShapeArtwork = ({
           )}
         </g>
         {showFeatures && flat && (
+          <g
+            className={animated ? "shape-feature-pulse" : undefined}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="5"
+            strokeDasharray="8 5"
+            strokeLinejoin="round"
+          >
+            {shape === "triangle" && <path d="M160 45 217 151 103 151Z" />}
+            {shape === "square" && <rect x="111" y="52" width="98" height="98" rx="8" />}
+            {shape === "rectangle" && <rect x="98" y="65" width="124" height="77" rx="8" />}
+            {shape === "quadrilateral" && <polygon points="119,58 220,58 201,148 100,148" />}
+            {shape === "circle" && <circle cx="160" cy="101" r="49" />}
+          </g>
+        )}
+        {showFeatures && flat && shape !== "circle" && (
           <g className={animated ? "shape-feature-pulse" : undefined} fill="#ffffff" stroke="#7c3aed" strokeWidth="3">
             {shape === "triangle" && <><circle cx="160" cy="45" r="6" /><circle cx="217" cy="151" r="6" /><circle cx="103" cy="151" r="6" /></>}
             {shape === "square" && <><circle cx="111" cy="52" r="6" /><circle cx="209" cy="52" r="6" /><circle cx="111" cy="150" r="6" /><circle cx="209" cy="150" r="6" /></>}
             {shape === "rectangle" && <><circle cx="98" cy="65" r="6" /><circle cx="222" cy="65" r="6" /><circle cx="98" cy="142" r="6" /><circle cx="222" cy="142" r="6" /></>}
-            {shape === "circle" && <circle cx="160" cy="52" r="6" />}
+            {shape === "quadrilateral" && <><circle cx="119" cy="58" r="6" /><circle cx="220" cy="58" r="6" /><circle cx="201" cy="148" r="6" /><circle cx="100" cy="148" r="6" /></>}
           </g>
         )}
         <g className={animated ? "shape-sparkles" : undefined} fill="#f59e0b">
@@ -161,12 +181,111 @@ const ShapeGallery = ({
   </div>
 );
 
+type ShapePlaygroundText = {
+  title: string;
+  description: string;
+  combineLabel: string;
+  splitLabel: string;
+  combinedStatus: string;
+  splitStatus: string;
+};
+
+const ShapeWorkshop = ({
+  copy,
+  isDark,
+}: {
+  copy: ShapePlaygroundText;
+  isDark: boolean;
+}) => {
+  const [isSplit, setIsSplit] = useState(false);
+
+  const setPuzzleState = (split: boolean) => {
+    if (split === isSplit) return;
+    playPopSound();
+    setIsSplit(split);
+  };
+
+  return (
+    <section className={`mb-7 overflow-hidden rounded-3xl border p-5 shadow-lg md:p-7 ${isDark ? "border-amber-300/20 bg-slate-950/75 text-white" : "border-amber-200 bg-gradient-to-br from-amber-50 via-white to-cyan-50 text-slate-800"}`}>
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className={`text-xl font-extrabold ${isDark ? "text-amber-200" : "text-amber-900"}`}>{copy.title}</h2>
+        <p className={`mt-2 text-sm leading-relaxed ${isDark ? "text-white/70" : "text-slate-600"}`}>{copy.description}</p>
+      </div>
+      <svg viewBox="0 0 640 300" role="img" aria-label={isSplit ? copy.splitStatus : copy.combinedStatus} className="mx-auto mt-3 w-full max-w-2xl">
+        <defs>
+          <linearGradient id="shape-puzzle-left" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stopColor="#fcd34d" />
+            <stop offset="100%" stopColor="#fb923c" />
+          </linearGradient>
+          <linearGradient id="shape-puzzle-right" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stopColor="#67e8f9" />
+            <stop offset="100%" stopColor="#38bdf8" />
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="634" height="294" rx="30" fill={isDark ? "#0f172a" : "#ffffff"} stroke={isDark ? "#334155" : "#bae6fd"} strokeWidth="3" />
+        <circle cx="278" cy="146" r="120" fill="#fef3c7" fillOpacity={isDark ? ".1" : ".55"} />
+        <g className={isSplit ? "shape-puzzle-split" : "shape-puzzle-whole"}>
+          <g className="shape-puzzle-piece shape-puzzle-first">
+            <polygon points="180,46 380,46 380,246" fill="url(#shape-puzzle-left)" stroke="#b45309" strokeWidth="4" strokeLinejoin="round" />
+            <circle cx="342" cy="88" r="5" fill="#422006" />
+            <circle cx="366" cy="112" r="5" fill="#422006" />
+            <path d="M344 121q11 13 22 0" fill="none" stroke="#7c2d12" strokeWidth="3" strokeLinecap="round" />
+          </g>
+          <g className="shape-puzzle-piece shape-puzzle-second">
+            <polygon points="180,46 180,246 380,246" fill="url(#shape-puzzle-right)" stroke="#0369a1" strokeWidth="4" strokeLinejoin="round" />
+            <circle cx="216" cy="174" r="5" fill="#0c4a6e" />
+            <circle cx="240" cy="198" r="5" fill="#0c4a6e" />
+            <path d="M218 207q11 13 22 0" fill="none" stroke="#075985" strokeWidth="3" strokeLinecap="round" />
+          </g>
+        </g>
+        <path className="shape-workshop-sparkle" d="m93 73 6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="#facc15" />
+        <path className="shape-workshop-sparkle" d="m451 202 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#c084fc" />
+        <g className="shape-workshop-buddy">
+          <path d="m508 109-8-20 23 10m35 10 8-20-23 10" fill="#fdba74" stroke="#c2410c" strokeWidth="3" strokeLinejoin="round" />
+          <circle cx="535" cy="145" r="37" fill="#fb923c" stroke="#c2410c" strokeWidth="3" />
+          <ellipse cx="535" cy="153" rx="24" ry="17" fill="#fff7ed" />
+          <circle cx="523" cy="137" r="4" fill="#431407" />
+          <circle cx="547" cy="137" r="4" fill="#431407" />
+          <circle cx="510" cy="151" r="5" fill="#fb7185" />
+          <circle cx="560" cy="151" r="5" fill="#fb7185" />
+          <path d="M528 158q7 8 14 0" fill="none" stroke="#9a3412" strokeWidth="3" strokeLinecap="round" />
+          <path d="M512 179v10m30-10v10" stroke="#9a3412" strokeWidth="5" strokeLinecap="round" />
+          <text x="535" y="216" textAnchor="middle" fill={isDark ? "#fff" : "#7c2d12"} fontSize="13" fontWeight="900">Piko</text>
+        </g>
+      </svg>
+      <p className={`mt-1 text-center text-sm font-bold ${isDark ? "text-cyan-100" : "text-cyan-900"}`} aria-live="polite">
+        {isSplit ? copy.splitStatus : copy.combinedStatus}
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          aria-pressed={!isSplit}
+          onClick={() => setPuzzleState(false)}
+          className={`min-h-11 rounded-xl border-2 px-4 py-2 text-sm font-extrabold transition active:scale-95 ${!isSplit ? "border-emerald-500 bg-emerald-100 text-emerald-900 ring-2 ring-emerald-300" : "border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50"}`}
+        >
+          {copy.combineLabel}
+        </button>
+        <button
+          type="button"
+          aria-pressed={isSplit}
+          onClick={() => setPuzzleState(true)}
+          className={`min-h-11 rounded-xl border-2 px-4 py-2 text-sm font-extrabold transition active:scale-95 ${isSplit ? "border-violet-500 bg-violet-100 text-violet-900 ring-2 ring-violet-300" : "border-violet-300 bg-white text-violet-800 hover:bg-violet-50"}`}
+        >
+          {copy.splitLabel}
+        </button>
+      </div>
+    </section>
+  );
+};
+
 const MengenalBentukPage = ({ lessonId }: Props) => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark, theme } = useTheme();
   const content = pickLang(SD_SHAPES_TRANSLATIONS, language);
   const lesson = content.lessons[lessonId];
+  const isGrade2Lesson = lessonId.startsWith("k2-");
+  const isFeatureLesson = lessonId === "plane-features" || lessonId === "k2-plane-features";
   const [selectedShape, setSelectedShape] = useState<ShapeKey>(lesson.examples[0].shape);
   const [roundIndex, setRoundIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<ShapeKey | null>(null);
@@ -245,6 +364,14 @@ const MengenalBentukPage = ({ lessonId }: Props) => {
           from { opacity: 0; transform: translateY(14px) scale(.96); }
           to { opacity: 1; transform: translateY(0) scale(1); }
         }
+        @keyframes workshopBuddy {
+          0%, 100% { transform: translateY(0) rotate(-2deg); }
+          50% { transform: translateY(-7px) rotate(2deg); }
+        }
+        @keyframes workshopSparkle {
+          0%, 100% { opacity: .35; transform: scale(.7) rotate(0deg); }
+          50% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+        }
         .shape-float { transform-box: fill-box; transform-origin: center; animation: shapeFloat 2.5s ease-in-out infinite; }
         .shape-turn { transform-box: fill-box; transform-origin: center; animation: shapeTurn 2.8s ease-in-out infinite; }
         .shape-orbit { transform-box: fill-box; transform-origin: center; animation: shapeOrbit 13s linear infinite; }
@@ -258,10 +385,18 @@ const MengenalBentukPage = ({ lessonId }: Props) => {
         .shape-feature-pulse circle:nth-child(3) { animation-delay: .36s; }
         .shape-feature-pulse circle:nth-child(4) { animation-delay: .54s; }
         .shape-gallery-card { animation: galleryEntrance .55s cubic-bezier(.2,.75,.3,1) both; }
+        .shape-puzzle-piece { transform-box: fill-box; transform-origin: center; transition: transform .75s cubic-bezier(.2,.75,.3,1); }
+        .shape-puzzle-split .shape-puzzle-first { transform: translate(37px, -15px) rotate(5deg); }
+        .shape-puzzle-split .shape-puzzle-second { transform: translate(-37px, 15px) rotate(-5deg); }
+        .shape-workshop-buddy { transform-box: fill-box; transform-origin: center; animation: workshopBuddy 1.8s ease-in-out infinite; }
+        .shape-workshop-sparkle { transform-box: fill-box; transform-origin: center; animation: workshopSparkle 1.2s ease-in-out infinite; }
+        .shape-workshop-sparkle:nth-of-type(2) { animation-delay: .45s; }
+        .shape-feature-pulse path, .shape-feature-pulse circle { transform-box: fill-box; transform-origin: center; animation: featurePulse 1s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .shape-float, .shape-turn, .shape-orbit, .shape-aura, .shape-sparkles path, .shape-sparkles circle, .shape-feature-pulse, .shape-gallery-card {
+          .shape-float, .shape-turn, .shape-orbit, .shape-aura, .shape-sparkles path, .shape-sparkles circle, .shape-feature-pulse, .shape-gallery-card, .shape-workshop-buddy, .shape-workshop-sparkle {
             animation: none !important;
           }
+          .shape-puzzle-piece { transition: none !important; }
           .shape-gallery-card { opacity: 1; transform: none; }
         }
       `}</style>
@@ -270,7 +405,7 @@ const MengenalBentukPage = ({ lessonId }: Props) => {
         <header className={`mb-6 rounded-3xl border p-5 shadow-lg shadow-cyan-950/10 md:p-8 ${card}`}>
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-600 dark:text-cyan-300">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            {content.common.gradeLabel}
+            {isGrade2Lesson ? content.common.grade2Label : content.common.gradeLabel}
           </div>
           <h1 className="font-display text-2xl font-extrabold leading-tight md:text-4xl">{renderMath(lesson.title)}</h1>
           <p className={`mt-2 text-sm leading-relaxed md:text-base ${muted}`}>{lesson.subtitle}</p>
@@ -299,7 +434,7 @@ const MengenalBentukPage = ({ lessonId }: Props) => {
                 shape={selectedShape}
                 label={content.common.shapes[selectedShape]}
                 animated
-                showFeatures={lessonId === "plane-features"}
+                showFeatures={isFeatureLesson}
               />
               <div>
                 <h3 className={`text-lg font-extrabold ${isDark ? "text-cyan-100" : "text-cyan-900"}`}>{content.common.shapes[selectedShape]}</h3>
@@ -308,6 +443,10 @@ const MengenalBentukPage = ({ lessonId }: Props) => {
             </div>
           </div>
         </section>
+
+        {"playground" in lesson && lesson.playground && (
+          <ShapeWorkshop copy={lesson.playground} isDark={isDark} />
+        )}
 
         <section className={`mb-7 rounded-2xl border p-5 md:p-6 ${isDark ? "border-violet-400/20 bg-violet-950/35" : "border-violet-200 bg-violet-50/80"}`}>
           <h2 className={`mb-4 text-lg font-extrabold ${isDark ? "text-violet-200" : "text-violet-900"}`}>{lesson.stepsTitle}</h2>
@@ -362,7 +501,7 @@ const MengenalBentukPage = ({ lessonId }: Props) => {
           </div>
           <div className="p-4 md:p-6">
             <div key={roundIndex} className="shape-game-stage">
-              <ShapeArtwork shape={challenge.shape} label={content.common.shapes[challenge.shape]} animated showFeatures={lessonId === "plane-features"} />
+              <ShapeArtwork shape={challenge.shape} label={content.common.shapes[challenge.shape]} animated showFeatures={isFeatureLesson} />
             </div>
             <p className={`mt-3 text-center text-sm font-bold ${muted}`}>{content.common.activityPrompt}</p>
             <p className="mx-auto mt-2 max-w-2xl text-center text-base font-semibold leading-relaxed md:text-lg" aria-live="polite">

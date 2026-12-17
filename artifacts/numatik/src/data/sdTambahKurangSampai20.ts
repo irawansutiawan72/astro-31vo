@@ -1,11 +1,16 @@
 import type { Language } from "@/contexts/LanguageContext";
+import {
+  SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS,
+  type AdditionSubtractionTo100LessonId,
+} from "@/data/sdTambahKurangSampai100Kelas2";
 
 export type AdditionSubtractionTo20LessonId =
   | "addition-no-carry"
   | "addition-strategies"
   | "subtraction-no-borrow"
   | "subtraction-strategies"
-  | "story-problems";
+  | "story-problems"
+  | AdditionSubtractionTo100LessonId;
 
 const id = {
   common: {
@@ -695,11 +700,37 @@ const ru: Translation = {
   },
 };
 
+type Grade2Translation = (typeof SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS)["id"];
+type ExtendedTranslation = Translation & {
+  common: Translation["common"] & {
+    grade2Label: string;
+    solutionTemplates: Translation["common"]["solutionTemplates"] &
+      Grade2Translation["common"]["solutionTemplates"];
+  };
+  lessons: Translation["lessons"] & Grade2Translation["lessons"];
+};
+
+const addGrade2Lessons = (
+  content: Translation,
+  grade2: Grade2Translation,
+): ExtendedTranslation => ({
+  ...content,
+  common: {
+    ...content.common,
+    grade2Label: grade2.common.grade2Label,
+    solutionTemplates: {
+      ...content.common.solutionTemplates,
+      ...grade2.common.solutionTemplates,
+    },
+  },
+  lessons: { ...content.lessons, ...grade2.lessons },
+});
+
 export const SD_ADD_SUBTRACT_TO_20_TRANSLATIONS = {
-  id,
-  en,
-  "ms-MY": msMY,
-  ja,
-  "zh-CN": zhCN,
-  ru,
-} satisfies Record<Language, Translation>;
+  id: addGrade2Lessons(id, SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS.id),
+  en: addGrade2Lessons(en, SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS.en),
+  "ms-MY": addGrade2Lessons(msMY, SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS["ms-MY"]),
+  ja: addGrade2Lessons(ja, SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS.ja),
+  "zh-CN": addGrade2Lessons(zhCN, SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS["zh-CN"]),
+  ru: addGrade2Lessons(ru, SD_GRADE_2_ADD_SUBTRACT_TRANSLATIONS.ru),
+} satisfies Record<Language, ExtendedTranslation>;

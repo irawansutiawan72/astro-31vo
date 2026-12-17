@@ -8,9 +8,14 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
 import { useJenjang } from "@/hooks/useJenjang";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 import {
   SD_ANIMATED_BOOK_TOPICS,
   SD_ANIMATED_BOOK_TOPIC_ROUTES,
+  SD_GRADE_2_CHAPTER_TRANSLATIONS,
+  SD_GRADE_2_TOPIC_ROUTES,
+  SD_GRADE_3_TOPIC_ROUTES,
 } from "@/data/sdAnimatedBookTopics";
 
 type MenuKind = "materi" | "latihan" | "game" | "lkpd";
@@ -79,7 +84,9 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [jenjang] = useJenjang();
+  const { language } = useLanguage();
   const [openSdChapters, setOpenSdChapters] = useState<Set<string>>(new Set());
+  const grade2Chapters = pickLang(SD_GRADE_2_CHAPTER_TRANSLATIONS, language);
   const isSdAnimatedBook = kind === "materi" && jenjang === "sd";
   const light = theme !== "dark" && theme !== "ocean";
   const base =
@@ -156,9 +163,8 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
                   >
                     Kelas {gradeItem.grade}
                   </h2>
-                  {"chapters" in gradeItem ? (
-                    <div className="flex flex-col gap-3">
-                      {gradeItem.chapters.map((chapter) => {
+                  <div className="flex flex-col gap-3">
+                    {(gradeItem.grade === 2 ? grade2Chapters : gradeItem.chapters).map((chapter, chapterIndex) => {
                         const isOpen = openSdChapters.has(chapter.title);
                         return (
                           <div key={chapter.title} className="flex flex-col gap-2">
@@ -179,8 +185,15 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
                             </button>
                             {isOpen && (
                               <div className="ml-3 flex flex-col gap-2 border-l pl-3">
-                                {chapter.topics.map((topic) => {
-                                  const topicPath = SD_ANIMATED_BOOK_TOPIC_ROUTES[topic];
+                                {chapter.topics.map((topic, topicIndex) => {
+                                  const topicPath =
+                                    gradeItem.grade === 2
+                                      ? SD_GRADE_2_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
+                                      : gradeItem.grade === 1
+                                        ? SD_ANIMATED_BOOK_TOPIC_ROUTES[topic]
+                                        : gradeItem.grade === 3
+                                          ? SD_GRADE_3_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
+                                          : undefined;
                                   return (
                                     <button
                                       key={topic}
@@ -220,29 +233,8 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
                             )}
                           </div>
                         );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="flex flex-col gap-3">
-                      {gradeItem.topics.map((topic) => (
-                        <button
-                          key={topic}
-                          type="button"
-                          disabled
-                          aria-disabled="true"
-                          className={`group flex w-full items-center gap-4 rounded-xl px-5 py-4 text-left opacity-60 cursor-not-allowed ${light ? "bg-white/70 border border-slate-200" : "bg-card/50 border border-border"}`}
-                        >
-                          <BookOpen className="w-5 h-5 shrink-0 text-primary" />
-                          <span className={`font-body text-sm ${light ? "text-slate-800" : "text-white"}`}>
-                            {topic}
-                          </span>
-                          <span className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
-                            Segera hadir
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                    })}
+                  </div>
                 </section>
               ))}
             </div>

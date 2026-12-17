@@ -1,7 +1,11 @@
 import type { Language } from "@/contexts/LanguageContext";
+import {
+  SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS,
+  type Grade2PlaneShapeLessonId,
+} from "@/data/sdBangunDatarKelas2";
 
-export type ShapeLessonId = "plane-shapes" | "plane-features" | "solid-shapes" | "shape-groups";
-export type ShapeKey = "circle" | "triangle" | "square" | "rectangle" | "cube" | "cuboid" | "sphere" | "cylinder" | "cone";
+export type ShapeLessonId = "plane-shapes" | "plane-features" | "solid-shapes" | "shape-groups" | Grade2PlaneShapeLessonId;
+export type ShapeKey = "circle" | "triangle" | "square" | "rectangle" | "quadrilateral" | "cube" | "cuboid" | "sphere" | "cylinder" | "cone";
 
 const id = {
   common: {
@@ -22,13 +26,15 @@ const id = {
     difficulty: { easy: "Mudah", medium: "Sedang", hard: "Sulit" },
     shapes: {
       circle: "Lingkaran", triangle: "Segitiga", square: "Persegi", rectangle: "Persegi panjang",
+      quadrilateral: "Segiempat",
       cube: "Kubus", cuboid: "Balok", sphere: "Bola", cylinder: "Tabung", cone: "Kerucut",
     },
     facts: {
       circle: "Bentuknya bulat dan melengkung. Tidak ada sudut.",
       triangle: "Memiliki $3$ sisi lurus dan $3$ sudut.",
-      square: "Memiliki $4$ sisi sama panjang dan $4$ sudut.",
+      square: "Memiliki $4$ sisi sama panjang dan $4$ sudut siku-siku.",
       rectangle: "Memiliki $4$ sisi dan $4$ sudut. Sisi yang berhadapan sama panjang, tetapi dua pasang sisinya berbeda panjang.",
+      quadrilateral: "Bangun datar dengan $4$ sisi lurus dan $4$ sudut. Persegi dan persegi panjang adalah contohnya.",
       cube: "Bangun ruang dengan $6$ sisi berbentuk persegi yang sama besar.",
       cuboid: "Bangun ruang seperti kotak, dengan sisi-sisi berbentuk persegi panjang.",
       sphere: "Bangun ruang bulat dengan permukaan melengkung, seperti bola.",
@@ -151,12 +157,13 @@ const en: Translation = {
     incorrect: "Not quite. Look at the shape and its features once more.",
     progressLabel: "Correct answers", back: "Back to Animated Math Book",
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
-    shapes: { circle: "Circle", triangle: "Triangle", square: "Square", rectangle: "Rectangle", cube: "Cube", cuboid: "Cuboid", sphere: "Sphere", cylinder: "Cylinder", cone: "Cone" },
+    shapes: { circle: "Circle", triangle: "Triangle", square: "Square", rectangle: "Rectangle", quadrilateral: "Quadrilateral", cube: "Cube", cuboid: "Cuboid", sphere: "Sphere", cylinder: "Cylinder", cone: "Cone" },
     facts: {
       circle: "It is round with a curved edge and no corners.",
       triangle: "It has $3$ straight sides and $3$ corners.",
-      square: "It has $4$ equal sides and $4$ corners.",
+      square: "It has $4$ equal sides and $4$ right angles.",
       rectangle: "It has $4$ sides and $4$ corners. Opposite sides are equal, and the two pairs have different lengths.",
+      quadrilateral: "A plane shape with $4$ straight sides and $4$ corners. Squares and rectangles are examples.",
       cube: "A solid shape with $6$ equal square faces.",
       cuboid: "A box-shaped solid with rectangular faces.",
       sphere: "A round solid with a curved surface, like a ball.",
@@ -244,11 +251,12 @@ const msMY: Translation = {
     incorrect: "Belum tepat. Perhatikan bentuk dan cirinya sekali lagi.",
     progressLabel: "Jawapan betul", back: "Kembali ke Buku Animasi Matematik",
     difficulty: { easy: "Mudah", medium: "Sederhana", hard: "Sukar" },
-    shapes: { circle: "Bulatan", triangle: "Segi tiga", square: "Segi empat sama", rectangle: "Segi empat tepat", cube: "Kubus", cuboid: "Kuboid", sphere: "Sfera", cylinder: "Silinder", cone: "Kon" },
+    shapes: { circle: "Bulatan", triangle: "Segi tiga", square: "Segi empat sama", rectangle: "Segi empat tepat", quadrilateral: "Segi empat", cube: "Kubus", cuboid: "Kuboid", sphere: "Sfera", cylinder: "Silinder", cone: "Kon" },
     facts: {
       circle: "Bentuknya bulat dan melengkung. Tiada bucu.", triangle: "Mempunyai $3$ sisi lurus dan $3$ bucu.",
-      square: "Mempunyai $4$ sisi sama panjang dan $4$ bucu.",
+      square: "Mempunyai $4$ sisi sama panjang dan $4$ sudut tegak.",
       rectangle: "Mempunyai $4$ sisi dan $4$ bucu. Sisi bertentangan sama panjang, tetapi kedua-dua pasang sisinya berbeza panjang.",
+      quadrilateral: "Bentuk 2D dengan $4$ sisi lurus dan $4$ bucu. Segi empat sama dan segi empat tepat ialah contohnya.",
       cube: "Bentuk tiga dimensi dengan $6$ permukaan segi empat sama yang sama besar.",
       cuboid: "Bentuk tiga dimensi seperti kotak, dengan permukaan segi empat tepat.",
       sphere: "Bentuk tiga dimensi yang bulat dan melengkung seperti bola.",
@@ -336,11 +344,12 @@ const ja: Translation = {
     incorrect: "もう一度、形と特徴をよく見てみましょう。",
     progressLabel: "正解数", back: "アニメーション数学ブックに戻る",
     difficulty: { easy: "基本", medium: "標準", hard: "発展" },
-    shapes: { circle: "円", triangle: "三角形", square: "正方形", rectangle: "長方形", cube: "立方体", cuboid: "直方体", sphere: "球", cylinder: "円柱", cone: "円すい" },
+    shapes: { circle: "円", triangle: "三角形", square: "正方形", rectangle: "長方形", quadrilateral: "四角形", cube: "立方体", cuboid: "直方体", sphere: "球", cylinder: "円柱", cone: "円すい" },
     facts: {
       circle: "丸く曲がったふちがあり、角はありません。", triangle: "$3$本のまっすぐな辺と$3$つの角があります。",
-      square: "同じ長さの辺が$4$本あり、角が$4$つあります。",
+      square: "同じ長さの辺が$4$本あり、直角が$4$つあります。",
       rectangle: "辺が$4$本、角が$4$つあります。向かい合う辺は同じ長さですが、二組の辺の長さは異なります。",
+      quadrilateral: "辺が$4$本、角が$4$つある平面図形です。正方形や長方形はその仲間です。",
       cube: "同じ大きさの正方形の面が$6$つある立体です。", cuboid: "長方形の面でできた箱のような立体です。",
       sphere: "ボールのように丸く、曲面のある立体です。",
       cylinder: "円の平らな面が$2$つと、曲面があります。",
@@ -424,11 +433,12 @@ const zhCN: Translation = {
     incorrect: "还不对，再观察一次形状和它的特点吧。",
     progressLabel: "答对次数", back: "返回动画数学书",
     difficulty: { easy: "简单", medium: "中等", hard: "困难" },
-    shapes: { circle: "圆形", triangle: "三角形", square: "正方形", rectangle: "长方形", cube: "正方体", cuboid: "长方体", sphere: "球体", cylinder: "圆柱体", cone: "圆锥体" },
+    shapes: { circle: "圆形", triangle: "三角形", square: "正方形", rectangle: "长方形", quadrilateral: "四边形", cube: "正方体", cuboid: "长方体", sphere: "球体", cylinder: "圆柱体", cone: "圆锥体" },
     facts: {
       circle: "外边是弯曲的圆圈，没有角。", triangle: "有$3$条直边和$3$个角。",
-      square: "有$4$条一样长的边和$4$个角。",
+      square: "有$4$条一样长的边和$4$个直角。",
       rectangle: "有$4$条边和$4$个角；相对的边长度相同，但两组边的长度不同。",
+      quadrilateral: "有$4$条直边和$4$个角的平面图形。正方形和长方形都是四边形。",
       cube: "有$6$个大小相同的正方形面的立体图形。",
       cuboid: "像盒子一样的立体图形，表面是长方形。",
       sphere: "像球一样圆圆的、有弯曲表面的立体图形。",
@@ -513,11 +523,12 @@ const ru: Translation = {
     incorrect: "Пока неверно. Ещё раз рассмотри форму и её признаки.",
     progressLabel: "Верных ответов", back: "Назад к анимированной книге математики",
     difficulty: { easy: "Лёгкий", medium: "Средний", hard: "Сложный" },
-    shapes: { circle: "Круг", triangle: "Треугольник", square: "Квадрат", rectangle: "Прямоугольник", cube: "Куб", cuboid: "Прямоугольный параллелепипед", sphere: "Шар", cylinder: "Цилиндр", cone: "Конус" },
+    shapes: { circle: "Круг", triangle: "Треугольник", square: "Квадрат", rectangle: "Прямоугольник", quadrilateral: "Четырёхугольник", cube: "Куб", cuboid: "Прямоугольный параллелепипед", sphere: "Шар", cylinder: "Цилиндр", cone: "Конус" },
     facts: {
       circle: "Он круглый, с изогнутым краем и без углов.", triangle: "У него $3$ прямые стороны и $3$ угла.",
-      square: "У него $4$ равные стороны и $4$ угла.",
+      square: "У него $4$ равные стороны и $4$ прямых угла.",
       rectangle: "У него $4$ стороны и $4$ угла. Противоположные стороны равны, но длины двух пар различаются.",
+      quadrilateral: "Плоская фигура с $4$ прямыми сторонами и $4$ углами. Квадрат и прямоугольник — её примеры.",
       cube: "Объёмная фигура с $6$ одинаковыми квадратными гранями.",
       cuboid: "Объёмная фигура в форме коробки с прямоугольными гранями.",
       sphere: "Круглая объёмная фигура с изогнутой поверхностью, как мяч.",
@@ -593,11 +604,26 @@ const ru: Translation = {
   },
 };
 
+type Grade2Translation = (typeof SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS)["id"];
+type ExtendedTranslation = Translation & {
+  common: Translation["common"] & { grade2Label: string };
+  lessons: Translation["lessons"] & Grade2Translation["lessons"];
+};
+
+const extendWithGrade2 = (
+  content: Translation,
+  grade2: Grade2Translation,
+): ExtendedTranslation => ({
+  ...content,
+  common: { ...content.common, grade2Label: grade2.common.grade2Label },
+  lessons: { ...content.lessons, ...grade2.lessons },
+});
+
 export const SD_SHAPES_TRANSLATIONS = {
-  id,
-  en,
-  "ms-MY": msMY,
-  ja,
-  "zh-CN": zhCN,
-  ru,
-} satisfies Record<Language, Translation>;
+  id: extendWithGrade2(id, SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS.id),
+  en: extendWithGrade2(en, SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS.en),
+  "ms-MY": extendWithGrade2(msMY, SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS["ms-MY"]),
+  ja: extendWithGrade2(ja, SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS.ja),
+  "zh-CN": extendWithGrade2(zhCN, SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS["zh-CN"]),
+  ru: extendWithGrade2(ru, SD_GRADE_2_PLANE_SHAPES_TRANSLATIONS.ru),
+} satisfies Record<Language, ExtendedTranslation>;
