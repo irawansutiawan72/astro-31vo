@@ -55,26 +55,34 @@ const TKASD2026Page = () => {
   };
 
   const selectAnswer = (questionNo: number, optionIndex: number) => {
-    if (selectedAnswers[questionNo] !== undefined) return;
     playPopSound();
-    setSelectedAnswers((previous) => ({ ...previous, [questionNo]: optionIndex }));
+    setSelectedAnswers((previous) => {
+      const next = { ...previous };
+      if (next[questionNo] === optionIndex) delete next[questionNo];
+      else next[questionNo] = optionIndex;
+      return next;
+    });
   };
 
   const selectComplexAnswer = (questionNo: number, optionIndex: number) => {
-    if ((selectedComplexAnswers[questionNo] ?? new Set<number>()).has(optionIndex)) return;
     playPopSound();
     setSelectedComplexAnswers((previous) => {
       const next = new Set(previous[questionNo] ?? []);
-      next.add(optionIndex);
+      if (next.has(optionIndex)) next.delete(optionIndex);
+      else next.add(optionIndex);
       return { ...previous, [questionNo]: next };
     });
   };
 
   const selectTrueFalse = (questionNo: number, rowIndex: number, answer: TrueFalseAnswer) => {
     const key = `${questionNo}-${rowIndex}`;
-    if (selectedTrueFalse[key] !== undefined) return;
     playPopSound();
-    setSelectedTrueFalse((previous) => ({ ...previous, [key]: answer }));
+    setSelectedTrueFalse((previous) => {
+      const next = { ...previous };
+      if (next[key] === answer) delete next[key];
+      else next[key] = answer;
+      return next;
+    });
   };
 
   const mutedText = isDark ? "text-white/60" : "text-gray-500";
@@ -86,12 +94,12 @@ const TKASD2026Page = () => {
   const correctChoice = isDark
     ? "bg-green-900/40 border-green-500/60 text-green-300 font-bold"
     : "bg-green-50 border-green-400 text-green-700 font-bold";
+  const selectedChoice = isDark
+    ? "bg-amber-900/40 border-amber-500/60 text-amber-200 font-bold"
+    : "bg-amber-50 border-amber-400 text-amber-700 font-bold";
   const incorrectChoice = isDark
     ? "bg-red-900/30 border-red-500/50 text-red-300"
     : "bg-red-50 border-red-400 text-red-600";
-  const disabledChoice = isDark
-    ? "bg-white/5 border-white/10 text-white/30"
-    : "bg-gray-50 border-gray-200 text-gray-400";
 
   return (
     <div className={`tka-soal-asli-page relative min-h-screen flex flex-col items-center overflow-x-hidden overflow-y-auto ${outerBg}`}>
@@ -138,9 +146,9 @@ const TKASD2026Page = () => {
         <section className={`mb-6 rounded-xl border p-4 ${isDark ? "border-amber-500/25 bg-amber-900/15" : "border-amber-300 bg-amber-50"}`}>
           <h2 className={`mb-2 text-xs font-bold ${isDark ? "text-amber-300" : "text-amber-700"}`}>PETUNJUK</h2>
           <ul className={`list-inside list-disc space-y-1 text-xs ${isDark ? "text-white/65" : "text-gray-600"}`}>
-            <li>Klik pilihan jawaban untuk melihat umpan balik. Jawaban tidak dapat diubah setelah diklik.</li>
-            <li>Pada pilihan ganda kompleks, klik semua opsi yang menurutmu benar.</li>
-            <li>Pada soal Benar/Salah, jawab setiap pernyataan satu per satu.</li>
+            <li>Klik pilihan untuk melihat umpan balik. Klik lagi untuk membatalkan atau pilih jawaban lain.</li>
+            <li>Pada pilihan ganda kompleks, klik semua opsi yang menurutmu benar dan klik ulang untuk membatalkan pilihan.</li>
+            <li>Pada soal Benar/Salah, jawab setiap pernyataan satu per satu; klik ulang untuk menghapus jawaban.</li>
             <li>Buka pembahasan untuk melihat jawaban, tips dan trik, serta langkah penyelesaian.</li>
           </ul>
         </section>
@@ -184,31 +192,41 @@ const TKASD2026Page = () => {
                   </div>
                 ))}
 
-                {question.options && question.correctOption !== undefined && (
+                {question.teksSetelahGambar && (
+                  <p className={`mb-3 whitespace-pre-line text-sm leading-relaxed ${isDark ? "text-white/90" : "text-gray-800"}`}>
+                    {renderMath(question.teksSetelahGambar)}
+                  </p>
+                )}
+
+                {question.options && question.correctOptions === undefined && (
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {question.options.map((option, index) => {
                       const selected = selectedAnswers[question.no];
-                      const answered = selected !== undefined;
+                      const hasKey = question.correctOption !== undefined;
                       const isCorrect = index === question.correctOption;
-                      const className = !answered
+                      const className = selected === undefined
                         ? `${choiceBase} ${neutralChoice} cursor-pointer active:scale-[0.99]`
-                        : isCorrect
-                          ? `${choiceBase} ${correctChoice}`
+                        : !hasKey
+                          ? selected === index
+                            ? `${choiceBase} ${selectedChoice} cursor-pointer`
+                            : `${choiceBase} ${neutralChoice} cursor-pointer`
                           : selected === index
-                            ? `${choiceBase} ${incorrectChoice}`
-                            : `${choiceBase} ${disabledChoice}`;
+                            ? isCorrect
+                              ? `${choiceBase} ${correctChoice} cursor-pointer`
+                              : `${choiceBase} ${incorrectChoice} cursor-pointer`
+                            : `${choiceBase} ${neutralChoice} cursor-pointer`;
                       return (
                         <button
                           key={index}
                           type="button"
-                          disabled={answered}
                           aria-pressed={selected === index}
                           onClick={() => selectAnswer(question.no, index)}
                           className={className}
                         >
                           <span>{renderMath(option)}</span>
-                          {answered && isCorrect && <span className="ml-2 font-bold text-green-500">✓</span>}
-                          {answered && selected === index && !isCorrect && <span className="ml-2 font-bold text-red-500">✗</span>}
+                          {hasKey && selected === index && isCorrect && <span className="ml-2 font-bold text-green-500">✓ Benar</span>}
+                          {hasKey && selected === index && !isCorrect && <span className="ml-2 font-bold text-red-500">✗ Salah</span>}
+                          {!hasKey && selected === index && <span className="ml-2 font-bold">Dipilih</span>}
                         </button>
                       );
                     })}
@@ -230,10 +248,9 @@ const TKASD2026Page = () => {
                         <button
                           key={index}
                           type="button"
-                          disabled={clicked}
                           aria-pressed={clicked}
                           onClick={() => selectComplexAnswer(question.no, index)}
-                          className={className}
+                          className={`${className} cursor-pointer`}
                         >
                           <span className="mr-2" aria-hidden="true">{clicked ? (isCorrect ? "☑" : "☒") : "☐"}</span>
                           {renderMath(option)}
@@ -244,7 +261,7 @@ const TKASD2026Page = () => {
                   </div>
                 )}
 
-                {question.pernyataan && question.correctStatements && (
+                {question.pernyataan && (
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-xs">
                       <thead>
@@ -265,17 +282,33 @@ const TKASD2026Page = () => {
                           return (
                             <tr key={rowIndex}>
                               <td className={`border px-3 py-2 leading-relaxed ${isDark ? "border-white/10 text-white/80" : "border-gray-200 text-gray-700"}`}>
+                                {question.statementImages?.[rowIndex] && (
+                                  <img
+                                    src={question.statementImages[rowIndex]}
+                                    alt={`Pilihan gambar ${rowIndex + 1} pada soal ${question.no}`}
+                                    loading="lazy"
+                                    className="mx-auto max-h-40 max-w-full object-contain"
+                                  />
+                                )}
                                 {renderMath(statement)}
                               </td>
                               {(["Benar", "Salah"] as const).map((answer) => {
                                 const isChosen = selected === answer;
                                 const isCorrectCell = correct === answer;
-                                let buttonClass = "w-full rounded py-1 text-center text-xs font-bold transition ";
+                                let buttonClass = "w-full cursor-pointer rounded py-1 text-center text-xs font-bold transition ";
                                 if (selected === undefined) {
                                   buttonClass += isDark
                                     ? "bg-white/5 text-white/50 hover:bg-amber-500/20 hover:text-amber-300"
                                     : "border border-gray-200 bg-gray-50 text-gray-400 hover:bg-amber-50 hover:text-amber-600";
-                                } else if (isCorrectCell) {
+                                } else if (correct === undefined) {
+                                  buttonClass += isChosen
+                                    ? isDark
+                                      ? "bg-amber-700/40 text-amber-200"
+                                      : "border border-amber-300 bg-amber-100 text-amber-700"
+                                    : isDark
+                                      ? "bg-white/5 text-white/40 hover:bg-amber-500/20"
+                                      : "bg-gray-50 text-gray-400 hover:bg-amber-50";
+                                } else if (isChosen && isCorrectCell) {
                                   buttonClass += isDark
                                     ? "bg-green-700/50 text-green-300"
                                     : "border border-green-300 bg-green-100 text-green-700";
@@ -284,18 +317,23 @@ const TKASD2026Page = () => {
                                     ? "bg-red-700/50 text-red-300"
                                     : "border border-red-300 bg-red-100 text-red-600";
                                 } else {
-                                  buttonClass += isDark ? "bg-white/5 text-white/20" : "bg-gray-50 text-gray-300";
+                                  buttonClass += isDark
+                                    ? "bg-white/5 text-white/40 hover:bg-amber-500/20"
+                                    : "bg-gray-50 text-gray-400 hover:bg-amber-50";
                                 }
                                 return (
                                   <td key={answer} className={`border px-2 py-2 text-center ${isDark ? "border-white/10" : "border-gray-200"}`}>
                                     <button
                                       type="button"
-                                      disabled={selected !== undefined}
                                       aria-pressed={isChosen}
                                       onClick={() => selectTrueFalse(question.no, rowIndex, answer)}
                                       className={buttonClass}
                                     >
-                                      {selected === undefined ? "○" : isCorrectCell ? "✓" : isChosen ? "✗" : "○"}
+                                      {selected === undefined
+                                        ? "○"
+                                        : correct === undefined
+                                          ? isChosen ? "●" : "○"
+                                          : isChosen ? isCorrectCell ? "✓" : "✗" : "○"}
                                     </button>
                                   </td>
                                 );
@@ -308,17 +346,11 @@ const TKASD2026Page = () => {
                   </div>
                 )}
 
-                {question.pernyataan && !question.correctStatements && (
-                  <ol className={`list-decimal space-y-2 pl-5 text-xs leading-relaxed ${isDark ? "text-white/80" : "text-gray-700"}`}>
-                    {question.pernyataan.map((statement, index) => <li key={index}>{renderMath(statement)}</li>)}
-                  </ol>
-                )}
-
                 {!hasAnswerKey && (
                   <div className={`mt-3 flex items-start gap-2 rounded-lg border px-3 py-2 ${isDark ? "border-blue-500/30 bg-blue-900/20" : "border-blue-300 bg-blue-50"}`}>
                     <AlertCircle className={`mt-0.5 h-4 w-4 shrink-0 ${isDark ? "text-blue-400" : "text-blue-500"}`} aria-hidden="true" />
                     <p className={`text-xs ${isDark ? "text-blue-300" : "text-blue-700"}`}>
-                      Umpan balik otomatis belum tersedia karena kunci atau pilihan visual soal ini belum dapat dipastikan.
+                      Kunci jawaban belum dapat dipastikan, jadi pilihan dapat ditandai atau dibatalkan tetapi belum dinilai benar atau salah.
                     </p>
                   </div>
                 )}

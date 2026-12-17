@@ -8,7 +8,10 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
 import { useJenjang } from "@/hooks/useJenjang";
-import { SD_ANIMATED_BOOK_TOPICS } from "@/data/sdAnimatedBookTopics";
+import {
+  SD_ANIMATED_BOOK_TOPICS,
+  SD_ANIMATED_BOOK_TOPIC_ROUTES,
+} from "@/data/sdAnimatedBookTopics";
 
 type MenuKind = "materi" | "latihan" | "game" | "lkpd";
 
@@ -176,23 +179,43 @@ export default function DirectTopicMenu({ kind }: { kind: MenuKind }) {
                             </button>
                             {isOpen && (
                               <div className="ml-3 flex flex-col gap-2 border-l pl-3">
-                                {chapter.topics.map((topic) => (
-                                  <button
-                                    key={topic}
-                                    type="button"
-                                    disabled
-                                    aria-disabled="true"
-                                    className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left opacity-60 cursor-not-allowed ${light ? "border border-slate-200 bg-slate-50" : "border border-white/10 bg-white/[0.04]"}`}
-                                  >
-                                    <span className={`h-2 w-2 shrink-0 rounded-full ${light ? "bg-slate-300" : "bg-white/20"}`} />
-                                    <span className={`flex-1 font-body text-xs leading-relaxed ${light ? "text-slate-700" : "text-white/75"}`}>
-                                      {topic}
-                                    </span>
-                                    <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${light ? "bg-slate-100 text-slate-500" : "bg-white/10 text-white/55"}`}>
-                                      Segera hadir
-                                    </span>
-                                  </button>
-                                ))}
+                                {chapter.topics.map((topic) => {
+                                  const topicPath = SD_ANIMATED_BOOK_TOPIC_ROUTES[topic];
+                                  return (
+                                    <button
+                                      key={topic}
+                                      type="button"
+                                      disabled={!topicPath}
+                                      aria-disabled={!topicPath}
+                                      onClick={() => {
+                                        if (!topicPath) return;
+                                        playPopSound();
+                                        navigate(topicPath);
+                                      }}
+                                      className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left ${
+                                        topicPath
+                                          ? light
+                                            ? "border border-cyan-200 bg-white hover:border-cyan-400 hover:bg-cyan-50"
+                                            : "border border-primary/30 bg-card/70 hover:border-primary/60"
+                                          : `opacity-60 cursor-not-allowed ${light ? "border border-slate-200 bg-slate-50" : "border border-white/10 bg-white/[0.04]"}`
+                                      }`}
+                                    >
+                                      <span className={`h-2 w-2 shrink-0 rounded-full ${topicPath ? "bg-cyan-500" : light ? "bg-slate-300" : "bg-white/20"}`} />
+                                      <span className={`flex-1 font-body text-xs leading-relaxed ${light ? "text-slate-700" : "text-white/75"}`}>
+                                        {topic}
+                                      </span>
+                                      <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${
+                                        topicPath
+                                          ? "bg-cyan-500/15 text-cyan-600"
+                                          : light
+                                            ? "bg-slate-100 text-slate-500"
+                                            : "bg-white/10 text-white/55"
+                                      }`}>
+                                        {topicPath ? actionLabel : "Segera hadir"}
+                                      </span>
+                                    </button>
+                                  );
+                                })}
                               </div>
                             )}
                           </div>

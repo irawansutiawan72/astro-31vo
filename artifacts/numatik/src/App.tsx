@@ -981,6 +981,7 @@ const BukuAnimasiMatematikaPage = lazy(() => import("./pages/BukuAnimasiMatemati
 const BukuAnimasiMatematikaKelas7Page = lazy(() => import("./pages/BukuAnimasiMatematikaKelas7Page"));
 const BukuAnimasiMatematikaKelas8Page = lazy(() => import("./pages/BukuAnimasiMatematikaKelas8Page"));
 const BukuAnimasiMatematikaKelas9Page = lazy(() => import("./pages/BukuAnimasiMatematikaKelas9Page"));
+const MembilangBenda1Sampai5Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembilangBenda1Sampai5Page"));
 const BilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/BilanganBulatPage"));
 const PenjumlahanBilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/PenjumlahanPage"));
 const BukuAnimasiPenjumlahanBilanganBulatPage = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/BukuAnimasiPenjumlahanPage"));
@@ -2782,6 +2783,7 @@ const AppInner = () => {
           {/* Buku Animasi Matematika Routes */}
           <Route path="/materi-matematika" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/buku-animasi-matematika" element={<BukuAnimasiMatematikaPage />} />
+          <Route path="/buku-animasi-matematika/sd/membilang-benda-1-sampai-5" element={<MembilangBenda1Sampai5Page />} />
           <Route path="/materi-matematika/kelas-7" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/materi-matematika/kelas-8" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/materi-matematika/kelas-9" element={<Navigate to="/buku-animasi-matematika" replace />} />

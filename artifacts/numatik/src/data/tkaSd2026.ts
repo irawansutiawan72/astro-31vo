@@ -5,6 +5,8 @@ export interface TkaSd2026Question {
   options?: string[];
   pernyataan?: string[];
   images?: string[];
+  statementImages?: string[];
+  teksSetelahGambar?: string;
   correctOption?: number;
   correctOptions?: number[];
   correctStatements?: ("Benar" | "Salah")[];
@@ -18,15 +20,23 @@ const media = (name: string) => `/tka-sd-2026/media/${name}`;
 const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 1,
-    format: "Pilihan gambar",
-    soal: "Bangun datar berikut merupakan potongan yang terlihat mewakili bagian dari suatu objek utuh. Manakah dari gambar berikut ini yang merupakan gambar objek utuh tersebut? Tentukan Benar atau Salah pada setiap gambar berikut!",
+    format: "Benar atau salah · pilihan gambar",
+    correctStatements: ["Benar", "Salah", "Benar"],
+    soal: "Bangun datar berikut merupakan potongan yang terlihat mewakili bagian dari suatu objek utuh.",
     images: [media("e2d37b7dbb7c73f695fbb41bfaebb3868a02b3e0.png")],
-    jawaban: "Pilihan gambar objek utuh tidak tercantum sebagai teks atau gambar terpisah pada naskah yang dapat ditampilkan di sini.",
-    tips: "Cocokkan bentuk dan garis potongan dengan batas objek utuh; jangan menambah atau menghilangkan bagian.",
+    teksSetelahGambar: "$\\frac{1}{6}$\nManakah dari gambar berikut ini yang merupakan gambar objek utuh tersebut? Tentukan Benar atau Salah pada setiap gambar berikut!",
+    pernyataan: ["", "", ""],
+    statementImages: [
+      media("64521315df0674e19980b4644843784794161da8.png"),
+      media("37d84cccbf7320bb99fa40e18137d5fd2b8c2dc5.png"),
+      media("a15ae934216ab826fa0c1c25e8064229038bc928.png"),
+    ],
+    jawaban: "Gambar 1: Benar; Gambar 2: Salah; Gambar 3: Benar.",
+    tips: "Periksa apakah setiap gambar tersusun dari enam persegi panjang yang sama ukuran dengan potongan.",
     langkah: [
-      "Amati bentuk potongan berwarna pada naskah asli.",
-      "Bandingkan setiap pilihan gambar berdasarkan sisi, sudut, dan susunan potongan.",
-      "Pilih gambar yang dapat memuat potongan tanpa celah atau tumpang tindih. Pilihan gambarnya perlu dilihat pada berkas asli.",
+      "Gambar 1 terdiri dari enam persegi panjang yang sama ukuran dengan potongan, jadi benar.",
+      "Gambar 2 memiliki dua bagian tengah yang lebih sempit daripada potongan, jadi bukan susunan enam potongan yang sama dan jawabannya salah.",
+      "Gambar 3 juga tersusun dari enam persegi panjang yang sama ukuran dengan potongan, jadi benar.",
     ],
   },
   {
@@ -48,9 +58,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 4,
     format: "Pilihan ganda kompleks",
     correctOptions: [0, 1],
-    soal: "Pemerintah desa memiliki 150 karung beras. Setiap keluarga menerima beras dalam jumlah yang sama dan boleh menerima lebih dari satu karung. Berapa banyak keluarga yang mungkin menerima bantuan? Pilih semua jawaban benar.",
+    soal: "Pemerintah suatu desa membuat program untuk memenuhi kebutuhan pokok warganya.\nPemerintah desa tersebut akan memberikan bantuan berupa beras kepada warga setempat.\nBantuan ini diberikan untuk keluarga kurang mampu.\nSebelum dibagikan, beras tersebut dimasukkan ke dalam karung-karung dengan ukuran yang sama.\nPemerintah desa hanya dapat menggunakan salah satu jenis karung berikut.",
     options: ["30", "25", "20"],
     images: [media("6bfc4cd5be017d60a4b87c0e8c70daa7cccf1092.png")],
+    teksSetelahGambar: "Pada bulan Januari 2024, terdapat 150 karung beras yang akan dibagikan ke beberapa keluarga kurang mampu.\nMasing-masing keluarga tersebut akan memperoleh beras dengan jumlah yang sama.\nPemerintah akan membagikan beras dengan jumlah yang sama ke setiap keluarga kurang mampu.\nSetiap keluarga dapat menerima lebih dari satu karung beras.\nBerapa banyak keluarga kurang mampu yang mungkin akan menerima beras pada bulan Januari 2024?\nKlik pada setiap jawaban benar!\nJawaban benar lebih dari satu.",
     jawaban: "30 keluarga dan 25 keluarga.",
     tips: "Jumlah keluarga harus membagi 150 tanpa sisa; setiap keluarga juga harus mendapat setidaknya satu karung.",
     langkah: [
@@ -63,9 +74,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 5,
     format: "Pilihan ganda",
     correctOption: 3,
-    soal: "Pada bulan Juli 2024, pemerintah memiliki 1.500 kg beras untuk dibagikan kepada 450 keluarga. Semua beras dikemas dalam karung jenis B dan setiap keluarga menerima satu karung. Setelah semua keluarga menerima bantuan beras, berapa karung beras yang tersisa?",
+    soal: "Pemerintah suatu desa membuat program untuk memenuhi kebutuhan pokok warganya.\nPemerintah desa tersebut akan memberikan bantuan berupa beras kepada warga setempat.\nBantuan ini diberikan untuk keluarga kurang mampu.\nSebelum dibagikan, beras tersebut dimasukkan ke dalam karung-karung dengan ukuran yang sama.\nPemerintah desa hanya dapat menggunakan salah satu jenis karung berikut.",
     options: ["A. 500 karung", "B. 300 karung", "C. 150 karung", "D. 50 karung"],
     images: [media("6bfc4cd5be017d60a4b87c0e8c70daa7cccf1092.png")],
+    teksSetelahGambar: "Pada bulan Juli 2024, pemerintah hanya memiliki persediaan beras sebanyak 1.500 kg.\nSebagian beras tersebut akan dibagikan kepada 450 keluarga kurang mampu.\nKeseluruhan beras akan dikemas dalam ukuran karung jenis B.\nPemerintah berencana membagikan satu karung beras untuk masing-masing keluarga kurang mampu.\nSetelah semua keluarga kurang mampu memperoleh bantuan beras, berapa karung beras yang tersisa?",
     jawaban: "D. 50 karung.",
     tips: "Cari banyak karung yang dapat dibuat dari seluruh beras, kemudian kurangi karung yang dibagikan.",
     langkah: [
@@ -78,9 +90,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 6,
     format: "Pilihan ganda",
     correctOption: 0,
-    soal: "Sebuah pabrik home industry memproduksi keripik kentang. Kentang mentah disimpan dalam karung seperti pada gambar. Dari satu karung kentang dibuat keripik dan masih tersisa 4 kg. Setiap 1 kg kentang dapat dibuat menjadi 6 bungkus keripik. Setiap kardus memuat 12 bungkus. Perhitungan yang tepat untuk menentukan banyak kardus yang dibutuhkan adalah ....",
+    soal: "Sebuah pabrik home industry memproduksi keripik kentang. Kentang mentah disimpan dalam karung seperti pada gambar.",
     options: ["A. $(100-4)\\times6\\div12$", "B. $(100-4)\\div6\\times12$", "C. $(100+4)\\times6\\div12$", "D. $(100+4)\\div6\\times12$"],
     images: [media("4388f743a314989a9410e1e745161f04ba4dff8b.png")],
+    teksSetelahGambar: "Dari satu karung kentang dibuat keripik dan masih tersisa 4 kg. Setiap 1 kg kentang dapat dibuat menjadi 6 bungkus keripik. Setiap kardus memuat 12 bungkus. Perhitungan yang tepat untuk menentukan banyak kardus yang dibutuhkan adalah ....",
     jawaban: "A. $(100-4)\\times6\\div12$ (48 kardus).",
     tips: "Kurangi sisa kentang, ubah kilogram menjadi bungkus, lalu ubah bungkus menjadi kardus.",
     langkah: [
@@ -107,13 +120,14 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 8,
     format: "Benar atau salah",
     correctStatements: ["Salah", "Benar", "Benar"],
-    soal: "Sebuah program memiliki proses berpikir seperti pada diagram. Tentukan Benar atau Salah pada setiap pernyataan berdasarkan program tersebut!",
+    soal: "Sebuah program memiliki proses berpikir seperti pada diagram.",
     pernyataan: [
       "Jika bilangan yang dimasukkan ganjil, hasil akhir juga ganjil.",
       "Hasil akhir adalah nol jika bilangan yang dimasukkan adalah 0.",
       "Jika bilangan yang dimasukkan genap, hasil akhir adalah kelipatan dua.",
     ],
     images: [media("bb24c0403ad2d205c62dcd074b381d12e3145084.png")],
+    teksSetelahGambar: "Tentukan Benar atau Salah pada setiap pernyataan berdasarkan program tersebut!",
     jawaban: "Salah, Benar, Benar.",
     tips: "Ikuti alur program dari awal sampai akhir untuk setiap pernyataan; uji nilai 0 dan bilangan ganjil/genap.",
     langkah: [
@@ -126,9 +140,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 9,
     format: "Pilihan ganda",
     correctOption: 0,
-    soal: "Di dalam wadah terdapat 25 benda. Sebanyak 12 benda termasuk feromagnetik dan 7 benda termasuk paramagnetik. Sisanya diamagnetik. Benda tersebut ditambah sehingga menjadi 9 benda diamagnetik. Berapa benda diamagnetik yang baru ditambahkan?",
+    soal: "Tahukah kamu bahwa tidak semua benda dapat ditarik magnet?",
     options: ["A. 3 benda", "B. 5 benda", "C. 9 benda", "D. 15 benda"],
     images: [media("25d1aaa842831b7946dea3d96b28179e5f50c498.png")],
+    teksSetelahGambar: "Feromagnetik adalah benda yang mudah ditarik magnet.\nParamagnetik adalah benda yang lemah ditarik magnet.\nDiamagnetik adalah benda yang sulit ditarik magnet.\nDi dalam suatu wadah, terdapat 25 benda yang berbeda jenisnya. Satu persatu benda tersebut akan dicoba didekati magnet. Ternyata 12 diantaranya termasuk feromagnetik dan 7 lainnya termasuk paramagnetik. Sisanya adalah benda diamagnetik. Setelah itu, benda tersebut ditambah sehingga menjadi 9 benda diamagnetik.\nBerapakah benda diamagnetik yang baru ditambahkan?",
     jawaban: "A. 3 benda.",
     tips: "Tentukan jumlah awal benda diamagnetik dari selisih jumlah keseluruhan.",
     langkah: [
@@ -291,6 +306,12 @@ const sourceQuestions: TkaSd2026Question[] = [
     format: "Benar atau salah",
     soal: "Bu Halimah berjualan cireng isi ayam suwir pedas. Bahan yang digunakan memiliki berat seperti pada gambar. Tentukan Benar atau Salah pada setiap gambar neraca!",
     images: [media("046c250b6f86836ed3fa9f0e142534021215dbeb.png")],
+    pernyataan: ["", "", ""],
+    statementImages: [
+      media("103508530557d74b2123a8f08dd50856957695b9.png"),
+      media("05c5d7594eaf959dd13f340054aec58b06a0462a.png"),
+      media("eb0aeb709177dfe314baaae0b725ff8e10c91fe7.png"),
+    ],
     jawaban: "Gambar neraca dan pernyataan pada tabel tidak seluruhnya tersedia sebagai teks; gunakan gambar pada naskah asli untuk mencocokkan berat.",
     tips: "Pada neraca seimbang, berat di kedua sisi sama. Sisi yang turun menunjukkan beban lebih berat.",
     langkah: [

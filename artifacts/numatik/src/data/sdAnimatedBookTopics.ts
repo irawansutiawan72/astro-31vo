@@ -1,9 +1,13 @@
+export const SD_ANIMATED_BOOK_TOPIC_ROUTES: Record<string, string> = {
+  "Membilang benda 1 sampai 5": "/buku-animasi-matematika/sd/membilang-benda-1-sampai-5",
+};
+
 export const SD_ANIMATED_BOOK_TOPICS = [
   {
     grade: 1,
     chapters: [
       {
-        title: "Bab 1: Membilang sampai 10",
+        title: "Membilang sampai 10",
         topics: [
           "Membilang benda 1 sampai 5",
           "Membilang benda 6 sampai 10",
@@ -13,7 +17,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 2: Membilang sampai 20",
+        title: "Membilang sampai 20",
         topics: [
           "Membilang 11 sampai 15",
           "Membilang 16 sampai 20",
@@ -22,7 +26,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 3: Penjumlahan dan pengurangan sampai 10",
+        title: "Penjumlahan dan pengurangan sampai 10",
         topics: [
           "Konsep menjumlah (menggabung benda)",
           "Penjumlahan dengan gambar dan garis bilangan",
@@ -33,7 +37,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 4: Mengenal bentuk",
+        title: "Mengenal bentuk",
         topics: [
           "Mengenal bangun datar (lingkaran, segitiga, persegi, persegi panjang)",
           "Ciri-ciri tiap bangun datar",
@@ -42,7 +46,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 5: Membilang sampai 100",
+        title: "Membilang sampai 100",
         topics: [
           "Membilang 21 sampai 50",
           "Membilang 51 sampai 100",
@@ -52,7 +56,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 6: Penjumlahan dan pengurangan sampai 20",
+        title: "Penjumlahan dan pengurangan sampai 20",
         topics: [
           "Penjumlahan tanpa menyimpan",
           "Penjumlahan dengan strategi (garis bilangan, pecahan bilangan)",
@@ -62,7 +66,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 7: Pengukuran panjang",
+        title: "Pengukuran panjang",
         topics: [
           "Membandingkan panjang dan pendek",
           "Mengukur dengan satuan tidak baku (jengkal, hasta, langkah)",
@@ -70,7 +74,7 @@ export const SD_ANIMATED_BOOK_TOPICS = [
         ],
       },
       {
-        title: "Bab 8: Pola dan data sederhana",
+        title: "Pola dan data sederhana",
         topics: [
           "Mengenal pola gambar dan warna",
           "Pola bilangan sederhana",
