@@ -6,6 +6,7 @@ export interface TkaSd2026Question {
   pernyataan?: string[];
   images?: string[];
   statementImages?: string[];
+  teksAntaraGambar?: string;
   teksSetelahGambar?: string;
   correctOption?: number;
   correctOptions?: number[];
@@ -156,9 +157,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 10,
     format: "Pilihan ganda kompleks",
     correctOptions: [1, 2],
-    soal: "Tiga kincir air digunakan selama dua hari. Daya yang dihasilkan setiap hari: kincir A 94 watt, B 82 watt, dan C 96 watt. Daya tersisa setelah digunakan berturut-turut adalah 42 watt, 13 watt, dan 30 watt. Kincir mana yang dayanya digunakan lebih dari 150 watt? Pilih semua jawaban benar.",
+    soal: "Listrik saat ini menjadi kebutuhan utama bagi kehidupan masyarakat. Salah satu cara yang biasa digunakan untuk mendapat akses listrik adalah dengan menggunakan pembangkit listrik tenaga air.\nDi suatu desa, terdapat tiga buah kincir air yang sedang digunakan untuk memenuhi kebutuhan listrik di desa tersebut, yaitu kincir A, B, dan C. Besar daya listrik yang dihasilkan oleh masing-masing kincir setiap harinya dapat dilihat pada gambar berikut.",
     options: ["Kincir A", "Kincir B", "Kincir C"],
     images: [media("e5f34e1b0206bdc9c67b8167b14dcbad774d35cf.png")],
+    teksSetelahGambar: "Listrik yang dihasilkan akan disimpan di dalam baterai penyimpan sebelum nantinya digunakan.\nKetiga kincir tersebut coba digunakan selama dua hari. Setelah itu, daya listrik dan sisa daya yang digunakan oleh warga desa dicatat. Sisa daya listrik dari kincir A 42 watt, kincir B 13 watt, dan kincir C 30 watt.\nBerdasarkan penggunaan daya listrik masyarakat, daya listrik dari kincir mana saja yang telah digunakan warga desa lebih dari 150 watt?\nPilih semua jawaban yang benar!\nJawaban benar lebih dari satu.",
     jawaban: "Kincir B dan kincir C.",
     tips: "Hitung jumlah daya selama dua hari, lalu kurangi daya yang tersisa.",
     langkah: [
@@ -171,9 +173,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 11,
     format: "Pilihan ganda",
     correctOption: 2,
-    soal: "Jika dalam satu sajian ikan salmon terdapat 80 gram protein, berapa porsi salmon yang disajikan?",
+    soal: "Ikan salmon merupakan salah satu ikan yang memiliki banyak kandungan bergizi.\nBerikut ini informasi terkait manfaat mengkonsumsi ikan salmon.",
     options: ["A. 8 porsi", "B. 6 porsi", "C. 4 porsi", "D. 2 porsi"],
     images: [media("2c3264d7be827543907384a5b227de99b1b66034.png")],
+    teksSetelahGambar: "Jika dalam satu sajian ikan salmon terdapat 80 gram protein, berapa porsi salmon yang disajikan dalam sajian tersebut?",
     jawaban: "C. 4 porsi.",
     tips: "Bagi kandungan protein yang diminta dengan protein per porsi.",
     langkah: [
@@ -186,7 +189,7 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 12,
     format: "Benar atau salah",
     correctStatements: ["Benar", "Salah", "Benar"],
-    soal: "Satu resep keju memerlukan 4 gram garam. Seseorang akan membuat 5 kali resep. Persediaannya 2.000 ml susu, 140 ml cuka, dan 16 gram garam. Tentukan Benar atau Salah!",
+    soal: "Keju adalah salah satu produk olahan susu yang memiliki kandungan protein yang tinggi.\nKeju dibuat melalui proses koagulasi atau pengentalan susu sapi segar yang bertujuan untuk memindahkan zat-zat padat dalam susu.\nProses selanjutnya adalah flokulasi atau penggumpalan protein dalam susu serta 90% lemak susu.\nProses pembuatan keju sederhana dapat dilakukan sendiri dengan menggunakan bahan-bahan sebagai berikut.",
     pernyataan: [
       "Seharusnya disediakan garam sebanyak 20 gr.",
       "Terdapat kekurangan cuka sebanyak 40 ml.",
@@ -196,6 +199,8 @@ const sourceQuestions: TkaSd2026Question[] = [
       media("33ef7017247056b650f137e848270618c4dff61a.png"),
       media("cc83c5ff152ddc33c9a64253443ae95f0edfbcc3.png"),
     ],
+    teksAntaraGambar: "Penggunaan cuka akan membantu mengendapkan protein sehingga terbentuk gumpalan.\nSementara itu, penambahan garam bertujuan untuk menurunkan kadar air sekaligus sebagai pengawet.\nBerikut merupakan proses pembuatan keju sederhana dari susu segar.",
+    teksSetelahGambar: "Setelah dihitung, ternyata setiap satu resep pembuatan keju dibutuhkan garam sebanyak 4 gr.\nSeseorang akan membuat keju sebanyak 5 kali resep awal. Persediaan bahan yang dimiliki orang tersebut adalah 2.000 ml susu sapi segar, 140 ml cuka, dan 16 gr garam.\nApakah bahan yang tersedia cukup?\nTentukan Benar atau Salah untuk setiap pernyataan berikut!",
     jawaban: "Benar, Salah, Benar.",
     tips: "Kalikan bahan satu resep dengan lima, lalu bandingkan dengan persediaan.",
     langkah: [
@@ -208,12 +213,13 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 13,
     format: "Pilihan ganda kompleks",
     correctOptions: [0, 1, 2],
-    soal: "Linda pergi ke laundry setiap 8 hari sekali dan Vidya setiap 6 hari sekali. Pada 10 Agustus 2024 mereka bertemu. Pilih semua tanggal saat mereka akan bertemu kembali.",
+    soal: "Laundry Koin\nLaundry koin adalah tempat mencuci pakaian yang sangat mudah digunakan. Di sini, kita tidak perlu mencuci baju sendiri di rumah. Kita hanya perlu membawa baju kotor ke laundry koin. Di tempat ini, ada mesin cuci besar yang bisa digunakan oleh siapa saja.\nLinda dan Vidya mencuci baju kotor mereka di tempat laundry koin yang sama. Mereka memiliki jadwal berbeda untuk pergi ke laundry koin. Akan tetapi, keduanya memiliki jam kedatangan yang sama yaitu sekitar pukul 16.00. Perhatikan gambar berikut ini.",
     options: ["3 September 2024", "27 September 2024", "21 October 2024"],
     images: [
       media("a8711ba96c2f6261739afbd6dada1d5d95bf14cc.png"),
       media("94f065d136809ff89e1392669f6ddf93ba1411c5.png"),
     ],
+    teksSetelahGambar: "Pada tanggal 10 Agustus 2024, Linda dan Vidya bertemu di tempat laundry tersebut. Kapankah mereka akan bertemu kembali?\nPilih semua jawaban benar! Jawaban benar lebih dari satu.",
     jawaban: "3 September 2024, 27 September 2024, dan 21 October 2024.",
     tips: "Pertemuan berulang setiap KPK dari 8 dan 6 hari.",
     langkah: [
@@ -226,9 +232,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 14,
     format: "Benar atau salah",
     correctStatements: ["Benar", "Benar", "Salah"],
-    soal: "Perajin kayu membuat hiasan dinding berbentuk huruf berikut. Bentuk huruf dianggap menjadi satu bidang datar. Tentukan Benar atau Salah!",
+    soal: "Perajin kayu sedang membuat hiasan dinding berbentuk huruf berikut.",
     pernyataan: ["Memiliki 12 sisi.", "Terdapat 12 titik sudut.", "Terdapat 10 sudut siku-siku."],
     images: [media("83dc37c406eae072f75b8b94c1aff9a94ca3ce30.png")],
+    teksSetelahGambar: "Bentuk huruf tersebut dianggap menjadi satu bidang datar.\nBagaimanakah ciri-ciri hiasan dinding tersebut?\nTentukan Benar atau Salah untuk setiap pernyataan berikut!",
     jawaban: "Benar, Benar, Salah.",
     tips: "Telusuri garis batas bangun satu putaran; setiap pertemuan dua sisi membentuk satu titik sudut.",
     langkah: [
@@ -240,13 +247,14 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 15,
     format: "Benar atau salah",
-    soal: "Gambar menunjukkan sebuah segi banyak yang dibentuk dari gabungan beberapa bangun datar tanpa beririsan. Tentukan Benar atau Salah pada setiap pernyataan berikut!",
+    soal: "Gambar berikut memperlihatkan sebuah segi banyak yang dibentuk dari gabungan beberapa bangun datar tanpa beririsan.",
     pernyataan: [
       "3 segitiga dan 1 persegi panjang.",
       "4 segitiga dan 1 trapesium.",
       "5 segitiga dan 1 layang-layang.",
     ],
     images: [media("fb5005e42702d1bf67a3d5647632d671c4e571ca.png")],
+    teksSetelahGambar: "Berikut ini adalah pernyataan banyak segitiga dan segiempat yang menyusun segi banyak tersebut.\nTentukan Benar atau Salah pada setiap pernyataan berikut!",
     jawaban: "Periksa pembagian bangun pada gambar naskah asli; gambar tersebut diperlukan untuk menentukan ketiga pernyataan.",
     tips: "Ikuti setiap garis pembagi dari satu sisi luar ke sisi lainnya dan hitung tiap daerah tepat satu kali.",
     langkah: [
@@ -259,9 +267,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 16,
     format: "Pilihan ganda",
     correctOption: 0,
-    soal: "Gambar berikut memperlihatkan susunan kubus berukuran sama. Berdasarkan gambar tersebut, jumlah semua kubus yang mungkin adalah ....",
+    soal: "Gambar berikut memperlihatkan susunan kubus berukuran sama.",
     options: ["A. 12", "B. 13", "C. 14", "D. 15"],
     images: [media("ba2fce9bba6aa2b6f43eb1bd7e0e010165d361b0.png")],
+    teksSetelahGambar: "Berdasarkan gambar tersebut, jumlah semua kubus yang mungkin adalah ....",
     jawaban: "A. 12 kubus.",
     tips: "Hitung kubus yang terlihat per tumpukan dan periksa kubus yang tertutup.",
     langkah: [
@@ -274,7 +283,7 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 17,
     format: "Pilihan ganda kompleks",
     correctOptions: [0, 2],
-    soal: "Manakah yang menunjukkan hasil pengukuran yang paling tepat dan masuk akal? Pilih semua jawaban benar.",
+    soal: "Berikut ini, manakah yang menunjukkan hasil pengukuran yang paling tepat dan masuk akal?\nPilih semua jawaban benar! Jawaban benar lebih dari satu.",
     options: [
       "Tinggi tiang bendera di sekolah adalah 8 meter.",
       "Jarak rumah Budi ke sekolah adalah 30 milimeter.",
@@ -291,8 +300,8 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 18,
     format: "Pilihan ganda",
-    soal: "Botol A berisi 450 ml, botol B 530 ml, botol C 540 ml, dan botol D 470 ml. Manakah gambar yang tepat menunjukkan tinggi permukaan air di setiap botol?",
-    options: ["gambar A", "gambar B", "gambar C", "gambar D"],
+    soal: "Sepulang sekolah, Dewi dan temannya bermain air warna-warni yang dimasukkan dalam botol. Ukuran dan bentuk botol yang digunakan sama.\nBotol A diisi air berwarna merah sebanyak 450 ml, botol B diisi air berwarna hijau sebanyak 530 ml, botol C diisi air berwarna kuning sebanyak 540 ml dan botol D diisi air berwarna biru sebanyak 470 ml.\nManakah gambar yang tepat menunjukkan tinggi permukaan air berwarna di setiap botol?",
+    options: ["A.", "B.", "C.", "D."],
     jawaban: "Pilih gambar dengan urutan tinggi C, B, D, A dari yang tertinggi ke terendah. Huruf pilihan pada naskah perlu dicocokkan dengan gambar opsinya.",
     tips: "Karena bentuk botol sama, semakin banyak isi air maka semakin tinggi permukaannya.",
     langkah: [
@@ -304,8 +313,9 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 19,
     format: "Benar atau salah",
-    soal: "Bu Halimah berjualan cireng isi ayam suwir pedas. Bahan yang digunakan memiliki berat seperti pada gambar. Tentukan Benar atau Salah pada setiap gambar neraca!",
+    soal: "Bu Halimah berjualan jajanan cireng isi ayam suwir pedas. Bahan-bahan yang ia gunakan untuk membuat cireng adalah sebagai berikut.",
     images: [media("046c250b6f86836ed3fa9f0e142534021215dbeb.png")],
+    teksSetelahGambar: "Bagaimana hubungan berat bahan-bahan tersebut jika ditimbang menggunakan neraca?\nTentukan Benar atau Salah pada setiap gambar berikut!",
     pernyataan: ["", "", ""],
     statementImages: [
       media("103508530557d74b2123a8f08dd50856957695b9.png"),
@@ -324,9 +334,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 20,
     format: "Pilihan ganda",
     correctOption: 0,
-    soal: "Waktu Bu Nina mulai dan selesai memasak ditunjukkan pada gambar jam. Berapa lama Bu Nina memasak makanan tersebut?",
+    soal: "Bu Nina memasak beberapa jenis makanan untuk keluarganya yang akan berkunjung dari luar kota. Waktu memulai dan selesai masak ditunjukkan seperti pada gambar jam berikut ini.",
     options: ["A. 2 jam 10 menit", "B. 2 jam 40 menit", "C. 3 jam 10 menit", "D. 3 jam 40 menit"],
     images: [media("c8b8428d629db7eb0b9db2a376934986810ccf77.png")],
+    teksSetelahGambar: "Berapa lama Bu Nina memasak makanan tersebut?",
     jawaban: "A. 2 jam 10 menit.",
     tips: "Baca jarum menit dan jam pada kedua jam, lalu hitung selisih waktunya.",
     langkah: [
@@ -339,9 +350,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 21,
     format: "Pilihan ganda",
     correctOption: 3,
-    soal: "Gambar berikut menunjukkan sketsa bangun datar beserta ukurannya. Keliling bangun tersebut adalah ....",
+    soal: "Gambar berikut menunjukkan sketsa bangun datar beserta ukurannya.",
     options: ["A. 46 cm", "B. 50 cm", "C. 56 cm", "D. 60 cm"],
     images: [media("eebce20face232325f4accf96d9757eda7cb798a.png")],
+    teksSetelahGambar: "Keliling bangun tersebut adalah ....",
     jawaban: "D. 60 cm.",
     tips: "Keliling adalah jumlah panjang semua sisi luar; sisi yang memiliki tanda sama panjang bernilai sama.",
     langkah: [
@@ -354,9 +366,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 22,
     format: "Pilihan ganda",
     correctOption: 1,
-    soal: "Segi banyak tersebut tersusun dari beberapa segitiga yang berukuran sama. Luas segi banyak tersebut adalah ....",
-    options: ["A. 176 cm²", "B. 160 cm²", "C. 144 cm²", "D. 128 cm²"],
+    soal: "Segi banyak tersebut tersusun dari beberapa segitiga yang berukuran sama.\nGambar berikut ini memperlihatkan kenampakan bangun segi banyak tersebut.",
+    options: ["A. 176 cm².", "B. 160 cm².", "C. 144 cm².", "D. 128 cm²."],
     images: [media("a73746c79a096269c857663454d5f85247c5c068.png")],
+    teksSetelahGambar: "Berapakah luas segi banyak tersebut?",
     jawaban: "B. 160 cm².",
     tips: "Tentukan banyak segitiga kongruen pada bangun, lalu kalikan dengan luas satu segitiga.",
     langkah: [
@@ -369,7 +382,7 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 23,
     format: "Pilihan ganda",
     correctOption: 1,
-    soal: "Jimmi menyediakan tempat di kamarnya dengan luas 4.800 cm². Lukisan manakah yang dapat dipajang?",
+    soal: "Jimmi merupakan anak yang sangat menyukai lukisan. Suatu hari, ia diajak orangtuanya untuk melihat pameran lukisan yang sedang diadakan di kotanya. Jimmi sangat tertarik pada suatu dinding yang terpajang 5 lukisan bertema binatang seperti pada gambar.",
     options: [
       "A. Lukisan A dan Lukisan B",
       "B. Lukisan C dan Lukisan D",
@@ -377,6 +390,7 @@ const sourceQuestions: TkaSd2026Question[] = [
       "D. Lukisan B dan Lukisan D",
     ],
     images: [media("9166af330b2856430db6cfae96e7f4503527a900.png")],
+    teksSetelahGambar: "Jimmi ingin membeli lukisan untuk dipajang di rumahnya. Ia menyediakan tempat di kamarnya dengan luas 4.800 cm².\nLukisan manakah yang bisa dipajang Jimmi?",
     jawaban: "B. Lukisan C dan Lukisan D.",
     tips: "Hitung luas masing-masing lukisan dengan panjang × lebar, lalu jumlahkan pasangan yang ditawarkan.",
     langkah: [
@@ -389,9 +403,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 24,
     format: "Pilihan ganda",
     correctOption: 1,
-    soal: "Keset jenis 2 diberi hiasan pada setiap sudutnya. Berapa banyak hiasan yang ada pada satu keset tersebut?",
+    soal: "Desa Makmur salah satu desa yang terkenal dengan pembuat kerajinan dari kain perca. Kain perca adalah kain sisa yang sudah tidak digunakan. Hal ini disebabkan di Desa Makmur terdapat industri konveksi (perusahaan pakaian). Kain-kain sisa produksi tersebut dimanfaatkan oleh warga Desa Makmur untuk membuat kerajinan. Salah satu produk yang dihasilkan adalah keset. Keset buatan warga Desa Makmur sudah terjual di berbagai daerah di Indonesia.\nKeset yang diproduksi terdapat tiga jenis. Berikut adalah bentuk, panjang, dan berat masing-masing jenis keset produksi Desa Makmur.",
     options: ["A. 2 hiasan", "B. 4 hiasan", "C. 5 hiasan", "D. 6 hiasan"],
     images: [media("10c4ff2587c8500c93a757737fa448a8ce78b4d1.png")],
+    teksSetelahGambar: "Suatu hari, terdapat pesanan keset jenis 2 yang diberi hiasan pada setiap sudutnya. Berapa banyak hiasan yang ada pada satu keset tersebut?",
     jawaban: "B. 4 hiasan.",
     tips: "Sudut adalah titik tempat dua sisi bertemu; hitung semua titik sudut pada bentuk keset jenis 2.",
     langkah: [
@@ -404,9 +419,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 25,
     format: "Benar atau salah",
     correctStatements: ["Benar", "Salah", "Salah"],
-    soal: "Dalam satu kardus terdapat dua jenis keset yang berbeda. Banyak keset dimaksimalkan, tetapi total berat tidak boleh melebihi 10 kg. Tentukan Benar atau Salah untuk setiap jumlah keset!",
+    soal: "Desa Makmur salah satu desa yang terkenal dengan pembuat kerajinan dari kain perca. Kain perca adalah kain sisa yang sudah tidak digunakan. Hal ini disebabkan di Desa Makmur terdapat industri konveksi (perusahaan pakaian). Kain-kain sisa produksi tersebut dimanfaatkan oleh warga Desa Makmur untuk membuat kerajinan. Salah satu produk yang dihasilkan adalah keset. Keset buatan warga Desa Makmur sudah terjual di berbagai daerah di Indonesia.\nKeset yang diproduksi terdapat tiga jenis. Berikut adalah bentuk, panjang, dan berat masing-masing jenis keset produksi Desa Makmur.",
     pernyataan: ["12 buah keset.", "7 buah keset.", "6 buah keset."],
     images: [media("10c4ff2587c8500c93a757737fa448a8ce78b4d1.png")],
+    teksSetelahGambar: "Keset-keset ini akan dikirim ke berbagai daerah di Indonesia. Keset dikemas dalam sebuah kardus. Di dalam satu kardus, ada dua jenis keset yang berbeda. Banyak keset pada setiap kardus akan dimaksimalkan namun total berat tidak boleh melebihi 10 kg.\nBerapa banyak keset yang sebaiknya dimasukkan ke dalam kardus?\nPilih Benar atau Salah untuk setiap jumlah keset!",
     jawaban: "Benar, Salah, Salah.",
     tips: "Gunakan dua jenis keset paling ringan dan tetap pastikan kedua jenis hadir di dalam kardus.",
     langkah: [
@@ -419,9 +435,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 26,
     format: "Pilihan ganda kompleks",
     correctOptions: [1, 2],
-    soal: "Gunting A membentuk sudut 35°. Berapa sudut yang mungkin dibentuk oleh gunting B? Pilih semua jawaban benar.",
-    options: ["29°", "51°", "63°"],
+    soal: "Dua buah gunting terbuka sehingga masing-masing membentuk sudut seperti tampak pada gambar berikut.",
+    options: ["29°.", "51°.", "63°."],
     images: [media("f854026d9f3b26e4a1d6f274b8dfdcf7828e6b64.png")],
+    teksSetelahGambar: "Berapa sudut yang mungkin dibentuk oleh gunting B?\nPilih semua jawaban benar! Jawaban benar lebih dari satu.",
     jawaban: "51° dan 63°.",
     tips: "Bandingkan bukaan kedua gunting; bukaan B pada gambar lebih besar daripada 35°.",
     langkah: [
@@ -433,9 +450,14 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 27,
     format: "Pilihan ganda",
-    soal: "Pengusaha UMKM membuka cabang Jakarta dan Tangerang. Berdasarkan data produksi roti pada grafik, manakah gabungan produksi yang tepat dari kedua cabang tersebut?",
-    options: ["A", "B", "C", "D"],
-    jawaban: "Grafik data dan pilihan A–D pada soal berbentuk gambar di naskah asli; huruf jawaban tidak dapat dipastikan dari teks yang tersedia.",
+    soal: "Pengusaha UMKM sedang merintis usaha roti. Ada dua cabang yang telah dibuka yakni cabang Jakarta dan Tangerang. Berikut ini data produksi roti dari dua cabang tersebut:",
+    options: ["A.", "B.", "C.", "D."],
+    images: [
+      media("66211c412bec3b1087f44b48a37155a864889cea.png"),
+      media("776e26d828425057749bfb44bb445974df4af5ca.png"),
+    ],
+    teksSetelahGambar: "Sumbu x menyatakan bulan produksi, sedangkan sumbu y menyatakan jumlah roti yang diproduksi.\nBerdasarkan informasi yang diberikan, manakah gabungan produksi roti yang tepat dari dua cabang tersebut?",
+    jawaban: "Grafik pilihan A–D pada soal berbentuk gambar di naskah asli; huruf jawaban belum dapat dipastikan dari teks yang tersedia.",
     tips: "Jumlahkan produksi Jakarta dan Tangerang untuk setiap bulan, lalu cari grafik pilihan yang cocok.",
     langkah: [
       "Baca nilai produksi kedua cabang untuk bulan yang sama.",
@@ -447,9 +469,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 28,
     format: "Pilihan ganda kompleks",
     correctOptions: [0, 1],
-    soal: "Batas screen time Siska yang berusia 16 tahun adalah 2 jam pada hari sekolah. Berdasarkan laporan screen time pada gambar, tentukan pengurangan waktu total screen time yang dapat dilakukan pada hari sekolah. Jawaban benar lebih dari satu.",
+    soal: "Tahukah kamu apa itu Screen Time? Screen Time adalah waktu yang dihabiskan untuk menonton TV, menggunakan komputer atau laptop, bermain game, handphone, dan sejenisnya. Screen Time secara berlebihan memberikan dampak yang tidak baik, seperti mata minus atau rabun jauh. Oleh karena itu, Kementrian Kesehatan memberikan batas Screen Time anak. Batas screen time Siska yang berusia 16 tahun yaitu 2 jam pada hari sekolah dan 2,5 jam pada hari libur.\nPemantauan lebih lanjut dilakukan oleh sekolah dengan meminta laporan screen time Siska setiap hari. Berikut laporan yang Siska berikan kepada sekolah.",
     options: ["6 jam", "5 jam", "4 jam"],
     images: [media("762abdb8b44ee4db6e6c4e8ce74ec7778b94cc0e.png")],
+    teksSetelahGambar: "Siska sudah melewati batas screen time yang diperbolehkan. Ia disarankan untuk mengurangi screen time agar tidak timbul dampak yang buruk. Tentukanlah pengurangan waktu total screen time yang dapat dilakukan oleh Siska pada hari sekolah! Jawaban benar lebih dari satu!",
     jawaban: "6 jam dan 5 jam.",
     tips: "Jumlahkan screen time pada hari sekolah, lalu kurangi batas 2 jam yang diperbolehkan.",
     langkah: [
@@ -462,9 +485,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 29,
     format: "Pilihan ganda",
     correctOption: 1,
-    soal: "Grafik menunjukkan jumlah pembeli makanan dan minuman di kantin pada hari Kamis. Berapa banyak murid yang membeli telur gulung?",
+    soal: "Pak Fajar adalah pengurus kantin sekolah yang menjual beraneka macam makanan dan minuman. Pak Fajar selalu mendata jumlah menu yang terjual setiap hari. Berikut adalah penjualan di kantin untuk hari ini (Kamis).",
     options: ["A. 22", "B. 23", "C. 24", "D. 25"],
     images: [media("532477462fa3c7488eed6678e72cd2949e1f09fb.png")],
+    teksSetelahGambar: "Berapa banyak murid yang membeli telur gulung?",
     jawaban: "B. 23 murid.",
     tips: "Temukan kategori telur gulung pada sumbu mendatar dan baca tinggi batangnya.",
     langkah: [
@@ -477,13 +501,14 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 30,
     format: "Benar atau salah",
     correctStatements: ["Benar", "Benar", "Benar"],
-    soal: "Jumlah gunung berapi aktif di Tonga dapat menghasilkan paling sedikit 450 MW listrik. Jika setiap gunung berapi menghasilkan setidaknya energi yang sama, tentukan Benar atau Salah untuk pernyataan berikut!",
+    soal: "Tahukah kalian, ternyata panas bumi yang dihasilkan oleh gunung berapi bisa menjadi pembangkit listrik, loh.\nPenelitian menunjukkan bahwa beberapa gunung berapi bisa menghasilkan daya listrik sebesar 1.000 Megawatt (Mw). Wow, banyak sekali kan!\nPadahal 50 Mw saja sudah cukup untuk 50.000 rumah. Indonesia sebenarnya bisa menjadi pemimpin dunia di bidang ini, karena banyak gunung berapi yang masih aktif. Indonesia bisa memanfaatkan panasnya magma dan uap yang keluar sebagai sumber penghasil listrik. Berikut ini adalah data gunung berapi yang masih aktif di beberapa negara dari tahun 1960 sampai tahun 2023.",
     pernyataan: [
-      "Gunung berapi di Rusia dapat menghasilkan paling sedikit 1.350 MW listrik.",
-      "Gunung berapi di Vanuatu dapat menghasilkan paling sedikit 450 MW listrik.",
-      "Gunung berapi di Papua Nugini dapat menghasilkan paling sedikit 550 MW listrik.",
+      "Gunung berapi di Rusia dapat menghasilkan paling sedikit 1.350 Mw listrik.",
+      "Gunung berapi di Vanuatu dapat menghasilkan paling sedikit 450 Mw listrik.",
+      "Gunung berapi di Papua Nugini dapat menghasilkan paling sedikit 550 Mw listrik.",
     ],
     images: [media("664667fd9fb732c448b019ad87c99327e01d8125.png")],
+    teksSetelahGambar: "Sumber:\nhttps://bobo.grid.id/read/08679610/ternyata-gunung-berapi-bisa-menjadi-pembangkit-listrik\nhttps://databoks.katadata.co.id/datapublish/2024/01/04/negara-dengan-gunung-berapi-aktif-terbanyak-di-dunia-indonesia-pertama\nPeneliti mengatakan bahwa dengan jumlah gunung berapi yang ada di Tonga, negara tersebut dapat menghasilkan paling sedikit 450 Mw listrik. Bila setiap gunung api aktif diasumsikan dapat menghasilkan setidaknya energi listrik yang sama, maka berapakah besar energi listrik yang dihasilkan oleh negara lainnya?\nTentukan Benar atau Salah untuk setiap pernyataan berikut ini!",
     jawaban: "Benar, Benar, Benar.",
     tips: "Dari data Tonga, tentukan daya per gunung, kemudian kalikan dengan jumlah gunung pada negara yang ditanyakan.",
     langkah: [
@@ -496,9 +521,10 @@ const sourceQuestions: TkaSd2026Question[] = [
     no: 31,
     format: "Pilihan ganda",
     correctOption: 1,
-    soal: "Siswa kelas 6 SD Pelita akan menempati satu bus berkapasitas paling banyak 72 siswa. Tidak ada kursi tersisa. Berdasarkan grafik jumlah siswa kelas 6A, 6B, dan 6C, berapa banyak siswa kelas 6C yang mengikuti karya wisata?",
-    options: ["A. 22 siswa", "B. 23 siswa", "C. 24 siswa", "D. 25 siswa"],
+    soal: "Karya Wisata\nSD Pelita mengadakan kegiatan karya wisata ke Monumen Nasional (Monas). Siswa akan berangkat dari sekolah menuju ke Monas menggunakan bus. Pak Amir sebagai guru mendata jumlah siswa kelas 6 yang mengikuti kegiatan karya wisata tersebut. Berikut data yang didapatkan Pak Amir.",
+    options: ["A. 22 siswa.", "B. 23 siswa.", "C. 24 siswa.", "D. 25 siswa."],
     images: [media("0d18cf4af5f34eb5345528e234e260ac0d09be43.png")],
+    teksSetelahGambar: "Seluruh siswa kelas 6 akan menempati 1 bus yang dapat menampung paling banyak 72 orang siswa. Diketahui tidak ada kursi tersisa di bus tersebut. Berapa banyak siswa kelas 6C yang mengikuti kegiatan karya wisata?",
     jawaban: "B. 23 siswa.",
     tips: "Jumlahkan jumlah siswa yang sudah diketahui, lalu kurangi dari kapasitas bus.",
     langkah: [

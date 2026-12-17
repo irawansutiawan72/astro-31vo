@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   AlertCircle,
@@ -181,15 +181,22 @@ const TKASD2026Page = () => {
                   {renderMath(question.soal)}
                 </p>
 
-                {question.images?.map((image) => (
-                  <div key={image} className="my-3 flex justify-center">
-                    <img
-                      src={image}
-                      alt={`Ilustrasi soal ${question.no}`}
-                      loading="lazy"
-                      className="max-h-[28rem] max-w-full rounded-lg border border-white/10 bg-white object-contain"
-                    />
-                  </div>
+                {question.images?.map((image, index) => (
+                  <Fragment key={image}>
+                    <div className="my-3 flex justify-center">
+                      <img
+                        src={image}
+                        alt={`Ilustrasi soal ${question.no}`}
+                        loading="lazy"
+                        className="max-h-[28rem] max-w-full rounded-lg border border-white/10 bg-white object-contain"
+                      />
+                    </div>
+                    {index === 0 && question.teksAntaraGambar && (
+                      <p className={`mb-3 whitespace-pre-line text-sm leading-relaxed ${isDark ? "text-white/90" : "text-gray-800"}`}>
+                        {renderMath(question.teksAntaraGambar)}
+                      </p>
+                    )}
+                  </Fragment>
                 ))}
 
                 {question.teksSetelahGambar && (
