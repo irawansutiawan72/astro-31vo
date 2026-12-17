@@ -230,7 +230,15 @@ const TKASD2026Page = () => {
                           onClick={() => selectAnswer(question.no, index)}
                           className={className}
                         >
-                          <span>{renderMath(option)}</span>
+                          <span className={question.optionImages?.[index] ? "block" : undefined}>{renderMath(option)}</span>
+                          {question.optionImages?.[index] && (
+                            <img
+                              src={question.optionImages[index]}
+                              alt={`Opsi ${String.fromCharCode(65 + index)} pada soal ${question.no}`}
+                              loading="lazy"
+                              className="mx-auto mt-2 block max-h-48 max-w-full rounded bg-white object-contain"
+                            />
+                          )}
                           {hasKey && selected === index && isCorrect && <span className="ml-2 font-bold text-green-500">✓ Benar</span>}
                           {hasKey && selected === index && !isCorrect && <span className="ml-2 font-bold text-red-500">✗ Salah</span>}
                           {!hasKey && selected === index && <span className="ml-2 font-bold">Dipilih</span>}
@@ -260,7 +268,15 @@ const TKASD2026Page = () => {
                           className={`${className} cursor-pointer`}
                         >
                           <span className="mr-2" aria-hidden="true">{clicked ? (isCorrect ? "☑" : "☒") : "☐"}</span>
-                          {renderMath(option)}
+                          <span>{renderMath(option)}</span>
+                          {question.optionImages?.[index] && (
+                            <img
+                              src={question.optionImages[index]}
+                              alt={`Opsi ${String.fromCharCode(65 + index)} pada soal ${question.no}`}
+                              loading="lazy"
+                              className="mx-auto mt-2 block max-h-48 max-w-full rounded bg-white object-contain"
+                            />
+                          )}
                           {clicked && <span className="ml-2 font-bold">{isCorrect ? "✓ Benar!" : "✗ Salah"}</span>}
                         </button>
                       );
