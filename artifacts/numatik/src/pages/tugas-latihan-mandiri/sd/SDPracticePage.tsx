@@ -38,14 +38,26 @@ type Question = {
   question: string;
   options: string[];
   answerIndex: number;
+  explanation?: string;
+  explanationSteps?: string[];
+  selfCheck?: string;
 };
 type SourceExample = {
   difficulty?: string;
   question: string;
   answer: string;
   choices?: string[];
+  explanation?: string;
+  explanationIntro?: string;
+  steps?: string[];
+  selfCheck?: string;
 };
-type LessonSource = { title: string; examples: SourceExample[] };
+type LessonSource = {
+  title: string;
+  examples: SourceExample[];
+  tip?: string;
+  learningSteps?: string[];
+};
 
 const GRADE_3_LESSONS: Partial<Record<Grade3LessonId, Grade3Lesson>> = {
   ...SD_GRADE_3_NUMBER_OPERATION_TRANSLATIONS.id,
@@ -57,22 +69,30 @@ const getLesson = (grade: number, chapterIndex: number, topicIndex: number): Les
   if (grade === 3) {
     const id = GRADE_3_LESSON_ID_GROUPS[chapterIndex]?.[topicIndex];
     const lesson = id ? GRADE_3_LESSONS[id] : undefined;
-    return lesson ? { title: lesson.title, examples: lesson.examples } : undefined;
+    return lesson
+      ? { title: lesson.title, examples: lesson.examples, tip: lesson.quote, learningSteps: lesson.steps }
+      : undefined;
   }
   if (grade === 4) {
     const id = GRADE_4_LESSON_ID_GROUPS[chapterIndex]?.[topicIndex];
     const lesson = id ? GRADE_4_LESSONS[id] : undefined;
-    return lesson ? { title: lesson.title, examples: lesson.examples } : undefined;
+    return lesson
+      ? { title: lesson.title, examples: lesson.examples, tip: lesson.tip, learningSteps: lesson.learningSteps }
+      : undefined;
   }
   if (grade === 5) {
     const id = GRADE_5_LESSON_ID_GROUPS[chapterIndex]?.[topicIndex];
     const lesson = id ? GRADE_5_LESSONS[id] : undefined;
-    return lesson ? { title: lesson.title, examples: lesson.examples } : undefined;
+    return lesson
+      ? { title: lesson.title, examples: lesson.examples, tip: lesson.tip, learningSteps: lesson.learningSteps }
+      : undefined;
   }
   if (grade === 6) {
     const id = GRADE_6_LESSON_ID_GROUPS[chapterIndex]?.[topicIndex];
     const lesson = id ? GRADE_6_LESSONS[id] : undefined;
-    return lesson ? { title: lesson.title, examples: lesson.examples } : undefined;
+    return lesson
+      ? { title: lesson.title, examples: lesson.examples, tip: lesson.tip, learningSteps: lesson.learningSteps }
+      : undefined;
   }
   return undefined;
 };
@@ -460,7 +480,12 @@ const choicesForExample = (example: SourceExample, grade: number, index: number)
     : example.difficulty === "Sulit" || example.difficulty === "hard"
       ? "Sulit"
       : "Sedang";
-  return makeQuestion(index, example.question, example.answer, distractors, grade, difficulty);
+  return {
+    ...makeQuestion(index, example.question, example.answer, distractors, grade, difficulty),
+    explanation: example.explanationIntro ?? example.explanation,
+    explanationSteps: example.steps,
+    selfCheck: example.selfCheck,
+  };
 };
 
 const buildQuestions = (
@@ -483,6 +508,64 @@ export type SDTopicGameQuestion = {
   question: string;
   options: string[];
   correctIndex: number;
+  answer: string;
+  difficulty: Difficulty;
+  tip: string;
+  steps: string[];
+  isContextual: boolean;
+};
+
+const topicTip = (topic: string) => {
+  const normalizedTopic = topic.toLowerCase();
+  if (/penjumlahan|menjumlah/.test(normalizedTopic)) return "Susun bilangan menurut nilai tempat, lalu jumlahkan dari satuan.";
+  if (/pengurangan|mengurang/.test(normalizedTopic)) return "Kurangkan dari nilai tempat terkecil; lakukan pengelompokan jika angka atas lebih kecil.";
+  if (/perkalian|mengalikan/.test(normalizedTopic)) return "Anggap perkalian sebagai penjumlahan berulang dan periksa kembali hasilnya.";
+  if (/pembagian|membagi/.test(normalizedTopic)) return "Bagikan sama banyak, lalu cek hasilnya dengan perkalian.";
+  if (/pecahan/.test(normalizedTopic)) return "Perhatikan pembilang dan penyebut; samakan penyebut sebelum menjumlahkan atau mengurangkan.";
+  if (/pengukuran|panjang|berat|waktu|satuan/.test(normalizedTopic)) return "Samakan satuan terlebih dahulu sebelum membandingkan atau menghitung.";
+  if (/luas/.test(normalizedTopic)) return "Tentukan bentuk bangunnya, lalu gunakan rumus luas yang sesuai.";
+  if (/keliling/.test(normalizedTopic)) return "Keliling adalah jumlah panjang seluruh sisi di bagian tepi.";
+  if (/data|tabel|diagram/.test(normalizedTopic)) return "Baca judul dan label data, lalu bandingkan jumlah pada kategori yang ditanyakan.";
+  if (/bangun|bentuk|sudut|garis/.test(normalizedTopic)) return "Amati sisi, sudut, dan ciri-ciri bangunnya sebelum memilih jawaban.";
+  if (/pola/.test(normalizedTopic)) return "Bandingkan dua bagian berurutan untuk menemukan aturan polanya.";
+  return "Tandai informasi yang diketahui dan yang ditanyakan sebelum menentukan cara menghitung.";
+};
+
+const solutionStepsFor = (
+  question: Question,
+  answer: string,
+  topic: string,
+  lesson?: LessonSource,
+) => {
+  if (question.explanationSteps?.length) {
+    return [
+      ...question.explanationSteps,
+      ...(question.selfCheck ? [`Periksa kembali: ${question.selfCheck}`] : []),
+    ];
+  }
+
+  if (question.explanation) {
+    const explanationParts = question.explanation
+      .split(/(?<=[.!?])\s+|;\s+/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    return [
+      ...explanationParts,
+      `Jadi, jawaban yang sesuai adalah ${answer}.`,
+    ];
+  }
+
+  const knownValues = [...question.question.matchAll(/\$([^$]+)\$/g)]
+    .map((match) => match[1].replace(/\\,/g, ","))
+    .filter(Boolean);
+  const expression = knownValues.find((value) => /(?:\\times|\\div|[+×÷=])/u.test(value));
+  const tip = topicTip(topic);
+  const lessonStep = lesson?.learningSteps?.[0];
+  return [
+    `Langkah 1: Catat informasi penting dari soal${knownValues.length ? `, yaitu ${knownValues.join(", ")}` : ""}.`,
+    `Langkah 2: ${lessonStep ?? tip}${expression ? ` Tuliskan operasi $${expression}$.` : ""}`,
+    `Langkah 3: Kerjakan sesuai aturan tersebut dan cocokkan hasilnya dengan pilihan. Jawabannya adalah ${answer}.`,
+  ];
 };
 
 export const buildSDTopicGameQuestions = (
@@ -491,13 +574,28 @@ export const buildSDTopicGameQuestions = (
   grade: number,
   chapterIndex: number,
   topicIndex: number,
-): SDTopicGameQuestion[] =>
-  buildQuestions(topic, chapter, grade, chapterIndex, topicIndex, getLesson(grade, chapterIndex, topicIndex))
-    .map(({ question, options, answerIndex }) => ({
-      question,
-      options,
-      correctIndex: answerIndex,
-    }));
+): SDTopicGameQuestion[] => {
+  const lesson = getLesson(grade, chapterIndex, topicIndex);
+  return buildQuestions(topic, chapter, grade, chapterIndex, topicIndex, lesson)
+    .map((builtQuestion, index) => {
+      const { question, options, answerIndex, difficulty } = builtQuestion;
+      const answer = options[answerIndex];
+      if (answer === undefined) {
+        throw new Error(`Missing correct answer for SD topic "${topic}" question ${index + 1}.`);
+      }
+      const tip = lesson?.tip ?? topicTip(topic);
+      return {
+        question,
+        options,
+        correctIndex: answerIndex,
+        answer,
+        difficulty,
+        tip,
+        steps: solutionStepsFor(builtQuestion, answer, topic, lesson),
+        isContextual: index >= 7,
+      };
+    });
+};
 
 const difficultyStyles: Record<Difficulty, string> = {
   Mudah: "bg-emerald-100 text-emerald-700 border-emerald-200",

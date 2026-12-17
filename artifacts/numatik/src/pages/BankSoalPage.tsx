@@ -27,9 +27,10 @@ import {
   X,
   TrendingUp
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTranslation } from "react-i18next";
+import { useJenjang } from "@/hooks/useJenjang";
 
 const bankSoalTopics = [
   {
@@ -68,6 +69,9 @@ const bankSoalTopics = [
 const BankSoalPage = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const [jenjang] = useJenjang();
+
+  if (jenjang === "sd") return <Navigate to="/bank-soal/sd" replace />;
 
   const handleClick = (path: string) => {
     playPopSound();

@@ -556,6 +556,7 @@ const TKAPemantapanPeluangPage = lazy(() => import("./pages/tka/modul-pemantapan
 const TKAPemantapanPersamaanGarisPage = lazy(() => import("./pages/tka/modul-pemantapan/PersamaanGarisPage"));
 const TKAPemantapanKoordinatCartesiusPage = lazy(() => import("./pages/tka/modul-pemantapan/KoordinatCartesiusPage"));
 const PapanPeringkatPage = lazy(() => import("./pages/PapanPeringkatPage"));
+const BankSoalSDPage = lazy(() => import("./pages/BankSoalSDPage"));
 const BankSoalBilanganBulatPage = lazy(() => import("./pages/bank-soal/BilanganBulatPage"));
 const BankSoalBilanganRasionalPage = lazy(() => import("./pages/bank-soal/BilanganRasionalPage"));
 const BankSoalSegitigaSegiempatPage = lazy(() => import("./pages/bank-soal/SegitigaSegiempatPage"));
@@ -1609,6 +1610,7 @@ const AppInner = () => {
           <Route path="/exam-browser" element={<ExamBrowserPage />} />
           <Route path="/exam-browser/try-out-1" element={<ExamBrowserTryOut1Page />} />
           <Route path="/exam-browser/try-out-2" element={<ExamBrowserTryOut2Page />} />
+  <Route path="/uji-mandiri/sd" element={<UjiMandiriPage jenjangOverride="sd" />} />
   <Route path="/uji-mandiri" element={<UjiMandiriPage />} />
   <Route path="/lkpd/sd/:grade/:chapterIndex/:topicIndex" element={<SDWorksheetPage />} />
   <Route path="/lkpd/sd" element={<LKPDMenuPage jenjangOverride="sd" />} />
@@ -2435,6 +2437,8 @@ const AppInner = () => {
           <Route path="/tka/modul-pemantapan/persamaan-garis" element={<TKAPemantapanPersamaanGarisPage />} />
           <Route path="/tka/modul-pemantapan/koordinat-cartesius" element={<TKAPemantapanKoordinatCartesiusPage />} />
           <Route path="/papan-peringkat" element={<PapanPeringkatPage />} />
+          <Route path="/bank-soal/sd" element={<BankSoalSDPage />} />
+          <Route path="/bank-soal/sd/:grade/:chapterIndex" element={<BankSoalSDPage />} />
           <Route path="/bank-soal" element={<BankSoalPage />} />
           <Route path="/bank-soal/bilangan-bulat" element={<BankSoalBilanganBulatPage />} />
           <Route path="/bank-soal/bilangan-rasional" element={<BankSoalBilanganRasionalPage />} />

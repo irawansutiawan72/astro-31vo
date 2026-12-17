@@ -12,9 +12,11 @@ const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
     sma: "/tka/sma-soal-asli-2025",
   },
   "/uji-mandiri": {
+    sd: "/uji-mandiri/sd",
     sma: "/ruang-untuk-guru/sma/intensif-utbk-snbt",
   },
   "/bank-soal": {
+    sd: "/bank-soal/sd",
     sma: "/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn",
   },
   "/lkpd": {

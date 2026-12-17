@@ -23,7 +23,7 @@ import {
   Film,
 } from "lucide-react";
 
-const ALL_VIDEOS = [
+const SMP_VIDEOS = [
   {
     id: "UVt4JZaGqwU",
     playlistId: "PLxsvNQG_jS3lKhP69paEJ-f_BcwnY1_yU",
@@ -218,6 +218,27 @@ const SD_VIDEOS = [
   },
 ];
 
+const SMA_VIDEOS = [
+  {
+    id: "cgqlLCZJf-E",
+    playlistId: "",
+    title: "Video Pembelajaran Matematika SMA",
+    subject: "Matematika SMA",
+    kelas: "SMA",
+    kelasNum: 10,
+    duration: "–",
+    views: "–",
+    likes: "0",
+    date: "",
+    channel: "YouTube",
+    color: "from-fuchsia-500 via-violet-600 to-indigo-700",
+    colorAccent: "#c026d3",
+    icon: "🎓",
+    emoji: "🎓",
+    description: "Video pembelajaran pertama untuk mode SMA.",
+  },
+];
+
 const COMING_SOON = [
   { title: "Bilangan Pecahan & Operasinya", kelas: "Kelas 7", kelasNum: 7, duration: "–", views: "–", color: "from-violet-600 via-purple-600 to-fuchsia-700", colorAccent: "#8b5cf6", emoji: "➗" },
   { title: "Persamaan Linier Satu Variabel", kelas: "Kelas 7", kelasNum: 7, duration: "–", views: "–", color: "from-orange-500 via-amber-500 to-yellow-600", colorAccent: "#f59e0b", emoji: "📐" },
@@ -231,8 +252,10 @@ const VideoPembelajaranPage = () => {
   const isDark = theme === "dark";
   const isWhite = theme === "pastel";
   const isSdMode = jenjang === "sd";
-  const videos = isSdMode ? SD_VIDEOS : ALL_VIDEOS;
-  const upcomingVideos = isSdMode ? [] : COMING_SOON;
+  const isSmaMode = jenjang === "sma";
+  const levelLabel = isSdMode ? "SD" : isSmaMode ? "SMA" : "SMP";
+  const videos = isSdMode ? SD_VIDEOS : isSmaMode ? SMA_VIDEOS : SMP_VIDEOS;
+  const upcomingVideos = isSdMode || isSmaMode ? [] : COMING_SOON;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [liked, setLiked] = useState(false);
@@ -324,7 +347,7 @@ const VideoPembelajaranPage = () => {
                   ...(upcomingVideos.length
                     ? [{ icon: Lock, label: `${upcomingVideos.length} Segera Hadir`, color: d ? "text-amber-400" : "text-amber-600" }]
                     : []),
-                  { icon: BookOpen, label: `Materi ${isSdMode ? "SD" : "SMP"}`, color: d ? "text-violet-400" : "text-violet-600" },
+                  { icon: BookOpen, label: `Materi ${levelLabel}`, color: d ? "text-violet-400" : "text-violet-600" },
                 ].map(({ icon: Icon, label, color }) => (
                   <span key={label} className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-display font-bold ${d ? "bg-white/5 border border-white/8" : "bg-white/80 border border-gray-200 shadow-sm"} ${color}`}>
                     <Icon className="w-3.5 h-3.5" /> {label}
@@ -458,7 +481,7 @@ const VideoPembelajaranPage = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className={`font-display text-sm font-bold ${d ? "text-white" : "text-gray-900"}`}>{currentVideo.channel}</p>
-                    <p className={`font-body text-xs ${d ? "text-white/35" : "text-gray-400"}`}>Pembelajaran Matematika {isSdMode ? "SD" : "SMP"} Interaktif</p>
+                    <p className={`font-body text-xs ${d ? "text-white/35" : "text-gray-400"}`}>Pembelajaran Matematika {levelLabel} Interaktif</p>
                   </div>
                   <div className={`flex items-center gap-1 text-[10px] font-display font-bold px-2.5 py-1 rounded-lg ${d ? "bg-cyan-500/10 text-cyan-400" : "bg-blue-50 text-blue-500"}`}>
                     <Star className="w-3 h-3 fill-current" /> Resmi
