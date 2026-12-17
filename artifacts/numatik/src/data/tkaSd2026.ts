@@ -3,6 +3,7 @@ export interface TkaSd2026Question {
   soal: string;
   format: string;
   options?: string[];
+  optionImages?: string[];
   pernyataan?: string[];
   images?: string[];
   statementImages?: string[];
@@ -247,6 +248,7 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 15,
     format: "Benar atau salah",
+    correctStatements: ["Benar", "Benar", "Benar"],
     soal: "Gambar berikut memperlihatkan sebuah segi banyak yang dibentuk dari gabungan beberapa bangun datar tanpa beririsan.",
     pernyataan: [
       "3 segitiga dan 1 persegi panjang.",
@@ -255,12 +257,12 @@ const sourceQuestions: TkaSd2026Question[] = [
     ],
     images: [media("fb5005e42702d1bf67a3d5647632d671c4e571ca.png")],
     teksSetelahGambar: "Berikut ini adalah pernyataan banyak segitiga dan segiempat yang menyusun segi banyak tersebut.\nTentukan Benar atau Salah pada setiap pernyataan berikut!",
-    jawaban: "Periksa pembagian bangun pada gambar naskah asli; gambar tersebut diperlukan untuk menentukan ketiga pernyataan.",
-    tips: "Ikuti setiap garis pembagi dari satu sisi luar ke sisi lainnya dan hitung tiap daerah tepat satu kali.",
+    jawaban: "Benar, Benar, Benar.",
+    tips: "Perhatikan bahwa bangun dapat dibagi dengan beberapa cara selama semua bagian menutupi bentuk tanpa celah atau tumpang tindih.",
     langkah: [
-      "Amati gambar pada berkas asli.",
-      "Kelompokkan daerah yang berbentuk segitiga dan hitung jumlahnya.",
-      "Identifikasi bangun selain segitiga berdasarkan sisi sejajar dan panjang sisinya. Gambar pada salinan visual perlu diperiksa untuk menetapkan kunci tanpa menebak.",
+      "Bentuk tersebut dapat disusun dari 3 segitiga dan 1 persegi panjang.",
+      "Persegi panjang dapat dibagi menjadi 1 segitiga dan 1 trapesium. Jika digabung dengan 3 segitiga pada bentuk, hasilnya 4 segitiga dan 1 trapesium.",
+      "Persegi panjang juga dapat dibagi menjadi 1 layang-layang dan 2 segitiga. Bersama 3 segitiga pada bentuk, hasilnya 5 segitiga dan 1 layang-layang.",
     ],
   },
   {
@@ -300,19 +302,27 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 18,
     format: "Pilihan ganda",
+    correctOption: 1,
     soal: "Sepulang sekolah, Dewi dan temannya bermain air warna-warni yang dimasukkan dalam botol. Ukuran dan bentuk botol yang digunakan sama.\nBotol A diisi air berwarna merah sebanyak 450 ml, botol B diisi air berwarna hijau sebanyak 530 ml, botol C diisi air berwarna kuning sebanyak 540 ml dan botol D diisi air berwarna biru sebanyak 470 ml.\nManakah gambar yang tepat menunjukkan tinggi permukaan air berwarna di setiap botol?",
     options: ["A.", "B.", "C.", "D."],
-    jawaban: "Pilih gambar dengan urutan tinggi C, B, D, A dari yang tertinggi ke terendah. Huruf pilihan pada naskah perlu dicocokkan dengan gambar opsinya.",
+    optionImages: [
+      media("33ad8b99872ff910f6cce7fbba6813f2a2b74fdb.png"),
+      media("0c78cbcc4b447361d87a24429c88a58ad15112a9.png"),
+      media("1f9cbac4ead98350be95ef2c7a9ed87c96614126.png"),
+      media("88d35751c634844af276d9adff739a85817c219f.png"),
+    ],
+    jawaban: "B.",
     tips: "Karena bentuk botol sama, semakin banyak isi air maka semakin tinggi permukaannya.",
     langkah: [
       "Urutkan volume: $540>530>470>450$.",
       "Urutan tinggi permukaan harus C, B, D, lalu A.",
-      "Cocokkan urutan itu dengan gambar A–D pada berkas asli.",
+      "Gambar B menunjukkan tinggi permukaan yang paling sesuai dengan urutan volume tersebut.",
     ],
   },
   {
     no: 19,
     format: "Benar atau salah",
+    correctStatements: ["Benar", "Salah", "Benar"],
     soal: "Bu Halimah berjualan jajanan cireng isi ayam suwir pedas. Bahan-bahan yang ia gunakan untuk membuat cireng adalah sebagai berikut.",
     images: [media("046c250b6f86836ed3fa9f0e142534021215dbeb.png")],
     teksSetelahGambar: "Bagaimana hubungan berat bahan-bahan tersebut jika ditimbang menggunakan neraca?\nTentukan Benar atau Salah pada setiap gambar berikut!",
@@ -322,12 +332,12 @@ const sourceQuestions: TkaSd2026Question[] = [
       media("05c5d7594eaf959dd13f340054aec58b06a0462a.png"),
       media("eb0aeb709177dfe314baaae0b725ff8e10c91fe7.png"),
     ],
-    jawaban: "Gambar neraca dan pernyataan pada tabel tidak seluruhnya tersedia sebagai teks; gunakan gambar pada naskah asli untuk mencocokkan berat.",
+    jawaban: "Benar, Salah, Benar.",
     tips: "Pada neraca seimbang, berat di kedua sisi sama. Sisi yang turun menunjukkan beban lebih berat.",
     langkah: [
-      "Catat berat bahan pada gambar: tapioka 1.250 g, tepung 500 g, ayam 1.500 g, bawang putih 250 g, dan cabai 250 g.",
-      "Bandingkan berat pada kedua sisi setiap neraca.",
-      "Tentukan benar atau salah untuk tiap gambar sesuai arah keseimbangan.",
+      "Bawang putih dan cabai masing-masing 250 g, sehingga neraca pada gambar pertama seimbang. Pernyataannya benar.",
+      "Tepung 500 g lebih ringan daripada ayam 1.500 g, tetapi gambar kedua menunjukkan sisi tepung lebih berat. Pernyataannya salah.",
+      "Tapioka 1.250 g lebih berat daripada tepung 500 g dan sisi tapioka turun pada gambar ketiga. Pernyataannya benar.",
     ],
   },
   {
@@ -389,7 +399,7 @@ const sourceQuestions: TkaSd2026Question[] = [
       "C. Lukisan E dan A",
       "D. Lukisan B dan Lukisan D",
     ],
-    images: [media("9166af330b2856430db6cfae96e7f4503527a900.png")],
+    images: [media("question-22-paintings.png")],
     teksSetelahGambar: "Jimmi ingin membeli lukisan untuk dipajang di rumahnya. Ia menyediakan tempat di kamarnya dengan luas 4.800 cm².\nLukisan manakah yang bisa dipajang Jimmi?",
     jawaban: "B. Lukisan C dan Lukisan D.",
     tips: "Hitung luas masing-masing lukisan dengan panjang × lebar, lalu jumlahkan pasangan yang ditawarkan.",
@@ -450,19 +460,26 @@ const sourceQuestions: TkaSd2026Question[] = [
   {
     no: 27,
     format: "Pilihan ganda",
+    correctOption: 2,
     soal: "Pengusaha UMKM sedang merintis usaha roti. Ada dua cabang yang telah dibuka yakni cabang Jakarta dan Tangerang. Berikut ini data produksi roti dari dua cabang tersebut:",
     options: ["A.", "B.", "C.", "D."],
+    optionImages: [
+      media("af9e81a3a299da35c2130cddccd32d61342c7a79.png"),
+      media("3f5b827a4cb872f55c6edc01312a3507a8b85537.png"),
+      media("a6ea10b91de43d852a73790f146d34c860dc66a6f.png"),
+      media("d5435539162193efd0430b8f3a5c965aea607cc3.png"),
+    ],
     images: [
       media("66211c412bec3b1087f44b48a37155a864889cea.png"),
       media("776e26d828425057749bfb44bb445974df4af5ca.png"),
     ],
     teksSetelahGambar: "Sumbu x menyatakan bulan produksi, sedangkan sumbu y menyatakan jumlah roti yang diproduksi.\nBerdasarkan informasi yang diberikan, manakah gabungan produksi roti yang tepat dari dua cabang tersebut?",
-    jawaban: "Grafik pilihan A–D pada soal berbentuk gambar di naskah asli; huruf jawaban belum dapat dipastikan dari teks yang tersedia.",
+    jawaban: "C.",
     tips: "Jumlahkan produksi Jakarta dan Tangerang untuk setiap bulan, lalu cari grafik pilihan yang cocok.",
     langkah: [
-      "Baca nilai produksi kedua cabang untuk bulan yang sama.",
-      "Jumlahkan kedua nilai tersebut untuk memperoleh total bulanan.",
-      "Bandingkan semua total dengan grafik pilihan A–D pada berkas asli.",
+      "Jumlah produksi Jakarta dan Tangerang adalah 1.000 roti pada Januari, 1.500 pada Februari, 2.250 pada Maret, 3.200 pada April, dan 4.000 pada Mei.",
+      "Bandingkan urutan jumlah tersebut dengan grafik pilihan A–D.",
+      "Grafik C sesuai dengan jumlah produksi kedua cabang.",
     ],
   },
   {
