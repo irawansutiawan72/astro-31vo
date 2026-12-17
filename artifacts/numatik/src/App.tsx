@@ -993,6 +993,7 @@ const MengurutkanBilanganPage = lazy(() => import("./pages/buku-animasi-matemati
 const PenjumlahanPenguranganSampai10Page = lazy(() => import("./pages/buku-animasi-matematika/sd/PenjumlahanPenguranganSampai10Page"));
 const PenjumlahanPenguranganSampai20Page = lazy(() => import("./pages/buku-animasi-matematika/sd/PenjumlahanPenguranganSampai20Page"));
 const PengukuranPanjangPage = lazy(() => import("./pages/buku-animasi-matematika/sd/PengukuranPanjangPage"));
+const PolaDanDataSederhanaPage = lazy(() => import("./pages/buku-animasi-matematika/sd/PolaDanDataSederhanaPage"));
 const MengenalBentukPage = lazy(() => import("./pages/buku-animasi-matematika/sd/MengenalBentukPage"));
 const MembilangSampai100Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembilangSampai100Page"));
 const BilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/BilanganBulatPage"));
@@ -2819,6 +2820,9 @@ const AppInner = () => {
           <Route path="/buku-animasi-matematika/sd/membandingkan-panjang-pendek" element={<PengukuranPanjangPage lessonId="compare-lengths" />} />
           <Route path="/buku-animasi-matematika/sd/mengukur-satuan-tidak-baku" element={<PengukuranPanjangPage lessonId="nonstandard-units" />} />
           <Route path="/buku-animasi-matematika/sd/mengukur-dengan-benda-lain" element={<PengukuranPanjangPage lessonId="object-units" />} />
+          <Route path="/buku-animasi-matematika/sd/pola-gambar-warna" element={<PolaDanDataSederhanaPage lessonId="picture-patterns" />} />
+          <Route path="/buku-animasi-matematika/sd/pola-bilangan-sederhana" element={<PolaDanDataSederhanaPage lessonId="number-patterns" />} />
+          <Route path="/buku-animasi-matematika/sd/mengumpulkan-membaca-data-gambar" element={<PolaDanDataSederhanaPage lessonId="picture-data" />} />
           <Route path="/buku-animasi-matematika/sd/mengenal-bangun-datar" element={<MengenalBentukPage key="plane-shapes" lessonId="plane-shapes" />} />
           <Route path="/buku-animasi-matematika/sd/ciri-ciri-bangun-datar" element={<MengenalBentukPage key="plane-features" lessonId="plane-features" />} />
           <Route path="/buku-animasi-matematika/sd/mengenal-bangun-ruang" element={<MengenalBentukPage key="solid-shapes" lessonId="solid-shapes" />} />
