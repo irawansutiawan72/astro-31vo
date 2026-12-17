@@ -982,6 +982,19 @@ const BukuAnimasiMatematikaKelas7Page = lazy(() => import("./pages/BukuAnimasiMa
 const BukuAnimasiMatematikaKelas8Page = lazy(() => import("./pages/BukuAnimasiMatematikaKelas8Page"));
 const BukuAnimasiMatematikaKelas9Page = lazy(() => import("./pages/BukuAnimasiMatematikaKelas9Page"));
 const MembilangBenda1Sampai5Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembilangBenda1Sampai5Page"));
+const MembilangBenda6Sampai10Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembilangBenda6Sampai10Page"));
+const Membilang11Sampai15Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Membilang11Sampai15Page"));
+const Membilang16Sampai20Page = lazy(() => import("./pages/buku-animasi-matematika/sd/Membilang16Sampai20Page"));
+const MembacaMenulisLambangBilangan1Sampai10Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembacaMenulisLambangBilangan1Sampai10Page"));
+const MembacaMenulisLambangBilangan11Sampai20Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembacaMenulisLambangBilangan11Sampai20Page"));
+const MembandingkanBanyakBendaPage = lazy(() => import("./pages/buku-animasi-matematika/sd/MembandingkanBanyakBendaPage"));
+const MembandingkanMengurutkanBilanganSampai20Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembandingkanMengurutkanBilanganSampai20Page"));
+const MengurutkanBilanganPage = lazy(() => import("./pages/buku-animasi-matematika/sd/MengurutkanBilanganPage"));
+const PenjumlahanPenguranganSampai10Page = lazy(() => import("./pages/buku-animasi-matematika/sd/PenjumlahanPenguranganSampai10Page"));
+const PenjumlahanPenguranganSampai20Page = lazy(() => import("./pages/buku-animasi-matematika/sd/PenjumlahanPenguranganSampai20Page"));
+const PengukuranPanjangPage = lazy(() => import("./pages/buku-animasi-matematika/sd/PengukuranPanjangPage"));
+const MengenalBentukPage = lazy(() => import("./pages/buku-animasi-matematika/sd/MengenalBentukPage"));
+const MembilangSampai100Page = lazy(() => import("./pages/buku-animasi-matematika/sd/MembilangSampai100Page"));
 const BilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/BilanganBulatPage"));
 const PenjumlahanBilanganBulatMMK7Page = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/PenjumlahanPage"));
 const BukuAnimasiPenjumlahanBilanganBulatPage = lazy(() => import("./pages/buku-animasi-matematika/bilangan-bulat/BukuAnimasiPenjumlahanPage"));
@@ -2784,6 +2797,37 @@ const AppInner = () => {
           <Route path="/materi-matematika" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/buku-animasi-matematika" element={<BukuAnimasiMatematikaPage />} />
           <Route path="/buku-animasi-matematika/sd/membilang-benda-1-sampai-5" element={<MembilangBenda1Sampai5Page />} />
+          <Route path="/buku-animasi-matematika/sd/membilang-benda-6-sampai-10" element={<MembilangBenda6Sampai10Page />} />
+          <Route path="/buku-animasi-matematika/sd/membilang-11-sampai-15" element={<Membilang11Sampai15Page />} />
+          <Route path="/buku-animasi-matematika/sd/membilang-16-sampai-20" element={<Membilang16Sampai20Page />} />
+          <Route path="/buku-animasi-matematika/sd/membaca-menulis-lambang-bilangan-1-sampai-10" element={<MembacaMenulisLambangBilangan1Sampai10Page />} />
+          <Route path="/buku-animasi-matematika/sd/membaca-menulis-lambang-bilangan-11-sampai-20" element={<MembacaMenulisLambangBilangan11Sampai20Page />} />
+          <Route path="/buku-animasi-matematika/sd/membandingkan-banyak-benda" element={<MembandingkanBanyakBendaPage />} />
+          <Route path="/buku-animasi-matematika/sd/membandingkan-mengurutkan-bilangan-sampai-20" element={<MembandingkanMengurutkanBilanganSampai20Page />} />
+          <Route path="/buku-animasi-matematika/sd/mengurutkan-bilangan" element={<MengurutkanBilanganPage />} />
+          <Route path="/buku-animasi-matematika/sd/konsep-menjumlah-menggabung-benda" element={<PenjumlahanPenguranganSampai10Page lessonId="combine-objects" />} />
+          <Route path="/buku-animasi-matematika/sd/penjumlahan-gambar-garis-bilangan" element={<PenjumlahanPenguranganSampai10Page lessonId="addition-number-line" />} />
+          <Route path="/buku-animasi-matematika/sd/fakta-dasar-penjumlahan-sampai-10" element={<PenjumlahanPenguranganSampai10Page lessonId="addition-facts" />} />
+          <Route path="/buku-animasi-matematika/sd/konsep-mengurang-mengambil-memisah" element={<PenjumlahanPenguranganSampai10Page lessonId="take-away" />} />
+          <Route path="/buku-animasi-matematika/sd/fakta-dasar-pengurangan-sampai-10" element={<PenjumlahanPenguranganSampai10Page lessonId="subtraction-facts" />} />
+          <Route path="/buku-animasi-matematika/sd/cerita-sederhana-penjumlahan-pengurangan" element={<PenjumlahanPenguranganSampai10Page lessonId="story-problems" />} />
+          <Route path="/buku-animasi-matematika/sd/penjumlahan-tanpa-menyimpan" element={<PenjumlahanPenguranganSampai20Page lessonId="addition-no-carry" />} />
+          <Route path="/buku-animasi-matematika/sd/penjumlahan-dengan-strategi" element={<PenjumlahanPenguranganSampai20Page lessonId="addition-strategies" />} />
+          <Route path="/buku-animasi-matematika/sd/pengurangan-tanpa-meminjam" element={<PenjumlahanPenguranganSampai20Page lessonId="subtraction-no-borrow" />} />
+          <Route path="/buku-animasi-matematika/sd/pengurangan-dengan-strategi" element={<PenjumlahanPenguranganSampai20Page lessonId="subtraction-strategies" />} />
+          <Route path="/buku-animasi-matematika/sd/soal-cerita-penjumlahan-pengurangan-sampai-20" element={<PenjumlahanPenguranganSampai20Page lessonId="story-problems" />} />
+          <Route path="/buku-animasi-matematika/sd/membandingkan-panjang-pendek" element={<PengukuranPanjangPage lessonId="compare-lengths" />} />
+          <Route path="/buku-animasi-matematika/sd/mengukur-satuan-tidak-baku" element={<PengukuranPanjangPage lessonId="nonstandard-units" />} />
+          <Route path="/buku-animasi-matematika/sd/mengukur-dengan-benda-lain" element={<PengukuranPanjangPage lessonId="object-units" />} />
+          <Route path="/buku-animasi-matematika/sd/mengenal-bangun-datar" element={<MengenalBentukPage key="plane-shapes" lessonId="plane-shapes" />} />
+          <Route path="/buku-animasi-matematika/sd/ciri-ciri-bangun-datar" element={<MengenalBentukPage key="plane-features" lessonId="plane-features" />} />
+          <Route path="/buku-animasi-matematika/sd/mengenal-bangun-ruang" element={<MengenalBentukPage key="solid-shapes" lessonId="solid-shapes" />} />
+          <Route path="/buku-animasi-matematika/sd/mengelompokkan-benda-berdasarkan-bentuk" element={<MengenalBentukPage key="shape-groups" lessonId="shape-groups" />} />
+          <Route path="/buku-animasi-matematika/sd/membilang-21-sampai-50" element={<MembilangSampai100Page key="count-21-50" lessonId="count-21-50" />} />
+          <Route path="/buku-animasi-matematika/sd/membilang-51-sampai-100" element={<MembilangSampai100Page key="count-51-100" lessonId="count-51-100" />} />
+          <Route path="/buku-animasi-matematika/sd/membaca-menulis-bilangan-sampai-100" element={<MembilangSampai100Page key="read-write-100" lessonId="read-write-100" />} />
+          <Route path="/buku-animasi-matematika/sd/nilai-tempat-puluhan-satuan-sampai-100" element={<MembilangSampai100Page key="place-value-100" lessonId="place-value-100" />} />
+          <Route path="/buku-animasi-matematika/sd/membandingkan-mengurutkan-bilangan-sampai-100" element={<MembilangSampai100Page key="compare-order-100" lessonId="compare-order-100" />} />
           <Route path="/materi-matematika/kelas-7" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/materi-matematika/kelas-8" element={<Navigate to="/buku-animasi-matematika" replace />} />
           <Route path="/materi-matematika/kelas-9" element={<Navigate to="/buku-animasi-matematika" replace />} />
