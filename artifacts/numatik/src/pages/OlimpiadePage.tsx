@@ -227,6 +227,38 @@ const smaCategories: Category[] = [
   },
 ];
 
+const sdCategories: Category[] = [
+  {
+    ...categories[0],
+    label: "Bilangan dan Aritmetika",
+    topics: [
+      { name: "Bilangan dan Operasi Hitung", emoji: "🔢", path: "/olimpiade/bilangan-bulat" },
+      { name: "Faktor, Kelipatan, FPB, dan KPK", emoji: "÷", path: "/olimpiade/kpk-fpb" },
+      { name: "Pecahan dan Perbandingan", emoji: "⅔", path: "/olimpiade/bilangan-rasional" },
+      { name: "Pola Bilangan", emoji: "…", path: "/olimpiade/pola-bilangan" },
+    ],
+  },
+  {
+    ...categories[2],
+    label: "Geometri dan Pengukuran",
+    topics: [
+      { name: "Bangun Datar, Keliling, dan Luas", emoji: "◻", path: "/olimpiade/segitiga-segiempat" },
+      { name: "Bangun Ruang dan Volume", emoji: "⬡", path: "/olimpiade/bangun-ruang-sisi-datar" },
+      { name: "Sudut dan Geometri", emoji: "∠", path: "/olimpiade/garis-sudut" },
+      { name: "Satuan dan Pengukuran", emoji: "📏", path: "/olimpiade/satuan-pengukuran" },
+    ],
+  },
+  {
+    ...categories[3],
+    label: "Data, Logika, dan Kombinatorika",
+    topics: [
+      { name: "Data, Tabel, dan Diagram", emoji: "📊", path: "/olimpiade/statistika" },
+      { name: "Pencacahan dan Peluang Sederhana", emoji: "🎲", path: "/olimpiade/peluang" },
+      { name: "Logika dan Strategi Pemecahan Masalah", emoji: "💡", path: "/olimpiade/logika-strategi" },
+    ],
+  },
+];
+
 /* ── Medal SVG ───────────────────────────────────────── */
 const MedalSVG = () => (
   <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none">
@@ -263,9 +295,10 @@ const StarChip = ({ color }: { color: string }) => (
 const OlimpiadePage = () => {
   const navigate = useNavigate();
   const [jenjang] = useJenjang();
+  const isSd = jenjang === "sd";
   const isSma = jenjang === "sma";
   const { theme } = useTheme();
-  const activeCategories = isSma ? smaCategories : categories;
+  const activeCategories = isSma ? smaCategories : isSd ? sdCategories : categories;
   const topicCount = activeCategories.reduce((total, category) => total + category.topics.length, 0);
   const activeTopicCount = activeCategories.reduce(
     (total, category) => total + category.topics.filter((topic) => topic.path || routes[topic.name]).length,
@@ -307,7 +340,11 @@ const OlimpiadePage = () => {
             Oleh : Irawan Sutiawan, M.Pd
           </h2>
           <p className={`${isLight ? "text-slate-600" : "text-white/50"} text-sm text-center font-body mb-4`}>
-            {isSma ? "Materi dan latihan Olimpiade Matematika SMA · Fase E–F" : "Latihan soal & materi tingkat olimpiade SMP"}
+            {isSma
+              ? "Materi dan latihan Olimpiade Matematika SMA · Fase E–F"
+              : isSd
+                ? "Materi dan latihan Olimpiade Matematika SD · Fase A–C"
+                : "Latihan soal & materi tingkat olimpiade SMP"}
           </p>
 
           {/* Stats row */}
@@ -315,7 +352,11 @@ const OlimpiadePage = () => {
             {[
               { v: String(topicCount), l: "Topik", color: isLight ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-amber-500/15 border-amber-400/30 text-amber-300" },
               { v: String(activeCategories.length), l: "Kategori", color: isLight ? "bg-blue-100 text-blue-800 border-blue-200" : "bg-blue-500/15 border-blue-400/30 text-blue-300" },
-              { v: isSma ? String(activeTopicCount) : "OSN", l: isSma ? "Materi tersedia" : "2003–2026", color: isLight ? "bg-emerald-100 text-emerald-800 border-emerald-200" : "bg-emerald-500/15 border-emerald-400/30 text-emerald-300" },
+              {
+                v: isSma ? String(activeTopicCount) : isSd ? "SD" : "OSN",
+                l: isSma ? "Materi tersedia" : isSd ? "Jenjang" : "2003–2026",
+                color: isLight ? "bg-emerald-100 text-emerald-800 border-emerald-200" : "bg-emerald-500/15 border-emerald-400/30 text-emerald-300",
+              },
             ].map(({ v, l, color }) => (
               <div key={l} className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border font-body ${color}`}>
                 <span className="text-sm">{v}</span>
@@ -402,9 +443,9 @@ const OlimpiadePage = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
                       )}
-                      {!hasRoute && isSma && (
+                      {!hasRoute && (isSma || isSd) && (
                         <span className={`shrink-0 rounded-full border px-2 py-1 text-[9px] font-semibold ${isLight ? "border-slate-200 bg-slate-100 text-slate-500" : "border-white/10 bg-white/5 text-white/40"}`}>
-                          Segera hadir
+                          {isSd ? "Belum tersedia" : "Segera hadir"}
                         </span>
                       )}
                     </button>
@@ -422,7 +463,9 @@ const OlimpiadePage = () => {
              <p className={`font-body text-xs leading-relaxed ${isLight ? "text-slate-700" : "text-white/55"}`}>
                 {isSma
                   ? "Materi SMA dikelompokkan ke dalam teori bilangan, aljabar dan fungsi, geometri, serta kombinatorika dan peluang. Tombol “Segera hadir” belum memiliki konten aktif. Materi Modulo & Sisa Pembagian tetap tersedia beserta materi dan latihannya."
-                  : <>Setiap topik memuat <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>materi ringkas</span>,{" "}
+                  : isSd
+                    ? "Materi olimpiade SD dikelompokkan ke dalam bilangan dan aritmetika, geometri dan pengukuran, serta data, logika, dan kombinatorika. Topik yang belum memiliki halaman materi ditandai sebagai belum tersedia."
+                    : <>Setiap topik memuat <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>materi ringkas</span>,{" "}
                     <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>latihan dasar</span>, dan{" "}
                     <span className={`${isLight ? "text-amber-800" : "text-amber-300"} font-semibold`}>soal OSN 2003–2026</span> dari tingkat kota hingga nasional.</>}
             </p>

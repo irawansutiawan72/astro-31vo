@@ -42,6 +42,8 @@ import KritikSaranPage from "./pages/KritikSaranPage";
 import LKPDMenuPage from "./pages/LKPDMenuPage";
 import MenghitungCepatPage from "./pages/MenghitungCepatPage";
 import OlimpiadePage from "./pages/OlimpiadePage";
+import OlimpiadeLogikaStrategiPage from "./pages/OlimpiadeLogikaStrategiPage";
+import OlimpiadeSatuanPengukuranPage from "./pages/OlimpiadeSatuanPengukuranPage";
 import PengaturanPage from "./pages/PengaturanPage";
 import PetunjukPage from "./pages/PetunjukPage";
 import ReferensiPage from "./pages/ReferensiPage";
@@ -2341,6 +2343,8 @@ const AppInner = () => {
           <Route path="/kritik-saran" element={<KritikSaranPage />} />
           <Route path="/ucapan-terima-kasih" element={<UcapanTerimaKasihPage />} />
           <Route path="/olimpiade" element={<OlimpiadePage />} />
+          <Route path="/olimpiade/logika-strategi" element={<OlimpiadeLogikaStrategiPage />} />
+          <Route path="/olimpiade/satuan-pengukuran" element={<OlimpiadeSatuanPengukuranPage />} />
           <Route path="/olimpiade/bilangan-bulat" element={<OlimpiadeBilanganBulatPage />} />
           <Route path="/olimpiade/bilangan-rasional" element={<OlimpiadeBilanganRasionalPage />} />
           <Route path="/olimpiade/bilangan-berpangkat" element={<OlimpiadeBilanganBerpangkatPage />} />

@@ -101,12 +101,6 @@ const guruMenuItems = [
     desc: "Agenda harian kegiatan pembelajaran dan kehadiran",
   },
   {
-    label: "SMA",
-    icon: GraduationCap,
-    path: "/ruang-untuk-guru/sma",
-    desc: "Materi, latihan, dan persiapan matematika jenjang SMA",
-  },
-  {
     label: "KKTP",
     icon: BadgeCheck,
     path: "/ruang-untuk-guru/kktp",

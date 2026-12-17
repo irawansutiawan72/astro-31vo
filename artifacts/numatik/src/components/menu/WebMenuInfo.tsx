@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const informationLinks = [
-  { to: "/tentang-aplikasi", labelKey: "menu.webInfo.links.about" },
-  { to: "/kebijakan-privasi", labelKey: "menu.webInfo.links.privacy" },
   { to: "/referensi", labelKey: "menu.webInfo.links.references" },
+  { to: "/kebijakan-privasi", labelKey: "menu.webInfo.links.privacy" },
+  { to: "/ucapan-terima-kasih", labelKey: "menu.webInfo.links.gratitude" },
   { to: "/kritik-saran", labelKey: "menu.webInfo.links.feedback" },
   { to: "/biografi", labelKey: "menu.webInfo.links.biography" },
 ];

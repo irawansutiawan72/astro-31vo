@@ -3244,6 +3244,14 @@
   }
 }
 
+@media (max-width: 1023px) and (orientation: portrait) {
+  .menu-mobile-brand-copy .menu-brand-home-button {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+}
+
 @media (max-height: 500px) and (orientation: landscape) {
   .menu-mobile-header {
     padding: 4px 10px 2px;
