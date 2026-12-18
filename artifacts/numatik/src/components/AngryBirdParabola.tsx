@@ -45,77 +45,77 @@ function initLevel() {
 /* ─── Translations ─────────────────────────────────────── */
 function getTrans(lang: Language) {
   return {
-    hint_ready:   lang === "id" ? "🏹 Tarik burung ke belakang, lalu lepaskan!"
+    hint_ready:   lang === "ms-MY" ? "🏹 Tarik burung ke belakang, kemudian lepaskan!" : lang === "zh-CN" ? "🏹 向后拉动小鸟，然后松手！" : lang === "ru" ? "🏹 Оттяните птичку назад, затем отпустите!" : lang === "id" ? "🏹 Tarik burung ke belakang, lalu lepaskan!"
                 : lang === "en" ? "🏹 Pull the bird back, then release!"
                 :                 "🏹 鳥を後ろに引いて、離してください！",
-    hint_lost:    lang === "id" ? "😢 Percobaan habis! Klik Reset untuk coba lagi."
+    hint_lost:    lang === "ms-MY" ? "😢 Percubaan habis! Klik Reset untuk cuba lagi." : lang === "zh-CN" ? "😢 次数用完了！点击重置再试一次。" : lang === "ru" ? "😢 Попытки закончились! Нажмите «Сброс», чтобы попробовать снова." : lang === "id" ? "😢 Percobaan habis! Klik Reset untuk coba lagi."
                 : lang === "en" ? "😢 Out of attempts! Click Reset to try again."
                 :                 "😢 試行回数がなくなりました！リセットをクリックしてもう一度。",
-    hint_again:   lang === "id" ? "🏹 Tarik lagi!"
+    hint_again:   lang === "ms-MY" ? "🏹 Tarik lagi!" : lang === "zh-CN" ? "🏹 再拉一次！" : lang === "ru" ? "🏹 Оттяните ещё раз!" : lang === "id" ? "🏹 Tarik lagi!"
                 : lang === "en" ? "🏹 Pull again!"
                 :                 "🏹 もう一度引いて！",
-    hint_won:     lang === "id" ? "🎉 Semua babi terkalahkan! Fungsi kuadrat terbukti!"
+    hint_won:     lang === "ms-MY" ? "🎉 Semua babi dikalahkan! Fungsi kuadratik terbukti!" : lang === "zh-CN" ? "🎉 所有小猪都被打败了！二次函数得到验证！" : lang === "ru" ? "🎉 Все свиньи побеждены! Квадратичная функция доказана!" : lang === "id" ? "🎉 Semua babi terkalahkan! Fungsi kuadrat terbukti!"
                 : lang === "en" ? "🎉 All pigs defeated! Quadratic function proven!"
                 :                 "🎉 全ての豚を倒した！二次関数の証明！",
-    hint_release: lang === "id" ? "🔓 Lepaskan untuk meluncurkan!"
+    hint_release: lang === "ms-MY" ? "🔓 Lepaskan untuk melancarkan!" : lang === "zh-CN" ? "🔓 松手发射！" : lang === "ru" ? "🔓 Отпустите для запуска!" : lang === "id" ? "🔓 Lepaskan untuk meluncurkan!"
                 : lang === "en" ? "🔓 Release to launch!"
                 :                 "🔓 離して発射！",
     launching:    (a: number, b: string, c: string) =>
-                  lang === "id" ? `Meluncur! a=${a}, b=${b}, c=${c}`
+                  lang === "ms-MY" ? `Dilancarkan! a=${a}, b=${b}, c=${c}` : lang === "zh-CN" ? `发射！a=${a}, b=${b}, c=${c}` : lang === "ru" ? `Запуск! a=${a}, b=${b}, c=${c}` : lang === "id" ? `Meluncur! a=${a}, b=${b}, c=${c}`
                 : lang === "en" ? `Launched! a=${a}, b=${b}, c=${c}`
                 :                 `発射！a=${a}, b=${b}, c=${c}`,
     hud_shots:    (n: number) =>
-                  lang === "id" ? `🏹 ${n} lemparan`
+                  lang === "ms-MY" ? `🏹 ${n} lontaran` : lang === "zh-CN" ? `🏹 ${n} 次` : lang === "ru" ? `🏹 бросков: ${n}` : lang === "id" ? `🏹 ${n} lemparan`
                 : lang === "en" ? `🏹 ${n} shots`
                 :                 `🏹 ${n} 発`,
-    overlay_won:  lang === "id" ? "🎉 LEVEL SELESAI!"
+    overlay_won:  lang === "ms-MY" ? "🎉 TAMAT TAHAP!" : lang === "zh-CN" ? "🎉 通关！" : lang === "ru" ? "🎉 УРОВЕНЬ ПРОЙДЕН!" : lang === "id" ? "🎉 LEVEL SELESAI!"
                 : lang === "en" ? "🎉 LEVEL CLEAR!"
                 :                 "🎉 レベルクリア！",
-    overlay_lost: lang === "id" ? "😢 COBA LAGI!"
+    overlay_lost: lang === "ms-MY" ? "😢 CUBA LAGI!" : lang === "zh-CN" ? "😢 再试一次！" : lang === "ru" ? "😢 ПОПРОБУЙТЕ СНОВА!" : lang === "id" ? "😢 COBA LAGI!"
                 : lang === "en" ? "😢 TRY AGAIN!"
                 :                 "😢 もう一度！",
     overlay_score: (s: number) =>
-                  lang === "id" ? `Skor: ${s}`
+                  lang === "ms-MY" ? `Skor: ${s}` : lang === "zh-CN" ? `得分：${s}` : lang === "ru" ? `Очки: ${s}` : lang === "id" ? `Skor: ${s}`
                 : lang === "en" ? `Score: ${s}`
                 :                 `スコア: ${s}`,
-    overlay_noshots: lang === "id" ? "Semua lemparan habis!"
+    overlay_noshots: lang === "ms-MY" ? "Semua lontaran telah habis!" : lang === "zh-CN" ? "所有投掷次数已用完！" : lang === "ru" ? "Все броски использованы!" : lang === "id" ? "Semua lemparan habis!"
                    : lang === "en" ? "All throws used up!"
                    :                 "すべての投球を使い切りました！",
-    header_title: lang === "id" ? "🐦 Laboratorium Parabola — Angry Math Bird"
+    header_title: lang === "ms-MY" ? "🐦 Makmal Parabola — Angry Math Bird" : lang === "zh-CN" ? "🐦 抛物线实验室 — Angry Math Bird" : lang === "ru" ? "🐦 Лаборатория параболы — Angry Math Bird" : lang === "id" ? "🐦 Laboratorium Parabola — Angry Math Bird"
                 : lang === "en" ? "🐦 Parabola Lab — Angry Math Bird"
                 :                 "🐦 放物線ラボ — アングリーマスバード",
-    header_sub:   lang === "id" ? "Lintasan burung mengikuti fungsi kuadrat h(x) = ax² + bx + c"
+    header_sub:   lang === "ms-MY" ? "Lintasan burung mengikut fungsi kuadratik h(x) = ax² + bx + c" : lang === "zh-CN" ? "小鸟的轨迹遵循二次函数 h(x) = ax² + bx + c" : lang === "ru" ? "Траектория птички следует квадратичной функции h(x) = ax² + bx + c" : lang === "id" ? "Lintasan burung mengikuti fungsi kuadrat h(x) = ax² + bx + c"
                 : lang === "en" ? "The bird's trajectory follows the quadratic function h(x) = ax² + bx + c"
                 :                 "鳥の軌道は二次関数 h(x) = ax² + bx + c に従います",
-    eq_label:     lang === "id" ? "Persamaan Lintasan"
+    eq_label:     lang === "ms-MY" ? "Persamaan Lintasan" : lang === "zh-CN" ? "轨迹方程" : lang === "ru" ? "Уравнение траектории" : lang === "id" ? "Persamaan Lintasan"
                 : lang === "en" ? "Trajectory Equation"
                 :                 "軌道の方程式",
-    peak_label:   lang === "id" ? "📐 Titik Puncak (Maks)"
+    peak_label:   lang === "ms-MY" ? "📐 Verteks (Maks)" : lang === "zh-CN" ? "📐 顶点（最大值）" : lang === "ru" ? "📐 Вершина (макс.)" : lang === "id" ? "📐 Titik Puncak (Maks)"
                 : lang === "en" ? "📐 Vertex (Max)"
                 :                 "📐 頂点（最大値）",
-    peak_horiz:   lang === "id" ? "Jarak horizontal:"
+    peak_horiz:   lang === "ms-MY" ? "Jarak mendatar:" : lang === "zh-CN" ? "水平距离：" : lang === "ru" ? "Горизонтальное расстояние:" : lang === "id" ? "Jarak horizontal:"
                 : lang === "en" ? "Horizontal distance:"
                 :                 "水平距離：",
-    peak_height:  lang === "id" ? "Tinggi maksimum:"
+    peak_height:  lang === "ms-MY" ? "Ketinggian maksimum:" : lang === "zh-CN" ? "最大高度：" : lang === "ru" ? "Максимальная высота:" : lang === "id" ? "Tinggi maksimum:"
                 : lang === "en" ? "Max height:"
                 :                 "最大高さ：",
-    pull_hint:    lang === "id" ? "Tarik burung untuk melihat persamaan lintasannya! 🎯"
+    pull_hint:    lang === "ms-MY" ? "Tarik burung untuk melihat persamaan lintasannya! 🎯" : lang === "zh-CN" ? "拉动小鸟，查看它的轨迹方程！🎯" : lang === "ru" ? "Оттяните птичку, чтобы увидеть уравнение её траектории! 🎯" : lang === "id" ? "Tarik burung untuk melihat persamaan lintasannya! 🎯"
                 : lang === "en" ? "Pull the bird to see its trajectory equation! 🎯"
                 :                 "鳥を引いて軌道の方程式を見よう！🎯",
-    coeff_a:      lang === "id" ? "a (buka bawah)"
+    coeff_a:      lang === "ms-MY" ? "a (terbuka ke bawah)" : lang === "zh-CN" ? "a（开口向下）" : lang === "ru" ? "a (ветви вниз)" : lang === "id" ? "a (buka bawah)"
                 : lang === "en" ? "a (opens down)"
                 :                 "a (下に開く)",
-    coeff_b:      lang === "id" ? "b (sudut)"
+    coeff_b:      lang === "ms-MY" ? "b (sudut)" : lang === "zh-CN" ? "b（角度）" : lang === "ru" ? "b (угол)" : lang === "id" ? "b (sudut)"
                 : lang === "en" ? "b (angle)"
                 :                 "b (角度)",
-    coeff_c:      lang === "id" ? "c (tinggi awal)"
+    coeff_c:      lang === "ms-MY" ? "c (ketinggian awal)" : lang === "zh-CN" ? "c（初始高度）" : lang === "ru" ? "c (начальная высота)" : lang === "id" ? "c (tinggi awal)"
                 : lang === "en" ? "c (init height)"
                 :                 "c (初期高さ)",
     won_title:    (s: number) =>
-                  lang === "id" ? `🎉 Level Selesai! Skor: ${s}`
+                  lang === "ms-MY" ? `🎉 Tahap Selesai! Skor: ${s}` : lang === "zh-CN" ? `🎉 通关！得分：${s}` : lang === "ru" ? `🎉 Уровень пройден! Очки: ${s}` : lang === "id" ? `🎉 Level Selesai! Skor: ${s}`
                 : lang === "en" ? `🎉 Level Clear! Score: ${s}`
                 :                 `🎉 レベルクリア！スコア: ${s}`,
-    won_replay:   lang === "id" ? "Klik reset untuk main lagi dengan sudut berbeda!"
+    won_replay:   lang === "ms-MY" ? "Klik reset untuk bermain semula dengan sudut yang berbeza!" : lang === "zh-CN" ? "点击重置，换一个角度再玩一次！" : lang === "ru" ? "Нажмите «Сброс», чтобы сыграть снова под другим углом!" : lang === "id" ? "Klik reset untuk main lagi dengan sudut berbeda!"
                 : lang === "en" ? "Click reset to play again with a different angle!"
                 :                 "リセットをクリックして別の角度で再挑戦！",
   };
@@ -283,7 +283,7 @@ const AngryBirdParabola: React.FC = () => {
   });
 
   const [ui, setUi] = useState(() => {
-    const t0 = getTrans("id");
+    const t0 = getTrans(language);
     return {
       phase:"ready" as Phase,
       shots:5, score:0,
@@ -657,7 +657,7 @@ const AngryBirdParabola: React.FC = () => {
         <div className="bg-purple-900/20 border border-purple-500/20 rounded-xl px-4 py-2 flex gap-2">
           <span className="text-purple-400 text-sm shrink-0">💡</span>
           <p className="font-body text-xs text-purple-200 leading-relaxed">
-            {language === "id" ? (
+            {language === "ms-MY" ? (<>Lintasan objek yang dilempar sentiasa membentuk <strong>parabola</strong> kerana graviti. Nilai <strong className="text-red-300">a&lt;0</strong> → parabola terbuka ke bawah → terdapat nilai <strong className="text-yellow-300">maksimum</strong> (ketinggian puncak). Inilah fungsi kuadratik yang digunakan dalam fizik!</>) : language === "zh-CN" ? (<>由于重力，被抛出物体的轨迹总是形成一条<strong>抛物线</strong>。<strong className="text-red-300">a&lt;0</strong> → 抛物线开口向下 → 存在<strong className="text-yellow-300">最大值</strong>（最高点的高度）。这就是二次函数在物理中的应用！</>) : language === "ru" ? (<>Траектория брошенного предмета из-за гравитации всегда образует <strong>параболу</strong>. Значение <strong className="text-red-300">a&lt;0</strong> → ветви параболы направлены вниз → существует <strong className="text-yellow-300">максимальное</strong> значение (высота вершины). Это квадратичная функция в физике!</>) : language === "id" ? (
               <>Lintasan benda yang dilempar selalu berbentuk <strong>parabola</strong> karena pengaruh gravitasi.
               Nilai <strong className="text-red-300">a&lt;0</strong> → parabola terbuka ke bawah → ada nilai <strong className="text-yellow-300">maksimum</strong> (ketinggian puncak).
               Inilah penerapan fungsi kuadrat di fisika!</>

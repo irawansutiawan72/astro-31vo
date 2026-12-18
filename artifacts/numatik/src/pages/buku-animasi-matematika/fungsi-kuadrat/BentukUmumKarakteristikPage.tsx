@@ -16,24 +16,26 @@ const BentukUmumKarakteristikPage = () => {
 
   const t = {
     title:
-      language === "id" ? "BENTUK UMUM & KARAKTERISTIK GRAFIK"
+      language === "ms-MY" ? "CIRI BENTUK AM & GRAF" : language === "zh-CN" ? "一般式与图像特征" : language === "ru" ? "ОБЩИЙ ВИД И ХАРАКТЕРИСТИКИ ГРАФИКА" : language === "id" ? "BENTUK UMUM & KARAKTERISTIK GRAFIK"
       : language === "en" ? "GENERAL FORM & GRAPH CHARACTERISTICS"
       : "一般形とグラフの特徴",
     subtitle:
-      language === "id" ? "Kelas 9 · Fungsi Kuadrat · Materi Matematika"
+      language === "ms-MY" ? "Gred 9 · Fungsi Kuadratik · Bahan Matematik" : language === "zh-CN" ? "九年级 · 二次函数 · 数学教材" : language === "ru" ? "9 класс · Квадратичная функция · Материал по математике" : language === "id" ? "Kelas 9 · Fungsi Kuadrat · Materi Matematika"
       : language === "en" ? "Grade 9 · Quadratic Function · Math Material"
       : "中学3年 · 二次関数 · 数学教材",
     backLabel:
-      language === "id" ? "Kembali ke Fungsi Kuadrat"
+      language === "ms-MY" ? "Kembali ke Fungsi Kuadratik" : language === "zh-CN" ? "返回二次函数" : language === "ru" ? "Назад к теме «Квадратичная функция»" : language === "id" ? "Kembali ke Fungsi Kuadrat"
       : language === "en" ? "Back to Quadratic Function"
       : "二次関数に戻る",
 
     introTitle:
-      language === "id" ? "🚀 Fungsi Kuadrat — Si Parabola Luar Angkasa!"
+      language === "ms-MY" ? "🚀 Fungsi Kuadratik — Parabola Kosmik!" : language === "zh-CN" ? "🚀 二次函数——宇宙抛物线！" : language === "ru" ? "🚀 Квадратичная функция — космическая парабола!" : language === "id" ? "🚀 Fungsi Kuadrat — Si Parabola Luar Angkasa!"
       : language === "en" ? "🚀 Quadratic Function — The Cosmic Parabola!"
       : "🚀 二次関数 — 宇宙のパラボラ！",
     introBox: (
-      language === "id"
+      language === "ms-MY" ? <>Pernahkah anda melihat lintasan bola yang dilontarkan? Atau lengkung jambatan gantung yang indah?
+            Semua ini ialah contoh nyata <strong>fungsi kuadratik</strong> — fungsi yang menghasilkan lengkung licin yang dinamakan <strong>parabola</strong> 🌙.</> : language === "zh-CN" ? <>你见过抛出去的球的运动轨迹吗？或者悬索桥那优美的曲线？这些都是<strong>二次函数</strong>的真实例子——二次函数的图像是一条光滑的曲线，叫作<strong>抛物线</strong> 🌙。</> : language === "ru" ? <>Видели ли вы траекторию брошенного мяча? Или изящную кривую подвесного моста?
+            Всё это настоящие примеры <strong>квадратичной функции</strong> — функции, графиком которой служит плавная кривая, называемая <strong>параболой</strong> 🌙.</> : language === "id"
         ? <>Pernah lihat lintasan bola yang dilempar ke udara? Atau bentuk jembatan gantung yang melengkung indah?
             Semua itu adalah contoh nyata dari <strong>fungsi kuadrat</strong> — sebuah fungsi yang menghasilkan kurva mulus bernama <strong>parabola</strong> 🌙.</>
         : language === "en"
@@ -43,7 +45,10 @@ const BentukUmumKarakteristikPage = () => {
             これらはすべて<strong>二次関数</strong>の実例です — <strong>放物線</strong>と呼ばれる滑らかな曲線を描く関数です 🌙。</>
     ) as React.ReactNode,
     introPara: (
-      language === "id"
+      language === "ms-MY" ? <>Berbeza dengan persamaan kuadratik yang penyelesaiannya (pintasan-x) kita cari, fungsi kuadratik menerangkan
+            <strong> hubungan antara input dan output</strong> secara keseluruhan — lalu menghasilkan lengkung yang bentuk dan sifatnya boleh kita kaji.</> : language === "zh-CN" ? <>二次方程是求出解（与x轴的交点），而二次函数描述的是
+            <strong>输入与输出之间的关系</strong>的整体——它得到一条曲线，我们可以研究它的形状和性质。</> : language === "ru" ? <>В отличие от квадратного уравнения, где мы ищем решения (пересечения с осью x), квадратичная функция описывает
+            <strong> связь между входом и выходом</strong> в целом — получается кривая, форму и свойства которой мы можем изучать.</> : language === "id"
         ? <>Berbeda dengan persamaan kuadrat yang kita cari solusinya (titik potong sumbu-x), fungsi kuadrat
             menggambarkan <strong>hubungan antara input dan output</strong> secara keseluruhan — menghasilkan sebuah kurva yang bisa kita pelajari bentuk dan sifatnya.</>
         : language === "en"
@@ -53,11 +58,14 @@ const BentukUmumKarakteristikPage = () => {
             <strong>入力と出力の関係</strong>を全体として表します — 形と性質を学べる曲線を生み出します。</>
     ) as React.ReactNode,
     keyDiffTitle:
-      language === "id" ? "💡 Perbedaan Kunci:"
+      language === "ms-MY" ? "💡 Perbezaan Utama:" : language === "zh-CN" ? "💡 关键区别：" : language === "ru" ? "💡 Главное отличие:" : language === "id" ? "💡 Perbedaan Kunci:"
       : language === "en" ? "💡 Key Difference:"
       : "💡 重要な違い：",
     keyDiffBody: (
-      language === "id"
+      language === "ms-MY" ? <>Persamaan kuadratik → mencari <InlineMath math="x" /> apabila <InlineMath math="y = 0" />.
+            Fungsi kuadratik → memetakan setiap <InlineMath math="x" /> kepada satu nilai <InlineMath math="y" /> tertentu.</> : language === "zh-CN" ? <>二次方程 → 求<InlineMath math="x" />，使得<InlineMath math="y = 0" />.
+            二次函数 → 把每一个<InlineMath math="x" />对应到一个确定的<InlineMath math="y" />值。</> : language === "ru" ? <>Квадратное уравнение → нахождение <InlineMath math="x" /> при <InlineMath math="y = 0" />.
+            Квадратичная функция → сопоставление каждому <InlineMath math="x" /> определённого значения <InlineMath math="y" />..</> : language === "id"
         ? <>Persamaan kuadrat → mencari nilai <InlineMath math="x" /> saat <InlineMath math="y = 0" />.
             Fungsi kuadrat → memetakan setiap nilai <InlineMath math="x" /> ke nilai <InlineMath math="y" /> tertentu.</>
         : language === "en"
@@ -68,137 +76,137 @@ const BentukUmumKarakteristikPage = () => {
     ) as React.ReactNode,
 
     teoriTitle:
-      language === "id" ? "📘 Bentuk Umum & Karakteristik Grafik"
+      language === "ms-MY" ? "📘 Bentuk Am & Ciri-ciri Graf" : language === "zh-CN" ? "📘 一般式与图像特征" : language === "ru" ? "📘 Общий вид и характеристики графика" : language === "id" ? "📘 Bentuk Umum & Karakteristik Grafik"
       : language === "en" ? "📘 General Form & Graph Characteristics"
       : "📘 一般形とグラフの特徴",
     summaryTitle:
-      language === "id" ? "🎯 Ringkasan Intisari"
+      language === "ms-MY" ? "🎯 Ringkasan Utama" : language === "zh-CN" ? "🎯 要点总结" : language === "ru" ? "🎯 Главное" : language === "id" ? "🎯 Ringkasan Intisari"
       : language === "en" ? "🎯 Key Summary"
       : "🎯 要点まとめ",
     summaryDesc:
-      language === "id" ? "Bentuk umum fungsi kuadrat adalah:"
+      language === "ms-MY" ? "Bentuk am fungsi kuadratik ialah:" : language === "zh-CN" ? "二次函数的一般式为：" : language === "ru" ? "Общий вид квадратичной функции:" : language === "id" ? "Bentuk umum fungsi kuadrat adalah:"
       : language === "en" ? "The general form of a quadratic function is:"
       : "二次関数の一般形は：",
     summaryNote: (
-      language === "id"
+      language === "ms-MY" ? <>dengan <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> ialah pemalar nyata dan <InlineMath math="a \neq 0" />.</> : language === "zh-CN" ? <>其中 <InlineMath math="a" />、<InlineMath math="b" />、<InlineMath math="c" /> 是实数常数，且 <InlineMath math="a \neq 0" />。</> : language === "ru" ? <>где <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> — действительные числа, причём <InlineMath math="a \neq 0" />.</> : language === "id"
         ? <>di mana <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> adalah konstanta real dan <InlineMath math="a \neq 0" />.</>
         : language === "en"
         ? <>where <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> are real constants and <InlineMath math="a \neq 0" />.</>
         : <><InlineMath math="a" />、<InlineMath math="b" />、<InlineMath math="c" /> は実数定数で <InlineMath math="a \neq 0" />。</>
     ) as React.ReactNode,
     charTitle:
-      language === "id" ? "⭐ Karakteristik Berdasarkan Nilai"
+      language === "ms-MY" ? "⭐ Ciri-ciri Berdasarkan Nilai" : language === "zh-CN" ? "⭐ 由以下系数的值决定的特征：" : language === "ru" ? "⭐ Характеристики в зависимости от значения" : language === "id" ? "⭐ Karakteristik Berdasarkan Nilai"
       : language === "en" ? "⭐ Characteristics Based on Value of"
       : "⭐ 値による特徴",
     aPosLabel:
-      language === "id" ? "📈 Jika" : language === "en" ? "📈 If" : "📈 の場合",
+      language === "ms-MY" ? "📈 Jika" : language === "zh-CN" ? "📈 当" : language === "ru" ? "📈 Если" : language === "id" ? "📈 Jika" : language === "en" ? "📈 If" : "📈 の場合",
     aNegLabel:
-      language === "id" ? "📉 Jika" : language === "en" ? "📉 If" : "📉 の場合",
+      language === "ms-MY" ? "📉 Jika" : language === "zh-CN" ? "📉 当" : language === "ru" ? "📉 Если" : language === "id" ? "📉 Jika" : language === "en" ? "📉 If" : "📉 の場合",
     svgUp:
-      language === "id" ? "Terbuka ke Atas ↑"
+      language === "ms-MY" ? "Terbuka ke Atas ↑" : language === "zh-CN" ? "开口向上 ↑" : language === "ru" ? "Ветви вверх ↑" : language === "id" ? "Terbuka ke Atas ↑"
       : language === "en" ? "Opens Upward ↑"
       : "上に開く ↑",
     svgDown:
-      language === "id" ? "Terbuka ke Bawah ↓"
+      language === "ms-MY" ? "Terbuka ke Bawah ↓" : language === "zh-CN" ? "开口向下 ↓" : language === "ru" ? "Ветви вниз ↓" : language === "id" ? "Terbuka ke Bawah ↓"
       : language === "en" ? "Opens Downward ↓"
       : "下に開く ↓",
     aPosDesc: (
-      language === "id"
+      language === "ms-MY" ? <>Parabola terbuka <strong>ke atas</strong>. Verteks ialah nilai <strong>minimum</strong>.</> : language === "zh-CN" ? <>抛物线<strong>开口向上</strong>。顶点是<strong>最小值</strong>点。</> : language === "ru" ? <>Ветви параболы направлены <strong>вверх</strong>. Вершина — это <strong>минимум</strong> функции.</> : language === "id"
         ? <>Parabola terbuka ke <strong>atas</strong>. Titik puncak adalah nilai <strong>minimum</strong>.</>
         : language === "en"
         ? <>Parabola opens <strong>upward</strong>. The vertex is the <strong>minimum</strong> value.</>
         : <>放物線は<strong>上</strong>に開きます。頂点は<strong>最小</strong>値です。</>
     ) as React.ReactNode,
     aNegDesc: (
-      language === "id"
+      language === "ms-MY" ? <>Parabola terbuka <strong>ke bawah</strong>. Verteks ialah nilai <strong>maksimum</strong>.</> : language === "zh-CN" ? <>抛物线<strong>开口向下</strong>。顶点是<strong>最大值</strong>点。</> : language === "ru" ? <>Ветви параболы направлены <strong>вниз</strong>. Вершина — это <strong>максимум</strong> функции.</> : language === "id"
         ? <>Parabola terbuka ke <strong>bawah</strong>. Titik puncak adalah nilai <strong>maksimum</strong>.</>
         : language === "en"
         ? <>Parabola opens <strong>downward</strong>. The vertex is the <strong>maximum</strong> value.</>
         : <>放物線は<strong>下</strong>に開きます。頂点は<strong>最大</strong>値です。</>
     ) as React.ReactNode,
     tableTitle:
-      language === "id" ? "📊 PENGARUH KOEFISIEN TERHADAP GRAFIK:"
+      language === "ms-MY" ? "📊 KESAN PEKALI PADA GRAF:" : language === "zh-CN" ? "📊 系数对图像的影响：" : language === "ru" ? "📊 ВЛИЯНИЕ КОЭФФИЦИЕНТОВ НА ГРАФИК:" : language === "id" ? "📊 PENGARUH KOEFISIEN TERHADAP GRAFIK:"
       : language === "en" ? "📊 EFFECT OF COEFFICIENTS ON THE GRAPH:"
       : "📊 係数がグラフに与える影響：",
     tableH1:
-      language === "id" ? "Koefisien" : language === "en" ? "Coefficient" : "係数",
+      language === "ms-MY" ? "Pekali" : language === "zh-CN" ? "系数" : language === "ru" ? "Коэффициент" : language === "id" ? "Koefisien" : language === "en" ? "Coefficient" : "係数",
     tableH2:
-      language === "id" ? "Pengaruh pada Grafik" : language === "en" ? "Effect on Graph" : "グラフへの影響",
+      language === "ms-MY" ? "Kesan pada Graf" : language === "zh-CN" ? "对图像的影响" : language === "ru" ? "Влияние на график" : language === "id" ? "Pengaruh pada Grafik" : language === "en" ? "Effect on Graph" : "グラフへの影響",
     tableR1: (
-      language === "id" ? <>Parabola lebih <strong>sempit/lancip</strong></>
+      language === "ms-MY" ? <>Parabola menjadi <strong>lebih sempit/curam</strong></> : language === "zh-CN" ? <>抛物线<strong>更窄/更陡</strong></> : language === "ru" ? <>Парабола <strong>уже/круче</strong></> : language === "id" ? <>Parabola lebih <strong>sempit/lancip</strong></>
       : language === "en" ? <>Parabola is <strong>narrower/steeper</strong></>
       : <>放物線は<strong>より細く/急</strong>になる</>
     ) as React.ReactNode,
     tableR2: (
-      language === "id" ? <>Parabola lebih <strong>lebar/landai</strong></>
+      language === "ms-MY" ? <>Parabola menjadi <strong>lebih lebar/landai</strong></> : language === "zh-CN" ? <>抛物线<strong>更宽/更平缓</strong></> : language === "ru" ? <>Парабола <strong>шире/площе</strong></> : language === "id" ? <>Parabola lebih <strong>lebar/landai</strong></>
       : language === "en" ? <>Parabola is <strong>wider/flatter</strong></>
       : <>放物線は<strong>より広く/緩やか</strong>になる</>
     ) as React.ReactNode,
     tableR3: (
-      language === "id" ? <>Titik potong grafik dengan <strong>sumbu-y</strong> di <InlineMath math="(0, c)" /></>
+      language === "ms-MY" ? <>Pintasan-y graf di <InlineMath math="(0, c)" /></> : language === "zh-CN" ? <>图像与y轴的交点为 <InlineMath math="(0, c)" /></> : language === "ru" ? <>График пересекает ось y в точке <InlineMath math="(0, c)" /></> : language === "id" ? <>Titik potong grafik dengan <strong>sumbu-y</strong> di <InlineMath math="(0, c)" /></>
       : language === "en" ? <>Graph y-intercept at <InlineMath math="(0, c)" /></>
       : <>グラフの<strong>y軸</strong>との交点は <InlineMath math="(0, c)" /></>
     ) as React.ReactNode,
     tableR4: (
-      language === "id" ? <>Mempengaruhi posisi <strong>sumbu simetri</strong></>
+      language === "ms-MY" ? <>Mempengaruhi kedudukan <strong>paksi simetri</strong></> : language === "zh-CN" ? <>影响<strong>对称轴</strong>的位置</> : language === "ru" ? <>Влияет на положение <strong>оси симметрии</strong></> : language === "id" ? <>Mempengaruhi posisi <strong>sumbu simetri</strong></>
       : language === "en" ? <>Affects the position of the <strong>axis of symmetry</strong></>
       : <><strong>対称軸</strong>の位置に影響する</>
     ) as React.ReactNode,
     propTitle:
-      language === "id" ? "🔑 Sifat-Sifat Penting Parabola"
+      language === "ms-MY" ? "🔑 Sifat Utama Parabola" : language === "zh-CN" ? "🔑 抛物线的主要性质" : language === "ru" ? "🔑 Основные свойства параболы" : language === "id" ? "🔑 Sifat-Sifat Penting Parabola"
       : language === "en" ? "🔑 Key Properties of a Parabola"
       : "🔑 放物線の重要な性質",
     prop1: (
-      language === "id" ? <>🪐 <strong>Simetris</strong> terhadap garis vertikal yang disebut sumbu simetri</>
+      language === "ms-MY" ? <>🪐 <strong>Simetri</strong> terhadap suatu garis menegak yang dinamakan paksi simetri</> : language === "zh-CN" ? <>🪐 <strong>对称</strong>于一条竖直的直线，这条直线叫作对称轴</> : language === "ru" ? <>🪐 <strong>Симметрична</strong> относительно вертикальной прямой, называемой осью симметрии</> : language === "id" ? <>🪐 <strong>Simetris</strong> terhadap garis vertikal yang disebut sumbu simetri</>
       : language === "en" ? <>🪐 <strong>Symmetric</strong> about a vertical line called the axis of symmetry</>
       : <>🪐 対称軸と呼ばれる垂直線に対して<strong>対称</strong>です</>
     ) as React.ReactNode,
     prop2: (
-      language === "id" ? <>🌟 Punya satu titik <strong>ekstrem</strong> (puncak/minimum atau maksimum)</>
+      language === "ms-MY" ? <>🌟 Mempunyai satu <strong>titik pelampau</strong> (verteks/minimum atau maksimum)</> : language === "zh-CN" ? <>🌟 只有一个<strong>极值点</strong>（顶点/最小值或最大值）</> : language === "ru" ? <>🌟 Имеет одну <strong>точку экстремума</strong> (вершину — минимум или максимум)</> : language === "id" ? <>🌟 Punya satu titik <strong>ekstrem</strong> (puncak/minimum atau maksimum)</>
       : language === "en" ? <>🌟 Has one <strong>extreme point</strong> (vertex/minimum or maximum)</>
       : <>🌟 一つの<strong>極値点</strong>（頂点/最小または最大）があります</>
     ) as React.ReactNode,
     prop3: (
-      language === "id" ? <>🚀 Domain fungsi: semua bilangan real <InlineMath math="(\mathbb{R})" /></>
+      language === "ms-MY" ? <>🚀 Domain fungsi: semua nombor nyata <InlineMath math="(\mathbb{R})" /></> : language === "zh-CN" ? <>🚀 函数的定义域：全体实数 <InlineMath math="(\mathbb{R})" /></> : language === "ru" ? <>🚀 Область определения функции: все действительные числа <InlineMath math="(\mathbb{R})" /></> : language === "id" ? <>🚀 Domain fungsi: semua bilangan real <InlineMath math="(\mathbb{R})" /></>
       : language === "en" ? <>🚀 Domain of the function: all real numbers <InlineMath math="(\mathbb{R})" /></>
       : <>🚀 関数の定義域：すべての実数 <InlineMath math="(\mathbb{R})" /></>
     ) as React.ReactNode,
     prop4: (
-      language === "id" ? <>🌙 Range tergantung pada nilai <InlineMath math="a" /> dan titik puncak</>
+      language === "ms-MY" ? <>🌙 Julat bergantung pada nilai <InlineMath math="a" /> dan verteks</> : language === "zh-CN" ? <>🌙 值域取决于 <InlineMath math="a" /> 的值和顶点</> : language === "ru" ? <>🌙 Область значений зависит от значения <InlineMath math="a" /> и от вершины</> : language === "id" ? <>🌙 Range tergantung pada nilai <InlineMath math="a" /> dan titik puncak</>
       : language === "en" ? <>🌙 Range depends on the value of <InlineMath math="a" /> and the vertex</>
       : <>🌙 値域は <InlineMath math="a" /> の値と頂点によって決まります</>
     ) as React.ReactNode,
 
     contohTitle:
-      language === "id" ? "📝 Contoh Soal — Bentuk Umum & Karakteristik"
+      language === "ms-MY" ? "📝 Contoh Berperingkat — Bentuk Am & Ciri-ciri" : language === "zh-CN" ? "📝 例题详解——一般式与图像特征" : language === "ru" ? "📝 Разобранные примеры — общий вид и характеристики" : language === "id" ? "📝 Contoh Soal — Bentuk Umum & Karakteristik"
       : language === "en" ? "📝 Worked Examples — General Form & Characteristics"
       : "📝 例題 — 一般形と特徴",
-    exLabel: language === "id" ? "Contoh" : language === "en" ? "Example" : "例題",
-    solLabel: language === "id" ? "📋 PEMBAHASAN:" : language === "en" ? "📋 SOLUTION:" : "📋 解答：",
+    exLabel: language === "ms-MY" ? "Contoh" : language === "zh-CN" ? "例题" : language === "ru" ? "Пример" : language === "id" ? "Contoh" : language === "en" ? "Example" : "例題",
+    solLabel: language === "ms-MY" ? "📋 PENYELESAIAN:" : language === "zh-CN" ? "📋 解：" : language === "ru" ? "📋 РЕШЕНИЕ:" : language === "id" ? "📋 PEMBAHASAN:" : language === "en" ? "📋 SOLUTION:" : "📋 解答：",
     step: (n: number) =>
-      language === "id" ? `Langkah ${n}` : language === "en" ? `Step ${n}` : `ステップ${n}`,
+      language === "ms-MY" ? `Langkah ${n}` : language === "zh-CN" ? `步骤 ${n}` : language === "ru" ? `Шаг ${n}` : language === "id" ? `Langkah ${n}` : language === "en" ? `Step ${n}` : `ステップ${n}`,
     levelLabel: (lv: "MUDAH" | "SEDANG" | "SULIT") =>
-      language === "en" ? (lv === "MUDAH" ? "EASY" : lv === "SEDANG" ? "MEDIUM" : "HARD")
+      language === "ms-MY" ? (lv === "MUDAH" ? "MUDAH" : lv === "SEDANG" ? "SEDERHANA" : "SUKAR") : language === "zh-CN" ? (lv === "MUDAH" ? "简单" : lv === "SEDANG" ? "中等" : "困难") : language === "ru" ? (lv === "MUDAH" ? "ЛЁГКИЙ" : lv === "SEDANG" ? "СРЕДНИЙ" : "СЛОЖНЫЙ") : language === "en" ? (lv === "MUDAH" ? "EASY" : lv === "SEDANG" ? "MEDIUM" : "HARD")
       : language === "ja" ? (lv === "MUDAH" ? "基本" : lv === "SEDANG" ? "標準" : "発展")
       : lv,
-    minLabel: language === "id" ? "minimum" : language === "en" ? "minimum" : "最小",
-    maxLabel: language === "id" ? "maksimum" : language === "en" ? "maximum" : "最大",
-    upLabel: language === "id" ? "atas" : language === "en" ? "upward" : "上",
-    downLabel: language === "id" ? "bawah" : language === "en" ? "downward" : "下",
-    narrowLabel: language === "id" ? "sempit/lancip" : language === "en" ? "narrower" : "細く/急",
-    wideLabel: language === "id" ? "lebar/landai" : language === "en" ? "wider" : "広く/緩やか",
-    yIntercept: language === "id" ? "sumbu-y" : language === "en" ? "y-axis" : "y軸",
-    axisSym: language === "id" ? "sumbu simetri" : language === "en" ? "axis of symmetry" : "対称軸",
-    reflection: language === "id" ? "pencerminan grafik" : language === "en" ? "reflection of graph" : "グラフの反転",
-    xAxisRef: language === "id" ? "terhadap sumbu-x" : language === "en" ? "over the x-axis" : "x軸に対して",
-    identicalOpp: language === "id" ? "identik tetapi saling berkebalikan arah (simetri terhadap sumbu-x)"
+    minLabel: language === "ms-MY" ? "minimum" : language === "zh-CN" ? "最小值" : language === "ru" ? "минимум" : language === "id" ? "minimum" : language === "en" ? "minimum" : "最小",
+    maxLabel: language === "ms-MY" ? "maksimum" : language === "zh-CN" ? "最大值" : language === "ru" ? "максимум" : language === "id" ? "maksimum" : language === "en" ? "maximum" : "最大",
+    upLabel: language === "ms-MY" ? "ke atas" : language === "zh-CN" ? "向上" : language === "ru" ? "вверх" : language === "id" ? "atas" : language === "en" ? "upward" : "上",
+    downLabel: language === "ms-MY" ? "ke bawah" : language === "zh-CN" ? "向下" : language === "ru" ? "вниз" : language === "id" ? "bawah" : language === "en" ? "downward" : "下",
+    narrowLabel: language === "ms-MY" ? "lebih sempit" : language === "zh-CN" ? "更窄" : language === "ru" ? "уже" : language === "id" ? "sempit/lancip" : language === "en" ? "narrower" : "細く/急",
+    wideLabel: language === "ms-MY" ? "lebih lebar" : language === "zh-CN" ? "更宽" : language === "ru" ? "шире" : language === "id" ? "lebar/landai" : language === "en" ? "wider" : "広く/緩やか",
+    yIntercept: language === "ms-MY" ? "paksi-y" : language === "zh-CN" ? "y轴" : language === "ru" ? "ось y" : language === "id" ? "sumbu-y" : language === "en" ? "y-axis" : "y軸",
+    axisSym: language === "ms-MY" ? "paksi simetri" : language === "zh-CN" ? "对称轴" : language === "ru" ? "ось симметрии" : language === "id" ? "sumbu simetri" : language === "en" ? "axis of symmetry" : "対称軸",
+    reflection: language === "ms-MY" ? "pantulan graf" : language === "zh-CN" ? "图像的对称（反射）" : language === "ru" ? "отражение графика" : language === "id" ? "pencerminan grafik" : language === "en" ? "reflection of graph" : "グラフの反転",
+    xAxisRef: language === "ms-MY" ? "pada paksi-x" : language === "zh-CN" ? "关于x轴" : language === "ru" ? "относительно оси x" : language === "id" ? "terhadap sumbu-x" : language === "en" ? "over the x-axis" : "x軸に対して",
+    identicalOpp: language === "ms-MY" ? "serupa tetapi arahnya bertentangan (simetri terhadap paksi-x)" : language === "zh-CN" ? "形状相同但方向相反（关于x轴对称）" : language === "ru" ? "одинаковые, но направлены в противоположные стороны (симметричны относительно оси x)" : language === "id" ? "identik tetapi saling berkebalikan arah (simetri terhadap sumbu-x)"
       : language === "en" ? "identical but opposite in direction (symmetric about the x-axis)"
       : "形は同じだが向きが逆（x軸に対して対称）",
   };
 
   // kAnd: language-adaptive conjunction for KaTeX
   const kAnd =
-    language === "id" ? "\\text{dan}"
+    language === "ms-MY" ? "\\text{dan}" : language === "zh-CN" ? "\\text{和}" : language === "ru" ? "\\text{и}" : language === "id" ? "\\text{dan}"
     : language === "en" ? "\\text{and}"
     : "\\text{と}";
 
@@ -370,11 +378,11 @@ const BentukUmumKarakteristikPage = () => {
                       </thead>
                       <tbody className="text-white/70">
                         <tr className="border-b border-slate-700/50">
-                          <td className="py-2 pr-3 font-bold"><InlineMath math="|a|" /> {language === "id" ? "besar" : language === "en" ? "large" : "が大きい"}</td>
+                          <td className="py-2 pr-3 font-bold"><InlineMath math="|a|" /> {language === "ms-MY" ? "besar" : language === "zh-CN" ? "大" : language === "ru" ? "большое" : language === "id" ? "besar" : language === "en" ? "large" : "が大きい"}</td>
                           <td className="py-2">{t.tableR1}</td>
                         </tr>
                         <tr className="border-b border-slate-700/50">
-                          <td className="py-2 pr-3 font-bold"><InlineMath math="|a|" /> {language === "id" ? "kecil" : language === "en" ? "small" : "が小さい"}</td>
+                          <td className="py-2 pr-3 font-bold"><InlineMath math="|a|" /> {language === "ms-MY" ? "kecil" : language === "zh-CN" ? "小" : language === "ru" ? "малое" : language === "id" ? "kecil" : language === "en" ? "small" : "が小さい"}</td>
                           <td className="py-2">{t.tableR2}</td>
                         </tr>
                         <tr className="border-b border-slate-700/50">
@@ -412,14 +420,29 @@ const BentukUmumKarakteristikPage = () => {
 
                 <ExampleBlock level="MUDAH" no={1}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Kenal pasti nilai <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> daripada <InlineMath math="f(x) = 3x^2 - 4x + 7" />, kemudian tentukan arah bukaan parabola.</> : language === "zh-CN" ? <>找出 <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> 的值，其中 <InlineMath math="f(x) = 3x^2 - 4x + 7" />，再确定抛物线的开口方向。</> : language === "ru" ? <>Определите значения <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> для функции <InlineMath math="f(x) = 3x^2 - 4x + 7" />, затем определите, куда направлены ветви параболы.</> : language === "id"
                       ? <>Identifikasi nilai <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> dari fungsi <InlineMath math="f(x) = 3x^2 - 4x + 7" />, lalu tentukan arah bukaan parabolanya.</>
                       : language === "en"
                       ? <>Identify the values of <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> from <InlineMath math="f(x) = 3x^2 - 4x + 7" />, then determine the direction the parabola opens.</>
                       : <><InlineMath math="f(x) = 3x^2 - 4x + 7" /> から <InlineMath math="a" />、<InlineMath math="b" />、<InlineMath math="c" /> の値を求め、放物線の開く方向を答えなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>{t.step(1)}:</strong> Bandingkan dengan bentuk am <InlineMath math="ax^2 + bx + c" />:</p>
+                          <Dark><BlockMath math="a = 3,\quad b = -4,\quad c = 7" /></Dark>
+                          <p><strong>{t.step(2)}:</strong> Oleh sebab <InlineMath math="a = 3 > 0" />, parabola <strong>terbuka ke atas</strong> ☝️</p>
+                          <p>✅ Verteks ialah nilai <strong>minimum</strong> bagi fungsi itu.</p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>{t.step(1)}：</strong> 与一般式 <InlineMath math="ax^2 + bx + c" /> 对比：</p>
+                          <Dark><BlockMath math="a = 3,\quad b = -4,\quad c = 7" /></Dark>
+                          <p><strong>{t.step(2)}：</strong> 因为 <InlineMath math="a = 3 > 0" />，抛物线<strong>开口向上</strong> ☝️</p>
+                          <p>✅ 顶点是函数的<strong>最小值</strong>点。</p>
+                        </> : language === "ru" ? <>
+                          <p><strong>{t.step(1)}:</strong> Сравните с общим видом <InlineMath math="ax^2 + bx + c" />:</p>
+                          <Dark><BlockMath math="a = 3,\quad b = -4,\quad c = 7" /></Dark>
+                          <p><strong>{t.step(2)}:</strong> Так как <InlineMath math="a = 3 > 0" />, ветви параболы направлены <strong>вверх</strong> ☝️</p>
+                          <p>✅ Вершина — это <strong>минимум</strong> функции.</p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>{t.step(1)}:</strong> Bandingkan dengan bentuk umum <InlineMath math="ax^2 + bx + c" />:</p>
                           <Dark><BlockMath math="a = 3,\quad b = -4,\quad c = 7" /></Dark>
@@ -444,14 +467,32 @@ const BentukUmumKarakteristikPage = () => {
 
                 <ExampleBlock level="MUDAH" no={2}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Diberi <InlineMath math="f(x) = -2x^2 + x - 5" />. Cari: (a) nilai <InlineMath math="a, b, c" />, (b) arah bukaan parabola, (c) nilai <InlineMath math="f(0)" />.</> : language === "zh-CN" ? <>已知 <InlineMath math="f(x) = -2x^2 + x - 5" />。求：(a) <InlineMath math="a, b, c" /> 的值，(b) 抛物线的开口方向，(c) <InlineMath math="f(0)" /> 的值。</> : language === "ru" ? <>Дана функция <InlineMath math="f(x) = -2x^2 + x - 5" />. Найдите: (a) значения <InlineMath math="a, b, c" />, (b) направление ветвей параболы, (c) значение <InlineMath math="f(0)" />.</> : language === "id"
                       ? <>Diketahui <InlineMath math="f(x) = -2x^2 + x - 5" />. Tentukan: (a) nilai <InlineMath math="a, b, c" />, (b) arah bukaan parabola, (c) nilai <InlineMath math="f(0)" />.</>
                       : language === "en"
                       ? <>Given <InlineMath math="f(x) = -2x^2 + x - 5" />. Find: (a) values of <InlineMath math="a, b, c" />, (b) direction the parabola opens, (c) value of <InlineMath math="f(0)" />.</>
                       : <><InlineMath math="f(x) = -2x^2 + x - 5" /> について：(a) <InlineMath math="a, b, c" /> の値、(b) 放物線の開く方向、(c) <InlineMath math="f(0)" /> の値を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>(a)</strong> <InlineMath math="a = -2,\; b = 1,\; c = -5" /></p>
+                          <p><strong>(b)</strong> <InlineMath math="a = -2 < 0" /> → parabola <strong>terbuka ke bawah</strong> 👇 (mempunyai nilai maksimum)</p>
+                          <p><strong>(c)</strong> <InlineMath math="f(0) = -2(0)^2 + 1(0) - 5" /></p>
+                          <Dark><BlockMath math="f(0) = -5" /></Dark>
+                          <p>✅ Pintasan-y ialah <InlineMath math="(0, -5)" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>(a)</strong> <InlineMath math="a = -2,\; b = 1,\; c = -5" /></p>
+                          <p><strong>(b)</strong> <InlineMath math="a = -2 < 0" /> → 抛物线<strong>开口向下</strong> 👇（有最大值）</p>
+                          <p><strong>(c)</strong> <InlineMath math="f(0) = -2(0)^2 + 1(0) - 5" /></p>
+                          <Dark><BlockMath math="f(0) = -5" /></Dark>
+                          <p>✅ 与y轴的交点是 <InlineMath math="(0, -5)" /></p>
+                        </> : language === "ru" ? <>
+                          <p><strong>(a)</strong> <InlineMath math="a = -2,\; b = 1,\; c = -5" /></p>
+                          <p><strong>(b)</strong> <InlineMath math="a = -2 < 0" /> → ветви параболы направлены <strong>вниз</strong> 👇 (есть максимальное значение)</p>
+                          <p><strong>(c)</strong> <InlineMath math="f(0) = -2(0)^2 + 1(0) - 5" /></p>
+                          <Dark><BlockMath math="f(0) = -5" /></Dark>
+                          <p>✅ Точка пересечения с осью y: <InlineMath math="(0, -5)" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>(a)</strong> <InlineMath math="a = -2,\; b = 1,\; c = -5" /></p>
                           <p><strong>(b)</strong> <InlineMath math="a = -2 < 0" /> → parabola <strong>terbuka ke bawah</strong> 👇 (punya nilai maksimum)</p>
@@ -479,14 +520,35 @@ const BentukUmumKarakteristikPage = () => {
 
                 <ExampleBlock level="SEDANG" no={3}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Fungsi <InlineMath math="g(x) = (x - 3)(2x + 1)" />. Tukarkan kepada bentuk am dan kenal pasti ciri-cirinya.</> : language === "zh-CN" ? <>函数 <InlineMath math="g(x) = (x - 3)(2x + 1)" />。将它化为一般式，并说明它的特征。</> : language === "ru" ? <>Дана функция <InlineMath math="g(x) = (x - 3)(2x + 1)" />. Приведите её к общему виду и определите её характеристики.</> : language === "id"
                       ? <>Fungsi <InlineMath math="g(x) = (x - 3)(2x + 1)" />. Ubah ke bentuk umum dan identifikasi karakteristiknya.</>
                       : language === "en"
                       ? <>The function <InlineMath math="g(x) = (x - 3)(2x + 1)" />. Convert to general form and identify its characteristics.</>
                       : <>関数 <InlineMath math="g(x) = (x - 3)(2x + 1)" /> を一般形に変換し、特徴を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>{t.step(1)}:</strong> Darabkan kedua-dua faktor (kembangkan):</p>
+                          <Dark><BlockMath math="g(x) = 2x^2 + x - 6x - 3" /></Dark>
+                          <Dark><BlockMath math="g(x) = 2x^2 - 5x - 3" /></Dark>
+                          <p><strong>{t.step(2)}:</strong> Kenal pasti: <InlineMath math="a = 2,\; b = -5,\; c = -3" /></p>
+                          <p><strong>{t.step(3)}:</strong> <InlineMath math="a = 2 > 0" /> → parabola <strong>terbuka ke atas</strong>, mempunyai nilai minimum.</p>
+                          <p>✅ Pintasan-y: <InlineMath math="g(0) = -3" />, iaitu <InlineMath math="(0,-3)" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>{t.step(1)}：</strong> 把两个因式相乘（展开）：</p>
+                          <Dark><BlockMath math="g(x) = 2x^2 + x - 6x - 3" /></Dark>
+                          <Dark><BlockMath math="g(x) = 2x^2 - 5x - 3" /></Dark>
+                          <p><strong>{t.step(2)}：</strong> 确定：<InlineMath math="a = 2,\; b = -5,\; c = -3" /></p>
+                          <p><strong>{t.step(3)}：</strong> <InlineMath math="a = 2 > 0" /> → 抛物线<strong>开口向上</strong>，有最小值。</p>
+                          <p>✅ 与y轴的交点：<InlineMath math="g(0) = -3" />，即 <InlineMath math="(0,-3)" /></p>
+                        </> : language === "ru" ? <>
+                          <p><strong>{t.step(1)}:</strong> Перемножьте два множителя (раскройте скобки):</p>
+                          <Dark><BlockMath math="g(x) = 2x^2 + x - 6x - 3" /></Dark>
+                          <Dark><BlockMath math="g(x) = 2x^2 - 5x - 3" /></Dark>
+                          <p><strong>{t.step(2)}:</strong> Определите: <InlineMath math="a = 2,\; b = -5,\; c = -3" /></p>
+                          <p><strong>{t.step(3)}:</strong> <InlineMath math="a = 2 > 0" /> → ветви параболы направлены <strong>вверх</strong>, есть минимум.</p>
+                          <p>✅ Пересечение с осью y: <InlineMath math="g(0) = -3" />, т.е. <InlineMath math="(0,-3)" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>{t.step(1)}:</strong> Kalikan dua faktor (distribusi):</p>
                           <Dark><BlockMath math="g(x) = 2x^2 + x - 6x - 3" /></Dark>
@@ -517,14 +579,38 @@ const BentukUmumKarakteristikPage = () => {
 
                 <ExampleBlock level="SEDANG" no={4}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Dua fungsi: <InlineMath math="f(x) = \frac{1}{2}x^2 + 3" /> dan <InlineMath math="g(x) = 4x^2 + 3" />. Kedua-duanya mempunyai <InlineMath math="c = 3" /> yang sama. Terangkan perbezaan graf kedua-duanya.</> : language === "zh-CN" ? <>两个函数：<InlineMath math="f(x) = \frac{1}{2}x^2 + 3" /> 和 <InlineMath math="g(x) = 4x^2 + 3" />。它们的 <InlineMath math="c = 3" /> 相同。请说明它们图像的区别。</> : language === "ru" ? <>Даны две функции: <InlineMath math="f(x) = \frac{1}{2}x^2 + 3" /> и <InlineMath math="g(x) = 4x^2 + 3" />. У обеих одно и то же <InlineMath math="c = 3" />. Объясните, чем различаются их графики.</> : language === "id"
                       ? <>Dua fungsi: <InlineMath math="f(x) = \frac{1}{2}x^2 + 3" /> dan <InlineMath math="g(x) = 4x^2 + 3" />. Keduanya memiliki <InlineMath math="c = 3" /> yang sama. Jelaskan perbedaan bentuk grafik keduanya.</>
                       : language === "en"
                       ? <>Two functions: <InlineMath math="f(x) = \frac{1}{2}x^2 + 3" /> and <InlineMath math="g(x) = 4x^2 + 3" />. Both have the same <InlineMath math="c = 3" />. Explain the difference in their graphs.</>
                       : <>2つの関数：<InlineMath math="f(x) = \frac{1}{2}x^2 + 3" /> と <InlineMath math="g(x) = 4x^2 + 3" />。どちらも <InlineMath math="c = 3" /> が同じです。グラフの形の違いを説明しなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p>Kedua-dua fungsi terbuka ke atas (<InlineMath math="a > 0" />) dan memotong paksi-y di <InlineMath math="(0, 3)" />.</p>
+                          <p><strong>Perbezaannya terletak pada nilai <InlineMath math="|a|" />:</strong></p>
+                          <Dark>
+                            <p className="text-sm text-white/80">• <InlineMath math="f(x)" />: <InlineMath math="a = \frac{1}{2}" /> → parabola <strong>lebar/landai</strong></p>
+                            <p className="text-sm text-white/80 mt-1">• <InlineMath math="g(x)" />: <InlineMath math="a = 4" /> → parabola <strong>sempit/curam</strong></p>
+                          </Dark>
+                          <p>✅ Semakin besar <InlineMath math="|a|" />, semakin sempit dan curam parabola itu.</p>
+                        </> : language === "zh-CN" ? <>
+                          <p>两个函数的图像都开口向上（<InlineMath math="a > 0" />），并且都与y轴相交于 <InlineMath math="(0, 3)" />。</p>
+                          <p><strong>区别在于 <InlineMath math="|a|" /> 的值：</strong></p>
+                          <Dark>
+                            <p className="text-sm text-white/80">• <InlineMath math="f(x)" />：<InlineMath math="a = \frac{1}{2}" /> → 抛物线<strong>宽而平缓</strong></p>
+                            <p className="text-sm text-white/80 mt-1">• <InlineMath math="g(x)" />：<InlineMath math="a = 4" /> → 抛物线<strong>窄而陡</strong></p>
+                          </Dark>
+                          <p>✅ <InlineMath math="|a|" /> 越大，抛物线就越窄、越陡。</p>
+                        </> : language === "ru" ? <>
+                          <p>Обе функции имеют ветви, направленные вверх (<InlineMath math="a > 0" />) и пересекают ось y в точке <InlineMath math="(0, 3)" />.</p>
+                          <p><strong>Различие — в значении <InlineMath math="|a|" />:</strong></p>
+                          <Dark>
+                            <p className="text-sm text-white/80">• <InlineMath math="f(x)" />: <InlineMath math="a = \frac{1}{2}" /> → парабола <strong>широкая/пологая</strong></p>
+                            <p className="text-sm text-white/80 mt-1">• <InlineMath math="g(x)" />: <InlineMath math="a = 4" /> → парабола <strong>узкая/крутая</strong></p>
+                          </Dark>
+                          <p>✅ Чем больше <InlineMath math="|a|" />, тем уже и круче парабола.</p>
+                        </> : language === "id"
                       ? <>
                           <p>Kedua fungsi sama-sama terbuka ke atas (<InlineMath math="a > 0" />) dan memotong sumbu-y di <InlineMath math="(0, 3)" />.</p>
                           <p><strong>Perbedaannya pada nilai <InlineMath math="|a|" />:</strong></p>
@@ -558,14 +644,35 @@ const BentukUmumKarakteristikPage = () => {
 
                 <ExampleBlock level="SULIT" no={5}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Fungsi <InlineMath math="h(x) = (k-1)x^2 - 2kx + 4" />. Cari nilai <InlineMath math="k" /> supaya graf <InlineMath math="h" /> ialah parabola yang terbuka ke bawah.</> : language === "zh-CN" ? <>函数 <InlineMath math="h(x) = (k-1)x^2 - 2kx + 4" />。求 <InlineMath math="k" /> 的值，使 <InlineMath math="h" /> 的图像是开口向下的抛物线。</> : language === "ru" ? <>Дана функция <InlineMath math="h(x) = (k-1)x^2 - 2kx + 4" />. Найдите значение (значения) <InlineMath math="k" />, при котором график функции <InlineMath math="h" /> — парабола с ветвями, направленными вниз.</> : language === "id"
                       ? <>Fungsi <InlineMath math="h(x) = (k-1)x^2 - 2kx + 4" />. Tentukan nilai <InlineMath math="k" /> agar grafik <InlineMath math="h" /> merupakan parabola yang terbuka ke bawah.</>
                       : language === "en"
                       ? <>The function <InlineMath math="h(x) = (k-1)x^2 - 2kx + 4" />. Find the value(s) of <InlineMath math="k" /> so that the graph of <InlineMath math="h" /> is a downward-opening parabola.</>
                       : <>関数 <InlineMath math="h(x) = (k-1)x^2 - 2kx + 4" /> のグラフが下に開く放物線となる <InlineMath math="k" /> の値を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p>Supaya menjadi <strong>fungsi kuadratik</strong> yang terbuka ke bawah, syaratnya ialah:</p>
+                          <Dark><BlockMath math={`a < 0 \\quad ${kAnd} \\quad a \\neq 0`} /></Dark>
+                          <p>Di sini <InlineMath math="a = k - 1" />, maka:</p>
+                          <Dark><BlockMath math="k - 1 < 0 \implies k < 1" /></Dark>
+                          <p>Dan supaya kuadratik: <InlineMath math="k - 1 \neq 0 \implies k \neq 1" /> (sudah dipenuhi kerana <InlineMath math="k < 1" />)</p>
+                          <p>✅ Nilai <InlineMath math="k" /> yang memenuhi: <InlineMath math="k < 1" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p>要使它是开口向下的<strong>二次函数</strong>，条件是：</p>
+                          <Dark><BlockMath math={`a < 0 \\quad ${kAnd} \\quad a \\neq 0`} /></Dark>
+                          <p>这里 <InlineMath math="a = k - 1" />，所以：</p>
+                          <Dark><BlockMath math="k - 1 < 0 \implies k < 1" /></Dark>
+                          <p>要使它是二次函数： <InlineMath math="k - 1 \neq 0 \implies k \neq 1" />（因为 <InlineMath math="k < 1" />，已经满足）</p>
+                          <p>✅ 满足条件的 <InlineMath math="k" /> 的值：<InlineMath math="k < 1" /></p>
+                        </> : language === "ru" ? <>
+                          <p>Чтобы это была <strong>квадратичная функция</strong> с ветвями вниз, должны выполняться условия:</p>
+                          <Dark><BlockMath math={`a < 0 \\quad ${kAnd} \\quad a \\neq 0`} /></Dark>
+                          <p>Здесь <InlineMath math="a = k - 1" />, поэтому:</p>
+                          <Dark><BlockMath math="k - 1 < 0 \implies k < 1" /></Dark>
+                          <p>А чтобы функция была квадратичной: <InlineMath math="k - 1 \neq 0 \implies k \neq 1" /> (уже выполняется, так как <InlineMath math="k < 1" />)</p>
+                          <p>✅ Значения <InlineMath math="k" />, удовлетворяющие условию: <InlineMath math="k < 1" /></p>
+                        </> : language === "id"
                       ? <>
                           <p>Agar merupakan <strong>fungsi kuadrat</strong> dengan parabola terbuka ke bawah, syaratnya:</p>
                           <Dark><BlockMath math={`a < 0 \\quad ${kAnd} \\quad a \\neq 0`} /></Dark>
@@ -596,14 +703,44 @@ const BentukUmumKarakteristikPage = () => {
 
                 <ExampleBlock level="SULIT" no={6}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Diberi <InlineMath math="f(x) = -x^2 + 4x + 5" /> dan <InlineMath math="g(x) = x^2 - 4x - 5" />. Terangkan hubungan geometri antara kedua-dua graf tanpa mengira verteks.</> : language === "zh-CN" ? <>已知 <InlineMath math="f(x) = -x^2 + 4x + 5" /> 和 <InlineMath math="g(x) = x^2 - 4x - 5" />。不用计算顶点，说明这两个图像之间的几何关系。</> : language === "ru" ? <>Даны функции <InlineMath math="f(x) = -x^2 + 4x + 5" /> и <InlineMath math="g(x) = x^2 - 4x - 5" />. Объясните геометрическое соотношение между двумя графиками, не вычисляя вершину.</> : language === "id"
                       ? <>Diketahui <InlineMath math="f(x) = -x^2 + 4x + 5" /> dan <InlineMath math="g(x) = x^2 - 4x - 5" />. Jelaskan hubungan geometri antara kedua grafik tersebut tanpa menghitung titik puncaknya.</>
                       : language === "en"
                       ? <>Given <InlineMath math="f(x) = -x^2 + 4x + 5" /> and <InlineMath math="g(x) = x^2 - 4x - 5" />. Explain the geometric relationship between the two graphs without computing the vertex.</>
                       : <><InlineMath math="f(x) = -x^2 + 4x + 5" /> と <InlineMath math="g(x) = x^2 - 4x - 5" /> の幾何学的関係を、頂点を計算せずに説明しなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p>Perhatikan: <InlineMath math="g(x) = -(- x^2 + 4x + 5) = -f(x)" /></p>
+                          <Dark><BlockMath math="g(x) = -f(x)" /></Dark>
+                          <p><strong>Tafsiran geometri:</strong></p>
+                          <ul className="list-disc ml-4 space-y-1 text-white/80">
+                            <li>Graf <InlineMath math="g" /> ialah <strong>pantulan graf <InlineMath math="f" /> pada paksi-x</strong></li>
+                            <li><InlineMath math="f(x)" />: <InlineMath math="a = -1 < 0" /> → terbuka <strong>ke bawah</strong></li>
+                            <li><InlineMath math="g(x)" />: <InlineMath math="a = 1 > 0" /> → terbuka <strong>ke atas</strong></li>
+                          </ul>
+                          <p>✅ Kedua-dua parabola serupa tetapi arahnya bertentangan (simetri terhadap paksi-x).</p>
+                        </> : language === "zh-CN" ? <>
+                          <p>注意：<InlineMath math="g(x) = -(- x^2 + 4x + 5) = -f(x)" /></p>
+                          <Dark><BlockMath math="g(x) = -f(x)" /></Dark>
+                          <p><strong>几何意义：</strong></p>
+                          <ul className="list-disc ml-4 space-y-1 text-white/80">
+                            <li>函数 <InlineMath math="g" /> 的图像是<strong>函数 <InlineMath math="f" /> 的图像关于x轴的对称图形（反射）</strong></li>
+                            <li><InlineMath math="f(x)" />： <InlineMath math="a = -1 < 0" /> → 开口<strong>向下</strong></li>
+                            <li><InlineMath math="g(x)" />： <InlineMath math="a = 1 > 0" /> → 开口<strong>向上</strong></li>
+                          </ul>
+                          <p>✅ 这两条抛物线形状相同，但开口方向相反（关于x轴对称）。</p>
+                        </> : language === "ru" ? <>
+                          <p>Заметим: <InlineMath math="g(x) = -(- x^2 + 4x + 5) = -f(x)" /></p>
+                          <Dark><BlockMath math="g(x) = -f(x)" /></Dark>
+                          <p><strong>Геометрическая интерпретация:</strong></p>
+                          <ul className="list-disc ml-4 space-y-1 text-white/80">
+                            <li>График функции <InlineMath math="g" /> — это <strong>отражение графика <InlineMath math="f" /> относительно оси x</strong></li>
+                            <li><InlineMath math="f(x)" />: <InlineMath math="a = -1 < 0" /> → ветви направлены <strong>вниз</strong></li>
+                            <li><InlineMath math="g(x)" />: <InlineMath math="a = 1 > 0" /> → ветви направлены <strong>вверх</strong></li>
+                          </ul>
+                          <p>✅ Две параболы одинаковы, но направлены в противоположные стороны (симметричны относительно оси x).</p>
+                        </> : language === "id"
                       ? <>
                           <p>Perhatikan: <InlineMath math="g(x) = -(- x^2 + 4x + 5) = -f(x)" /></p>
                           <Dark><BlockMath math="g(x) = -f(x)" /></Dark>

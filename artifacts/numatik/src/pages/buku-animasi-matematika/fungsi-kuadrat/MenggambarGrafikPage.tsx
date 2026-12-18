@@ -16,24 +16,26 @@ const MenggambarGrafikPage = () => {
 
   const t = {
     title:
-      language === "id" ? "MENGGAMBAR GRAFIK FUNGSI KUADRAT"
+      language === "ms-MY" ? "MELUKIS GRAF FUNGSI KUADRATIK" : language === "zh-CN" ? "二次函数的图像" : language === "ru" ? "ПОСТРОЕНИЕ ГРАФИКОВ КВАДРАТИЧНЫХ ФУНКЦИЙ" : language === "id" ? "MENGGAMBAR GRAFIK FUNGSI KUADRAT"
       : language === "en" ? "GRAPHING QUADRATIC FUNCTIONS"
       : "二次関数のグラフの描き方",
     subtitle:
-      language === "id" ? "Kelas 9 · Fungsi Kuadrat · Materi Matematika"
+      language === "ms-MY" ? "Gred 9 · Fungsi Kuadratik · Bahan Matematik" : language === "zh-CN" ? "九年级 · 二次函数 · 数学教材" : language === "ru" ? "9 класс · Квадратичная функция · Материал по математике" : language === "id" ? "Kelas 9 · Fungsi Kuadrat · Materi Matematika"
       : language === "en" ? "Grade 9 · Quadratic Function · Math Material"
       : "中学3年 · 二次関数 · 数学教材",
     backLabel:
-      language === "id" ? "Kembali ke Fungsi Kuadrat"
+      language === "ms-MY" ? "Kembali ke Fungsi Kuadratik" : language === "zh-CN" ? "返回二次函数" : language === "ru" ? "Назад к теме «Квадратичная функция»" : language === "id" ? "Kembali ke Fungsi Kuadrat"
       : language === "en" ? "Back to Quadratic Function"
       : "二次関数に戻る",
 
     introTitle:
-      language === "id" ? "🎨 Melukis Parabola Langkah demi Langkah!"
+      language === "ms-MY" ? "🎨 Melukis Parabola Langkah demi Langkah!" : language === "zh-CN" ? "🎨 一步一步画出抛物线！" : language === "ru" ? "🎨 Рисуем параболу шаг за шагом!" : language === "id" ? "🎨 Melukis Parabola Langkah demi Langkah!"
       : language === "en" ? "🎨 Painting a Parabola Step by Step!"
       : "🎨 放物線をステップごとに描こう！",
     introBox: (
-      language === "id"
+      language === "ms-MY" ? <>Melukis graf fungsi kuadratik bukan sekadar menyambung titik secara rawak.
+            Terdapat <strong>urutan langkah yang sistematik</strong> yang menjadikan hasilnya tepat dan cantik — seperti melukis berpandukan bintang di langit malam 🌌.</> : language === "zh-CN" ? <>画二次函数的图像，不是随便把几个点连起来就可以了。其实有一套<strong>系统的步骤</strong>，能让图像既准确又漂亮——就像在星空的指引下作画 🌌。</> : language === "ru" ? <>Построение графика квадратичной функции — это не просто соединение случайных точек.
+            Есть <strong>чёткая последовательность шагов</strong>, благодаря которой результат получается точным и красивым — как рисунок, созданный по звёздам на ночном небе 🌌.</> : language === "id"
         ? <>Menggambar grafik fungsi kuadrat bukan sekadar menghubungkan titik-titik sembarangan.
             Ada <strong>urutan langkah sistematis</strong> yang membuat hasilnya akurat dan indah — seperti melukis dengan panduan bintang di langit malam 🌌.</>
         : language === "en"
@@ -43,7 +45,9 @@ const MenggambarGrafikPage = () => {
             正確で美しい結果を得るための<strong>体系的な手順</strong>があります — 夜空の星を道しるべに描く絵のようです 🌌。</>
     ) as React.ReactNode,
     introPara: (
-      language === "id"
+      language === "ms-MY" ? <>Dengan mencari titik-titik utama (pintasan paksi, verteks, dan beberapa titik bantu),
+            anda boleh melukis parabola yang sempurna tanpa perlu mengira berpuluh-puluh titik!</> : language === "zh-CN" ? <>只要找出关键点（与坐标轴的交点、顶点和几个辅助点），就能画出一条完美的抛物线，不需要计算几十个点！</> : language === "ru" ? <>Найдя ключевые точки (пересечения с осями, вершину и несколько вспомогательных точек),
+            вы сможете нарисовать идеальную параболу, не вычисляя десятки точек!</> : language === "id"
         ? <>Dengan menemukan titik-titik kunci (titik potong sumbu, titik puncak, dan beberapa titik bantu),
             kamu bisa menggambar parabola yang sempurna tanpa perlu menghitung puluhan titik!</>
         : language === "en"
@@ -53,11 +57,11 @@ const MenggambarGrafikPage = () => {
             何十もの点を計算しなくても完璧な放物線が描けます！</>
     ) as React.ReactNode,
     keyTip:
-      language === "id" ? "💡 Kunci Sukses:"
+      language === "ms-MY" ? "💡 Kunci Kejayaan:" : language === "zh-CN" ? "💡 成功的关键：" : language === "ru" ? "💡 Ключ к успеху:" : language === "id" ? "💡 Kunci Sukses:"
       : language === "en" ? "💡 Key to Success:"
       : "💡 成功の鍵：",
     keyTipBody: (
-      language === "id"
+      language === "ms-MY" ? <>Sentiasa semak tanda <InlineMath math="a" /> dahulu untuk mengetahui arah bukaan parabola sebelum melukis!</> : language === "zh-CN" ? <>画图之前，一定要先检查 <InlineMath math="a" /> 的符号，确定抛物线的开口方向！</> : language === "ru" ? <>Всегда сначала проверяйте знак <InlineMath math="a" />, чтобы узнать направление ветвей параболы, прежде чем рисовать!</> : language === "id"
         ? <>Selalu cek tanda nilai <InlineMath math="a" /> dulu untuk tahu arah bukaan parabola sebelum menggambar!</>
         : language === "en"
         ? <>Always check the sign of <InlineMath math="a" /> first to know the opening direction of the parabola before drawing!</>
@@ -65,15 +69,33 @@ const MenggambarGrafikPage = () => {
     ) as React.ReactNode,
 
     teoriTitle:
-      language === "id" ? "📘 Langkah-Langkah Menggambar Grafik"
+      language === "ms-MY" ? "📘 Langkah-langkah Melukis Graf" : language === "zh-CN" ? "📘 作图步骤" : language === "ru" ? "📘 Шаги построения графика" : language === "id" ? "📘 Langkah-Langkah Menggambar Grafik"
       : language === "en" ? "📘 Steps for Graphing"
       : "📘 グラフを描く手順",
     summaryTitle:
-      language === "id" ? "🎯 Ringkasan Intisari — 5 Langkah Utama"
+      language === "ms-MY" ? "🎯 Ringkasan Utama — 5 Langkah Utama" : language === "zh-CN" ? "🎯 要点总结——5个主要步骤" : language === "ru" ? "🎯 Главное — 5 основных шагов" : language === "id" ? "🎯 Ringkasan Intisari — 5 Langkah Utama"
       : language === "en" ? "🎯 Key Summary — 5 Main Steps"
       : "🎯 要点まとめ — 5つの主なステップ",
 
-    steps: language === "id"
+    steps: language === "ms-MY" ? [
+          { step: "1", color: "text-cyan-300",   label: "Tentukan arah bukaan", desc: "Semak tanda a: positif → ke atas, negatif → ke bawah" },
+          { step: "2", color: "text-green-300",  label: "Pintasan-y",                desc: "Gantikan x = 0 → titik (0, c)" },
+          { step: "3", color: "text-yellow-300", label: "Pintasan-x",               desc: "Selesaikan f(x) = 0 (jika wujud)" },
+          { step: "4", color: "text-orange-300", label: "Verteks",                     desc: "Hitung xp = -b/2a, kemudian yp = f(xp)" },
+          { step: "5", color: "text-pink-300",   label: "Titik bantu tambahan",   desc: "Pilih 2–4 nilai x lagi, hitung f(x)" },
+        ] : language === "zh-CN" ? [
+          { step: "1", color: "text-cyan-300",   label: "确定开口方向", desc: "检查 a 的符号：正 → 向上，负 → 向下" },
+          { step: "2", color: "text-green-300",  label: "与y轴的交点",                desc: "代入 x = 0 → 点 (0, c)" },
+          { step: "3", color: "text-yellow-300", label: "与x轴的交点",               desc: "解 f(x) = 0（如果存在）" },
+          { step: "4", color: "text-orange-300", label: "顶点",                     desc: "先算 xp = -b/2a，再算 yp = f(xp)" },
+          { step: "5", color: "text-pink-300",   label: "补充辅助点",   desc: "再选 2–4 个 x 值，计算 f(x)" },
+        ] : language === "ru" ? [
+          { step: "1", color: "text-cyan-300",   label: "Определить направление ветвей", desc: "Проверить знак a: положительный → вверх, отрицательный → вниз" },
+          { step: "2", color: "text-green-300",  label: "Пересечение с осью y",                desc: "Подставить x = 0 → точка (0, c)" },
+          { step: "3", color: "text-yellow-300", label: "Пересечения с осью x",               desc: "Решить f(x) = 0 (если корни существуют)" },
+          { step: "4", color: "text-orange-300", label: "Вершина",                     desc: "Вычислить xp = -b/2a, затем yp = f(xp)" },
+          { step: "5", color: "text-pink-300",   label: "Дополнительные вспомогательные точки",   desc: "Выбрать ещё 2–4 значения x, вычислить f(x)" },
+        ] : language === "id"
       ? [
           { step: "1", color: "text-cyan-300",   label: "Tentukan arah bukaan",     desc: "Cek tanda a: positif → ke atas, negatif → ke bawah" },
           { step: "2", color: "text-green-300",  label: "Titik potong sumbu-y",     desc: "Substitusikan x = 0 → titik (0, c)" },
@@ -98,22 +120,22 @@ const MenggambarGrafikPage = () => {
         ],
 
     tableCaption:
-      language === "id" ? "📋 CONTOH TABEL NILAI —"
+      language === "ms-MY" ? "📋 JADUAL NILAI CONTOH —" : language === "zh-CN" ? "📋 数值表示例——" : language === "ru" ? "📋 ПРИМЕР ТАБЛИЦЫ ЗНАЧЕНИЙ —" : language === "id" ? "📋 CONTOH TABEL NILAI —"
       : language === "en" ? "📋 SAMPLE VALUE TABLE —"
       : "📋 値の表の例 —",
     tableNote: (
-      language === "id"
+      language === "ms-MY" ? <>🟡 Verteks: <InlineMath math="(1, -4)" /> | 🟢 pintasan-y: <InlineMath math="(0,-3)" /> | pintasan-x: <InlineMath math="(-1,0)" /> dan <InlineMath math="(3,0)" /></> : language === "zh-CN" ? <>🟡 顶点：<InlineMath math="(1, -4)" /> | 🟢 与y轴的交点：<InlineMath math="(0,-3)" /> | 与x轴的交点：<InlineMath math="(-1,0)" /> 和 <InlineMath math="(3,0)" /></> : language === "ru" ? <>🟡 Вершина: <InlineMath math="(1, -4)" /> | 🟢 пересечение с осью y: <InlineMath math="(0,-3)" /> | пересечения с осью x: <InlineMath math="(-1,0)" /> и <InlineMath math="(3,0)" /></> : language === "id"
         ? <>🟡 Titik puncak: <InlineMath math="(1, -4)" /> | 🟢 Sumbu-y: <InlineMath math="(0,-3)" /> | Sumbu-x: <InlineMath math="(-1,0)" /> dan <InlineMath math="(3,0)" /></>
         : language === "en"
         ? <>🟡 Vertex: <InlineMath math="(1, -4)" /> | 🟢 y-intercept: <InlineMath math="(0,-3)" /> | x-intercepts: <InlineMath math="(-1,0)" /> and <InlineMath math="(3,0)" /></>
         : <>🟡 頂点：<InlineMath math="(1, -4)" /> | 🟢 y軸交点：<InlineMath math="(0,-3)" /> | x軸交点：<InlineMath math="(-1,0)" /> と <InlineMath math="(3,0)" /></>
     ) as React.ReactNode,
     tipsLabel:
-      language === "id" ? "⚠️ Tips Gambar:"
+      language === "ms-MY" ? "⚠️ Petua Melukis:" : language === "zh-CN" ? "⚠️ 作图提示：" : language === "ru" ? "⚠️ Совет по построению:" : language === "id" ? "⚠️ Tips Gambar:"
       : language === "en" ? "⚠️ Drawing Tip:"
       : "⚠️ 描くときのポイント：",
     tipsBody: (
-      language === "id"
+      language === "ms-MY" ? <>Sentiasa sertakan <strong>paksi simetri</strong> sebagai garis putus-putus menegak melalui verteks. Ini membantu menunjukkan kesimetrian parabola!</> : language === "zh-CN" ? <>一定要画出<strong>对称轴</strong>，用一条经过顶点的竖直虚线表示。这样能清楚地表现抛物线的对称性！</> : language === "ru" ? <>Всегда рисуйте <strong>ось симметрии</strong> вертикальной пунктирной линией через вершину. Это помогает показать симметрию параболы!</> : language === "id"
         ? <>Selalu sertakan <strong>sumbu simetri</strong> sebagai garis putus-putus vertikal melewati titik puncak. Ini membantu menunjukkan sifat simetri parabola!</>
         : language === "en"
         ? <>Always include the <strong>axis of symmetry</strong> as a vertical dashed line through the vertex. This helps show the symmetry of the parabola!</>
@@ -121,38 +143,38 @@ const MenggambarGrafikPage = () => {
     ) as React.ReactNode,
 
     contohTitle:
-      language === "id" ? "📝 Contoh Soal — Menggambar Grafik"
+      language === "ms-MY" ? "📝 Contoh Berperingkat — Melukis Graf" : language === "zh-CN" ? "📝 例题详解——作图" : language === "ru" ? "📝 Разобранные примеры — построение графиков" : language === "id" ? "📝 Contoh Soal — Menggambar Grafik"
       : language === "en" ? "📝 Worked Examples — Graphing"
       : "📝 例題 — グラフの描き方",
-    exLabel: language === "id" ? "Contoh" : language === "en" ? "Example" : "例題",
-    solLabel: language === "id" ? "📋 PEMBAHASAN:" : language === "en" ? "📋 SOLUTION:" : "📋 解答：",
+    exLabel: language === "ms-MY" ? "Contoh" : language === "zh-CN" ? "例题" : language === "ru" ? "Пример" : language === "id" ? "Contoh" : language === "en" ? "Example" : "例題",
+    solLabel: language === "ms-MY" ? "📋 PENYELESAIAN:" : language === "zh-CN" ? "📋 解：" : language === "ru" ? "📋 РЕШЕНИЕ:" : language === "id" ? "📋 PEMBAHASAN:" : language === "en" ? "📋 SOLUTION:" : "📋 解答：",
     step: (n: number) =>
-      language === "id" ? `Langkah ${n}` : language === "en" ? `Step ${n}` : `ステップ${n}`,
+      language === "ms-MY" ? `Langkah ${n}` : language === "zh-CN" ? `步骤 ${n}` : language === "ru" ? `Шаг ${n}` : language === "id" ? `Langkah ${n}` : language === "en" ? `Step ${n}` : `ステップ${n}`,
     levelLabel: (lv: "MUDAH" | "SEDANG" | "SULIT") =>
-      language === "en" ? (lv === "MUDAH" ? "EASY" : lv === "SEDANG" ? "MEDIUM" : "HARD")
+      language === "ms-MY" ? (lv === "MUDAH" ? "MUDAH" : lv === "SEDANG" ? "SEDERHANA" : "SUKAR") : language === "zh-CN" ? (lv === "MUDAH" ? "简单" : lv === "SEDANG" ? "中等" : "困难") : language === "ru" ? (lv === "MUDAH" ? "ЛЁГКИЙ" : lv === "SEDANG" ? "СРЕДНИЙ" : "СЛОЖНЫЙ") : language === "en" ? (lv === "MUDAH" ? "EASY" : lv === "SEDANG" ? "MEDIUM" : "HARD")
       : language === "ja" ? (lv === "MUDAH" ? "基本" : lv === "SEDANG" ? "標準" : "発展")
       : lv,
 
-    upLabel:   language === "id" ? "atas"   : language === "en" ? "upward"   : "上",
-    downLabel: language === "id" ? "bawah"  : language === "en" ? "downward" : "下",
-    minLabel:  language === "id" ? "minimum" : language === "en" ? "minimum" : "最小",
-    maxLabel:  language === "id" ? "maksimum" : language === "en" ? "maximum" : "最大",
-    axisSymLabel: language === "id" ? "Sumbu simetri" : language === "en" ? "Axis of symmetry" : "対称軸",
-    vertexLabel:  language === "id" ? "Titik puncak"  : language === "en" ? "Vertex"           : "頂点",
-    yIntLabel:    language === "id" ? "Titik potong sumbu-y" : language === "en" ? "y-intercept" : "y軸との交点",
-    xIntLabel:    language === "id" ? "Titik potong sumbu-x" : language === "en" ? "x-intercepts" : "x軸との交点",
-    dirLabel:     language === "id" ? "Arah bukaan"  : language === "en" ? "Opening direction" : "開く方向",
-    diskLabel:    language === "id" ? "Diskriminan"  : language === "en" ? "Discriminant"      : "判別式",
-    aboveXLabel:  language === "id" ? "di atas sumbu-x" : language === "en" ? "above the x-axis" : "x軸の上",
+    upLabel:   language === "ms-MY" ? "ke atas" : language === "zh-CN" ? "向上" : language === "ru" ? "вверх" : language === "id" ? "atas"   : language === "en" ? "upward"   : "上",
+    downLabel: language === "ms-MY" ? "ke bawah" : language === "zh-CN" ? "向下" : language === "ru" ? "вниз" : language === "id" ? "bawah"  : language === "en" ? "downward" : "下",
+    minLabel:  language === "ms-MY" ? "minimum" : language === "zh-CN" ? "最小值" : language === "ru" ? "минимум" : language === "id" ? "minimum" : language === "en" ? "minimum" : "最小",
+    maxLabel:  language === "ms-MY" ? "maksimum" : language === "zh-CN" ? "最大值" : language === "ru" ? "максимум" : language === "id" ? "maksimum" : language === "en" ? "maximum" : "最大",
+    axisSymLabel: language === "ms-MY" ? "Paksi simetri" : language === "zh-CN" ? "对称轴" : language === "ru" ? "Ось симметрии" : language === "id" ? "Sumbu simetri" : language === "en" ? "Axis of symmetry" : "対称軸",
+    vertexLabel:  language === "ms-MY" ? "Verteks" : language === "zh-CN" ? "顶点" : language === "ru" ? "Вершина" : language === "id" ? "Titik puncak"  : language === "en" ? "Vertex"           : "頂点",
+    yIntLabel:    language === "ms-MY" ? "Pintasan-y" : language === "zh-CN" ? "与y轴的交点" : language === "ru" ? "Пересечение с осью y" : language === "id" ? "Titik potong sumbu-y" : language === "en" ? "y-intercept" : "y軸との交点",
+    xIntLabel:    language === "ms-MY" ? "Pintasan-x" : language === "zh-CN" ? "与x轴的交点" : language === "ru" ? "Пересечения с осью x" : language === "id" ? "Titik potong sumbu-x" : language === "en" ? "x-intercepts" : "x軸との交点",
+    dirLabel:     language === "ms-MY" ? "Arah bukaan" : language === "zh-CN" ? "开口方向" : language === "ru" ? "Направление ветвей" : language === "id" ? "Arah bukaan"  : language === "en" ? "Opening direction" : "開く方向",
+    diskLabel:    language === "ms-MY" ? "Diskriminan" : language === "zh-CN" ? "判别式" : language === "ru" ? "Дискриминант" : language === "id" ? "Diskriminan"  : language === "en" ? "Discriminant"      : "判別式",
+    aboveXLabel:  language === "ms-MY" ? "di atas paksi-x" : language === "zh-CN" ? "在x轴上方" : language === "ru" ? "выше оси x" : language === "id" ? "di atas sumbu-x" : language === "en" ? "above the x-axis" : "x軸の上",
   };
 
   // kAnd / kOr: language-adaptive conjunctions for KaTeX
   const kAnd =
-    language === "id" ? "\\text{ dan }"
+    language === "ms-MY" ? "\\text{ dan }" : language === "zh-CN" ? "\\text{ 和 }" : language === "ru" ? "\\text{ и }" : language === "id" ? "\\text{ dan }"
     : language === "en" ? "\\text{ and }"
     : "\\text{と}";
   const kOr =
-    language === "id" ? "\\text{ atau }"
+    language === "ms-MY" ? "\\text{ atau }" : language === "zh-CN" ? "\\text{ 或 }" : language === "ru" ? "\\text{ или }" : language === "id" ? "\\text{ atau }"
     : language === "en" ? "\\text{ or }"
     : "\\text{または}";
 
@@ -330,14 +352,35 @@ const MenggambarGrafikPage = () => {
 
                 <ExampleBlock level="MUDAH" no={1}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Cari semua titik utama dan arah bukaan graf <InlineMath math="f(x) = x^2 - 4" /> untuk tujuan melukis graf.</> : language === "zh-CN" ? <>求 <InlineMath math="f(x) = x^2 - 4" /> 的图像的所有关键点和开口方向，以便作图。</> : language === "ru" ? <>Найдите все ключевые точки и направление ветвей графика функции <InlineMath math="f(x) = x^2 - 4" /> для построения графика.</> : language === "id"
                       ? <>Tentukan semua titik kunci dan arah grafik <InlineMath math="f(x) = x^2 - 4" /> untuk keperluan menggambar.</>
                       : language === "en"
                       ? <>Find all key points and the opening direction of the graph of <InlineMath math="f(x) = x^2 - 4" /> for graphing purposes.</>
                       : <>グラフを描くために <InlineMath math="f(x) = x^2 - 4" /> のすべての重要な点と開く方向を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>{t.step(1)} — Arah bukaan:</strong> <InlineMath math="a = 1 > 0" /> → terbuka <strong>ke atas</strong> ☝️</p>
+                          <p><strong>{t.step(2)} — Pintasan-y:</strong> <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
+                          <p><strong>{t.step(3)} — Pintasan-x</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math={`x^2 = 4 \\implies x = \\pm 2 \\implies (-2,0) ${kAnd} (2,0)`} /></Dark>
+                          <p><strong>{t.step(4)} — Verteks:</strong> <InlineMath math="x_p = 0" />, <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
+                          <p>✅ Graf berbentuk U, verteks minimum di <InlineMath math="(0, -4)" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>{t.step(1)} — 开口方向：</strong> <InlineMath math="a = 1 > 0" /> → <strong>开口向上</strong> ☝️</p>
+                          <p><strong>{t.step(2)} — 与y轴的交点：</strong> <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
+                          <p><strong>{t.step(3)} — 与x轴的交点</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math={`x^2 = 4 \\implies x = \\pm 2 \\implies (-2,0) ${kAnd} (2,0)`} /></Dark>
+                          <p><strong>{t.step(4)} — 顶点：</strong> <InlineMath math="x_p = 0" />, <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
+                          <p>✅ 图像呈U形，最小值点（顶点）为 <InlineMath math="(0, -4)" /></p>
+                        </> : language === "ru" ? <>
+                          <p><strong>{t.step(1)} — Направление ветвей:</strong> <InlineMath math="a = 1 > 0" /> → ветви направлены <strong>вверх</strong> ☝️</p>
+                          <p><strong>{t.step(2)} — Пересечение с осью y:</strong> <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
+                          <p><strong>{t.step(3)} — Пересечения с осью x</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math={`x^2 = 4 \\implies x = \\pm 2 \\implies (-2,0) ${kAnd} (2,0)`} /></Dark>
+                          <p><strong>{t.step(4)} — Вершина:</strong> <InlineMath math="x_p = 0" />, <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
+                          <p>✅ График в форме буквы U, вершина (минимум) в точке <InlineMath math="(0, -4)" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>{t.step(1)} — Arah bukaan:</strong> <InlineMath math="a = 1 > 0" /> → terbuka ke <strong>atas</strong> ☝️</p>
                           <p><strong>{t.step(2)} — Titik potong sumbu-y:</strong> <InlineMath math="f(0) = -4" /> → <InlineMath math="(0, -4)" /></p>
@@ -368,14 +411,47 @@ const MenggambarGrafikPage = () => {
 
                 <ExampleBlock level="MUDAH" no={2}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Bina jadual nilai bagi <InlineMath math="f(x) = -x^2 + 2x + 3" /> dengan <InlineMath math="x \in \{-1, 0, 1, 2, 3\}" /> dan kenal pasti titik-titik utama.</> : language === "zh-CN" ? <>列出 <InlineMath math="f(x) = -x^2 + 2x + 3" /> 的数值表，其中 <InlineMath math="x \in \{-1, 0, 1, 2, 3\}" />，并找出关键点。</> : language === "ru" ? <>Составьте таблицу значений функции <InlineMath math="f(x) = -x^2 + 2x + 3" /> для <InlineMath math="x \in \{-1, 0, 1, 2, 3\}" /> и определите ключевые точки.</> : language === "id"
                       ? <>Buatlah tabel nilai untuk <InlineMath math="f(x) = -x^2 + 2x + 3" /> dengan <InlineMath math="x \in \{-1, 0, 1, 2, 3\}" /> dan tentukan titik kuncinya.</>
                       : language === "en"
                       ? <>Create a value table for <InlineMath math="f(x) = -x^2 + 2x + 3" /> with <InlineMath math="x \in \{-1, 0, 1, 2, 3\}" /> and identify the key points.</>
                       : <><InlineMath math="f(x) = -x^2 + 2x + 3" /> について <InlineMath math="x \in \{-1, 0, 1, 2, 3\}" /> の値の表を作り、重要な点を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>Hitung nilai f(x):</strong></p>
+                          <Dark>
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-xs text-center">
+                                <thead><tr className="border-b border-slate-600"><th className="py-1 px-2 text-cyan-300">x</th><th className="px-2">-1</th><th className="px-2">0</th><th className="px-2 text-yellow-300">1</th><th className="px-2">2</th><th className="px-2">3</th></tr></thead>
+                                <tbody><tr className="text-white/80"><td className="py-1 px-2 text-cyan-300">f(x)</td><td className="px-2">0</td><td className="px-2">3</td><td className="px-2 text-yellow-300 font-bold">4</td><td className="px-2">3</td><td className="px-2">0</td></tr></tbody>
+                              </table>
+                            </div>
+                          </Dark>
+                          <p>✅ Verteks maksimum di <InlineMath math="(1, 4)" />. Pintasan-x di <InlineMath math="(-1, 0)" /> dan <InlineMath math="(3, 0)" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>计算 f(x) 的值：</strong></p>
+                          <Dark>
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-xs text-center">
+                                <thead><tr className="border-b border-slate-600"><th className="py-1 px-2 text-cyan-300">x</th><th className="px-2">-1</th><th className="px-2">0</th><th className="px-2 text-yellow-300">1</th><th className="px-2">2</th><th className="px-2">3</th></tr></thead>
+                                <tbody><tr className="text-white/80"><td className="py-1 px-2 text-cyan-300">f(x)</td><td className="px-2">0</td><td className="px-2">3</td><td className="px-2 text-yellow-300 font-bold">4</td><td className="px-2">3</td><td className="px-2">0</td></tr></tbody>
+                              </table>
+                            </div>
+                          </Dark>
+                          <p>✅ 最大值点（顶点）为 <InlineMath math="(1, 4)" />。与x轴的交点为 <InlineMath math="(-1, 0)" /> 和 <InlineMath math="(3, 0)" /></p>
+                        </> : language === "ru" ? <>
+                          <p><strong>Вычислите значения f(x):</strong></p>
+                          <Dark>
+                            <div className="overflow-x-auto">
+                              <table className="w-full text-xs text-center">
+                                <thead><tr className="border-b border-slate-600"><th className="py-1 px-2 text-cyan-300">x</th><th className="px-2">-1</th><th className="px-2">0</th><th className="px-2 text-yellow-300">1</th><th className="px-2">2</th><th className="px-2">3</th></tr></thead>
+                                <tbody><tr className="text-white/80"><td className="py-1 px-2 text-cyan-300">f(x)</td><td className="px-2">0</td><td className="px-2">3</td><td className="px-2 text-yellow-300 font-bold">4</td><td className="px-2">3</td><td className="px-2">0</td></tr></tbody>
+                              </table>
+                            </div>
+                          </Dark>
+                          <p>✅ Вершина (максимум) в точке <InlineMath math="(1, 4)" />. Пересечения с осью x в точках <InlineMath math="(-1, 0)" /> и <InlineMath math="(3, 0)" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>Hitung nilai f(x):</strong></p>
                           <Dark>
@@ -418,14 +494,41 @@ const MenggambarGrafikPage = () => {
 
                 <ExampleBlock level="SEDANG" no={3}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Lakarkan (secara deskriptif) graf <InlineMath math="f(x) = x^2 - 2x - 8" />. Senaraikan semua titik utama.</> : language === "zh-CN" ? <>（用文字描述）画出 <InlineMath math="f(x) = x^2 - 2x - 8" /> 的图像。列出所有关键点。</> : language === "ru" ? <>Опишите схематично график функции <InlineMath math="f(x) = x^2 - 2x - 8" />. Перечислите все ключевые точки.</> : language === "id"
                       ? <>Gambarkan (secara deskriptif) grafik <InlineMath math="f(x) = x^2 - 2x - 8" />. Sebutkan semua titik penting.</>
                       : language === "en"
                       ? <>Sketch (descriptively) the graph of <InlineMath math="f(x) = x^2 - 2x - 8" />. List all key points.</>
                       : <><InlineMath math="f(x) = x^2 - 2x - 8" /> のグラフを（記述的に）スケッチしなさい。すべての重要な点を述べなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>Arah bukaan:</strong> <InlineMath math="a = 1 > 0" /> → ke atas.</p>
+                          <p><strong>Pintasan-y:</strong> <InlineMath math="f(0) = -8" /> → <InlineMath math="(0,-8)" /></p>
+                          <p><strong>Verteks:</strong></p>
+                          <Dark><BlockMath math="x_p = -\frac{-2}{2} = 1,\quad f(1) = 1 - 2 - 8 = -9" /></Dark>
+                          <p>Verteks minimum: <InlineMath math="(1, -9)" /></p>
+                          <p><strong>Pintasan-x</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math={`x^2 - 2x - 8 = (x-4)(x+2) = 0 \\implies x = 4 ${kOr} x = -2`} /></Dark>
+                          <p>✅ Titik-titik utama: <InlineMath math="(-2,0)" />, <InlineMath math="(0,-8)" />, <InlineMath math="(1,-9)" />, <InlineMath math="(4,0)" />. Paksi simetri: <InlineMath math="x = 1" />.</p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>开口方向：</strong> <InlineMath math="a = 1 > 0" /> → 向上。</p>
+                          <p><strong>与y轴的交点：</strong> <InlineMath math="f(0) = -8" /> → <InlineMath math="(0,-8)" /></p>
+                          <p><strong>顶点：</strong></p>
+                          <Dark><BlockMath math="x_p = -\frac{-2}{2} = 1,\quad f(1) = 1 - 2 - 8 = -9" /></Dark>
+                          <p>最小值点（顶点）：<InlineMath math="(1, -9)" /></p>
+                          <p><strong>与x轴的交点</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math={`x^2 - 2x - 8 = (x-4)(x+2) = 0 \\implies x = 4 ${kOr} x = -2`} /></Dark>
+                          <p>✅ 关键点：<InlineMath math="(-2,0)" />, <InlineMath math="(0,-8)" />, <InlineMath math="(1,-9)" />, <InlineMath math="(4,0)" />。对称轴：<InlineMath math="x = 1" />。</p>
+                        </> : language === "ru" ? <>
+                          <p><strong>Направление ветвей:</strong> <InlineMath math="a = 1 > 0" /> → вверх.</p>
+                          <p><strong>Пересечение с осью y:</strong> <InlineMath math="f(0) = -8" /> → <InlineMath math="(0,-8)" /></p>
+                          <p><strong>Вершина:</strong></p>
+                          <Dark><BlockMath math="x_p = -\frac{-2}{2} = 1,\quad f(1) = 1 - 2 - 8 = -9" /></Dark>
+                          <p>Вершина (минимум): <InlineMath math="(1, -9)" /></p>
+                          <p><strong>Пересечения с осью x</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math={`x^2 - 2x - 8 = (x-4)(x+2) = 0 \\implies x = 4 ${kOr} x = -2`} /></Dark>
+                          <p>✅ Ключевые точки: <InlineMath math="(-2,0)" />, <InlineMath math="(0,-8)" />, <InlineMath math="(1,-9)" />, <InlineMath math="(4,0)" />. Ось симметрии: <InlineMath math="x = 1" />.</p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>Arah bukaan:</strong> <InlineMath math="a = 1 > 0" /> → ke atas.</p>
                           <p><strong>Titik potong sumbu-y:</strong> <InlineMath math="f(0) = -8" /> → <InlineMath math="(0,-8)" /></p>
@@ -462,14 +565,35 @@ const MenggambarGrafikPage = () => {
 
                 <ExampleBlock level="SEDANG" no={4}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Graf <InlineMath math="f(x) = 2x^2 - 4x + 5" /> tidak bersilang dengan paksi-x. Cari semua titik utama dan terangkan kedudukan graf berbanding paksi-x.</> : language === "zh-CN" ? <>函数 <InlineMath math="f(x) = 2x^2 - 4x + 5" /> 的图像与x轴没有交点。求所有关键点，并说明图像相对于x轴的位置。</> : language === "ru" ? <>График функции <InlineMath math="f(x) = 2x^2 - 4x + 5" /> не пересекает ось x. Найдите все ключевые точки и объясните расположение графика относительно оси x.</> : language === "id"
                       ? <>Grafik <InlineMath math="f(x) = 2x^2 - 4x + 5" /> tidak memotong sumbu-x. Tentukan semua titik kunci dan jelaskan posisi grafik terhadap sumbu-x.</>
                       : language === "en"
                       ? <>The graph of <InlineMath math="f(x) = 2x^2 - 4x + 5" /> does not intersect the x-axis. Find all key points and explain the graph's position relative to the x-axis.</>
                       : <><InlineMath math="f(x) = 2x^2 - 4x + 5" /> のグラフはx軸と交わりません。すべての重要な点を求め、グラフのx軸に対する位置を説明しなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>Diskriminan:</strong> <InlineMath math="D = 16 - 40 = -24 < 0" /> → tiada pintasan-x ✓</p>
+                          <p><strong>Arah bukaan:</strong> <InlineMath math="a = 2 > 0" /> → ke atas → mempunyai nilai minimum.</p>
+                          <p><strong>Verteks:</strong></p>
+                          <Dark><BlockMath math="x_p = 1,\quad f(1) = 2 - 4 + 5 = 3" /></Dark>
+                          <p><strong>Pintasan-y:</strong> <InlineMath math="f(0) = 5" /> → <InlineMath math="(0, 5)" /></p>
+                          <p>✅ Keseluruhan graf berada <strong>di atas paksi-x</strong> (<InlineMath math="f(x) > 0" /> bagi semua <InlineMath math="x" />), dengan titik terendah di <InlineMath math="(1, 3)" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>判别式：</strong> <InlineMath math="D = 16 - 40 = -24 < 0" /> → 没有与x轴的交点 ✓</p>
+                          <p><strong>开口方向：</strong> <InlineMath math="a = 2 > 0" /> → 向上 → 有最小值。</p>
+                          <p><strong>顶点：</strong></p>
+                          <Dark><BlockMath math="x_p = 1,\quad f(1) = 2 - 4 + 5 = 3" /></Dark>
+                          <p><strong>与y轴的交点：</strong> <InlineMath math="f(0) = 5" /> → <InlineMath math="(0, 5)" /></p>
+                          <p>✅ 整个图像都位于<strong>x轴上方</strong>（<InlineMath math="f(x) > 0" /> 对所有 <InlineMath math="x" /> 都成立），最低点为 <InlineMath math="(1, 3)" /></p>
+                        </> : language === "ru" ? <>
+                          <p><strong>Дискриминант:</strong> <InlineMath math="D = 16 - 40 = -24 < 0" /> → нет пересечений с осью x ✓</p>
+                          <p><strong>Направление ветвей:</strong> <InlineMath math="a = 2 > 0" /> → вверх → есть минимум.</p>
+                          <p><strong>Вершина:</strong></p>
+                          <Dark><BlockMath math="x_p = 1,\quad f(1) = 2 - 4 + 5 = 3" /></Dark>
+                          <p><strong>Пересечение с осью y:</strong> <InlineMath math="f(0) = 5" /> → <InlineMath math="(0, 5)" /></p>
+                          <p>✅ Весь график лежит <strong>выше оси x</strong> (<InlineMath math="f(x) > 0" /> при всех <InlineMath math="x" />), самая нижняя точка — <InlineMath math="(1, 3)" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>Diskriminan:</strong> <InlineMath math="D = 16 - 40 = -24 < 0" /> → tidak memotong sumbu-x ✓</p>
                           <p><strong>Arah bukaan:</strong> <InlineMath math="a = 2 > 0" /> → ke atas → nilai minimum ada.</p>
@@ -500,14 +624,38 @@ const MenggambarGrafikPage = () => {
 
                 <ExampleBlock level="SULIT" no={5}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Lakarkan graf <InlineMath math="f(x) = -2x^2 + 8x - 6" />. Cari: pintasan pada kedua-dua paksi, verteks, paksi simetri, dan selang apabila <InlineMath math="f(x) \geq 0" />.</> : language === "zh-CN" ? <>画出 <InlineMath math="f(x) = -2x^2 + 8x - 6" /> 的图像。求：与两坐标轴的交点、顶点、对称轴，以及使 <InlineMath math="f(x) \geq 0" /> 成立的区间。</> : language === "ru" ? <>Постройте эскиз графика функции <InlineMath math="f(x) = -2x^2 + 8x - 6" />. Найдите: точки пересечения с обеими осями, вершину, ось симметрии и промежуток, где <InlineMath math="f(x) \geq 0" />.</> : language === "id"
                       ? <>Sketsa grafik <InlineMath math="f(x) = -2x^2 + 8x - 6" />. Tentukan: titik potong kedua sumbu, titik puncak, sumbu simetri, dan interval di mana <InlineMath math="f(x) \geq 0" />.</>
                       : language === "en"
                       ? <>Sketch the graph of <InlineMath math="f(x) = -2x^2 + 8x - 6" />. Find: intercepts on both axes, vertex, axis of symmetry, and the interval where <InlineMath math="f(x) \geq 0" />.</>
                       : <><InlineMath math="f(x) = -2x^2 + 8x - 6" /> のグラフをスケッチしなさい。両軸との交点、頂点、対称軸、<InlineMath math="f(x) \geq 0" /> となる区間を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>Pintasan-y:</strong> <InlineMath math="f(0) = -6" /> → <InlineMath math="(0,-6)" /></p>
+                          <p><strong>Pintasan-x</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math="-2x^2 + 8x - 6 = 0 \implies x^2 - 4x + 3 = 0 \implies (x-1)(x-3) = 0" /></Dark>
+                          <p>Pintasan: <InlineMath math="(1, 0)" /> dan <InlineMath math="(3, 0)" /></p>
+                          <p><strong>Verteks:</strong> <InlineMath math="x_p = 2" />, <InlineMath math="f(2) = -8 + 16 - 6 = 2" /> → <InlineMath math="(2, 2)" /> (maksimum)</p>
+                          <p><strong>Paksi simetri:</strong> <InlineMath math="x = 2" /></p>
+                          <p>✅ <InlineMath math="f(x) \geq 0" /> pada selang <InlineMath math="1 \leq x \leq 3" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>与y轴的交点：</strong> <InlineMath math="f(0) = -6" /> → <InlineMath math="(0,-6)" /></p>
+                          <p><strong>与x轴的交点</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math="-2x^2 + 8x - 6 = 0 \implies x^2 - 4x + 3 = 0 \implies (x-1)(x-3) = 0" /></Dark>
+                          <p>交点：<InlineMath math="(1, 0)" /> 和 <InlineMath math="(3, 0)" /></p>
+                          <p><strong>顶点：</strong> <InlineMath math="x_p = 2" />, <InlineMath math="f(2) = -8 + 16 - 6 = 2" /> → <InlineMath math="(2, 2)" />（最大值）</p>
+                          <p><strong>对称轴：</strong> <InlineMath math="x = 2" /></p>
+                          <p>✅ <InlineMath math="f(x) \geq 0" /> 在区间 <InlineMath math="1 \leq x \leq 3" /> 上成立</p>
+                        </> : language === "ru" ? <>
+                          <p><strong>Пересечение с осью y:</strong> <InlineMath math="f(0) = -6" /> → <InlineMath math="(0,-6)" /></p>
+                          <p><strong>Пересечения с осью x</strong> (<InlineMath math="f(x) = 0" />):</p>
+                          <Dark><BlockMath math="-2x^2 + 8x - 6 = 0 \implies x^2 - 4x + 3 = 0 \implies (x-1)(x-3) = 0" /></Dark>
+                          <p>Точки пересечения: <InlineMath math="(1, 0)" /> и <InlineMath math="(3, 0)" /></p>
+                          <p><strong>Вершина:</strong> <InlineMath math="x_p = 2" />, <InlineMath math="f(2) = -8 + 16 - 6 = 2" /> → <InlineMath math="(2, 2)" /> (максимум)</p>
+                          <p><strong>Ось симметрии:</strong> <InlineMath math="x = 2" /></p>
+                          <p>✅ <InlineMath math="f(x) \geq 0" /> на промежутке <InlineMath math="1 \leq x \leq 3" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>Titik potong sumbu-y:</strong> <InlineMath math="f(0) = -6" /> → <InlineMath math="(0,-6)" /></p>
                           <p><strong>Titik potong sumbu-x</strong> (<InlineMath math="f(x) = 0" />):</p>
@@ -541,14 +689,47 @@ const MenggambarGrafikPage = () => {
 
                 <ExampleBlock level="SULIT" no={6}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Dua parabola: <InlineMath math="f(x) = x^2 - 4x + 3" /> dan <InlineMath math="g(x) = -x^2 + 2x + 3" />. Cari titik persilangan kedua-dua graf.</> : language === "zh-CN" ? <>两条抛物线：<InlineMath math="f(x) = x^2 - 4x + 3" /> 和 <InlineMath math="g(x) = -x^2 + 2x + 3" />。求这两个图像的交点。</> : language === "ru" ? <>Даны две параболы: <InlineMath math="f(x) = x^2 - 4x + 3" /> и <InlineMath math="g(x) = -x^2 + 2x + 3" />. Найдите точки пересечения двух графиков.</> : language === "id"
                       ? <>Dua parabola: <InlineMath math="f(x) = x^2 - 4x + 3" /> dan <InlineMath math="g(x) = -x^2 + 2x + 3" />. Tentukan titik-titik potong antara kedua grafik tersebut.</>
                       : language === "en"
                       ? <>Two parabolas: <InlineMath math="f(x) = x^2 - 4x + 3" /> and <InlineMath math="g(x) = -x^2 + 2x + 3" />. Find the intersection points of the two graphs.</>
                       : <>2つの放物線：<InlineMath math="f(x) = x^2 - 4x + 3" /> と <InlineMath math="g(x) = -x^2 + 2x + 3" />。2つのグラフの交点を求めなさい。</>
                   }
                   pembahasan={
-                    language === "id"
+                    language === "ms-MY" ? <>
+                          <p><strong>{t.step(1)}:</strong> Kedua-dua graf bersilang apabila <InlineMath math="f(x) = g(x)" />:</p>
+                          <Dark><BlockMath math="x^2 - 4x + 3 = -x^2 + 2x + 3" /></Dark>
+                          <Dark><BlockMath math="2x^2 - 6x = 0 \implies 2x(x - 3) = 0" /></Dark>
+                          <p><InlineMath math="x = 0" /> atau <InlineMath math="x = 3" /></p>
+                          <p><strong>{t.step(2)}:</strong> Hitung nilai y:</p>
+                          <Dark>
+                            <p className="text-sm"><InlineMath math="x = 0" />: <InlineMath math="f(0) = 3" /> → titik <InlineMath math="(0, 3)" /></p>
+                            <p className="text-sm mt-1"><InlineMath math="x = 3" />: <InlineMath math="f(3) = 9-12+3 = 0" /> → titik <InlineMath math="(3, 0)" /></p>
+                          </Dark>
+                          <p>✅ Kedua-dua graf bersilang di <InlineMath math="(0, 3)" /> dan <InlineMath math="(3, 0)" /></p>
+                        </> : language === "zh-CN" ? <>
+                          <p><strong>{t.step(1)}：</strong> 两个图像相交时：<InlineMath math="f(x) = g(x)" />：</p>
+                          <Dark><BlockMath math="x^2 - 4x + 3 = -x^2 + 2x + 3" /></Dark>
+                          <Dark><BlockMath math="2x^2 - 6x = 0 \implies 2x(x - 3) = 0" /></Dark>
+                          <p><InlineMath math="x = 0" /> 或 <InlineMath math="x = 3" /></p>
+                          <p><strong>{t.step(2)}：</strong> 计算 y 的值：</p>
+                          <Dark>
+                            <p className="text-sm"><InlineMath math="x = 0" />： <InlineMath math="f(0) = 3" /> → 点 <InlineMath math="(0, 3)" /></p>
+                            <p className="text-sm mt-1"><InlineMath math="x = 3" />： <InlineMath math="f(3) = 9-12+3 = 0" /> → 点 <InlineMath math="(3, 0)" /></p>
+                          </Dark>
+                          <p>✅ 两个图像相交于 <InlineMath math="(0, 3)" /> 和 <InlineMath math="(3, 0)" /></p>
+                        </> : language === "ru" ? <>
+                          <p><strong>{t.step(1)}:</strong> Графики пересекаются, когда <InlineMath math="f(x) = g(x)" />:</p>
+                          <Dark><BlockMath math="x^2 - 4x + 3 = -x^2 + 2x + 3" /></Dark>
+                          <Dark><BlockMath math="2x^2 - 6x = 0 \implies 2x(x - 3) = 0" /></Dark>
+                          <p><InlineMath math="x = 0" /> или <InlineMath math="x = 3" /></p>
+                          <p><strong>{t.step(2)}:</strong> Вычислите значения y:</p>
+                          <Dark>
+                            <p className="text-sm"><InlineMath math="x = 0" />: <InlineMath math="f(0) = 3" /> → точка <InlineMath math="(0, 3)" /></p>
+                            <p className="text-sm mt-1"><InlineMath math="x = 3" />: <InlineMath math="f(3) = 9-12+3 = 0" /> → точка <InlineMath math="(3, 0)" /></p>
+                          </Dark>
+                          <p>✅ Графики пересекаются в точках <InlineMath math="(0, 3)" /> и <InlineMath math="(3, 0)" /></p>
+                        </> : language === "id"
                       ? <>
                           <p><strong>{t.step(1)}:</strong> Dua grafik berpotongan saat <InlineMath math="f(x) = g(x)" />:</p>
                           <Dark><BlockMath math="x^2 - 4x + 3 = -x^2 + 2x + 3" /></Dark>
