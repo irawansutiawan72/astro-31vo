@@ -269,8 +269,9 @@ export const TKAPrediksiMatematikaPage = ({
             const selected = selectedAnswers[question.number] ?? [];
             const discussion = discussions[question.number];
             const fitPortraitTable =
-              imagePrefix === "/tka-prediksi-paket-2" &&
-              [7, 14, 15, 29].includes(question.number);
+              imagePrefix === "/tka-prediksi-paket-9" ||
+              (imagePrefix === "/tka-prediksi-paket-2" &&
+                [7, 14, 15, 29].includes(question.number));
 
             return (
               <section
@@ -313,11 +314,13 @@ export const TKAPrediksiMatematikaPage = ({
                 {question.table && (
                   <div
                     className={`mb-3 rounded-lg border border-white/10 bg-white/5 ${
-                      fitPortraitTable ? "p-2" : "overflow-x-auto p-3"
+                      fitPortraitTable
+                        ? "min-w-0 max-w-full overflow-hidden p-2"
+                        : "overflow-x-auto p-3"
                     }`}
                   >
                     <table
-                      className={`w-full border-collapse font-body text-white/80 ${
+                      className={`w-full max-w-full border-collapse font-body text-white/80 ${
                         fitPortraitTable
                           ? "table-fixed text-[10px] leading-tight sm:text-xs"
                           : "min-w-[400px] text-xs"
@@ -339,7 +342,9 @@ export const TKAPrediksiMatematikaPage = ({
                             <th
                               key={header}
                               className={`border border-white/15 text-left text-cyan-200 ${
-                                fitPortraitTable ? "break-words px-1 py-1" : "px-3 py-2"
+                                fitPortraitTable
+                                  ? "break-words [overflow-wrap:anywhere] px-1 py-1"
+                                  : "px-3 py-2"
                               }`}
                             >
                               {header}
