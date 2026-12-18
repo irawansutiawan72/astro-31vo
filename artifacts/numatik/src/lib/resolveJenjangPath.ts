@@ -17,7 +17,7 @@ const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
   },
   "/bank-soal": {
     sd: "/bank-soal/sd",
-    sma: "/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn",
+    sma: "/sma/persiapan-ujian-mandiri-ptn",
   },
   "/lkpd": {
     sd: "/lkpd/sd",

@@ -70,7 +70,7 @@ const SmaPage = () => {
   return (
     <div className="relative min-h-screen overflow-x-hidden gradient-space text-white">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru" />
+      <PageNavigation prevPath="/menu" />
 
       <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-14 pt-20">
         <div className="mb-10 text-center animate-slide-up">

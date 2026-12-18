@@ -18,6 +18,7 @@ type PredictionPageProps = {
   packageName?: string;
   examTitle?: string;
   classLabel?: string;
+  subjectLabel?: string;
   academicYear?: string;
   timeLabel?: string;
   discussionSectionTitle?: string;
@@ -43,6 +44,7 @@ export const TKAPrediksiMatematikaPage = ({
   packageName,
   examTitle,
   classLabel,
+  subjectLabel,
   academicYear,
   timeLabel,
   discussionSectionTitle = "Konsep & Trik",
@@ -239,6 +241,7 @@ export const TKAPrediksiMatematikaPage = ({
           packageName={packageName}
           examTitle={examTitle}
           classLabel={classLabel}
+          subjectLabel={subjectLabel}
           academicYear={academicYear}
           timeLabel={timeLabel}
         />

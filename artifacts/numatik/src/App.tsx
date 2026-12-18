@@ -308,8 +308,12 @@ const SmaIntensifUtbkPm2026Page = lazy(() => import("./pages/ruang-untuk-guru/Sm
 const SmaIntensifUtbkPuPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPuPage"));
 const SmaIntensifUtbkPenalaranUmumPage = lazy(() => import("./pages/ruang-untuk-guru/SmaIntensifUtbkPenalaranUmumPage"));
 const SmaPersiapanUjianMandiriPtnPage = lazy(() => import("./pages/ruang-untuk-guru/SmaPersiapanUjianMandiriPtnPage"));
-const SmaUmUgmPage = lazy(() => import("./pages/ruang-untuk-guru/SmaUmUgmPage"));
-const SmaUmUgmTkdUmum2019Page = lazy(() => import("./pages/ruang-untuk-guru/SmaUmUgmTkdUmum2019Page"));
+const SmaUtulUgmPage = lazy(() => import("./pages/ruang-untuk-guru/SmaUtulUgmPage"));
+const SmaUtulUgmTkdUmum2019Kode634Page = lazy(() => import("./pages/ruang-untuk-guru/SmaUtulUgmTkdUmum2019Kode634Page"));
+const SmaUtulUgmTkdUmum2019BPage = lazy(() => import("./pages/ruang-untuk-guru/SmaUtulUgmTkdUmum2019BPage"));
+const SmaUtulUgmTkaSaintek624Page = lazy(() => import("./pages/ruang-untuk-guru/SmaUtulUgmTkaSaintek624Page"));
+const SmaUtulUgmTkaSaintek923Page = lazy(() => import("./pages/ruang-untuk-guru/SmaUtulUgmTkaSaintek923Page"));
+const SmaUtulUgmTkaSaintek924Page = lazy(() => import("./pages/ruang-untuk-guru/SmaUtulUgmTkaSaintek924Page"));
 const SmaLKPDPage = lazy(() => import("./pages/ruang-untuk-guru/SmaLKPDPage"));
 const SmaGeometriRuangKedudukanPage = lazy(() => import("./pages/ruang-untuk-guru/SmaGeometriRuangKedudukanPage"));
 const SmaJarakPadaBangunRuangPage = lazy(() => import("./pages/ruang-untuk-guru/SmaJarakPadaBangunRuangPage"));
@@ -1755,9 +1759,19 @@ const AppInner = () => {
           <Route path="/lkpd/fungsi-kuadrat/penerapan-maks-min" element={<FKPenerapanMaksMinLKPDPage />} />
           <Route path="/lkpd/*" element={<ComingSoonPage />} />
           <Route path="/atp" element={<ATPPage />} />
+          <Route path="/sma" element={<SmaPage />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn" element={<SmaPersiapanUjianMandiriPtnPage />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm" element={<SmaUtulUgmPage />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634" element={<SmaUtulUgmTkdUmum2019Kode634Page />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm" replace />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-b" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934" replace />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934" element={<SmaUtulUgmTkdUmum2019BPage />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624" element={<SmaUtulUgmTkaSaintek624Page />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923" element={<SmaUtulUgmTkaSaintek923Page />} />
+          <Route path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924" element={<SmaUtulUgmTkaSaintek924Page />} />
           <Route element={<GuruLayout />}>
             <Route path="/ruang-untuk-guru" element={<RuangUntukGuruPage />} />
-            <Route path="/ruang-untuk-guru/sma" element={<SmaPage />} />
+            <Route path="/ruang-untuk-guru/sma" element={<Navigate to="/sma" replace />} />
             <Route path="/ruang-untuk-guru/sd/*" element={<Navigate to="/ruang-untuk-guru" replace />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt" element={<SmaIntensifUtbkPage />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif" element={<SmaIntensifUtbkPkPage />} />
@@ -1766,9 +1780,19 @@ const AppInner = () => {
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika/tahun-2026" element={<SmaIntensifUtbkPm2026Page />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif" element={<SmaIntensifUtbkPuPage />} />
             <Route path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum" element={<SmaIntensifUtbkPenalaranUmumPage />} />
-            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn" element={<SmaPersiapanUjianMandiriPtnPage />} />
-            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm" element={<SmaUmUgmPage />} />
-            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm/tes-kemampuan-dasar-umum-2019" element={<SmaUmUgmTkdUmum2019Page />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-b" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-624" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-923" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm" replace />} />
+            <Route path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm/tes-kemampuan-dasar-umum-2019" element={<Navigate to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm" replace />} />
             <Route path="/ruang-untuk-guru/sma/lkpd/:topicSlug/:subtopicSlug" element={<SmaLKPDPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode" element={<SmaTopicMenuPage />} />
             <Route path="/ruang-untuk-guru/sma/:mode/:topicSlug" element={<SmaTopicMenuPage />} />
