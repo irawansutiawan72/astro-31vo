@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 709 684" role="img" aria-labelledby="title desc">
+  <title id="title">Dua jajar genjang pada bidang koordinat Kartesius</title>
+  <desc id="desc">Jajar genjang ABCD berada di kuadran dua dengan titik A negatif delapan koma dua, B negatif tiga koma dua, C negatif satu koma enam, dan D negatif enam koma enam. Jajar genjang EFGH berada di kuadran empat dengan titik E sepuluh koma negatif tiga, F lima koma negatif tiga, G tiga koma negatif tujuh, dan H delapan koma negatif tujuh.</desc>
+  <defs>
+    <pattern id="grid" x="33" y="21" width="29.2" height="29.2" patternUnits="userSpaceOnUse">
+      <path d="M 29.2 0 L 0 0 0 29.2" fill="none" stroke="#d1d1d1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="709" height="684" fill="#fff"/>
+  <rect x="33" y="21" width="643" height="642" fill="url(#grid)" stroke="#d1d1d1"/>
+  <path d="M 354.5 21 V 663 M 33 342 H 676" fill="none" stroke="#111" stroke-width="1.5"/>
+  <g fill="#111" font-family="serif" font-size="12" text-anchor="middle">
+    <text x="33" y="357">−11</text><text x="62.2" y="357">−10</text><text x="91.4" y="357">−9</text><text x="120.6" y="357">−8</text><text x="149.8" y="357">−7</text><text x="179" y="357">−6</text><text x="208.2" y="357">−5</text><text x="237.4" y="357">−4</text><text x="266.6" y="357">−3</text><text x="295.8" y="357">−2</text><text x="325" y="357">−1</text>
+    <text x="383.7" y="357">1</text><text x="412.9" y="357">2</text><text x="442.1" y="357">3</text><text x="471.3" y="357">4</text><text x="500.5" y="357">5</text><text x="529.7" y="357">6</text><text x="558.9" y="357">7</text><text x="588.1" y="357">8</text><text x="617.3" y="357">9</text><text x="646.5" y="357">10</text><text x="675.7" y="357">11</text>
+  </g>
+  <g fill="#111" font-family="serif" font-size="12" text-anchor="end">
+    <text x="348" y="25">11</text><text x="348" y="54.2">10</text><text x="348" y="83.4">9</text><text x="348" y="112.6">8</text><text x="348" y="141.8">7</text><text x="348" y="171">6</text><text x="348" y="200.2">5</text><text x="348" y="229.4">4</text><text x="348" y="258.6">3</text><text x="348" y="287.8">2</text><text x="348" y="317">1</text>
+    <text x="348" y="375.4">−1</text><text x="348" y="404.6">−2</text><text x="348" y="433.8">−3</text><text x="348" y="463">−4</text><text x="348" y="492.2">−5</text><text x="348" y="521.4">−6</text><text x="348" y="550.6">−7</text><text x="348" y="579.8">−8</text><text x="348" y="609">−9</text><text x="348" y="638.2">−10</text><text x="348" y="667">−11</text>
+  </g>
+  <g fill="#efb49d" fill-opacity=".42" stroke="#d7653e" stroke-width="2">
+    <polygon points="120.9,283.6 266.9,283.6 325.3,166.8 179.3,166.8"/>
+    <polygon points="646.5,429.6 500.5,429.6 442.1,546.4 588.1,546.4"/>
+  </g>
+  <g fill="#2839c7">
+    <circle cx="120.9" cy="283.6" r="3.7"/><circle cx="266.9" cy="283.6" r="3.7"/><circle cx="325.3" cy="166.8" r="3.7"/><circle cx="179.3" cy="166.8" r="3.7"/>
+    <circle cx="646.5" cy="429.6" r="3.7"/><circle cx="500.5" cy="429.6" r="3.7"/><circle cx="442.1" cy="546.4" r="3.7"/><circle cx="588.1" cy="546.4" r="3.7"/>
+  </g>
+  <g fill="#111" font-family="serif" font-size="16">
+    <text x="101" y="295">A</text><text x="270" y="300">B</text><text x="333" y="159">C</text><text x="163" y="158">D</text>
+    <text x="656" y="425">E</text><text x="486" y="417">F</text><text x="423" y="558">G</text><text x="592" y="558">H</text>
+  </g>
+</svg>

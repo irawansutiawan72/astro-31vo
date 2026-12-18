@@ -268,6 +268,9 @@ export const TKAPrediksiMatematikaPage = ({
           {questions.map((question) => {
             const selected = selectedAnswers[question.number] ?? [];
             const discussion = discussions[question.number];
+            const fitPortraitTable =
+              imagePrefix === "/tka-prediksi-paket-2" &&
+              [7, 14, 15, 29].includes(question.number);
 
             return (
               <section
@@ -304,42 +307,67 @@ export const TKAPrediksiMatematikaPage = ({
                       <MathText text={question.prompt} />
                     </p>
                     {question.promptMath && <BlockMath math={question.promptMath} />}
-                    {question.table && (
-                      <div className="mb-3 overflow-x-auto rounded-lg border border-white/10 bg-white/5 p-3">
-                        <table className="w-full min-w-[400px] border-collapse text-xs font-body text-white/80">
-                          <thead>
-                            <tr className="bg-white/10">
-                              {question.table.headers.map((header) => (
-                                <th
-                                  key={header}
-                                  className="border border-white/15 px-3 py-2 text-left text-cyan-200"
-                                >
-                                  {header}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {question.table.rows.map((row, rowIndex) => (
-                              <tr key={`${question.number}-${rowIndex}`}>
-                                {row.map((cell, cellIndex) => (
-                                  <td
-                                    key={`${question.number}-${rowIndex}-${cellIndex}`}
-                                    className={`whitespace-pre-line border border-white/10 px-3 py-2 ${
-                                      cellIndex === 0 ? "font-bold text-cyan-300" : ""
-                                    }`}
-                                  >
-                                    <MathText text={cell} />
-                                  </td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
                   </div>
                 </div>
+
+                {question.table && (
+                  <div
+                    className={`mb-3 rounded-lg border border-white/10 bg-white/5 ${
+                      fitPortraitTable ? "p-2" : "overflow-x-auto p-3"
+                    }`}
+                  >
+                    <table
+                      className={`w-full border-collapse font-body text-white/80 ${
+                        fitPortraitTable
+                          ? "table-fixed text-[10px] leading-tight sm:text-xs"
+                          : "min-w-[400px] text-xs"
+                      }`}
+                    >
+                      {fitPortraitTable && question.table.headers.length === 4 && (
+                        <colgroup>
+                          {question.table.headers.map((header, index) => (
+                            <col
+                              key={header}
+                              style={{ width: index === 0 ? "18%" : "27.33%" }}
+                            />
+                          ))}
+                        </colgroup>
+                      )}
+                      <thead>
+                        <tr className="bg-white/10">
+                          {question.table.headers.map((header) => (
+                            <th
+                              key={header}
+                              className={`border border-white/15 text-left text-cyan-200 ${
+                                fitPortraitTable ? "break-words px-1 py-1" : "px-3 py-2"
+                              }`}
+                            >
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {question.table.rows.map((row, rowIndex) => (
+                          <tr key={`${question.number}-${rowIndex}`}>
+                            {row.map((cell, cellIndex) => (
+                              <td
+                                key={`${question.number}-${rowIndex}-${cellIndex}`}
+                                className={`whitespace-pre-line border border-white/10 ${
+                                  fitPortraitTable
+                                    ? "break-words [overflow-wrap:anywhere] px-1 py-1"
+                                    : "px-3 py-2"
+                                } ${cellIndex === 0 ? "font-bold text-cyan-300" : ""}`}
+                              >
+                                <MathText text={cell} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
 
                 {question.images?.map((src, index) => (
                   imagePrefix === "/tka-prediksi-2026-2027" &&
