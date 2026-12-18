@@ -844,21 +844,13 @@ function NetGallery({ lang }: { lang: string }) {
 
 export default function JaringJaringKubusKelas5Page() {
   const { isDark } = useTheme();
-  const cardClass = isDark
-    ? "rounded-3xl border border-white/10 bg-white/[0.06] shadow-xl shadow-black/20"
-    : "rounded-3xl border border-white/80 bg-white/90 shadow-xl shadow-violet-200/40";
+  const cardClass = "rounded-xl border border-border bg-card/80 shadow-xl backdrop-blur";
 
   return (
-    <main
-      className={`min-h-screen ${
-        isDark
-          ? "bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-900 text-white"
-          : "bg-gradient-to-b from-sky-50 via-violet-50 to-amber-50 text-slate-900"
-      }`}
-    >
-      {isDark && <Starfield />}
+    <main className="relative min-h-screen gradient-space overflow-hidden text-white">
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
-      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-24 sm:px-7">
+      <div className="relative z-10 mx-auto max-w-3xl px-4 pb-20 pt-24 sm:px-7">
         <header className={`${cardClass} mb-6 overflow-hidden p-6 sm:p-9`}>
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-violet-500/10 px-4 py-2 text-xs font-black tracking-wide text-violet-600 dark:text-violet-200">
             <Sparkles size={16} aria-hidden="true" />

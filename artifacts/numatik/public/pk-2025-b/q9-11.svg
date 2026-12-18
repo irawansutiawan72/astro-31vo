@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-labelledby="title desc">
+  <title id="title">Rekonstruksi trapesium paket B</title>
+  <desc id="desc">Trapesium PQRS dan tinggi trapesium untuk soal nomor 9 sampai 11.</desc>
+  <rect width="560" height="380" fill="#fff"/>
+  <g stroke="#111827" stroke-width="3" fill="#dbeafe" fill-opacity=".55">
+    <path d="M170 290H460L395 105H235Z"/>
+  </g>
+  <g stroke="#dc2626" stroke-width="3" stroke-dasharray="8 8">
+    <path d="M235 105v185"/><path d="M170 290h290"/>
+  </g>
+  <g fill="#111827" font-family="sans-serif" font-size="18" font-weight="700">
+    <text x="220" y="95">P</text><text x="400" y="95">Q</text>
+    <text x="462" y="318">R</text><text x="145" y="318">S</text>
+    <text x="190" y="210">tinggi = 5</text>
+  </g>
+</svg>

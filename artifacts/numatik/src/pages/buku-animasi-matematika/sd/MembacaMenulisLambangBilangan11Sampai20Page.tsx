@@ -125,7 +125,7 @@ const difficultyStyles = {
 const MembacaMenulisLambangBilangan11Sampai20Page = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const { isDark, theme } = useTheme();
+  const { isDark } = useTheme();
   const content = pickLang(SD_NUMBER_SYMBOLS_11_TO_20_TRANSLATIONS, language);
   const [targetNumber, setTargetNumber] = useState(11);
   const [entry, setEntry] = useState("");
@@ -133,15 +133,7 @@ const MembacaMenulisLambangBilangan11Sampai20Page = () => {
   const [completedRounds, setCompletedRounds] = useState(0);
   const isWordPrompt = targetNumber % 2 === 0;
 
-  const outerBg = isDark
-    ? "gradient-space"
-    : theme === "pastel"
-      ? "bg-gradient-to-br from-purple-50 via-white to-pink-50"
-      : theme === "forest"
-        ? "bg-gradient-to-br from-green-50 via-white to-emerald-50"
-        : theme === "sunset"
-          ? "bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50"
-          : "bg-gradient-to-br from-blue-50 via-white to-sky-50";
+  const outerBg = "gradient-space";
   const card = isDark
     ? "border-white/10 bg-slate-950/75 text-white"
     : "border-sky-200 bg-white/90 text-slate-800";
@@ -179,7 +171,7 @@ const MembacaMenulisLambangBilangan11Sampai20Page = () => {
 
   return (
     <main className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
-      {isDark && <Starfield />}
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
       <style>{`
         @keyframes numberStarPop {

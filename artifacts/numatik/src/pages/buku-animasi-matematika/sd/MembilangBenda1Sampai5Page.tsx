@@ -238,22 +238,14 @@ const ExampleIllustration = ({ exampleIndex, label }: { exampleIndex: number; la
 const MembilangBenda1Sampai5Page = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const { isDark, theme } = useTheme();
+  const { isDark } = useTheme();
   const content = pickLang(SD_COUNTING_1_TO_5_TRANSLATIONS, language);
   const [targetCount, setTargetCount] = useState(3);
   const [selectedCount, setSelectedCount] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
   const [completedRounds, setCompletedRounds] = useState(0);
 
-  const outerBg = isDark
-    ? "gradient-space"
-    : theme === "pastel"
-      ? "bg-gradient-to-br from-purple-50 via-white to-pink-50"
-      : theme === "forest"
-        ? "bg-gradient-to-br from-green-50 via-white to-emerald-50"
-        : theme === "sunset"
-          ? "bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50"
-          : "bg-gradient-to-br from-blue-50 via-white to-sky-50";
+  const outerBg = "gradient-space";
   const card = isDark
     ? "border-white/10 bg-slate-950/75 text-white"
     : "border-sky-200 bg-white/90 text-slate-800";
@@ -284,7 +276,7 @@ const MembilangBenda1Sampai5Page = () => {
 
   return (
     <main className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
-      {isDark && <Starfield />}
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
       <style>{`
         @keyframes appleDropIntoBoat {

@@ -1623,15 +1623,39 @@
   width: 100%;
   margin: 14px 0 18px;
   padding: 18px;
-  border: 1px solid #e2e5ff;
+  border: 1px solid var(--menu-border);
   border-radius: 24px;
-  background: rgba(255,255,255,.96);
-  box-shadow: 0 10px 28px rgba(67,56,202,.08);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--menu-surface) 94%, var(--menu-accent) 6%),
+      var(--menu-surface)
+    );
+  box-shadow: var(--menu-glow), inset 0 1px 0 var(--hl);
+  color: var(--menu-text);
+}
+
+[data-theme="dark"] .jenjang-choice {
+  border-color: #fde047;
+  border-bottom-color: #fde047;
+  box-shadow:
+    0 0 8px rgba(250, 204, 21, 0.95),
+    0 0 22px rgba(250, 204, 21, 0.55),
+    inset 0 0 10px rgba(250, 204, 21, 0.16);
+}
+
+[data-theme="ocean"] .jenjang-choice {
+  border-color: #ffffff;
+  border-bottom-color: #ffffff;
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 22px rgba(255, 255, 255, 0.55),
+    inset 0 0 10px rgba(255, 255, 255, 0.16);
 }
 
 .jenjang-picker-eyebrow {
   margin: 0 0 6px;
-  color: #4527c7;
+  color: var(--menu-accent);
   font-size: 13px;
   font-weight: 900;
   letter-spacing: .12em;
@@ -1640,7 +1664,7 @@
 
 .jenjang-picker-title {
   margin: 0 0 16px;
-  color: #1e1b4b;
+  color: var(--menu-text);
   font-size: 26px;
   font-weight: 900;
   line-height: 1.15;
@@ -1659,13 +1683,18 @@
   min-height: 44px;
   flex-direction: column;
   align-items: center;
-  border: 1.5px solid #c9ceff;
+  border: 1.5px solid var(--menu-border);
   border-bottom: 6px solid var(--edge);
   border-radius: 22px;
   padding: 20px;
-  background: linear-gradient(180deg,#fff,#f1f2ff);
-  box-shadow: 0 6px 16px rgba(67,56,202,.10);
-  color: #1e1b4b;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--menu-surface) 92%, var(--soft) 8%),
+      color-mix(in srgb, var(--menu-surface) 86%, var(--soft) 14%)
+    );
+  box-shadow: var(--menu-card-shadow);
+  color: var(--menu-text);
   text-align: center;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease;
@@ -1710,7 +1739,7 @@
 
 .jenjang-choice:not(.is-disabled):hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(67,56,202,.18);
+  box-shadow: var(--menu-card-shadow), 0 8px 20px color-mix(in srgb, var(--glow) 55%, transparent);
 }
 
 .jenjang-choice:not(.is-disabled):active {
@@ -1749,7 +1778,7 @@
   right: 12px;
   width: 22px;
   height: 22px;
-  border: 2px solid #b4b9f5;
+  border: 2px solid color-mix(in srgb, var(--menu-accent) 55%, var(--menu-border));
   border-radius: 50%;
 }
 
@@ -1776,7 +1805,7 @@
   margin-bottom: 10px;
   place-items: center;
   border-radius: 18px;
-  background: var(--soft);
+  background: color-mix(in srgb, var(--soft) 38%, var(--menu-surface));
   color: var(--c1);
 }
 
@@ -1800,7 +1829,7 @@
 .jenjang-choice-tagline {
   min-height: 40px;
   margin: 8px 0 10px;
-  color: #4b4a6e;
+  color: var(--menu-muted);
   font-size: 14px;
   font-weight: 600;
   font-style: italic;
@@ -1814,7 +1843,7 @@
 .jenjang-choice-grades {
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--soft);
+  background: color-mix(in srgb, var(--soft) 55%, var(--menu-surface));
   color: var(--c2);
   font-size: 13px;
   font-weight: 900;
@@ -1828,7 +1857,7 @@
 
 .jenjang-choice.is-disabled .jenjang-choice-tagline,
 .jenjang-choice.is-disabled .jenjang-choice-name {
-  color: #4b4a6e;
+  color: var(--menu-muted);
 }
 
 .jenjang-choice.is-disabled .jenjang-choice-grades {
@@ -1841,13 +1870,13 @@
   align-items: center;
   gap: 8px;
   margin: 14px 0 0;
-  color: #4b4a6e;
+  color: var(--menu-muted);
   font-size: 14px;
   font-weight: 700;
 }
 
 .jenjang-picker-info-icon {
-  color: #4527c7;
+  color: var(--menu-accent);
   font-size: 18px;
   font-weight: 900;
 }

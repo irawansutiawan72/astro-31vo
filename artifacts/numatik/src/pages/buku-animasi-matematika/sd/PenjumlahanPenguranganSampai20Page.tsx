@@ -528,7 +528,7 @@ const getChoices = (result: number, maxValue = 20) =>
 const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const { isDark, theme } = useTheme();
+  const { isDark } = useTheme();
   const content = pickLang(SD_ADD_SUBTRACT_TO_20_TRANSLATIONS, language);
   const lesson = content.lessons[lessonId];
   const grade2Lesson = isGrade2Lesson(lessonId);
@@ -540,15 +540,7 @@ const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
   const challenge = lesson.examples[roundIndex % lesson.examples.length];
   const result = getResult(challenge);
   const choices = getChoices(result, grade2Lesson ? 100 : 20);
-  const outerBg = isDark
-    ? "gradient-space"
-    : theme === "pastel"
-      ? "bg-gradient-to-br from-purple-50 via-white to-pink-50"
-      : theme === "forest"
-        ? "bg-gradient-to-br from-green-50 via-white to-emerald-50"
-        : theme === "sunset"
-          ? "bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50"
-          : "bg-gradient-to-br from-blue-50 via-white to-sky-50";
+  const outerBg = "gradient-space";
   const card = isDark
     ? "border-white/10 bg-slate-950/75 text-white"
     : "border-sky-200 bg-white/90 text-slate-800";
@@ -581,7 +573,7 @@ const PenjumlahanPenguranganSampai20Page = ({ lessonId }: Props) => {
 
   return (
     <main className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
-      {isDark && <Starfield />}
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
       <style>{`
         @keyframes counterPop {

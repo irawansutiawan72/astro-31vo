@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+  <title id="title">Rekonstruksi koordinat segitiga PQR</title>
+  <desc id="desc">Segitiga PQR beserta jarak titik P ke sisi QR dan tinggi limas.</desc>
+  <rect width="520" height="360" fill="#fff"/>
+  <g stroke="#111827" stroke-width="3" fill="none">
+    <path d="M90 290H430M90 290V50"/>
+    <path d="M90 290L367 290L181 128Z" fill="#dbeafe" fill-opacity=".55"/>
+    <path d="M90 290L181 128" stroke="#dc2626" stroke-dasharray="8 8"/>
+  </g>
+  <g fill="#111827" font-family="sans-serif" font-size="18" font-weight="700">
+    <text x="74" y="317">P(0,0)</text>
+    <text x="368" y="317">Q(7,0)</text>
+    <text x="166" y="116">R(1,4)</text>
+  </g>
+  <g fill="#dc2626" font-family="sans-serif" font-size="16">
+    <circle cx="90" cy="290" r="5"/><circle cx="367" cy="290" r="5"/><circle cx="181" cy="128" r="5"/>
+    <text x="125" y="208">QR</text>
+    <text x="105" y="250">jarak P ke QR ≈ 4</text>
+  </g>
+</svg>

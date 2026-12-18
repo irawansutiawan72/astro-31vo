@@ -317,7 +317,7 @@ const InteractivePlayground = ({
 const TimePage = ({ lessonId }: Props) => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const { isDark, theme } = useTheme();
+  const { isDark } = useTheme();
   const content = pickLang(SD_GRADE_2_TIME_TRANSLATIONS, language);
   const lesson = content.lessons[lessonId];
   const [roundIndex, setRoundIndex] = useState(0);
@@ -326,15 +326,7 @@ const TimePage = ({ lessonId }: Props) => {
   const [completedRounds, setCompletedRounds] = useState(0);
   const challenge = lesson.examples[roundIndex % lesson.examples.length];
 
-  const outerBg = isDark
-    ? "gradient-space"
-    : theme === "pastel"
-      ? "bg-gradient-to-br from-purple-50 via-white to-pink-50"
-      : theme === "forest"
-        ? "bg-gradient-to-br from-green-50 via-white to-emerald-50"
-        : theme === "sunset"
-          ? "bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50"
-          : "bg-gradient-to-br from-blue-50 via-white to-sky-50";
+  const outerBg = "gradient-space";
   const card = isDark
     ? "border-white/10 bg-slate-950/75 text-white"
     : "border-sky-200 bg-white/90 text-slate-800";
@@ -361,7 +353,7 @@ const TimePage = ({ lessonId }: Props) => {
 
   return (
     <main className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
-      {isDark && <Starfield />}
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
       <style>{`
         @keyframes clockBuddyFloat {

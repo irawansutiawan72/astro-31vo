@@ -14,7 +14,6 @@ import {
 import "katex/dist/katex.min.css";
 import PageNavigation from "@/components/PageNavigation";
 import Starfield from "@/components/Starfield";
-import { useTheme } from "@/contexts/ThemeContext";
 import {
   GRADE_4_LESSON_ID_GROUPS,
   GRADE_4_LESSONS,
@@ -225,7 +224,6 @@ export function AnimatedBookLessonPage({
   lessonCount,
 }: Props) {
   const reducedMotion = useReducedMotion();
-  const { isDark } = useTheme();
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
@@ -235,12 +233,8 @@ export function AnimatedBookLessonPage({
   const correctCount = Object.entries(answers).filter(
     ([index, answer]) => lesson.examples[Number(index)]?.answer === answer,
   ).length;
-  const pageClass = isDark
-    ? "min-h-screen bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-900 text-white"
-    : "min-h-screen bg-gradient-to-b from-sky-50 via-violet-50 to-amber-50 text-slate-900";
-  const cardClass = isDark
-    ? "rounded-3xl border border-white/10 bg-white/[0.06] shadow-xl shadow-black/20"
-    : "rounded-3xl border border-white/80 bg-white/90 shadow-xl shadow-violet-200/40";
+  const pageClass = "relative min-h-screen gradient-space overflow-hidden text-white";
+  const cardClass = "rounded-xl border border-border bg-card/80 shadow-xl backdrop-blur";
 
   const checkAnswer = () => {
     if (!selected) return;
@@ -267,9 +261,9 @@ export function AnimatedBookLessonPage({
 
   return (
     <main className={pageClass}>
-      {isDark && <Starfield />}
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
-      <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-24 sm:px-7">
+      <div className="relative z-10 mx-auto max-w-3xl px-4 pb-28 pt-24 sm:px-7">
         <motion.header
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}

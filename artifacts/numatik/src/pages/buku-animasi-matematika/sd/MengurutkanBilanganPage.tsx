@@ -111,7 +111,7 @@ const difficultyStyles = {
 const MengurutkanBilanganPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const { isDark, theme } = useTheme();
+  const { isDark } = useTheme();
   const content = pickLang(SD_ORDER_NUMBERS_1_TO_10_TRANSLATIONS, language);
   const [roundIndex, setRoundIndex] = useState(0);
   const [sequence, setSequence] = useState<number[]>([]);
@@ -123,15 +123,7 @@ const MengurutkanBilanganPage = () => {
   const directionLabel = challenge.direction === "ascending" ? content.ascendingLabel : content.descendingLabel;
   const directionPrompt = challenge.direction === "ascending" ? content.ascendingPrompt : content.descendingPrompt;
 
-  const outerBg = isDark
-    ? "gradient-space"
-    : theme === "pastel"
-      ? "bg-gradient-to-br from-purple-50 via-white to-pink-50"
-      : theme === "forest"
-        ? "bg-gradient-to-br from-green-50 via-white to-emerald-50"
-        : theme === "sunset"
-          ? "bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50"
-          : "bg-gradient-to-br from-blue-50 via-white to-sky-50";
+  const outerBg = "gradient-space";
   const card = isDark
     ? "border-white/10 bg-slate-950/75 text-white"
     : "border-sky-200 bg-white/90 text-slate-800";
@@ -163,7 +155,7 @@ const MengurutkanBilanganPage = () => {
 
   return (
     <main className={`relative min-h-screen overflow-x-hidden ${outerBg}`}>
-      {isDark && <Starfield />}
+      <Starfield />
       <PageNavigation prevPath="/buku-animasi-matematika" />
       <style>{`
         @keyframes numberOrderCardPop {

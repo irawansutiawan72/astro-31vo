@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-labelledby="title desc">
+  <title id="title">Rekonstruksi bangun persegi nomor 4</title>
+  <desc id="desc">Grid tiga kali tiga yang digunakan untuk menghitung persegi.</desc>
+  <rect width="420" height="260" fill="#fff"/>
+  <g stroke="#111827" stroke-width="4" fill="none">
+    <rect x="90" y="30" width="240" height="180"/>
+    <path d="M170 30v180M250 30v180M90 90h240M90 150h240"/>
+  </g>
+  <text x="210" y="238" textAnchor="middle" fill="#111827" font-family="sans-serif" font-size="18" font-weight="700">Grid 3 × 3 (rekonstruksi visual)</text>
+</svg>
