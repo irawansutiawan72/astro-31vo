@@ -271,7 +271,8 @@ export const TKAPrediksiMatematikaPage = ({
             const fitPortraitTable =
               imagePrefix === "/tka-prediksi-paket-9" ||
               (imagePrefix === "/tka-prediksi-paket-2" &&
-                [7, 14, 15, 29].includes(question.number));
+                [7, 14, 15, 29].includes(question.number)) ||
+              (packageNumber === 1 && [1, 29].includes(question.number));
             const promptBefore =
               question.promptBefore ??
               (question.promptAfter ? "" : question.prompt);
@@ -293,12 +294,23 @@ export const TKAPrediksiMatematikaPage = ({
                         : "min-w-[400px] text-xs"
                     }`}
                   >
-                    {fitPortraitTable && question.table.headers.length === 4 && (
+                    {fitPortraitTable && question.table.headers.length > 1 && (
                       <colgroup>
                         {question.table.headers.map((header, index) => (
                           <col
                             key={header}
-                            style={{ width: index === 0 ? "18%" : "27.33%" }}
+                            style={{
+                              width:
+                                question.table.headers.length === 2
+                                  ? index === 0
+                                    ? "22%"
+                                    : "78%"
+                                  : question.table.headers.length === 4
+                                    ? index === 0
+                                      ? "18%"
+                                      : "27.33%"
+                                    : `${100 / question.table.headers.length}%`,
+                            }}
                           />
                         ))}
                       </colgroup>
