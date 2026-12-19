@@ -25,18 +25,57 @@ const subtopicsJa = [
   { label: "散らばりの尺度（範囲・四分位範囲・四分位偏差）", path: "/buku-animasi-matematika/statistika/penyebaran-data", icon: "📉" },
 ];
 
+const subtopicsMs = [
+  { label: "PENGENALAN STATISTIK, PENGUMPULAN DATA DAN PEMBENTANGAN DATA", path: "/buku-animasi-matematika/statistika/pengantar", icon: "📚" },
+  { label: "UKURAN KECENDERUNGAN MEMUSAT (MIN DAN MIN GABUNGAN)", path: "/buku-animasi-matematika/statistika/rata-rata", icon: "➕" },
+  { label: "UKURAN KECENDERUNGAN MEMUSAT (MEDIAN DAN MOD)", path: "/buku-animasi-matematika/statistika/median-modus", icon: "🎯" },
+  { label: "UKURAN KEDUDUKAN DATA (KUARTIL)", path: "/buku-animasi-matematika/statistika/kuartil", icon: "📐" },
+  { label: "UKURAN SERAKAN DATA (JULAT, JULAT ANTARA KUARTIL, SISIHAN KUARTIL)", path: "/buku-animasi-matematika/statistika/penyebaran-data", icon: "📉" },
+];
+
+const subtopicsZh = [
+  { label: "统计学入门、数据收集与数据呈现", path: "/buku-animasi-matematika/statistika/pengantar", icon: "📚" },
+  { label: "集中趋势的度量（平均数与合并平均数）", path: "/buku-animasi-matematika/statistika/rata-rata", icon: "➕" },
+  { label: "集中趋势的度量（中位数与众数）", path: "/buku-animasi-matematika/statistika/median-modus", icon: "🎯" },
+  { label: "位置的度量（四分位数）", path: "/buku-animasi-matematika/statistika/kuartil", icon: "📐" },
+  { label: "离散程度的度量（极差、四分位距、四分位偏差）", path: "/buku-animasi-matematika/statistika/penyebaran-data", icon: "📉" },
+];
+
+const subtopicsRu = [
+  { label: "ВВЕДЕНИЕ В СТАТИСТИКУ, СБОР И ПРЕДСТАВЛЕНИЕ ДАННЫХ", path: "/buku-animasi-matematika/statistika/pengantar", icon: "📚" },
+  { label: "МЕРЫ ЦЕНТРАЛЬНОЙ ТЕНДЕНЦИИ (СРЕДНЕЕ И ОБЪЕДИНЁННОЕ СРЕДНЕЕ)", path: "/buku-animasi-matematika/statistika/rata-rata", icon: "➕" },
+  { label: "МЕРЫ ЦЕНТРАЛЬНОЙ ТЕНДЕНЦИИ (МЕДИАНА И МОДА)", path: "/buku-animasi-matematika/statistika/median-modus", icon: "🎯" },
+  { label: "МЕРЫ ПОЛОЖЕНИЯ (КВАРТИЛИ)", path: "/buku-animasi-matematika/statistika/kuartil", icon: "📐" },
+  { label: "МЕРЫ РАЗБРОСА (РАЗМАХ, МЕЖКВАРТИЛЬНЫЙ РАЗМАХ, КВАРТИЛЬНОЕ ОТКЛОНЕНИЕ)", path: "/buku-animasi-matematika/statistika/penyebaran-data", icon: "📉" },
+];
+
 const StatistikaPage = () => {
   const { language } = useLanguage();
-  const subtopics = language === "en" ? subtopicsEn : language === "ja" ? subtopicsJa : subtopicsId;
+  const subtopics =
+    language === "ms-MY" ? subtopicsMs :
+    language === "zh-CN" ? subtopicsZh :
+    language === "ru" ? subtopicsRu :
+    language === "en" ? subtopicsEn :
+    language === "ja" ? subtopicsJa :
+    subtopicsId;
   const title =
+    language === "ms-MY" ? "STATISTIK" :
+    language === "zh-CN" ? "统计学" :
+    language === "ru" ? "СТАТИСТИКА" :
     language === "en" ? "STATISTICS" :
     language === "ja" ? "統計" :
     "STATISTIKA";
   const kelas =
+    language === "ms-MY" ? "Gred 9" :
+    language === "zh-CN" ? "九年级" :
+    language === "ru" ? "9 класс" :
     language === "en" ? "Grade 9" :
     language === "ja" ? "中学3年" :
     "Kelas 9";
   const backLabel =
+    language === "ms-MY" ? "Kembali ke Gred 9" :
+    language === "zh-CN" ? "返回九年级" :
+    language === "ru" ? "Назад к 9 классу" :
     language === "en" ? "Back to Grade 9" :
     language === "ja" ? "中学3年に戻る" :
     "Kembali ke Kelas 9";
