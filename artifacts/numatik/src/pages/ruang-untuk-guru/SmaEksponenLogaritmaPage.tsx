@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
   BookOpen,
   Calculator,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Lightbulb,
   Sparkles,
   Target,
@@ -105,8 +102,6 @@ const Accordion = ({
   eyebrow,
   icon,
   tone,
-  open,
-  onToggle,
   children,
 }: {
   id: string;
@@ -114,17 +109,10 @@ const Accordion = ({
   eyebrow: string;
   icon: ReactNode;
   tone: Tone;
-  open: boolean;
-  onToggle: (id: string) => void;
   children: ReactNode;
 }) => (
   <section className="overflow-hidden rounded-xl border border-border bg-card/80 backdrop-blur">
-    <button
-      type="button"
-      onClick={() => onToggle(id)}
-      aria-expanded={open}
-      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/[0.04]"
-    >
+    <div className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
       <span className="flex min-w-0 items-center gap-3">
         <span
           className={`shrink-0 rounded-lg bg-white/10 p-2 ${toneText[tone]}`}
@@ -140,13 +128,8 @@ const Accordion = ({
           </span>
         </span>
       </span>
-      {open ? (
-        <ChevronUp className="h-5 w-5 shrink-0 text-primary" />
-      ) : (
-        <ChevronDown className="h-5 w-5 shrink-0 text-primary" />
-      )}
-    </button>
-    {open && <div className="space-y-4 px-5 pb-5">{children}</div>}
+    </div>
+    <div className="space-y-4 px-5 pb-5">{children}</div>
   </section>
 );
 
@@ -260,7 +243,7 @@ const BacteriaAnimation = () => {
     timer.current = setTimeout(() => {
       setStep((value) => value + 1);
       setSplitting(false);
-    }, 900);
+    }, 2400);
   };
 
   return (
@@ -287,15 +270,44 @@ const BacteriaAnimation = () => {
       <div className="flex min-h-[150px] flex-wrap content-center items-center justify-center gap-3 px-4 py-2">
         {splitting
           ? Array.from({ length: current.count }, (_, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{ scaleX: 1, scaleY: 0.6 }}
-                animate={{ scaleX: 1.8, scaleY: 0.55 }}
-                transition={{ duration: 0.7 }}
-                className="drop-shadow-[0_3px_3px_rgba(0,0,0,.55)]"
+                className="relative h-12 w-16 drop-shadow-[0_3px_3px_rgba(0,0,0,.55)]"
               >
-                <Kuman />
-              </motion.div>
+                <motion.div
+                  className="absolute inset-0 origin-center"
+                  initial={{ scaleX: 1, scaleY: 1 }}
+                  animate={{
+                    scaleX: [1, 1.18, 1.32, 1.32],
+                    scaleY: [1, 0.92, 0.82, 0.82],
+                  }}
+                  transition={{
+                    duration: 2.15,
+                    times: [0, 0.35, 0.72, 1],
+                    ease: "easeInOut",
+                  }}
+                >
+                  <Kuman />
+                </motion.div>
+                <motion.div
+                  className="absolute top-2 -right-1 origin-left"
+                  initial={{ opacity: 0, scale: 0.15, x: -18 }}
+                  animate={{
+                    opacity: [0, 0, 1, 1],
+                    scale: [0.15, 0.15, 0.72, 0.72],
+                    x: [-18, -18, 5, 8],
+                  }}
+                  transition={{
+                    duration: 2.15,
+                    times: [0, 0.48, 0.82, 1],
+                    ease: "easeOut",
+                  }}
+                >
+                  <div className="scale-50">
+                    <Kuman />
+                  </div>
+                </motion.div>
+              </div>
             ))
           : Array.from({ length: current.count }, (_, index) => (
               <motion.button
@@ -335,9 +347,13 @@ const BacteriaAnimation = () => {
               : `🦠 Tekan untuk membelah! (${current.count} → ${next.count})`}
         </motion.button>
         <p className="mt-2 text-center font-body text-xs text-white/40">
-          {step === bacteriaSteps.length - 1
-            ? "Sudah 2⁵ = 32 kuman!"
-            : "Klik kuman atau tombol untuk melihat pembelahan selanjutnya"}
+          {step === bacteriaSteps.length - 1 ? (
+            <>
+              Sudah <InlineMath math={"2^5=32"} /> kuman!
+            </>
+          ) : (
+            "Klik kuman atau tombol untuk melihat pembelahan selanjutnya"
+          )}
         </p>
       </div>
     </div>
@@ -350,6 +366,8 @@ const laws = [
     formula: "a^m\\times a^n=a^{m+n}",
     tone: "emerald" as Tone,
     text: "Jika basis sama, pangkat dijumlahkan.",
+    proof:
+      "\\underbrace{a\\times\\cdots\\times a}_{m\\text{ faktor}}\\times\\underbrace{a\\times\\cdots\\times a}_{n\\text{ faktor}}=\\underbrace{a\\times\\cdots\\times a}_{m+n\\text{ faktor}}",
     example: "2^3\\times2^4=2^7=128",
   },
   {
@@ -357,6 +375,8 @@ const laws = [
     formula: "\\frac{a^m}{a^n}=a^{m-n}",
     tone: "cyan" as Tone,
     text: "Jika basis sama, pangkat penyebut dikurangkan.",
+    proof:
+      "\\frac{\\underbrace{a\\times\\cdots\\times a}_{m\\text{ faktor}}}{\\underbrace{a\\times\\cdots\\times a}_{n\\text{ faktor}}}=\\underbrace{a\\times\\cdots\\times a}_{m-n\\text{ faktor}}",
     example: "\\frac{7^8}{7^5}=7^3=343",
   },
   {
@@ -364,6 +384,8 @@ const laws = [
     formula: "(a^m)^n=a^{mn}",
     tone: "violet" as Tone,
     text: "Pangkat luar dikalikan dengan pangkat di dalam.",
+    proof:
+      "(a^m)^n=\\underbrace{a^m\\times\\cdots\\times a^m}_{n\\text{ faktor}}=\\underbrace{a\\times\\cdots\\times a}_{mn\\text{ faktor}}",
     example: "(3^4)^5=3^{20}",
   },
   {
@@ -371,6 +393,8 @@ const laws = [
     formula: "(ab)^n=a^n b^n",
     tone: "orange" as Tone,
     text: "Pangkat dapat didistribusikan ke setiap faktor.",
+    proof:
+      "(ab)^n=\\underbrace{(ab)(ab)\\cdots(ab)}_{n\\text{ faktor}}=\\underbrace{a\\cdots a}_{n}\\underbrace{b\\cdots b}_{n}=a^nb^n",
     example: "(2\\cdot3)^4=2^4\\cdot3^4",
   },
   {
@@ -378,6 +402,8 @@ const laws = [
     formula: "\\left(\\frac ab\\right)^n=\\frac{a^n}{b^n}",
     tone: "rose" as Tone,
     text: "Pangkat didistribusikan ke pembilang dan penyebut.",
+    proof:
+      "\\left(\\frac ab\\right)^n=\\underbrace{\\frac ab\\cdot\\cdots\\cdot\\frac ab}_{n\\text{ faktor}}=\\frac{\\underbrace{a\\cdot\\cdots\\cdot a}_{n}}{\\underbrace{b\\cdot\\cdots\\cdot b}_{n}}",
     example: "\\left(\\frac34\\right)^2=\\frac9{16}",
   },
   {
@@ -385,6 +411,7 @@ const laws = [
     formula: "a^0=1\\quad(a\\ne0)",
     tone: "blue" as Tone,
     text: "Bilangan bukan nol berpangkat nol bernilai satu.",
+    proof: "a^0=\\frac{a^n}{a^n}=1\\quad(a\\ne0)",
     example: "7^0+(-5)^0+100^0=3",
   },
   {
@@ -392,6 +419,7 @@ const laws = [
     formula: "a^{-n}=\\frac1{a^n}",
     tone: "amber" as Tone,
     text: "Pangkat negatif berarti kebalikan dari pangkat positif.",
+    proof: "a^{-n}=a^{0-n}=\\frac{a^0}{a^n}=\\frac1{a^n}",
     example: "2^{-4}+5^{-1}=\\frac{21}{80}",
   },
   {
@@ -399,40 +427,12 @@ const laws = [
     formula: "a^{\\frac mn}=\\sqrt[n]{a^m}",
     tone: "emerald" as Tone,
     text: "Penyebut menjadi indeks akar dan pembilang menjadi pangkat.",
+    proof: "a^{m/n}=(\\sqrt[n]{a})^m=\\sqrt[n]{a^m}",
     example: "32^{3/5}=\\sqrt[5]{32^3}=8",
   },
 ];
 
 const SmaEksponenLogaritmaPage = () => {
-  const allSections = [
-    "opening",
-    "concept",
-    "examples",
-    "fraction",
-    "negative",
-    "zero",
-    "laws",
-    "practice",
-    "summary",
-  ];
-  const [expanded, setExpanded] = useState(allSections);
-
-  const toggle = (id: string) => {
-    playPopSound();
-    setExpanded((current) =>
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [...current, id],
-    );
-  };
-  const toggleAll = () => {
-    playPopSound();
-    setExpanded((current) =>
-      current.length === allSections.length ? [] : allSections,
-    );
-  };
-  const open = (id: string) => expanded.includes(id);
-
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden gradient-space text-white">
       <Starfield />
@@ -473,15 +473,6 @@ const SmaEksponenLogaritmaPage = () => {
               animasi · contoh bertahap
             </span>
           </div>
-          <button
-            type="button"
-            onClick={toggleAll}
-            className="rounded-xl border border-cyan-300/35 bg-slate-950/75 px-3 py-2 font-body text-xs text-white shadow-[0_8px_24px_rgba(34,211,238,0.12)] transition hover:border-cyan-200"
-          >
-            {expanded.length === allSections.length
-              ? "Tutup semua"
-              : "Buka semua"}
-          </button>
         </div>
 
         <div className="flex flex-col gap-4 animate-slide-up">
@@ -505,8 +496,6 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Pembuka · motivasi belajar"
             icon={<Lightbulb className="h-5 w-5" />}
             tone="amber"
-            open={open("opening")}
-            onToggle={toggle}
           >
             <InfoCard tone="amber">
               <p className="font-body text-sm leading-relaxed text-amber-50/85">
@@ -554,8 +543,6 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Bagian 1 · konsep dasar"
             icon={<Target className="h-5 w-5" />}
             tone="emerald"
-            open={open("concept")}
-            onToggle={toggle}
           >
             <InfoCard tone="emerald">
               <p className="font-body text-sm leading-relaxed text-white/80">
@@ -575,7 +562,9 @@ const SmaEksponenLogaritmaPage = () => {
                   <p className="font-display text-3xl font-black text-cyan-200">
                     a
                   </p>
-                  <p className="text-xs font-bold text-white">Basis</p>
+                  <p className="text-xs font-bold text-white">
+                    Basis / bilangan pokok
+                  </p>
                   <p className="text-xs text-white/55">
                     bilangan yang dikalikan
                   </p>
@@ -584,12 +573,14 @@ const SmaEksponenLogaritmaPage = () => {
                   <p className="font-display text-3xl font-black text-yellow-200">
                     n
                   </p>
-                  <p className="text-xs font-bold text-white">Eksponen</p>
+                  <p className="text-xs font-bold text-white">
+                    Eksponen / pangkat
+                  </p>
                   <p className="text-xs text-white/55">banyak faktor</p>
                 </div>
                 <div className="rounded-xl bg-slate-950/35 p-3 text-center">
                   <p className="font-display text-3xl font-black text-violet-200">
-                    aⁿ
+                    <InlineMath math={"a^n"} />
                   </p>
                   <p className="text-xs font-bold text-white">
                     Nilai berpangkat
@@ -629,8 +620,6 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Bagian 2 · latihan bertahap"
             icon={<Calculator className="h-5 w-5" />}
             tone="blue"
-            open={open("examples")}
-            onToggle={toggle}
           >
             <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
               <ExampleCard
@@ -680,8 +669,6 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Bagian 3 · basis pecahan"
             icon={<Target className="h-5 w-5" />}
             tone="violet"
-            open={open("fraction")}
-            onToggle={toggle}
           >
             <InfoCard tone="violet">
               <p className="font-body text-sm text-white/80">
@@ -698,7 +685,7 @@ const SmaEksponenLogaritmaPage = () => {
                 secara terpisah.
               </p>
             </InfoCard>
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="grid gap-4">
               <ExampleCard
                 number={1}
                 tone="violet"
@@ -712,29 +699,6 @@ const SmaEksponenLogaritmaPage = () => {
                   {"\\left(\\frac35\\right)^3=\\frac{3^3}{5^3}=\\frac{27}{125}"}
                 </Formula>
               </ExampleCard>
-              <ExampleCard
-                number={2}
-                tone="blue"
-                question={
-                  <>
-                    Hitung <InlineMath math={"\\left(\\frac23\\right)^4"} />.
-                  </>
-                }
-              >
-                <Formula>{"\\left(\\frac23\\right)^4=\\frac{16}{81}"}</Formula>
-              </ExampleCard>
-              <ExampleCard
-                number={3}
-                tone="rose"
-                question={
-                  <>
-                    Sederhanakan{" "}
-                    <InlineMath math={"\\left(\\frac{x^3}{y^2}\\right)^4"} />.
-                  </>
-                }
-              >
-                <Formula>{"\\frac{x^{12}}{y^8}"}</Formula>
-              </ExampleCard>
             </div>
           </Accordion>
 
@@ -744,18 +708,36 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Bagian 4 · perhatikan tanda kurung"
             icon={<AlertTriangle className="h-5 w-5" />}
             tone="orange"
-            open={open("negative")}
-            onToggle={toggle}
           >
             <InfoCard tone="orange">
               <p className="font-body text-sm text-white/80">
                 Tanda kurung menentukan apakah tanda minus termasuk ke dalam
                 basis.
               </p>
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                <div className="rounded-xl border border-emerald-300/25 bg-slate-950/40 p-3">
+                  <p className="font-bold text-emerald-200">
+                    Bilangan negatif berpangkat genap
+                  </p>
+                  <Formula tone="emerald">{"(-a)^{2k}=a^{2k}>0"}</Formula>
+                  <p className="text-xs text-white/65">
+                    Faktor negatif berpasangan, sehingga hasilnya positif.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-rose-300/25 bg-slate-950/40 p-3">
+                  <p className="font-bold text-rose-200">
+                    Bilangan negatif berpangkat ganjil
+                  </p>
+                  <Formula tone="rose">{"(-a)^{2k+1}=-a^{2k+1}<0"}</Formula>
+                  <p className="text-xs text-white/65">
+                    Tersisa satu faktor negatif, sehingga hasilnya negatif.
+                  </p>
+                </div>
+              </div>
+              <div className="grid gap-3">
                 <div className="rounded-xl border border-cyan-300/25 bg-slate-950/40 p-3">
                   <p className="font-bold text-cyan-200">
-                    (-a)ⁿ · minus termasuk basis
+                    <InlineMath math={"(-a)^n"} /> · minus termasuk basis
                   </p>
                   <Formula tone="cyan">
                     {"(-a)^n=(-a)\\times\\cdots\\times(-a)"}
@@ -767,7 +749,7 @@ const SmaEksponenLogaritmaPage = () => {
                 </div>
                 <div className="rounded-xl border border-rose-300/25 bg-slate-950/40 p-3">
                   <p className="font-bold text-rose-200">
-                    -aⁿ · minus di luar basis
+                    <InlineMath math={"-a^n"} /> · minus di luar basis
                   </p>
                   <Formula tone="rose">-a^n=-(a^n)</Formula>
                   <p className="text-xs text-white/65">
@@ -776,7 +758,7 @@ const SmaEksponenLogaritmaPage = () => {
                 </div>
               </div>
               <Formula tone="orange">
-                {"(-3)^2=9\\qquad\\text{sedangkan}\\qquad-3^2=-9"}
+                {"\\begin{aligned}(-3)^2&=9\\\\-3^2&=-9\\end{aligned}"}
               </Formula>
             </InfoCard>
             <div className="grid gap-4 md:grid-cols-2">
@@ -812,40 +794,54 @@ const SmaEksponenLogaritmaPage = () => {
           </Accordion>
 
           <Accordion
-            id="zero"
-            title="Pangkat nol dan pangkat negatif"
-            eyebrow="Bagian 5 · perluasan definisi"
-            icon={<CheckCircle2 className="h-5 w-5" />}
+            id="small-large"
+            title="Contoh pangkat kecil dan besar"
+            eyebrow="Bagian 5 · pangkat dengan nilai kecil dan besar"
+            icon={<Calculator className="h-5 w-5" />}
             tone="cyan"
-            open={open("zero")}
-            onToggle={toggle}
           >
-            <div className="grid gap-4 md:grid-cols-2">
-              <InfoCard tone="cyan">
-                <p className="font-bold text-cyan-200">Pangkat nol</p>
-                <p className="mt-2 text-sm text-white/75">
-                  Setiap bilangan bukan nol berpangkat nol bernilai satu.
+            <div className="grid gap-4">
+              <ExampleCard
+                number={1}
+                tone="cyan"
+                question={
+                  <>
+                    Hitung pangkat kecil <InlineMath math={"2^{-5}"} />.
+                  </>
+                }
+              >
+                <Formula>{"2^{-5}=\\frac1{2^5}=\\frac1{32}"}</Formula>
+                <p>Pangkat negatif menghasilkan pecahan yang bernilai kecil.</p>
+              </ExampleCard>
+              <ExampleCard
+                number={2}
+                tone="emerald"
+                question={
+                  <>
+                    Tuliskan <InlineMath math={"1.000.000"} /> dalam bentuk
+                    pangkat basis sepuluh.
+                  </>
+                }
+              >
+                <Formula>{"1.000.000=10^6"}</Formula>
+                <p>Enam nol menunjukkan eksponen 6.</p>
+              </ExampleCard>
+              <ExampleCard
+                number={3}
+                tone="violet"
+                question={
+                  <>
+                    Bandingkan <InlineMath math={"5^4"} /> dan{" "}
+                    <InlineMath math={"2^{10}"} />.
+                  </>
+                }
+              >
+                <Formula>{"5^4=625\\quad\\text{dan}\\quad2^{10}=1024"}</Formula>
+                <p>
+                  Pangkat yang terlihat berbeda dapat dibandingkan setelah
+                  dihitung.
                 </p>
-                <Formula>{"a^0=1\\quad(a\\ne0)"}</Formula>
-                <p className="text-xs text-white/60">
-                  <InlineMath math={"2^4=16,2^3=8,2^2=4,2^1=2,2^0=1"} />
-                </p>
-              </InfoCard>
-              <InfoCard tone="amber">
-                <p className="font-bold text-amber-200">Pangkat negatif</p>
-                <p className="mt-2 text-sm text-white/75">
-                  Pangkat negatif adalah kebalikan dari pangkat positif.
-                </p>
-                <Formula>{"a^{-n}=\\frac1{a^n}\\quad(a\\ne0)"}</Formula>
-                <p className="text-xs text-white/60">
-                  <InlineMath math={"3^{-2}=\\frac19"} />
-                </p>
-              </InfoCard>
-            </div>
-            <div className="rounded-xl border border-yellow-300/25 bg-yellow-400/10 p-4 text-sm text-yellow-100">
-              <strong>Catatan penting:</strong> <InlineMath math={"0^0"} />{" "}
-              tidak terdefinisi. Rumus <InlineMath math={"a^0=1"} /> hanya
-              berlaku jika <InlineMath math={"a\\ne0"} />.
+              </ExampleCard>
             </div>
           </Accordion>
 
@@ -855,8 +851,6 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Bagian 6 · delapan sifat utama"
             icon={<Sparkles className="h-5 w-5" />}
             tone="blue"
-            open={open("laws")}
-            onToggle={toggle}
           >
             <InfoCard tone="blue">
               <p className="font-body text-sm leading-relaxed text-white/80">
@@ -875,6 +869,14 @@ const SmaEksponenLogaritmaPage = () => {
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     {law.text}
                   </p>
+                  <div className="mt-3 rounded-xl border border-white/15 bg-slate-950/55 p-3">
+                    <p className="mb-2 text-[10px] font-black uppercase tracking-[0.16em] text-yellow-200">
+                      Bukti dari perkalian berulang
+                    </p>
+                    <div className="overflow-x-auto text-center">
+                      <InlineMath math={law.proof} />
+                    </div>
+                  </div>
                   <div className="mt-3 rounded-xl bg-slate-950/45 p-3 text-center">
                     <InlineMath math={law.example} />
                   </div>
@@ -889,20 +891,24 @@ const SmaEksponenLogaritmaPage = () => {
             eyebrow="Bagian 7 · terapkan beberapa sifat"
             icon={<Calculator className="h-5 w-5" />}
             tone="amber"
-            open={open("practice")}
-            onToggle={toggle}
           >
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="grid gap-4">
               <ExampleCard
                 number={1}
                 tone="emerald"
                 question={
                   <>
-                    Hitung <InlineMath math={"5^0+3^{-2}"} />.
+                    Sederhanakan{" "}
+                    <InlineMath math={"\\frac{x^{20}\\times x^{15}}{x^{30}}"} />
+                    .
                   </>
                 }
               >
-                <Formula>{"5^0+3^{-2}=1+\\frac19=\\frac{10}{9}"}</Formula>
+                <Formula>
+                  {
+                    "\\frac{x^{20}\\times x^{15}}{x^{30}}=\\frac{x^{20+15}}{x^{30}}=\\frac{x^{35}}{x^{30}}=x^{35-30}=x^5"
+                  }
+                </Formula>
               </ExampleCard>
               <ExampleCard
                 number={2}
@@ -910,36 +916,57 @@ const SmaEksponenLogaritmaPage = () => {
                 question={
                   <>
                     Sederhanakan{" "}
-                    <InlineMath math={"\\frac{(-2)^3\\times3^{-2}}{6^0}"} />.
+                    <InlineMath math={"\\frac{a^8 b^5}{a^3 b^2}"} />.
                   </>
                 }
               >
-                <Formula>{"\\frac{-8\\times\\frac19}{1}=-\\frac89"}</Formula>
+                <Formula>
+                  {"\\frac{a^8 b^5}{a^3 b^2}=a^{8-3}b^{5-2}=a^5b^3"}
+                </Formula>
               </ExampleCard>
               <ExampleCard
                 number={3}
                 tone="rose"
                 question={
                   <>
-                    Jika <InlineMath math={"a=2^{-3}"} />, tentukan{" "}
-                    <InlineMath math={"a^{-2}"} />.
+                    Sederhanakan:
+                    <InlineMath
+                      math={
+                        "\\left(\\frac{x^2y^{-3}}{z^4}\\right)^3\\cdot\\frac{z^5}{xy^{-2}}"
+                      }
+                    />
+                    .
                   </>
                 }
               >
-                <Formula>{"a^{-2}=(2^{-3})^{-2}=2^6=64"}</Formula>
+                <Formula>
+                  {
+                    "\\left(\\frac{x^2y^{-3}}{z^4}\\right)^3\\cdot\\frac{z^5}{xy^{-2}}=\\frac{x^{2\\cdot3}y^{-3\\cdot3}}{z^{4\\cdot3}}\\cdot\\frac{z^5y^2}{x}=\\frac{x^6y^{-9}}{z^{12}}\\cdot\\frac{z^5y^2}{x^1}=x^{6-1}y^{-9+2}z^{5-12}=x^5y^{-7}z^{-7}=\\frac{x^5}{y^7z^7}"
+                  }
+                </Formula>
               </ExampleCard>
             </div>
           </Accordion>
 
           <Accordion
             id="summary"
-            title="Rangkuman konsep dan sifat"
-            eyebrow="Peta konsep · simpan sebagai pengingat"
+            title="Rangkuman & Tips dan Trik"
+            eyebrow="Bagian 8 · ringkasan inti · strategi mengingat cepat"
             icon={<BookOpen className="h-5 w-5" />}
             tone="rose"
-            open={open("summary")}
-            onToggle={toggle}
           >
+            <div className="rounded-2xl border border-rose-300/35 bg-gradient-to-r from-rose-950/70 via-fuchsia-950/50 to-cyan-950/50 p-5 text-center shadow-[0_12px_32px_rgba(244,114,182,0.12)]">
+              <p className="text-[10px] font-black uppercase tracking-[0.28em] text-rose-200">
+                Headline Rangkuman
+              </p>
+              <h3 className="mt-2 font-display text-xl font-black text-white md:text-2xl">
+                Eksponen Mudah: Basis Tetap, Pangkat Diolah
+              </h3>
+              <p className="mx-auto mt-2 max-w-xl font-body text-sm leading-relaxed text-white/75">
+                Gunakan definisi perkalian berulang sebagai pemeriksaan utama,
+                lalu pilih sifat yang sesuai.
+              </p>
+            </div>
             <div className="overflow-x-auto rounded-2xl border border-white/10">
               <table className="w-full min-w-[700px] text-left font-body text-sm">
                 <thead className="bg-slate-950/60 text-cyan-100">
@@ -1010,19 +1037,28 @@ const SmaEksponenLogaritmaPage = () => {
                 </p>
               </div>
             </InfoCard>
+            <div className="grid gap-3 md:grid-cols-2">
+              <InfoCard tone="amber">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-200">
+                  Tips cepat
+                </p>
+                <p className="mt-2 font-body text-sm leading-relaxed text-white/85">
+                  Samakan basis sebelum menjumlahkan atau mengurangkan pangkat.
+                  Jika lupa rumus, kembali ke perkalian berulang.
+                </p>
+              </InfoCard>
+              <InfoCard tone="cyan">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-200">
+                  Trik soal gabungan
+                </p>
+                <p className="mt-2 font-body text-sm leading-relaxed text-white/85">
+                  Selesaikan tanda kurung dan pangkat luar terlebih dahulu, lalu
+                  kerjakan pembagian/pengurangan pangkat pada variabel yang
+                  sama.
+                </p>
+              </InfoCard>
+            </div>
           </Accordion>
-        </div>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-3 text-center font-body text-xs text-white/45">
-          <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">
-            Basis dan eksponen
-          </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">
-            Pahami pola, bukan hafalan
-          </span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">
-            Siap dipakai mengajar
-          </span>
         </div>
       </main>
     </div>
