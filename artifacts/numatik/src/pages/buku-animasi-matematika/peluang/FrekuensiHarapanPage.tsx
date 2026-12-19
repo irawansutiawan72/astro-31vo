@@ -16,15 +16,27 @@ import type { Language } from "@/contexts/LanguageContext";
 ───────────────────────────────────────────────────────────── */
 
 const levelLabels: Record<string, Record<Language, string>> = {
-  MUDAH: { id: "MUDAH", en: "EASY", ja: "基本" },
-  SEDANG: { id: "SEDANG", en: "MEDIUM", ja: "標準" },
-  SULIT: { id: "SULIT", en: "HARD", ja: "発展" },
+  MUDAH: { id: "MUDAH", en: "EASY", ja: "基本",
+  "ms-MY": "EASY",
+  "zh-CN": "EASY",
+  "ru": "EASY", },
+  SEDANG: { id: "SEDANG", en: "MEDIUM", ja: "標準",
+  "ms-MY": "MEDIUM",
+  "zh-CN": "MEDIUM",
+  "ru": "MEDIUM", },
+  SULIT: { id: "SULIT", en: "HARD", ja: "発展",
+  "ms-MY": "HARD",
+  "zh-CN": "HARD",
+  "ru": "HARD", },
 };
 function levelLabel(level: string, language: Language): string {
   return levelLabels[level]?.[language] ?? level;
 }
 
-const kali: Record<Language, string> = { id: "\\,\\mathrm{kali}", en: "\\,\\mathrm{times}", ja: "\\,\\mathrm{回}" };
+const kali: Record<Language, string> = { id: "\\,\\mathrm{kali}", en: "\\,\\mathrm{times}", ja: "\\,\\mathrm{回}",
+  "ms-MY": "\\,\\mathrm{kali}",
+  "zh-CN": "\\,\\text{次}",
+  "ru": "\\,\\mathrm{раз}", };
 
 const pageTrans = {
   id: {
@@ -54,6 +66,33 @@ const pageTrans = {
     pembahasan: "✅ 解説",
     imgAlt: "サイコロを投げる — 期待度数のイラスト",
   },
+  "ms-MY": {
+    h1: "KEKERAPAN JANGKAAN",
+    h2: "Meramal Berapa Kali Suatu Peristiwa Akan Berlaku",
+    ctx: "Gred 9 · Kebarangkalian · Matematik",
+    back: "← Kembali ke Menu Kebarangkalian",
+    soal: "Soalan",
+    pembahasan: "✅ Penyelesaian",
+    imgAlt: "Menggolek dadu – ilustrasi kekerapan jangkaan",
+  },
+  "zh-CN": {
+    h1: "期望频数",
+    h2: "预测一个事件会发生多少次",
+    ctx: "九年级 · 概率 · 数学教材",
+    back: "← 返回概率目录",
+    soal: "题目",
+    pembahasan: "✅ 解答",
+    imgAlt: "掷骰子——期望频数示意图",
+  },
+  "ru": {
+    h1: "ОЖИДАЕМАЯ ЧАСТОТА",
+    h2: "Предсказываем, сколько раз произойдёт событие",
+    ctx: "9 класс · Вероятность · Учебный материал по математике",
+    back: "← Назад в меню «Вероятность»",
+    soal: "Задача",
+    pembahasan: "✅ Решение",
+    imgAlt: "Бросание кубика – иллюстрация ожидаемой частоты",
+  },
 } as const;
 
 const sectionTitles = {
@@ -74,6 +113,24 @@ const sectionTitles = {
     konsep1: "📘 期待度数の公式と概念",
     contoh1: "📝 例題と解説",
     rangkuman: "📋 まとめ",
+  },
+  "ms-MY": {
+    intro: "🌟 Apakah Kekerapan Jangkaan?",
+    konsep1: "📘 Rumus & Konsep Kekerapan Jangkaan",
+    contoh1: "📝 Contoh & Penyelesaian",
+    rangkuman: "📋 Rumusan",
+  },
+  "zh-CN": {
+    intro: "🌟 什么是期望频数?",
+    konsep1: "📘 期望频数的公式与概念",
+    contoh1: "📝 例题与解答",
+    rangkuman: "📋 小结",
+  },
+  "ru": {
+    intro: "🌟 Что такое ожидаемая частота?",
+    konsep1: "📘 Формула и понятие ожидаемой частоты",
+    contoh1: "📝 Примеры и решения",
+    rangkuman: "📋 Итоги",
   },
 } as const;
 
@@ -110,6 +167,39 @@ const introTrans = {
     ],
     kegunaanTitle: "実際の活用例：",
     kegunaanText: "期待度数はさまざまな分野で使われる — 商品の売上予測、天気予報、保険のリスク計算など！",
+  },
+  "ms-MY": {
+    p1: <>&quot;Jika sebiji dadu digolek 120 kali, kira-kira berapa kali nombor 6 akan muncul?&quot; Soalan seperti ini dijawab dengan konsep <strong className="text-cyan-300">Kekerapan Jangkaan</strong>. Ia ialah ramalan matematik tentang <em>berapa kali suatu peristiwa dijangka berlaku</em> dalam sejumlah percubaan. Kekerapan jangkaan ialah jambatan antara kebarangkalian (nilai antara 0–1) dengan realiti (berapa kali sesuatu benar-benar berlaku).</>,
+    cards: [
+      { term: "Kekerapan Jangkaan (Fh)", icon: "🎯", desc: "Anggaran berapa kali suatu peristiwa akan berlaku jika percubaan diulang n kali.", color: "bg-cyan-900/40 border-cyan-500/40 text-cyan-300" },
+      { term: "Bilangan Percubaan (n)", icon: "🔢", desc: "Jumlah bilangan kali percubaan itu akan dijalankan. Semakin besar n, semakin dipercayai anggaran itu.", color: "bg-green-900/40 border-green-500/40 text-green-300" },
+      { term: "Kebarangkalian P(A)", icon: "📊", desc: "Kebarangkalian peristiwa A yang sudah diketahui — ia boleh datang daripada kebarangkalian empirik atau teori.", color: "bg-violet-900/40 border-violet-500/40 text-violet-300" },
+      { term: "Jangkaan ≠ Pasti", icon: "⚠️", desc: "Kekerapan jangkaan ialah anggaran, bukan kepastian. Keputusan sebenar boleh berbeza daripada nilai yang dikira.", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+    ],
+    kegunaanTitle: "Kegunaan Dunia Sebenar:",
+    kegunaanText: "Kekerapan jangkaan digunakan dalam banyak bidang — daripada menganggar jualan produk dan meramal cuaca, hinggalah mengira risiko dalam insurans!",
+  },
+  "zh-CN": {
+    p1: <>&quot;如果掷一枚骰子120次,大约会出现几次6点?&quot;这类问题可以用 <strong className="text-cyan-300">期望频数</strong>的概念来回答。它是对 <em>一个事件预期会发生多少次</em> 的数学预测(在若干次试验中)。期望频数是概率(0–1之间的数值)与现实(事情实际发生的次数)之间的桥梁。</>,
+    cards: [
+      { term: "期望频数 (Fh)", icon: "🎯", desc: "当试验重复 n 次时,对事件发生次数的估计值。", color: "bg-cyan-900/40 border-cyan-500/40 text-cyan-300" },
+      { term: "试验次数 (n)", icon: "🔢", desc: "试验进行的总次数。n 越大,估计越可靠。", color: "bg-green-900/40 border-green-500/40 text-green-300" },
+      { term: "概率 P(A)", icon: "📊", desc: "事件 A 已知的概率——可以来自经验概率或理论概率。", color: "bg-violet-900/40 border-violet-500/40 text-violet-300" },
+      { term: "期望 ≠ 一定", icon: "⚠️", desc: "期望频数只是估计值,并非必然。实际结果可能与计算值不同。", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+    ],
+    kegunaanTitle: "现实应用:",
+    kegunaanText: "期望频数应用于许多领域——从估算产品销量、预测天气,到计算保险风险!",
+  },
+  "ru": {
+    p1: <>&quot;Если бросить кубик 120 раз, примерно сколько раз выпадет шестёрка?&quot; На такие вопросы отвечает понятие <strong className="text-cyan-300">ожидаемой частоты</strong>. Это математический прогноз того, <em>сколько раз ожидается наступление события</em> за некоторое число испытаний. Ожидаемая частота — мост между вероятностью (числом от 0 до 1) и реальностью (тем, сколько раз что-то происходит на самом деле).</>,
+    cards: [
+      { term: "Ожидаемая частота (Fh)", icon: "🎯", desc: "Оценка того, сколько раз произойдёт событие, если испытание повторить n раз.", color: "bg-cyan-900/40 border-cyan-500/40 text-cyan-300" },
+      { term: "Число испытаний (n)", icon: "🔢", desc: "Общее количество раз, сколько будет проведено испытание. Чем больше n, тем надёжнее оценка.", color: "bg-green-900/40 border-green-500/40 text-green-300" },
+      { term: "Вероятность P(A)", icon: "📊", desc: "Уже известная вероятность события A — она может быть эмпирической или теоретической.", color: "bg-violet-900/40 border-violet-500/40 text-violet-300" },
+      { term: "Ожидаемое ≠ Обязательное", icon: "⚠️", desc: "Ожидаемая частота — это оценка, а не гарантия. Реальные результаты могут отличаться от вычисленного значения.", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+    ],
+    kegunaanTitle: "Применение в жизни:",
+    kegunaanText: "Ожидаемую частоту используют во многих областях — от оценки продаж товаров и прогноза погоды до расчёта риска в страховании!",
   },
 } as const;
 
@@ -155,6 +245,48 @@ const konsepTrans = {
     penjelasanIlustrasi: "つまり、60回の中でそれぞれの目がおよそ10回出ると予想される。",
     perhatikan: "💡 注意：",
     perhatikanText: <>互いに排反なすべての事象の期待度数の合計は<InlineMath math="n" />に等しくなければならない。上の例では：</>,
+  },
+  "ms-MY": {
+    ringkasanLabel: "🎯 Ringkasan Utama",
+    ringkasanText: <>Kekerapan jangkaan dikira dengan mendarabkan kebarangkalian suatu peristiwa dengan bilangan percubaan yang akan dijalankan. Hasilnya ialah <em>anggaran</em> berapa kali peristiwa itu akan berlaku.</>,
+    rumusLabel: "📐 Rumus Kekerapan Jangkaan",
+    fhLabel: "Kekerapan jangkaan",
+    paLabel: "Kebarangkalian peristiwa A",
+    nLabel: "Bilangan percubaan",
+    ilustrasi: "🎲 Ilustrasi: Sebiji Dadu Digolek 60 Kali",
+    thMataDadu: "Muka Dadu",
+    mata: "Muka",
+    penjelasanIlustrasi: "Ini bermakna setiap nombor dijangka muncul kira-kira 10 kali daripada 60 golekan.",
+    perhatikan: "💡 Perhatian:",
+    perhatikanText: <>Jumlah kekerapan jangkaan bagi semua peristiwa saling eksklusif mestilah sama dengan <InlineMath math="n" />. Dalam contoh di atas:</>,
+  },
+  "zh-CN": {
+    ringkasanLabel: "🎯 重点总结",
+    ringkasanText: <>期望频数等于事件的概率乘以试验次数。所得结果是该事件会发生多少次的 <em>估计值</em> 。</>,
+    rumusLabel: "📐 期望频数公式",
+    fhLabel: "期望频数",
+    paLabel: "事件 A 的概率",
+    nLabel: "试验次数",
+    ilustrasi: "🎲 示意:掷骰子60次",
+    thMataDadu: "骰子点数",
+    mata: "点",
+    penjelasanIlustrasi: "这表示掷60次中,每个点数预期各出现约10次。",
+    perhatikan: "💡 注意:",
+    perhatikanText: <>所有互斥事件的期望频数之和必须等于 <InlineMath math="n" />。在上面的例子中:</>,
+  },
+  "ru": {
+    ringkasanLabel: "🎯 Главное",
+    ringkasanText: <>Ожидаемая частота вычисляется умножением вероятности события на число проводимых испытаний. Результат — это <em>оценка</em> того, сколько раз это событие произойдёт.</>,
+    rumusLabel: "📐 Формула ожидаемой частоты",
+    fhLabel: "Ожидаемая частота",
+    paLabel: "Вероятность события A",
+    nLabel: "Число испытаний",
+    ilustrasi: "🎲 Иллюстрация: кубик бросают 60 раз",
+    thMataDadu: "Грань кубика",
+    mata: "Грань",
+    penjelasanIlustrasi: "Это значит, что каждое число ожидаемо выпадет примерно 10 раз из 60 бросков.",
+    perhatikan: "💡 Заметьте:",
+    perhatikanText: <>Сумма ожидаемых частот всех несовместных событий, образующих полную группу, должна равняться <InlineMath math="n" />. В примере выше:</>,
   },
 } as const;
 
@@ -216,6 +348,63 @@ const soalTrans = {
     s3c: "c. 黄玉ではない玉 = 赤 + 青 = 5 + 3 = 8個：",
     s3kunci: "⚠️ 注意：「黄玉ではない」とは赤玉または青玉を意味する。計算前に、求める事象の要素を必ずはっきり確認すること！",
   },
+  "ms-MY": {
+    s1q: <>Sekeping syiling dilambung <InlineMath math="80" /> kali. Berapa kali Kepala dijangka muncul?</>,
+    s1step1: "Langkah 1 — Tentukan kebarangkalian teori mendapat Kepala:",
+    s1step2: "Langkah 2 — Hitung kekerapan jangkaan:",
+    s1kunci: <>🔑 Kepala dijangka muncul <strong>40 kali</strong> daripada 80 lambungan.</>,
+    s2q: <>Sebiji dadu digolek <InlineMath math="150" /> kali. Hitung kekerapan jangkaan bagi peristiwa:<br />a. Nombor perdana muncul<br />b. Nombor kurang daripada 4 muncul</>,
+    s2diketahui: <>Given: <InlineMath math="n = 150" />, <InlineMath math="n(S) = 6" /></>,
+    s2a: <>a. Nombor perdana = {"{2, 3, 5}"} → <InlineMath math="n(A) = 3" /></>,
+    s2b: <>b. Nombor kurang daripada 4 = {"{1, 2, 3}"} → <InlineMath math="n(B) = 3" /></>,
+    s2kunci: "💡 Kedua-dua peristiwa mempunyai kebarangkalian yang sama (½), jadi kekerapan jangkaannya juga sama!",
+    s3q: <>Sebuah kotak mengandungi 5 biji bola merah, 3 biji bola biru, dan 2 biji bola kuning. Sebiji bola diambil secara rawak, kemudian dipulangkan semula. Percubaan diulang <InlineMath math="300" /> kali. Hitung kekerapan jangkaan mengambil:<br />a. Bola merah<br />b. Bola biru<br />c. Bola yang bukan kuning</>,
+    s3total: <>• Jumlah bola: <InlineMath math="n(S) = 5 + 3 + 2 = 10" /></>,
+    s3jumlah: "• Bola merah: 5, Bola biru: 3, Bola kuning: 2",
+    s3n: <>• Bilangan percubaan: <InlineMath math="n = 300" /></>,
+    s3a: "a. Bola merah:",
+    s3b: "b. Bola biru:",
+    s3c: "c. Bola bukan kuning = merah + biru = 5 + 3 = 8 biji bola:",
+    s3kunci: "⚠️ Perhatian: \"bukan kuning\" bermaksud merah atau biru. Sentiasa kenal pasti dengan jelas ahli peristiwa yang diminta sebelum mengira!",
+  },
+  "zh-CN": {
+    s1q: <>抛一枚硬币 <InlineMath math="80" /> 次。预期会出现多少次正面?</>,
+    s1step1: "步骤 1 — 求出现正面的理论概率:",
+    s1step2: "步骤 2 — 计算期望频数:",
+    s1kunci: <>🔑 预期会出现正面 <strong>40 次</strong> (共抛80次)。</>,
+    s2q: <>掷一枚骰子 <InlineMath math="150" /> 次。求下列事件的期望频数:<br />a. 出现质数<br />b. 出现小于4的数</>,
+    s2diketahui: <>Given: <InlineMath math="n = 150" />, <InlineMath math="n(S) = 6" /></>,
+    s2a: <>a. 质数 = {"{2, 3, 5}"} → <InlineMath math="n(A) = 3" /></>,
+    s2b: <>b. 小于4的数 = {"{1, 2, 3}"} → <InlineMath math="n(B) = 3" /></>,
+    s2kunci: "💡 两个事件的概率相同(½),所以它们的期望频数也相同!",
+    s3q: <>一个盒子里有5个红球、3个蓝球和2个黄球。随机取出一个球,再放回去。试验重复 <InlineMath math="300" /> 次。求取到下列球的期望频数:<br />a. 红球<br />b. 蓝球<br />c. 不是黄球的球</>,
+    s3total: <>• 球的总数: <InlineMath math="n(S) = 5 + 3 + 2 = 10" /></>,
+    s3jumlah: "• 红球:5,蓝球:3,黄球:2",
+    s3n: <>• 试验次数: <InlineMath math="n = 300" /></>,
+    s3a: "a. 红球:",
+    s3b: "b. 蓝球:",
+    s3c: "c. 不是黄球 = 红球 + 蓝球 = 5 + 3 = 8 个球:",
+    s3kunci: "⚠️ 注意:\"不是黄球\"指的是红球或蓝球。计算之前,一定要先明确所求事件包含哪些结果!",
+  },
+  "ru": {
+    s1q: <>Монету подбрасывают <InlineMath math="80" /> раз. Сколько раз ожидается выпадение орла?</>,
+    s1step1: "Шаг 1 — Найдём теоретическую вероятность выпадения орла:",
+    s1step2: "Шаг 2 — Вычислим ожидаемую частоту:",
+    s1kunci: <>🔑 Орёл ожидаемо выпадет <strong>40 раз</strong> из 80 подбрасываний.</>,
+    s2q: <>Кубик бросают <InlineMath math="150" /> раз. Вычислите ожидаемую частоту событий:<br />а. Выпало простое число<br />б. Выпало число, меньшее 4</>,
+    s2diketahui: <>Given: <InlineMath math="n = 150" />, <InlineMath math="n(S) = 6" /></>,
+    s2a: <>а. Простые числа = {"{2, 3, 5}"} → <InlineMath math="n(A) = 3" /></>,
+    s2b: <>б. Числа, меньшие 4 = {"{1, 2, 3}"} → <InlineMath math="n(B) = 3" /></>,
+    s2kunci: "💡 У обоих событий одинаковая вероятность (½), поэтому и их ожидаемые частоты одинаковы!",
+    s3q: <>В коробке 5 красных шаров, 3 синих шара и 2 жёлтых шара. Шар вынимают наудачу, затем возвращают обратно. Испытание повторяют <InlineMath math="300" /> раз. Вычислите ожидаемую частоту вынимания:<br />а. Красного шара<br />б. Синего шара<br />в. Шара, не являющегося жёлтым</>,
+    s3total: <>• Всего шаров: <InlineMath math="n(S) = 5 + 3 + 2 = 10" /></>,
+    s3jumlah: "• Красных шаров: 5, синих шаров: 3, жёлтых шаров: 2",
+    s3n: <>• Число испытаний: <InlineMath math="n = 300" /></>,
+    s3a: "а. Красный шар:",
+    s3b: "б. Синий шар:",
+    s3c: "в. Не жёлтый шар = красный + синий = 5 + 3 = 8 шаров:",
+    s3kunci: "⚠️ Обратите внимание: «не жёлтый» означает красный или синий. Всегда чётко определяйте элементы нужного события, прежде чем считать!",
+  },
 } as const;
 
 const rangkumanPoinTrans = {
@@ -239,6 +428,27 @@ const rangkumanPoinTrans = {
     { poin: "期待度数は予測であり、保証ではない — 実際の結果は異なることがある。", icon: "⚠️" },
     { poin: "nが大きいほど、実際の結果は計算された期待度数に近づく傾向がある。", icon: "📈" },
     { poin: "1回の試行におけるすべての事象の期待度数の合計は常にnに等しい。", icon: "✅" },
+  ],
+  "ms-MY": [
+    { poin: "Kekerapan jangkaan ialah anggaran berapa kali suatu peristiwa akan berlaku dalam n percubaan.", icon: "🎯" },
+    { poin: "Rumus: Fh = P(A) × n, dengan P(A) ialah kebarangkalian peristiwa itu dan n ialah jumlah bilangan percubaan.", icon: "📐" },
+    { poin: "Kekerapan jangkaan ialah ramalan, bukan jaminan — keputusan sebenar boleh berbeza.", icon: "⚠️" },
+    { poin: "Semakin besar n, semakin hampir keputusan sebenar dengan kekerapan jangkaan yang dikira.", icon: "📈" },
+    { poin: "Jumlah kekerapan jangkaan bagi semua peristiwa dalam satu percubaan sentiasa sama dengan n.", icon: "✅" },
+  ],
+  "zh-CN": [
+    { poin: "期望频数是对事件在 n 次试验中发生次数的估计。", icon: "🎯" },
+    { poin: "公式:Fh = P(A) × n,其中 P(A) 是事件的概率,n 是试验总次数。", icon: "📐" },
+    { poin: "期望频数是预测,不是保证——实际结果可能不同。", icon: "⚠️" },
+    { poin: "n 越大,实际结果越趋近于计算出的期望频数。", icon: "📈" },
+    { poin: "一次试验中所有事件的期望频数之和总是等于 n。", icon: "✅" },
+  ],
+  "ru": [
+    { poin: "Ожидаемая частота — это оценка того, сколько раз событие произойдёт за n испытаний.", icon: "🎯" },
+    { poin: "Формула: Fh = P(A) × n, где P(A) — вероятность события, а n — общее число испытаний.", icon: "📐" },
+    { poin: "Ожидаемая частота — это прогноз, а не гарантия: реальные результаты могут отличаться.", icon: "⚠️" },
+    { poin: "Чем больше n, тем ближе реальный результат обычно оказывается к вычисленной ожидаемой частоте.", icon: "📈" },
+    { poin: "Сумма ожидаемых частот всех событий в одном испытании всегда равна n.", icon: "✅" },
   ],
 } as const;
 
@@ -305,6 +515,69 @@ const rangkumanSectionTrans = {
       { emoji: "📊", teks: "期待度数は保険業界（予想される請求件数）、工場の品質管理、医学研究のサンプルサイズ計画などで使われる。" },
     ],
     kesimpulan: "期待度数は、確率と現実をつなぐ橋である。Fh = P(A) × nというシンプルな公式一つで、工場の生産計画、病院の薬の在庫、ビジネス戦略まで、あらゆることを計画できる。数学はただの数字ではなく、未来を計画するための道具なのだ！",
+  },
+  "ms-MY": {
+    judul: "Rumusan — Kekerapan Jangkaan",
+    subjudul: "Berapa kali suatu peristiwa dijangka berlaku? Kebarangkalian bertemu bilangan percubaan!",
+    ringkasan: [
+      { emoji: "🎯", judul: "Apakah Kekerapan Jangkaan?", isi: "Kekerapan jangkaan (Fh) ialah anggaran berapa kali peristiwa A dijangka berlaku jika percubaan diulang n kali. Ia ialah nilai jangkaan, bukan keputusan yang dijamin." },
+      { emoji: "🔢", judul: "Rumus & Komponen", isi: "Fh = P(A) x n. Tiga komponen: P(A) = kebarangkalian peristiwa A, n = bilangan percubaan, Fh = keputusan yang dijangka. Fh boleh berupa nombor perpuluhan!" },
+      { emoji: "📈", judul: "Sifat Kekerapan Jangkaan", isi: "Fh ialah anggaran teori, bukan jaminan. Semakin besar n, semakin hampir keputusan percubaan sebenar dengan Fh. Hasil tambah semua Fh dalam satu percubaan = n." },
+      { emoji: "🌍", judul: "Kegunaan Dunia Sebenar", isi: "Digunakan dalam industri: meramal kerosakan mesin (1000 produk, P(rosak)=0.02, Fh=20 produk rosak). Dalam penjagaan kesihatan: meramal kesan sampingan ubat dalam kalangan 500 pesakit." },
+    ],
+    rumus: [
+      { label: "Kekerapan Jangkaan", rumus: "F_h = P(A) \\times n" },
+      { label: "Hasil tambah semua Fh = n", rumus: "\\sum F_h = P(A_1)n + P(A_2)n + \\cdots = n" },
+    ],
+    tips: [
+      { emoji: "💡", teks: "Fh boleh berupa nombor perpuluhan dan itu perkara biasa! Contohnya, daripada 50 golekan dadu, Fh(nombor 1) = 1/6 x 50 = 8.33. Ini tidak bermaksud 8.33 kejadian secara fizikal." },
+      { emoji: "✅", teks: "Semak jawapan anda: tambahkan semua nilai Fh bagi setiap kesudahan yang mungkin — hasilnya mestilah sama dengan n. Ini cara mudah untuk mengesahkan jawapan anda." },
+      { emoji: "🎯", teks: "Perbezaan antara Fh dengan keputusan sebenar dinamakan sisihan. Semakin kecil sisihan, semakin tepat ramalan itu. Fh ialah pusat taburan keputusan percubaan." },
+      { emoji: "📊", teks: "Kekerapan jangkaan digunakan dalam industri insurans (tuntutan jangkaan), kawalan kualiti kilang, dan penyelidikan perubatan untuk merancang saiz sampel." },
+    ],
+    kesimpulan: "Kekerapan jangkaan ialah jambatan antara kebarangkalian dengan realiti. Satu rumus mudah, Fh = P(A) x n, membolehkan kita merancang segala-galanya — daripada pengeluaran kilang dan stok ubat hospital hinggalah strategi perniagaan. Matematik bukan sekadar nombor; ia ialah alat untuk merancang masa depan!",
+  },
+  "zh-CN": {
+    judul: "小结 — 期望频数",
+    subjudul: "事件预期发生多少次?概率遇上试验次数!",
+    ringkasan: [
+      { emoji: "🎯", judul: "什么是期望频数?", isi: "期望频数 (Fh) 是当试验重复 n 次时,事件 A 预期发生次数的估计值。它是期望值,不是一定会得到的结果。" },
+      { emoji: "🔢", judul: "公式与组成部分", isi: "Fh = P(A) x n。三个组成部分:P(A) = 事件 A 的概率,n = 试验次数,Fh = 预期结果。Fh 可以是小数!" },
+      { emoji: "📈", judul: "期望频数的性质", isi: "Fh 是理论估计值,不是保证。n 越大,实际试验结果越接近 Fh。一次试验中所有 Fh 之和 = n。" },
+      { emoji: "🌍", judul: "现实应用", isi: "用于工业:预测机器产生的次品(1000件产品,P(次品)=0.02,Fh=20件次品)。用于医疗:预测500名患者中出现药物副作用的人数。" },
+    ],
+    rumus: [
+      { label: "期望频数", rumus: "F_h = P(A) \\times n" },
+      { label: "所有 Fh 之和 = n", rumus: "\\sum F_h = P(A_1)n + P(A_2)n + \\cdots = n" },
+    ],
+    tips: [
+      { emoji: "💡", teks: "Fh 可以是小数,这完全正常!例如,掷50次骰子,Fh(点数1) = 1/6 x 50 = 8.33。这并不表示实际会出现8.33次。" },
+      { emoji: "✅", teks: "检查你的答案:把所有可能结果的 Fh 相加——结果必须等于 n。这是验算答案的简便方法。" },
+      { emoji: "🎯", teks: "Fh 与实际结果之间的差称为偏差。偏差越小,预测越准确。Fh 是试验结果分布的中心。" },
+      { emoji: "📊", teks: "期望频数用于保险业(预期理赔次数)、工厂质量控制,以及医学研究中规划样本量。" },
+    ],
+    kesimpulan: "期望频数是概率与现实之间的桥梁。一个简单的公式 Fh = P(A) x n,就能让我们规划一切——从工厂生产、医院药品库存到商业策略。数学不只是数字,更是规划未来的工具!",
+  },
+  "ru": {
+    judul: "Итоги — ожидаемая частота",
+    subjudul: "Сколько раз ожидается событие? Вероятность встречается с числом испытаний!",
+    ringkasan: [
+      { emoji: "🎯", judul: "Что такое ожидаемая частота?", isi: "Ожидаемая частота (Fh) — это оценка того, сколько раз ожидается наступление события A, если испытание повторить n раз. Это ожидаемое значение, а не гарантированный результат." },
+      { emoji: "🔢", judul: "Формула и её составляющие", isi: "Fh = P(A) x n. Три составляющие: P(A) = вероятность события A, n = число испытаний, Fh = ожидаемый результат. Fh может быть десятичной дробью!" },
+      { emoji: "📈", judul: "Свойства ожидаемой частоты", isi: "Fh — теоретическая оценка, а не гарантия. Чем больше n, тем ближе реальный результат испытаний к Fh. Сумма всех Fh в одном испытании = n." },
+      { emoji: "🌍", judul: "Применение в жизни", isi: "Используется в промышленности: прогноз брака станков (1000 изделий, P(брак)=0,02, Fh=20 бракованных изделий). В медицине: прогноз побочных эффектов лекарства среди 500 пациентов." },
+    ],
+    rumus: [
+      { label: "ожидаемой частоты", rumus: "F_h = P(A) \\times n" },
+      { label: "Сумма всех Fh = n", rumus: "\\sum F_h = P(A_1)n + P(A_2)n + \\cdots = n" },
+    ],
+    tips: [
+      { emoji: "💡", teks: "Fh может быть десятичной дробью, и это совершенно нормально! Например, для 50 бросков кубика Fh(число 1) = 1/6 x 50 = 8,33. Это не значит, что событие произойдёт 8,33 раза на самом деле." },
+      { emoji: "✅", teks: "Проверьте себя: сложите все значения Fh для каждого возможного исхода — результат должен равняться n. Это простой способ проверить ответ." },
+      { emoji: "🎯", teks: "Разница между Fh и реальным результатом называется отклонением. Чем меньше отклонение, тем точнее прогноз. Fh — это центр распределения результатов испытаний." },
+      { emoji: "📊", teks: "Ожидаемая частота используется в страховании (ожидаемые выплаты), в контроле качества на заводах и в медицинских исследованиях при планировании размера выборки." },
+    ],
+    kesimpulan: "Ожидаемая частота — мост между вероятностью и реальностью. Одна простая формула, Fh = P(A) x n, помогает планировать всё — от заводского производства и запасов лекарств в больнице до бизнес-стратегии. Математика — это не просто числа, это инструмент планирования будущего!",
   },
 } as const;
 
@@ -494,9 +767,9 @@ const FrekuensiHarapanPage = () => {
                   <div className="bg-slate-900/60 border border-green-500/20 rounded-lg p-4 space-y-3">
                     <p className="font-body text-xs font-bold text-green-300 uppercase">{pt.pembahasan}</p>
                     <p className="font-body text-sm text-white/80">{sq.s1step1}</p>
-                    <BlockMath math={`P(${language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) = \\frac{1}{2}`} />
+                    <BlockMath math={`P(${language === "ms-MY" ? "\\text{Kepala}" : language === "zh-CN" ? "\\text{正面}" : language === "ru" ? "\\text{Орёл}" : language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) = \\frac{1}{2}`} />
                     <p className="font-body text-sm text-white/80">{sq.s1step2}</p>
-                    <BlockMath math={`F_h = P(${language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) \\times n = \\frac{1}{2} \\times 80 = 40 ${pickLang(kali, language)}`} />
+                    <BlockMath math={`F_h = P(${language === "ms-MY" ? "\\text{Kepala}" : language === "zh-CN" ? "\\text{正面}" : language === "ru" ? "\\text{Орёл}" : language === "id" ? "\\text{Angka}" : language === "en" ? "\\text{Heads}" : "\\text{表}"}) \\times n = \\frac{1}{2} \\times 80 = 40 ${pickLang(kali, language)}`} />
                     <div className="bg-green-900/20 border border-green-500/20 rounded p-2">
                       <p className="font-body text-xs text-green-300">{sq.s1kunci}</p>
                     </div>
@@ -521,12 +794,12 @@ const FrekuensiHarapanPage = () => {
                     <p className="font-body text-sm text-white/80">{sq.s2diketahui}</p>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s2a}</p>
-                      <BlockMath math={`P(${language === "id" ? "\\text{prima}" : language === "en" ? "\\text{prime}" : "\\text{素数}"}) = \\frac{3}{6} = \\frac{1}{2}`} />
+                      <BlockMath math={`P(${language === "ms-MY" ? "\\text{perdana}" : language === "zh-CN" ? "\\text{质数}" : language === "ru" ? "\\text{простое}" : language === "id" ? "\\text{prima}" : language === "en" ? "\\text{prime}" : "\\text{素数}"}) = \\frac{3}{6} = \\frac{1}{2}`} />
                       <BlockMath math={`F_h = \\frac{1}{2} \\times 150 = 75 ${pickLang(kali, language)}`} />
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s2b}</p>
-                      <BlockMath math={`P(${language === "id" ? "\\text{kurang dari 4}" : language === "en" ? "\\text{less than 4}" : "\\text{4未満}"}) = \\frac{3}{6} = \\frac{1}{2}`} />
+                      <BlockMath math={`P(${language === "ms-MY" ? "\\text{kurang daripada 4}" : language === "zh-CN" ? "\\text{小于4}" : language === "ru" ? "\\text{меньше 4}" : language === "id" ? "\\text{kurang dari 4}" : language === "en" ? "\\text{less than 4}" : "\\text{4未満}"}) = \\frac{3}{6} = \\frac{1}{2}`} />
                       <BlockMath math={`F_h = \\frac{1}{2} \\times 150 = 75 ${pickLang(kali, language)}`} />
                     </div>
                     <div className="bg-yellow-900/20 border border-yellow-500/20 rounded p-2">
@@ -557,18 +830,18 @@ const FrekuensiHarapanPage = () => {
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3a}</p>
-                      <BlockMath math={`P(${language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{5}{10} = \\frac{1}{2}`} />
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{1}{2} \\times 300 = 150 ${pickLang(kali, language)}`} />
+                      <BlockMath math={`P(${language === "ms-MY" ? "\\text{merah}" : language === "zh-CN" ? "\\text{红色}" : language === "ru" ? "\\text{красный}" : language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{5}{10} = \\frac{1}{2}`} />
+                      <BlockMath math={`F_h(${language === "ms-MY" ? "\\text{merah}" : language === "zh-CN" ? "\\text{红色}" : language === "ru" ? "\\text{красный}" : language === "id" ? "\\text{merah}" : language === "en" ? "\\text{red}" : "\\text{赤}"}) = \\frac{1}{2} \\times 300 = 150 ${pickLang(kali, language)}`} />
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3b}</p>
-                      <BlockMath math={`P(${language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10}`} />
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10} \\times 300 = 90 ${pickLang(kali, language)}`} />
+                      <BlockMath math={`P(${language === "ms-MY" ? "\\text{biru}" : language === "zh-CN" ? "\\text{蓝色}" : language === "ru" ? "\\text{синий}" : language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10}`} />
+                      <BlockMath math={`F_h(${language === "ms-MY" ? "\\text{biru}" : language === "zh-CN" ? "\\text{蓝色}" : language === "ru" ? "\\text{синий}" : language === "id" ? "\\text{biru}" : language === "en" ? "\\text{blue}" : "\\text{青}"}) = \\frac{3}{10} \\times 300 = 90 ${pickLang(kali, language)}`} />
                     </div>
                     <div>
                       <p className="font-body text-sm text-white/80 mb-1">{sq.s3c}</p>
-                      <BlockMath math={`P(${language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{8}{10} = \\frac{4}{5}`} />
-                      <BlockMath math={`F_h(${language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{4}{5} \\times 300 = 240 ${pickLang(kali, language)}`} />
+                      <BlockMath math={`P(${language === "ms-MY" ? "\\text{bukan kuning}" : language === "zh-CN" ? "\\text{非黄色}" : language === "ru" ? "\\text{не жёлтый}" : language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{8}{10} = \\frac{4}{5}`} />
+                      <BlockMath math={`F_h(${language === "ms-MY" ? "\\text{bukan kuning}" : language === "zh-CN" ? "\\text{非黄色}" : language === "ru" ? "\\text{не жёлтый}" : language === "id" ? "\\text{bukan kuning}" : language === "en" ? "\\text{not yellow}" : "\\text{黄色以外}"}) = \\frac{4}{5} \\times 300 = 240 ${pickLang(kali, language)}`} />
                     </div>
                     <div className="bg-red-900/20 border border-red-500/20 rounded p-2">
                       <p className="font-body text-xs text-red-300">{sq.s3kunci}</p>

@@ -205,25 +205,196 @@ const PeluangEmpirikPage = () => {
       rp5: "経験的確率は将来の事象を予測するために使用できます。",
       backBtn: "← 確率メニューへ戻る",
     },
+  "ms-MY": {
+      title: "KEBARANGKALIAN EMPIRIK & KEKERAPAN RELATIF",
+      subtitle: "Kebarangkalian Berdasarkan Data Eksperimen Sebenar",
+      breadcrumb: "Gred 9 · Kebarangkalian · Matematik",
+      imgAlt: "Lambungan syiling – ilustrasi kebarangkalian empirik",
+      sec1Title: "🌟 Apakah Kebarangkalian Empirik?",
+      sec2Title: "📘 Rumus & Konsep Kebarangkalian Empirik",
+      sec3Title: "📝 Contoh Berperingkat",
+      sec4Title: "📋 Rumusan",
+      tip: "Petua",
+      tipText: "Kebarangkalian empirik juga dipanggil kebarangkalian <em>relatif</em> atau <em>statistik</em> kerana ia diperoleh daripada data eksperimen statistik, bukan pengiraan teori semata-mata.",
+      c1Term: "Kebarangkalian Empirik", c1Desc: "Kebarangkalian yang dikira berdasarkan keputusan eksperimen sebenar yang dijalankan.",
+      c2Term: "Kekerapan Relatif", c2Desc: "Nisbah kekerapan berlakunya suatu peristiwa kepada jumlah percubaan.",
+      c3Term: "Kekerapan (f)", c3Desc: "Bilangan kali suatu peristiwa berlaku dalam percubaan yang berulang.",
+      c4Term: "Bilangan Percubaan (n)", c4Desc: "Jumlah bilangan kali eksperimen dijalankan. Semakin besar n, semakin tepat kebarangkalian empirik.",
+      introBody: "Pernahkah anda melambung syiling 100 kali dan mencatat keputusannya? Eksperimen sebenar itulah asal konsep",
+      introBody2: "ini. Tidak seperti kebarangkalian yang dikira daripada teori, kebarangkalian empirik bermula daripada",
+      introBody3: "data keputusan eksperimen sebenar",
+      introBody4: "Semakin banyak percubaan dijalankan, semakin hampir kebarangkalian empirik dengan nilai yang sebenar!",
+      intisariLabel: "🎯 Ringkasan Utama",
+      intisariText: "Kebarangkalian empirik bagi peristiwa A ialah hasil bahagi kekerapan berlakunya peristiwa itu dengan jumlah percubaan. Nilai kebarangkalian sentiasa terletak antara 0 dengan 1.",
+      formulaLabel: "📐 Rumus Kebarangkalian Empirik",
+      fPA: "Kebarangkalian peristiwa A", ffA: "Kekerapan peristiwa A berlaku", fn: "Jumlah bilangan percubaan",
+      propertiesTitle: "📌 Sifat Kebarangkalian",
+      prop1: "Nilai kebarangkalian sentiasa antara 0 dengan 1",
+      prop2: "Peristiwa mustahil (tidak boleh berlaku)",
+      prop3: "Peristiwa pasti (sentiasa berlaku)",
+      tableTitle: "🪙 Ilustrasi: 40 Kali Lambungan Syiling",
+      tHead1: "Kesudahan", tHead2: "Kekerapan", tHead3: "Kebarangkalian Empirik",
+      tR1c1: "🪙 Kepala (H)", tR2c1: "🪙 Ekor (T)", tTotal: "Jumlah",
+      tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
+      tableTip: "💡 Secara teori, kebarangkalian mendapat Kepala = 0.5. Eksperimen ini memberikan 0.575 — <strong>semakin banyak percubaan, semakin hampir nilainya kepada 0.5</strong>.",
+      labTitle: "🧪 Cuba Sendiri — Makmal Kebarangkalian Empirik",
+      labDesc: "Lambung syiling atau golek dadu berkali-kali dan lihat bagaimana kebarangkalian empirik beransur-ansur menghampiri nilai teorinya. Inilah intipati",
+      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      soal: "Soalan", pembahasan: "✅ Penyelesaian", diketahui: "Given:",
+      s1q: "Sebiji dadu digolek 50 kali. Muka 4 muncul sebanyak 8 kali. Cari kebarangkalian empirik mendapat muka 4!",
+      s1d1: "Jumlah percubaan:", s1d2: "Kekerapan muka 4:",
+      s1guide: "Gunakan rumus kebarangkalian empirik:",
+      s1key: "🔑 Kebarangkalian empirik mendapat muka 4 ialah",
+      s1keyOr: "or",
+      s2q: "Sekeping syiling dilambung 200 kali. Kepala muncul 94 kali dan Ekor 106 kali. Hitung:\na. Kebarangkalian empirik Kepala\nb. Kebarangkalian empirik Ekor\nc. Adakah hasil tambah kedua-duanya sama dengan 1?",
+      s2given: "Given:",
+      s2a: "a. Kebarangkalian empirik Kepala:", s2b: "b. Kebarangkalian empirik Ekor:", s2c: "c. Hasil tambah kedua-duanya:",
+      s2tip: "💡 Hasil tambah kebarangkalian semua kesudahan yang mungkin dalam satu eksperimen sentiasa sama dengan 1. Ini benar bagi kebarangkalian empirik dan teori!",
+      s3q: "Sebuah kilang menghasilkan 1,200 biji mentol. Selepas ujian kualiti, 36 biji mentol didapati rosak dan selebihnya baik.\na. Cari kebarangkalian empirik memilih sebiji mentol rosak secara rawak.\nb. Cari kebarangkalian empirik memilih sebiji mentol baik.\nc. Jika kilang itu menghasilkan 5,000 biji mentol lagi, berapa biji yang dijangka rosak?",
+      s3d1: "Jumlah mentol:", s3d2: "Mentol rosak:", s3d3: "Mentol baik:",
+      s3a: "a. Kebarangkalian empirik mentol rosak:", s3b: "b. Kebarangkalian empirik mentol baik:",
+      s3c: "c. Mentol rosak yang dijangka daripada 5,000 biji:", s3cnote: "Gunakan kebarangkalian empirik sebagai asas anggaran:",
+      s3tip: "⚠️ Kebarangkalian empirik boleh digunakan untuk menganggar (meramal) peristiwa pada masa depan — itulah kegunaannya dalam dunia sebenar seperti industri, penjagaan kesihatan dan perniagaan!",
+      rp1: "Kebarangkalian empirik dikira daripada data eksperimen sebenar, bukan teori.",
+      rp2: "Rumus: P(A) = f/n, dengan f = kekerapan peristiwa dan n = jumlah percubaan.",
+      rp3: "Nilai kebarangkalian sentiasa terletak antara 0 dengan 1: 0 ≤ P(A) ≤ 1.",
+      rp4: "Semakin banyak percubaan dijalankan, semakin hampir kebarangkalian empirik dengan nilai teori.",
+      rp5: "Kebarangkalian empirik boleh digunakan untuk meramal peristiwa pada masa depan.",
+      backBtn: "← Kembali ke Menu Kebarangkalian",
+    },
+  "zh-CN": {
+      title: "经验概率与相对频率",
+      subtitle: "基于真实实验数据的概率",
+      breadcrumb: "九年级 · 概率 · 数学",
+      imgAlt: "抛硬币——经验概率示意图",
+      sec1Title: "🌟 什么是经验概率?",
+      sec2Title: "📘 经验概率的公式与概念",
+      sec3Title: "📝 例题",
+      sec4Title: "📋 总结",
+      tip: "小提示",
+      tipText: "经验概率也称为<em>相对</em>概率或<em>统计</em>概率,因为它来自统计实验数据,而不是纯粹的理论计算。",
+      c1Term: "经验概率", c1Desc: "根据实际进行的实验结果计算出的概率。",
+      c2Term: "相对频率", c2Desc: "事件发生的频数与试验总次数的比值。",
+      c3Term: "频数 (f)", c3Desc: "在重复试验中某事件发生的次数。",
+      c4Term: "试验次数 (n)", c4Desc: "实验进行的总次数。n 越大,经验概率就越准确。",
+      introBody: "你有没有抛过100次硬币并记录结果?这个真实的实验,正是",
+      introBody2: "这个概念的来源。与根据理论计算出的概率不同,经验概率从",
+      introBody3: "实际实验结果的数据",
+      introBody4: "出发。试验的次数越多,经验概率就越接近真实值!",
+      intisariLabel: "🎯 重点总结",
+      intisariText: "事件 A 的经验概率,等于该事件发生的频数与试验总次数之商。概率值总是介于 0 和 1 之间。",
+      formulaLabel: "📐 经验概率公式",
+      fPA: "事件 A 的概率", ffA: "事件 A 发生的频数", fn: "试验总次数",
+      propertiesTitle: "📌 概率的性质",
+      prop1: "概率值总是在 0 和 1 之间",
+      prop2: "不可能事件(不会发生)",
+      prop3: "必然事件(一定发生)",
+      tableTitle: "🪙 示意:抛40次硬币",
+      tHead1: "结果", tHead2: "频数", tHead3: "经验概率",
+      tR1c1: "🪙 正面 (正)", tR2c1: "🪙 反面 (反)", tTotal: "合计",
+      tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
+      tableTip: "💡 理论上,出现正面的概率 = 0.5。这次实验得到 0.575 —— <strong>试验次数越多,这个值就越接近 0.5</strong>。",
+      labTitle: "🧪 自己动手试试——经验概率实验室",
+      labDesc: "多次抛硬币或掷骰子,看看经验概率如何逐渐接近它的理论值。这正是",
+      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      soal: "题目", pembahasan: "✅ 解答", diketahui: "Given:",
+      s1q: "一个骰子掷了50次,4点出现了8次。求掷出4点的经验概率!",
+      s1d1: "试验总次数:", s1d2: "4点的频数:",
+      s1guide: "使用经验概率公式:",
+      s1key: "🔑 掷出4点的经验概率是",
+      s1keyOr: "or",
+      s2q: "一枚硬币抛了200次,正面出现94次,反面出现106次。计算:\na. 正面的经验概率\nb. 反面的经验概率\nc. 它们的和等于1吗?",
+      s2given: "Given:",
+      s2a: "a. 正面的经验概率:", s2b: "b. 反面的经验概率:", s2c: "c. 它们的和:",
+      s2tip: "💡 在一次试验中,所有可能结果的概率之和总是等于1。这对经验概率和理论概率都成立!",
+      s3q: "一家工厂生产了1,200个灯泡。经过质量检测,有36个灯泡是次品,其余是合格品。\na. 求随机抽取一个次品灯泡的经验概率。\nb. 求抽取一个合格灯泡的经验概率。\nc. 如果工厂再生产5,000个灯泡,预计有多少个是次品?",
+      s3d1: "灯泡总数:", s3d2: "次品灯泡:", s3d3: "合格灯泡:",
+      s3a: "a. 次品灯泡的经验概率:", s3b: "b. 合格灯泡的经验概率:",
+      s3c: "c. 5,000个灯泡中预计的次品数:", s3cnote: "以经验概率作为估计的依据:",
+      s3tip: "⚠️ 经验概率可以用来估计(预测)未来的事件——这正是它在现实世界中的用处,例如工业、医疗和商业!",
+      rp1: "经验概率是根据真实的实验数据计算出来的,而不是靠理论。",
+      rp2: "公式:P(A) = f/n,其中 f = 事件的频数,n = 试验总次数。",
+      rp3: "概率值总是在 0 和 1 之间:0 ≤ P(A) ≤ 1。",
+      rp4: "试验次数越多,经验概率就越接近理论值。",
+      rp5: "经验概率可以用来预测未来的事件。",
+      backBtn: "← 返回概率菜单",
+    },
+  "ru": {
+      title: "ЭМПИРИЧЕСКАЯ ВЕРОЯТНОСТЬ И ОТНОСИТЕЛЬНАЯ ЧАСТОТА",
+      subtitle: "Вероятность на основе реальных данных опыта",
+      breadcrumb: "9 класс · Вероятность · Математика",
+      imgAlt: "Бросание монеты – иллюстрация эмпирической вероятности",
+      sec1Title: "🌟 Что такое эмпирическая вероятность?",
+      sec2Title: "📘 Формула и понятие эмпирической вероятности",
+      sec3Title: "📝 Разобранные примеры",
+      sec4Title: "📋 Итоги",
+      tip: "Подсказка",
+      tipText: "Эмпирическую вероятность также называют <em>относительной</em> или <em>статистической</em> вероятностью, потому что она получается из статистических данных опыта, а не из чисто теоретических расчётов.",
+      c1Term: "Эмпирическая вероятность", c1Desc: "Вероятность, вычисленная по результатам реально проведённых опытов.",
+      c2Term: "Относительная частота", c2Desc: "Отношение частоты появления события к общему числу испытаний.",
+      c3Term: "Частота (f)", c3Desc: "Число появлений события при повторных испытаниях.",
+      c4Term: "Число испытаний (n)", c4Desc: "Общее число проведений опыта. Чем больше n, тем точнее эмпирическая вероятность.",
+      introBody: "Приходилось ли вам подбрасывать монету 100 раз и записывать результаты? Именно из такого реального опыта родилось понятие",
+      introBody2: "— оно появляется из реальных опытов. В отличие от вероятности, вычисленной по теории, эмпирическая вероятность исходит из",
+      introBody3: "данных реального эксперимента",
+      introBody4: "Чем больше проведено испытаний, тем ближе эмпирическая вероятность к истинному значению!",
+      intisariLabel: "🎯 Главное",
+      intisariText: "Эмпирическая вероятность события A — это частное от деления частоты появления этого события на общее число испытаний. Значения вероятности всегда лежат между 0 и 1.",
+      formulaLabel: "📐 Формула эмпирической вероятности",
+      fPA: "Вероятность события A", ffA: "Частота появления события A", fn: "Общее число испытаний",
+      propertiesTitle: "📌 Свойства вероятности",
+      prop1: "Значение вероятности всегда между 0 и 1",
+      prop2: "Невозможное событие (не может наступить)",
+      prop3: "Достоверное событие (наступает всегда)",
+      tableTitle: "🪙 Иллюстрация: 40 бросаний монеты",
+      tHead1: "Исход", tHead2: "Частота", tHead3: "Эмпирическая вероятность",
+      tR1c1: "🪙 Орёл (О)", tR2c1: "🪙 Решка (Р)", tTotal: "Всего",
+      tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
+      tableTip: "💡 Теоретически вероятность выпадения орла = 0,5. В этом опыте получилось 0,575 — <strong>чем больше испытаний, тем ближе значение к 0,5</strong>.",
+      labTitle: "🧪 Попробуйте сами — лаборатория эмпирической вероятности",
+      labDesc: "Бросайте монету или кубик много раз и смотрите, как эмпирическая вероятность постепенно приближается к теоретическому значению. В этом и состоит суть",
+      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      soal: "Задача", pembahasan: "✅ Решение", diketahui: "Given:",
+      s1q: "Кубик бросили 50 раз. Грань 4 выпала 8 раз. Найдите эмпирическую вероятность выпадения грани 4!",
+      s1d1: "Всего испытаний:", s1d2: "Частота грани 4:",
+      s1guide: "Используем формулу эмпирической вероятности:",
+      s1key: "🔑 Эмпирическая вероятность выпадения грани 4 равна",
+      s1keyOr: "or",
+      s2q: "Монету подбросили 200 раз. Орёл выпал 94 раза, а решка — 106 раз. Вычислите:\nа. Эмпирическую вероятность орла\nб. Эмпирическую вероятность решки\nв. Равна ли их сумма 1?",
+      s2given: "Given:",
+      s2a: "а. Эмпирическая вероятность орла:", s2b: "б. Эмпирическая вероятность решки:", s2c: "в. Их сумма:",
+      s2tip: "💡 Сумма вероятностей всех возможных исходов одного опыта всегда равна 1. Это верно и для эмпирической, и для теоретической вероятности!",
+      s3q: "Завод выпускает 1 200 лампочек. После проверки качества 36 лампочек оказались бракованными, а остальные — годными.\nа. Найдите эмпирическую вероятность того, что наугад взятая лампочка бракованная.\nб. Найдите эмпирическую вероятность того, что лампочка годная.\nв. Если завод выпустит ещё 5 000 лампочек, сколько из них ожидаемо будут бракованными?",
+      s3d1: "Всего лампочек:", s3d2: "Бракованных лампочек:", s3d3: "Годных лампочек:",
+      s3a: "а. Эмпирическая вероятность бракованной лампочки:", s3b: "б. Эмпирическая вероятность годной лампочки:",
+      s3c: "в. Ожидаемое число бракованных лампочек из 5 000:", s3cnote: "Используем эмпирическую вероятность как основу для оценки:",
+      s3tip: "⚠️ Эмпирическую вероятность можно использовать для оценки (прогноза) будущих событий — в этом её польза в реальной жизни, например в промышленности, здравоохранении и бизнесе!",
+      rp1: "Эмпирическая вероятность вычисляется по реальным данным опыта, а не по теории.",
+      rp2: "Формула: P(A) = f/n, где f = частота события, а n = общее число испытаний.",
+      rp3: "Значения вероятности всегда лежат между 0 и 1: 0 ≤ P(A) ≤ 1.",
+      rp4: "Чем больше проведено испытаний, тем ближе эмпирическая вероятность к теоретическому значению.",
+      rp5: "Эмпирическую вероятность можно использовать для прогнозирования будущих событий.",
+      backBtn: "← Назад в меню «Вероятность»",
+    },
   }, language);
 
   /* ── language-dependent KaTeX strings ── */
-  const dc     = language === "id" ? "{,}" : ".";       // decimal separator
-  const th_sep = language === "id" ? "." : "{,}";       // thousands separator
+  const dc     = language === "ms-MY" ? "." : language === "zh-CN" ? "." : language === "ru" ? "." : language === "id" ? "{,}" : ".";       // decimal separator
+  const th_sep = language === "ms-MY" ? "{,}" : language === "zh-CN" ? "{,}" : language === "ru" ? "{,}" : language === "id" ? "." : "{,}";       // thousands separator
 
-  const pMata4  = language === "id" ? "P(\\text{mata 4})"    : language === "en" ? "P(\\text{face 4})"  : "P(\\text{4の目})";
-  const fCacat  = language === "id" ? "f_{\\text{cacat}}"       : language === "en" ? "f_{\\text{defective}}" : "f_{\\text{不良品}}";
-  const fBaik   = language === "id" ? "f_{\\text{baik}}"        : language === "en" ? "f_{\\text{good}}"      : "f_{\\text{良品}}";
-  const pCacat  = language === "id" ? "P(\\text{cacat})"        : language === "en" ? "P(\\text{defective})"  : "P(\\text{不良品})";
-  const pBaik   = language === "id" ? "P(\\text{baik})"         : language === "en" ? "P(\\text{good})"       : "P(\\text{良品})";
-  const n1200   = language === "id" ? "1.200"  : "1{,}200";
-  const n5000   = language === "id" ? "5.000"  : "5{,}000";
-  const n1164   = language === "id" ? "1.164"  : "1{,}164";
-  const lampu   = language === "id" ? "\\,\\mathrm{lampu}" : language === "en" ? "\\,\\mathrm{bulbs}" : "\\,\\mathrm{個}";
+  const pMata4  = language === "ms-MY" ? "P(\\text{muka 4})" : language === "zh-CN" ? "P(\\text{4点})" : language === "ru" ? "P(\\text{грань 4})" : language === "id" ? "P(\\text{mata 4})"    : language === "en" ? "P(\\text{face 4})"  : "P(\\text{4の目})";
+  const fCacat  = language === "ms-MY" ? "f_{\\text{rosak}}" : language === "zh-CN" ? "f_{\\text{次品}}" : language === "ru" ? "f_{\\text{брак}}" : language === "id" ? "f_{\\text{cacat}}"       : language === "en" ? "f_{\\text{defective}}" : "f_{\\text{不良品}}";
+  const fBaik   = language === "ms-MY" ? "f_{\\text{baik}}" : language === "zh-CN" ? "f_{\\text{合格品}}" : language === "ru" ? "f_{\\text{годн}}" : language === "id" ? "f_{\\text{baik}}"        : language === "en" ? "f_{\\text{good}}"      : "f_{\\text{良品}}";
+  const pCacat  = language === "ms-MY" ? "P(\\text{rosak})" : language === "zh-CN" ? "P(\\text{次品})" : language === "ru" ? "P(\\text{брак})" : language === "id" ? "P(\\text{cacat})"        : language === "en" ? "P(\\text{defective})"  : "P(\\text{不良品})";
+  const pBaik   = language === "ms-MY" ? "P(\\text{baik})" : language === "zh-CN" ? "P(\\text{合格品})" : language === "ru" ? "P(\\text{годн})" : language === "id" ? "P(\\text{baik})"         : language === "en" ? "P(\\text{good})"       : "P(\\text{良品})";
+  const n1200   = language === "ms-MY" ? "1{,}200" : language === "zh-CN" ? "1{,}200" : language === "ru" ? "1{,}200" : language === "id" ? "1.200"  : "1{,}200";
+  const n5000   = language === "ms-MY" ? "5{,}000" : language === "zh-CN" ? "5{,}000" : language === "ru" ? "5{,}000" : language === "id" ? "5.000"  : "5{,}000";
+  const n1164   = language === "ms-MY" ? "1{,}164" : language === "zh-CN" ? "1{,}164" : language === "ru" ? "1{,}164" : language === "id" ? "1.164"  : "1{,}164";
+  const lampu   = language === "ms-MY" ? "\\,\\mathrm{mentol}" : language === "zh-CN" ? "\\,\\mathrm{个灯泡}" : language === "ru" ? "\\,\\mathrm{ламп}" : language === "id" ? "\\,\\mathrm{lampu}" : language === "en" ? "\\,\\mathrm{bulbs}" : "\\,\\mathrm{個}";
 
   /* coin labels for Soal 2 (language-adaptive) */
-  const coinA = language === "id" ? "A" : language === "en" ? "H" : "表";
-  const coinG = language === "id" ? "G" : language === "en" ? "T" : "裏";
+  const coinA = language === "ms-MY" ? "H" : language === "zh-CN" ? "正" : language === "ru" ? "О" : language === "id" ? "A" : language === "en" ? "H" : "表";
+  const coinG = language === "ms-MY" ? "T" : language === "zh-CN" ? "反" : language === "ru" ? "Р" : language === "id" ? "G" : language === "en" ? "T" : "裏";
 
   /* formula Soal 1 */
   const formulaS1 = `${pMata4} = \\frac{8}{50} = \\frac{4}{25} = 0${dc}16`;
@@ -266,7 +437,55 @@ const PeluangEmpirikPage = () => {
   ];
 
   /* ── RangkumanSection props ── */
-  const rangkumanData = language === "id" ? {
+  const rangkumanData = language === "ms-MY" ? {
+    judul: "Rumusan — Kebarangkalian Empirik",
+    subjudul: "Kebarangkalian berdasarkan keputusan eksperimen sebenar — lebih banyak percubaan, lebih tepat!",
+    ringkasan: [
+      { emoji: "🔬", judul: "Apakah Kebarangkalian Empirik?", isi: "Kebarangkalian yang dikira daripada keputusan eksperimen/pemerhatian sebenar, bukan teori. Nilainya diperoleh daripada kekerapan relatif berlakunya suatu peristiwa.", bg: "bg-green-900/50", border: "border-green-500/40", textColor: "text-green-200" },
+      { emoji: "📊", judul: "Kekerapan Relatif", isi: "P(A) = fA/n, dengan fA = kekerapan peristiwa A berlaku, dan n = jumlah percubaan. Nilainya sentiasa antara 0 hingga 1 (boleh dinyatakan sebagai perpuluhan atau peratusan).", bg: "bg-emerald-900/50", border: "border-emerald-500/40", textColor: "text-emerald-200" },
+      { emoji: "📈", judul: "Hukum Nombor Besar", isi: "Semakin banyak percubaan dijalankan, semakin hampir kebarangkalian empirik dengan kebarangkalian teori. Inilah sebabnya tinjauan dengan sampel yang besar lebih tepat.", bg: "bg-teal-900/50", border: "border-teal-500/40", textColor: "text-teal-200" },
+      { emoji: "🌍", judul: "Bilakah Digunakan?", isi: "Digunakan apabila percubaan tidak boleh dianggap seimbang sepenuhnya, atau apabila keadaan tidak diketahui dengan tepat (dadu berat sebelah, keadaan cuaca, dll).", bg: "bg-lime-900/50", border: "border-lime-700/40", textColor: "text-lime-200" },
+    ],
+    tips: [
+      { emoji: "⚗️", teks: "Semakin besar n (bilangan percubaan), semakin stabil dan tepat kebarangkalian empirik. Jangan membuat kesimpulan daripada terlalu sedikit percubaan!" },
+      { emoji: "🎯", teks: "Kebarangkalian empirik boleh berbeza antara kumpulan yang menjalankan eksperimen yang sama kerana unsur rawak. Ini perkara biasa — gunakan purata beberapa eksperimen." },
+      { emoji: "📉", teks: "P(A) = 0 bermaksud peristiwa A tidak pernah muncul dalam eksperimen. P(A) = 1 bermaksud ia sentiasa muncul. Nilai di luar 0–1 bermakna ada kesilapan pengiraan!" },
+      { emoji: "💡", teks: "Kebarangkalian empirik digunakan dalam insurans (mengira risiko tuntutan), meteorologi (ramalan hujan), dan kawalan kualiti di kilang." },
+    ],
+    kesimpulan: "Kebarangkalian empirik mengajar kita bahawa matematik boleh diuji secara langsung dengan dunia sebenar. Setiap percubaan ialah satu langkah ke arah kebenaran statistik. Beginilah cara saintis, doktor dan jurutera membuat keputusan berasaskan data — bukan sekadar teori!",
+  } : language === "zh-CN" ? {
+    judul: "总结——经验概率",
+    subjudul: "基于真实实验结果的概率——试验次数越多越准确!",
+    ringkasan: [
+      { emoji: "🔬", judul: "什么是经验概率?", isi: "根据真实的实验或观察结果计算出的概率,而不是靠理论推算。它的值来自事件发生的相对频率。", bg: "bg-green-900/50", border: "border-green-500/40", textColor: "text-green-200" },
+      { emoji: "📊", judul: "相对频率", isi: "P(A) = fA/n,其中 fA = 事件 A 发生的频数,n = 试验总次数。值总是在 0 到 1 之间(可以用小数或百分数表示)。", bg: "bg-emerald-900/50", border: "border-emerald-500/40", textColor: "text-emerald-200" },
+      { emoji: "📈", judul: "大数定律", isi: "试验次数越多,经验概率就越接近理论概率。这就是为什么样本量大的调查更准确。", bg: "bg-teal-900/50", border: "border-teal-500/40", textColor: "text-teal-200" },
+      { emoji: "🌍", judul: "什么时候使用?", isi: "当无法假定各次试验的结果完全均等,或条件不能精确得知时使用(不均匀的骰子、天气状况等)。", bg: "bg-lime-900/50", border: "border-lime-700/40", textColor: "text-lime-200" },
+    ],
+    tips: [
+      { emoji: "⚗️", teks: "n(试验次数)越大,经验概率越稳定、越准确。不要根据太少的试验次数下结论!" },
+      { emoji: "🎯", teks: "由于随机性,做同一个实验的不同小组得到的经验概率可能不同。这很正常——可以使用几次实验的平均值。" },
+      { emoji: "📉", teks: "P(A) = 0 表示事件 A 在实验中从未出现;P(A) = 1 表示每次都出现。如果值不在 0–1 之间,说明计算有错误!" },
+      { emoji: "💡", teks: "经验概率被用于保险(计算理赔风险)、气象学(降雨预报)以及工厂的质量控制。" },
+    ],
+    kesimpulan: "经验概率告诉我们,数学可以直接接受现实世界的检验。每一次试验,都是走向统计真相的一步。科学家、医生和工程师正是这样依据数据做出决策——而不只是靠理论!",
+  } : language === "ru" ? {
+    judul: "Итоги — эмпирическая вероятность",
+    subjudul: "Вероятность по реальным результатам опыта — чем больше испытаний, тем точнее!",
+    ringkasan: [
+      { emoji: "🔬", judul: "Что такое эмпирическая вероятность?", isi: "Вероятность, вычисленная по реальным результатам опыта или наблюдений, а не по теории. Её значение получается из относительной частоты появления события.", bg: "bg-green-900/50", border: "border-green-500/40", textColor: "text-green-200" },
+      { emoji: "📊", judul: "Относительная частота", isi: "P(A) = fA/n, где fA = частота появления события A, а n = общее число испытаний. Значение всегда от 0 до 1 (можно записать десятичной дробью или в процентах).", bg: "bg-emerald-900/50", border: "border-emerald-500/40", textColor: "text-emerald-200" },
+      { emoji: "📈", judul: "Закон больших чисел", isi: "Чем больше проведено испытаний, тем ближе эмпирическая вероятность к теоретической. Поэтому опросы с большой выборкой точнее.", bg: "bg-teal-900/50", border: "border-teal-500/40", textColor: "text-teal-200" },
+      { emoji: "🌍", judul: "Когда это применяется?", isi: "Применяется, когда нельзя считать исходы абсолютно равновозможными или когда условия точно не известны (несимметричные кубики, погодные условия и т. д.).", bg: "bg-lime-900/50", border: "border-lime-700/40", textColor: "text-lime-200" },
+    ],
+    tips: [
+      { emoji: "⚗️", teks: "Чем больше n (число испытаний), тем стабильнее и точнее эмпирическая вероятность. Не делайте выводов по слишком малому числу испытаний!" },
+      { emoji: "🎯", teks: "Эмпирическая вероятность может различаться у разных групп, проводящих один и тот же опыт, из-за случайности. Это нормально — используйте среднее по нескольким опытам." },
+      { emoji: "📉", teks: "P(A) = 0 означает, что событие A ни разу не наступило в опыте. P(A) = 1 означает, что оно наступало всегда. Значения вне промежутка от 0 до 1 говорят об ошибке в вычислениях!" },
+      { emoji: "💡", teks: "Эмпирическая вероятность используется в страховании (оценка риска выплат), метеорологии (прогноз дождя) и контроле качества на заводах." },
+    ],
+    kesimpulan: "Эмпирическая вероятность учит нас, что математику можно напрямую проверить на реальном мире. Каждое испытание — шаг к статистической истине. Именно так учёные, врачи и инженеры принимают решения на основе данных, а не только теории!",
+  } : language === "id" ? {
     judul: "Rangkuman — Peluang Empirik",
     subjudul: "Peluang berdasarkan hasil percobaan nyata — semakin banyak percobaan, semakin akurat!",
     ringkasan: [
@@ -344,7 +563,27 @@ const PeluangEmpirikPage = () => {
             {true && (
               <div className="px-5 pb-5 space-y-4">
                 <p className="font-body text-sm text-white/80 leading-relaxed">
-                  {language === "id" ? (
+                  {language === "ms-MY" ? (
+                    <>
+                      Pernahkah anda melambung syiling 100 kali dan mencatat keputusannya? Eksperimen sebenar itulah asal konsep{" "}
+                      <strong className="text-cyan-300">Kebarangkalian Empirik</strong>. Tidak seperti kebarangkalian yang dikira
+                      daripada teori, kebarangkalian empirik bermula daripada <em>data keputusan eksperimen sebenar</em>.
+                      Semakin banyak percubaan dijalankan, semakin hampir kebarangkalian empirik dengan nilai yang sebenar!
+                    </>
+                  ) : language === "zh-CN" ? (
+                    <>
+                      你有没有抛过100次硬币并记录结果?这个真实的实验,正是<strong className="text-cyan-300">经验概率</strong>这个概念的来源。{" "}
+                      与根据理论计算出的概率不同,经验概率从<em>实际实验结果的数据</em>出发。
+                      试验的次数越多,经验概率就越接近真实值!
+                    </>
+                  ) : language === "ru" ? (
+                    <>
+                      Приходилось ли вам подбрасывать монету 100 раз и записывать результаты? Именно из такого настоящего опыта родилось понятие{" "}
+                      <strong className="text-cyan-300">эмпирической вероятности</strong>. В отличие от вероятности, вычисленной
+                      по теории, эмпирическая вероятность исходит из <em>данных реального эксперимента</em>.
+                      Чем больше проведено испытаний, тем ближе эмпирическая вероятность к истинному значению!
+                    </>
+                  ) : language === "id" ? (
                     <>
                       Pernah iseng melempar koin 100 kali dan mencatat hasilnya? Dari percobaan nyata itulah lahir konsep{" "}
                       <strong className="text-cyan-300">Peluang Empirik</strong>. Berbeda dengan peluang yang dihitung dari teori,
@@ -475,9 +714,9 @@ const PeluangEmpirikPage = () => {
                   <p className="font-body text-xs text-white/50 leading-relaxed">
                     {t.labDesc}{" "}
                     <strong className="text-cyan-300">
-                      {language === "id" ? "Hukum Bilangan Besar" : language === "en" ? "Law of Large Numbers" : "大数の法則"}
+                      {language === "ms-MY" ? "Hukum Nombor Besar" : language === "zh-CN" ? "大数定律" : language === "ru" ? "Закон больших чисел" : language === "id" ? "Hukum Bilangan Besar" : language === "en" ? "Law of Large Numbers" : "大数の法則"}
                     </strong>
-                    {language === "ja" ? "の本質です！" : "!"}
+                    {language === "ms-MY" ? "!" : language === "zh-CN" ? "!" : language === "ru" ? "!" : language === "ja" ? "の本質です！" : "!"}
                   </p>
                   <LabPercobaanEmpirik />
                 </div>
@@ -534,7 +773,7 @@ const PeluangEmpirikPage = () => {
                     <p className="font-body text-xs font-bold text-yellow-300 uppercase">{t.pembahasan}</p>
                     <p className="font-body text-sm text-white/80">
                       {t.s2given} <InlineMath math="n = 200" />,{" "}
-                      {language === "id" ? <><InlineMath math="f_A = 94" />, <InlineMath math="f_G = 106" /></>
+                      {language === "ms-MY" ? <><InlineMath math="f_H = 94" />, <InlineMath math="f_T = 106" /></> : language === "zh-CN" ? <><InlineMath math="f_H = 94" />, <InlineMath math="f_T = 106" /></> : language === "ru" ? <><InlineMath math="f_H = 94" />, <InlineMath math="f_T = 106" /></> : language === "id" ? <><InlineMath math="f_A = 94" />, <InlineMath math="f_G = 106" /></>
                         : language === "en" ? <><InlineMath math="f_H = 94" />, <InlineMath math="f_T = 106" /></>
                         : <><InlineMath math="f_表 = 94" />, <InlineMath math="f_裏 = 106" /></>}
                     </p>
@@ -633,8 +872,8 @@ const PeluangEmpirikPage = () => {
             subjudul={rangkumanData.subjudul}
             ringkasan={rangkumanData.ringkasan}
             rumus={[
-              { label: language === "id" ? "Peluang Empirik" : language === "en" ? "Empirical Probability" : "経験的確率", rumus: "P(A) = \\frac{f_A}{n}", bg: "bg-green-900/60", border: "border-green-400/40", labelColor: "text-green-300" },
-              { label: language === "id" ? "Rentang Nilai Peluang" : language === "en" ? "Probability Range" : "確率の範囲", rumus: "0 \\leq P(A) \\leq 1", bg: "bg-emerald-900/60", border: "border-emerald-400/40", labelColor: "text-emerald-300" },
+              { label: language === "ms-MY" ? "Kebarangkalian Empirik" : language === "zh-CN" ? "经验概率" : language === "ru" ? "Эмпирическая вероятность" : language === "id" ? "Peluang Empirik" : language === "en" ? "Empirical Probability" : "経験的確率", rumus: "P(A) = \\frac{f_A}{n}", bg: "bg-green-900/60", border: "border-green-400/40", labelColor: "text-green-300" },
+              { label: language === "ms-MY" ? "Julat Kebarangkalian" : language === "zh-CN" ? "概率的取值范围" : language === "ru" ? "Диапазон вероятности" : language === "id" ? "Rentang Nilai Peluang" : language === "en" ? "Probability Range" : "確率の範囲", rumus: "0 \\leq P(A) \\leq 1", bg: "bg-emerald-900/60", border: "border-emerald-400/40", labelColor: "text-emerald-300" },
             ]}
             tips={rangkumanData.tips}
             kesimpulan={rangkumanData.kesimpulan}

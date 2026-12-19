@@ -2,6 +2,8 @@ import React from "react";
 import { BlockMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 
 interface RingkasanItem { emoji: string; judul: string; isi: string; bg: string; border: string; textColor: string; }
 interface TipsItem { emoji: string; teks: React.ReactNode; }
@@ -35,6 +37,12 @@ export const RangkumanSection: React.FC<RangkumanSectionProps> = ({
   isDark: isDarkProp,
 }) => {
   const { isDark: themeIsDark } = useTheme();
+  const { language } = useLanguage();
+  const lbl = {
+    concepts: pickLang({ id: "Konsep Utama yang Harus Dikuasai", en: "Key Concepts to Master", ja: "押さえるべき重要概念", "ms-MY": "Konsep Utama yang Perlu Dikuasai", "zh-CN": "必须掌握的核心概念", ru: "Ключевые понятия, которые нужно усвоить" }, language),
+    formulas: pickLang({ id: "Rumus-Rumus Kunci", en: "Key Formulas", ja: "主要公式", "ms-MY": "Rumus-Rumus Utama", "zh-CN": "关键公式", ru: "Ключевые формулы" }, language),
+    tips: pickLang({ id: "Tips & Trik Jitu", en: "Handy Tips & Tricks", ja: "便利なコツとヒント", "ms-MY": "Petua & Helah Berguna", "zh-CN": "实用技巧与窍门", ru: "Полезные советы и приёмы" }, language),
+  };
   // Prefer explicit prop (for callers that manage their own theme state);
   // fall back to the global ThemeContext so the component is never stuck in dark mode.
   const isDark = isDarkProp ?? themeIsDark;
@@ -67,7 +75,7 @@ export const RangkumanSection: React.FC<RangkumanSectionProps> = ({
         {/* ── Konsep Utama ── */}
         <div>
           <p className={`${sectionLbl} font-semibold text-sm mb-3 flex items-center gap-2`}>
-            <span className="text-lg">🗝️</span> Konsep Utama yang Harus Dikuasai
+            <span className="text-lg">🗝️</span> {lbl.concepts}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {ringkasan.map((r, i) => (
@@ -86,7 +94,7 @@ export const RangkumanSection: React.FC<RangkumanSectionProps> = ({
         {rumus && rumus.length > 0 && (
           <div>
             <p className={`${sectionLbl} font-semibold text-sm mb-3 flex items-center gap-2`}>
-              <span className="text-lg">📐</span> Rumus-Rumus Kunci
+              <span className="text-lg">📐</span> {lbl.formulas}
             </p>
             <div className="grid grid-cols-1 gap-2">
               {rumus.map((r, i) => (
@@ -112,7 +120,7 @@ export const RangkumanSection: React.FC<RangkumanSectionProps> = ({
         {/* ── Tips & Trik ── */}
         <div>
           <p className={`${sectionLbl} font-semibold text-sm mb-3 flex items-center gap-2`}>
-            <span className="text-lg">💡</span> Tips & Trik Jitu
+            <span className="text-lg">💡</span> {lbl.tips}
           </p>
           <div className="space-y-2">
             {tips.map((t, i) => (

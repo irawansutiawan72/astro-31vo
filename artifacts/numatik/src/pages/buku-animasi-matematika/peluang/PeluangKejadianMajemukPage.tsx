@@ -40,7 +40,658 @@ const PeluangKejadianMajemukPage = () => {
 
   // ── UI translations ──
   const t =
-    language === "en"
+    language === "ms-MY" ? {
+          title: "KEBARANGKALIAN PERISTIWA MAJMUK",
+          subtitle: "Menggabungkan Dua atau Lebih Peristiwa dalam Satu Pengiraan",
+          breadcrumb: "Gred 9 · Kebarangkalian · Matematik",
+          typeBadges: [
+            { label: "Saling Eksklusif", color: "bg-blue-700/50 text-blue-200 border border-blue-500/40" },
+            { label: "Tidak Saling Eksklusif", color: "bg-purple-700/50 text-purple-200 border border-purple-500/40" },
+            { label: "Peristiwa Tak Bersandar", color: "bg-green-700/50 text-green-200 border border-green-500/40" },
+            { label: "Bersyarat", color: "bg-orange-700/50 text-orange-200 border border-orange-500/40" },
+          ],
+          introTitle: "🌟 Apakah Peristiwa Majmuk?",
+          introText: (
+            <>
+              <strong className="text-cyan-300">Peristiwa majmuk</strong> ialah gabungan dua atau lebih peristiwa. Contohnya, apabila menggolek dadu, kita boleh bertanya: "Apakah kebarangkalian mendapat nombor genap <em>atau</em> nombor yang lebih besar daripada 4?" — ini melibatkan dua peristiwa serentak.
+            </>
+          ),
+          conceptMapTitle: "🗺️ Peta Konsep – Peristiwa Majmuk",
+          conceptMapItems: [
+            { label: "Operasi Kesatuan (∪)", desc: "A atau B", color: "bg-blue-900/40 border-blue-500/40 text-blue-300" },
+            { label: "Persilangan (∩)", desc: "A dan B", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+            { label: "Peristiwa Bersyarat", desc: "A | B (A diberi B)", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+          ],
+          termCards: [
+            { term: "Peristiwa A ∪ B", icon: "🔵", desc: "Kesatuan: A berlaku, B berlaku, atau kedua-duanya berlaku.", color: "bg-blue-900/40 border-blue-500/40 text-blue-300" },
+            { term: "Peristiwa A ∩ B", icon: "🟣", desc: "Persilangan: A dan B kedua-duanya berlaku serentak.", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+            { term: "Saling Eksklusif", icon: "↔️", desc: "A dan B tidak boleh berlaku bersama: A ∩ B = ∅.", color: "bg-sky-900/40 border-sky-500/40 text-sky-300" },
+            { term: "Peristiwa Tak Bersandar", icon: "⚡", desc: "Sama ada A berlaku atau tidak, ia tidak menjejaskan kebarangkalian B.", color: "bg-green-900/40 border-green-500/40 text-green-300" },
+          ],
+          sectionME: "🔵 Peristiwa Saling Eksklusif",
+          meDesc: (
+            <>
+              Dua peristiwa dikatakan <strong className="text-blue-300">saling eksklusif</strong> jika kedua-duanya tidak boleh berlaku pada masa yang sama. Ini bermakna persilangannya kosong: <InlineMath math="A \cap B = \emptyset" />.
+            </>
+          ),
+          vennME: "📊 Gambar Rajah Venn – Saling Eksklusif",
+          vennMECaption: "Bulatan A dan B tidak bertindih → saling eksklusif",
+          formulaME: "📐 Rumus – Peristiwa Saling Eksklusif",
+          formulaMENote: "Oleh sebab A ∩ B = ∅, maka P(A ∩ B) = 0",
+          formulaMECaption: "Tidak perlu menolak persilangan kerana tiada kesudahan yang sama!",
+          exampleMETitle: "🎲 Contoh: Menggolek Dadu Sekali",
+          exampleMEText: (
+            <>
+              A = kesudahan ialah 2 = <InlineMath math="\{2\}" />, B = kesudahan ialah 5 = <InlineMath math="\{5\}" />.
+              <br />A ∩ B = ∅ → saling eksklusif ✓
+            </>
+          ),
+          sectionNME: "🟣 Peristiwa Tidak Saling Eksklusif",
+          nmeDesc: (
+            <>
+              Dua peristiwa dikatakan <strong className="text-purple-300">tidak saling eksklusif</strong> jika kedua-duanya boleh berlaku bersama. Sesetengah kesudahan tergolong dalam kedua-dua peristiwa serentak: <InlineMath math="A \cap B \neq \emptyset" />.
+            </>
+          ),
+          vennNME: "📊 Gambar Rajah Venn – Tidak Saling Eksklusif",
+          vennNMECaption: "Bulatan A dan B bertindih → terdapat persilangan",
+          formulaNME: "📐 Petua Penambahan Am (Tidak Saling Eksklusif)",
+          formulaNMENote: "Ahli persilangan dikira dua kali, maka tolak sekali:",
+          formulaNMETip: "💡 Rumus ini berfungsi untuk SEMUA kes! Jika saling eksklusif, P(A ∩ B) = 0, maka rumus itu menjadi P(A) + P(B).",
+          exampleNMETitle: "🃏 Contoh: Kad Permainan",
+          exampleNMEText: "A = kad merah (26 keping), B = kad As (4 keping), A ∩ B = As merah (2 keping).",
+          sectionInd: "🟢 Peristiwa Tak Bersandar",
+          indDesc: "Dua peristiwa dikatakan <strong>tak bersandar</strong> jika berlakunya satu peristiwa tidak menjejaskan kebarangkalian peristiwa yang lain. Contoh klasik: melambung dua syiling yang berasingan.",
+          indYes: "✅ Contoh Ketakbersandaran",
+          indYesList: [
+            "• Melambung syiling dan menggolek dadu",
+            "• Menggolek dua dadu serentak",
+            "• Mengambil sebiji bola dengan pengembalian",
+          ],
+          indNo: "❌ Tidak Tak Bersandar",
+          indNoList: [
+            "• Mengambil sebiji bola tanpa pengembalian",
+            "• Peristiwa yang saling mempengaruhi",
+            "• Peristiwa bersyarat (A | B)",
+          ],
+          formulaInd: "📐 Rumus – Petua Pendaraban (Peristiwa Tak Bersandar)",
+          formulaIndN: "Bagi n peristiwa tak bersandar:",
+          tableType: "Jenis",
+          tableFormula: "Rumus P(A ∩ B)",
+          tableFeature: "Ciri",
+          tableRows: [
+            ["Tak Bersandar", "P(A) × P(B)", "Peristiwa tidak saling mempengaruhi"],
+            ["Bersandar", "P(A) × P(B|A)", "P(B) dipengaruhi oleh A"],
+            ["Saling Eksklusif", "0", "Tidak boleh berlaku serentak"],
+          ],
+          sectionCond: "🟠 Kebarangkalian Bersyarat",
+          condDesc: (
+            <>
+              <strong className="text-orange-300">Kebarangkalian bersyarat</strong> ialah kebarangkalian peristiwa A berlaku dengan syarat peristiwa B telah berlaku. Ditulis sebagai <InlineMath math="P(A|B)" /> (dibaca: "kebarangkalian A diberi B").
+            </>
+          ),
+          condAnalogyTitle: "🔑 Analogi Harian",
+          condAnalogyText: "\"Apakah kebarangkalian seorang murid mendapat A, <em>diberi bahawa</em> murid itu belajar dengan tekun?\" — Inilah kebarangkalian bersyarat. Syarat 'belajar dengan tekun' mengecilkan ruang sampel yang kita pertimbangkan.",
+          formulaCond: "📐 Rumus – Kebarangkalian Bersyarat",
+          formulaCondDerived: "Diterbitkan daripadanya – Petua Pendaraban Am:",
+          exampleCondTitle: "🎴 Contoh: Kad Permainan",
+          exampleCondText: "Daripada satu set 52 keping kad, sekeping kad dipilih tanpa pengembalian. Cari kebarangkalian kad kedua ialah As, diberi kad pertama ialah As.",
+          exampleCondNote: "Selepas 1 As dipilih, tinggal 51 keping kad dengan 3 As:",
+          sectionEx: "📝 Contoh Berperingkat",
+          soal1Badge: "MUDAH",
+          soal1BadgeColor: "bg-green-700/60 text-green-200",
+          soal1Title: "Soalan 1 – Peristiwa Saling Eksklusif",
+          soal1Q: "Sebiji dadu digolek sekali. Cari kebarangkalian mendapat 2 atau 5!",
+          soal1Answer: "✅ Penyelesaian",
+          soal1Steps: [
+            <>• A = kesudahan ialah 2 = <InlineMath math="\{2\}" />, maka <InlineMath math="P(A) = \frac{1}{6}" /></>,
+            <>• B = kesudahan ialah 5 = <InlineMath math="\{5\}" />, maka <InlineMath math="P(B) = \frac{1}{6}" /></>,
+            <>• A ∩ B = ∅ (mustahil mendapat 2 dan 5 serentak) → <strong>Saling Eksklusif</strong></>,
+          ],
+          soal1Key: <>🔑 Kebarangkalian mendapat 2 atau 5 ialah <InlineMath math="\frac{1}{3}" />.</>,
+          soal2Badge: "SEDERHANA",
+          soal2BadgeColor: "bg-yellow-700/60 text-yellow-200",
+          soal2Title: "Soalan 2 – Tidak Saling Eksklusif",
+          soal2Q: "Sekeping kad dipilih secara rawak daripada satu set 52 keping kad permainan. Cari kebarangkalian memilih kad merah atau kad bergambar (J, Q, K)!",
+          soal2Answer: "✅ Penyelesaian",
+          soal2Steps: [
+            <><InlineMath math="n(S) = 52" /></>,
+            <>• A = kad merah: <InlineMath math="n(A) = 26" />, maka <InlineMath math="P(A) = \frac{26}{52} = \frac{1}{2}" /></>,
+            <>• B = kad bergambar (J, Q, K): <InlineMath math="n(B) = 12" />, maka <InlineMath math="P(B) = \frac{12}{52} = \frac{3}{13}" /></>,
+            <>• A ∩ B = kad bergambar merah (J♥, Q♥, K♥, J♦, Q♦, K♦): <InlineMath math="n(A \cap B) = 6" /></>,
+            <>• <InlineMath math="P(A \cap B) = \frac{6}{52} = \frac{3}{26}" /></>,
+          ],
+          soal2Note: <>A ∩ B ≠ ∅, maka <strong className="text-yellow-300">tidak saling eksklusif</strong>. Gunakan petua penambahan am:</>,
+          soal2Key: <>💡 Kebarangkalian memilih kad merah atau kad bergambar ialah <InlineMath math="\frac{8}{13}" />.</>,
+          soal3Badge: "SUKAR",
+          soal3BadgeColor: "bg-red-700/60 text-red-200",
+          soal3Title: "Soalan 3 – Peristiwa Tak Bersandar & Bersyarat",
+          soal3Q: (
+            <>
+              Sebuah kotak mengandungi 5 biji bola merah dan 3 biji bola biru. Dua biji bola dipilih satu demi satu <strong>tanpa pengembalian</strong>. Cari kebarangkalian:
+              <br />a. Kedua-dua bola merah
+              <br />b. Bola pertama merah dan bola kedua biru
+              <br />c. Sekurang-kurangnya satu bola merah
+            </>
+          ),
+          soal3Answer: "✅ Penyelesaian",
+          soal3Setup: [
+            "• Kotak: 5 merah + 3 biru = 8 biji bola kesemuanya",
+            <>• Mengambil tanpa pengembalian → <strong className="text-orange-300">peristiwa bersandar</strong></>,
+          ],
+          soal3aTitle: "a. P(kedua-dua merah)",
+          soal3aNote: (
+            <><InlineMath math="P(R_1) = \frac{5}{8}" />, selepas 1 bola merah dipilih: <InlineMath math="P(R_2|R_1) = \frac{4}{7}" /></>
+          ),
+          soal3bTitle: "b. P(pertama merah, kedua biru)",
+          soal3bNote: (
+            <><InlineMath math="P(R_1) = \frac{5}{8}" />, selepas 1 bola merah dipilih: <InlineMath math="P(B_2|R_1) = \frac{3}{7}" /></>
+          ),
+          soal3cTitle: "c. P(sekurang-kurangnya 1 merah) — Gunakan pelengkap!",
+          soal3cNote: "Pelengkap: 'tiada merah langsung' = kedua-duanya biru:",
+          soal3Warning: [
+            "• 'Tanpa pengembalian' → peristiwa bersandar → gunakan petua pendaraban bersyarat.",
+            "• Bagi 'sekurang-kurangnya satu', sentiasa pertimbangkan strategi pelengkap — jauh lebih pantas!",
+            "• Semak: a + b + (BB) = 5/14 + 15/56 + 3/28 = 20/56 + 15/56 + 6/56 = 41/56 ≠ 1 (kerana a, b, BB bukan semua kemungkinan — biru-merah juga wujud). Sahkan: P(biru-merah) = 3/8 × 5/7 = 15/56. Jumlah: 20+15+15+6 = 56/56 = 1 ✓",
+          ],
+          sectionSummary: "📋 Rumusan",
+          summaryPoints: [
+            { poin: "Saling Eksklusif: A ∩ B = ∅, maka P(A ∪ B) = P(A) + P(B).", icon: "🔵", color: "text-blue-300" },
+            { poin: "Tidak Saling Eksklusif: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).", icon: "🟣", color: "text-purple-300" },
+            { poin: "Peristiwa Tak Bersandar: P(A ∩ B) = P(A) × P(B).", icon: "🟢", color: "text-green-300" },
+            { poin: "Kebarangkalian Bersyarat: P(A|B) = P(A ∩ B) / P(B).", icon: "🟠", color: "text-orange-300" },
+            { poin: "Petua pendaraban am: P(A ∩ B) = P(A) × P(B|A).", icon: "⚡", color: "text-yellow-300" },
+            { poin: "Bagi 'sekurang-kurangnya satu', gunakan pelengkap: 1 − P(tiada).", icon: "💡", color: "text-cyan-300" },
+          ],
+          tableHead: ["Jenis Peristiwa", "Syarat", "Rumus Utama"],
+          tableData: [
+            ["Saling Eksklusif", "A ∩ B = ∅", "P(A∪B) = P(A) + P(B)"],
+            ["Tidak Saling Eksklusif", "A ∩ B ≠ ∅", "P(A∪B) = P(A) + P(B) − P(A∩B)"],
+            ["Peristiwa Tak Bersandar", "A & B tak bersandar", "P(A∩B) = P(A) × P(B)"],
+            ["Bersyarat", "B telah berlaku", "P(A|B) = P(A∩B) / P(B)"],
+          ],
+          rangkumanJudul: "Rumusan — Kebarangkalian Peristiwa Majmuk",
+          rangkumanSubjudul: "Menggabungkan dua atau lebih peristiwa — tiga jenis peristiwa yang mesti anda kuasai!",
+          rangkumanRingkasan: [
+            {
+              emoji: "🔵",
+              judul: "Peristiwa Saling Eksklusif",
+              isi: "A dan B tidak boleh berlaku serentak. A ∩ B = ∅. Rumus kesatuan: P(A ∪ B) = P(A) + P(B). Contoh: mendapat nombor genap ATAU ganjil pada satu dadu.",
+              bg: "bg-rose-900/50",
+              border: "border-rose-500/40",
+              textColor: "text-rose-200",
+            },
+            {
+              emoji: "🟣",
+              judul: "Peristiwa Tidak Saling Eksklusif",
+              isi: "A dan B boleh berlaku serentak (terdapat persilangan). Rumus: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Mesti tolak P(persilangan) untuk mengelakkan pengiraan berganda!",
+              bg: "bg-pink-900/50",
+              border: "border-pink-500/40",
+              textColor: "text-pink-200",
+            },
+            {
+              emoji: "🟢",
+              judul: "Peristiwa Tak Bersandar",
+              isi: "Peristiwa A langsung tidak menjejaskan peristiwa B. Rumus persilangan: P(A ∩ B) = P(A) × P(B). Contoh: menggolek dadu dan melambung syiling serentak.",
+              bg: "bg-red-900/50",
+              border: "border-red-500/40",
+              textColor: "text-red-200",
+            },
+            {
+              emoji: "📊",
+              judul: "Cara Mengenal Pasti Jenis",
+              isi: "Saling eksklusif: bolehkah kedua-duanya berlaku serentak? Tak bersandar: adakah kesudahan A menjejaskan B? Semak kedua-duanya sebelum memilih rumus yang betul.",
+              bg: "bg-orange-900/50",
+              border: "border-orange-500/40",
+              textColor: "text-orange-200",
+            },
+          ],
+          rangkumanRumus: [
+            { label: "Saling Eksklusif: P(A atau B)", rumus: "P(A \\cup B) = P(A) + P(B)", bg: "bg-rose-900/60", border: "border-rose-400/40", labelColor: "text-rose-300" },
+            { label: "Tidak Saling Eksklusif: P(A atau B)", rumus: "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)", bg: "bg-pink-900/60", border: "border-pink-400/40", labelColor: "text-pink-300" },
+          ],
+          rangkumanTips: [
+            { emoji: "🔑", teks: "Pengenalpastian utama: (1) Saling eksklusif: A ∩ B = ∅. (2) Tidak saling eksklusif: A ∩ B ≠ ∅. (3) Tak bersandar: P(A|B) = P(A), bermaksud B tidak mengubah P(A)." },
+            { emoji: "⚠️", teks: "Kesilapan paling lazim: lupa menolak P(A ∩ B) bagi peristiwa tidak saling eksklusif. Sentiasa lukis gambar rajah Venn untuk membantu menggambarkannya!" },
+            { emoji: "🎲", teks: "Tak bersandar ≠ Saling eksklusif! Tak bersandar bermakna tidak saling mempengaruhi. Saling eksklusif bermakna tidak boleh berlaku serentak. Dua konsep yang berbeza!" },
+            { emoji: "💡", teks: "Bagi dua dadu atau dua lambungan syiling yang berasingan, sentiasa gunakan rumus ketakbersandaran: P(A dan B) = P(A) × P(B) kerana kesudahannya tidak saling mempengaruhi." },
+          ],
+          rangkumanKesimpulan: "Peristiwa majmuk ialah teras statistik moden — setiap keputusan dalam dunia sebenar melibatkan gabungan beberapa peristiwa serentak. Daripada analisis cuaca (hujan DAN angin kencang), ramalan saham (naik ATAU turun), hingga diagnosis perubatan — semuanya menggunakan prinsip kebarangkalian peristiwa majmuk!",
+          backBtn: "← Kembali ke Menu Kebarangkalian",
+        } : language === "zh-CN" ? {
+          title: "复合事件的概率",
+          subtitle: "在一次计算中组合两个或多个事件",
+          breadcrumb: "九年级 · 概率 · 数学",
+          typeBadges: [
+            { label: "互斥事件", color: "bg-blue-700/50 text-blue-200 border border-blue-500/40" },
+            { label: "不互斥事件", color: "bg-purple-700/50 text-purple-200 border border-purple-500/40" },
+            { label: "独立事件", color: "bg-green-700/50 text-green-200 border border-green-500/40" },
+            { label: "条件概率", color: "bg-orange-700/50 text-orange-200 border border-orange-500/40" },
+          ],
+          introTitle: "🌟 什么是复合事件?",
+          introText: (
+            <>
+              <strong className="text-cyan-300">复合事件</strong>是两个或多个事件的组合。例如,掷骰子时,我们可以问:“掷出偶数<em>或</em>大于4的数的概率是多少?”——这同时涉及两个事件。
+            </>
+          ),
+          conceptMapTitle: "🗺️ 概念图——复合事件",
+          conceptMapItems: [
+            { label: "并集运算 (∪)", desc: "A 或 B", color: "bg-blue-900/40 border-blue-500/40 text-blue-300" },
+            { label: "交集 (∩)", desc: "A 且 B", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+            { label: "条件事件", desc: "A | B(已知 B 发生时的 A)", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+          ],
+          termCards: [
+            { term: "事件 A ∪ B", icon: "🔵", desc: "并集:A 发生、B 发生,或两者都发生。", color: "bg-blue-900/40 border-blue-500/40 text-blue-300" },
+            { term: "事件 A ∩ B", icon: "🟣", desc: "交集:A 和 B 同时发生。", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+            { term: "互斥事件", icon: "↔️", desc: "A 和 B 不能同时发生:A ∩ B = ∅。", color: "bg-sky-900/40 border-sky-500/40 text-sky-300" },
+            { term: "独立事件", icon: "⚡", desc: "A 是否发生,不影响 B 发生的概率。", color: "bg-green-900/40 border-green-500/40 text-green-300" },
+          ],
+          sectionME: "🔵 互斥事件",
+          meDesc: (
+            <>
+              如果两个事件不能在同一时间都发生,就称它们为<strong className="text-blue-300">互斥事件</strong>。这意味着它们的交集为空集:<InlineMath math="A \cap B = \emptyset" />。
+            </>
+          ),
+          vennME: "📊 维恩图——互斥事件",
+          vennMECaption: "圆 A 和圆 B 不重叠 → 互斥",
+          formulaME: "📐 公式——互斥事件",
+          formulaMENote: "因为 A ∩ B = ∅,所以 P(A ∩ B) = 0",
+          formulaMECaption: "不需要减去交集,因为没有共同的结果!",
+          exampleMETitle: "🎲 例子:掷一个骰子一次",
+          exampleMEText: (
+            <>
+              A = 结果是2 = <InlineMath math="\{2\}" />,B = 结果是5 = <InlineMath math="\{5\}" />。
+              <br />A ∩ B = ∅ → 互斥 ✓
+            </>
+          ),
+          sectionNME: "🟣 不互斥事件",
+          nmeDesc: (
+            <>
+              如果两个事件可以同时发生,就称它们为<strong className="text-purple-300">不互斥事件</strong>。有些结果同时属于两个事件:<InlineMath math="A \cap B \neq \emptyset" />。
+            </>
+          ),
+          vennNME: "📊 维恩图——不互斥事件",
+          vennNMECaption: "圆 A 和圆 B 重叠 → 存在交集",
+          formulaNME: "📐 一般加法公式(不互斥事件)",
+          formulaNMENote: "交集中的成员被计算了两次,所以要减去一次:",
+          formulaNMETip: "💡 这个公式适用于所有情况!如果是互斥事件,P(A ∩ B) = 0,公式就变成 P(A) + P(B)。",
+          exampleNMETitle: "🃏 例子:扑克牌",
+          exampleNMEText: "A = 红色牌(26张),B = A牌(4张),A ∩ B = 红色A(2张)。",
+          sectionInd: "🟢 独立事件",
+          indDesc: "如果一个事件是否发生不影响另一个事件的概率,就称这两个事件是<strong>独立</strong>的。经典例子:抛两枚互不相干的硬币。",
+          indYes: "✅ 独立的例子",
+          indYesList: [
+            "• 抛一枚硬币并掷一个骰子",
+            "• 同时掷两个骰子",
+            "• 有放回地抽球",
+          ],
+          indNo: "❌ 不独立",
+          indNoList: [
+            "• 不放回地抽球",
+            "• 相互影响的事件",
+            "• 条件事件 (A | B)",
+          ],
+          formulaInd: "📐 公式——乘法公式(独立事件)",
+          formulaIndN: "对于 n 个独立事件:",
+          tableType: "类型",
+          tableFormula: "公式 P(A ∩ B)",
+          tableFeature: "特点",
+          tableRows: [
+            ["独立", "P(A) × P(B)", "事件之间互不影响"],
+            ["不独立", "P(A) × P(B|A)", "P(B) 受 A 的影响"],
+            ["互斥", "0", "不能同时发生"],
+          ],
+          sectionCond: "🟠 条件概率",
+          condDesc: (
+            <>
+              <strong className="text-orange-300">条件概率</strong>是在事件 B 已经发生的条件下,事件 A 发生的概率。记作 <InlineMath math="P(A|B)" />(读作:“在 B 发生的条件下 A 的概率”)。
+            </>
+          ),
+          condAnalogyTitle: "🔑 生活中的类比",
+          condAnalogyText: "“已知这位学生学习刻苦,他得 A 的概率是多少?”——这就是条件概率。‘学习刻苦’这个条件缩小了我们所考虑的样本空间。",
+          formulaCond: "📐 公式——条件概率",
+          formulaCondDerived: "由此推出——一般乘法公式:",
+          exampleCondTitle: "🎴 例子:扑克牌",
+          exampleCondText: "从一副52张的牌中不放回地抽取一张牌。已知第一张抽到 A,求第二张也是 A 的概率。",
+          exampleCondNote: "抽走1张 A 后,还剩51张牌,其中有3张 A:",
+          sectionEx: "📝 例题",
+          soal1Badge: "简单",
+          soal1BadgeColor: "bg-green-700/60 text-green-200",
+          soal1Title: "题目1——互斥事件",
+          soal1Q: "掷一个骰子一次。求掷出2点或5点的概率!",
+          soal1Answer: "✅ 解答",
+          soal1Steps: [
+            <>• A = 结果是2 = <InlineMath math="\{2\}" />,所以 <InlineMath math="P(A) = \frac{1}{6}" /></>,
+            <>• B = 结果是5 = <InlineMath math="\{5\}" />,所以 <InlineMath math="P(B) = \frac{1}{6}" /></>,
+            <>• A ∩ B = ∅(不可能同时掷出2点和5点)→ <strong>互斥事件</strong></>,
+          ],
+          soal1Key: <>🔑 掷出2点或5点的概率是 <InlineMath math="\frac{1}{3}" />。</>,
+          soal2Badge: "中等",
+          soal2BadgeColor: "bg-yellow-700/60 text-yellow-200",
+          soal2Title: "题目2——不互斥事件",
+          soal2Q: "从一副52张的扑克牌中随机抽取一张。求抽到红色牌或人头牌(J, Q, K)的概率!",
+          soal2Answer: "✅ 解答",
+          soal2Steps: [
+            <><InlineMath math="n(S) = 52" /></>,
+            <>• A = 红色牌:<InlineMath math="n(A) = 26" />,所以 <InlineMath math="P(A) = \frac{26}{52} = \frac{1}{2}" /></>,
+            <>• B = 人头牌(J, Q, K):<InlineMath math="n(B) = 12" />,所以 <InlineMath math="P(B) = \frac{12}{52} = \frac{3}{13}" /></>,
+            <>• A ∩ B = 红色人头牌(J♥, Q♥, K♥, J♦, Q♦, K♦):<InlineMath math="n(A \cap B) = 6" /></>,
+            <>• <InlineMath math="P(A \cap B) = \frac{6}{52} = \frac{3}{26}" /></>,
+          ],
+          soal2Note: <>A ∩ B ≠ ∅,所以是<strong className="text-yellow-300">不互斥事件</strong>。使用一般加法公式:</>,
+          soal2Key: <>💡 抽到红色牌或人头牌的概率是 <InlineMath math="\frac{8}{13}" />。</>,
+          soal3Badge: "困难",
+          soal3BadgeColor: "bg-red-700/60 text-red-200",
+          soal3Title: "题目3——独立事件与条件事件",
+          soal3Q: (
+            <>
+              一个盒子里有5个红球和3个蓝球。依次抽取两个球,<strong>不放回</strong>。求下列事件的概率:
+              <br />a. 两个球都是红球
+              <br />b. 第一个球是红球且第二个球是蓝球
+              <br />c. 至少有一个红球
+            </>
+          ),
+          soal3Answer: "✅ 解答",
+          soal3Setup: [
+            "• 盒子:5个红球 + 3个蓝球 = 共8个球",
+            <>• 不放回地抽取 → <strong className="text-orange-300">不独立事件</strong></>,
+          ],
+          soal3aTitle: "a. P(两个都是红球)",
+          soal3aNote: (
+            <><InlineMath math="P(R_1) = \frac{5}{8}" />,抽走1个红球后:<InlineMath math="P(R_2|R_1) = \frac{4}{7}" /></>
+          ),
+          soal3bTitle: "b. P(第一个红球,第二个蓝球)",
+          soal3bNote: (
+            <><InlineMath math="P(R_1) = \frac{5}{8}" />,抽走1个红球后:<InlineMath math="P(B_2|R_1) = \frac{3}{7}" /></>
+          ),
+          soal3cTitle: "c. P(至少有1个红球)——使用补事件!",
+          soal3cNote: "补事件:‘一个红球都没有’ = 两个都是蓝球:",
+          soal3Warning: [
+            "• ‘不放回’ → 不独立事件 → 使用条件乘法公式。",
+            "• 遇到‘至少一个’,一定要考虑补事件的方法——快得多!",
+            "• 检验:a + b + (蓝蓝) = 5/14 + 15/56 + 3/28 = 20/56 + 15/56 + 6/56 = 41/56 ≠ 1(因为 a、b、蓝蓝 并不是所有的可能情况——还有蓝红)。确认:P(蓝红) = 3/8 × 5/7 = 15/56。合计:20+15+15+6 = 56/56 = 1 ✓",
+          ],
+          sectionSummary: "📋 总结",
+          summaryPoints: [
+            { poin: "互斥事件:A ∩ B = ∅,所以 P(A ∪ B) = P(A) + P(B)。", icon: "🔵", color: "text-blue-300" },
+            { poin: "不互斥事件:P(A ∪ B) = P(A) + P(B) − P(A ∩ B)。", icon: "🟣", color: "text-purple-300" },
+            { poin: "独立事件:P(A ∩ B) = P(A) × P(B)。", icon: "🟢", color: "text-green-300" },
+            { poin: "条件概率:P(A|B) = P(A ∩ B) / P(B)。", icon: "🟠", color: "text-orange-300" },
+            { poin: "一般乘法公式:P(A ∩ B) = P(A) × P(B|A)。", icon: "⚡", color: "text-yellow-300" },
+            { poin: "遇到‘至少一个’,使用补事件:1 − P(一个都没有)。", icon: "💡", color: "text-cyan-300" },
+          ],
+          tableHead: ["事件类型", "条件", "主要公式"],
+          tableData: [
+            ["互斥事件", "A ∩ B = ∅", "P(A∪B) = P(A) + P(B)"],
+            ["不互斥事件", "A ∩ B ≠ ∅", "P(A∪B) = P(A) + P(B) − P(A∩B)"],
+            ["独立事件", "A 与 B 独立", "P(A∩B) = P(A) × P(B)"],
+            ["条件概率", "B 已经发生", "P(A|B) = P(A∩B) / P(B)"],
+          ],
+          rangkumanJudul: "总结——复合事件的概率",
+          rangkumanSubjudul: "组合两个或多个事件——你必须掌握的三种事件类型!",
+          rangkumanRingkasan: [
+            {
+              emoji: "🔵",
+              judul: "互斥事件",
+              isi: "A 和 B 不能同时发生。A ∩ B = ∅。并集公式:P(A ∪ B) = P(A) + P(B)。例如:掷一个骰子得到偶数或奇数。",
+              bg: "bg-rose-900/50",
+              border: "border-rose-500/40",
+              textColor: "text-rose-200",
+            },
+            {
+              emoji: "🟣",
+              judul: "不互斥事件",
+              isi: "A 和 B 可以同时发生(存在交集)。公式:P(A ∪ B) = P(A) + P(B) − P(A ∩ B)。必须减去交集的概率,以免重复计算!",
+              bg: "bg-pink-900/50",
+              border: "border-pink-500/40",
+              textColor: "text-pink-200",
+            },
+            {
+              emoji: "🟢",
+              judul: "独立事件",
+              isi: "事件 A 完全不影响事件 B。交集公式:P(A ∩ B) = P(A) × P(B)。例如:同时掷骰子和抛硬币。",
+              bg: "bg-red-900/50",
+              border: "border-red-500/40",
+              textColor: "text-red-200",
+            },
+            {
+              emoji: "📊",
+              judul: "如何判断类型",
+              isi: "互斥:它们能同时发生吗?独立:A 的结果会影响 B 吗?选择正确的公式之前,两个问题都要检查。",
+              bg: "bg-orange-900/50",
+              border: "border-orange-500/40",
+              textColor: "text-orange-200",
+            },
+          ],
+          rangkumanRumus: [
+            { label: "互斥事件:P(A 或 B)", rumus: "P(A \\cup B) = P(A) + P(B)", bg: "bg-rose-900/60", border: "border-rose-400/40", labelColor: "text-rose-300" },
+            { label: "不互斥事件:P(A 或 B)", rumus: "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)", bg: "bg-pink-900/60", border: "border-pink-400/40", labelColor: "text-pink-300" },
+          ],
+          rangkumanTips: [
+            { emoji: "🔑", teks: "关键判断:(1) 互斥:A ∩ B = ∅。(2) 不互斥:A ∩ B ≠ ∅。(3) 独立:P(A|B) = P(A),意思是 B 不会改变 P(A)。" },
+            { emoji: "⚠️", teks: "最常见的错误:对不互斥事件忘记减去 P(A ∩ B)。一定要画维恩图来帮助理解!" },
+            { emoji: "🎲", teks: "独立 ≠ 互斥!独立是指互不影响;互斥是指不能同时发生。这是两个不同的概念!" },
+            { emoji: "💡", teks: "对于两个骰子或两次互不相干的抛硬币,一律使用独立事件公式:P(A 且 B) = P(A) × P(B),因为各个结果互不影响。" },
+          ],
+          rangkumanKesimpulan: "复合事件是现代统计学的核心——现实世界中的每一个决策,都涉及同时组合多个事件。从天气分析(下雨且刮大风)、股票预测(涨或跌),到医学诊断——它们都运用了复合事件概率的原理!",
+          backBtn: "← 返回概率菜单",
+        } : language === "ru" ? {
+          title: "ВЕРОЯТНОСТЬ СОСТАВНЫХ СОБЫТИЙ",
+          subtitle: "Объединяем два или более события в одном вычислении",
+          breadcrumb: "9 класс · Вероятность · Математика",
+          typeBadges: [
+            { label: "Несовместные", color: "bg-blue-700/50 text-blue-200 border border-blue-500/40" },
+            { label: "Совместные", color: "bg-purple-700/50 text-purple-200 border border-purple-500/40" },
+            { label: "Независимые события", color: "bg-green-700/50 text-green-200 border border-green-500/40" },
+            { label: "Условная вероятность", color: "bg-orange-700/50 text-orange-200 border border-orange-500/40" },
+          ],
+          introTitle: "🌟 Что такое составные события?",
+          introText: (
+            <>
+              <strong className="text-cyan-300">Составные события</strong> — это комбинация двух или более событий. Например, бросая кубик, мы можем спросить: «Какова вероятность выпадения чётного числа <em>или</em> числа, большего 4?» — здесь сразу два события.
+            </>
+          ),
+          conceptMapTitle: "🗺️ Карта понятий – составные события",
+          conceptMapItems: [
+            { label: "Объединение (∪)", desc: "A или B", color: "bg-blue-900/40 border-blue-500/40 text-blue-300" },
+            { label: "Пересечение (∩)", desc: "A и B", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+            { label: "Условное событие", desc: "A | B (A при условии B)", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+          ],
+          termCards: [
+            { term: "Событие A ∪ B", icon: "🔵", desc: "Объединение: наступает A, наступает B или наступают оба.", color: "bg-blue-900/40 border-blue-500/40 text-blue-300" },
+            { term: "Событие A ∩ B", icon: "🟣", desc: "Пересечение: A и B наступают одновременно.", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+            { term: "Несовместные события", icon: "↔️", desc: "A и B не могут наступить вместе: A ∩ B = ∅.", color: "bg-sky-900/40 border-sky-500/40 text-sky-300" },
+            { term: "Независимые события", icon: "⚡", desc: "Наступление A не влияет на вероятность B.", color: "bg-green-900/40 border-green-500/40 text-green-300" },
+          ],
+          sectionME: "🔵 Несовместные события",
+          meDesc: (
+            <>
+              Два события называются <strong className="text-blue-300">несовместными</strong>, если они не могут наступить одновременно. Это значит, что их пересечение пусто: <InlineMath math="A \cap B = \emptyset" />.
+            </>
+          ),
+          vennME: "📊 Диаграмма Венна – несовместные события",
+          vennMECaption: "Круги A и B не пересекаются → события несовместны",
+          formulaME: "📐 Формула – несовместные события",
+          formulaMENote: "Так как A ∩ B = ∅, то P(A ∩ B) = 0",
+          formulaMECaption: "Вычитать пересечение не нужно, потому что общих исходов нет!",
+          exampleMETitle: "🎲 Пример: один бросок кубика",
+          exampleMEText: (
+            <>
+              A = выпало 2 = <InlineMath math="\{2\}" />, B = выпало 5 = <InlineMath math="\{5\}" />.
+              <br />A ∩ B = ∅ → события несовместны ✓
+            </>
+          ),
+          sectionNME: "🟣 Совместные события",
+          nmeDesc: (
+            <>
+              Два события называются <strong className="text-purple-300">совместными</strong>, если они могут наступить вместе. Некоторые исходы принадлежат обоим событиям одновременно: <InlineMath math="A \cap B \neq \emptyset" />.
+            </>
+          ),
+          vennNME: "📊 Диаграмма Венна – совместные события",
+          vennNMECaption: "Круги A и B пересекаются → есть пересечение",
+          formulaNME: "📐 Общее правило сложения (совместные события)",
+          formulaNMENote: "Элементы пересечения посчитаны дважды, поэтому вычитаем один раз:",
+          formulaNMETip: "💡 Эта формула работает для ВСЕХ случаев! Если события несовместны, P(A ∩ B) = 0, и формула превращается в P(A) + P(B).",
+          exampleNMETitle: "🃏 Пример: игральные карты",
+          exampleNMEText: "A = красные карты (26 карт), B = тузы (4 карты), A ∩ B = красные тузы (2 карты).",
+          sectionInd: "🟢 Независимые события",
+          indDesc: "Два события называются <strong>независимыми</strong>, если наступление одного не влияет на вероятность другого. Классический пример: бросание двух разных монет.",
+          indYes: "✅ Примеры независимости",
+          indYesList: [
+            "• Бросание монеты и кубика",
+            "• Одновременное бросание двух кубиков",
+            "• Вытаскивание шара с возвращением",
+          ],
+          indNo: "❌ Не являются независимыми",
+          indNoList: [
+            "• Вытаскивание шара без возвращения",
+            "• События, влияющие друг на друга",
+            "• Условные события (A | B)",
+          ],
+          formulaInd: "📐 Формула – правило умножения (независимые события)",
+          formulaIndN: "Для n независимых событий:",
+          tableType: "Тип",
+          tableFormula: "Формула P(A ∩ B)",
+          tableFeature: "Особенность",
+          tableRows: [
+            ["Независимые", "P(A) × P(B)", "События не влияют друг на друга"],
+            ["Зависимые", "P(A) × P(B|A)", "На P(B) влияет A"],
+            ["Несовместные", "0", "Не могут наступить одновременно"],
+          ],
+          sectionCond: "🟠 Условная вероятность",
+          condDesc: (
+            <>
+              <strong className="text-orange-300">Условная вероятность</strong> — это вероятность того, что событие A наступит при условии, что событие B уже наступило. Записывается как <InlineMath math="P(A|B)" /> (читается: «вероятность A при условии B»).
+            </>
+          ),
+          condAnalogyTitle: "🔑 Пример из жизни",
+          condAnalogyText: "«Какова вероятность того, что ученик получит пятёрку, <em>при условии, что</em> он усердно учится?» — это условная вероятность. Условие «усердно учится» сужает пространство исходов, которое мы рассматриваем.",
+          formulaCond: "📐 Формула – условная вероятность",
+          formulaCondDerived: "Отсюда получаем общее правило умножения:",
+          exampleCondTitle: "🎴 Пример: игральные карты",
+          exampleCondText: "Из колоды в 52 карты без возвращения вытаскивают карту. Найдите вероятность того, что вторая карта — туз, если первая карта была тузом.",
+          exampleCondNote: "После того как вытащили 1 туза, осталось 51 карта, среди них 3 туза:",
+          sectionEx: "📝 Разобранные примеры",
+          soal1Badge: "ЛЕГКО",
+          soal1BadgeColor: "bg-green-700/60 text-green-200",
+          soal1Title: "Задача 1 – несовместные события",
+          soal1Q: "Кубик бросили один раз. Найдите вероятность того, что выпадет 2 или 5!",
+          soal1Answer: "✅ Решение",
+          soal1Steps: [
+            <>• A = выпало 2 = <InlineMath math="\{2\}" />, поэтому <InlineMath math="P(A) = \frac{1}{6}" /></>,
+            <>• B = выпало 5 = <InlineMath math="\{5\}" />, поэтому <InlineMath math="P(B) = \frac{1}{6}" /></>,
+            <>• A ∩ B = ∅ (невозможно получить 2 и 5 одновременно) → <strong>несовместные события</strong></>,
+          ],
+          soal1Key: <>🔑 Вероятность того, что выпадет 2 или 5, равна <InlineMath math="\frac{1}{3}" />.</>,
+          soal2Badge: "СРЕДНЕ",
+          soal2BadgeColor: "bg-yellow-700/60 text-yellow-200",
+          soal2Title: "Задача 2 – совместные события",
+          soal2Q: "Из колоды в 52 игральные карты наугад вытащили одну карту. Найдите вероятность того, что это красная карта или картинка (J, Q, K)!",
+          soal2Answer: "✅ Решение",
+          soal2Steps: [
+            <><InlineMath math="n(S) = 52" /></>,
+            <>• A = красные карты: <InlineMath math="n(A) = 26" />, поэтому <InlineMath math="P(A) = \frac{26}{52} = \frac{1}{2}" /></>,
+            <>• B = картинки (J, Q, K): <InlineMath math="n(B) = 12" />, поэтому <InlineMath math="P(B) = \frac{12}{52} = \frac{3}{13}" /></>,
+            <>• A ∩ B = красные картинки (J♥, Q♥, K♥, J♦, Q♦, K♦): <InlineMath math="n(A \cap B) = 6" /></>,
+            <>• <InlineMath math="P(A \cap B) = \frac{6}{52} = \frac{3}{26}" /></>,
+          ],
+          soal2Note: <>A ∩ B ≠ ∅, значит, события <strong className="text-yellow-300">совместные</strong>. Используем общее правило сложения:</>,
+          soal2Key: <>💡 Вероятность вытащить красную карту или картинку равна <InlineMath math="\frac{8}{13}" />.</>,
+          soal3Badge: "СЛОЖНО",
+          soal3BadgeColor: "bg-red-700/60 text-red-200",
+          soal3Title: "Задача 3 – независимые и условные события",
+          soal3Q: (
+            <>
+              В ящике 5 красных и 3 синих шара. Два шара вытаскивают по одному <strong>без возвращения</strong>. Найдите вероятность того, что:
+              <br />а. Оба шара красные
+              <br />б. Первый шар красный, а второй синий
+              <br />в. Есть хотя бы один красный шар
+            </>
+          ),
+          soal3Answer: "✅ Решение",
+          soal3Setup: [
+            "• Ящик: 5 красных + 3 синих = всего 8 шаров",
+            <>• Вытаскивание без возвращения → <strong className="text-orange-300">зависимые события</strong></>,
+          ],
+          soal3aTitle: "а. P(оба красные)",
+          soal3aNote: (
+            <><InlineMath math="P(R_1) = \frac{5}{8}" />, после того как вытащили 1 красный: <InlineMath math="P(R_2|R_1) = \frac{4}{7}" /></>
+          ),
+          soal3bTitle: "б. P(первый красный, второй синий)",
+          soal3bNote: (
+            <><InlineMath math="P(R_1) = \frac{5}{8}" />, после того как вытащили 1 красный: <InlineMath math="P(B_2|R_1) = \frac{3}{7}" /></>
+          ),
+          soal3cTitle: "в. P(хотя бы 1 красный) — используем противоположное событие!",
+          soal3cNote: "Противоположное событие: «красных нет совсем» = оба синие:",
+          soal3Warning: [
+            "• 'Без возвращения' → зависимые события → используйте условное правило умножения.",
+            "• Для 'хотя бы один' всегда рассматривайте способ через противоположное событие — так намного быстрее!",
+            "• Проверка: а + б + (СС) = 5/14 + 15/56 + 3/28 = 20/56 + 15/56 + 6/56 = 41/56 ≠ 1 (потому что а, б, СС — не все возможности: есть ещё синий-красный). Подтверждаем: P(синий-красный) = 3/8 × 5/7 = 15/56. Всего: 20+15+15+6 = 56/56 = 1 ✓",
+          ],
+          sectionSummary: "📋 Итоги",
+          summaryPoints: [
+            { poin: "Несовместные: A ∩ B = ∅, поэтому P(A ∪ B) = P(A) + P(B).", icon: "🔵", color: "text-blue-300" },
+            { poin: "Совместные: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).", icon: "🟣", color: "text-purple-300" },
+            { poin: "Независимые события: P(A ∩ B) = P(A) × P(B).", icon: "🟢", color: "text-green-300" },
+            { poin: "Условная вероятность: P(A|B) = P(A ∩ B) / P(B).", icon: "🟠", color: "text-orange-300" },
+            { poin: "Общее правило умножения: P(A ∩ B) = P(A) × P(B|A).", icon: "⚡", color: "text-yellow-300" },
+            { poin: "Для «хотя бы один» используйте противоположное событие: 1 − P(ни одного).", icon: "💡", color: "text-cyan-300" },
+          ],
+          tableHead: ["Тип событий", "Условие", "Основная формула"],
+          tableData: [
+            ["Несовместные", "A ∩ B = ∅", "P(A∪B) = P(A) + P(B)"],
+            ["Совместные", "A ∩ B ≠ ∅", "P(A∪B) = P(A) + P(B) − P(A∩B)"],
+            ["Независимые события", "A и B независимы", "P(A∩B) = P(A) × P(B)"],
+            ["Условная вероятность", "B уже наступило", "P(A|B) = P(A∩B) / P(B)"],
+          ],
+          rangkumanJudul: "Итоги — вероятность составных событий",
+          rangkumanSubjudul: "Объединение двух или более событий — три типа событий, которые нужно освоить!",
+          rangkumanRingkasan: [
+            {
+              emoji: "🔵",
+              judul: "Несовместные события",
+              isi: "A и B не могут наступить одновременно. A ∩ B = ∅. Формула объединения: P(A ∪ B) = P(A) + P(B). Пример: выпадение чётного ИЛИ нечётного числа на одном кубике.",
+              bg: "bg-rose-900/50",
+              border: "border-rose-500/40",
+              textColor: "text-rose-200",
+            },
+            {
+              emoji: "🟣",
+              judul: "Совместные события",
+              isi: "A и B могут наступить одновременно (есть пересечение). Формула: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Обязательно вычитайте P(пересечения), чтобы не посчитать дважды!",
+              bg: "bg-pink-900/50",
+              border: "border-pink-500/40",
+              textColor: "text-pink-200",
+            },
+            {
+              emoji: "🟢",
+              judul: "Независимые события",
+              isi: "Событие A никак не влияет на событие B. Формула пересечения: P(A ∩ B) = P(A) × P(B). Пример: одновременное бросание кубика и монеты.",
+              bg: "bg-red-900/50",
+              border: "border-red-500/40",
+              textColor: "text-red-200",
+            },
+            {
+              emoji: "📊",
+              judul: "Как определить тип",
+              isi: "Несовместные: могут ли они наступить одновременно? Независимые: влияет ли исход A на B? Проверьте оба вопроса, прежде чем выбирать нужную формулу.",
+              bg: "bg-orange-900/50",
+              border: "border-orange-500/40",
+              textColor: "text-orange-200",
+            },
+          ],
+          rangkumanRumus: [
+            { label: "Несовместные: P(A или B)", rumus: "P(A \\cup B) = P(A) + P(B)", bg: "bg-rose-900/60", border: "border-rose-400/40", labelColor: "text-rose-300" },
+            { label: "Совместные: P(A или B)", rumus: "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)", bg: "bg-pink-900/60", border: "border-pink-400/40", labelColor: "text-pink-300" },
+          ],
+          rangkumanTips: [
+            { emoji: "🔑", teks: "Как отличить: (1) Несовместные: A ∩ B = ∅. (2) Совместные: A ∩ B ≠ ∅. (3) Независимые: P(A|B) = P(A), то есть B не меняет P(A)." },
+            { emoji: "⚠️", teks: "Самая частая ошибка: забыть вычесть P(A ∩ B) для совместных событий. Всегда рисуйте диаграмму Венна, чтобы лучше представить задачу!" },
+            { emoji: "🎲", teks: "Независимые ≠ несовместные! Независимые — значит, не влияют друг на друга. Несовместные — значит, не могут наступить одновременно. Это два разных понятия!" },
+            { emoji: "💡", teks: "Для двух кубиков или двух отдельных бросаний монеты всегда используйте формулу независимости: P(A и B) = P(A) × P(B), потому что исходы не влияют друг на друга." },
+          ],
+          rangkumanKesimpulan: "Составные события лежат в основе современной статистики — любое решение в реальной жизни связано с сочетанием сразу нескольких событий. От анализа погоды (дождь И сильный ветер) и прогнозов на бирже (рост ИЛИ падение) до медицинской диагностики — везде используются принципы вероятности составных событий!",
+          backBtn: "← Назад в меню «Вероятность»",
+        } : language === "en"
       ? {
           title: "COMPOUND EVENTS PROBABILITY",
           subtitle: "Combining Two or More Events in One Calculation",
@@ -762,7 +1413,7 @@ const PeluangKejadianMajemukPage = () => {
                   <div className="flex flex-col items-center gap-3">
                     <div className="bg-cyan-900/40 border border-cyan-500/50 rounded-lg px-6 py-2">
                       <p className="font-display font-bold text-cyan-200 text-sm text-center">
-                        {language === "en" ? "Compound Events" : language === "ja" ? "複合事象" : "Kejadian Majemuk"}
+                        {language === "en" ? "Compound Events" : language === "ja" ? "複合事象" : language === "ms-MY" ? "Kejadian Majemuk" : language === "zh-CN" ? "复合事件" : language === "ru" ? "Составные события" : "Kejadian Majemuk"}
                       </p>
                     </div>
                     <div className="flex gap-2 text-white/30 text-lg">↙ ↓ ↘</div>
