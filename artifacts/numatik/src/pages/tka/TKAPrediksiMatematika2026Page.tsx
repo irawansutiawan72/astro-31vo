@@ -268,11 +268,7 @@ export const TKAPrediksiMatematikaPage = ({
           {questions.map((question) => {
             const selected = selectedAnswers[question.number] ?? [];
             const discussion = discussions[question.number];
-            const fitPortraitTable =
-              imagePrefix === "/tka-prediksi-paket-9" ||
-              (imagePrefix === "/tka-prediksi-paket-2" &&
-                [7, 14, 15, 29].includes(question.number)) ||
-              (packageNumber === 1 && [1, 29].includes(question.number));
+            const fitPortraitTable = true;
             const promptBefore =
               question.promptBefore ??
               (question.promptAfter ? "" : question.prompt);
@@ -283,7 +279,7 @@ export const TKAPrediksiMatematikaPage = ({
                 <div
                   className={`mb-3 rounded-lg border border-white/10 bg-white/5 ${
                     fitPortraitTable
-                      ? "min-w-0 max-w-full overflow-hidden p-2"
+                      ? "min-w-0 max-w-full overflow-visible p-2"
                       : "overflow-x-auto p-3"
                   }`}
                 >
@@ -305,11 +301,15 @@ export const TKAPrediksiMatematikaPage = ({
                                   ? index === 0
                                     ? "22%"
                                     : "78%"
-                                  : question.table.headers.length === 4
+                                  : question.table.headers.length === 3
                                     ? index === 0
-                                      ? "18%"
-                                      : "27.33%"
-                                    : `${100 / question.table.headers.length}%`,
+                                      ? "28%"
+                                      : "36%"
+                                    : question.table.headers.length === 4
+                                      ? index === 0
+                                        ? "18%"
+                                        : "27.33%"
+                                      : `${100 / question.table.headers.length}%`,
                             }}
                           />
                         ))}

@@ -9937,6 +9937,13 @@ html.light-mode .division-zero-calculator-copy {
   padding: 0.2rem 0.18rem !important;
 }
 
+.tka-prediction-page table td,
+.tka-prediction-page table th {
+  overflow: visible;
+  text-overflow: clip;
+  max-height: none;
+}
+
 .tka-prediction-page th {
   line-height: 1.15;
 }
