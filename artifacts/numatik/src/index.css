@@ -9908,6 +9908,44 @@ html.light-mode .division-zero-calculator-copy {
 /* ── TKA menu surfaces: keep only the three bright named themes bright ── */
 /* The TKA landing and module index pages use inline space-theme surfaces,
    which otherwise stay dark even after the page gradient changes. */
+
+/* Prediction tables: fit the available portrait width instead of requiring
+   horizontal panning. Fixed layout lets long headers/cells wrap. */
+.tka-prediction-page .overflow-x-auto {
+  overflow-x: hidden !important;
+}
+
+.tka-prediction-page .overflow-x-auto table,
+.tka-prediction-page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed;
+  font-size: 0.625rem;
+  line-height: 1.25;
+}
+
+.tka-prediction-page th,
+.tka-prediction-page td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+  white-space: normal !important;
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+
+@media (min-width: 640px) {
+  .tka-prediction-page table {
+    font-size: 0.75rem;
+  }
+
+  .tka-prediction-page th,
+  .tka-prediction-page td {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+}
+
 :is([data-theme="light"], [data-theme="pastel"])
   .tka-menu-page
   .tka-menu-surface,

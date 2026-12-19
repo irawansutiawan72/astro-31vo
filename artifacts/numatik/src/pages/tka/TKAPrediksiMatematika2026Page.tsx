@@ -232,7 +232,7 @@ export const TKAPrediksiMatematikaPage = ({
   );
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center overflow-hidden gradient-space">
+    <div className="tka-prediction-page relative flex min-h-screen flex-col items-center overflow-hidden gradient-space">
       <Starfield />
       <PageNavigation />
       <main className="relative z-10 w-full max-w-3xl px-4 py-10">
