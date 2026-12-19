@@ -39,7 +39,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
   ),
   single(
     2,
-    "Final lomba Sains diikuti oleh empat orang siswa yaitu Andi, Budi, Candra dan Dewi. Tabel berikut adalah hasil akhir skor yang diperoleh oleh empat siswa tersebut. Urutan juara pertama sampai dengan keempat adalah ….",
+    "Perhatikan tabel skor dari sebuah kejuaraan berikut.\n\nFinal lomba Sains diikuti oleh empat orang siswa yaitu Andi, Budi, Candra dan Dewi. Tabel berikut adalah hasil akhir skor yang diperoleh oleh empat siswa tersebut. Urutan juara pertama sampai dengan keempat adalah ….",
     ["Budi – Dewi – Andi – Candra", "Dewi – Budi – Andi – Candra", "Candra – Andi – Budi – Dewi", "Dewi – Budi – Candra – Andi"],
     2,
     "$\\frac{2}{3}\\approx0,667$; $0,6$; $55\\%=0,55$; dan $0,54$. Urutannya Candra, Andi, Budi, Dewi.",
@@ -296,8 +296,8 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
 
 const layouts: Record<number, Partial<TkaPredictionQuestion>> = {
   2: {
-    promptBefore: "",
-    promptAfter: "Urutan juara pertama sampai dengan keempat adalah ….",
+    promptBefore: "Perhatikan tabel skor dari sebuah kejuaraan berikut.",
+    promptAfter: "Final lomba Sains diikuti oleh empat orang siswa yaitu Andi, Budi, Candra dan Dewi. Tabel berikut adalah hasil akhir skor yang diperoleh oleh empat siswa tersebut.\n\nUrutan juara pertama sampai dengan keempat adalah ….",
   },
   4: {
     promptBefore: "Seorang kontraktor bangunan akan melapisi lantai sebuah ruang kelas seluas 120 m². Karena proyek harus segera dikerjakan, kontraktor membeli semen di toko bangunan terdekat. Namun, sebagian besar stok semen di toko tersebut sedang habis dan pengiriman ulang belum datang, sehingga hanya tersedia beberapa persediaan berikut.",

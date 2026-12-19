@@ -4,8 +4,7 @@ import { TKAPrediksiMatematikaPage } from "./TKAPrediksiMatematika2026Page";
 
 const TKALatihan8Page = () => (
   <TKAPrediksiMatematikaPage
-    packageNumber={11}
-    packageName="Paket 11"
+    packageNumber={9}
     discussionSectionTitle="Tips dan Trik"
     stepsSectionTitle="Step by Step Penyelesaian"
     backPath="/tka"

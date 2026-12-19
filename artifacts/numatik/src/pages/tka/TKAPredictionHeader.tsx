@@ -15,15 +15,25 @@ const TKAPredictionHeader = ({
   classLabel = "IX (Sembilan)",
   subjectLabel = "Matematika",
   academicYear = "2026/2027",
-  timeLabel = "60 Menit",
+  timeLabel = "75 Menit",
 }: TKAPredictionHeaderProps) => (
-  <div className="mb-6 rounded-2xl border border-accent/30 bg-card/80 p-5 backdrop-blur">
+  <div
+    className="mb-6 border-2 border-sky-400 bg-card/80 p-5 backdrop-blur shadow-[0_0_18px_rgba(56,189,248,0.35)]"
+    style={{ borderRadius: "18px" }}
+  >
     <div className="text-center">
-      <img
-        src="/logo-numatik.png"
-        alt="NUMATIK"
-        className="mx-auto mb-2 h-12 w-12 object-contain drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]"
-      />
+      <div
+        className="mx-auto mb-2 h-14 w-14 overflow-hidden rounded-[18px] bg-white"
+        style={{
+          borderRadius: "18px",
+        }}
+      >
+        <img
+          src="/logo-numatik.png"
+          alt="NUMATIK"
+          className="h-full w-full object-contain"
+        />
+      </div>
       <p className="mb-1 text-xs font-body text-white/60">
         PEMANTAPAN DAN PERSIAPAN
       </p>

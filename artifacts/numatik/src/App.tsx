@@ -1234,9 +1234,6 @@ const TKAPrediksiMatematika2026Paket6Page = lazy(
 const TKAPrediksiMatematika2026Paket7Page = lazy(
   () => import("./pages/tka/TKAPrediksiMatematika2026Paket7Page"),
 );
-const TKAPrediksiMatematika2026Paket9Page = lazy(
-  () => import("./pages/tka/TKAPrediksiMatematika2026Paket9Page"),
-);
 const TKATryOut1Page = lazy(() => import("./pages/tka/TKATryOut1Page"));
 const TKATryOut2Page = lazy(() => import("./pages/tka/TKATryOut2Page"));
 const ExamBrowserTryOut1Page = lazy(
@@ -1250,11 +1247,14 @@ const TKATryOut4Page = lazy(() => import("./pages/tka/TKATryOut4Page"));
 const TKATryOut5Page = lazy(() => import("./pages/tka/TKATryOut5Page"));
 const TKATryOut6Page = lazy(() => import("./pages/tka/TKATryOut6Page"));
 const TKATryOut7Page = lazy(() => import("./pages/tka/TKATryOut7Page"));
+const TKATryOut8Page = lazy(() => import("./pages/tka/TKATryOut8Page"));
+const TKATryOut9Page = lazy(() => import("./pages/tka/TKATryOut9Page"));
+const TKATryOut10Page = lazy(() => import("./pages/tka/TKATryOut10Page"));
 const TKALatihan3Page = lazy(() => import("./pages/tka/TKALatihan3Page"));
-const TKALatihan5Page = lazy(() => import("./pages/tka/TKALatihan5Page"));
 const TKALatihan6Page = lazy(() => import("./pages/tka/TKALatihan6Page"));
 const TKALatihan7Page = lazy(() => import("./pages/tka/TKALatihan7Page"));
 const TKALatihan8Page = lazy(() => import("./pages/tka/TKALatihan8Page"));
+const TKALatihan9Page = lazy(() => import("./pages/tka/TKALatihan9Page"));
 const TKASoalAsli2025Page = lazy(
   () => import("./pages/tka/TKASoalAsli2025Page"),
 );
@@ -5557,20 +5557,19 @@ const AppInner = () => {
                   path="/tka/paket-7"
                   element={<TKAPrediksiMatematika2026Paket7Page />}
                 />
-                <Route
-                  path="/tka/paket-9"
-                  element={<TKAPrediksiMatematika2026Paket9Page />}
-                />
                 <Route path="/tka/try-out-3" element={<TKATryOut3Page />} />
                 <Route path="/tka/try-out-4" element={<TKATryOut4Page />} />
                 <Route path="/tka/try-out-5" element={<TKATryOut5Page />} />
                 <Route path="/tka/try-out-6" element={<TKATryOut6Page />} />
                 <Route path="/tka/try-out-7" element={<TKATryOut7Page />} />
+                <Route path="/tka/try-out-8" element={<TKATryOut8Page />} />
+                <Route path="/tka/try-out-9" element={<TKATryOut9Page />} />
+                <Route path="/tka/try-out-10" element={<TKATryOut10Page />} />
                 <Route path="/tka/paket-13" element={<TKALatihan3Page />} />
-                <Route path="/tka/paket-15" element={<TKALatihan5Page />} />
                 <Route path="/tka/paket-16" element={<TKALatihan6Page />} />
                 <Route path="/tka/paket-17" element={<TKALatihan7Page />} />
                 <Route path="/tka/paket-18" element={<TKALatihan8Page />} />
+                <Route path="/tka/paket-19" element={<TKALatihan9Page />} />
                 <Route
                   path="/tka/soal-asli-2025"
                   element={<TKASoalAsli2025Page />}

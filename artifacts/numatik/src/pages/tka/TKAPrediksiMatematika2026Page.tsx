@@ -238,7 +238,7 @@ export const TKAPrediksiMatematikaPage = ({
       <main className="relative z-10 w-full max-w-3xl px-4 py-10">
         <TKAPredictionHeader
           packageNumber={packageNumber}
-          packageName={packageName}
+          packageName={packageName ?? `Prediksi TKA Matematika ${packageNumber}`}
           examTitle={examTitle}
           classLabel={classLabel}
           subjectLabel={subjectLabel}
