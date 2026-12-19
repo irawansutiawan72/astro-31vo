@@ -23,14 +23,14 @@ const packages = [
   {
     id: 3,
     label: "Prediksi TKA Matematika 3",
-    path: "/tka/paket-17",
+    path: "/tka/paket-3",
     soal: 30,
   },
-  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-7", soal: 30 },
+  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-4", soal: 30 },
   {
     id: 5,
     label: "Prediksi TKA Matematika 5",
-    path: "/tka/paket-16",
+    path: "/tka/paket-5",
     soal: 30,
   },
   {
@@ -42,25 +42,25 @@ const packages = [
   {
     id: 7,
     label: "Prediksi TKA Matematika 7",
-    path: "/tka/paket-13",
+    path: "/tka/paket-7",
     soal: 30,
   },
   {
     id: 8,
     label: "Prediksi TKA Matematika 8",
-    path: "/tka/paket-5",
+    path: "/tka/paket-8",
     soal: 30,
   },
   {
     id: 9,
     label: "Prediksi TKA Matematika 9",
-    path: "/tka/paket-18",
+    path: "/tka/paket-9",
     soal: 30,
   },
   {
     id: 10,
     label: "Prediksi TKA Matematika 10",
-    path: "/tka/paket-19",
+    path: "/tka/paket-10",
     soal: 30,
   },
 ];
@@ -401,17 +401,22 @@ const TKAPage = () => {
             TAHUN AJARAN 2026 - 2027
           </p>
           <p className="text-white/50 text-xs text-center font-body max-w-xs">
-            Pemantapan &amp; Persiapan TKA — Matematika Kelas IX
+            Pemantapan &amp; Persiapan TKA — Matematika
           </p>
-          <div className="mt-4 flex gap-5 items-center">
+          <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 items-center">
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <FileText className="w-3.5 h-3.5" />
-              <span>16 Prediksi</span>
+              <span>10 Prediksi</span>
+            </div>
+            <span className="text-white/20">·</span>
+            <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>10 Try Out</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
               <Target className="w-3.5 h-3.5" />
-              <span>480 Soal Total</span>
+              <span>600 Soal Total</span>
             </div>
             <span className="text-white/20">·</span>
             <div className="flex items-center gap-1.5 text-white/40 text-xs font-body">
@@ -619,7 +624,7 @@ const TKAPage = () => {
             </span>
             <span className="btn-copy">
               <span className="tt">TRY OUT MATEMATIKA 2026 - 2027</span>
-              <span className="chip">7 Paket</span>
+              <span className="chip">10 Paket</span>
             </span>
             <ChevronDown className="chev" aria-hidden="true" />
           </button>

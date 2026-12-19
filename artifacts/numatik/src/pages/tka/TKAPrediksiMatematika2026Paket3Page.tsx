@@ -7,7 +7,7 @@ import { InlineMath, BlockMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import TKAPredictionHeader from "./TKAPredictionHeader";
 
-const TKALatihan7Page = () => {
+const TKAPrediksiMatematika2026Paket3Page = () => {
   const navigate = useNavigate();
   const [expandedPembahasan, setExpandedPembahasan] = useState<Set<number>>(new Set());
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
@@ -1412,4 +1412,4 @@ const TKALatihan7Page = () => {
   );
 };
 
-export default TKALatihan7Page;
+export default TKAPrediksiMatematika2026Paket3Page;

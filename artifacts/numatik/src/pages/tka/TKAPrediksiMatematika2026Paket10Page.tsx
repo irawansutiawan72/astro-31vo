@@ -2,7 +2,7 @@ import { paket12Questions } from "@/data/tka/paket12Matematika";
 import { paket12Pembahasan } from "@/data/tka/paket12Pembahasan";
 import { TKAPrediksiMatematikaPage } from "./TKAPrediksiMatematika2026Page";
 
-const TKALatihan9Page = () => (
+const TKAPrediksiMatematika2026Paket10Page = () => (
   <TKAPrediksiMatematikaPage
     packageNumber={10}
     discussionSectionTitle="Tips dan Trik"
@@ -13,4 +13,4 @@ const TKALatihan9Page = () => (
   />
 );
 
-export default TKALatihan9Page;
+export default TKAPrediksiMatematika2026Paket10Page;

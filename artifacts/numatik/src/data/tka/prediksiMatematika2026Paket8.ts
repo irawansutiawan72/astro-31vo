@@ -4,10 +4,10 @@ const img = (number: number, count = 1) =>
   Array.from(
     { length: count },
     (_, index) =>
-      `/tka-prediksi-paket-5/q${String(number).padStart(2, "0")}-${String(index + 1).padStart(2, "0")}.png`,
+      `/tka-prediksi-paket-8/q${String(number).padStart(2, "0")}-${String(index + 1).padStart(2, "0")}.png`,
   );
 
-export const tkaPrediksiMatematika2026Paket5: TkaPredictionQuestion[] = [
+export const tkaPrediksiMatematika2026Paket8: TkaPredictionQuestion[] = [
   {
     kind: "single",
     number: 1,
@@ -328,7 +328,7 @@ export const tkaPrediksiMatematika2026Paket5: TkaPredictionQuestion[] = [
     answers: [0, 1, 3],
     explanation:
       "Jari-jari kolam = 7 m. EC = ED + DC = AB + DC = 7 + 14 = 21 m. Luas kolam setengah lingkaran = 77 m², dan panjang busur setengah lingkaran = πr = 22 m.",
-    images: ["/tka-prediksi-paket-5/q23-02.png"],
+    images: ["/tka-prediksi-paket-8/q23-02.png"],
   },
   {
     kind: "single",
@@ -339,7 +339,7 @@ export const tkaPrediksiMatematika2026Paket5: TkaPredictionQuestion[] = [
     answer: 1,
     explanation:
       "Luas daerah gabungan = luas persegi panjang ABDE + luas segitiga BDC − luas kolam. Hasilnya 7×14 + ½×14×14 − ½×(22/7)×7² = 98 + 98 − 77 = 119 m².",
-    images: ["/tka-prediksi-paket-5/q23-02.png"],
+    images: ["/tka-prediksi-paket-8/q23-02.png"],
   },
   {
     kind: "multiple",

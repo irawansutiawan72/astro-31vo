@@ -9413,7 +9413,6 @@ html.light-mode .division-zero-calculator-copy {
   --glow: 0 10px 24px -10px rgba(0, 0, 0, 0.7);
   --ic-base: #10182f;
   --chip-base: rgba(255, 255, 255, 0.06);
-  --shine: rgba(255, 255, 255, 0.14);
 }
 
 [data-theme="dark"] .tka-menu-page {
@@ -9569,19 +9568,7 @@ html.light-mode .division-zero-calculator-copy {
 }
 
 .tka-menu-page .btn::after {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    105deg,
-    transparent 35%,
-    var(--shine) 50%,
-    transparent 65%
-  );
-  content: "";
-  pointer-events: none;
-  transform: translateX(-120%);
-  transition: transform 0.6s ease;
+  content: none;
 }
 
 .tka-menu-page .btn > * {
@@ -9594,10 +9581,6 @@ html.light-mode .division-zero-calculator-copy {
   border-color: var(--k);
 }
 
-.tka-menu-page .btn:hover::after {
-  transform: translateX(120%);
-}
-
 .tka-menu-page .btn:active {
   transform: translateY(0) scale(0.99);
 }
@@ -9605,6 +9588,68 @@ html.light-mode .division-zero-calculator-copy {
 .tka-menu-page .btn:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+/* Polished, clearly pressable TKA menu buttons */
+.tka-menu-page .btn {
+  box-shadow:
+    var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.08);
+}
+
+.tka-menu-page .tka-menu-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom-color: rgba(15, 23, 42, 0.18) !important;
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+.tka-menu-page .tka-menu-item::after {
+  content: none;
+}
+
+.tka-menu-page .tka-menu-item > * {
+  position: relative;
+  z-index: 3;
+}
+
+.tka-menu-page .tka-menu-item:hover {
+  box-shadow:
+    0 7px 14px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+.tka-menu-page .tka-menu-item:active {
+  transform: translateY(1px) scale(0.995);
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.12),
+    inset 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .tka-menu-page
+  .btn {
+  border-color: color-mix(in srgb, var(--k) 58%, rgba(255, 255, 255, 0.8));
+  box-shadow:
+    0 8px 18px color-mix(in srgb, var(--k) 18%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -3px 0 rgba(15, 23, 42, 0.12);
+}
+
+:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .tka-menu-page
+  .tka-menu-item {
+  border-color: color-mix(in srgb, var(--c2) 22%, rgba(15, 23, 42, 0.12)) !important;
+  box-shadow:
+    0 4px 9px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(15, 23, 42, 0.1);
 }
 
 .tka-menu-page .ic {
@@ -9848,14 +9893,10 @@ html.light-mode .division-zero-calculator-copy {
 
 @media (prefers-reduced-motion: reduce) {
   .tka-menu-page .btn,
-  .tka-menu-page .btn::after,
   .tka-menu-page .chev svg,
-  .tka-menu-page .tka-accordion-panel {
+  .tka-menu-page .tka-accordion-panel,
+  .tka-menu-page .tka-menu-item {
     transition: none;
-  }
-
-  .tka-menu-page .btn::after {
-    display: none;
   }
 
   .tka-menu-page .btn:hover,
