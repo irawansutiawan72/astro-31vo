@@ -48,6 +48,12 @@ const packages = [
     path: "/tka/paket-15",
     soal: 30,
   },
+  {
+    id: 11,
+    label: "Prediksi TKA Matematika 11",
+    path: "/tka/paket-18",
+    soal: 30,
+  },
 ];
 
 const tryOutPackages = [

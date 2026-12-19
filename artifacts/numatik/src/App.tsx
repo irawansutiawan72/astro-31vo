@@ -1254,6 +1254,7 @@ const TKALatihan3Page = lazy(() => import("./pages/tka/TKALatihan3Page"));
 const TKALatihan5Page = lazy(() => import("./pages/tka/TKALatihan5Page"));
 const TKALatihan6Page = lazy(() => import("./pages/tka/TKALatihan6Page"));
 const TKALatihan7Page = lazy(() => import("./pages/tka/TKALatihan7Page"));
+const TKALatihan8Page = lazy(() => import("./pages/tka/TKALatihan8Page"));
 const TKASoalAsli2025Page = lazy(
   () => import("./pages/tka/TKASoalAsli2025Page"),
 );
@@ -5569,6 +5570,7 @@ const AppInner = () => {
                 <Route path="/tka/paket-15" element={<TKALatihan5Page />} />
                 <Route path="/tka/paket-16" element={<TKALatihan6Page />} />
                 <Route path="/tka/paket-17" element={<TKALatihan7Page />} />
+                <Route path="/tka/paket-18" element={<TKALatihan8Page />} />
                 <Route
                   path="/tka/soal-asli-2025"
                   element={<TKASoalAsli2025Page />}

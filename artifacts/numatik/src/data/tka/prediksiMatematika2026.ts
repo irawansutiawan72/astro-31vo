@@ -9,6 +9,9 @@ type QuestionBase = {
     image?: string;
     text: string;
   };
+  promptBefore?: string;
+  promptAfter?: string;
+  imageAfterTable?: boolean;
   images?: string[];
   optionImages?: string[];
   table?: { headers: string[]; rows: string[][] };

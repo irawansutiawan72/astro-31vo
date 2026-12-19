@@ -720,6 +720,12 @@ const SmaEksponenLogaritmaPage = () => {
                     Bilangan negatif berpangkat genap
                   </p>
                   <Formula tone="emerald">{"(-a)^{2k}=a^{2k}>0"}</Formula>
+                  <div className="mt-2 rounded-lg border border-emerald-300/20 bg-slate-950/35 p-2 text-center">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-emerald-200">
+                      Contoh
+                    </p>
+                    <InlineMath math={"(-3)^{98}=3^{98}"} />
+                  </div>
                   <p className="text-xs text-white/65">
                     Faktor negatif berpasangan, sehingga hasilnya positif.
                   </p>
@@ -729,6 +735,12 @@ const SmaEksponenLogaritmaPage = () => {
                     Bilangan negatif berpangkat ganjil
                   </p>
                   <Formula tone="rose">{"(-a)^{2k+1}=-a^{2k+1}<0"}</Formula>
+                  <div className="mt-2 rounded-lg border border-rose-300/20 bg-slate-950/35 p-2 text-center">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-rose-200">
+                      Contoh
+                    </p>
+                    <InlineMath math={"(-3)^{99}=-3^{99}"} />
+                  </div>
                   <p className="text-xs text-white/65">
                     Tersisa satu faktor negatif, sehingga hasilnya negatif.
                   </p>

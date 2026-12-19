@@ -272,6 +272,110 @@ export const TKAPrediksiMatematikaPage = ({
               imagePrefix === "/tka-prediksi-paket-9" ||
               (imagePrefix === "/tka-prediksi-paket-2" &&
                 [7, 14, 15, 29].includes(question.number));
+            const promptBefore =
+              question.promptBefore ??
+              (question.promptAfter ? "" : question.prompt);
+            const promptAfter = question.promptAfter;
+
+            const renderTable = () =>
+              question.table ? (
+                <div
+                  className={`mb-3 rounded-lg border border-white/10 bg-white/5 ${
+                    fitPortraitTable
+                      ? "min-w-0 max-w-full overflow-hidden p-2"
+                      : "overflow-x-auto p-3"
+                  }`}
+                >
+                  <table
+                    className={`w-full max-w-full border-collapse font-body text-white/80 ${
+                      fitPortraitTable
+                        ? "table-fixed text-[10px] leading-tight sm:text-xs"
+                        : "min-w-[400px] text-xs"
+                    }`}
+                  >
+                    {fitPortraitTable && question.table.headers.length === 4 && (
+                      <colgroup>
+                        {question.table.headers.map((header, index) => (
+                          <col
+                            key={header}
+                            style={{ width: index === 0 ? "18%" : "27.33%" }}
+                          />
+                        ))}
+                      </colgroup>
+                    )}
+                    <thead>
+                      <tr className="bg-white/10">
+                        {question.table.headers.map((header) => (
+                          <th
+                            key={header}
+                            className={`border border-white/15 text-left text-cyan-200 ${
+                              fitPortraitTable
+                                ? "break-words [overflow-wrap:anywhere] px-1 py-1"
+                                : "px-3 py-2"
+                            }`}
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {question.table.rows.map((row, rowIndex) => (
+                        <tr key={`${question.number}-${rowIndex}`}>
+                          {row.map((cell, cellIndex) => (
+                            <td
+                              key={`${question.number}-${rowIndex}-${cellIndex}`}
+                              className={`whitespace-pre-line border border-white/10 ${
+                                fitPortraitTable
+                                  ? "break-words [overflow-wrap:anywhere] px-1 py-1"
+                                  : "px-3 py-2"
+                              } ${cellIndex === 0 ? "font-bold text-cyan-300" : ""}`}
+                            >
+                              <MathText text={cell} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null;
+
+            const renderImages = () =>
+              question.images?.map((src, index) =>
+                imagePrefix === "/tka-prediksi-2026-2027" &&
+                packageNumber === 1 &&
+                question.number === 18 ? (
+                  <div
+                    key={src}
+                    className="mx-auto mb-4 w-full overflow-hidden rounded-xl border border-border bg-white"
+                  >
+                    <div className="aspect-[1280/375] overflow-hidden">
+                      <img
+                        src={src}
+                        alt={`Ilustrasi pola persegi soal ${question.number}`}
+                        loading="lazy"
+                        className="block h-auto w-full"
+                      />
+                    </div>
+                    <p className="px-2 pb-2 text-center text-xs text-black">
+                      Setiap persegi berukuran 5 cm × 5 cm
+                    </p>
+                  </div>
+                ) : (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`Ilustrasi soal ${question.number}, gambar ${index + 1}`}
+                    loading="lazy"
+                    className={`mx-auto mb-4 rounded-lg border border-border bg-white p-2 object-contain ${
+                      question.number === 8
+                        ? "max-h-28 w-auto max-w-[70%]"
+                        : "max-h-[28rem] w-full"
+                    }`}
+                  />
+                ),
+              );
 
             return (
               <section
@@ -304,106 +408,32 @@ export const TKAPrediksiMatematikaPage = ({
                     {question.number}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="mb-3 whitespace-pre-line font-body text-sm leading-relaxed text-white/90">
-                      <MathText text={question.prompt} />
-                    </p>
+                    {promptBefore && (
+                      <p className="mb-3 whitespace-pre-line font-body text-sm leading-relaxed text-white/90">
+                        <MathText text={promptBefore} />
+                      </p>
+                    )}
                     {question.promptMath && <BlockMath math={question.promptMath} />}
                   </div>
                 </div>
 
-                {question.table && (
-                  <div
-                    className={`mb-3 rounded-lg border border-white/10 bg-white/5 ${
-                      fitPortraitTable
-                        ? "min-w-0 max-w-full overflow-hidden p-2"
-                        : "overflow-x-auto p-3"
-                    }`}
-                  >
-                    <table
-                      className={`w-full max-w-full border-collapse font-body text-white/80 ${
-                        fitPortraitTable
-                          ? "table-fixed text-[10px] leading-tight sm:text-xs"
-                          : "min-w-[400px] text-xs"
-                      }`}
-                    >
-                      {fitPortraitTable && question.table.headers.length === 4 && (
-                        <colgroup>
-                          {question.table.headers.map((header, index) => (
-                            <col
-                              key={header}
-                              style={{ width: index === 0 ? "18%" : "27.33%" }}
-                            />
-                          ))}
-                        </colgroup>
-                      )}
-                      <thead>
-                        <tr className="bg-white/10">
-                          {question.table.headers.map((header) => (
-                            <th
-                              key={header}
-                              className={`border border-white/15 text-left text-cyan-200 ${
-                                fitPortraitTable
-                                  ? "break-words [overflow-wrap:anywhere] px-1 py-1"
-                                  : "px-3 py-2"
-                              }`}
-                            >
-                              {header}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {question.table.rows.map((row, rowIndex) => (
-                          <tr key={`${question.number}-${rowIndex}`}>
-                            {row.map((cell, cellIndex) => (
-                              <td
-                                key={`${question.number}-${rowIndex}-${cellIndex}`}
-                                className={`whitespace-pre-line border border-white/10 ${
-                                  fitPortraitTable
-                                    ? "break-words [overflow-wrap:anywhere] px-1 py-1"
-                                    : "px-3 py-2"
-                                } ${cellIndex === 0 ? "font-bold text-cyan-300" : ""}`}
-                              >
-                                <MathText text={cell} />
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                {question.imageAfterTable ? (
+                  <>
+                    {renderImages()}
+                    {renderTable()}
+                  </>
+                ) : (
+                  <>
+                    {renderTable()}
+                    {renderImages()}
+                  </>
                 )}
 
-                {question.images?.map((src, index) => (
-                  imagePrefix === "/tka-prediksi-2026-2027" &&
-                  packageNumber === 1 &&
-                  question.number === 18 ? (
-                    <div
-                      key={src}
-                      className="mx-auto mb-4 w-full overflow-hidden rounded-xl border border-border bg-white"
-                    >
-                      <div className="aspect-[1280/375] overflow-hidden">
-                        <img
-                          src={src}
-                          alt={`Ilustrasi pola persegi soal ${question.number}`}
-                          loading="lazy"
-                          className="block h-auto w-full"
-                        />
-                      </div>
-                      <p className="px-2 pb-2 text-center text-xs text-black">
-                        Setiap persegi berukuran 5 cm × 5 cm
-                      </p>
-                    </div>
-                  ) : (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`Ilustrasi soal ${question.number}, gambar ${index + 1}`}
-                      loading="lazy"
-                      className="mx-auto mb-4 max-h-[28rem] w-full rounded-lg border border-border bg-white p-2 object-contain"
-                    />
-                  )
-                ))}
+                {promptAfter && (
+                  <p className="mb-3 whitespace-pre-line font-body text-sm leading-relaxed text-white/90">
+                    <MathText text={promptAfter} />
+                  </p>
+                )}
 
                 {question.kind === "single" && (
                   <div className="grid gap-2 sm:grid-cols-2">
