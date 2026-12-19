@@ -22,7 +22,620 @@ const BentukUmumPage = () => {
   };
 
   const t =
-    language === "en"
+    language === "ms-MY" ? {
+          pageTitle: "BENTUK UMUM PERSAMAAN KUADRATIK",
+          subtitle: "Gred 9 · Persamaan Kuadratik · Bahan Matematik",
+          introHeader: "🚀 Apakah Persamaan Kuadratik?",
+          introCyan: (
+            <>
+              Persamaan kuadratik ialah persamaan polinomial berdarjah <strong>dua</strong> — maksudnya pemboleh ubah itu mempunyai kuasa tertinggi 2. Nama "kuadratik" berasal daripada perkataan Latin{" "}
+              <em>quadratus</em> yang bermaksud segi empat sama, kerana pemboleh ubahnya dikuasaduakan!
+            </>
+          ),
+          introParag:
+            "Bayangkan anda melambung bola ke udara 🏀. Lintasan bola itu membentuk lengkung (parabola) yang diperihalkan oleh persamaan kuadratik. Mahu tahu bila bola itu mendarat? Selesaikan persamaan kuadratik tersebut!",
+          introTip: (
+            <>
+              <strong>💡 Petua:</strong> Persamaan kuadratik sentiasa mempunyai paling banyak{" "}
+              <strong>dua punca</strong> (penyelesaian). Ini berbeza daripada persamaan linear yang hanya mempunyai satu punca.
+            </>
+          ),
+          rumusHeader: "📘 Bentuk Umum & Komponen Utama",
+          rumusSummaryTitle: "🎯 Ringkasan Penting",
+          rumusSummaryBody: "Setiap persamaan kuadratik boleh ditulis dalam bentuk piawai berikut:",
+          rumusCondition: (
+            <>
+              dengan syarat wajib:{" "}
+              <strong className="text-purple-300">
+                <InlineMath math="a \neq 0" />
+              </strong>
+              . Jika <InlineMath math="a = 0" />, persamaan itu menjadi linear (bukan kuadratik).
+            </>
+          ),
+          cardALabel: "Pekali",
+          cardADesc: (
+            <>
+              Pekali bagi <InlineMath math="x^2" />. Menentukan{" "}
+              <strong>arah parabola</strong> (terbuka ke atas/ke bawah) dan tidak boleh sama dengan 0.
+            </>
+          ),
+          cardBLabel: "Pekali",
+          cardBDesc: (
+            <>
+              Pekali bagi <InlineMath math="x" />. Boleh bernilai sifar. Mempengaruhi kedudukan paksi simetri parabola.
+            </>
+          ),
+          cardCLabel: "Pemalar",
+          cardCDesc: (
+            <>
+              Sebutan pemalar (tanpa pemboleh ubah). Boleh bernilai sifar. Menentukan{" "}
+              <InlineMath math="y" />pintasan-y bagi graf itu.
+            </>
+          ),
+          tableTitle: "📊 JADUAL PENGENALPASTIAN — CONTOH:",
+          tableEquation: "Persamaan",
+          rumusNote: (
+            <>
+              ⚠️ <strong>Nota Penting:</strong> Persamaan itu mesti ditulis semula dahulu dalam bentuk{" "}
+              <InlineMath math="ax^2 + bx + c = 0" /> (semua sebutan dipindahkan ke sebelah kiri, sebelah kanan = 0) sebelum mengenal pasti <InlineMath math="a" />, <InlineMath math="b" />,{" "}
+              <InlineMath math="c" />.
+            </>
+          ),
+          contohHeader: "📝 Latihan Soalan — Mengenal Pasti Bentuk Umum",
+          levelMap: { MUDAH: "MUDAH", SEDANG: "SEDERHANA", SULIT: "SUKAR" } as Record<string, string>,
+          exampleLabel: "Contoh",
+          solutionLabel: "📋 PENYELESAIAN:",
+          ex1soal: (
+            <>
+              Cari nilai <InlineMath math="a" />, <InlineMath math="b" />, dan{" "}
+              <InlineMath math="c" /> daripada persamaan <InlineMath math="3x^2 + 7x - 2 = 0" />.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                Persamaan itu sudah dalam bentuk <InlineMath math="ax^2 + bx + c = 0" />, kenal pasti terus:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="3x^2 + 7x + (-2) = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 3</strong>, <strong>b = 7</strong>, <strong>c = −2</strong>
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Cari <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> daripada{" "}
+              <InlineMath math="x^2 - 16 = 0" />.
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                Persamaan itu berbentuk{" "}
+                <InlineMath math="x^2 + 0 \cdot x - 16 = 0" />. Pekali{" "}
+                <InlineMath math="b = 0" /> kerana tiada sebutan <InlineMath math="x" /> .
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="1 \cdot x^2 + 0 \cdot x + (-16) = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = 0</strong>, <strong>c = −16</strong>
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Tulis semula dalam bentuk umum, kemudian kenal pasti <InlineMath math="a" />,{" "}
+              <InlineMath math="b" />, <InlineMath math="c" />:{" "}
+              <InlineMath math="5x^2 = 3x - 4" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                <strong>Langkah 1:</strong> Pindahkan semua sebutan ke sebelah kiri (sebelah kanan = 0):
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="5x^2 - 3x + 4 = 0" />
+              </div>
+              <p>
+                <strong>Langkah 2:</strong> Kenal pasti:
+              </p>
+              <p>
+                ✅ <strong>a = 5</strong>, <strong>b = −3</strong>, <strong>c = 4</strong>
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Cari <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> daripada:{" "}
+              <InlineMath math="(x+3)(x-5) = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <strong>Langkah 1:</strong> Kembangkan dua dwinomial itu (kaedah FOIL):
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 5x + 3x - 15 = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 2x - 15 = 0" />
+              </div>
+              <p>
+                <strong>Langkah 2:</strong> Kenal pasti:
+              </p>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = −2</strong>, <strong>c = −15</strong>
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Tulis semula dalam bentuk umum dan kenal pasti pekali-pekalinya:{" "}
+              <InlineMath math="\dfrac{x^2 - 1}{2} = 3x + 2" />
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                <strong>Langkah 1:</strong> Darabkan kedua-dua belah dengan 2 untuk menghapuskan pecahan:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 1 = 6x + 4" />
+              </div>
+              <p>
+                <strong>Langkah 2:</strong> Pindahkan semuanya ke sebelah kiri:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 6x - 5 = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = −6</strong>, <strong>c = −5</strong>
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Adakah persamaan <InlineMath math="(2x-1)^2 + 3 = 5x" /> ialah persamaan kuadratik? Jika ya, cari <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" />.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                <strong>Langkah 1:</strong> Kembangkan <InlineMath math="(2x-1)^2" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 4x + 1 + 3 = 5x" />
+              </div>
+              <p>
+                <strong>Langkah 2:</strong> Pindahkan semuanya ke sebelah kiri:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 4x + 4 - 5x = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 9x + 4 = 0" />
+              </div>
+              <p>
+                <strong>Langkah 3:</strong> Semak: <InlineMath math="a = 4 \neq 0" />, maka ini ialah{" "}
+                <strong>persamaan kuadratik</strong>. ✅
+              </p>
+              <p>
+                ✅ <strong>a = 4</strong>, <strong>b = −9</strong>, <strong>c = 4</strong>
+              </p>
+            </>
+          ),
+          backLabel: "Kembali ke Persamaan Kuadratik",
+        } : language === "zh-CN" ? {
+          pageTitle: "一元二次方程的一般形式",
+          subtitle: "九年级 · 一元二次方程 · 数学教材",
+          introHeader: "🚀 什么是一元二次方程？",
+          introCyan: (
+            <>
+              一元二次方程是<strong>二次</strong>多项式方程——也就是说，未知数的最高次数是 2。英文名称 “quadratic” 源自拉丁语{" "}<em>quadratus</em>，意思是“平方”，因为未知数是被平方的！
+            </>
+          ),
+          introParag:
+            "想象一下把球抛向空中 🏀。球的运动轨迹是一条曲线（抛物线），可以用一元二次方程来描述。想知道球什么时候落地吗？解这个一元二次方程就知道了！",
+          introTip: (
+            <>
+              <strong>💡 小提示：</strong> 一元二次方程最多有{" "}<strong>两个根</strong>（解）。这与只有一个解的一元一次方程不同。
+            </>
+          ),
+          rumusHeader: "📘 一般形式与主要组成部分",
+          rumusSummaryTitle: "🎯 重点总结",
+          rumusSummaryBody: "每个一元二次方程都可以写成下面的标准形式：",
+          rumusCondition: (
+            <>
+              必须满足条件：{" "}
+              <strong className="text-purple-300">
+                <InlineMath math="a \neq 0" />
+              </strong>
+              。如果 <InlineMath math="a = 0" />，方程就变成一元一次方程（不再是一元二次方程）。
+            </>
+          ),
+          cardALabel: "系数",
+          cardADesc: (
+            <>
+              <InlineMath math="x^2" /> 的系数。决定{" "}<strong>抛物线的开口方向</strong>（向上或向下），并且不能等于 0。
+            </>
+          ),
+          cardBLabel: "系数",
+          cardBDesc: (
+            <>
+              <InlineMath math="x" /> 的系数。可以等于零。影响抛物线对称轴的位置。
+            </>
+          ),
+          cardCLabel: "常数项",
+          cardCDesc: (
+            <>
+              常数项（不含未知数）。可以等于零。决定图像与 <InlineMath math="y" /> 轴的交点（截距）。
+            </>
+          ),
+          tableTitle: "📊 系数识别表——示例：",
+          tableEquation: "方程",
+          rumusNote: (
+            <>
+              ⚠️ <strong>重要提示：</strong>必须先把方程改写成{" "}
+              <InlineMath math="ax^2 + bx + c = 0" /> 的形式（所有项移到左边，右边 = 0），然后再确定 <InlineMath math="a" />、<InlineMath math="b" />、{" "}<InlineMath math="c" />。
+            </>
+          ),
+          contohHeader: "📝 练习题——识别一般形式",
+          levelMap: { MUDAH: "简单", SEDANG: "中等", SULIT: "困难" } as Record<string, string>,
+          exampleLabel: "例题",
+          solutionLabel: "📋 解答：",
+          ex1soal: (
+            <>
+              求出 <InlineMath math="a" />、<InlineMath math="b" /> 和{" "}<InlineMath math="c" /> 的值，方程为 <InlineMath math="3x^2 + 7x - 2 = 0" />。
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                方程已经是 <InlineMath math="ax^2 + bx + c = 0" /> 的形式，可以直接确定：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="3x^2 + 7x + (-2) = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 3</strong>, <strong>b = 7</strong>, <strong>c = −2</strong>
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              求出 <InlineMath math="a" />、<InlineMath math="b" />、<InlineMath math="c" />，方程为{" "}<InlineMath math="x^2 - 16 = 0" />。
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                方程可以写成{" "}<InlineMath math="x^2 + 0 \cdot x - 16 = 0" />。系数{" "}<InlineMath math="b = 0" />，因为没有 <InlineMath math="x" /> 项。
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="1 \cdot x^2 + 0 \cdot x + (-16) = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = 0</strong>, <strong>c = −16</strong>
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              先改写成一般形式，再确定 <InlineMath math="a" />、{" "}<InlineMath math="b" />、<InlineMath math="c" />：{" "}
+              <InlineMath math="5x^2 = 3x - 4" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                <strong>步骤 1：</strong> 把所有项移到左边（右边 = 0）：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="5x^2 - 3x + 4 = 0" />
+              </div>
+              <p>
+                <strong>步骤 2：</strong> 确定系数：
+              </p>
+              <p>
+                ✅ <strong>a = 5</strong>, <strong>b = −3</strong>, <strong>c = 4</strong>
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              求出 <InlineMath math="a" />、<InlineMath math="b" />、<InlineMath math="c" />，方程为：{" "}
+              <InlineMath math="(x+3)(x-5) = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <strong>步骤 1：</strong> 展开两个二项式（逐项相乘）：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 5x + 3x - 15 = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 2x - 15 = 0" />
+              </div>
+              <p>
+                <strong>步骤 2：</strong> 确定系数：
+              </p>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = −2</strong>, <strong>c = −15</strong>
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              改写成一般形式并确定各系数：{" "}
+              <InlineMath math="\dfrac{x^2 - 1}{2} = 3x + 2" />
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                <strong>步骤 1：</strong> 两边同乘 2，消去分母：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 1 = 6x + 4" />
+              </div>
+              <p>
+                <strong>步骤 2：</strong> 把所有项移到左边：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 6x - 5 = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = −6</strong>, <strong>c = −5</strong>
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              方程 <InlineMath math="(2x-1)^2 + 3 = 5x" /> 是一元二次方程吗？如果是，求出 <InlineMath math="a" />、<InlineMath math="b" />、<InlineMath math="c" />。
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                <strong>步骤 1：</strong> 展开 <InlineMath math="(2x-1)^2" />：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 4x + 1 + 3 = 5x" />
+              </div>
+              <p>
+                <strong>步骤 2：</strong> 把所有项移到左边：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 4x + 4 - 5x = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 9x + 4 = 0" />
+              </div>
+              <p>
+                <strong>步骤 3：</strong> 检验：<InlineMath math="a = 4 \neq 0" />，所以这是一个{" "}<strong>一元二次方程</strong>。✅
+              </p>
+              <p>
+                ✅ <strong>a = 4</strong>, <strong>b = −9</strong>, <strong>c = 4</strong>
+              </p>
+            </>
+          ),
+          backLabel: "返回一元二次方程",
+        } : language === "ru" ? {
+          pageTitle: "ОБЩИЙ ВИД КВАДРАТНОГО УРАВНЕНИЯ",
+          subtitle: "9 класс · Квадратные уравнения · Учебный материал по математике",
+          introHeader: "🚀 Что такое квадратное уравнение?",
+          introCyan: (
+            <>
+              Квадратное уравнение — это алгебраическое уравнение <strong>второй степени</strong>, то есть наибольшая степень переменной равна 2. Название «квадратное» происходит от латинского слова{" "}
+              <em>quadratus</em>, что означает «квадрат», потому что переменная возводится в квадрат!
+            </>
+          ),
+          introParag:
+            "Представьте, что вы подбросили мяч вверх 🏀. Траектория мяча — это кривая (парабола), которую описывает квадратное уравнение. Хотите узнать, когда мяч упадёт на землю? Решите квадратное уравнение!",
+          introTip: (
+            <>
+              <strong>💡 Подсказка:</strong> Квадратное уравнение всегда имеет не более{" "}
+              <strong>двух корней</strong> (решений). Этим оно отличается от линейного уравнения, у которого корень всего один.
+            </>
+          ),
+          rumusHeader: "📘 Общий вид и основные компоненты",
+          rumusSummaryTitle: "🎯 Краткий итог",
+          rumusSummaryBody: "Любое квадратное уравнение можно записать в следующем стандартном виде:",
+          rumusCondition: (
+            <>
+              при обязательном условии:{" "}
+              <strong className="text-purple-300">
+                <InlineMath math="a \neq 0" />
+              </strong>
+              . Если <InlineMath math="a = 0" />, уравнение становится линейным (а не квадратным).
+            </>
+          ),
+          cardALabel: "Коэффициент",
+          cardADesc: (
+            <>
+              Коэффициент при <InlineMath math="x^2" />. Определяет{" "}
+              <strong>направление ветвей параболы</strong> (вверх или вниз); не может быть равен 0.
+            </>
+          ),
+          cardBLabel: "Коэффициент",
+          cardBDesc: (
+            <>
+              Коэффициент при <InlineMath math="x" />. Может быть равен нулю. Влияет на положение оси симметрии параболы.
+            </>
+          ),
+          cardCLabel: "Свободный член",
+          cardCDesc: (
+            <>
+              Свободный член (слагаемое без переменной). Может быть равен нулю. Определяет точку пересечения графика с осью{" "}
+              <InlineMath math="y" />.
+            </>
+          ),
+          tableTitle: "📊 ТАБЛИЦА ОПРЕДЕЛЕНИЯ КОЭФФИЦИЕНТОВ — ПРИМЕРЫ:",
+          tableEquation: "Уравнение",
+          rumusNote: (
+            <>
+              ⚠️ <strong>Важное замечание:</strong> Сначала уравнение нужно записать в виде{" "}
+              <InlineMath math="ax^2 + bx + c = 0" /> (все слагаемые перенесены влево, справа 0), и только потом находить коэффициенты <InlineMath math="a" />, <InlineMath math="b" />,{" "}
+              <InlineMath math="c" />.
+            </>
+          ),
+          contohHeader: "📝 Практические задачи — определение общего вида",
+          levelMap: { MUDAH: "ЛЕГКО", SEDANG: "СРЕДНЕ", SULIT: "СЛОЖНО" } as Record<string, string>,
+          exampleLabel: "Пример",
+          solutionLabel: "📋 РЕШЕНИЕ:",
+          ex1soal: (
+            <>
+              Найдите значения <InlineMath math="a" />, <InlineMath math="b" /> и{" "}
+              <InlineMath math="c" /> из уравнения <InlineMath math="3x^2 + 7x - 2 = 0" />.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                Уравнение уже имеет вид <InlineMath math="ax^2 + bx + c = 0" />, поэтому коэффициенты видны сразу:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="3x^2 + 7x + (-2) = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 3</strong>, <strong>b = 7</strong>, <strong>c = −2</strong>
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Найдите <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> из уравнения{" "}
+              <InlineMath math="x^2 - 16 = 0" />.
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                Уравнение имеет вид{" "}
+                <InlineMath math="x^2 + 0 \cdot x - 16 = 0" />. Коэффициент{" "}
+                <InlineMath math="b = 0" />, так как слагаемое с <InlineMath math="x" /> отсутствует.
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="1 \cdot x^2 + 0 \cdot x + (-16) = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = 0</strong>, <strong>c = −16</strong>
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Запишите уравнение в общем виде, затем определите коэффициенты <InlineMath math="a" />,{" "}
+              <InlineMath math="b" />, <InlineMath math="c" />:{" "}
+              <InlineMath math="5x^2 = 3x - 4" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                <strong>Шаг 1:</strong> Перенесём все слагаемые влево (справа должно быть 0):
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="5x^2 - 3x + 4 = 0" />
+              </div>
+              <p>
+                <strong>Шаг 2:</strong> Определяем коэффициенты:
+              </p>
+              <p>
+                ✅ <strong>a = 5</strong>, <strong>b = −3</strong>, <strong>c = 4</strong>
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Найдите <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> из уравнения:{" "}
+              <InlineMath math="(x+3)(x-5) = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <strong>Шаг 1:</strong> Раскроем скобки (перемножим двучлены):
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 5x + 3x - 15 = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 2x - 15 = 0" />
+              </div>
+              <p>
+                <strong>Шаг 2:</strong> Определяем коэффициенты:
+              </p>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = −2</strong>, <strong>c = −15</strong>
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Запишите уравнение в общем виде и найдите коэффициенты:{" "}
+              <InlineMath math="\dfrac{x^2 - 1}{2} = 3x + 2" />
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                <strong>Шаг 1:</strong> Умножим обе части на 2, чтобы избавиться от дроби:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 1 = 6x + 4" />
+              </div>
+              <p>
+                <strong>Шаг 2:</strong> Перенесём всё влево:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 6x - 5 = 0" />
+              </div>
+              <p>
+                ✅ <strong>a = 1</strong>, <strong>b = −6</strong>, <strong>c = −5</strong>
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Является ли уравнение <InlineMath math="(2x-1)^2 + 3 = 5x" /> квадратным? Если да, найдите коэффициенты <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" />.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                <strong>Шаг 1:</strong> Раскроем <InlineMath math="(2x-1)^2" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 4x + 1 + 3 = 5x" />
+              </div>
+              <p>
+                <strong>Шаг 2:</strong> Перенесём всё влево:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 4x + 4 - 5x = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="4x^2 - 9x + 4 = 0" />
+              </div>
+              <p>
+                <strong>Шаг 3:</strong> Проверка: <InlineMath math="a = 4 \neq 0" />, значит, это{" "}
+                <strong>квадратное уравнение</strong>. ✅
+              </p>
+              <p>
+                ✅ <strong>a = 4</strong>, <strong>b = −9</strong>, <strong>c = 4</strong>
+              </p>
+            </>
+          ),
+          backLabel: "Назад к квадратным уравнениям",
+        } : language === "en"
       ? {
           pageTitle: "GENERAL FORM OF A QUADRATIC EQUATION",
           subtitle: "Grade 9 · Quadratic Equations · Math Material",

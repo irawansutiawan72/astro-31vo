@@ -16,76 +16,76 @@ const PenerapanKontekstualPage = () => {
 
   const t = {
     title:
-      language === "id" ? "PENERAPAN PERSAMAAN KUADRAT"
+      language === "ms-MY" ? "APLIKASI PERSAMAAN KUADRATIK" : language === "zh-CN" ? "一元二次方程的应用" : language === "ru" ? "ПРИМЕНЕНИЕ КВАДРАТНЫХ УРАВНЕНИЙ" : language === "id" ? "PENERAPAN PERSAMAAN KUADRAT"
       : language === "en" ? "QUADRATIC EQUATION APPLICATIONS"
       : "二次方程式の文脈的応用",
     subtitle:
-      language === "id" ? "Kelas 9 · Persamaan Kuadrat · Permasalahan Kontekstual"
+      language === "ms-MY" ? "Gred 9 · Persamaan Kuadratik · Soalan Kontekstual" : language === "zh-CN" ? "九年级 · 一元二次方程 · 情境应用题" : language === "ru" ? "9 класс · Квадратные уравнения · Прикладные задачи" : language === "id" ? "Kelas 9 · Persamaan Kuadrat · Permasalahan Kontekstual"
       : language === "en" ? "Grade 9 · Quadratic Equations · Contextual Problems"
       : "中学3年 · 二次方程式 · 文脈的問題",
     backLabel:
-      language === "id" ? "Kembali ke Persamaan Kuadrat"
+      language === "ms-MY" ? "Kembali ke Persamaan Kuadratik" : language === "zh-CN" ? "返回一元二次方程" : language === "ru" ? "Назад к квадратным уравнениям" : language === "id" ? "Kembali ke Persamaan Kuadrat"
       : language === "en" ? "Back to Quadratic Equations"
       : "二次方程式に戻る",
     introHeader:
-      language === "id" ? "🌍 Matematika dalam Kehidupan Nyata"
+      language === "ms-MY" ? "🌍 Matematik dalam Kehidupan Seharian" : language === "zh-CN" ? "🌍 生活中的数学" : language === "ru" ? "🌍 Математика в реальной жизни" : language === "id" ? "🌍 Matematika dalam Kehidupan Nyata"
       : language === "en" ? "🌍 Mathematics in Real Life"
       : "🌍 数学と現実の生活",
     teoriHeader:
-      language === "id" ? "📘 Langkah Menyelesaikan Soal Kontekstual"
+      language === "ms-MY" ? "📘 Langkah-langkah Menyelesaikan Soalan Kontekstual" : language === "zh-CN" ? "📘 解情境应用题的步骤" : language === "ru" ? "📘 Как решать прикладные задачи" : language === "id" ? "📘 Langkah Menyelesaikan Soal Kontekstual"
       : language === "en" ? "📘 Steps to Solve Contextual Problems"
       : "📘 文章題を解く手順",
     contohHeader:
-      language === "id" ? "📝 Soal Kontekstual — Penerapan Persamaan Kuadrat"
+      language === "ms-MY" ? "📝 Soalan Kontekstual — Aplikasi Persamaan Kuadratik" : language === "zh-CN" ? "📝 情境应用题——一元二次方程的应用" : language === "ru" ? "📝 Прикладные задачи — применение квадратных уравнений" : language === "id" ? "📝 Soal Kontekstual — Penerapan Persamaan Kuadrat"
       : language === "en" ? "📝 Contextual Problems — Quadratic Equation Applications"
       : "📝 文脈的問題 — 二次方程式の応用",
     problemWord:
-      language === "id" ? "Soal" : language === "en" ? "Problem" : "問題",
+      language === "ms-MY" ? "Soalan" : language === "zh-CN" ? "题目" : language === "ru" ? "Задача" : language === "id" ? "Soal" : language === "en" ? "Problem" : "問題",
     solutionLabel:
-      language === "id" ? "📋 PEMBAHASAN:" : language === "en" ? "📋 SOLUTION:" : "📋 解説：",
+      language === "ms-MY" ? "📋 PENYELESAIAN:" : language === "zh-CN" ? "📋 解答：" : language === "ru" ? "📋 РЕШЕНИЕ:" : language === "id" ? "📋 PEMBAHASAN:" : language === "en" ? "📋 SOLUTION:" : "📋 解説：",
     summaryLabel:
-      language === "id" ? "🎯 Ringkasan Intisari — 5 Langkah Emas"
+      language === "ms-MY" ? "🎯 Ringkasan Penting — 5 Langkah Emas" : language === "zh-CN" ? "🎯 重点总结——5 个黄金步骤" : language === "ru" ? "🎯 Краткий итог — 5 золотых шагов" : language === "id" ? "🎯 Ringkasan Intisari — 5 Langkah Emas"
       : language === "en" ? "🎯 Key Summary — 5 Golden Steps"
       : "🎯 要点まとめ — 黄金の5ステップ",
     // 5-step labels
-    step1Title: language === "id" ? "Baca & Pahami" : language === "en" ? "Read & Understand" : "読んで理解する",
+    step1Title: language === "ms-MY" ? "Baca & Fahami" : language === "zh-CN" ? "阅读并理解" : language === "ru" ? "Прочитайте и поймите" : language === "id" ? "Baca & Pahami" : language === "en" ? "Read & Understand" : "読んで理解する",
     step1Desc:
-      language === "id" ? "Identifikasi apa yang diketahui dan ditanyakan."
+      language === "ms-MY" ? "Kenal pasti apa yang diberi dan apa yang ditanya." : language === "zh-CN" ? "找出已知条件和所求问题。" : language === "ru" ? "Определите, что дано и что нужно найти." : language === "id" ? "Identifikasi apa yang diketahui dan ditanyakan."
       : language === "en" ? "Identify what is given and what is asked."
       : "既知の情報と求めるものを特定する。",
-    step2Title: language === "id" ? "Definisikan variabel" : language === "en" ? "Define variables" : "変数を定義する",
+    step2Title: language === "ms-MY" ? "Takrifkan pemboleh ubah" : language === "zh-CN" ? "设未知数" : language === "ru" ? "Введите переменные" : language === "id" ? "Definisikan variabel" : language === "en" ? "Define variables" : "変数を定義する",
     step2Desc:
-      language === "id" ? <>Misalkan besaran yang tidak diketahui dengan <InlineMath math="x" />.</>
+      language === "ms-MY" ? <>Katakan kuantiti yang tidak diketahui ialah <InlineMath math="x" />.</> : language === "zh-CN" ? <>设未知量为 <InlineMath math="x" />。</> : language === "ru" ? <>Обозначим неизвестную величину через <InlineMath math="x" />.</> : language === "id" ? <>Misalkan besaran yang tidak diketahui dengan <InlineMath math="x" />.</>
       : language === "en" ? <>Let the unknown quantity be <InlineMath math="x" />.</>
       : <><InlineMath math="x" /> を未知の量とおく。</>,
-    step3Title: language === "id" ? "Buat model matematika" : language === "en" ? "Build a mathematical model" : "数学モデルを作る",
+    step3Title: language === "ms-MY" ? "Bina model matematik" : language === "zh-CN" ? "建立数学模型" : language === "ru" ? "Составьте математическую модель" : language === "id" ? "Buat model matematika" : language === "en" ? "Build a mathematical model" : "数学モデルを作る",
     step3Desc:
-      language === "id" ? "Ubah soal menjadi persamaan kuadrat."
+      language === "ms-MY" ? "Tukarkan soalan itu kepada persamaan kuadratik." : language === "zh-CN" ? "把题目转化为一元二次方程。" : language === "ru" ? "Преобразуйте задачу в квадратное уравнение." : language === "id" ? "Ubah soal menjadi persamaan kuadrat."
       : language === "en" ? "Convert the problem into a quadratic equation."
       : "問題を二次方程式に変換する。",
-    step4Title: language === "id" ? "Selesaikan persamaan" : language === "en" ? "Solve the equation" : "方程式を解く",
+    step4Title: language === "ms-MY" ? "Selesaikan persamaan itu" : language === "zh-CN" ? "解方程" : language === "ru" ? "Решите уравнение" : language === "id" ? "Selesaikan persamaan" : language === "en" ? "Solve the equation" : "方程式を解く",
     step4Desc:
-      language === "id" ? "Gunakan pemfaktoran, rumus ABC, atau melengkapi kuadrat."
+      language === "ms-MY" ? "Gunakan pemfaktoran, rumus kuadratik, atau melengkapkan kuasa dua." : language === "zh-CN" ? "使用因式分解、求根公式或配方法。" : language === "ru" ? "Используйте разложение на множители, формулу корней или выделение полного квадрата." : language === "id" ? "Gunakan pemfaktoran, rumus ABC, atau melengkapi kuadrat."
       : language === "en" ? "Use factoring, the quadratic formula, or completing the square."
       : "因数分解・解の公式・平方完成を使う。",
-    step5Title: language === "id" ? "Interpretasi & validasi" : language === "en" ? "Interpret & validate" : "解釈・検証する",
+    step5Title: language === "ms-MY" ? "Tafsir & sahkan" : language === "zh-CN" ? "解释并检验" : language === "ru" ? "Истолкуйте и проверьте" : language === "id" ? "Interpretasi & validasi" : language === "en" ? "Interpret & validate" : "解釈・検証する",
     step5Desc:
-      language === "id" ? "Pilih solusi yang masuk akal sesuai konteks."
+      language === "ms-MY" ? "Pilih penyelesaian yang masuk akal dalam konteks soalan." : language === "zh-CN" ? "选出在实际情境中合理的解。" : language === "ru" ? "Выберите решение, которое имеет смысл в условиях задачи." : language === "id" ? "Pilih solusi yang masuk akal sesuai konteks."
       : language === "en" ? "Choose the solution that makes sense in context."
       : "文脈に合った解を選ぶ。",
     // Common solution words
     define:
-      language === "id" ? "Definisikan" : language === "en" ? "Define" : "定義",
+      language === "ms-MY" ? "Takrifkan" : language === "zh-CN" ? "设" : language === "ru" ? "Обозначим" : language === "id" ? "Definisikan" : language === "en" ? "Define" : "定義",
     letWord:
-      language === "id" ? "Misalkan" : language === "en" ? "Let" : "設定",
+      language === "ms-MY" ? "Katakan" : language === "zh-CN" ? "设" : language === "ru" ? "Пусть" : language === "id" ? "Misalkan" : language === "en" ? "Let" : "設定",
     factor:
-      language === "id" ? "Faktorkan" : language === "en" ? "Factor" : "因数分解",
+      language === "ms-MY" ? "Faktorkan" : language === "zh-CN" ? "因式分解" : language === "ru" ? "Разложим" : language === "id" ? "Faktorkan" : language === "en" ? "Factor" : "因数分解",
     model:
-      language === "id" ? "Model" : language === "en" ? "Model" : "モデル",
+      language === "ms-MY" ? "Model" : language === "zh-CN" ? "模型" : language === "ru" ? "Модель" : language === "id" ? "Model" : language === "en" ? "Model" : "モデル",
     andWord:
-      language === "id" ? "dan" : language === "en" ? "and" : "と",
+      language === "ms-MY" ? "dan" : language === "zh-CN" ? "和" : language === "ru" ? "и" : language === "id" ? "dan" : language === "en" ? "and" : "と",
     orWord:
-      language === "id" ? "atau" : language === "en" ? "or" : "または",
+      language === "ms-MY" ? "atau" : language === "zh-CN" ? "或" : language === "ru" ? "или" : language === "id" ? "atau" : language === "en" ? "or" : "または",
   };
 
   const toggleSection = (section: string) => {
@@ -113,7 +113,7 @@ const PenerapanKontekstualPage = () => {
   );
 
   const levelLabel = (level: "MUDAH" | "SEDANG" | "SULIT") =>
-    language === "id"
+    language === "ms-MY" ? ({ MUDAH: "MUDAH", SEDANG: "SEDERHANA", SULIT: "SUKAR" } as const)[level] : language === "zh-CN" ? ({ MUDAH: "简单", SEDANG: "中等", SULIT: "困难" } as const)[level] : language === "ru" ? ({ MUDAH: "ЛЕГКО", SEDANG: "СРЕДНЕ", SULIT: "СЛОЖНО" } as const)[level] : language === "id"
       ? level
       : language === "en"
       ? ({ MUDAH: "EASY", SEDANG: "MEDIUM", SULIT: "HARD" } as const)[level]
@@ -199,7 +199,7 @@ const PenerapanKontekstualPage = () => {
               <div className="px-5 pb-5 space-y-4">
                 <Box color="cyan">
                   <p className="font-body text-sm leading-relaxed">
-                    {language === "id"
+                    {language === "ms-MY" ? <>Persamaan kuadratik bukan sahaja terdapat dalam buku teks matematik — ia ada di mana-mana! Daripada <strong>lintasan bola yang dilambung</strong>, hinggalah <strong>reka bentuk kolam renang</strong>, <strong>pengiraan keuntungan perniagaan</strong>, dan <strong>laju kenderaan</strong>. Di sini, anda akan belajar menukarkan soalan bercerita kepada model matematik kuadratik.</> : language === "zh-CN" ? <>一元二次方程不只存在于数学课本里——它无处不在！从<strong>抛出的球的运动轨迹</strong>，到<strong>游泳池的设计</strong>、<strong>生意的利润计算</strong>，再到<strong>车辆的速度</strong>。在这里，你将学习把文字题转化为一元二次方程的数学模型。</> : language === "ru" ? <>Квадратные уравнения встречаются не только в школьных учебниках — они повсюду! От <strong>траектории брошенного мяча</strong> до <strong>проектирования бассейнов</strong>, <strong>расчёта прибыли бизнеса</strong> и <strong>скорости транспорта</strong>. Здесь вы научитесь переводить текстовые задачи на язык квадратных уравнений (математических моделей).</> : language === "id"
                       ? <>Persamaan kuadrat bukan hanya ada di buku matematika — ia muncul di mana-mana! Dari <strong>lintasan bola yang dilempar</strong>, <strong>desain kolam renang</strong>, <strong>perhitungan laba-rugi bisnis</strong>, hingga <strong>kecepatan kendaraan</strong>. Di sini, kamu akan belajar menerjemahkan soal cerita menjadi model matematika kuadrat.</>
                       : language === "en"
                       ? <>Quadratic equations are not just in math textbooks — they appear everywhere! From the <strong>trajectory of a thrown ball</strong>, to <strong>swimming pool design</strong>, <strong>business profit calculations</strong>, and <strong>vehicle speeds</strong>. Here, you will learn to translate word problems into quadratic mathematical models.</>
@@ -208,7 +208,7 @@ const PenerapanKontekstualPage = () => {
                 </Box>
                 <Box color="yellow">
                   <p className="font-body text-sm">
-                    {language === "id"
+                    {language === "ms-MY" ? <><strong>⚠️ Penting:</strong> Selepas mendapat punca, sentiasa <strong>semak kesesuaiannya</strong> dengan konteks soalan. Contohnya, panjang atau masa tidak boleh negatif!</> : language === "zh-CN" ? <><strong>⚠️ 重要：</strong>求出根之后，一定要<strong>检验它是否符合题意</strong>。例如，长度或时间不可能是负数！</> : language === "ru" ? <><strong>⚠️ Важно:</strong> После нахождения корней всегда <strong>проверяйте их соответствие</strong> условиям задачи. Например, длина или время не могут быть отрицательными!</> : language === "id"
                       ? <><strong>⚠️ Hal Penting:</strong> Setelah mendapat akar-akar, selalu <strong>periksa relevansinya</strong> dengan konteks soal. Misalnya, panjang atau waktu tidak bisa negatif!</>
                       : language === "en"
                       ? <><strong>⚠️ Important:</strong> After finding the roots, always <strong>check their relevance</strong> to the problem context. For example, length or time cannot be negative!</>
@@ -251,7 +251,7 @@ const PenerapanKontekstualPage = () => {
                 {/* Soal 1 — Bilangan bulat berurutan */}
                 <ExampleBlock level="MUDAH" no={1}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Hasil darab dua integer positif berturutan ialah 72. Cari kedua-dua integer itu! 🔢</> : language === "zh-CN" ? <>两个连续正整数的乘积是 72。求这两个整数！🔢</> : language === "ru" ? <>Произведение двух последовательных натуральных чисел равно 72. Найдите оба числа! 🔢</> : language === "id"
                       ? <>Hasil kali dua bilangan bulat positif berurutan adalah 72. Tentukan kedua bilangan tersebut! 🔢</>
                       : language === "en"
                       ? <>The product of two consecutive positive integers is 72. Find both integers! 🔢</>
@@ -260,7 +260,7 @@ const PenerapanKontekstualPage = () => {
                   pembahasan={<>
                     <p>
                       <strong>{t.define}:</strong>{" "}
-                      {language === "id"
+                      {language === "ms-MY" ? <>Integer pertama = <InlineMath math="x" />, integer kedua = <InlineMath math="x + 1" /></> : language === "zh-CN" ? <>第一个整数 = <InlineMath math="x" />，第二个整数 = <InlineMath math="x + 1" /></> : language === "ru" ? <>Первое число = <InlineMath math="x" />, второе число = <InlineMath math="x + 1" /></> : language === "id"
                         ? <>Bilangan pertama = <InlineMath math="x" />, bilangan kedua = <InlineMath math="x + 1" /></>
                         : language === "en"
                         ? <>First integer = <InlineMath math="x" />, second integer = <InlineMath math="x + 1" /></>
@@ -273,7 +273,7 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       <InlineMath math="x = 8" /> {t.orWord} <InlineMath math="x = -9" />{" "}
-                      ({language === "id"
+                      ({language === "ms-MY" ? "tidak sah kerana kedua-duanya mesti positif" : language === "zh-CN" ? "舍去，因为两个数都必须是正数" : language === "ru" ? "не подходит, так как оба числа должны быть положительными" : language === "id"
                         ? "tidak valid karena positif"
                         : language === "en"
                         ? "invalid since both must be positive"
@@ -281,7 +281,7 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       ✅{" "}
-                      {language === "id" ? "Kedua bilangan: " : language === "en" ? "The two integers are: " : "2つの整数は："}
+                      {language === "ms-MY" ? "Kedua-dua integer itu ialah: " : language === "zh-CN" ? "这两个整数是：" : language === "ru" ? "Эти два числа: " : language === "id" ? "Kedua bilangan: " : language === "en" ? "The two integers are: " : "2つの整数は："}
                       <strong>8 {t.andWord} 9</strong>
                     </p>
                   </>}
@@ -290,7 +290,7 @@ const PenerapanKontekstualPage = () => {
                 {/* Soal 2 — Kebun persegi panjang */}
                 <ExampleBlock level="MUDAH" no={2}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Sebuah taman berbentuk segi empat tepat mempunyai panjang 5 m lebih daripada lebarnya. Jika luasnya 84 m², cari ukuran taman itu! 🌿</> : language === "zh-CN" ? <>一个长方形花园的长比宽多 5 m。如果面积是 84 m²，求花园的长和宽！🌿</> : language === "ru" ? <>Длина прямоугольного сада на 5 m больше его ширины. Если площадь сада равна 84 m², найдите размеры сада! 🌿</> : language === "id"
                       ? <>Sebuah kebun berbentuk persegi panjang memiliki panjang 5 m lebih dari lebarnya. Jika luasnya 84 m², tentukan dimensi kebun! 🌿</>
                       : language === "en"
                       ? <>A rectangular garden has a length 5 m greater than its width. If the area is 84 m², find the dimensions of the garden! 🌿</>
@@ -299,7 +299,7 @@ const PenerapanKontekstualPage = () => {
                   pembahasan={<>
                     <p>
                       <strong>{t.letWord}:</strong>{" "}
-                      {language === "id"
+                      {language === "ms-MY" ? <>Lebar = <InlineMath math="x" /> m, Panjang = <InlineMath math="(x+5)" /> m</> : language === "zh-CN" ? <>宽 = <InlineMath math="x" /> m，长 = <InlineMath math="(x+5)" /> m</> : language === "ru" ? <>Ширина = <InlineMath math="x" /> m, длина = <InlineMath math="(x+5)" /> m</> : language === "id"
                         ? <>Lebar = <InlineMath math="x" /> m, Panjang = <InlineMath math="(x+5)" /> m</>
                         : language === "en"
                         ? <>Width = <InlineMath math="x" /> m, Length = <InlineMath math="(x+5)" /> m</>
@@ -312,7 +312,7 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       <InlineMath math="x = 7" />{" "}
-                      ({language === "id"
+                      ({language === "ms-MY" ? "kerana lebar tidak boleh negatif" : language === "zh-CN" ? "舍去，因为宽不能为负数" : language === "ru" ? "не подходит, так как ширина не может быть отрицательной" : language === "id"
                         ? "karena lebar tidak boleh negatif"
                         : language === "en"
                         ? "since width cannot be negative"
@@ -320,9 +320,9 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       ✅{" "}
-                      {language === "id" ? "Lebar = " : language === "en" ? "Width = " : "幅 = "}
+                      {language === "ms-MY" ? "Lebar = " : language === "zh-CN" ? "宽 = " : language === "ru" ? "Ширина = " : language === "id" ? "Lebar = " : language === "en" ? "Width = " : "幅 = "}
                       <strong>7 m</strong>,{" "}
-                      {language === "id" ? "Panjang = " : language === "en" ? "Length = " : "長さ = "}
+                      {language === "ms-MY" ? "Panjang = " : language === "zh-CN" ? "长 = " : language === "ru" ? "Длина = " : language === "id" ? "Panjang = " : language === "en" ? "Length = " : "長さ = "}
                       <strong>12 m</strong>
                     </p>
                   </>}
@@ -331,7 +331,7 @@ const PenerapanKontekstualPage = () => {
                 {/* Soal 3 — Bola dilempar */}
                 <ExampleBlock level="SEDANG" no={3}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Sebiji bola dilambung ke atas. Ketinggiannya (dalam meter) selepas <InlineMath math="t" /> saat dimodelkan sebagai <InlineMath math="h = -5t^2 + 20t + 1" />. Bilakah bola itu mencapai ketinggian 16 m? 🏀</> : language === "zh-CN" ? <>把一个球向上抛出。它在 <InlineMath math="t" /> 秒后的高度（单位：米）可以用 <InlineMath math="h = -5t^2 + 20t + 1" /> 表示。球什么时候达到 16 m 的高度？🏀</> : language === "ru" ? <>Мяч брошен вверх. Его высота (в метрах) через <InlineMath math="t" /> секунд задаётся формулой <InlineMath math="h = -5t^2 + 20t + 1" />. Через сколько секунд мяч окажется на высоте 16 m? 🏀</> : language === "id"
                       ? <>Sebuah bola dilempar ke atas dengan ketinggian (dalam meter) setelah <InlineMath math="t" /> detik dimodelkan sebagai <InlineMath math="h = -5t^2 + 20t + 1" />. Kapan bola kembali ke ketinggian 16 m? 🏀</>
                       : language === "en"
                       ? <>A ball is thrown upward. Its height (in meters) after <InlineMath math="t" /> seconds is modeled as <InlineMath math="h = -5t^2 + 20t + 1" />. When does the ball reach a height of 16 m? 🏀</>
@@ -339,7 +339,7 @@ const PenerapanKontekstualPage = () => {
                   }
                   pembahasan={<>
                     <p>
-                      {language === "id" ? <>代入 <InlineMath math="h = 16" />:</>
+                      {language === "ms-MY" ? <>Gantikan <InlineMath math="h = 16" />:</> : language === "zh-CN" ? <>代入 <InlineMath math="h = 16" />：</> : language === "ru" ? <>Подставим <InlineMath math="h = 16" />:</> : language === "id" ? <>代入 <InlineMath math="h = 16" />:</>
                       : language === "en" ? <>Substitute <InlineMath math="h = 16" />:</>
                       : <><InlineMath math="h = 16" /> を代入：</>}
                     </p>
@@ -351,12 +351,12 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       ✅ <InlineMath math="t = 1" />{" "}
-                      {language === "id" ? "detik (saat naik)"
+                      {language === "ms-MY" ? "saat (semasa bola naik)" : language === "zh-CN" ? "秒（上升时）" : language === "ru" ? "с (на пути вверх)" : language === "id" ? "detik (saat naik)"
                       : language === "en" ? "second (on the way up)"
                       : "秒（上昇時）"}{" "}
                       {t.andWord}{" "}
                       <InlineMath math="t = 3" />{" "}
-                      {language === "id" ? "detik (saat turun)"
+                      {language === "ms-MY" ? "saat (semasa bola turun)" : language === "zh-CN" ? "秒（下落时）" : language === "ru" ? "с (на пути вниз)" : language === "id" ? "detik (saat turun)"
                       : language === "en" ? "seconds (on the way down)"
                       : "秒（下降時）"}
                     </p>
@@ -366,7 +366,7 @@ const PenerapanKontekstualPage = () => {
                 {/* Soal 4 — Pedagang jeruk (CURRENCY LOCALIZED) */}
                 <ExampleBlock level="SEDANG" no={4}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Seorang penjual menjual <InlineMath math="x" /> biji oren sehari pada harga <InlineMath math="(20 - x)" /> ringgit sebiji. Jika jumlah hasil jualan ialah RM96, berapa biji oren yang terjual? 🍊</> : language === "zh-CN" ? <>一个小贩每天卖出 <InlineMath math="x" /> 个橙子，每个的价格是 <InlineMath math="(20 - x)" /> 元。如果总收入是 96 元，一共卖出了多少个橙子？🍊</> : language === "ru" ? <>Продавец продаёт <InlineMath math="x" /> апельсинов в день по цене <InlineMath math="(20 - x)" /> долларов за штуку. Если общая выручка равна $96, сколько апельсинов было продано? 🍊</> : language === "id"
                       ? <>Seorang pedagang menjual <InlineMath math="x" /> buah jeruk per hari dengan harga <InlineMath math="(20 - x)" /> ribu rupiah per buah. Jika pendapatannya Rp 96.000, berapa buah yang terjual? 🍊</>
                       : language === "en"
                       ? <>A vendor sells <InlineMath math="x" /> oranges per day at a price of <InlineMath math="(20 - x)" /> dollars each. If the total revenue is $96, how many oranges were sold? 🍊</>
@@ -375,7 +375,7 @@ const PenerapanKontekstualPage = () => {
                   pembahasan={<>
                     <p>
                       <strong>{t.model}:</strong>{" "}
-                      {language === "id"
+                      {language === "ms-MY" ? "Hasil jualan = kuantiti × harga" : language === "zh-CN" ? "收入 = 数量 × 单价" : language === "ru" ? "Выручка = количество × цена" : language === "id"
                         ? "Pendapatan = jumlah × harga"
                         : language === "en"
                         ? "Revenue = quantity × price"
@@ -389,7 +389,7 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       ✅ <InlineMath math="x = 8" /> {t.orWord} <InlineMath math="x = 12" />{" "}
-                      {language === "id" ? "buah (keduanya valid)"
+                      {language === "ms-MY" ? "biji oren (kedua-duanya sah)" : language === "zh-CN" ? "个橙子（两个都合理）" : language === "ru" ? "апельсинов (подходят оба значения)" : language === "id" ? "buah (keduanya valid)"
                       : language === "en" ? "oranges (both are valid)"
                       : "個（どちらも有効）"}
                     </p>
@@ -399,7 +399,7 @@ const PenerapanKontekstualPage = () => {
                 {/* Soal 5 — Kolam renang (unit meter = universal) */}
                 <ExampleBlock level="SULIT" no={5}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Sebuah kolam renang segi empat tepat berukuran 8 m × 6 m. Sebuah laluan berlebar seragam mengelilinginya pada semua sisi. Jika jumlah luas (kolam + laluan) ialah 120 m², cari lebar laluan itu! 🏊‍♂️</> : language === "zh-CN" ? <>一个长方形游泳池长 8 m、宽 6 m。池子四周有一条宽度相同的小路环绕。如果总面积（游泳池 + 小路）是 120 m²，求小路的宽度！🏊‍♂️</> : language === "ru" ? <>Прямоугольный бассейн имеет размеры 8 m × 6 m. Со всех сторон его окружает дорожка одинаковой ширины. Если общая площадь (бассейн + дорожка) равна 120 m², найдите ширину дорожки! 🏊‍♂️</> : language === "id"
                       ? <>Sebuah kolam renang berbentuk persegi panjang berukuran 8 m × 6 m. Di sekelilingnya terdapat jalan setapak dengan lebar yang sama. Jika luas total (kolam + jalan) adalah 120 m², tentukan lebar jalan! 🏊‍♂️</>
                       : language === "en"
                       ? <>A rectangular swimming pool measures 8 m × 6 m. A uniform-width path surrounds it on all sides. If the total area (pool + path) is 120 m², find the width of the path! 🏊‍♂️</>
@@ -408,14 +408,14 @@ const PenerapanKontekstualPage = () => {
                   pembahasan={<>
                     <p>
                       <strong>{t.letWord}</strong>{" "}
-                      {language === "id" ? "lebar jalan" : language === "en" ? "path width" : "通路の幅"}{" "}
+                      {language === "ms-MY" ? "lebar laluan" : language === "zh-CN" ? "小路宽度" : language === "ru" ? "ширина дорожки" : language === "id" ? "lebar jalan" : language === "en" ? "path width" : "通路の幅"}{" "}
                       = <InlineMath math="x" /> m
                     </p>
                     <p>
-                      {language === "id" ? "Dimensi total:" : language === "en" ? "Total dimensions:" : "全体の寸法："}
+                      {language === "ms-MY" ? "Jumlah ukuran:" : language === "zh-CN" ? "总尺寸：" : language === "ru" ? "Общие размеры:" : language === "id" ? "Dimensi total:" : language === "en" ? "Total dimensions:" : "全体の寸法："}
                       {" "}
-                      {language === "id" ? "panjang" : language === "en" ? "length" : "長さ"} = <InlineMath math="(8 + 2x)" />,{" "}
-                      {language === "id" ? "lebar" : language === "en" ? "width" : "幅"} = <InlineMath math="(6 + 2x)" />
+                      {language === "ms-MY" ? "panjang" : language === "zh-CN" ? "长" : language === "ru" ? "длина" : language === "id" ? "panjang" : language === "en" ? "length" : "長さ"} = <InlineMath math="(8 + 2x)" />,{" "}
+                      {language === "ms-MY" ? "lebar" : language === "zh-CN" ? "宽" : language === "ru" ? "ширина" : language === "id" ? "lebar" : language === "en" ? "width" : "幅"} = <InlineMath math="(6 + 2x)" />
                     </p>
                     <Dark><BlockMath math="(8 + 2x)(6 + 2x) = 120" /></Dark>
                     <Dark><BlockMath math="48 + 16x + 12x + 4x^2 = 120" /></Dark>
@@ -426,13 +426,13 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       <InlineMath math="x = 2" />{" "}
-                      ({language === "id" ? "nilai negatif tidak valid"
+                      ({language === "ms-MY" ? "nilai negatif tidak sah" : language === "zh-CN" ? "舍去，因为负值不合理" : language === "ru" ? "отрицательное значение не подходит" : language === "id" ? "nilai negatif tidak valid"
                       : language === "en" ? "negative value is invalid"
                       : "負の値は無効"})
                     </p>
                     <p>
                       ✅{" "}
-                      {language === "id" ? "Lebar jalan = " : language === "en" ? "Path width = " : "通路の幅 = "}
+                      {language === "ms-MY" ? "Lebar laluan = " : language === "zh-CN" ? "小路宽度 = " : language === "ru" ? "Ширина дорожки = " : language === "id" ? "Lebar jalan = " : language === "en" ? "Path width = " : "通路の幅 = "}
                       <strong>2 m</strong>
                     </p>
                   </>}
@@ -441,7 +441,7 @@ const PenerapanKontekstualPage = () => {
                 {/* Soal 6 — Kapal Pythagoras */}
                 <ExampleBlock level="SULIT" no={6}
                   soal={
-                    language === "id"
+                    language === "ms-MY" ? <>Sebuah kapal belayar <InlineMath math="x" /> km ke timur, kemudian membelok dan belayar <InlineMath math="(x+7)" /> km ke utara. Jarak garis lurus dari permulaan hingga penghujung ialah 13 km. Cari jarak yang dilalui ke arah timur! 🚢</> : language === "zh-CN" ? <>一艘船向东航行 <InlineMath math="x" /> km，然后转向，向北航行 <InlineMath math="(x+7)" /> km。起点到终点的直线距离是 13 km。求向东航行的距离！🚢</> : language === "ru" ? <>Корабль проплыл <InlineMath math="x" /> km на восток, затем повернул и проплыл <InlineMath math="(x+7)" /> km на север. Расстояние по прямой от начала до конца пути равно 13 km. Найдите расстояние, пройденное на восток! 🚢</> : language === "id"
                       ? <>Sebuah kapal berlayar ke arah timur sejauh <InlineMath math="x" /> km, kemudian berbelok ke utara sejauh <InlineMath math="(x+7)" /> km. Jarak lurus dari titik awal ke titik akhir adalah 13 km. Tentukan jarak yang ditempuh ke timur! 🚢</>
                       : language === "en"
                       ? <>A ship sails <InlineMath math="x" /> km east, then turns and sails <InlineMath math="(x+7)" /> km north. The straight-line distance from start to end is 13 km. Find the distance traveled east! 🚢</>
@@ -449,7 +449,7 @@ const PenerapanKontekstualPage = () => {
                   }
                   pembahasan={<>
                     <p>
-                      {language === "id" ? <>Gunakan <strong>Teorema Pythagoras</strong>:</>
+                      {language === "ms-MY" ? <>Gunakan <strong>Teorem Pythagoras</strong>:</> : language === "zh-CN" ? <>运用<strong>勾股定理</strong>：</> : language === "ru" ? <>Применим <strong>теорему Пифагора</strong>:</> : language === "id" ? <>Gunakan <strong>Teorema Pythagoras</strong>:</>
                       : language === "en" ? <>Apply the <strong>Pythagorean Theorem</strong>:</>
                       : <><strong>ピタゴラスの定理</strong>を使う：</>}
                     </p>
@@ -462,15 +462,15 @@ const PenerapanKontekstualPage = () => {
                     </p>
                     <p>
                       <InlineMath math="x = 5" />{" "}
-                      ({language === "id" ? "jarak tidak boleh negatif"
+                      ({language === "ms-MY" ? "jarak tidak boleh negatif" : language === "zh-CN" ? "舍去，因为距离不能为负数" : language === "ru" ? "расстояние не может быть отрицательным" : language === "id" ? "jarak tidak boleh negatif"
                       : language === "en" ? "distance cannot be negative"
                       : "距離は負になれない"})
                     </p>
                     <p>
                       ✅{" "}
-                      {language === "id" ? "Jarak ke timur = " : language === "en" ? "Distance east = " : "東への距離 = "}
+                      {language === "ms-MY" ? "Jarak ke timur = " : language === "zh-CN" ? "向东的距离 = " : language === "ru" ? "Расстояние на восток = " : language === "id" ? "Jarak ke timur = " : language === "en" ? "Distance east = " : "東への距離 = "}
                       <strong>5 km</strong>,{" "}
-                      {language === "id" ? "ke utara = " : language === "en" ? "north = " : "北への距離 = "}
+                      {language === "ms-MY" ? "utara = " : language === "zh-CN" ? "向北 = " : language === "ru" ? "на север = " : language === "id" ? "ke utara = " : language === "en" ? "north = " : "北への距離 = "}
                       <strong>12 km</strong>
                     </p>
                   </>}

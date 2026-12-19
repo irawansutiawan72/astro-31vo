@@ -22,7 +22,635 @@ const PelengkapKuadratPage = () => {
   };
 
   const t =
-    language === "en"
+    language === "ms-MY" ? {
+          pageTitle: "PUNCA PERSAMAAN KUADRATIK — MELENGKAPKAN KUASA DUA",
+          subtitle: "Gred 9 · Persamaan Kuadratik · Bahan Matematik",
+          introHeader: "🧩 Apakah Melengkapkan Kuasa Dua?",
+          introCyan: (
+            <>
+              Melengkapkan kuasa dua ialah kaedah menulis semula persamaan kuadratik kepada bentuk{" "}
+              <InlineMath math="(x + p)^2 = q" />, yang mudah diselesaikan. Teknik ini juga digunakan untuk <strong>menerbitkan rumus kuadratik</strong>!
+            </>
+          ),
+          introOrangeTitle: "🔑 Identiti Utama:",
+          introOrangeNote: (
+            <>
+              Perhatikan: pekali bagi <InlineMath math="x" /> ialah <InlineMath math="2p" />, dan pemalarnya ialah{" "}
+              <InlineMath math="p^2 = \left(\frac{2p}{2}\right)^2" />. Inilah helah utamanya!
+            </>
+          ),
+          introTip: (
+            <>
+              <strong>💡 Helah Utama:</strong> Untuk melengkapkan kuasa dua daripada{" "}
+              <InlineMath math="x^2 + bx" />, tambahkan{" "}
+              <InlineMath math="\left(\dfrac{b}{2}\right)^2" /> kepada kedua-dua belah.
+            </>
+          ),
+          teoriHeader: "📘 Langkah-langkah Melengkapkan Kuasa Dua",
+          teoriSummaryTitle: "🎯 Ringkasan Penting",
+          teoriSummaryBody: (
+            <>
+              Untuk menyelesaikan <InlineMath math="ax^2 + bx + c = 0" /> dengan melengkapkan kuasa dua:
+            </>
+          ),
+          teoriSteps: [
+            <>
+              Jika <InlineMath math="a \neq 1" />, bahagikan seluruh persamaan dengan{" "}
+              <InlineMath math="a" />
+            </>,
+            <>
+              Pindahkan pemalar ke sebelah kanan:{" "}
+              <InlineMath math="x^2 + \frac{b}{a}x = -\frac{c}{a}" />
+            </>,
+            <>
+              Tambahkan <InlineMath math="\left(\frac{b}{2a}\right)^2" /> kepada kedua-dua belah
+            </>,
+            <>
+              Tulis sebelah kiri sebagai kuasa dua sempurna:{" "}
+              <InlineMath math="\left(x + \frac{b}{2a}\right)^2 = \ldots" />
+            </>,
+            <>
+              Ambil punca kuasa dua kedua-dua belah, kemudian selesaikan untuk <InlineMath math="x" />
+            </>,
+          ],
+          contohHeader: "📝 Latihan Soalan — Melengkapkan Kuasa Dua",
+          levelMap: { MUDAH: "MUDAH", SEDANG: "SEDERHANA", SULIT: "SUKAR" } as Record<string, string>,
+          exampleLabel: "Contoh",
+          solutionLabel: "📋 PENYELESAIAN:",
+          ex1soal: (
+            <>
+              Selesaikan <InlineMath math="x^2 + 6x + 5 = 0" /> dengan melengkapkan kuasa dua.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                <strong>Langkah 1:</strong> Pindahkan pemalar ke sebelah kanan:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 6x = -5" />
+              </div>
+              <p>
+                <strong>Langkah 2:</strong> Tambahkan{" "}
+                <InlineMath math="\left(\frac{6}{2}\right)^2 = 9" /> kepada kedua-dua belah:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 6x + 9 = -5 + 9 = 4" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x + 3)^2 = 4" />
+              </div>
+              <p>
+                <strong>Langkah 3:</strong> Ambil punca kuasa dua: <InlineMath math="x + 3 = \pm 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = -1" /> dan <InlineMath math="x_2 = -5" />
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Selesaikan <InlineMath math="x^2 - 8x + 12 = 0" />
+            </>
+          ),
+          ex2sol: (
+            <>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x = -12" />
+              </div>
+              <p>
+                Tambahkan <InlineMath math="\left(\frac{-8}{2}\right)^2 = 16" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x + 16 = 4 \implies (x-4)^2 = 4" />
+              </div>
+              <p>
+                <InlineMath math="x - 4 = \pm 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 6" /> dan <InlineMath math="x_2 = 2" />
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Selesaikan <InlineMath math="x^2 + 5x - 14 = 0" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 5x = 14" />
+              </div>
+              <p>
+                Tambahkan <InlineMath math="\left(\frac{5}{2}\right)^2 = \frac{25}{4}" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 5x + \frac{25}{4} = 14 + \frac{25}{4} = \frac{81}{4}" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="\left(x + \frac{5}{2}\right)^2 = \frac{81}{4}" />
+              </div>
+              <p>
+                <InlineMath math="x + \frac{5}{2} = \pm \frac{9}{2}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> dan <InlineMath math="x_2 = -7" />
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Selesaikan <InlineMath math="2x^2 - 8x - 10 = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <strong>Langkah 1:</strong> Bahagikan dengan 2:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 4x - 5 = 0 \implies x^2 - 4x = 5" />
+              </div>
+              <p>Tambahkan 4:</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x-2)^2 = 9 \implies x - 2 = \pm 3" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 5" /> dan <InlineMath math="x_2 = -1" />
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Selesaikan <InlineMath math="3x^2 + 6x - 24 = 0" /> dengan melengkapkan kuasa dua.
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                Bahagikan dengan 3: <InlineMath math="x^2 + 2x - 8 = 0" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 2x = 8" />
+              </div>
+              <p>
+                Tambahkan <InlineMath math="\left(\frac{2}{2}\right)^2 = 1" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x+1)^2 = 9 \implies x+1 = \pm 3" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> dan <InlineMath math="x_2 = -4" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Selesaikan <InlineMath math="4x^2 - 4x - 3 = 0" /> dengan melengkapkan kuasa dua.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                Bahagikan dengan 4: <InlineMath math="x^2 - x - \frac{3}{4} = 0" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - x = \frac{3}{4}" />
+              </div>
+              <p>
+                Tambahkan <InlineMath math="\frac{1}{4}" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="\left(x - \frac{1}{2}\right)^2 = \frac{3}{4} + \frac{1}{4} = 1" />
+              </div>
+              <p>
+                <InlineMath math="x - \frac{1}{2} = \pm 1" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = \frac{3}{2}" /> dan{" "}
+                <InlineMath math="x_2 = -\frac{1}{2}" />
+              </p>
+            </>
+          ),
+          backLabel: "Kembali ke Persamaan Kuadratik",
+        } : language === "zh-CN" ? {
+          pageTitle: "一元二次方程的根——配方法",
+          subtitle: "九年级 · 一元二次方程 · 数学教材",
+          introHeader: "🧩 什么是配方法？",
+          introCyan: (
+            <>
+              配方法是把一元二次方程改写成{" "}<InlineMath math="(x + p)^2 = q" /> 的形式，这样的方程很容易求解。这个技巧还可以用来<strong>推导求根公式</strong>！
+            </>
+          ),
+          introOrangeTitle: "🔑 关键恒等式：",
+          introOrangeNote: (
+            <>
+              注意：<InlineMath math="x" /> 的系数是 <InlineMath math="2p" />，而常数项是{" "}<InlineMath math="p^2 = \left(\frac{2p}{2}\right)^2" />。这就是关键技巧！
+            </>
+          ),
+          introTip: (
+            <>
+              <strong>💡 核心技巧：</strong>要从{" "}<InlineMath math="x^2 + bx" /> 配成完全平方，就在方程两边同时加上{" "}<InlineMath math="\left(\dfrac{b}{2}\right)^2" />。
+            </>
+          ),
+          teoriHeader: "📘 配方法的步骤",
+          teoriSummaryTitle: "🎯 重点总结",
+          teoriSummaryBody: (
+            <>
+              用配方法解 <InlineMath math="ax^2 + bx + c = 0" />：
+            </>
+          ),
+          teoriSteps: [
+            <>
+              如果 <InlineMath math="a \neq 1" />，先把整个方程除以{" "}<InlineMath math="a" />
+            </>,
+            <>
+              把常数项移到右边：{" "}<InlineMath math="x^2 + \frac{b}{a}x = -\frac{c}{a}" />
+            </>,
+            <>
+              两边同时加上 <InlineMath math="\left(\frac{b}{2a}\right)^2" />
+            </>,
+            <>
+              把左边写成完全平方：{" "}
+              <InlineMath math="\left(x + \frac{b}{2a}\right)^2 = \ldots" />
+            </>,
+            <>
+              两边开平方，解出 <InlineMath math="x" />
+            </>,
+          ],
+          contohHeader: "📝 练习题——配方法",
+          levelMap: { MUDAH: "简单", SEDANG: "中等", SULIT: "困难" } as Record<string, string>,
+          exampleLabel: "例题",
+          solutionLabel: "📋 解答：",
+          ex1soal: (
+            <>
+              用配方法解 <InlineMath math="x^2 + 6x + 5 = 0" />。
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                <strong>步骤 1：</strong> 把常数项移到右边：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 6x = -5" />
+              </div>
+              <p>
+                <strong>步骤 2：</strong> 两边同时加上{" "}<InlineMath math="\left(\frac{6}{2}\right)^2 = 9" />：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 6x + 9 = -5 + 9 = 4" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x + 3)^2 = 4" />
+              </div>
+              <p>
+                <strong>步骤 3：</strong> 开平方：<InlineMath math="x + 3 = \pm 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = -1" /> 和 <InlineMath math="x_2 = -5" />
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              解 <InlineMath math="x^2 - 8x + 12 = 0" />
+            </>
+          ),
+          ex2sol: (
+            <>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x = -12" />
+              </div>
+              <p>
+                加上 <InlineMath math="\left(\frac{-8}{2}\right)^2 = 16" />：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x + 16 = 4 \implies (x-4)^2 = 4" />
+              </div>
+              <p>
+                <InlineMath math="x - 4 = \pm 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 6" /> 和 <InlineMath math="x_2 = 2" />
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              解 <InlineMath math="x^2 + 5x - 14 = 0" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 5x = 14" />
+              </div>
+              <p>
+                加上 <InlineMath math="\left(\frac{5}{2}\right)^2 = \frac{25}{4}" />：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 5x + \frac{25}{4} = 14 + \frac{25}{4} = \frac{81}{4}" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="\left(x + \frac{5}{2}\right)^2 = \frac{81}{4}" />
+              </div>
+              <p>
+                <InlineMath math="x + \frac{5}{2} = \pm \frac{9}{2}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> 和 <InlineMath math="x_2 = -7" />
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              解 <InlineMath math="2x^2 - 8x - 10 = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <strong>步骤 1：</strong> 除以 2：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 4x - 5 = 0 \implies x^2 - 4x = 5" />
+              </div>
+              <p>加上 4：</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x-2)^2 = 9 \implies x - 2 = \pm 3" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 5" /> 和 <InlineMath math="x_2 = -1" />
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              用配方法解 <InlineMath math="3x^2 + 6x - 24 = 0" />。
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                除以 3： <InlineMath math="x^2 + 2x - 8 = 0" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 2x = 8" />
+              </div>
+              <p>
+                加上 <InlineMath math="\left(\frac{2}{2}\right)^2 = 1" />：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x+1)^2 = 9 \implies x+1 = \pm 3" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> 和 <InlineMath math="x_2 = -4" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              用配方法解 <InlineMath math="4x^2 - 4x - 3 = 0" />。
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                除以 4： <InlineMath math="x^2 - x - \frac{3}{4} = 0" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - x = \frac{3}{4}" />
+              </div>
+              <p>
+                加上 <InlineMath math="\frac{1}{4}" />：
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="\left(x - \frac{1}{2}\right)^2 = \frac{3}{4} + \frac{1}{4} = 1" />
+              </div>
+              <p>
+                <InlineMath math="x - \frac{1}{2} = \pm 1" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = \frac{3}{2}" /> 和{" "}<InlineMath math="x_2 = -\frac{1}{2}" />
+              </p>
+            </>
+          ),
+          backLabel: "返回一元二次方程",
+        } : language === "ru" ? {
+          pageTitle: "КОРНИ КВАДРАТНОГО УРАВНЕНИЯ — ВЫДЕЛЕНИЕ ПОЛНОГО КВАДРАТА",
+          subtitle: "9 класс · Квадратные уравнения · Учебный материал по математике",
+          introHeader: "🧩 Что такое выделение полного квадрата?",
+          introCyan: (
+            <>
+              Выделение полного квадрата — это способ преобразовать квадратное уравнение к виду{" "}
+              <InlineMath math="(x + p)^2 = q" />, которое легко решить. Этот приём также используется, чтобы <strong>вывести формулу корней квадратного уравнения</strong>!
+            </>
+          ),
+          introOrangeTitle: "🔑 Ключевое тождество:",
+          introOrangeNote: (
+            <>
+              Обратите внимание: коэффициент при <InlineMath math="x" /> равен <InlineMath math="2p" />, а свободный член равен{" "}
+              <InlineMath math="p^2 = \left(\frac{2p}{2}\right)^2" />. Вот главный секрет!
+            </>
+          ),
+          introTip: (
+            <>
+              <strong>💡 Главный приём:</strong> Чтобы дополнить до полного квадрата выражение{" "}
+              <InlineMath math="x^2 + bx" />, прибавьте{" "}
+              <InlineMath math="\left(\dfrac{b}{2}\right)^2" /> к обеим частям.
+            </>
+          ),
+          teoriHeader: "📘 Шаги выделения полного квадрата",
+          teoriSummaryTitle: "🎯 Краткий итог",
+          teoriSummaryBody: (
+            <>
+              Чтобы решить <InlineMath math="ax^2 + bx + c = 0" /> методом выделения полного квадрата:
+            </>
+          ),
+          teoriSteps: [
+            <>
+              Если <InlineMath math="a \neq 1" />, разделим всё уравнение на{" "}
+              <InlineMath math="a" />
+            </>,
+            <>
+              Перенесём свободный член вправо:{" "}
+              <InlineMath math="x^2 + \frac{b}{a}x = -\frac{c}{a}" />
+            </>,
+            <>
+              Прибавим <InlineMath math="\left(\frac{b}{2a}\right)^2" /> к обеим частям
+            </>,
+            <>
+              Запишем левую часть как полный квадрат:{" "}
+              <InlineMath math="\left(x + \frac{b}{2a}\right)^2 = \ldots" />
+            </>,
+            <>
+              Извлечём квадратный корень из обеих частей и найдём <InlineMath math="x" />
+            </>,
+          ],
+          contohHeader: "📝 Практические задачи — выделение полного квадрата",
+          levelMap: { MUDAH: "ЛЕГКО", SEDANG: "СРЕДНЕ", SULIT: "СЛОЖНО" } as Record<string, string>,
+          exampleLabel: "Пример",
+          solutionLabel: "📋 РЕШЕНИЕ:",
+          ex1soal: (
+            <>
+              Решите <InlineMath math="x^2 + 6x + 5 = 0" /> методом выделения полного квадрата.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                <strong>Шаг 1:</strong> Перенесём свободный член вправо:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 6x = -5" />
+              </div>
+              <p>
+                <strong>Шаг 2:</strong> Прибавим{" "}
+                <InlineMath math="\left(\frac{6}{2}\right)^2 = 9" /> к обеим частям:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 6x + 9 = -5 + 9 = 4" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x + 3)^2 = 4" />
+              </div>
+              <p>
+                <strong>Шаг 3:</strong> Извлечём квадратный корень: <InlineMath math="x + 3 = \pm 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = -1" /> и <InlineMath math="x_2 = -5" />
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Решите <InlineMath math="x^2 - 8x + 12 = 0" />
+            </>
+          ),
+          ex2sol: (
+            <>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x = -12" />
+              </div>
+              <p>
+                Прибавим <InlineMath math="\left(\frac{-8}{2}\right)^2 = 16" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x + 16 = 4 \implies (x-4)^2 = 4" />
+              </div>
+              <p>
+                <InlineMath math="x - 4 = \pm 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 6" /> и <InlineMath math="x_2 = 2" />
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Решите <InlineMath math="x^2 + 5x - 14 = 0" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 5x = 14" />
+              </div>
+              <p>
+                Прибавим <InlineMath math="\left(\frac{5}{2}\right)^2 = \frac{25}{4}" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 5x + \frac{25}{4} = 14 + \frac{25}{4} = \frac{81}{4}" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="\left(x + \frac{5}{2}\right)^2 = \frac{81}{4}" />
+              </div>
+              <p>
+                <InlineMath math="x + \frac{5}{2} = \pm \frac{9}{2}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> и <InlineMath math="x_2 = -7" />
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Решите <InlineMath math="2x^2 - 8x - 10 = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <strong>Шаг 1:</strong> Разделим на 2:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 4x - 5 = 0 \implies x^2 - 4x = 5" />
+              </div>
+              <p>Прибавим 4:</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x-2)^2 = 9 \implies x - 2 = \pm 3" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 5" /> и <InlineMath math="x_2 = -1" />
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Решите <InlineMath math="3x^2 + 6x - 24 = 0" /> методом выделения полного квадрата.
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                Разделим на 3: <InlineMath math="x^2 + 2x - 8 = 0" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 + 2x = 8" />
+              </div>
+              <p>
+                Прибавим <InlineMath math="\left(\frac{2}{2}\right)^2 = 1" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x+1)^2 = 9 \implies x+1 = \pm 3" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> и <InlineMath math="x_2 = -4" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Решите <InlineMath math="4x^2 - 4x - 3 = 0" /> методом выделения полного квадрата.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                Разделим на 4: <InlineMath math="x^2 - x - \frac{3}{4} = 0" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - x = \frac{3}{4}" />
+              </div>
+              <p>
+                Прибавим <InlineMath math="\frac{1}{4}" />:
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="\left(x - \frac{1}{2}\right)^2 = \frac{3}{4} + \frac{1}{4} = 1" />
+              </div>
+              <p>
+                <InlineMath math="x - \frac{1}{2} = \pm 1" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = \frac{3}{2}" /> и{" "}
+                <InlineMath math="x_2 = -\frac{1}{2}" />
+              </p>
+            </>
+          ),
+          backLabel: "Назад к квадратным уравнениям",
+        } : language === "en"
       ? {
           pageTitle: "QUADRATIC EQUATION ROOTS — COMPLETING THE SQUARE",
           subtitle: "Grade 9 · Quadratic Equations · Math Material",

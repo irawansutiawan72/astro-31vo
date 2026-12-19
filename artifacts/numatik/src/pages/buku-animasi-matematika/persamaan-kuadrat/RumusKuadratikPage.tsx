@@ -22,7 +22,570 @@ const RumusKuadratikPage = () => {
   };
 
   const t =
-    language === "en"
+    language === "ms-MY" ? {
+          pageTitle: "PUNCA PERSAMAAN KUADRATIK — RUMUS KUADRATIK",
+          subtitle: "Gred 9 · Persamaan Kuadratik · Bahan Matematik",
+          introHeader: "🚀 Rumus Paling Hebat — Rumus ABC!",
+          introCyan: (
+            <>
+              Rumus kuadratik (sering dipanggil <strong>rumus ABC</strong>) is the ultimate
+              tool for finding the roots of a quadratic equation. No matter how complex the equation
+              — as long as it is in the form <InlineMath math="ax^2 + bx + c = 0" /> dengan{" "}
+              <InlineMath math="a \neq 0" />, rumus ini sentiasa berfungsi!
+            </>
+          ),
+          introTip: (
+            <>
+              <strong>💡 Bila hendak menggunakan rumus ini?</strong> Gunakan rumus kuadratik apabila persamaan itu <strong>tidak boleh difaktorkan</strong> dengan mudah, atau apabila pekali-pekalinya ialah nombor besar atau pecahan.
+            </>
+          ),
+          teoriHeader: "📘 Rumus Kuadratik & Cara Membacanya",
+          teoriSummaryTitle: "🎯 Ringkasan Penting",
+          teoriSummaryBody: (
+            <>
+              Bagi setiap persamaan <InlineMath math="ax^2 + bx + c = 0" />, puncanya ialah:
+            </>
+          ),
+          teoriPmNote: (
+            <>
+              Tanda <InlineMath math="\pm" /> bermaksud terdapat <strong>dua</strong> penyelesaian: satu menggunakan <InlineMath math="+" />, satu menggunakan <InlineMath math="-" />.
+            </>
+          ),
+          root1Label: "Punca pertama (guna tanda +)",
+          root2Label: "Punca kedua (guna tanda −)",
+          stepsTitle: "🔑 LANGKAH PENGGUNAAN:",
+          steps: [
+            <>
+              Pastikan bentuknya: <InlineMath math="ax^2 + bx + c = 0" />
+            </>,
+            <>
+              Kenal pasti nilai <InlineMath math="a" />, <InlineMath math="b" />,{" "}
+              <InlineMath math="c" />
+            </>,
+            <>
+              Hitung nilai di bawah tanda punca: <InlineMath math="D = b^2 - 4ac" />
+            </>,
+            <>Gantikan ke dalam rumus</>,
+            <>Permudahkan</>,
+          ],
+          contohHeader: "📝 Latihan Soalan — Rumus Kuadratik",
+          levelMap: { MUDAH: "MUDAH", SEDANG: "SEDERHANA", SULIT: "SUKAR" } as Record<string, string>,
+          exampleLabel: "Contoh",
+          solutionLabel: "📋 PENYELESAIAN:",
+          ex1soal: (
+            <>
+              Cari punca bagi <InlineMath math="x^2 - 5x + 6 = 0" /> dengan menggunakan rumus kuadratik.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = -5,\; c = 6" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(6)}}{2(1)} = \frac{5 \pm \sqrt{25-24}}{2} = \frac{5 \pm 1}{2}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{5+1}{2} = 3" />,{" "}
+                <InlineMath math="x_2 = \dfrac{5-1}{2} = 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 3" /> dan <InlineMath math="x_2 = 2" />
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Selesaikan: <InlineMath math="x^2 + 4x - 5 = 0" />
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = 4,\; c = -5" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-4 \pm \sqrt{16 + 20}}{2} = \frac{-4 \pm \sqrt{36}}{2} = \frac{-4 \pm 6}{2}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{-4+6}{2} = 1" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-4-6}{2} = -5" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 1" /> dan <InlineMath math="x_2 = -5" />
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Cari punca bagi: <InlineMath math="2x^2 - 3x - 2 = 0" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                <InlineMath math="a = 2,\; b = -3,\; c = -2" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{3 \pm \sqrt{9 + 16}}{4} = \frac{3 \pm \sqrt{25}}{4} = \frac{3 \pm 5}{4}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{3+5}{4} = 2" />,{" "}
+                <InlineMath math="x_2 = \dfrac{3-5}{4} = -\dfrac{1}{2}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> dan <InlineMath math="x_2 = -\tfrac{1}{2}" />
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Selesaikan: <InlineMath math="3x^2 + x - 4 = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <InlineMath math="a = 3,\; b = 1,\; c = -4" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 1 + 48 = 49 \Rightarrow \sqrt{D} = 7" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-1 \pm 7}{6}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{6}{6} = 1" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-8}{6} = -\dfrac{4}{3}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 1" /> dan <InlineMath math="x_2 = -\tfrac{4}{3}" />
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Selesaikan: <InlineMath math="x^2 - 4x + 1 = 0" /> (jawapan dalam bentuk surd).
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = -4,\; c = 1" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 16 - 4 = 12 \Rightarrow \sqrt{12} = 2\sqrt{3}" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 2 + \sqrt{3}" /> dan{" "}
+                <InlineMath math="x_2 = 2 - \sqrt{3}" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Diberi <InlineMath math="5x^2 - 2x - 7 = 0" />. Cari punca-puncanya dan sahkan hasilnya.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                <InlineMath math="a = 5,\; b = -2,\; c = -7" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 4 + 140 = 144 \Rightarrow \sqrt{D} = 12" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{2 \pm 12}{10}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{14}{10} = \dfrac{7}{5}" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-10}{10} = -1" />
+              </p>
+              <p>
+                <strong>Pengesahan</strong> <InlineMath math="x_2 = -1" />:{" "}
+                <InlineMath math="5(1) - 2(-1) - 7 = 5 + 2 - 7 = 0" /> ✅
+              </p>
+            </>
+          ),
+          backLabel: "Kembali ke Persamaan Kuadratik",
+        } : language === "zh-CN" ? {
+          pageTitle: "一元二次方程的根——求根公式",
+          subtitle: "九年级 · 一元二次方程 · 数学教材",
+          introHeader: "🚀 最强大的公式——ABC 公式！",
+          introCyan: (
+            <>
+              求根公式（常称为 <strong>ABC 公式</strong>）是求一元二次方程的根的终极工具。无论方程多么复杂——只要它是 <InlineMath math="ax^2 + bx + c = 0" /> 的形式，并且{" "}<InlineMath math="a \neq 0" />，这个公式总是有效！
+            </>
+          ),
+          introTip: (
+            <>
+              <strong>💡 什么时候用这个公式？</strong>当方程<strong>不容易因式分解</strong>，或者系数是较大的数或分数时，就用求根公式。
+            </>
+          ),
+          teoriHeader: "📘 求根公式及其读法",
+          teoriSummaryTitle: "🎯 重点总结",
+          teoriSummaryBody: (
+            <>
+              对于每个方程 <InlineMath math="ax^2 + bx + c = 0" />，它的根是：
+            </>
+          ),
+          teoriPmNote: (
+            <>
+              <InlineMath math="\pm" /> 符号表示有<strong>两个</strong>解：一个取 <InlineMath math="+" />，一个取 <InlineMath math="-" />。
+            </>
+          ),
+          root1Label: "第一个根（取 + 号）",
+          root2Label: "第二个根（取 − 号）",
+          stepsTitle: "🔑 使用步骤：",
+          steps: [
+            <>
+              确认方程的形式：<InlineMath math="ax^2 + bx + c = 0" />
+            </>,
+            <>
+              确定 <InlineMath math="a" />、<InlineMath math="b" />、{" "}<InlineMath math="c" /> 的值
+            </>,
+            <>
+              计算根号下的值：<InlineMath math="D = b^2 - 4ac" />
+            </>,
+            <>代入公式</>,
+            <>化简</>,
+          ],
+          contohHeader: "📝 练习题——求根公式",
+          levelMap: { MUDAH: "简单", SEDANG: "中等", SULIT: "困难" } as Record<string, string>,
+          exampleLabel: "例题",
+          solutionLabel: "📋 解答：",
+          ex1soal: (
+            <>
+              用求根公式求 <InlineMath math="x^2 - 5x + 6 = 0" /> 的根。
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = -5,\; c = 6" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(6)}}{2(1)} = \frac{5 \pm \sqrt{25-24}}{2} = \frac{5 \pm 1}{2}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{5+1}{2} = 3" />,{" "}
+                <InlineMath math="x_2 = \dfrac{5-1}{2} = 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 3" /> 和 <InlineMath math="x_2 = 2" />
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              解：<InlineMath math="x^2 + 4x - 5 = 0" />
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = 4,\; c = -5" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-4 \pm \sqrt{16 + 20}}{2} = \frac{-4 \pm \sqrt{36}}{2} = \frac{-4 \pm 6}{2}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{-4+6}{2} = 1" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-4-6}{2} = -5" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 1" /> 和 <InlineMath math="x_2 = -5" />
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              求根：<InlineMath math="2x^2 - 3x - 2 = 0" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                <InlineMath math="a = 2,\; b = -3,\; c = -2" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{3 \pm \sqrt{9 + 16}}{4} = \frac{3 \pm \sqrt{25}}{4} = \frac{3 \pm 5}{4}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{3+5}{4} = 2" />,{" "}
+                <InlineMath math="x_2 = \dfrac{3-5}{4} = -\dfrac{1}{2}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> 和 <InlineMath math="x_2 = -\tfrac{1}{2}" />
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              解：<InlineMath math="3x^2 + x - 4 = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <InlineMath math="a = 3,\; b = 1,\; c = -4" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 1 + 48 = 49 \Rightarrow \sqrt{D} = 7" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-1 \pm 7}{6}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{6}{6} = 1" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-8}{6} = -\dfrac{4}{3}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 1" /> 和 <InlineMath math="x_2 = -\tfrac{4}{3}" />
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              解：<InlineMath math="x^2 - 4x + 1 = 0" />（答案用根式表示）。
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = -4,\; c = 1" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 16 - 4 = 12 \Rightarrow \sqrt{12} = 2\sqrt{3}" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 2 + \sqrt{3}" /> 和{" "}<InlineMath math="x_2 = 2 - \sqrt{3}" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              已知 <InlineMath math="5x^2 - 2x - 7 = 0" />。求它的根并验证结果。
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                <InlineMath math="a = 5,\; b = -2,\; c = -7" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 4 + 140 = 144 \Rightarrow \sqrt{D} = 12" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{2 \pm 12}{10}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{14}{10} = \dfrac{7}{5}" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-10}{10} = -1" />
+              </p>
+              <p>
+                <strong>验证</strong> <InlineMath math="x_2 = -1" />：{" "}
+                <InlineMath math="5(1) - 2(-1) - 7 = 5 + 2 - 7 = 0" /> ✅
+              </p>
+            </>
+          ),
+          backLabel: "返回一元二次方程",
+        } : language === "ru" ? {
+          pageTitle: "КОРНИ КВАДРАТНОГО УРАВНЕНИЯ — ФОРМУЛА КОРНЕЙ",
+          subtitle: "9 класс · Квадратные уравнения · Учебный материал по математике",
+          introHeader: "🚀 Самая мощная формула — формула корней!",
+          introCyan: (
+            <>
+              Формула корней квадратного уравнения (её ещё называют <strong>формулой ABC</strong>) — главный инструмент для нахождения корней. Как бы сложно ни выглядело уравнение, лишь бы оно имело вид <InlineMath math="ax^2 + bx + c = 0" /> при условии{" "}
+              <InlineMath math="a \neq 0" />, эта формула всегда работает!
+            </>
+          ),
+          introTip: (
+            <>
+              <strong>💡 Когда использовать эту формулу?</strong> Применяйте формулу корней, когда уравнение <strong>не удаётся легко разложить на множители</strong>, или когда коэффициенты — большие числа или дроби.
+            </>
+          ),
+          teoriHeader: "📘 Формула корней и как её читать",
+          teoriSummaryTitle: "🎯 Краткий итог",
+          teoriSummaryBody: (
+            <>
+              Для каждого уравнения <InlineMath math="ax^2 + bx + c = 0" />, его корни находятся по формуле:
+            </>
+          ),
+          teoriPmNote: (
+            <>
+              Знак <InlineMath math="\pm" /> означает, что существуют <strong>два</strong> решения: одно со знаком <InlineMath math="+" />, другое со знаком <InlineMath math="-" />.
+            </>
+          ),
+          root1Label: "Первый корень (со знаком +)",
+          root2Label: "Второй корень (со знаком −)",
+          stepsTitle: "🔑 ШАГИ ПРИМЕНЕНИЯ:",
+          steps: [
+            <>
+              Убедитесь, что уравнение имеет вид: <InlineMath math="ax^2 + bx + c = 0" />
+            </>,
+            <>
+              Определите значения <InlineMath math="a" />, <InlineMath math="b" />,{" "}
+              <InlineMath math="c" />
+            </>,
+            <>
+              Вычислите значение под корнем: <InlineMath math="D = b^2 - 4ac" />
+            </>,
+            <>Подставьте в формулу</>,
+            <>Упростите</>,
+          ],
+          contohHeader: "📝 Практические задачи — формула корней",
+          levelMap: { MUDAH: "ЛЕГКО", SEDANG: "СРЕДНЕ", SULIT: "СЛОЖНО" } as Record<string, string>,
+          exampleLabel: "Пример",
+          solutionLabel: "📋 РЕШЕНИЕ:",
+          ex1soal: (
+            <>
+              Найдите корни уравнения <InlineMath math="x^2 - 5x + 6 = 0" /> по формуле корней.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = -5,\; c = 6" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(1)(6)}}{2(1)} = \frac{5 \pm \sqrt{25-24}}{2} = \frac{5 \pm 1}{2}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{5+1}{2} = 3" />,{" "}
+                <InlineMath math="x_2 = \dfrac{5-1}{2} = 2" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 3" /> и <InlineMath math="x_2 = 2" />
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Решите: <InlineMath math="x^2 + 4x - 5 = 0" />
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = 4,\; c = -5" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-4 \pm \sqrt{16 + 20}}{2} = \frac{-4 \pm \sqrt{36}}{2} = \frac{-4 \pm 6}{2}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{-4+6}{2} = 1" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-4-6}{2} = -5" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 1" /> и <InlineMath math="x_2 = -5" />
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Найдите корни уравнения: <InlineMath math="2x^2 - 3x - 2 = 0" />
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                <InlineMath math="a = 2,\; b = -3,\; c = -2" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{3 \pm \sqrt{9 + 16}}{4} = \frac{3 \pm \sqrt{25}}{4} = \frac{3 \pm 5}{4}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{3+5}{4} = 2" />,{" "}
+                <InlineMath math="x_2 = \dfrac{3-5}{4} = -\dfrac{1}{2}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 2" /> и <InlineMath math="x_2 = -\tfrac{1}{2}" />
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Решите: <InlineMath math="3x^2 + x - 4 = 0" />
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                <InlineMath math="a = 3,\; b = 1,\; c = -4" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 1 + 48 = 49 \Rightarrow \sqrt{D} = 7" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{-1 \pm 7}{6}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{6}{6} = 1" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-8}{6} = -\dfrac{4}{3}" />
+              </p>
+              <p>
+                ✅ <InlineMath math="x_1 = 1" /> и <InlineMath math="x_2 = -\tfrac{4}{3}" />
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Решите: <InlineMath math="x^2 - 4x + 1 = 0" /> (ответ запишите с радикалами).
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                <InlineMath math="a = 1,\; b = -4,\; c = 1" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 16 - 4 = 12 \Rightarrow \sqrt{12} = 2\sqrt{3}" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1 = 2 + \sqrt{3}" /> и{" "}
+                <InlineMath math="x_2 = 2 - \sqrt{3}" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Дано <InlineMath math="5x^2 - 2x - 7 = 0" />. Найдите его корни и проверьте результат.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                <InlineMath math="a = 5,\; b = -2,\; c = -7" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="D = 4 + 140 = 144 \Rightarrow \sqrt{D} = 12" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x = \frac{2 \pm 12}{10}" />
+              </div>
+              <p>
+                <InlineMath math="x_1 = \dfrac{14}{10} = \dfrac{7}{5}" />,{" "}
+                <InlineMath math="x_2 = \dfrac{-10}{10} = -1" />
+              </p>
+              <p>
+                <strong>Проверка</strong> <InlineMath math="x_2 = -1" />:{" "}
+                <InlineMath math="5(1) - 2(-1) - 7 = 5 + 2 - 7 = 0" /> ✅
+              </p>
+            </>
+          ),
+          backLabel: "Назад к квадратным уравнениям",
+        } : language === "en"
       ? {
           pageTitle: "QUADRATIC EQUATION ROOTS — QUADRATIC FORMULA",
           subtitle: "Grade 9 · Quadratic Equations · Math Material",

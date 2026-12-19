@@ -22,7 +22,571 @@ const MenyusunPKBaruPage = () => {
   };
 
   const t =
-    language === "en"
+    language === "ms-MY" ? {
+          pageTitle: "MEMBENTUK PERSAMAAN KUADRATIK BAHARU",
+          subtitle: "Gred 9 · Persamaan Kuadratik · Bahan Matematik",
+          introHeader: "🏗️ Membina Persamaan daripada Punca-puncanya",
+          introCyan: (
+            <>
+              Selama ini kita belajar untuk <em>mencari punca sesuatu persamaan</em>. Kini kita terbalikkan keadaannya:{" "}
+              <strong>diberi punca-puncanya, bina persamaannya!</strong> Ia seperti menyusun teka-teki daripada kepingan yang sudah anda ketahui.
+            </>
+          ),
+          introMethodsLabel: "Terdapat dua kaedah utama:",
+          method1Title: "Kaedah 1: Langsung",
+          method1Desc: (
+            <>
+              Daripada faktor <InlineMath math="(x - x_1)(x - x_2) = 0" />
+            </>
+          ),
+          method2Title: "Kaedah 2: Rumus Vieta",
+          method2Desc: "Gunakan hasil tambah dan hasil darab punca.",
+          teoriHeader: "📘 Rumus Vieta & Membentuk Persamaan Kuadratik Baharu",
+          teoriSummaryTitle: "🎯 Ringkasan Penting",
+          teoriSummaryBody: (
+            <>
+              Jika <InlineMath math="x_1" /> dan <InlineMath math="x_2" /> ialah punca-punca bagi{" "}
+              <InlineMath math="ax^2 + bx + c = 0" />, kemudian <strong>Rumus Vieta</strong> dipenuhi:
+            </>
+          ),
+          sumLabel: "Hasil Tambah Punca",
+          productLabel: "Hasil Darab Punca",
+          formTitle: "🏗️ Membentuk Persamaan Baharu",
+          formBody: (
+            <>
+              Jika punca-punca <InlineMath math="x_1" /> dan <InlineMath math="x_2" /> diketahui, bentuk persamaannya:
+            </>
+          ),
+          tipBody: (
+            <>
+              <strong>💡 Petua:</strong> Ingat coraknya —{" "}
+              <em>pekali bagi x ialah negatif hasil tambah punca</em>, dan{" "}
+              <em>pemalar ialah hasil darab punca</em>!
+            </>
+          ),
+          contohHeader: "📝 Latihan Soalan — Membentuk Persamaan Kuadratik Baharu",
+          levelMap: { MUDAH: "MUDAH", SEDANG: "SEDERHANA", SULIT: "SUKAR" } as Record<string, string>,
+          exampleLabel: "Contoh",
+          solutionLabel: "📋 PENYELESAIAN:",
+          ex1soal: (
+            <>
+              Bentuk persamaan kuadratik yang punca-puncanya ialah <InlineMath math="3" /> dan{" "}
+              <InlineMath math="5" />.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>Kaedah langsung:</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x - 3)(x - 5) = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x + 15 = 0" />
+              </div>
+              <p>
+                ✅ Persamaan: <strong><InlineMath math="x^2 - 8x + 15 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Bentuk persamaan kuadratik yang punca-puncanya ialah <InlineMath math="-2" /> dan{" "}
+              <InlineMath math="7" />.
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                Hasil tambah: <InlineMath math="-2 + 7 = 5" />, Hasil darab:{" "}
+                <InlineMath math="(-2)(7) = -14" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 5x + (-14) = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 5x - 14 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Diberi bahawa <InlineMath math="x_1" /> dan <InlineMath math="x_2" /> ialah punca-punca bagi{" "}
+              <InlineMath math="x^2 - 6x + 8 = 0" />. Bentuk persamaan kuadratik baharu yang punca-puncanya ialah{" "}
+              <InlineMath math="2x_1" /> dan <InlineMath math="2x_2" />.
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                Daripada rumus Vieta: <InlineMath math="x_1 + x_2 = 6" /> dan{" "}
+                <InlineMath math="x_1 x_2 = 8" />
+              </p>
+              <p>
+                Punca baharu: hasil tambah = <InlineMath math="2(x_1 + x_2) = 12" />, hasil darab ={" "}
+                <InlineMath math="4x_1 x_2 = 32" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 12x + 32 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 12x + 32 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Diberi bahawa <InlineMath math="x_1" /> dan <InlineMath math="x_2" /> ialah punca-punca bagi{" "}
+              <InlineMath math="x^2 - 5x + 4 = 0" />. Bentuk persamaan kuadratik baharu yang punca-puncanya ialah{" "}
+              <InlineMath math="(x_1 + 1)" /> dan <InlineMath math="(x_2 + 1)" />.
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                Daripada rumus Vieta: <InlineMath math="x_1 + x_2 = 5" />,{" "}
+                <InlineMath math="x_1 x_2 = 4" />
+              </p>
+              <p>
+                Hasil tambah punca baharu:{" "}
+                <InlineMath math="(x_1+1)+(x_2+1) = 5+2 = 7" />
+              </p>
+              <p>
+                Hasil darab punca baharu:{" "}
+                <InlineMath math="(x_1+1)(x_2+1) = x_1x_2 + x_1 + x_2 + 1 = 4+5+1 = 10" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 7x + 10 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 7x + 10 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Punca bagi <InlineMath math="2x^2 - 4x - 6 = 0" /> ialah <InlineMath math="x_1" />{" "}
+              dan <InlineMath math="x_2" />. Cari nilai{" "}
+              <InlineMath math="x_1^2 + x_2^2" />.
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                Daripada rumus Vieta (<InlineMath math="a=2, b=-4, c=-6" />):{" "}
+                <InlineMath math="x_1+x_2 = 2" />, <InlineMath math="x_1 x_2 = -3" />
+              </p>
+              <p>Menggunakan identiti:</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2 = 4 - 2(-3) = 4 + 6 = 10" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1^2 + x_2^2 = 10" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Bentuk persamaan kuadratik baharu yang punca-puncanya ialah <InlineMath math="\dfrac{1}{x_1}" /> dan{" "}
+              <InlineMath math="\dfrac{1}{x_2}" />, jika <InlineMath math="x_1, x_2" /> ialah punca-punca bagi <InlineMath math="3x^2 - 7x + 2 = 0" />.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                Daripada rumus Vieta: <InlineMath math="x_1+x_2 = \frac{7}{3}" />,{" "}
+                <InlineMath math="x_1 x_2 = \frac{2}{3}" />
+              </p>
+              <p>
+                Hasil tambah punca baharu:{" "}
+                <InlineMath math="\frac{1}{x_1}+\frac{1}{x_2} = \frac{x_1+x_2}{x_1 x_2} = \frac{7/3}{2/3} = \frac{7}{2}" />
+              </p>
+              <p>
+                Hasil darab punca baharu:{" "}
+                <InlineMath math="\frac{1}{x_1} \cdot \frac{1}{x_2} = \frac{1}{x_1 x_2} = \frac{3}{2}" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - \frac{7}{2}x + \frac{3}{2} = 0 \quad \times 2" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="2x^2 - 7x + 3 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="2x^2 - 7x + 3 = 0" /></strong>
+              </p>
+            </>
+          ),
+          backLabel: "Kembali ke Persamaan Kuadratik",
+        } : language === "zh-CN" ? {
+          pageTitle: "构造新的一元二次方程",
+          subtitle: "九年级 · 一元二次方程 · 数学教材",
+          introHeader: "🏗️ 由根构造方程",
+          introCyan: (
+            <>
+              我们一直在学习<em>求方程的根</em>。现在反过来：{" "}<strong>已知根，构造方程！</strong>这就像用已经知道的拼图块来拼出完整的图案。
+            </>
+          ),
+          introMethodsLabel: "主要有两种方法：",
+          method1Title: "方法一：直接法",
+          method1Desc: (
+            <>
+              由因式 <InlineMath math="(x - x_1)(x - x_2) = 0" />
+            </>
+          ),
+          method2Title: "方法二：韦达定理",
+          method2Desc: "利用两根之和与两根之积。",
+          teoriHeader: "📘 韦达定理与构造新的一元二次方程",
+          teoriSummaryTitle: "🎯 重点总结",
+          teoriSummaryBody: (
+            <>
+              如果 <InlineMath math="x_1" /> 和 <InlineMath math="x_2" /> 是{" "}<InlineMath math="ax^2 + bx + c = 0" /> 的两个根，那么<strong>韦达定理</strong>成立：
+            </>
+          ),
+          sumLabel: "两根之和",
+          productLabel: "两根之积",
+          formTitle: "🏗️ 构造新方程",
+          formBody: (
+            <>
+              如果已知两个根 <InlineMath math="x_1" /> 和 <InlineMath math="x_2" />，就可以构造方程：
+            </>
+          ),
+          tipBody: (
+            <>
+              <strong>💡 小提示：</strong> 记住这个规律——{" "}<em>x 的系数是两根之和的相反数</em>，而{" "}<em>常数项是两根之积</em>！
+            </>
+          ),
+          contohHeader: "📝 练习题——构造新的一元二次方程",
+          levelMap: { MUDAH: "简单", SEDANG: "中等", SULIT: "困难" } as Record<string, string>,
+          exampleLabel: "例题",
+          solutionLabel: "📋 解答：",
+          ex1soal: (
+            <>
+              构造一个以 <InlineMath math="3" /> 和{" "}<InlineMath math="5" /> 为根的一元二次方程。
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>直接法：</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x - 3)(x - 5) = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x + 15 = 0" />
+              </div>
+              <p>
+                ✅ 方程： <strong><InlineMath math="x^2 - 8x + 15 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              构造一个以 <InlineMath math="-2" /> 和{" "}<InlineMath math="7" /> 为根的一元二次方程。
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                和：<InlineMath math="-2 + 7 = 5" />，积：{" "}<InlineMath math="(-2)(7) = -14" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 5x + (-14) = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 5x - 14 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              已知 <InlineMath math="x_1" /> 和 <InlineMath math="x_2" /> 是{" "}<InlineMath math="x^2 - 6x + 8 = 0" /> 的两个根。构造一个新的一元二次方程，使它的两个根为{" "}<InlineMath math="2x_1" /> 和 <InlineMath math="2x_2" />。
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                由韦达定理：<InlineMath math="x_1 + x_2 = 6" /> 且{" "}<InlineMath math="x_1 x_2 = 8" />
+              </p>
+              <p>
+                新方程的根：和 = <InlineMath math="2(x_1 + x_2) = 12" />，积 ={" "}<InlineMath math="4x_1 x_2 = 32" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 12x + 32 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 12x + 32 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              已知 <InlineMath math="x_1" /> 和 <InlineMath math="x_2" /> 是{" "}<InlineMath math="x^2 - 5x + 4 = 0" /> 的两个根。构造一个新的一元二次方程，使它的两个根为{" "}<InlineMath math="(x_1 + 1)" /> 和 <InlineMath math="(x_2 + 1)" />。
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                由韦达定理：<InlineMath math="x_1 + x_2 = 5" />，{" "}<InlineMath math="x_1 x_2 = 4" />
+              </p>
+              <p>
+                新两根之和：{" "}
+                <InlineMath math="(x_1+1)+(x_2+1) = 5+2 = 7" />
+              </p>
+              <p>
+                新两根之积：{" "}
+                <InlineMath math="(x_1+1)(x_2+1) = x_1x_2 + x_1 + x_2 + 1 = 4+5+1 = 10" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 7x + 10 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 7x + 10 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              <InlineMath math="2x^2 - 4x - 6 = 0" /> 的两个根是 <InlineMath math="x_1" />{" "}和 <InlineMath math="x_2" />。求{" "}<InlineMath math="x_1^2 + x_2^2" /> 的值。
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                由韦达定理（<InlineMath math="a=2, b=-4, c=-6" />）：{" "}
+                <InlineMath math="x_1+x_2 = 2" />, <InlineMath math="x_1 x_2 = -3" />
+              </p>
+              <p>利用恒等式：</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2 = 4 - 2(-3) = 4 + 6 = 10" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1^2 + x_2^2 = 10" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              构造一个新的一元二次方程，使它的两个根为 <InlineMath math="\dfrac{1}{x_1}" /> 和{" "}<InlineMath math="\dfrac{1}{x_2}" />，其中 <InlineMath math="x_1, x_2" /> 是 <InlineMath math="3x^2 - 7x + 2 = 0" /> 的两个根。
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                由韦达定理：<InlineMath math="x_1+x_2 = \frac{7}{3}" />，{" "}<InlineMath math="x_1 x_2 = \frac{2}{3}" />
+              </p>
+              <p>
+                新两根之和：{" "}
+                <InlineMath math="\frac{1}{x_1}+\frac{1}{x_2} = \frac{x_1+x_2}{x_1 x_2} = \frac{7/3}{2/3} = \frac{7}{2}" />
+              </p>
+              <p>
+                新两根之积：{" "}
+                <InlineMath math="\frac{1}{x_1} \cdot \frac{1}{x_2} = \frac{1}{x_1 x_2} = \frac{3}{2}" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - \frac{7}{2}x + \frac{3}{2} = 0 \quad \times 2" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="2x^2 - 7x + 3 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="2x^2 - 7x + 3 = 0" /></strong>
+              </p>
+            </>
+          ),
+          backLabel: "返回一元二次方程",
+        } : language === "ru" ? {
+          pageTitle: "СОСТАВЛЕНИЕ НОВЫХ КВАДРАТНЫХ УРАВНЕНИЙ",
+          subtitle: "9 класс · Квадратные уравнения · Учебный материал по математике",
+          introHeader: "🏗️ Построение уравнения по его корням",
+          introCyan: (
+            <>
+              Мы учились <em>находить корни уравнения</em>. Теперь сделаем наоборот:{" "}
+              <strong>по известным корням составьте уравнение!</strong> Это как собирать пазл из деталей, которые вы уже знаете.
+            </>
+          ),
+          introMethodsLabel: "Есть два основных способа:",
+          method1Title: "Способ 1: Прямой",
+          method1Desc: (
+            <>
+              Из разложения на множители <InlineMath math="(x - x_1)(x - x_2) = 0" />
+            </>
+          ),
+          method2Title: "Способ 2: Формулы Виета",
+          method2Desc: "Используйте сумму и произведение корней.",
+          teoriHeader: "📘 Формулы Виета и составление новых квадратных уравнений",
+          teoriSummaryTitle: "🎯 Краткий итог",
+          teoriSummaryBody: (
+            <>
+              Если <InlineMath math="x_1" /> и <InlineMath math="x_2" /> — корни уравнения{" "}
+              <InlineMath math="ax^2 + bx + c = 0" />, то справедливы <strong>формулы Виета</strong>:
+            </>
+          ),
+          sumLabel: "Сумма корней",
+          productLabel: "Произведение корней",
+          formTitle: "🏗️ Составление нового уравнения",
+          formBody: (
+            <>
+              Если известны корни <InlineMath math="x_1" /> и <InlineMath math="x_2" />, составьте уравнение:
+            </>
+          ),
+          tipBody: (
+            <>
+              <strong>💡 Подсказка:</strong> Запомните закономерность —{" "}
+              <em>коэффициент при x равен сумме корней, взятой с противоположным знаком</em>, а{" "}
+              <em>свободный член равен произведению корней</em>!
+            </>
+          ),
+          contohHeader: "📝 Практические задачи — составление новых квадратных уравнений",
+          levelMap: { MUDAH: "ЛЕГКО", SEDANG: "СРЕДНЕ", SULIT: "СЛОЖНО" } as Record<string, string>,
+          exampleLabel: "Пример",
+          solutionLabel: "📋 РЕШЕНИЕ:",
+          ex1soal: (
+            <>
+              Составьте квадратное уравнение, корни которого равны <InlineMath math="3" /> и{" "}
+              <InlineMath math="5" />.
+            </>
+          ),
+          ex1sol: (
+            <>
+              <p>Прямой способ:</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="(x - 3)(x - 5) = 0" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 8x + 15 = 0" />
+              </div>
+              <p>
+                ✅ Уравнение: <strong><InlineMath math="x^2 - 8x + 15 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex2soal: (
+            <>
+              Составьте квадратное уравнение, корни которого равны <InlineMath math="-2" /> и{" "}
+              <InlineMath math="7" />.
+            </>
+          ),
+          ex2sol: (
+            <>
+              <p>
+                Сумма: <InlineMath math="-2 + 7 = 5" />, произведение:{" "}
+                <InlineMath math="(-2)(7) = -14" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 5x + (-14) = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 5x - 14 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex3soal: (
+            <>
+              Известно, что <InlineMath math="x_1" /> и <InlineMath math="x_2" /> — корни уравнения{" "}
+              <InlineMath math="x^2 - 6x + 8 = 0" />. Составьте новое квадратное уравнение, корни которого равны{" "}
+              <InlineMath math="2x_1" /> и <InlineMath math="2x_2" />.
+            </>
+          ),
+          ex3sol: (
+            <>
+              <p>
+                По теореме Виета: <InlineMath math="x_1 + x_2 = 6" /> и{" "}
+                <InlineMath math="x_1 x_2 = 8" />
+              </p>
+              <p>
+                Новые корни: сумма = <InlineMath math="2(x_1 + x_2) = 12" />, произведение ={" "}
+                <InlineMath math="4x_1 x_2 = 32" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 12x + 32 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 12x + 32 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex4soal: (
+            <>
+              Известно, что <InlineMath math="x_1" /> и <InlineMath math="x_2" /> — корни уравнения{" "}
+              <InlineMath math="x^2 - 5x + 4 = 0" />. Составьте новое квадратное уравнение, корни которого равны{" "}
+              <InlineMath math="(x_1 + 1)" /> и <InlineMath math="(x_2 + 1)" />.
+            </>
+          ),
+          ex4sol: (
+            <>
+              <p>
+                По теореме Виета: <InlineMath math="x_1 + x_2 = 5" />,{" "}
+                <InlineMath math="x_1 x_2 = 4" />
+              </p>
+              <p>
+                Сумма новых корней:{" "}
+                <InlineMath math="(x_1+1)+(x_2+1) = 5+2 = 7" />
+              </p>
+              <p>
+                Произведение новых корней:{" "}
+                <InlineMath math="(x_1+1)(x_2+1) = x_1x_2 + x_1 + x_2 + 1 = 4+5+1 = 10" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - 7x + 10 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="x^2 - 7x + 10 = 0" /></strong>
+              </p>
+            </>
+          ),
+          ex5soal: (
+            <>
+              Корни уравнения <InlineMath math="2x^2 - 4x - 6 = 0" /> равны <InlineMath math="x_1" />{" "}
+              и <InlineMath math="x_2" />. Найдите значение выражения{" "}
+              <InlineMath math="x_1^2 + x_2^2" />.
+            </>
+          ),
+          ex5sol: (
+            <>
+              <p>
+                По теореме Виета (<InlineMath math="a=2, b=-4, c=-6" />):{" "}
+                <InlineMath math="x_1+x_2 = 2" />, <InlineMath math="x_1 x_2 = -3" />
+              </p>
+              <p>Используем тождество:</p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2 = 4 - 2(-3) = 4 + 6 = 10" />
+              </div>
+              <p>
+                ✅ <InlineMath math="x_1^2 + x_2^2 = 10" />
+              </p>
+            </>
+          ),
+          ex6soal: (
+            <>
+              Составьте новое квадратное уравнение, корни которого равны <InlineMath math="\dfrac{1}{x_1}" /> и{" "}
+              <InlineMath math="\dfrac{1}{x_2}" />, если <InlineMath math="x_1, x_2" /> — корни уравнения <InlineMath math="3x^2 - 7x + 2 = 0" />.
+            </>
+          ),
+          ex6sol: (
+            <>
+              <p>
+                По теореме Виета: <InlineMath math="x_1+x_2 = \frac{7}{3}" />,{" "}
+                <InlineMath math="x_1 x_2 = \frac{2}{3}" />
+              </p>
+              <p>
+                Сумма новых корней:{" "}
+                <InlineMath math="\frac{1}{x_1}+\frac{1}{x_2} = \frac{x_1+x_2}{x_1 x_2} = \frac{7/3}{2/3} = \frac{7}{2}" />
+              </p>
+              <p>
+                Произведение новых корней:{" "}
+                <InlineMath math="\frac{1}{x_1} \cdot \frac{1}{x_2} = \frac{1}{x_1 x_2} = \frac{3}{2}" />
+              </p>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="x^2 - \frac{7}{2}x + \frac{3}{2} = 0 \quad \times 2" />
+              </div>
+              <div className="bg-slate-900/70 rounded-lg p-3 my-2">
+                <BlockMath math="2x^2 - 7x + 3 = 0" />
+              </div>
+              <p>
+                ✅ <strong><InlineMath math="2x^2 - 7x + 3 = 0" /></strong>
+              </p>
+            </>
+          ),
+          backLabel: "Назад к квадратным уравнениям",
+        } : language === "en"
       ? {
           pageTitle: "FORMING NEW QUADRATIC EQUATIONS",
           subtitle: "Grade 9 · Quadratic Equations · Math Material",
