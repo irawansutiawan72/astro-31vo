@@ -340,7 +340,7 @@ export const tryOut9QuestionsSource: TkaPredictionQuestion[] = [
     [
       "Peluang empiris mata kurang dari 3 adalah $42/120$.",
       "Frekuensi relatif mata 4 adalah $1/4$.",
-      "Frekuensi relatif mata 2 adalah $1/5.",
+      "Frekuensi relatif mata 2 adalah $1/5$.",
     ],
     [true, true, true],
     "Frekuensi mata 1 atau 2 =42.",

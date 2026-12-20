@@ -1507,8 +1507,8 @@ const TKAPrediksiMatematika2026Paket7Page = () => {
                 </div>
                 <div>
                   <p className="text-cyan-300 font-bold mb-2">📋 Step by Step Penyelesaian</p>
-                  <div className="ml-3 my-1"><BlockMath math="P(\text{sub-std}) = \frac{50}{1000} = 0{,}05 = 5\% \checkmark \text{ → ① BENAR}" /></div>
-                  <div className="ml-3 my-1"><BlockMath math="P(\text{standar}) = \frac{950}{1000} = \frac{19}{20} \checkmark \text{ → ② BENAR}" /></div>
+                  <div className="ml-3 my-1"><BlockMath math="P(\text{sub-std}) = \frac{50}{1000} = 0{,}05 = 5\% \checkmark\quad\text{(1) BENAR}" /></div>
+                  <div className="ml-3 my-1"><BlockMath math="P(\text{standar}) = \frac{950}{1000} = \frac{19}{20} \checkmark\quad\text{(2) BENAR}" /></div>
                   <p className="text-white/70 ml-3">③ Perbandingan = 950:50 = 19:1, bukan 1:19 → <span className="text-red-300">SALAH</span></p>
                   <p className="text-white/70 ml-3">④ P(standar)=95% &gt;&gt; P(sub-std)=5% → lebih mungkin standar → <span className="text-red-300">SALAH</span></p>
                 </div>

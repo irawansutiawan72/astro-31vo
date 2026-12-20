@@ -206,7 +206,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar berikut! Trapesium A'B'C'D' adalah bayangan dari trapesium ABCD setelah dicerminkan terhadap sumbu Y, kemudian trapesium A'B'C'D' didilatasi dengan pusat O(0,0) dengan faktor skala $k$ memiliki bayangan akhir trapesium A''B''C''D''. Pilih lebih dari satu pernyataan berikut yang benar!",
     ["Koordinat titik A adalah A(-4,3).", "Koordinat titik B adalah B(-5,5).", "Faktor skala $k=2$.", "Koordinat titik A'' (12,6)."],
     [1, 2, 3],
-    "Pada gambar $B=(-5,5)$ dan $A'= (6,3)$. Setelah dilatasi faktor 2, $A''=(12,6)$; titik $A$ sebenarnya $(-6,3)$, bukan $(-4,3).",
+    "Pada gambar $B=(-5,5)$ dan $A'= (6,3)$. Setelah dilatasi faktor 2, $A''=(12,6)$; titik $A$ sebenarnya $(-6,3)$, bukan $(-4,3)$.",
     ["/tka-paket11/image9.png"],
   ),
   single(

@@ -103,7 +103,7 @@ export const tryOut9Explanations: Record<number, TkaPredictionDiscussion> =
     },
     11: {
       concept: "Batas protein dihitung dari persentase masing-masing produk.",
-      trick: "Uji $0,15x+0,40y\\\le50$.",
+      trick: "Uji $0,15x+0,40y\\le50$.",
       steps: [
         "100 dan 70: 15+28=43 g.",
         "120 dan 90: 18+36=54 g.",
