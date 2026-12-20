@@ -114,7 +114,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
       headers: ["", "Toko Arjuna", "Toko Krisna"],
       rows: [
         ["Harga", "Rp210.000", "Rp200.000"],
-        ["Diskon", "30%", "20%+10%"],
+        ["Diskon", "30%", "20% kemudian diskon tambahan 10%"],
       ],
     },
   ),
