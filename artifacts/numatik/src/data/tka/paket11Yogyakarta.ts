@@ -85,8 +85,8 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
       "Keliling garasi ABCD sebenarnya 24 m.",
       "Luas garasi ABCD sebenarnya 31,5 m².",
     ],
-    [0, 1, 3],
-    "Ukuran garasi pada denah dengan skala yang diberikan adalah 7 m dan 4,5 m. Kelilingnya $2(7+4,5)=23$ m, sedangkan luasnya $7(4,5)=31,5$ m².",
+    [1, 2],
+    "Skala 1:150 berarti 1 cm pada denah mewakili 150 cm sebenarnya. Lebar garasi 5 cm menjadi 7,5 m dan panjangnya 3 cm menjadi 4,5 m. Kelilingnya $2(7,5+4,5)=24$ m dan luasnya $7,5\\times4,5=33,75$ m². Jadi pernyataan yang benar adalah lebar 4,5 m dan keliling 24 m.",
     ["/tka-paket11/image1.png"],
   ),
   single(
@@ -151,8 +151,8 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     13,
     "Perhatikan diagram panah suatu fungsi berikut! Pilih lebih dari satu pernyataan berikut yang benar!",
     ["Domain fungsi adalah $\\{-4,1,3\\}$.", "Kodomain fungsi adalah $\\{19,4,-2\\}$.", "Nilai $q=-1$.", "Rumus fungsi $f(x)=-3x+7$."],
-    [0, 1, 3],
-    "Domain dan kodomain dibaca langsung dari diagram. Pemetaan pada diagram sesuai $f(x)=-3x+7$.",
+    [0, 3],
+    "Dari diagram, $f(-4)=19$ dan $f(3)=-2$. Gradiennya $a=\\frac{-2-19}{3-(-4)}=-3$. Substitusi titik $(-4,19)$ ke $f(x)=ax+b$ memberi $19=(-3)(-4)+b$, sehingga $b=7$ dan $f(x)=-3x+7$. Karena $f(q)=4$, maka $-3q+7=4$ sehingga $q=1$. Domainnya $\\{-4,1,3\\}$, sedangkan kodomain mencakup semua anggota himpunan tujuan pada gambar, yaitu $\\{19,4,-2,-8\\}$. Pernyataan benar adalah domain tersebut dan rumus fungsi.",
     ["/tka-paket11/image4.png"],
   ),
   tf(
@@ -174,7 +174,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar! Tentukan benar atau salah setiap pernyataan berikut terkait gambar tersebut!",
     ["A. Nilai $q=65^\\circ$", "B. Nilai $r=84^\\circ$", "C. Nilai $p=41^\\circ$"],
     [true, true, true],
-    "Nilai sudut pada gambar sesuai hubungan sudut bertolak belakang dan sudut berpelurus.",
+    "Sudut $q=55^\\circ$ karena berpelurus dengan $125^\\circ$. Sudut $r=84^\\circ$ karena berpelurus dengan sudut $96^\\circ$ yang sehadap pada dua garis sejajar. Pada segitiga, $p=180^\\circ-55^\\circ-84^\\circ=41^\\circ$. Jadi ketiga pernyataan benar.",
     ["/tka-paket11/image5.png"],
   ),
   tf(
@@ -190,7 +190,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar! Diketahui segitiga ABC kongruen dengan segitiga DEF. Pernyataan berikut yang benar adalah ….",
     ["besar $\\angle C=25^\\circ$", "besar $\\angle A=35^\\circ$", "$EF+BC=20$ cm", "$ED-BC=6$ cm"],
     2,
-    "Ukuran sisi pada gambar memberi $EF=11$ cm dan $BC=9$ cm, sehingga $EF+BC=20$ cm.",
+    "Dari tanda sudut pada gambar, $BC$ bersesuaian dengan $DF=11$ cm, sedangkan $EF=9$ cm. Jadi $EF+BC=9+11=20$ cm.",
     ["/tka-paket11/image7.png"],
   ),
   multiple(
@@ -198,7 +198,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar. Pekarangan ABCD dan kolam BEFG berbentuk persegipanjang. Diketahui AD = 15 meter, GF = 1,5 meter, dan FE = 2 meter. Diketahui pekarangan ABCD dan kolam BEFG sebangun. Pilihlah lebih dari satu pernyataan berikut yang benar!",
     ["Panjang sisi CD = 20 meter.", "Luas pekarangan ABCD = 300 m².", "Luas kolam BEFG = 3 m².", "Luas kebun = 270 m²."],
     [0, 1, 2, 3],
-    "Skala $AD/GF=15/1,5=10$, sehingga $CD/FE=10$ dan $CD=20$ m. Luas pekarangan $=300$ m², luas kolam $=3$ m², dan luas kebun $=300-30=270$ m².",
+    "Skala panjang pekarangan terhadap kolam adalah $AD/GF=15/1,5=10$. Karena sisi yang bersesuaian $CD$ dan $FE$, $CD=10\\times2=20$ m. Luas pekarangan $=15\\times20=300$ m²; luas kolam $=1,5\\times2=3$ m². Maka luas kebun di luar kolam $=300-3=297$ m². Pernyataan luas kebun 270 m² salah.",
     ["/tka-paket11/image8.png"],
   ),
   multiple(
@@ -222,7 +222,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar trapesium siku-siku dan juring lingkaran! Diketahui panjang $AB=22$ cm, $DC=14$ cm, dan $AD=10$ cm. Luas daerah yang diarsir adalah ….",
     ["103 cm²", "125 cm²", "257 cm²", "283 cm²"],
     0,
-    "Luas dihitung dari luas trapesium dikurangi bagian lingkaran/juring yang tidak diarsir sesuai gambar.",
+    "Luas trapesium $=\\frac12(22+14)\\times10=180$ cm². Tanda pada gambar menunjukkan jari-jari dua bagian lingkaran masing-masing 7 cm; dua daerah putih itu adalah dua juring seperempat lingkaran. Luas yang tidak diarsir $=2\\times\\frac14\\times\\frac{22}{7}\\times7^2=77$ cm². Jadi luas daerah diarsir $=180-77=103$ cm².",
     ["/tka-paket11/image11.png"],
   ),
   tf(
@@ -230,7 +230,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar jaring-jaring bangun ruang sisi datar berikut! Tentukan benar atau salah untuk setiap pernyataan berikut:",
     ["A. Gambar (1) adalah jaring-jaring prisma segitiga.", "B. Gambar (2) adalah jaring-jaring limas segiempat.", "C. Gambar (3) adalah jaring-jaring balok."],
     [true, true, true],
-    "Ketiga jaring-jaring dapat dilipat menjadi bangun yang disebut pada pernyataan.",
+    "Gambar (1) memiliki tiga persegi panjang sebagai sisi tegak dan dua segitiga sebagai alas-tutup; saat dilipat, bentuknya prisma segitiga. Gambar (2) memiliki satu persegi sebagai alas dan empat segitiga yang dilipat mengelilinginya menjadi limas segiempat. Gambar (3) memiliki enam persegi panjang yang menutup keenam sisi balok saat dilipat. Jadi ketiga pernyataan benar.",
     ["/tka-paket11/image12.png"],
   ),
   single(
@@ -238,7 +238,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar! Pak Edi berencana membuat atap rumah dari genteng. Atap tersebut terbentuk dari dua segitiga sama kaki kongruen dan dua trapesium sama kaki kongruen. Jika diketahui panjang AB = 8 m, BC = 11 m, DE = 5 m dan BE = 5 m, luas atap rumah adalah ….",
     ["76 m²", "88 m²", "104 m²", "112 m²"],
     2,
-    "Luas gabungan dua trapesium dan dua segitiga pada ukuran gambar adalah 104 m².",
+    "Dua sisi segitiga ujung memiliki alas 8 m dan tinggi $\\sqrt{5^2-4^2}=3$ m, sebab segitiga sama kaki terbagi menjadi dua bagian dengan alas 4 m. Luas kedua segitiga $=2\\times\\frac12\\times8\\times3=24$ m². Setiap trapesium memiliki sisi sejajar 11 m dan 5 m serta tinggi sisi miring 5 m, sehingga luasnya $\\frac12(11+5)\\times5=40$ m². Luas dua trapesium $=80$ m²; total luas atap $=24+80=104$ m².",
     ["/tka-paket11/image13.png"],
   ),
   single(
@@ -246,7 +246,7 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar! Bangun tersebut terdiri dari kubus dan dua limas yang kongruen. Diketahui panjang AB = 12 cm dan panjang JT = 30 cm. Volume bangun tersebut adalah ….",
     ["6.042 cm³", "4.608 cm³", "3.168 cm³", "2.592 cm³"],
     3,
-    "Volume gabungan kubus dan dua limas kongruen pada ukuran gambar adalah 2.592 cm³.",
+    "Rusuk kubus 12 cm, jadi volumenya $12^3=1.728$ cm³. Tinggi kedua limas jika dijumlahkan adalah $JT-12=30-12=18$ cm karena panjang $JT$ mencakup tinggi limas bawah, tinggi kubus, dan tinggi limas atas. Luas alas setiap limas $=12^2=144$ cm². Volume kedua limas $=\\frac13\\times144\\times18=864$ cm³. Volume seluruh bangun $=1.728+864=2.592$ cm³.",
     ["/tka-paket11/image14.png"],
   ),
   single(
@@ -254,15 +254,15 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     "Perhatikan gambar! Sebuah tempat minum terbentuk dari gabungan tabung dan kerucut seperti pada gambar. Jika tempat minum tersebut berisi penuh sirup, banyaknya gelas setengah bola yang diperlukan untuk memindah semua sirup adalah ….",
     ["30 gelas", "35 gelas", "40 gelas", "45 gelas"],
     2,
-    "Volume gabungan tabung dan kerucut dibagi dengan volume satu gelas setengah bola berdasarkan ukuran pada gambar menghasilkan 40 gelas.",
+    "Diameter tabung 24 cm, maka jari-jari $r=12$ cm. Volume tabung $=\\pi(12)^2(36)=5.184\\pi$ cm³. Volume kerucut $=\\frac13\\pi(12)^2(12)=576\\pi$ cm³, jadi volume sirup $=5.760\\pi$ cm³. Gelas setengah bola berjari-jari 6 cm memiliki volume $\\frac23\\pi(6)^3=144\\pi$ cm³. Banyak gelas $=5.760\\pi\\div144\\pi=40$.",
     ["/tka-paket11/image15.png"],
   ),
   single(
     27,
     "Perhatikan diagram berikut! Kenaikan penjualan HP merk Apik tertinggi terjadi pada bulan ….",
     ["Juli – Agustus", "September – Oktober", "Oktober – November", "November – Desember"],
-    3,
-    "Selisih tertinggi pada diagram terlihat pada interval November–Desember.",
+    0,
+    "Penjualan Juli 110 unit dan Agustus 140 unit, jadi kenaikannya $140-110=30$ unit. Kenaikan berikutnya: September turun 15 unit, Oktober naik 20 unit, November naik 15 unit, dan Desember naik 25 unit. Kenaikan terbesar adalah 30 unit pada Juli–Agustus.",
     ["/tka-paket11/image16.png"],
   ),
   multiple(
