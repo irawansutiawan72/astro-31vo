@@ -355,7 +355,26 @@ export const TKAPrediksiMatematikaPage = ({
 
             const renderImages = () =>
               question.images?.map((src, index) =>
-                imagePrefix === "/tka-prediksi-2026-2027" &&
+                packageNumber === 9 &&
+                question.number === 18 ? (
+                  <div
+                    key={src}
+                    className="relative mx-auto mb-4 w-fit max-w-[85%]"
+                  >
+                    <img
+                      src={src}
+                      alt={`Ilustrasi soal ${question.number} dengan label A pada titik sudut kiri atas`}
+                      loading="lazy"
+                      className="block max-h-64 w-auto max-w-full rounded-lg border border-border bg-white p-2 object-contain"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[2%] top-0 text-lg font-bold leading-none text-black"
+                    >
+                      A
+                    </span>
+                  </div>
+                ) : imagePrefix === "/tka-prediksi-2026-2027" &&
                 packageNumber === 1 &&
                 question.number === 18 ? (
                   <div
@@ -381,7 +400,9 @@ export const TKAPrediksiMatematikaPage = ({
                     alt={`Ilustrasi soal ${question.number}, gambar ${index + 1}`}
                     loading="lazy"
                     className={`mx-auto mb-4 rounded-lg border border-border bg-white p-2 object-contain ${
-                      question.number === 8
+                      question.number === 18 && packageNumber === 9
+                        ? "max-h-64 w-auto max-w-[85%]"
+                        : question.number === 8
                         ? "max-h-28 w-auto max-w-[70%]"
                         : "max-h-[28rem] w-full"
                     }`}

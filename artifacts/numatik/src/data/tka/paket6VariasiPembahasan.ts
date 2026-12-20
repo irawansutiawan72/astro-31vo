@@ -35,11 +35,11 @@ export const paket6VariasiPembahasan: Record<number, TkaPredictionDiscussion> =
       trick:
         "Hitung setiap periode dan pengurangan 1/3 setelah penyetoran Februari.",
       steps: [
-        "Tabungan bulanan Rp600.000.",
-        "Agustus–Januari 6×600.000=3.600.000.",
-        "Februari menambah 600.000 menjadi 4.200.000, lalu digunakan 1/3=1.400.000.",
-        "Sisa 2.800.000; dengan penurunan harga, harga Rp7.200.000 belum tentu tercapai pada September 2025.",
-        "Tanpa penurunan, target Rp9.000.000 dapat tercapai sekitar Januari 2026.",
+        "Tabungan Agustus 2024–Januari 2025 terdiri dari 6 setoran: $6\\times Rp600.000=Rp3.600.000$.",
+        "Setoran Februari membuat jumlahnya $Rp3.600.000+Rp600.000=Rp4.200.000$. Sepertiganya digunakan, yaitu $\\frac13\\times Rp4.200.000=Rp1.400.000$, sehingga tersisa Rp2.800.000.",
+        "Dari Maret sampai 1 September 2025 ada 7 setoran: $7\\times Rp600.000=Rp4.200.000$. Total pada 1 September $=Rp2.800.000+Rp4.200.000=Rp7.000.000$.",
+        "Harga setelah turun 20% adalah $Rp9.000.000\\times80\\%=Rp7.200.000$. Karena Rp7.000.000 < Rp7.200.000, pernyataan B salah.",
+        "Tanpa penurunan harga, sampai 1 Januari 2026 ada 11 setoran setelah Februari: $Rp2.800.000+11\\times Rp600.000=Rp9.400.000$. Karena Rp9.400.000 ≥ Rp9.000.000, pernyataan C benar. Pernyataan A benar karena harga baru Rp7.200.000.",
       ],
     },
     5: {
@@ -76,10 +76,12 @@ export const paket6VariasiPembahasan: Record<number, TkaPredictionDiscussion> =
       concept: "Harga satuan diperoleh dari total belanja dibagi berat.",
       trick: "84.000:3=28.000 per kg.",
       steps: [
+        "Harga per kg $=Rp84.000\\div3=Rp28.000$.",
         "2 kg: Rp56.000, kembalian Rp94.000.",
         "3 kg: Rp84.000, kembalian Rp66.000.",
         "4 kg: Rp112.000, kembalian Rp38.000.",
         "5 kg: Rp140.000, kembalian Rp10.000.",
+        "Uang Bu Lia Rp150.000, jadi pernyataan yang benar adalah opsi A dan C, yaitu indeks [0, 2].",
       ],
     },
     9: {
@@ -163,32 +165,32 @@ export const paket6VariasiPembahasan: Record<number, TkaPredictionDiscussion> =
     },
     18: {
       concept: "Sudut pada garis transversal.",
-      trick:
-        "Gunakan hubungan berpelurus dan sudut sehadap/bertolak belakang sesuai gambar.",
+      trick: "Gunakan sudut sehadap dan sudut berpelurus pada dua garis sejajar.",
       steps: [
-        "Jika BGE=70°, BGH=110°.",
-        "DHG dan BGH berpelurus.",
-        "DHG=70°, bukan sama dengan BGH.",
-        "Pernyataan bersyarat tentang DHG 55° tidak konsisten.",
+        "$\\angle BGE=70^\\circ$ dan $\\angle BGH$ berpelurus, jadi $\\angle BGH=180^\\circ-70^\\circ=110^\\circ$.",
+        "$\\angle DHG$ sehadap dengan $\\angle BGE$, jadi $\\angle DHG=70^\\circ$.",
+        "$\\angle DHG$ dan $\\angle BGH$ tidak sama besar; keduanya berjumlah $180^\\circ$.",
+        "Maka A, B, dan D benar; C salah karena menyatakan kedua sudut sama besar.",
       ],
     },
     19: {
       concept: "Jumlah sudut segitiga dan komposisi trapesium.",
       trick: "Periksa sudut pada gabungan gambar.",
       steps: [
-        "∠AED=75°.",
-        "Komposisi gambar menunjukkan BAE membentuk sudut 105°.",
-        "Jawaban dipilih sesuai penataan trapesium pada naskah.",
+        "$\\angle AED=180^\\circ-60^\\circ-45^\\circ=75^\\circ$.",
+        "D, E, C segaris, sehingga $\\angle AEC=180^\\circ-75^\\circ=105^\\circ$.",
+        "AB sejajar CE, jadi sudut dalam sepihak memenuhi $\\angle BAE+\\angle AEC=180^\\circ$.",
+        "Maka $\\angle BAE=180^\\circ-105^\\circ=75^\\circ$, pilihan B.",
       ],
     },
     20: {
       concept: "Segitiga siku-siku kongruen dan tripel Pythagoras.",
       trick: "Gunakan korespondensi sisi miring-kaki.",
       steps: [
-        "AB dan QR adalah sisi yang berkorespondensi menurut naskah.",
-        "Sudut kaki yang sesuai dapat sama.",
-        "BC dan PQ sama panjang pada korespondensi.",
-        "Jika sisi miring PR=10, pernyataan tersebut konsisten.",
+        "Kedua segitiga siku-siku kongruen. Karena $AB=5$ cm dan $QR=5\\sqrt3$ cm, sisi siku-siku yang tersisa berpasangan $BC=QR=5\\sqrt3$ cm dan $PQ=AB=5$ cm.",
+        "$\\tan\\angle BAC=BC/AB=\\sqrt3$ dan $\\tan\\angle QPR=QR/PQ=\\sqrt3$, jadi kedua sudut sama besar (benar).",
+        "$BC=5\\sqrt3$ cm sedangkan $PQ=5$ cm, jadi pernyataan bahwa keduanya sama panjang salah.",
+        "$PR=\\sqrt{PQ^2+QR^2}=\\sqrt{5^2+(5\\sqrt3)^2}=10$ cm, jadi pernyataan ketiga benar.",
       ],
     },
     21: {
@@ -219,19 +221,20 @@ export const paket6VariasiPembahasan: Record<number, TkaPredictionDiscussion> =
       concept: "Pembacaan denah dan satuan luas.",
       trick: "Konversi luas lantai ke banyak ubin.",
       steps: [
-        "Ruang tamu memerlukan 36 ubin 50 cm.",
-        "Kamar mandi memerlukan paling sedikit 33 ubin 30 cm.",
-        "Tanah tidak bangunan 72−51=21 m².",
-        "Luas kamar 1 dan 2 sesuai denah 15 m².",
+        "Ruang tamu berukuran $3\\times3=9$ m². Tiap ubin berukuran $0,5\\times0,5=0,25$ m², jadi diperlukan $9\\div0,25=36$ ubin.",
+        "Kamar mandi berukuran $2\\times1,5=3$ m² $=30.000$ cm². Tiap ubin luasnya $30\\times30=900$ cm²; $30.000\\div900=33\\frac13$, sehingga harus dibulatkan ke atas menjadi 34 ubin.",
+        "Luas tanah tanpa bangunan $=72-51=21$ m².",
+        "Kamar 1 dan kamar 2 masing-masing $3\\times3=9$ m², jadi totalnya 18 m², bukan 15 m².",
       ],
     },
     25: {
       concept: "Pembulatan ke atas untuk kebutuhan dus dan biaya.",
       trick: "Hitung luas lantai dan bagi kapasitas 10 ubin/dus.",
       steps: [
-        "Lantai selain kamar mandi memerlukan sekitar 192 ubin 50 cm →20 dus.",
-        "Kamar mandi memerlukan sekitar 34 ubin 30 cm →4 dus, biayanya Rp140.000.",
-        "Estimasi total memenuhi Rp2.040.000 pada pilihan naskah.",
+        "Luas lantai selain kamar mandi 48 m². Satu ubin 50 cm × 50 cm luasnya 0,25 m², jadi diperlukan $48\\div0,25=192$ ubin atau $192\\div10=19,2$, dibulatkan ke atas menjadi 20 dus.",
+        "Luas kamar mandi 3 m² = 30.000 cm². Satu ubin 30 cm × 30 cm luasnya 900 cm², jadi perlu $30.000\\div900=33\\frac13$, dibulatkan ke atas menjadi 34 ubin atau 4 dus.",
+        "Biaya kamar mandi $=4\\times Rp35.000=Rp140.000$, bukan Rp105.000; pernyataan kedua salah.",
+        "Biaya keramik selain kamar mandi $=20\\times Rp95.000=Rp1.900.000$. Total $=Rp1.900.000+Rp140.000=Rp2.040.000$, jadi pernyataan pertama dan ketiga benar.",
       ],
     },
     26: {
@@ -247,10 +250,10 @@ export const paket6VariasiPembahasan: Record<number, TkaPredictionDiscussion> =
       concept: "Membaca diagram batang.",
       trick: "Bandingkan puncak tiap jenis sayuran pada semua bulan.",
       steps: [
-        "Cabai tertinggi September.",
-        "Tomat tertinggi November.",
-        "Terong tertinggi November.",
-        "Kol tertinggi Agustus.",
+        "Cabai tertinggi September (1.800 kg), jadi pernyataan 1 benar.",
+        "Tomat tertinggi Oktober (1.700 kg), bukan November (1.400 kg), jadi pernyataan 2 salah.",
+        "Terong tertinggi November (1.600 kg), jadi pernyataan 3 benar.",
+        "Kol tertinggi Desember (1.600 kg), bukan Agustus (1.400 kg), jadi pernyataan 4 salah.",
       ],
     },
     28: {
@@ -258,8 +261,8 @@ export const paket6VariasiPembahasan: Record<number, TkaPredictionDiscussion> =
         "Median data berkelompok sederhana dan modus frekuensi terbanyak.",
       trick: "Cari posisi ke-20 dan ke-21 serta nilai frekuensi terbesar.",
       steps: [
-        "Frekuensi kumulatif sampai 60 adalah 20.",
-        "Posisi 20–21 pada nilai 70.",
+        "Frekuensi kumulatif sampai nilai 60 adalah $3+9=12$; sampai nilai 70 adalah $3+9+12=24$.",
+        "Karena jumlah data 40, median adalah rata-rata data ke-20 dan ke-21. Kedua posisi berada pada kelompok nilai 70, jadi median = 70.",
         "Modus adalah 70 karena frekuensi terbesar 12 pada nilai 70.",
       ],
     },

@@ -173,8 +173,8 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     16,
     "Perhatikan gambar! Tentukan benar atau salah setiap pernyataan berikut terkait gambar tersebut!",
     ["A. Nilai $q=65^\\circ$", "B. Nilai $r=84^\\circ$", "C. Nilai $p=41^\\circ$"],
-    [true, true, true],
-    "Sudut $q=55^\\circ$ karena berpelurus dengan $125^\\circ$. Sudut $r=84^\\circ$ karena berpelurus dengan sudut $96^\\circ$ yang sehadap pada dua garis sejajar. Pada segitiga, $p=180^\\circ-55^\\circ-84^\\circ=41^\\circ$. Jadi ketiga pernyataan benar.",
+    [false, true, true],
+    "Sudut $q=55^\\circ$ karena berpelurus dengan $125^\\circ$, jadi pernyataan A ($q=65^\\circ$) salah. Sudut $r=84^\\circ$ dan $p=41^\\circ$, sehingga pernyataan B dan C benar.",
     ["/tka-paket11/image5.png"],
   ),
   tf(
@@ -237,8 +237,8 @@ const paket11YogyakartaBaseQuestions: TkaPredictionQuestion[] = [
     24,
     "Perhatikan gambar! Pak Edi berencana membuat atap rumah dari genteng. Atap tersebut terbentuk dari dua segitiga sama kaki kongruen dan dua trapesium sama kaki kongruen. Jika diketahui panjang AB = 8 m, BC = 11 m, DE = 5 m dan BE = 5 m, luas atap rumah adalah ….",
     ["76 m²", "88 m²", "104 m²", "112 m²"],
-    2,
-    "Dua sisi segitiga ujung memiliki alas 8 m dan tinggi $\\sqrt{5^2-4^2}=3$ m, sebab segitiga sama kaki terbagi menjadi dua bagian dengan alas 4 m. Luas kedua segitiga $=2\\times\\frac12\\times8\\times3=24$ m². Setiap trapesium memiliki sisi sejajar 11 m dan 5 m serta tinggi sisi miring 5 m, sehingga luasnya $\\frac12(11+5)\\times5=40$ m². Luas dua trapesium $=80$ m²; total luas atap $=24+80=104$ m².",
+    1,
+    "Setiap segitiga sama kaki memiliki alas 8 m dan sisi miring 5 m. Tingginya $=\\sqrt{5^2-4^2}=3$ m, sehingga luas dua segitiga $=2\\times\\frac12\\times8\\times3=24$ m². Setiap trapesium memiliki sisi sejajar 11 m dan 5 m serta kaki 5 m. Selisih alas terbagi dua, jadi alas segitiga siku-sikunya $=(11-5)\\div2=3$ m dan tinggi trapesium $=\\sqrt{5^2-3^2}=4$ m. Luas dua trapesium $=2\\times\\frac12(11+5)\\times4=64$ m². Total luas atap $=24+64=88$ m².",
     ["/tka-paket11/image13.png"],
   ),
   single(

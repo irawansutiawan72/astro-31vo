@@ -82,7 +82,7 @@ export const paket6VariasiQuestions: TkaPredictionQuestion[] = [
   ),
   tf(
     4,
-    "Uang tabungan Dimas Rp600.000/bulan mulai 1 Agustus 2024. Tablet Rp9.000.000 turun 20% per 1 Januari 2025. Tentukan benar/salah.",
+    "Uang tabungan Dimas Rp600.000/bulan mulai 1 Agustus 2024. Tablet Rp9.000.000 turun 20% per 1 Januari 2025. Pada 1 Februari 2025, setelah menabung bulan itu, sepertiga dari seluruh tabungannya digunakan untuk keperluan lain. Tentukan benar/salah.",
     [
       "Harga tablet per 1 Januari 2025 adalah Rp7.200.000.",
       "Dimas dapat membeli tablet pada 1 September 2025.",
@@ -114,7 +114,7 @@ export const paket6VariasiQuestions: TkaPredictionQuestion[] = [
   ),
   multiple(
     8,
-    "Harga apel: Bu Tini membeli 3 kg seharga Rp84.000. Pernyataan pembelian Bu Lia yang benar adalah ...",
+    "Harga apel: Bu Tini membeli 3 kg seharga Rp84.000. Bu Lia membayar dengan uang Rp150.000,00. Pernyataan pembelian Bu Lia yang benar adalah ...",
     [
       "2 kg, kembalian Rp94.000",
       "3 kg, kembalian Rp64.000",
@@ -212,17 +212,17 @@ export const paket6VariasiQuestions: TkaPredictionQuestion[] = [
       "Kedua sudut saling berpelurus.",
       "Besar $\\angle BGH$ adalah $110^\\circ$.",
       "Besar $\\angle DHG$ sama dengan $\\angle BGH$.",
-      "Jika $\\angle DHG=55^\\circ$, maka $\\angle BGH=125^\\circ$.",
+      "Besar $\\angle DHG$ adalah $70^\\circ$.",
     ],
-    [0, 1],
-    "$\\angle BGE=70^\\circ$, maka BGH 110° dan DHG 70°.",
+    [0, 1, 3],
+    "$\\angle BGH=180^\\circ-70^\\circ=110^\\circ$ dan $\\angle DHG=70^\\circ$. Jadi A, B, dan D benar; C salah.",
   ),
   single(
     19,
     "Segitiga ADE memiliki $\\angle DAE=60^\\circ$ dan $\\angle ADE=45^\\circ$. Segitiga digabung trapesium siku-siku ABCE membentuk trapesium ABCD. Besar $\\angle BAE$ adalah ....",
     ["65°", "75°", "85°", "105°"],
-    3,
-    "Berdasarkan komposisi gambar, sudutnya 105°.",
+    1,
+    "$\\angle AED=180^\\circ-60^\\circ-45^\\circ=75^\\circ$. Karena D, E, C segaris, $\\angle AEC=180^\\circ-75^\\circ=105^\\circ$. AB sejajar CE, sehingga $\\angle BAE+\\angle AEC=180^\\circ$ dan $\\angle BAE=75^\\circ$.",
   ),
   tf(
     20,
@@ -232,8 +232,8 @@ export const paket6VariasiQuestions: TkaPredictionQuestion[] = [
       "Sisi BC dan PQ sama panjang.",
       "Panjang sisi PR adalah 10 cm.",
     ],
-    [true, true, true],
-    "Jika QR adalah salah satu sisi yang berkorespondensi, aturan hipotenusa-kaki dan tripel memberi PR=10.",
+    [true, false, true],
+    "AB dan QR adalah sisi siku-siku dengan panjang berbeda, maka AB berkorespondensi dengan PQ (5 cm) dan BC dengan QR ($5\\sqrt3$ cm). Kedua sudut yang ditanyakan sama-sama $60^\\circ$, BC dan PQ berbeda panjang, dan $PR=\\sqrt{5^2+(5\\sqrt3)^2}=10$ cm.",
   ),
   single(
     21,
@@ -271,16 +271,16 @@ export const paket6VariasiQuestions: TkaPredictionQuestion[] = [
     "Denah rumah Bu Laras luas tanah 72 m² dan bangunan 51 m². Pilih pernyataan benar.",
     [
       "Keramik 50 cm diperlukan 36 buah untuk ruang tamu.",
-      "Keramik 30 cm untuk kamar mandi paling sedikit 33 buah.",
+      "Keramik 30 cm untuk kamar mandi paling sedikit 34 buah.",
       "Tanah tanpa bangunan 21 m².",
       "Luas kamar 1 dan 2 seluruhnya 15 m².",
     ],
-    [0, 1, 2, 3],
-    "Validasi dari denah: semua pilihan dibuat konsisten.",
+    [0, 1, 2],
+    "Ruang tamu 3 m × 3 m = 9 m²; tiap ubin 50 cm × 50 cm = 0,25 m², jadi perlu 36 ubin. Kamar mandi 2 m × 1,5 m = 30.000 cm²; tiap ubin 900 cm², jadi $30.000\\div900=33\\frac13$ dan perlu 34 ubin. Tanah tanpa bangunan $=72-51=21$ m². Kamar 1 dan 2 masing-masing 9 m², total 18 m².",
   ),
   tf(
     25,
-    "Untuk rumah Bu Laras, tentukan benar/salah.",
+    "Untuk rumah Bu Laras, keramik 50 cm × 50 cm dijual Rp95.000,00 per dus (isi 10 buah); keramik 30 cm × 30 cm dijual Rp35.000,00 per dus (isi 10 buah). Tentukan benar/salah.",
     [
       "Paling sedikit 20 dus keramik 50 cm untuk lantai selain kamar mandi.",
       "Biaya kamar mandi paling sedikit Rp105.000.",
@@ -305,16 +305,28 @@ export const paket6VariasiQuestions: TkaPredictionQuestion[] = [
       "Terong terbanyak November.",
       "Kol terbanyak Agustus.",
     ],
-    [0, 1, 2, 3],
-    "Validasi mengikuti gambar diagram; semua pilihan dilabelkan sesuai grafik.",
+    [0, 2],
+    "Cabai tertinggi September (1.800 kg), tomat tertinggi Oktober (1.700 kg), terong tertinggi November (1.600 kg), dan kol tertinggi Desember (1.600 kg).",
   ),
-  single(
-    28,
-    "Nilai ujian IPA 40 murid: median dan modus berturut-turut adalah ....",
-    ["70 dan 70", "75 dan 70", "75 dan 80", "80 dan 70"],
-    0,
-    "Frekuensi kumulatif mencapai posisi 20–21 pada nilai 70; modus 70.",
-  ),
+  {
+    kind: "single",
+    number: 28,
+    prompt: "Nilai ujian IPA 40 murid disajikan dalam tabel frekuensi berikut. Median dan modus berturut-turut adalah ....",
+    table: {
+      headers: ["Nilai", "Frekuensi"],
+      rows: [
+        ["50", "3"],
+        ["60", "9"],
+        ["70", "12"],
+        ["80", "10"],
+        ["90", "6"],
+      ],
+    },
+    options: ["70 dan 70", "75 dan 70", "75 dan 80", "80 dan 70"],
+    answer: 0,
+    explanation:
+      "Frekuensi kumulatif sampai nilai 60 adalah $3+9=12$; sampai nilai 70 adalah $3+9+12=24$. Data ke-20 dan ke-21 berada pada nilai 70, jadi median = 70. Frekuensi terbesar adalah 12 pada nilai 70, jadi modus = 70.",
+  },
   tf(
     29,
     "Nilai kemampuan 80 murid: 20(6),40(14),60(24),80(20),100(16). Tentukan benar/salah.",
