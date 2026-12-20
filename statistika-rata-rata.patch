@@ -1,0 +1,1156 @@
+diff --git a/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/RataRataPage.tsx b/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/RataRataPage.tsx
+index 3868aed..0bfe947 100644
+--- a/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/RataRataPage.tsx
++++ b/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/RataRataPage.tsx
+@@ -10,6 +10,17 @@ import { InlineMath, BlockMath } from "react-katex";
+ import { RangkumanSection } from "@/components/RangkumanSection";
+ import { useLanguage } from "@/contexts/LanguageContext";
+ 
++const mathWords = {
++  combined: { id: "combined", en: "combined", "ms-MY": "gabungan", "zh-CN": "合并", ru: "общ" },
++  initial: { id: "initial", en: "initial", "ms-MY": "awal", "zh-CN": "原始", ru: "нач" },
++  removed: { id: "removed", en: "removed", "ms-MY": "keluar", "zh-CN": "去掉", ru: "удал" },
++  remaining: { id: "remaining", en: "remaining", "ms-MY": "baki", "zh-CN": "剩余", ru: "ост" },
++  Total: { id: "Total", en: "Total", "ms-MY": "Jumlah", "zh-CN": "总和", ru: "Сумма" },
++  new: { id: "new", en: "new", "ms-MY": "baharu", "zh-CN": "新", ru: "нов" },
++  final: { id: "final", en: "final", "ms-MY": "akhir", "zh-CN": "最终", ru: "итог" },
++  gab: { id: "gab", en: "gab", ja: "gab", "ms-MY": "gab", "zh-CN": "合并", ru: "общ" },
++};
++
+ /* ─── Kalkulator Rata-rata Interaktif ─── */
+ const MeanCalculator = () => {
+   const { language } = useLanguage();
+@@ -18,16 +29,16 @@ const MeanCalculator = () => {
+   const [error, setError] = useState("");
+ 
+   const tc = {
+-    title:       language === "id" ? "Kalkulator Rata-rata Data Tunggal"    : language === "en" ? "Mean Calculator (Individual Data)"    : "平均計算機（個別データ）",
+-    hint:        language === "id" ? "Masukkan data/nilai dipisah"           : language === "en" ? "Enter data/values separated by"        : "データを",
+-    hintSep:     language === "id" ? "koma"                                  : language === "en" ? "commas"                                 : "コンマで区切って入力",
++    title:       language === "ms-MY" ? "Kalkulator Min (Data Tunggal)" : language === "zh-CN" ? "平均数计算器（单个数据）" : language === "ru" ? "Калькулятор среднего (индивидуальные данные)" : language === "id" ? "Kalkulator Rata-rata Data Tunggal"    : language === "en" ? "Mean Calculator (Individual Data)"    : "平均計算機（個別データ）",
++    hint:        language === "ms-MY" ? "Masukkan data/nilai yang dipisahkan dengan" : language === "zh-CN" ? "输入数据/数值，以" : language === "ru" ? "Введите данные/значения, разделяя их" : language === "id" ? "Masukkan data/nilai dipisah"           : language === "en" ? "Enter data/values separated by"        : "データを",
++    hintSep:     language === "ms-MY" ? "koma" : language === "zh-CN" ? "逗号隔开" : language === "ru" ? "запятыми" : language === "id" ? "koma"                                  : language === "en" ? "commas"                                 : "コンマで区切って入力",
+     placeholder: "70, 80, 90, 60, 75",
+-    calcBtn:     language === "id" ? "Hitung"     : language === "en" ? "Calculate" : "計算",
+-    meanLabel:   language === "id" ? "Rata-rata"  : language === "en" ? "Mean"       : "平均",
+-    nLabel:      language === "id" ? "Banyak Data (n)" : language === "en" ? "Count (n)" : "データ数 (n)",
+-    sumLabel:    language === "id" ? "Jumlah (Σx)"     : language === "en" ? "Sum (Σx)"  : "合計 (Σx)",
+-    errEmpty:    language === "id" ? "Masukkan minimal satu angka!"                    : language === "en" ? "Enter at least one number!"                        : "少なくとも1つの数値を入力してください！",
+-    errInvalid:  language === "id" ? "Pastikan semua data adalah angka yang valid."    : language === "en" ? "Make sure all data are valid numbers."              : "すべてのデータが有効な数値であることを確認してください。",
++    calcBtn:     language === "ms-MY" ? "Kira" : language === "zh-CN" ? "计算" : language === "ru" ? "Вычислить" : language === "id" ? "Hitung"     : language === "en" ? "Calculate" : "計算",
++    meanLabel:   language === "ms-MY" ? "Min" : language === "zh-CN" ? "平均数" : language === "ru" ? "Среднее" : language === "id" ? "Rata-rata"  : language === "en" ? "Mean"       : "平均",
++    nLabel:      language === "ms-MY" ? "Bilangan Data (n)" : language === "zh-CN" ? "数据个数 (n)" : language === "ru" ? "Количество (n)" : language === "id" ? "Banyak Data (n)" : language === "en" ? "Count (n)" : "データ数 (n)",
++    sumLabel:    language === "ms-MY" ? "Jumlah (Σx)" : language === "zh-CN" ? "总和 (Σx)" : language === "ru" ? "Сумма (Σx)" : language === "id" ? "Jumlah (Σx)"     : language === "en" ? "Sum (Σx)"  : "合計 (Σx)",
++    errEmpty:    language === "ms-MY" ? "Masukkan sekurang-kurangnya satu nombor!" : language === "zh-CN" ? "请至少输入一个数字！" : language === "ru" ? "Введите хотя бы одно число!" : language === "id" ? "Masukkan minimal satu angka!"                    : language === "en" ? "Enter at least one number!"                        : "少なくとも1つの数値を入力してください！",
++    errInvalid:  language === "ms-MY" ? "Pastikan semua data ialah nombor yang sah." : language === "zh-CN" ? "请确保所有数据都是有效的数字。" : language === "ru" ? "Убедитесь, что все данные — допустимые числа." : language === "id" ? "Pastikan semua data adalah angka yang valid."    : language === "en" ? "Make sure all data are valid numbers."              : "すべてのデータが有効な数値であることを確認してください。",
+   };
+ 
+   const calculate = () => {
+@@ -62,7 +73,7 @@ const MeanCalculator = () => {
+       <p className="font-body text-sm font-bold text-green-300">🧮 {tc.title}</p>
+       <p className="font-body text-xs text-white/55">
+         {tc.hint}{" "}<strong className="text-green-300">{tc.hintSep}</strong>
+-        {language !== "ja" && <>. {language === "id" ? "Contoh:" : "Example:"}{" "}<span className="text-green-300 font-mono">70, 80, 90, 60, 75</span></>}
++        {language !== "ja" && <>{language === "zh-CN" ? "。" : ". "}{language === "ms-MY" ? "Contoh:" : language === "zh-CN" ? "例如：" : language === "ru" ? "Пример:" : language === "id" ? "Contoh:" : "Example:"}{" "}<span className="text-green-300 font-mono">70, 80, 90, 60, 75</span></>}
+         {language === "ja" && <>。例：<span className="text-green-300 font-mono">70, 80, 90, 60, 75</span></>}
+       </p>
+       <div className="flex gap-2">
+@@ -123,8 +134,8 @@ const MeanCalculator = () => {
+ const CombinedMeanCalculator = () => {
+   const { language } = useLanguage();
+   const [groups, setGroups] = useState([
+-    { n: "", mean: "", label: language === "id" ? "Kelompok Lama" : language === "en" ? "Old Group" : "既存グループ" },
+-    { n: "", mean: "", label: language === "id" ? "Kelompok Baru" : language === "en" ? "New Group" : "新グループ" },
++    { n: "", mean: "", label: language === "ms-MY" ? "Kumpulan Lama" : language === "zh-CN" ? "原有组" : language === "ru" ? "Старая группа" : language === "id" ? "Kelompok Lama" : language === "en" ? "Old Group" : "既存グループ" },
++    { n: "", mean: "", label: language === "ms-MY" ? "Kumpulan Baharu" : language === "zh-CN" ? "新增组" : language === "ru" ? "Новая группа" : language === "id" ? "Kelompok Baru" : language === "en" ? "New Group" : "新グループ" },
+   ]);
+   const [result, setResult] = useState<{
+     groups: { n: number; mean: number; label: string }[];
+@@ -133,24 +144,24 @@ const CombinedMeanCalculator = () => {
+   const [error, setError] = useState("");
+ 
+   const tc = {
+-    title:       language === "id" ? "Kalkulator Rata-rata Gabungan"   : language === "en" ? "Combined Mean Calculator"     : "合成平均計算機",
+-    addGroup:    language === "id" ? "+ Tambah Kelompok"               : language === "en" ? "+ Add Group"                  : "+ グループ追加",
+-    hint:        language === "id" ? "Isi"                             : language === "en" ? "Fill in"                      : "各グループの",
+-    hintN:       language === "id" ? "n"                               : language === "en" ? "n"                            : "n",
+-    hintMean:    language === "id" ? "x̄"                              : language === "en" ? "x̄"                           : "x̄",
+-    hintCalc:    language === "id" ? "lalu klik Hitung"               : language === "en" ? "then click Calculate"         : "を入力してから計算をクリック",
+-    nLabel:      language === "id" ? "n (banyak data)"                : language === "en" ? "n (data count)"               : "n（データ数）",
+-    meanInputLabel: language === "id" ? "x̄ (rata-rata)"             : language === "en" ? "x̄ (mean)"                    : "x̄（平均）",
+-    calcBtn:     language === "id" ? "Hitung Rata-rata Gabungan"      : language === "en" ? "Calculate Combined Mean"      : "合成平均を計算",
+-    removeBtn:   language === "id" ? "✕ Hapus"                        : language === "en" ? "✕ Remove"                     : "✕ 削除",
+-    combinedLabel: language === "id" ? "x̄ gabungan"                  : language === "en" ? "Combined x̄"                  : "合成 x̄",
+-    totalNLabel: language === "id" ? "Total Data (n)"                 : language === "en" ? "Total Data (n)"               : "データ合計 (n)",
+-    totalSumLabel: language === "id" ? "Jumlah (Σn·x̄)"              : language === "en" ? "Sum (Σn·x̄)"                  : "合計 (Σn·x̄)",
+-    groupLabel:  (i: number) => language === "id" ? `Kelompok ${i+1}` : language === "en" ? `Group ${i+1}`                 : `グループ${i+1}`,
+-    oldLabel:    language === "id" ? "Kelompok Lama"                  : language === "en" ? "Old Group"                    : "既存グループ",
+-    newLabel:    language === "id" ? "Kelompok Baru"                  : language === "en" ? "New Group"                    : "新グループ",
+-    errInvalid:  language === "id" ? "Pastikan semua kolom n dan rata-rata terisi dengan angka yang valid." : language === "en" ? "Make sure all n and mean fields are filled with valid numbers." : "すべてのnと平均フィールドに有効な数値が入力されていることを確認してください。",
+-    errNPos:     language === "id" ? "Banyak data (n) harus lebih dari 0." : language === "en" ? "Data count (n) must be greater than 0." : "データ数（n）は0より大きくなければなりません。",
++    title:       language === "ms-MY" ? "Kalkulator Min Gabungan" : language === "zh-CN" ? "合并平均数计算器" : language === "ru" ? "Калькулятор объединённого среднего" : language === "id" ? "Kalkulator Rata-rata Gabungan"   : language === "en" ? "Combined Mean Calculator"     : "合成平均計算機",
++    addGroup:    language === "ms-MY" ? "+ Tambah Kumpulan" : language === "zh-CN" ? "+ 添加一组" : language === "ru" ? "+ Добавить группу" : language === "id" ? "+ Tambah Kelompok"               : language === "en" ? "+ Add Group"                  : "+ グループ追加",
++    hint:        language === "ms-MY" ? "Isi" : language === "zh-CN" ? "请填写各组的" : language === "ru" ? "Заполните" : language === "id" ? "Isi"                             : language === "en" ? "Fill in"                      : "各グループの",
++    hintN:       language === "ms-MY" ? "n" : language === "zh-CN" ? "n" : language === "ru" ? "n" : language === "id" ? "n"                               : language === "en" ? "n"                            : "n",
++    hintMean:    language === "ms-MY" ? "x̄" : language === "zh-CN" ? "x̄" : language === "ru" ? "x̄" : language === "id" ? "x̄"                              : language === "en" ? "x̄"                           : "x̄",
++    hintCalc:    language === "ms-MY" ? "kemudian klik Kira" : language === "zh-CN" ? "然后点击计算" : language === "ru" ? "затем нажмите «Вычислить»" : language === "id" ? "lalu klik Hitung"               : language === "en" ? "then click Calculate"         : "を入力してから計算をクリック",
++    nLabel:      language === "ms-MY" ? "n (bilangan data)" : language === "zh-CN" ? "n（数据个数）" : language === "ru" ? "n (количество данных)" : language === "id" ? "n (banyak data)"                : language === "en" ? "n (data count)"               : "n（データ数）",
++    meanInputLabel: language === "ms-MY" ? "x̄ (min)" : language === "zh-CN" ? "x̄（平均数）" : language === "ru" ? "x̄ (среднее)" : language === "id" ? "x̄ (rata-rata)"             : language === "en" ? "x̄ (mean)"                    : "x̄（平均）",
++    calcBtn:     language === "ms-MY" ? "Kira Min Gabungan" : language === "zh-CN" ? "计算合并平均数" : language === "ru" ? "Вычислить объединённое среднее" : language === "id" ? "Hitung Rata-rata Gabungan"      : language === "en" ? "Calculate Combined Mean"      : "合成平均を計算",
++    removeBtn:   language === "ms-MY" ? "✕ Buang" : language === "zh-CN" ? "✕ 删除" : language === "ru" ? "✕ Удалить" : language === "id" ? "✕ Hapus"                        : language === "en" ? "✕ Remove"                     : "✕ 削除",
++    combinedLabel: language === "ms-MY" ? "x̄ gabungan" : language === "zh-CN" ? "合并 x̄" : language === "ru" ? "Объединённое x̄" : language === "id" ? "x̄ gabungan"                  : language === "en" ? "Combined x̄"                  : "合成 x̄",
++    totalNLabel: language === "ms-MY" ? "Jumlah Data (n)" : language === "zh-CN" ? "数据总数 (n)" : language === "ru" ? "Всего данных (n)" : language === "id" ? "Total Data (n)"                 : language === "en" ? "Total Data (n)"               : "データ合計 (n)",
++    totalSumLabel: language === "ms-MY" ? "Jumlah (Σn·x̄)" : language === "zh-CN" ? "总和 (Σn·x̄)" : language === "ru" ? "Сумма (Σn·x̄)" : language === "id" ? "Jumlah (Σn·x̄)"              : language === "en" ? "Sum (Σn·x̄)"                  : "合計 (Σn·x̄)",
++    groupLabel:  (i: number) => language === "ms-MY" ? `Kumpulan ${i+1}` : language === "zh-CN" ? `第${i+1}组` : language === "ru" ? `Группа ${i+1}` : language === "id" ? `Kelompok ${i+1}` : language === "en" ? `Group ${i+1}`                 : `グループ${i+1}`,
++    oldLabel:    language === "ms-MY" ? "Kumpulan Lama" : language === "zh-CN" ? "原有组" : language === "ru" ? "Старая группа" : language === "id" ? "Kelompok Lama"                  : language === "en" ? "Old Group"                    : "既存グループ",
++    newLabel:    language === "ms-MY" ? "Kumpulan Baharu" : language === "zh-CN" ? "新增组" : language === "ru" ? "Новая группа" : language === "id" ? "Kelompok Baru"                  : language === "en" ? "New Group"                    : "新グループ",
++    errInvalid:  language === "ms-MY" ? "Pastikan semua ruang n dan min diisi dengan nombor yang sah." : language === "zh-CN" ? "请确保所有 n 和平均数栏都填入了有效的数字。" : language === "ru" ? "Убедитесь, что все поля n и среднего заполнены допустимыми числами." : language === "id" ? "Pastikan semua kolom n dan rata-rata terisi dengan angka yang valid." : language === "en" ? "Make sure all n and mean fields are filled with valid numbers." : "すべてのnと平均フィールドに有効な数値が入力されていることを確認してください。",
++    errNPos:     language === "ms-MY" ? "Bilangan data (n) mesti lebih besar daripada 0." : language === "zh-CN" ? "数据个数 (n) 必须大于0。" : language === "ru" ? "Количество данных (n) должно быть больше 0." : language === "id" ? "Banyak data (n) harus lebih dari 0." : language === "en" ? "Data count (n) must be greater than 0." : "データ数（n）は0より大きくなければなりません。",
+   };
+ 
+   const updateGroup = (i: number, field: "n" | "mean", val: string) => {
+@@ -196,7 +207,7 @@ const CombinedMeanCalculator = () => {
+     const { groups: g, totalN, totalSum, combinedMean } = result;
+     const step1 = g.map(gr => `${fmt(gr.n)} \\times ${fmt(gr.mean)}`).join(" + ");
+     const step2 = g.map(gr => fmt(gr.n * gr.mean)).join(" + ");
+-    return `\\bar{x}_{\\text{gab}} = \\frac{${step1}}{${fmt(totalN)}} = \\frac{${step2}}{${fmt(totalN)}} = \\frac{${fmt(totalSum)}}{${fmt(totalN)}} = ${fmt(combinedMean)}`;
++    return `\\bar{x}_{\\text{${pickLang(mathWords.gab, language)}}} = \\frac{${step1}}{${fmt(totalN)}} = \\frac{${step2}}{${fmt(totalN)}} = \\frac{${fmt(totalSum)}}{${fmt(totalN)}} = ${fmt(combinedMean)}`;
+   };
+ 
+   const groupColors = [
+@@ -218,6 +229,12 @@ const CombinedMeanCalculator = () => {
+       <p className="font-body text-xs text-white/55">
+         {language === "ja" ? (
+           <>各グループの <strong className="text-cyan-300">n</strong>（データ数）と <strong className="text-cyan-300">x̄</strong>（平均）を入力してから、<strong className="text-cyan-300">計算</strong>をクリック。</>
++        ) : language === "ms-MY" ? (
++          <>Isi <strong className="text-cyan-300">n</strong> (bilangan data) dan <strong className="text-cyan-300">x̄</strong> (min) bagi setiap kumpulan, kemudian klik <strong className="text-cyan-300">Kira</strong>.</>
++        ) : language === "zh-CN" ? (
++          <>请填写每一组的 <strong className="text-cyan-300">n</strong>（数据个数）和 <strong className="text-cyan-300">x̄</strong>（平均数），然后点击<strong className="text-cyan-300">计算</strong>。</>
++        ) : language === "ru" ? (
++          <>Заполните для каждой группы <strong className="text-cyan-300">n</strong> (количество данных) и <strong className="text-cyan-300">x̄</strong> (среднее), затем нажмите <strong className="text-cyan-300">«Вычислить»</strong>.</>
+         ) : (
+           <>Fill in <strong className="text-cyan-300">n</strong> ({language === "id" ? "banyak data" : "data count"}) and <strong className="text-cyan-300">x̄</strong> ({language === "id" ? "rata-rata" : "mean"}) for each group, then click <strong className="text-cyan-300">{language === "id" ? "Hitung" : "Calculate"}</strong>.</>
+         )}
+@@ -236,13 +253,13 @@ const CombinedMeanCalculator = () => {
+               <div>
+                 <label className="block font-body text-xs text-white/40 mb-1">{tc.nLabel}</label>
+                 <input type="number" value={g.n} onChange={e => updateGroup(i, "n", e.target.value)}
+-                  placeholder={language === "id" ? "Contoh: 30" : language === "en" ? "e.g. 30" : "例：30"}
++                  placeholder={language === "ms-MY" ? "cth. 30" : language === "zh-CN" ? "例如 30" : language === "ru" ? "напр. 30" : language === "id" ? "Contoh: 30" : language === "en" ? "e.g. 30" : "例：30"}
+                   className="w-full bg-slate-900/80 border border-slate-600 text-white text-sm font-body rounded-lg px-3 py-2 outline-none focus:border-cyan-500 placeholder:text-white/25" />
+               </div>
+               <div>
+                 <label className="block font-body text-xs text-white/40 mb-1">{tc.meanInputLabel}</label>
+                 <input type="text" value={g.mean} onChange={e => updateGroup(i, "mean", e.target.value)}
+-                  placeholder={language === "id" ? "Contoh: 75" : language === "en" ? "e.g. 75" : "例：75"}
++                  placeholder={language === "ms-MY" ? "cth. 75" : language === "zh-CN" ? "例如 75" : language === "ru" ? "напр. 75" : language === "id" ? "Contoh: 75" : language === "en" ? "e.g. 75" : "例：75"}
+                   className="w-full bg-slate-900/80 border border-slate-600 text-white text-sm font-body rounded-lg px-3 py-2 outline-none focus:border-cyan-500 placeholder:text-white/25" />
+               </div>
+             </div>
+@@ -300,26 +317,30 @@ const CombinedMeanCalculator = () => {
+ const RataRataPage = () => {
+   const navigate = useNavigate();
+   const { language } = useLanguage();
++  const mw = (k: Exclude<keyof typeof mathWords, "gab">) => pickLang(mathWords[k], language);
++  const kgU = language === "ru" ? "\\text{кг}" : "\\mathrm{kg}";
++  const cmU = language === "ru" ? "\\text{см}" : "\\mathrm{cm}";
++  const dec = language === "ms-MY" || language === "zh-CN" ? "." : "{,}";
+ 
+   const t = {
+-    pageTitle:  language === "id" ? "UKURAN PEMUSATAN DATA"           : language === "en" ? "MEASURES OF CENTRAL TENDENCY"        : "データの中心傾向",
+-    subtitle:   language === "id" ? "Rata-Rata & Rata-Rata Gabungan"  : language === "en" ? "Mean & Combined Mean"                 : "平均と合成平均",
+-    breadcrumb: language === "id" ? "Kelas 9 · Statistika · Materi Matematika" : language === "en" ? "Grade 9 · Statistics · Mathematics" : "中学3年 · 統計学 · 数学",
+-    easy:   language === "id" ? "MUDAH"  : language === "en" ? "EASY"   : "基本",
+-    medium: language === "id" ? "SEDANG" : language === "en" ? "MEDIUM" : "標準",
+-    hard:   language === "id" ? "SULIT"  : language === "en" ? "HARD"   : "発展",
+-    example:    language === "id" ? "Contoh"       : language === "en" ? "Example"     : "例題",
+-    discussion: language === "id" ? "PEMBAHASAN:"  : language === "en" ? "DISCUSSION:" : "解説：",
+-    step: (n: number) => language === "id" ? `Langkah ${n}:` : language === "en" ? `Step ${n}:` : `ステップ${n}：`,
+-    total:      language === "id" ? "Total"        : language === "en" ? "Total"       : "合計",
+-    freq:       language === "id" ? "Frekuensi"    : language === "en" ? "Frequency"   : "度数",
+-    score:      language === "id" ? "Nilai"        : language === "en" ? "Score"       : "点数",
+-    backBtn:    language === "id" ? "← Kembali ke Statistika" : language === "en" ? "← Back to Statistics" : "← 統計学に戻る",
+-    mean:       language === "id" ? "Rata-rata"    : language === "en" ? "Mean"        : "平均",
+-    combinedMean: language === "id" ? "Rata-rata Gabungan" : language === "en" ? "Combined Mean" : "合成平均",
+-    weightedMean: language === "id" ? "Rata-rata Berbobot"  : language === "en" ? "Weighted Mean"  : "加重平均",
+-    students:   (n: number | string) => language === "id" ? `${n} siswa` : language === "en" ? `${n} students` : `${n}人`,
+-    kg:         language === "id" ? "kg" : language === "en" ? "kg" : "kg",
++    pageTitle:  language === "ms-MY" ? "UKURAN KECENDERUNGAN MEMUSAT" : language === "zh-CN" ? "集中趋势的度量" : language === "ru" ? "МЕРЫ ЦЕНТРАЛЬНОЙ ТЕНДЕНЦИИ" : language === "id" ? "UKURAN PEMUSATAN DATA"           : language === "en" ? "MEASURES OF CENTRAL TENDENCY"        : "データの中心傾向",
++    subtitle:   language === "ms-MY" ? "Min & Min Gabungan" : language === "zh-CN" ? "平均数与合并平均数" : language === "ru" ? "Среднее и объединённое среднее" : language === "id" ? "Rata-Rata & Rata-Rata Gabungan"  : language === "en" ? "Mean & Combined Mean"                 : "平均と合成平均",
++    breadcrumb: language === "ms-MY" ? "Gred 9 · Statistik · Matematik" : language === "zh-CN" ? "九年级 · 统计学 · 数学" : language === "ru" ? "9 класс · Статистика · Математика" : language === "id" ? "Kelas 9 · Statistika · Materi Matematika" : language === "en" ? "Grade 9 · Statistics · Mathematics" : "中学3年 · 統計学 · 数学",
++    easy:   language === "ms-MY" ? "MUDAH" : language === "zh-CN" ? "简单" : language === "ru" ? "ЛЕГКО" : language === "id" ? "MUDAH"  : language === "en" ? "EASY"   : "基本",
++    medium: language === "ms-MY" ? "SEDERHANA" : language === "zh-CN" ? "中等" : language === "ru" ? "СРЕДНЕ" : language === "id" ? "SEDANG" : language === "en" ? "MEDIUM" : "標準",
++    hard:   language === "ms-MY" ? "SUKAR" : language === "zh-CN" ? "困难" : language === "ru" ? "СЛОЖНО" : language === "id" ? "SULIT"  : language === "en" ? "HARD"   : "発展",
++    example:    language === "ms-MY" ? "Contoh" : language === "zh-CN" ? "例题" : language === "ru" ? "Пример" : language === "id" ? "Contoh"       : language === "en" ? "Example"     : "例題",
++    discussion: language === "ms-MY" ? "HURAIAN:" : language === "zh-CN" ? "解析：" : language === "ru" ? "РАЗБОР:" : language === "id" ? "PEMBAHASAN:"  : language === "en" ? "DISCUSSION:" : "解説：",
++    step: (n: number) => language === "ms-MY" ? `Langkah ${n}:` : language === "zh-CN" ? `步骤${n}：` : language === "ru" ? `Шаг ${n}:` : language === "id" ? `Langkah ${n}:` : language === "en" ? `Step ${n}:` : `ステップ${n}：`,
++    total:      language === "ms-MY" ? "Jumlah" : language === "zh-CN" ? "合计" : language === "ru" ? "Итого" : language === "id" ? "Total"        : language === "en" ? "Total"       : "合計",
++    freq:       language === "ms-MY" ? "Kekerapan" : language === "zh-CN" ? "频数" : language === "ru" ? "Частота" : language === "id" ? "Frekuensi"    : language === "en" ? "Frequency"   : "度数",
++    score:      language === "ms-MY" ? "Markah" : language === "zh-CN" ? "分数" : language === "ru" ? "Балл" : language === "id" ? "Nilai"        : language === "en" ? "Score"       : "点数",
++    backBtn:    language === "ms-MY" ? "← Kembali ke Statistik" : language === "zh-CN" ? "← 返回统计学" : language === "ru" ? "← Назад к статистике" : language === "id" ? "← Kembali ke Statistika" : language === "en" ? "← Back to Statistics" : "← 統計学に戻る",
++    mean:       language === "ms-MY" ? "Min" : language === "zh-CN" ? "平均数" : language === "ru" ? "Среднее" : language === "id" ? "Rata-rata"    : language === "en" ? "Mean"        : "平均",
++    combinedMean: language === "ms-MY" ? "Min Gabungan" : language === "zh-CN" ? "合并平均数" : language === "ru" ? "Объединённое среднее" : language === "id" ? "Rata-rata Gabungan" : language === "en" ? "Combined Mean" : "合成平均",
++    weightedMean: language === "ms-MY" ? "Min Berpemberat" : language === "zh-CN" ? "加权平均数" : language === "ru" ? "Взвешенное среднее" : language === "id" ? "Rata-rata Berbobot"  : language === "en" ? "Weighted Mean"  : "加重平均",
++    students:   (n: number | string) => language === "ms-MY" ? `${n} pelajar` : language === "zh-CN" ? `${n}名学生` : language === "ru" ? `${n} ${Number(n) % 10 === 1 && Number(n) % 100 !== 11 ? "ученик" : [2, 3, 4].includes(Number(n) % 10) && ![12, 13, 14].includes(Number(n) % 100) ? "ученика" : "учеников"}` : language === "id" ? `${n} siswa` : language === "en" ? `${n} students` : `${n}人`,
++    kg:         language === "ms-MY" ? "kg" : language === "zh-CN" ? "千克" : language === "ru" ? "кг" : language === "id" ? "kg" : language === "en" ? "kg" : "kg",
+   };
+ 
+   const SectionHeader = ({
+@@ -398,6 +419,69 @@ const RataRataPage = () => {
+       ],
+       kesimpulan: "平均は個々のデータポイントと全体像をつなぐ橋です。何千もの値を1つの数値に集約します — 通知表、ビジネスレポート、科学研究、人工知能で使われています。平均をマスターすれば、数の世界の言語をマスターできます！",
+     },
++    "ms-MY": {
++      judul: "Ringkasan — Min (Mean)",
++      subjudul: "Ukuran kecenderungan memusat yang paling popular — satu nombor yang meringkaskan semua data!",
++      ringkasan: [
++        { emoji: "➕", judul: "Min Data Tunggal", isi: "Jumlahkan semua nilai kemudian bahagikan dengan bilangan data (n). Setiap nilai mempengaruhi min — termasuk nilai terbesar dan terkecil!", bg: "bg-green-900/50", border: "border-green-500/40", textColor: "text-green-200" },
++        { emoji: "📋", judul: "Min daripada Jadual Kekerapan", isi: "Darabkan setiap nilai (xi) dengan kekerapannya (fi), jumlahkan hasil darab, kemudian bahagikan dengan jumlah kekerapan. Rumus: x̄ = Σ(fi·xi) / Σ(fi).", bg: "bg-emerald-900/50", border: "border-emerald-500/40", textColor: "text-emerald-200" },
++        { emoji: "🔄", judul: "Sifat Transformasi Linear", isi: "Jika yi = axi + b, maka min y = a·(min x) + b. Min mengikuti transformasi linear secara terus!", bg: "bg-teal-900/50", border: "border-teal-500/40", textColor: "text-teal-200" },
++        { emoji: "🔗", judul: "Min Gabungan", isi: "Untuk menggabungkan dua kumpulan: x̄_gabungan = (n₁·x̄₁ + n₂·x̄₂)/(n₁+n₂). Min gabungan TIDAK sama dengan purata bagi dua min kecuali n₁=n₂.", bg: "bg-cyan-900/50", border: "border-cyan-500/40", textColor: "text-cyan-200" },
++      ],
++      rumus: [
++        { label: "Min Data Tunggal", rumus: "\\bar{x} = \\frac{\\sum_{i=1}^{n} x_i}{n}", bg: "bg-green-900/60", border: "border-green-400/40", labelColor: "text-green-300" },
++        { label: "Min daripada Jadual Kekerapan", rumus: "\\bar{x} = \\frac{\\sum f_i \\cdot x_i}{\\sum f_i}", bg: "bg-emerald-900/60", border: "border-emerald-400/40", labelColor: "text-emerald-300" },
++      ],
++      tips: [
++        { emoji: "💡", teks: "Min sangat sensitif terhadap data terpencil (nilai ekstrem). Satu nilai yang sangat berbeza boleh menarik min jauh daripada nilai 'tipikal'. Sentiasa semak nilai maksimum dan minimum!" },
++        { emoji: "🔄", teks: "Transformasi linear: jika y = 3x - 4, maka min y = 3·(min x) - 4. Sangat berguna untuk memudahkan pengiraan!" },
++        { emoji: "🎯", teks: "Semak hasil anda: min mestilah terletak antara nilai terkecil dan terbesar dalam data. Jika di luar julat itu, terdapat kesilapan pengiraan." },
++        { emoji: "📊", teks: "Min digunakan dalam kad laporan sekolah, statistik sukan (purata gol/mata), analisis ekonomi (pendapatan per kapita), dan hampir semua bidang ilmu." },
++      ],
++      kesimpulan: "Min ialah jambatan antara titik data individu dengan gambaran keseluruhan. Satu nombor yang meringkaskan beribu-ribu nilai — digunakan dalam kad laporan, laporan perniagaan, penyelidikan saintifik dan kecerdasan buatan. Kuasai min, dan anda menguasai bahasa nombor!",
++    },
++    "zh-CN": {
++      judul: "小结——平均数（Mean）",
++      subjudul: "最常用的集中趋势度量——用一个数概括全部数据！",
++      ringkasan: [
++        { emoji: "➕", judul: "单个数据的平均数", isi: "把所有数值相加，再除以数据个数 (n)。每个数值都会影响平均数——包括最大值和最小值！", bg: "bg-green-900/50", border: "border-green-500/40", textColor: "text-green-200" },
++        { emoji: "📋", judul: "由频数表求平均数", isi: "把每个数值 (xi) 乘以它的频数 (fi)，将乘积相加，再除以总频数。公式：x̄ = Σ(fi·xi) / Σ(fi)。", bg: "bg-emerald-900/50", border: "border-emerald-500/40", textColor: "text-emerald-200" },
++        { emoji: "🔄", judul: "线性变换的性质", isi: "如果 yi = axi + b，那么 y 的平均数 = a·(x 的平均数) + b。平均数直接服从线性变换！", bg: "bg-teal-900/50", border: "border-teal-500/40", textColor: "text-teal-200" },
++        { emoji: "🔗", judul: "合并平均数", isi: "合并两组数据：x̄_合并 = (n₁·x̄₁ + n₂·x̄₂)/(n₁+n₂)。除非 n₁=n₂，否则合并平均数不等于两个平均数的平均值。", bg: "bg-cyan-900/50", border: "border-cyan-500/40", textColor: "text-cyan-200" },
++      ],
++      rumus: [
++        { label: "单个数据的平均数", rumus: "\\bar{x} = \\frac{\\sum_{i=1}^{n} x_i}{n}", bg: "bg-green-900/60", border: "border-green-400/40", labelColor: "text-green-300" },
++        { label: "由频数表求平均数", rumus: "\\bar{x} = \\frac{\\sum f_i \\cdot x_i}{\\sum f_i}", bg: "bg-emerald-900/60", border: "border-emerald-400/40", labelColor: "text-emerald-300" },
++      ],
++      tips: [
++        { emoji: "💡", teks: "平均数对离群值（极端值）非常敏感。一个差异很大的数值就能把平均数拉离“典型”值。务必检查最大值和最小值！" },
++        { emoji: "🔄", teks: "线性变换：如果 y = 3x - 4，那么 y 的平均数 = 3·(x 的平均数) - 4。这对简化计算非常有用！" },
++        { emoji: "🎯", teks: "检验结果：平均数必须介于数据的最小值和最大值之间。如果超出这个范围，说明计算有误。" },
++        { emoji: "📊", teks: "平均数用于学校成绩单、体育统计（场均进球/得分）、经济分析（人均收入）以及几乎所有学科领域。" },
++      ],
++      kesimpulan: "平均数是连接单个数据与整体情况的桥梁。一个数就能概括成千上万个数值——应用于成绩单、商业报告、科学研究乃至人工智能。掌握了平均数，就掌握了数字世界的语言！",
++    },
++    ru: {
++      judul: "Итоги — среднее (Mean)",
++      subjudul: "Самая популярная мера центральной тенденции — одно число, обобщающее все данные!",
++      ringkasan: [
++        { emoji: "➕", judul: "Среднее индивидуальных данных", isi: "Сложите все значения и разделите на количество данных (n). Каждое значение влияет на среднее — включая наибольшее и наименьшее!", bg: "bg-green-900/50", border: "border-green-500/40", textColor: "text-green-200" },
++        { emoji: "📋", judul: "Среднее по таблице частот", isi: "Умножьте каждое значение (xi) на его частоту (fi), сложите произведения и разделите на общую частоту. Формула: x̄ = Σ(fi·xi) / Σ(fi).", bg: "bg-emerald-900/50", border: "border-emerald-500/40", textColor: "text-emerald-200" },
++        { emoji: "🔄", judul: "Свойство линейного преобразования", isi: "Если yi = axi + b, то среднее y = a·(среднее x) + b. Среднее напрямую подчиняется линейным преобразованиям!", bg: "bg-teal-900/50", border: "border-teal-500/40", textColor: "text-teal-200" },
++        { emoji: "🔗", judul: "Объединённое среднее", isi: "Чтобы объединить две группы: x̄_общ = (n₁·x̄₁ + n₂·x̄₂)/(n₁+n₂). Объединённое среднее НЕ равно среднему двух средних, если только n₁=n₂.", bg: "bg-cyan-900/50", border: "border-cyan-500/40", textColor: "text-cyan-200" },
++      ],
++      rumus: [
++        { label: "Среднее индивидуальных данных", rumus: "\\bar{x} = \\frac{\\sum_{i=1}^{n} x_i}{n}", bg: "bg-green-900/60", border: "border-green-400/40", labelColor: "text-green-300" },
++        { label: "Среднее по таблице частот", rumus: "\\bar{x} = \\frac{\\sum f_i \\cdot x_i}{\\sum f_i}", bg: "bg-emerald-900/60", border: "border-emerald-400/40", labelColor: "text-emerald-300" },
++      ],
++      tips: [
++        { emoji: "💡", teks: "Среднее очень чувствительно к выбросам (экстремальным значениям). Одно сильно отличающееся значение может отодвинуть среднее далеко от «типичного». Всегда проверяйте максимум и минимум!" },
++        { emoji: "🔄", teks: "Линейное преобразование: если y = 3x - 4, то среднее y = 3·(среднее x) - 4. Очень полезно для упрощения вычислений!" },
++        { emoji: "🎯", teks: "Проверьте результат: среднее должно лежать между наименьшим и наибольшим значениями данных. Если оно вне этого диапазона, в вычислениях ошибка." },
++        { emoji: "📊", teks: "Среднее используется в школьных табелях, спортивной статистике (среднее число голов/очков), экономическом анализе (доход на душу населения) и почти во всех областях знаний." },
++      ],
++      kesimpulan: "Среднее — это мост между отдельными данными и общей картиной. Одно число, обобщающее тысячи значений, используется в табелях, бизнес-отчётах, научных исследованиях и искусственном интеллекте. Освойте среднее — и вы овладеете языком чисел!",
++    },
+   };
+   const rst = pickLang(rangkumanData, language);
+ 
+@@ -418,18 +502,18 @@ const RataRataPage = () => {
+           {/* PENGANTAR */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="intro" icon={<Lightbulb className="w-5 h-5" />} iconColor="text-yellow-400"
+-              title={language === "id" ? "🌟 Apa Itu Ukuran Pemusatan Data?" : language === "en" ? "🌟 What Are Measures of Central Tendency?" : "🌟 データの中心傾向とは？"} />
++              title={language === "ms-MY" ? "🌟 Apakah Ukuran Kecenderungan Memusat?" : language === "zh-CN" ? "🌟 什么是集中趋势的度量？" : language === "ru" ? "🌟 Что такое меры центральной тенденции?" : language === "id" ? "🌟 Apa Itu Ukuran Pemusatan Data?" : language === "en" ? "🌟 What Are Measures of Central Tendency?" : "🌟 データの中心傾向とは？"} />
+             <div className="px-5 pb-5 space-y-4">
+               <p className="font-body text-sm text-white/80 leading-relaxed">
+-                {language === "id" ? <>Setelah kamu bisa menyajikan data dalam berbagai bentuk diagram, saatnya kamu belajar <strong className="text-cyan-300">mengolah dan menganalisis</strong> data tersebut. Salah satu cara paling dasar adalah mencari <strong className="text-cyan-300">ukuran pemusatan data</strong> — nilai tunggal yang mewakili keseluruhan data.</>
++                {language === "ms-MY" ? <>Sekarang anda sudah boleh membentangkan data dalam pelbagai bentuk carta, tiba masanya untuk belajar cara <strong className="text-cyan-300">memproses dan menganalisis</strong> data tersebut. Salah satu kaedah yang paling asas ialah mencari <strong className="text-cyan-300">ukuran kecenderungan memusat</strong> — satu nilai tunggal yang mewakili keseluruhan set data.</> : language === "zh-CN" ? <>既然你已经能用各种统计图表呈现数据，现在该学习如何<strong className="text-cyan-300">处理和分析</strong>这些数据了。最基本的方法之一就是求<strong className="text-cyan-300">集中趋势的度量</strong>——用一个数值来代表整个数据集。</> : language === "ru" ? <>Теперь, когда вы умеете представлять данные в виде разных диаграмм, пора научиться <strong className="text-cyan-300">обрабатывать и анализировать</strong> эти данные. Один из самых простых методов — найти <strong className="text-cyan-300">меру центральной тенденции</strong>: единое число, представляющее весь набор данных.</> : language === "id" ? <>Setelah kamu bisa menyajikan data dalam berbagai bentuk diagram, saatnya kamu belajar <strong className="text-cyan-300">mengolah dan menganalisis</strong> data tersebut. Salah satu cara paling dasar adalah mencari <strong className="text-cyan-300">ukuran pemusatan data</strong> — nilai tunggal yang mewakili keseluruhan data.</>
+                 : language === "en" ? <>Now that you can present data in various chart forms, it's time to learn how to <strong className="text-cyan-300">process and analyze</strong> that data. One of the most basic methods is finding the <strong className="text-cyan-300">measure of central tendency</strong> — a single value that represents the entire dataset.</>
+                 : <>様々なグラフ形式でデータを提示できるようになったら、そのデータを<strong className="text-cyan-300">処理・分析</strong>する方法を学ぶ時です。最も基本的な方法の1つは、<strong className="text-cyan-300">中心傾向の指標</strong>を求めることです — データセット全体を代表する1つの値。</>}
+               </p>
+               <div className="grid grid-cols-3 gap-3">
+                 {[
+-                  { simbol: "x̄", nama: language === "id" ? "Rata-rata" : language === "en" ? "Mean" : "平均", desc: language === "id" ? "Jumlah semua data dibagi banyaknya data" : language === "en" ? "Sum of all data divided by the count" : "すべての値の合計をデータ数で割る", color: "bg-cyan-900/40 border-cyan-500/40 text-cyan-300" },
+-                  { simbol: "Me", nama: language === "id" ? "Median" : language === "en" ? "Median" : "中央値", desc: language === "id" ? "Nilai tengah setelah data diurutkan" : language === "en" ? "The middle value after sorting the data" : "データを並べたときの中央の値", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
+-                  { simbol: "Mo", nama: language === "id" ? "Modus" : language === "en" ? "Mode" : "最頻値", desc: language === "id" ? "Nilai yang paling sering muncul" : language === "en" ? "The value that appears most often" : "最も頻繁に現れる値", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
++                  { simbol: "x̄", nama: language === "ms-MY" ? "Min" : language === "zh-CN" ? "平均数" : language === "ru" ? "Среднее" : language === "id" ? "Rata-rata" : language === "en" ? "Mean" : "平均", desc: language === "ms-MY" ? "Jumlah semua data dibahagi dengan bilangan data" : language === "zh-CN" ? "所有数据之和除以数据个数" : language === "ru" ? "Сумма всех данных, делённая на их количество" : language === "id" ? "Jumlah semua data dibagi banyaknya data" : language === "en" ? "Sum of all data divided by the count" : "すべての値の合計をデータ数で割る", color: "bg-cyan-900/40 border-cyan-500/40 text-cyan-300" },
++                  { simbol: "Me", nama: language === "ms-MY" ? "Median" : language === "zh-CN" ? "中位数" : language === "ru" ? "Медиана" : language === "id" ? "Median" : language === "en" ? "Median" : "中央値", desc: language === "ms-MY" ? "Nilai tengah selepas data disusun" : language === "zh-CN" ? "将数据排序后位于中间的数值" : language === "ru" ? "Значение посередине после упорядочивания данных" : language === "id" ? "Nilai tengah setelah data diurutkan" : language === "en" ? "The middle value after sorting the data" : "データを並べたときの中央の値", color: "bg-purple-900/40 border-purple-500/40 text-purple-300" },
++                  { simbol: "Mo", nama: language === "ms-MY" ? "Mod" : language === "zh-CN" ? "众数" : language === "ru" ? "Мода" : language === "id" ? "Modus" : language === "en" ? "Mode" : "最頻値", desc: language === "ms-MY" ? "Nilai yang paling kerap muncul" : language === "zh-CN" ? "出现次数最多的数值" : language === "ru" ? "Значение, которое встречается чаще всего" : language === "id" ? "Nilai yang paling sering muncul" : language === "en" ? "The value that appears most often" : "最も頻繁に現れる値", color: "bg-orange-900/40 border-orange-500/40 text-orange-300" },
+                 ].map(({ simbol, nama, desc, color }) => (
+                   <div key={nama} className={`border ${color} rounded-xl p-3 text-center`}>
+                     <p className="font-display text-2xl font-bold mb-1">{simbol}</p>
+@@ -440,7 +524,7 @@ const RataRataPage = () => {
+               </div>
+               <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-cyan-200">
+-                  {language === "id" ? <>Di halaman ini kita fokus pada <strong>Rata-rata (Mean)</strong> — mulai dari data tunggal sederhana hingga rata-rata gabungan yang lebih menantang! 🚀</>
++                  {language === "ms-MY" ? <>Pada halaman ini kita menumpukan perhatian pada <strong>Min</strong> — daripada data tunggal yang mudah hingga min gabungan yang lebih mencabar! 🚀</> : language === "zh-CN" ? <>本页我们重点学习<strong>平均数</strong>——从简单的单个数据，到更具挑战性的合并平均数！🚀</> : language === "ru" ? <>На этой странице мы сосредоточимся на <strong>среднем</strong> — от простых индивидуальных данных до более сложного объединённого среднего! 🚀</> : language === "id" ? <>Di halaman ini kita fokus pada <strong>Rata-rata (Mean)</strong> — mulai dari data tunggal sederhana hingga rata-rata gabungan yang lebih menantang! 🚀</>
+                   : language === "en" ? <>On this page we focus on the <strong>Mean</strong> — from simple individual data to the more challenging combined mean! 🚀</>
+                   : <>このページでは<strong>平均（Mean）</strong>に焦点を当てます — 簡単な個別データから、より挑戦的な合成平均まで！🚀</>}
+                 </p>
+@@ -451,35 +535,35 @@ const RataRataPage = () => {
+           {/* SUB-BAB 1: RATA-RATA DATA TUNGGAL */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="konsep1" icon={<Target className="w-5 h-5" />} iconColor="text-green-400"
+-              title={language === "id" ? "📘 Sub-Bab 1: Rata-Rata Data Tunggal" : language === "en" ? "📘 Chapter 1: Mean of Individual Data" : "📘 第1節：個別データの平均"} />
++              title={language === "ms-MY" ? "📘 Bab 1: Min Data Tunggal" : language === "zh-CN" ? "📘 第1章：单个数据的平均数" : language === "ru" ? "📘 Глава 1: Среднее индивидуальных данных" : language === "id" ? "📘 Sub-Bab 1: Rata-Rata Data Tunggal" : language === "en" ? "📘 Chapter 1: Mean of Individual Data" : "📘 第1節：個別データの平均"} />
+             <div className="px-5 pb-5 space-y-4">
+               <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
+-                <p className="font-body text-sm font-semibold text-green-300">🎯 {language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
++                <p className="font-body text-sm font-semibold text-green-300">🎯 {language === "ms-MY" ? "Ringkasan Utama" : language === "zh-CN" ? "要点概述" : language === "ru" ? "Краткое содержание" : language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
+                 <p className="font-body text-sm text-white/80 leading-relaxed">
+-                  {language === "id" ? <><strong className="text-green-300">Rata-rata (mean)</strong> adalah nilai yang diperoleh dengan menjumlahkan seluruh data lalu membaginya dengan banyaknya data. Ini cara paling umum dipakai untuk merangkum sekumpulan data menjadi satu angka representatif.</>
++                  {language === "ms-MY" ? <><strong className="text-green-300">Min</strong> ialah nilai yang diperoleh dengan menjumlahkan semua data kemudian membahagikannya dengan bilangan data. Ini ialah cara yang paling biasa untuk meringkaskan satu set data kepada satu nombor yang mewakili.</> : language === "zh-CN" ? <><strong className="text-green-300">平均数</strong>是把所有数据相加后再除以数据个数所得的值。它是把一组数据概括为一个代表性数值的最常用方法。</> : language === "ru" ? <><strong className="text-green-300">Среднее</strong> — это значение, которое получают, сложив все данные и разделив сумму на их количество. Это самый распространённый способ свести набор данных к одному представительному числу.</> : language === "id" ? <><strong className="text-green-300">Rata-rata (mean)</strong> adalah nilai yang diperoleh dengan menjumlahkan seluruh data lalu membaginya dengan banyaknya data. Ini cara paling umum dipakai untuk merangkum sekumpulan data menjadi satu angka representatif.</>
+                   : language === "en" ? <><strong className="text-green-300">The mean</strong> is the value obtained by summing all data then dividing by the count. It is the most common way to summarize a dataset into one representative number.</>
+                   : <><strong className="text-green-300">平均（Mean）</strong>は、すべてのデータを合計してデータ数で割ることで得られる値です。データセットを1つの代表的な数値に要約する最も一般的な方法です。</>}
+                 </p>
+                 <div className="bg-slate-900/60 rounded-lg p-4 text-center space-y-3">
+                   <p className="font-body text-xs text-white/50 mb-1">
+-                    {language === "id" ? "Rumus Rata-rata Data Tunggal" : language === "en" ? "Mean Formula (Individual Data)" : "個別データの平均公式"}
++                    {language === "ms-MY" ? "Rumus Min (Data Tunggal)" : language === "zh-CN" ? "平均数公式（单个数据）" : language === "ru" ? "Формула среднего (индивидуальные данные)" : language === "id" ? "Rumus Rata-rata Data Tunggal" : language === "en" ? "Mean Formula (Individual Data)" : "個別データの平均公式"}
+                   </p>
+                   <div className="bg-blue-900/30 border border-blue-500/40 rounded-lg px-4 py-2">
+                     <p className="font-body text-sm text-white">
+                       <span className="text-cyan-300 font-bold">{t.mean}</span>
+                       <span className="text-white/60"> = </span>
+                       <span className="text-yellow-300 font-bold">
+-                        {language === "id" ? "jumlah nilai (data)" : language === "en" ? "sum of values" : "値の合計"}
++                        {language === "ms-MY" ? "jumlah nilai" : language === "zh-CN" ? "数值之和" : language === "ru" ? "сумма значений" : language === "id" ? "jumlah nilai (data)" : language === "en" ? "sum of values" : "値の合計"}
+                       </span>
+                       <span className="text-white/60"> ÷ </span>
+                       <span className="text-green-300 font-bold">
+-                        {language === "id" ? "banyak nilai (data)" : language === "en" ? "count of values" : "データ数"}
++                        {language === "ms-MY" ? "bilangan nilai" : language === "zh-CN" ? "数值个数" : language === "ru" ? "количество значений" : language === "id" ? "banyak nilai (data)" : language === "en" ? "count of values" : "データ数"}
+                       </span>
+                     </p>
+                   </div>
+                   <BlockMath math="\bar{x} = \frac{x_1 + x_2 + x_3 + \cdots + x_n}{n} = \frac{\sum_{i=1}^{n} x_i}{n}" />
+                   <p className="font-body text-xs text-white/50">
+-                    <InlineMath math="\bar{x}" /> = {t.mean} &nbsp;|&nbsp; <InlineMath math="x_i" /> = {language === "id" ? "nilai data ke-" : language === "en" ? "value at index " : "i番目のデータ値"}<InlineMath math="i" /> &nbsp;|&nbsp; <InlineMath math="n" /> = {language === "id" ? "banyak data" : language === "en" ? "data count" : "データ数"}
++                    <InlineMath math="\bar{x}" /> = {t.mean} &nbsp;|&nbsp; <InlineMath math="x_i" /> = {language === "ms-MY" ? "nilai data ke-" : language === "zh-CN" ? "数据值，下标为 " : language === "ru" ? "значение с индексом " : language === "id" ? "nilai data ke-" : language === "en" ? "value at index " : "i番目のデータ値"}<InlineMath math="i" /> &nbsp;|&nbsp; <InlineMath math="n" /> = {language === "ms-MY" ? "bilangan data" : language === "zh-CN" ? "数据个数" : language === "ru" ? "количество данных" : language === "id" ? "banyak data" : language === "en" ? "data count" : "データ数"}
+                   </p>
+                 </div>
+               </div>
+@@ -487,10 +571,10 @@ const RataRataPage = () => {
+               {/* Illustration */}
+               <div className="bg-slate-800/60 border border-green-500/20 rounded-xl p-4">
+                 <p className="font-body text-xs font-bold text-green-300 mb-3 uppercase tracking-wide">
+-                  📌 {language === "id" ? "Ilustrasi Rata-rata" : language === "en" ? "Mean Illustration" : "平均のイラスト"}
++                  📌 {language === "ms-MY" ? "Ilustrasi Min" : language === "zh-CN" ? "平均数示意图" : language === "ru" ? "Иллюстрация среднего" : language === "id" ? "Ilustrasi Rata-rata" : language === "en" ? "Mean Illustration" : "平均のイラスト"}
+                 </p>
+                 <p className="font-body text-xs text-white/60 mb-3">
+-                  {language === "id" ? "Data nilai 5 siswa: 70, 80, 90, 60, 75" : language === "en" ? "Scores of 5 students: 70, 80, 90, 60, 75" : "5人の生徒の点数：70、80、90、60、75"}
++                  {language === "ms-MY" ? "Markah 5 orang pelajar: 70, 80, 90, 60, 75" : language === "zh-CN" ? "5名学生的成绩：70、80、90、60、75" : language === "ru" ? "Баллы 5 учеников: 70, 80, 90, 60, 75" : language === "id" ? "Data nilai 5 siswa: 70, 80, 90, 60, 75" : language === "en" ? "Scores of 5 students: 70, 80, 90, 60, 75" : "5人の生徒の点数：70、80、90、60、75"}
+                 </p>
+                 <div className="flex items-center gap-2 flex-wrap justify-center mb-3">
+                   {[70,80,90,60,75].map((v,i) => (
+@@ -511,7 +595,7 @@ const RataRataPage = () => {
+ 
+               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-yellow-200">
+-                  {language === "id" ? <><strong>Tips:</strong> Rata-rata sangat dipengaruhi oleh nilai ekstrem (sangat besar atau sangat kecil). Jika ada outlier, rata-rata bisa jadi tidak representatif. Dalam kasus itu, median lebih baik digunakan.</>
++                  {language === "ms-MY" ? <><strong>Petua:</strong> Min sangat dipengaruhi oleh nilai ekstrem (sangat besar atau sangat kecil). Jika terdapat data terpencil, min mungkin tidak mewakili data. Dalam kes itu, lebih baik menggunakan median.</> : language === "zh-CN" ? <><strong>小提示：</strong>平均数受极端值（特别大或特别小的数）的影响很大。如果存在离群值，平均数可能不具有代表性。这时用中位数更合适。</> : language === "ru" ? <><strong>Совет:</strong> на среднее сильно влияют экстремальные значения (очень большие или очень малые). Если есть выбросы, среднее может быть нерепрезентативным. В таком случае лучше использовать медиану.</> : language === "id" ? <><strong>Tips:</strong> Rata-rata sangat dipengaruhi oleh nilai ekstrem (sangat besar atau sangat kecil). Jika ada outlier, rata-rata bisa jadi tidak representatif. Dalam kasus itu, median lebih baik digunakan.</>
+                   : language === "en" ? <><strong>Tip:</strong> The mean is heavily influenced by extreme values (very large or very small). If there are outliers, the mean may not be representative. In that case, the median is better to use.</>
+                   : <><strong>ヒント：</strong>平均は極端な値（非常に大きいまたは非常に小さい値）に大きく影響されます。外れ値がある場合、平均は代表的でない可能性があります。その場合は中央値の方が適切です。</>}
+                 </p>
+@@ -523,7 +607,7 @@ const RataRataPage = () => {
+           {/* Contoh Soal Sub-Bab 1 */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="contoh1" icon={<Calculator className="w-5 h-5" />} iconColor="text-green-400"
+-              title={language === "id" ? "📝 Contoh Soal — Rata-Rata Data Tunggal" : language === "en" ? "📝 Practice Problems — Mean of Individual Data" : "📝 練習問題 — 個別データの平均"} />
++              title={language === "ms-MY" ? "📝 Soalan Latihan — Min Data Tunggal" : language === "zh-CN" ? "📝 练习题——单个数据的平均数" : language === "ru" ? "📝 Задачи для практики — среднее индивидуальных данных" : language === "id" ? "📝 Contoh Soal — Rata-Rata Data Tunggal" : language === "en" ? "📝 Practice Problems — Mean of Individual Data" : "📝 練習問題 — 個別データの平均"} />
+             <div className="px-5 pb-5 space-y-6">
+ 
+               <div className="border-l-4 border-green-500 pl-4 space-y-3">
+@@ -533,7 +617,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Nilai ulangan matematika 6 siswa adalah: 72, 85, 68, 90, 78, 83. Hitunglah rata-ratanya!"
++                    {language === "ms-MY" ? "Markah kuiz Matematik 6 orang pelajar ialah: 72, 85, 68, 90, 78, 83. Hitung min!" : language === "zh-CN" ? "6名学生的数学测验成绩分别是：72、85、68、90、78、83。求平均数！" : language === "ru" ? "Баллы 6 учеников за тест по математике: 72, 85, 68, 90, 78, 83. Вычислите среднее!" : language === "id" ? "Nilai ulangan matematika 6 siswa adalah: 72, 85, 68, 90, 78, 83. Hitunglah rata-ratanya!"
+                     : language === "en" ? "The math quiz scores of 6 students are: 72, 85, 68, 90, 78, 83. Calculate the mean!"
+                     : "6人の生徒の数学の小テストの点数は：72、85、68、90、78、83。平均を計算しなさい！"}
+                   </p>
+@@ -542,7 +626,7 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x} = \frac{72+85+68+90+78+83}{6} = \frac{476}{6} \approx 79{,}33" />
++                      <BlockMath math={`\\bar{x} = \\frac{72+85+68+90+78+83}{6} = \\frac{476}{6} \\approx 79${dec}33`} />
+                     </div>
+                     <p><strong className="text-primary">{t.mean} = 79.33</strong></p>
+                   </div>
+@@ -556,7 +640,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Rata-rata nilai ulangan 8 siswa adalah 75. Jika ditambahkan satu siswa baru dengan nilai 83, berapakah rata-rata nilai seluruh siswa sekarang?"
++                    {language === "ms-MY" ? "Min markah 8 orang pelajar ialah 75. Jika seorang pelajar baharu dengan markah 83 ditambah, berapakah min baharu bagi semua pelajar?" : language === "zh-CN" ? "8名学生的平均分是75。如果新增一名得分为83的学生，所有学生的新平均分是多少？" : language === "ru" ? "Средний балл 8 учеников равен 75. Если добавить одного нового ученика с баллом 83, чему будет равно новое среднее всех учеников?" : language === "id" ? "Rata-rata nilai ulangan 8 siswa adalah 75. Jika ditambahkan satu siswa baru dengan nilai 83, berapakah rata-rata nilai seluruh siswa sekarang?"
+                     : language === "en" ? "The mean score of 8 students is 75. If one new student with a score of 83 is added, what is the new mean of all students?"
+                     : "8人の生徒の平均点は75です。点数83の新しい生徒が1人加わった場合、全生徒の新しい平均は何ですか？"}
+                   </p>
+@@ -564,15 +648,15 @@ const RataRataPage = () => {
+                 <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
+                   <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+-                    <p><strong>{t.step(1)}</strong>{" "}{language === "id" ? "Cari total nilai 8 siswa awal:" : language === "en" ? "Find the total score of the original 8 students:" : "最初の8人の生徒の合計点を求める："}</p>
++                    <p><strong>{t.step(1)}</strong>{" "}{language === "ms-MY" ? "Cari jumlah markah 8 orang pelajar asal:" : language === "zh-CN" ? "求原来8名学生的总分：" : language === "ru" ? "Найдём сумму баллов исходных 8 учеников:" : language === "id" ? "Cari total nilai 8 siswa awal:" : language === "en" ? "Find the total score of the original 8 students:" : "最初の8人の生徒の合計点を求める："}</p>
+                     <div className="bg-slate-900/50 rounded p-3">
+                       <BlockMath math="\sum x = \bar{x} \times n = 75 \times 8 = 600" />
+                     </div>
+-                    <p><strong>{t.step(2)}</strong>{" "}{language === "id" ? "Tambahkan nilai siswa baru, hitung rata-rata baru:" : language === "en" ? "Add the new student's score, calculate the new mean:" : "新しい生徒の点数を加え、新しい平均を計算する："}</p>
++                    <p><strong>{t.step(2)}</strong>{" "}{language === "ms-MY" ? "Tambah markah pelajar baharu, kira min baharu:" : language === "zh-CN" ? "加上新学生的分数，计算新的平均数：" : language === "ru" ? "Добавим балл нового ученика и вычислим новое среднее:" : language === "id" ? "Tambahkan nilai siswa baru, hitung rata-rata baru:" : language === "en" ? "Add the new student's score, calculate the new mean:" : "新しい生徒の点数を加え、新しい平均を計算する："}</p>
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x}_{\text{new}} = \frac{600 + 83}{9} = \frac{683}{9} \approx 75{,}89" />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("new")}}} = \\frac{600 + 83}{9} = \\frac{683}{9} \\approx 75${dec}89`} />
+                     </div>
+-                    <p><strong className="text-primary">{language === "id" ? "Rata-rata baru = 75,89" : language === "en" ? "New mean = 75.89" : "新しい平均 = 75.89"}</strong></p>
++                    <p><strong className="text-primary">{language === "ms-MY" ? "Min baharu = 75.89" : language === "zh-CN" ? "新平均数 = 75.89" : language === "ru" ? "Новое среднее = 75,89" : language === "id" ? "Rata-rata baru = 75,89" : language === "en" ? "New mean = 75.89" : "新しい平均 = 75.89"}</strong></p>
+                   </div>
+                 </div>
+               </div>
+@@ -584,7 +668,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Rata-rata dari 5 bilangan adalah 48. Jika setiap bilangan dikalikan 3, kemudian dikurangi 4, tentukan rata-rata data yang baru!"
++                    {language === "ms-MY" ? "Min bagi 5 nombor ialah 48. Jika setiap nombor didarab dengan 3 kemudian ditolak 4, cari min baharu!" : language === "zh-CN" ? "5个数的平均数是48。如果每个数先乘以3再减去4，求新的平均数！" : language === "ru" ? "Среднее 5 чисел равно 48. Если каждое число умножить на 3, а затем уменьшить на 4, найдите новое среднее!" : language === "id" ? "Rata-rata dari 5 bilangan adalah 48. Jika setiap bilangan dikalikan 3, kemudian dikurangi 4, tentukan rata-rata data yang baru!"
+                     : language === "en" ? "The mean of 5 numbers is 48. If each number is multiplied by 3 and then reduced by 4, find the new mean!"
+                     : "5つの数の平均は48です。各数を3倍してから4を引いた場合、新しい平均を求めなさい！"}
+                   </p>
+@@ -592,13 +676,13 @@ const RataRataPage = () => {
+                 <div className="bg-red-500/5 border border-red-500/20 rounded-lg p-4">
+                   <p className="font-body text-xs font-semibold text-red-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+-                    <p>{language === "id" ? "Misalkan data baru = " : language === "en" ? "Let the new data = " : "新しいデータを "}<InlineMath math="y_i = 3x_i - 4" />{language === "id" ? ", maka:" : language === "en" ? ", then:" : " とすると："}</p>
++                    <p>{language === "ms-MY" ? "Katakan data baharu = " : language === "zh-CN" ? "设新数据 = " : language === "ru" ? "Пусть новые данные = " : language === "id" ? "Misalkan data baru = " : language === "en" ? "Let the new data = " : "新しいデータを "}<InlineMath math="y_i = 3x_i - 4" />{language === "ms-MY" ? ", maka:" : language === "zh-CN" ? "，则：" : language === "ru" ? ", тогда:" : language === "id" ? ", maka:" : language === "en" ? ", then:" : " とすると："}</p>
+                     <div className="bg-slate-900/50 rounded p-3 space-y-2">
+                       <BlockMath math="\bar{y} = \frac{\sum y_i}{n} = \frac{\sum (3x_i - 4)}{n}" />
+                       <BlockMath math="= \frac{3\sum x_i - 4n}{n} = 3 \cdot \frac{\sum x_i}{n} - 4" />
+                       <BlockMath math="= 3\bar{x} - 4 = 3(48) - 4 = 144 - 4 = 140" />
+                     </div>
+-                    <p><strong className="text-primary">{language === "id" ? "Rata-rata data baru = 140" : language === "en" ? "New mean = 140" : "新しい平均 = 140"}</strong></p>
++                    <p><strong className="text-primary">{language === "ms-MY" ? "Min baharu = 140" : language === "zh-CN" ? "新平均数 = 140" : language === "ru" ? "Новое среднее = 140" : language === "id" ? "Rata-rata data baru = 140" : language === "en" ? "New mean = 140" : "新しい平均 = 140"}</strong></p>
+                   </div>
+                 </div>
+               </div>
+@@ -609,25 +693,25 @@ const RataRataPage = () => {
+           {/* SUB-BAB 2: TABEL DISTRIBUSI FREKUENSI */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="konsep2" icon={<Target className="w-5 h-5" />} iconColor="text-blue-400"
+-              title={language === "id" ? "📘 Sub-Bab 2: Rata-Rata pada Tabel Distribusi Frekuensi" : language === "en" ? "📘 Chapter 2: Mean from a Frequency Distribution Table" : "📘 第2節：度数分布表からの平均"} />
++              title={language === "ms-MY" ? "📘 Bab 2: Min daripada Jadual Taburan Kekerapan" : language === "zh-CN" ? "📘 第2章：由频数分布表求平均数" : language === "ru" ? "📘 Глава 2: Среднее по таблице распределения частот" : language === "id" ? "📘 Sub-Bab 2: Rata-Rata pada Tabel Distribusi Frekuensi" : language === "en" ? "📘 Chapter 2: Mean from a Frequency Distribution Table" : "📘 第2節：度数分布表からの平均"} />
+             <div className="px-5 pb-5 space-y-4">
+               <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 space-y-3">
+-                <p className="font-body text-sm font-semibold text-blue-300">🎯 {language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
++                <p className="font-body text-sm font-semibold text-blue-300">🎯 {language === "ms-MY" ? "Ringkasan Utama" : language === "zh-CN" ? "要点概述" : language === "ru" ? "Краткое содержание" : language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
+                 <p className="font-body text-sm text-white/80 leading-relaxed">
+-                  {language === "id" ? <>Ketika data disajikan dalam <strong className="text-blue-300">tabel distribusi frekuensi data tunggal</strong>, setiap baris menunjukkan satu nilai data (<InlineMath math="x_i" />) beserta berapa kali nilai itu muncul (frekuensinya). Untuk menghitung rata-rata, kalikan setiap nilai dengan frekuensinya, jumlahkan semuanya, lalu bagi dengan total frekuensi.</>
++                  {language === "ms-MY" ? <>Apabila data dibentangkan dalam <strong className="text-blue-300">jadual taburan kekerapan</strong>, setiap baris menunjukkan satu nilai data (<InlineMath math="x_i" />) bersama bilangan kali ia muncul (kekerapannya). Untuk mengira min, darabkan setiap nilai dengan kekerapannya, jumlahkan semuanya, kemudian bahagikan dengan jumlah kekerapan.</> : language === "zh-CN" ? <>当数据用<strong className="text-blue-300">频数分布表</strong>表示时，每一行给出一个数据值（<InlineMath math="x_i" />）及其出现的次数（频数）。计算平均数时，先把每个数值乘以它的频数，再全部相加，最后除以总频数。</> : language === "ru" ? <>Когда данные представлены в виде <strong className="text-blue-300">таблицы распределения частот</strong>, в каждой строке указано одно значение (<InlineMath math="x_i" />) и число его появлений (частота). Чтобы вычислить среднее, умножьте каждое значение на его частоту, сложите все произведения и разделите на общую частоту.</> : language === "id" ? <>Ketika data disajikan dalam <strong className="text-blue-300">tabel distribusi frekuensi data tunggal</strong>, setiap baris menunjukkan satu nilai data (<InlineMath math="x_i" />) beserta berapa kali nilai itu muncul (frekuensinya). Untuk menghitung rata-rata, kalikan setiap nilai dengan frekuensinya, jumlahkan semuanya, lalu bagi dengan total frekuensi.</>
+                   : language === "en" ? <>When data is presented in a <strong className="text-blue-300">frequency distribution table</strong>, each row shows one data value (<InlineMath math="x_i" />) along with how many times it appears (its frequency). To calculate the mean, multiply each value by its frequency, sum everything up, then divide by the total frequency.</>
+                   : <>データが<strong className="text-blue-300">度数分布表</strong>で提示されている場合、各行は1つのデータ値（<InlineMath math="x_i" />）とその出現回数（度数）を示します。平均を計算するには、各値にその度数を掛け、すべてを合計してから総度数で割ります。</>}
+                 </p>
+                 <div className="bg-slate-900/60 rounded-lg p-4 text-center space-y-2">
+                   <p className="font-body text-xs text-white/50 mb-1">
+-                    {language === "id" ? "Rumus Rata-rata dari Tabel Distribusi Frekuensi" : language === "en" ? "Mean Formula from Frequency Distribution Table" : "度数分布表からの平均公式"}
++                    {language === "ms-MY" ? "Rumus Min daripada Jadual Taburan Kekerapan" : language === "zh-CN" ? "由频数分布表求平均数的公式" : language === "ru" ? "Формула среднего по таблице распределения частот" : language === "id" ? "Rumus Rata-rata dari Tabel Distribusi Frekuensi" : language === "en" ? "Mean Formula from Frequency Distribution Table" : "度数分布表からの平均公式"}
+                   </p>
+                   <BlockMath math="\bar{x} = \frac{\sum f_i \cdot x_i}{\sum f_i}" />
+                   <div className="grid grid-cols-3 gap-2 text-xs font-body mt-2">
+                     {[
+-                      { sym: "f_i", label: language === "id" ? "frekuensi nilai ke-i" : language === "en" ? "frequency of value i" : "i番目の値の度数" },
+-                      { sym: "x_i", label: language === "id" ? "nilai data ke-i" : language === "en" ? "value at index i" : "i番目のデータ値" },
+-                      { sym: "\\sum f_i", label: language === "id" ? "total frekuensi (n)" : language === "en" ? "total frequency (n)" : "総度数 (n)" },
++                      { sym: "f_i", label: language === "ms-MY" ? "kekerapan nilai i" : language === "zh-CN" ? "数值 i 的频数" : language === "ru" ? "частота значения i" : language === "id" ? "frekuensi nilai ke-i" : language === "en" ? "frequency of value i" : "i番目の値の度数" },
++                      { sym: "x_i", label: language === "ms-MY" ? "nilai pada indeks i" : language === "zh-CN" ? "下标为 i 的数值" : language === "ru" ? "значение с индексом i" : language === "id" ? "nilai data ke-i" : language === "en" ? "value at index i" : "i番目のデータ値" },
++                      { sym: "\\sum f_i", label: language === "ms-MY" ? "jumlah kekerapan (n)" : language === "zh-CN" ? "总频数 (n)" : language === "ru" ? "общая частота (n)" : language === "id" ? "total frekuensi (n)" : language === "en" ? "total frequency (n)" : "総度数 (n)" },
+                     ].map(({ sym, label }) => (
+                       <div key={sym} className="bg-blue-900/30 rounded p-2 text-center">
+                         <p className="text-blue-300 font-bold"><InlineMath math={sym} /></p>
+@@ -642,7 +726,7 @@ const RataRataPage = () => {
+               <div className="bg-slate-800/60 border border-blue-500/20 rounded-xl overflow-hidden">
+                 <div className="bg-blue-800/30 px-4 py-2">
+                   <p className="font-body text-xs font-bold text-blue-200 uppercase tracking-wide">
+-                    📋 {language === "id" ? "Contoh Tabel Distribusi Frekuensi Nilai Ulangan 40 Siswa" : language === "en" ? "Example: Frequency Distribution Table — Scores of 40 Students" : "例：40人の生徒の点数の度数分布表"}
++                    📋 {language === "ms-MY" ? "Contoh: Jadual Taburan Kekerapan — Markah 40 Orang Pelajar" : language === "zh-CN" ? "示例：频数分布表——40名学生的成绩" : language === "ru" ? "Пример: таблица распределения частот — баллы 40 учеников" : language === "id" ? "Contoh Tabel Distribusi Frekuensi Nilai Ulangan 40 Siswa" : language === "en" ? "Example: Frequency Distribution Table — Scores of 40 Students" : "例：40人の生徒の点数の度数分布表"}
+                   </p>
+                 </div>
+                 <div className="p-3 overflow-x-auto">
+@@ -650,10 +734,10 @@ const RataRataPage = () => {
+                     <thead>
+                       <tr className="bg-slate-700/40">
+                         <th className="px-2 py-2 text-left text-blue-300 font-bold">
+-                          {language === "id" ? "Nilai (xᵢ)" : language === "en" ? "Score (xᵢ)" : "点数 (xᵢ)"}
++                          {language === "ms-MY" ? "Markah (xᵢ)" : language === "zh-CN" ? "分数 (xᵢ)" : language === "ru" ? "Балл (xᵢ)" : language === "id" ? "Nilai (xᵢ)" : language === "en" ? "Score (xᵢ)" : "点数 (xᵢ)"}
+                         </th>
+                         <th className="px-2 py-2 text-center text-white/70">
+-                          {language === "id" ? "Frekuensi (fᵢ)" : language === "en" ? "Frequency (fᵢ)" : "度数 (fᵢ)"}
++                          {language === "ms-MY" ? "Kekerapan (fᵢ)" : language === "zh-CN" ? "频数 (fᵢ)" : language === "ru" ? "Частота (fᵢ)" : language === "id" ? "Frekuensi (fᵢ)" : language === "en" ? "Frequency (fᵢ)" : "度数 (fᵢ)"}
+                         </th>
+                         <th className="px-2 py-2 text-center text-white/70">fᵢ · xᵢ</th>
+                       </tr>
+@@ -683,7 +767,7 @@ const RataRataPage = () => {
+ 
+               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-yellow-200">
+-                  {language === "id" ? <><strong>Tips:</strong> Tabel distribusi frekuensi data tunggal cocok digunakan saat banyak nilai yang <em>sama</em> muncul berulang kali — lebih ringkas daripada menulis satu per satu!</>
++                  {language === "ms-MY" ? <><strong>Petua:</strong> Jadual taburan kekerapan paling sesuai digunakan apabila banyak nilai yang <em>sama</em> muncul berulang kali — lebih ringkas daripada menyenaraikannya satu demi satu!</> : language === "zh-CN" ? <><strong>小提示：</strong>当许多<em>相同</em>的数值反复出现时，最适合使用频数分布表——比逐个列出更简洁！</> : language === "ru" ? <><strong>Совет:</strong> таблицу распределения частот лучше всего использовать, когда много <em>одинаковых</em> значений повторяется — так записывать компактнее, чем перечислять их по одному!</> : language === "id" ? <><strong>Tips:</strong> Tabel distribusi frekuensi data tunggal cocok digunakan saat banyak nilai yang <em>sama</em> muncul berulang kali — lebih ringkas daripada menulis satu per satu!</>
+                   : language === "en" ? <><strong>Tip:</strong> A frequency distribution table is best used when many <em>identical</em> values appear repeatedly — more concise than listing them one by one!</>
+                   : <><strong>ヒント：</strong>度数分布表は、同じ値が繰り返し現れる場合に最も適しています — 1つ1つ列挙するよりも簡潔です！</>}
+                 </p>
+@@ -694,7 +778,7 @@ const RataRataPage = () => {
+           {/* Contoh Soal Sub-Bab 2 */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="contoh2" icon={<Calculator className="w-5 h-5" />} iconColor="text-blue-400"
+-              title={language === "id" ? "📝 Contoh Soal — Rata-Rata Tabel Distribusi Frekuensi" : language === "en" ? "📝 Practice Problems — Mean from Frequency Distribution Table" : "📝 練習問題 — 度数分布表からの平均"} />
++              title={language === "ms-MY" ? "📝 Soalan Latihan — Min daripada Jadual Taburan Kekerapan" : language === "zh-CN" ? "📝 练习题——由频数分布表求平均数" : language === "ru" ? "📝 Задачи для практики — среднее по таблице распределения частот" : language === "id" ? "📝 Contoh Soal — Rata-Rata Tabel Distribusi Frekuensi" : language === "en" ? "📝 Practice Problems — Mean from Frequency Distribution Table" : "📝 練習問題 — 度数分布表からの平均"} />
+             <div className="px-5 pb-5 space-y-6">
+ 
+               {/* CONTOH 1 */}
+@@ -705,15 +789,15 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Tabel distribusi frekuensi nilai ulangan IPA 25 siswa disajikan seperti berikut. Hitunglah rata-ratanya!"
++                    {language === "ms-MY" ? "Jadual taburan kekerapan markah kuiz Sains bagi 25 orang pelajar ditunjukkan di bawah. Hitung min!" : language === "zh-CN" ? "下表是25名学生科学测验成绩的频数分布表。求平均数！" : language === "ru" ? "Ниже приведена таблица распределения частот баллов 25 учеников за тест по естествознанию. Вычислите среднее!" : language === "id" ? "Tabel distribusi frekuensi nilai ulangan IPA 25 siswa disajikan seperti berikut. Hitunglah rata-ratanya!"
+                     : language === "en" ? "The frequency distribution table of science quiz scores for 25 students is shown below. Calculate the mean!"
+                     : "25人の生徒の理科の小テストの点数の度数分布表が以下の通りです。平均を計算しなさい！"}
+                   </p>
+                   <div className="overflow-x-auto">
+                     <table className="w-full text-xs font-body">
+                       <thead><tr className="bg-slate-700/40">
+-                        <th className="px-3 py-1.5 text-left text-white/70">{language === "id" ? "Nilai (xᵢ)" : language === "en" ? "Score (xᵢ)" : "点数 (xᵢ)"}</th>
+-                        <th className="px-3 py-1.5 text-center text-white/70">{language === "id" ? "Frekuensi (fᵢ)" : language === "en" ? "Frequency (fᵢ)" : "度数 (fᵢ)"}</th>
++                        <th className="px-3 py-1.5 text-left text-white/70">{language === "ms-MY" ? "Markah (xᵢ)" : language === "zh-CN" ? "分数 (xᵢ)" : language === "ru" ? "Балл (xᵢ)" : language === "id" ? "Nilai (xᵢ)" : language === "en" ? "Score (xᵢ)" : "点数 (xᵢ)"}</th>
++                        <th className="px-3 py-1.5 text-center text-white/70">{language === "ms-MY" ? "Kekerapan (fᵢ)" : language === "zh-CN" ? "频数 (fᵢ)" : language === "ru" ? "Частота (fᵢ)" : language === "id" ? "Frekuensi (fᵢ)" : language === "en" ? "Frequency (fᵢ)" : "度数 (fᵢ)"}</th>
+                       </tr></thead>
+                       <tbody className="divide-y divide-slate-700/30">
+                         {[["70","3"],["75","6"],["80","8"],["85","5"],["90","3"]].map(([x,f]) => (
+@@ -725,7 +809,7 @@ const RataRataPage = () => {
+                   {/* Bar chart */}
+                   <div className="bg-slate-900/50 rounded-lg p-3">
+                     <p className="font-body text-xs text-white/50 text-center mb-2">
+-                      📊 {language === "id" ? "Diagram Batang Nilai Ulangan IPA" : language === "en" ? "Bar Chart — Science Quiz Scores" : "棒グラフ — 理科の小テスト点数"}
++                      📊 {language === "ms-MY" ? "Carta Palang — Markah Kuiz Sains" : language === "zh-CN" ? "条形图——科学测验成绩" : language === "ru" ? "Столбчатая диаграмма — баллы за тест по естествознанию" : language === "id" ? "Diagram Batang Nilai Ulangan IPA" : language === "en" ? "Bar Chart — Science Quiz Scores" : "棒グラフ — 理科の小テスト点数"}
+                     </p>
+                     <svg viewBox="0 0 260 130" className="w-full max-h-36">
+                       {[0,2,4,6,8].map(v => (
+@@ -767,7 +851,7 @@ const RataRataPage = () => {
+                       </table>
+                     </div>
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x} = \frac{1995}{25} = 79{,}8" />
++                      <BlockMath math={`\\bar{x} = \\frac{1995}{25} = 79${dec}8`} />
+                     </div>
+                     <p><strong className="text-primary">{t.mean} = 79.8</strong></p>
+                   </div>
+@@ -782,7 +866,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Data nilai ulangan Matematika 25 siswa disajikan dalam tabel berikut. Tentukan rata-rata nilai ulangan tersebut!"
++                    {language === "ms-MY" ? "Markah kuiz Matematik 25 orang pelajar ditunjukkan dalam jadual di bawah. Cari min markah!" : language === "zh-CN" ? "下表给出了25名学生的数学测验成绩。求平均分！" : language === "ru" ? "В таблице ниже приведены баллы 25 учеников за тест по математике. Найдите средний балл!" : language === "id" ? "Data nilai ulangan Matematika 25 siswa disajikan dalam tabel berikut. Tentukan rata-rata nilai ulangan tersebut!"
+                     : language === "en" ? "The math quiz scores for 25 students are shown in the table below. Find the mean score!"
+                     : "25人の生徒の数学の小テストの点数が以下の表に示されています。平均点を求めなさい！"}
+                   </p>
+@@ -802,7 +886,7 @@ const RataRataPage = () => {
+                   {/* Line chart */}
+                   <div className="bg-slate-900/50 rounded-lg p-3">
+                     <p className="font-body text-xs text-white/50 text-center mb-2">
+-                      📈 {language === "id" ? "Diagram Garis Nilai Ulangan Matematika" : language === "en" ? "Line Chart — Math Quiz Scores" : "折れ線グラフ — 数学の小テスト点数"}
++                      📈 {language === "ms-MY" ? "Carta Garis — Markah Kuiz Matematik" : language === "zh-CN" ? "折线图——数学测验成绩" : language === "ru" ? "Линейный график — баллы за тест по математике" : language === "id" ? "Diagram Garis Nilai Ulangan Matematika" : language === "en" ? "Line Chart — Math Quiz Scores" : "折れ線グラフ — 数学の小テスト点数"}
+                     </p>
+                     <svg viewBox="0 0 260 130" className="w-full max-h-36">
+                       {[0,2,4,6,8].map(v => (
+@@ -855,7 +939,7 @@ const RataRataPage = () => {
+                       </table>
+                     </div>
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x} = \frac{1880}{25} = 75{,}2" />
++                      <BlockMath math={`\\bar{x} = \\frac{1880}{25} = 75${dec}2`} />
+                     </div>
+                     <p><strong className="text-primary">{t.mean} = 75.2</strong></p>
+                   </div>
+@@ -870,7 +954,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? <>Tabel distribusi frekuensi nilai ujian IPS siswa disajikan berikut. Jika rata-rata nilai ujian adalah 79, tentukan nilai <InlineMath math="k" />!</>
++                    {language === "ms-MY" ? <>Jadual taburan kekerapan markah peperiksaan Pengajian Sosial ditunjukkan di bawah. Jika min markah ialah 79, cari nilai <InlineMath math="k" />!</> : language === "zh-CN" ? <>下表是社会学科考试成绩的频数分布表。如果平均分是79，求 <InlineMath math="k" /> 的值！</> : language === "ru" ? <>Ниже приведена таблица распределения частот баллов за экзамен по обществознанию. Если средний балл равен 79, найдите значение <InlineMath math="k" />!</> : language === "id" ? <>Tabel distribusi frekuensi nilai ujian IPS siswa disajikan berikut. Jika rata-rata nilai ujian adalah 79, tentukan nilai <InlineMath math="k" />!</>
+                     : language === "en" ? <>The frequency distribution table of social studies exam scores is shown below. If the mean score is 79, find the value of <InlineMath math="k" />!</>
+                     : <>以下に社会の試験点数の度数分布表が示されています。平均点が79の場合、<InlineMath math="k" />の値を求めなさい！</>}
+                   </p>
+@@ -891,22 +975,22 @@ const RataRataPage = () => {
+                 <div className="bg-red-500/5 border border-red-500/20 rounded-lg p-4">
+                   <p className="font-body text-xs font-semibold text-red-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+-                    <p><strong>{t.step(1)}</strong>{" "}{language === "id" ? "Susun persamaan rata-rata:" : language === "en" ? "Set up the mean equation:" : "平均の方程式を立てる："}</p>
++                    <p><strong>{t.step(1)}</strong>{" "}{language === "ms-MY" ? "Bentuk persamaan min:" : language === "zh-CN" ? "列出平均数方程：" : language === "ru" ? "Составим уравнение для среднего:" : language === "id" ? "Susun persamaan rata-rata:" : language === "en" ? "Set up the mean equation:" : "平均の方程式を立てる："}</p>
+                     <div className="bg-slate-900/50 rounded p-3 space-y-2">
+                       <BlockMath math="\frac{(70 \times 4)+(75 \times 8)+(80 \times k)+(85 \times 6)+(90 \times 2)}{4+8+k+6+2} = 79" />
+                       <BlockMath math="\frac{280+600+80k+510+180}{20+k} = 79" />
+                       <BlockMath math="\frac{1570+80k}{20+k} = 79" />
+                     </div>
+-                    <p><strong>{t.step(2)}</strong>{" "}{language === "id" ? "Selesaikan persamaan:" : language === "en" ? "Solve the equation:" : "方程式を解く："}</p>
++                    <p><strong>{t.step(2)}</strong>{" "}{language === "ms-MY" ? "Selesaikan persamaan:" : language === "zh-CN" ? "解方程：" : language === "ru" ? "Решим уравнение:" : language === "id" ? "Selesaikan persamaan:" : language === "en" ? "Solve the equation:" : "方程式を解く："}</p>
+                     <div className="bg-slate-900/50 rounded p-3 space-y-1">
+                       <BlockMath math="1570 + 80k = 79(20+k) = 1580 + 79k" />
+                       <BlockMath math="80k - 79k = 1580 - 1570 \implies k = 10" />
+                     </div>
+-                    <p><strong className="text-primary">k = 10{" "}{language === "id" ? "siswa" : language === "en" ? "students" : "人"} &nbsp;|&nbsp; Total = 30{" "}{language === "id" ? "siswa" : language === "en" ? "students" : "人"}</strong></p>
++                    <p><strong className="text-primary">k = 10{" "}{language === "ms-MY" ? "pelajar" : language === "zh-CN" ? "名学生" : language === "ru" ? "учеников" : language === "id" ? "siswa" : language === "en" ? "students" : "人"} &nbsp;|&nbsp; {language === "ms-MY" ? "Jumlah" : language === "zh-CN" ? "合计" : language === "ru" ? "Итого" : "Total"} = 30{" "}{language === "ms-MY" ? "pelajar" : language === "zh-CN" ? "名学生" : language === "ru" ? "учеников" : language === "id" ? "siswa" : language === "en" ? "students" : "人"}</strong></p>
+                     {/* Pie chart illustration */}
+                     <div className="bg-slate-900/50 rounded-lg p-3 mt-2">
+                       <p className="font-body text-xs text-white/50 text-center mb-2">
+-                        🥧 {language === "id" ? "Diagram Lingkaran Distribusi Nilai (setelah k = 10)" : language === "en" ? "Pie Chart — Score Distribution (with k = 10)" : "円グラフ — 点数分布（k = 10 の場合）"}
++                        🥧 {language === "ms-MY" ? "Carta Pai — Taburan Markah (dengan k = 10)" : language === "zh-CN" ? "扇形图——成绩分布（k = 10 时）" : language === "ru" ? "Круговая диаграмма — распределение баллов (при k = 10)" : language === "id" ? "Diagram Lingkaran Distribusi Nilai (setelah k = 10)" : language === "en" ? "Pie Chart — Score Distribution (with k = 10)" : "円グラフ — 点数分布（k = 10 の場合）"}
+                       </p>
+                       <div className="flex flex-col sm:flex-row items-center gap-4">
+                         <svg viewBox="0 0 200 200" className="w-36 h-36 flex-shrink-0">
+@@ -918,14 +1002,14 @@ const RataRataPage = () => {
+                           <circle cx="100" cy="100" r="30" fill="#0f172a"/>
+                           <text x="100" y="97" textAnchor="middle" fontSize="8" fill="#94a3b8">n=30</text>
+                           <text x="100" y="107" textAnchor="middle" fontSize="7" fill="#64748b">
+-                            {language === "id" ? "siswa" : language === "en" ? "students" : "人"}
++                            {language === "ms-MY" ? "pelajar" : language === "zh-CN" ? "名学生" : language === "ru" ? "уч." : language === "id" ? "siswa" : language === "en" ? "students" : "人"}
+                           </text>
+                         </svg>
+                         <div className="grid grid-cols-1 gap-1.5 text-xs font-body">
+                           {[{val:"70",f:4,pct:"13,3%",color:"bg-red-500"},{val:"75",f:8,pct:"26,7%",color:"bg-amber-500"},{val:"80",f:10,pct:"33,3%",color:"bg-green-500"},{val:"85",f:6,pct:"20,0%",color:"bg-blue-500"},{val:"90",f:2,pct:"6,7%",color:"bg-purple-500"}].map(({val,f,pct,color}) => (
+                             <div key={val} className="flex items-center gap-2">
+                               <span className={`w-3 h-3 rounded-sm flex-shrink-0 ${color}`}/>
+-                              <span className="text-white/70">{language === "id" ? "Nilai" : language === "en" ? "Score" : "点数"} <strong className="text-white">{val}</strong> — {f}{" "}{language === "id" ? "siswa" : language === "en" ? "students" : "人"} ({pct})</span>
++                              <span className="text-white/70">{language === "ms-MY" ? "Markah" : language === "zh-CN" ? "分数" : language === "ru" ? "Балл" : language === "id" ? "Nilai" : language === "en" ? "Score" : "点数"} <strong className="text-white">{val}</strong> — {f}{" "}{language === "ms-MY" ? "pelajar" : language === "zh-CN" ? "名学生" : language === "ru" ? "уч." : language === "id" ? "siswa" : language === "en" ? "students" : "人"} ({pct})</span>
+                             </div>
+                           ))}
+                         </div>
+@@ -940,19 +1024,19 @@ const RataRataPage = () => {
+           {/* SUB-BAB 3: RATA-RATA DARI DIAGRAM BATANG */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="konsep3" icon={<Target className="w-5 h-5" />} iconColor="text-purple-400"
+-              title={language === "id" ? "📘 Sub-Bab 3: Rata-Rata pada Diagram Batang" : language === "en" ? "📘 Chapter 3: Mean from a Bar Chart" : "📘 第3節：棒グラフからの平均"} />
++              title={language === "ms-MY" ? "📘 Bab 3: Min daripada Carta Palang" : language === "zh-CN" ? "📘 第3章：由条形图求平均数" : language === "ru" ? "📘 Глава 3: Среднее по столбчатой диаграмме" : language === "id" ? "📘 Sub-Bab 3: Rata-Rata pada Diagram Batang" : language === "en" ? "📘 Chapter 3: Mean from a Bar Chart" : "📘 第3節：棒グラフからの平均"} />
+             <div className="px-5 pb-5 space-y-4">
+               <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4 space-y-3">
+-                <p className="font-body text-sm font-semibold text-purple-300">🎯 {language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
++                <p className="font-body text-sm font-semibold text-purple-300">🎯 {language === "ms-MY" ? "Ringkasan Utama" : language === "zh-CN" ? "要点概述" : language === "ru" ? "Краткое содержание" : language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
+                 <p className="font-body text-sm text-white/80 leading-relaxed">
+-                  {language === "id" ? <>Kadang data disajikan dalam <strong className="text-purple-300">diagram batang</strong>, bukan tabel. Untuk menghitung rata-rata, kamu perlu terlebih dahulu <em>membaca nilai dan frekuensi</em> dari tiap batang, lalu menerapkan rumus rata-rata seperti biasa.</>
++                  {language === "ms-MY" ? <>Kadangkala data dibentangkan dalam <strong className="text-purple-300">carta palang</strong> dan bukannya jadual. Untuk mengira min, anda perlu <em>membaca nilai dan kekerapan</em> daripada setiap palang dahulu, kemudian menggunakan rumus min seperti biasa.</> : language === "zh-CN" ? <>有时数据是用<strong className="text-purple-300">条形图</strong>而不是表格给出的。要计算平均数，首先需要从每个条形中<em>读出数值和频数</em>，然后照常套用平均数公式。</> : language === "ru" ? <>Иногда данные представлены не таблицей, а <strong className="text-purple-300">столбчатой диаграммой</strong>. Чтобы вычислить среднее, сначала нужно <em>считать значение и частоту</em> с каждого столбца, а затем применить обычную формулу среднего.</> : language === "id" ? <>Kadang data disajikan dalam <strong className="text-purple-300">diagram batang</strong>, bukan tabel. Untuk menghitung rata-rata, kamu perlu terlebih dahulu <em>membaca nilai dan frekuensi</em> dari tiap batang, lalu menerapkan rumus rata-rata seperti biasa.</>
+                   : language === "en" ? <>Sometimes data is presented in a <strong className="text-purple-300">bar chart</strong> rather than a table. To calculate the mean, you first need to <em>read the value and frequency</em> from each bar, then apply the mean formula as usual.</>
+                   : <>データが表ではなく<strong className="text-purple-300">棒グラフ</strong>で提示されることもあります。平均を計算するには、まず各棒から<em>値と度数を読み取り</em>、通常通り平均公式を適用します。</>}
+                 </p>
+                 <div className="bg-purple-900/20 border border-purple-500/20 rounded-lg p-3">
+                   <p className="font-body text-xs text-purple-200 space-y-1">
+-                    <strong>{language === "id" ? "Langkah-langkah:" : language === "en" ? "Steps:" : "手順："}</strong><br />
+-                    {language === "id" ? <>1. Baca setiap nilai kategori pada sumbu X<br />2. Baca tinggi batang (frekuensi) pada sumbu Y<br />3. Kalikan nilai × frekuensi untuk setiap batang<br />4. Jumlahkan semua hasil perkalian dan bagi dengan total frekuensi</>
++                    <strong>{language === "ms-MY" ? "Langkah-langkah:" : language === "zh-CN" ? "步骤：" : language === "ru" ? "Шаги:" : language === "id" ? "Langkah-langkah:" : language === "en" ? "Steps:" : "手順："}</strong><br />
++                    {language === "ms-MY" ? <>1. Baca nilai setiap kategori pada paksi-X<br />2. Baca ketinggian palang (kekerapan) pada paksi-Y<br />3. Darabkan nilai × kekerapan bagi setiap palang<br />4. Jumlahkan semua hasil darab dan bahagikan dengan jumlah kekerapan</> : language === "zh-CN" ? <>1. 读出横轴上每个类别的数值<br />2. 读出纵轴上条形的高度（频数）<br />3. 对每个条形计算 数值 × 频数<br />4. 把所有乘积相加，再除以总频数</> : language === "ru" ? <>1. Считайте значение каждой категории на оси X<br />2. Считайте высоту столбца (частоту) на оси Y<br />3. Для каждого столбца умножьте значение на частоту<br />4. Сложите все произведения и разделите на общую частоту</> : language === "id" ? <>1. Baca setiap nilai kategori pada sumbu X<br />2. Baca tinggi batang (frekuensi) pada sumbu Y<br />3. Kalikan nilai × frekuensi untuk setiap batang<br />4. Jumlahkan semua hasil perkalian dan bagi dengan total frekuensi</>
+                     : language === "en" ? <>1. Read each category value on the X-axis<br />2. Read the bar height (frequency) on the Y-axis<br />3. Multiply value × frequency for each bar<br />4. Sum all products and divide by total frequency</>
+                     : <>1. X軸の各カテゴリー値を読む<br />2. Y軸の棒の高さ（度数）を読む<br />3. 各棒の値 × 度数を計算する<br />4. すべての積を合計して総度数で割る</>}
+                   </p>
+@@ -963,7 +1047,7 @@ const RataRataPage = () => {
+               <div className="bg-slate-800/60 border border-purple-500/20 rounded-xl overflow-hidden">
+                 <div className="bg-purple-800/30 px-4 py-2">
+                   <p className="font-body text-xs font-bold text-purple-200 uppercase tracking-wide">
+-                    📊 {language === "id" ? "Contoh Diagram Batang: Nilai Ujian Siswa" : language === "en" ? "Example Bar Chart: Student Exam Scores" : "例：棒グラフ — 生徒の試験点数"}
++                    📊 {language === "ms-MY" ? "Contoh Carta Palang: Markah Peperiksaan Pelajar" : language === "zh-CN" ? "条形图示例：学生考试成绩" : language === "ru" ? "Пример столбчатой диаграммы: баллы учеников за экзамен" : language === "id" ? "Contoh Diagram Batang: Nilai Ujian Siswa" : language === "en" ? "Example Bar Chart: Student Exam Scores" : "例：棒グラフ — 生徒の試験点数"}
+                   </p>
+                 </div>
+                 <div className="p-4">
+@@ -984,14 +1068,14 @@ const RataRataPage = () => {
+                   </div>
+                   <div className="mt-3 bg-slate-900/50 rounded-lg p-3">
+                     <BlockMath math="\bar{x} = \frac{(60\times5)+(70\times12)+(80\times18)+(90\times10)+(100\times5)}{5+12+18+10+5}" />
+-                    <BlockMath math="= \frac{300+840+1440+900+500}{50} = \frac{3980}{50} = 79{,}6" />
++                    <BlockMath math={`= \\frac{300+840+1440+900+500}{50} = \\frac{3980}{50} = 79${dec}6`} />
+                   </div>
+                 </div>
+               </div>
+ 
+               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-yellow-200">
+-                  {language === "id" ? <><strong>Tips:</strong> Saat membaca diagram batang, pastikan kamu membaca tinggi batang dengan teliti. Kalau tingginya di antara dua angka skala, perkirakan nilainya secara proporsional.</>
++                  {language === "ms-MY" ? <><strong>Petua:</strong> Semasa membaca carta palang, pastikan anda membaca ketinggian palang dengan teliti. Jika ketinggian berada di antara dua nombor skala, anggarkan nilainya secara berkadar.</> : language === "zh-CN" ? <><strong>小提示：</strong>读条形图时，一定要仔细读取条形的高度。如果高度落在两个刻度之间，就按比例估计其数值。</> : language === "ru" ? <><strong>Совет:</strong> читая столбчатую диаграмму, внимательно определяйте высоту столбца. Если высота попадает между двумя отметками шкалы, оцените значение пропорционально.</> : language === "id" ? <><strong>Tips:</strong> Saat membaca diagram batang, pastikan kamu membaca tinggi batang dengan teliti. Kalau tingginya di antara dua angka skala, perkirakan nilainya secara proporsional.</>
+                   : language === "en" ? <><strong>Tip:</strong> When reading a bar chart, make sure you read the bar height carefully. If the height falls between two scale numbers, estimate the value proportionally.</>
+                   : <><strong>ヒント：</strong>棒グラフを読む際は、棒の高さを注意深く読んでください。高さが2つの目盛りの間にある場合は、比例的に値を推定しましょう。</>}
+                 </p>
+@@ -1002,7 +1086,7 @@ const RataRataPage = () => {
+           {/* Contoh Soal Sub-Bab 3 */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="contoh3" icon={<Calculator className="w-5 h-5" />} iconColor="text-purple-400"
+-              title={language === "id" ? "📝 Contoh Soal — Rata-Rata dari Diagram Batang" : language === "en" ? "📝 Practice Problems — Mean from a Bar Chart" : "📝 練習問題 — 棒グラフからの平均"} />
++              title={language === "ms-MY" ? "📝 Soalan Latihan — Min daripada Carta Palang" : language === "zh-CN" ? "📝 练习题——由条形图求平均数" : language === "ru" ? "📝 Задачи для практики — среднее по столбчатой диаграмме" : language === "id" ? "📝 Contoh Soal — Rata-Rata dari Diagram Batang" : language === "en" ? "📝 Practice Problems — Mean from a Bar Chart" : "📝 練習問題 — 棒グラフからの平均"} />
+             <div className="px-5 pb-5 space-y-6">
+ 
+               <div className="border-l-4 border-green-500 pl-4 space-y-3">
+@@ -1012,7 +1096,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white mb-2">
+-                    {language === "id" ? "Dari diagram batang nilai ulangan IPA berikut, hitunglah rata-ratanya!"
++                    {language === "ms-MY" ? "Daripada carta palang markah kuiz Sains berikut, hitung min!" : language === "zh-CN" ? "根据下面科学测验成绩的条形图，求平均数！" : language === "ru" ? "По следующей столбчатой диаграмме баллов за тест по естествознанию вычислите среднее!" : language === "id" ? "Dari diagram batang nilai ulangan IPA berikut, hitunglah rata-ratanya!"
+                     : language === "en" ? "From the following bar chart of science quiz scores, calculate the mean!"
+                     : "以下の理科の小テスト点数の棒グラフから、平均を計算しなさい！"}
+                   </p>
+@@ -1020,7 +1104,7 @@ const RataRataPage = () => {
+                     <table className="w-full text-xs font-body">
+                       <thead><tr className="border-b border-slate-600/50">
+                         <th className="px-3 py-1 text-left text-white/50">{t.score}</th>
+-                        <th className="px-3 py-1 text-center text-white/50">{language === "id" ? "Tinggi Batang (Frekuensi)" : language === "en" ? "Bar Height (Frequency)" : "棒の高さ（度数）"}</th>
++                        <th className="px-3 py-1 text-center text-white/50">{language === "ms-MY" ? "Ketinggian Palang (Kekerapan)" : language === "zh-CN" ? "条形高度（频数）" : language === "ru" ? "Высота столбца (частота)" : language === "id" ? "Tinggi Batang (Frekuensi)" : language === "en" ? "Bar Height (Frequency)" : "棒の高さ（度数）"}</th>
+                       </tr></thead>
+                       <tbody className="divide-y divide-slate-700/30">
+                         {[["70","4"],["75","6"],["80","8"],["85","5"],["90","2"]].map(([v,f]) => (
+@@ -1034,7 +1118,7 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3 space-y-1">
+-                      <p className="text-xs text-white/50 mb-1">{language === "id" ? "Hitung nilai × frekuensi:" : language === "en" ? "Calculate value × frequency:" : "値 × 度数を計算："}</p>
++                      <p className="text-xs text-white/50 mb-1">{language === "ms-MY" ? "Hitung nilai × kekerapan:" : language === "zh-CN" ? "计算 数值 × 频数：" : language === "ru" ? "Вычислим значение × частота:" : language === "id" ? "Hitung nilai × frekuensi:" : language === "en" ? "Calculate value × frequency:" : "値 × 度数を計算："}</p>
+                       <p>70 × 4 = 280 &nbsp; 75 × 6 = 450 &nbsp; 80 × 8 = 640</p>
+                       <p>85 × 5 = 425 &nbsp; 90 × 2 = 180</p>
+                     </div>
+@@ -1053,7 +1137,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? <>Dari diagram batang, diketahui banyak siswa per nilai: Nilai 6 ada 3 siswa, Nilai 7 ada 10 siswa, Nilai 8 ada 12 siswa, Nilai 9 ada <InlineMath math="k" /> siswa. Jika rata-rata nilainya adalah 7,8, tentukan nilai <InlineMath math="k" />!</>
++                    {language === "ms-MY" ? <>Daripada carta palang, bilangan pelajar bagi setiap markah: Markah 6 ada 3 orang pelajar, Markah 7 ada 10, Markah 8 ada 12, Markah 9 ada <InlineMath math="k" /> orang pelajar. Jika min ialah 7.8, cari <InlineMath math="k" />!</> : language === "zh-CN" ? <>由条形图可知各分数的学生人数：6分有3名学生，7分有10名，8分有12名，9分有 <InlineMath math="k" /> 名学生。如果平均数是7.8，求 <InlineMath math="k" />！</> : language === "ru" ? <>По столбчатой диаграмме число учеников с каждым баллом: балл 6 — 3 ученика, балл 7 — 10, балл 8 — 12, балл 9 — <InlineMath math="k" /> учеников. Если среднее равно 7,8, найдите <InlineMath math="k" />!</> : language === "id" ? <>Dari diagram batang, diketahui banyak siswa per nilai: Nilai 6 ada 3 siswa, Nilai 7 ada 10 siswa, Nilai 8 ada 12 siswa, Nilai 9 ada <InlineMath math="k" /> siswa. Jika rata-rata nilainya adalah 7,8, tentukan nilai <InlineMath math="k" />!</>
+                     : language === "en" ? <>From a bar chart, the number of students per score: Score 6 has 3 students, Score 7 has 10, Score 8 has 12, Score 9 has <InlineMath math="k" /> students. If the mean is 7.8, find <InlineMath math="k" />!</>
+                     : <>棒グラフから、点数別の生徒数：点数6が3人、点数7が10人、点数8が12人、点数9が<InlineMath math="k" />人。平均が7.8の場合、<InlineMath math="k" />を求めなさい！</>}
+                   </p>
+@@ -1062,12 +1146,12 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3 space-y-2">
+-                      <BlockMath math="\frac{(6\times3)+(7\times10)+(8\times12)+(9\times k)}{3+10+12+k} = 7{,}8" />
+-                      <BlockMath math="\frac{18+70+96+9k}{25+k} = 7{,}8" />
+-                      <BlockMath math="184 + 9k = 7{,}8(25+k) = 195 + 7{,}8k" />
+-                      <BlockMath math="9k - 7{,}8k = 195 - 184 \implies 1{,}2k = 11 \implies k \approx 9{,}17" />
++                      <BlockMath math={`\\frac{(6\\times3)+(7\\times10)+(8\\times12)+(9\\times k)}{3+10+12+k} = 7${dec}8`} />
++                      <BlockMath math={`\\frac{18+70+96+9k}{25+k} = 7${dec}8`} />
++                      <BlockMath math={`184 + 9k = 7${dec}8(25+k) = 195 + 7${dec}8k`} />
++                      <BlockMath math={`9k - 7${dec}8k = 195 - 184 \\implies 1${dec}2k = 11 \\implies k \\approx 9${dec}17`} />
+                     </div>
+-                    <p>{language === "id" ? "Karena " : language === "en" ? "Since " : ""}<InlineMath math="k" />{language === "id" ? " harus bilangan bulat, dibulatkan:" : language === "en" ? " must be a whole number, round to:" : "は整数でなければならないため、四捨五入："}{" "}<strong className="text-primary">k = 9{" "}{language === "id" ? "siswa" : language === "en" ? "students" : "人"}</strong></p>
++                    <p>{language === "ms-MY" ? "Oleh sebab " : language === "zh-CN" ? "因为" : language === "ru" ? "Так как " : language === "id" ? "Karena " : language === "en" ? "Since " : ""}<InlineMath math="k" />{language === "ms-MY" ? " mesti nombor bulat, bundarkan kepada:" : language === "zh-CN" ? "必须是整数，所以取整为：" : language === "ru" ? " должно быть целым числом, поэтому округляем до:" : language === "id" ? " harus bilangan bulat, dibulatkan:" : language === "en" ? " must be a whole number, round to:" : "は整数でなければならないため、四捨五入："}{" "}<strong className="text-primary">k = 9{" "}{language === "ms-MY" ? "pelajar" : language === "zh-CN" ? "名学生" : language === "ru" ? "учеников" : language === "id" ? "siswa" : language === "en" ? "students" : "人"}</strong></p>
+                   </div>
+                 </div>
+               </div>
+@@ -1079,7 +1163,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Diagram batang menunjukkan nilai ulangan dua kelas. Kelas A: (70→5 siswa), (80→8 siswa), (90→7 siswa). Kelas B: (70→4 siswa), (80→10 siswa), (90→6 siswa). Jika kedua kelas digabung, tentukan rata-rata nilai gabungan!"
++                    {language === "ms-MY" ? "Satu carta palang menunjukkan markah kuiz bagi dua kelas. Kelas A: (70→5 orang pelajar), (80→8), (90→7). Kelas B: (70→4 orang pelajar), (80→10), (90→6). Jika kedua-dua kelas digabungkan, cari min gabungan!" : language === "zh-CN" ? "一幅条形图显示了两个班级的测验成绩。A班：(70→5名学生)，(80→8)，(90→7)。B班：(70→4名学生)，(80→10)，(90→6)。如果把两个班合并，求合并平均数！" : language === "ru" ? "Столбчатая диаграмма показывает баллы за тест у двух классов. Класс A: (70→5 учеников), (80→8), (90→7). Класс B: (70→4 ученика), (80→10), (90→6). Если классы объединить, найдите объединённое среднее!" : language === "id" ? "Diagram batang menunjukkan nilai ulangan dua kelas. Kelas A: (70→5 siswa), (80→8 siswa), (90→7 siswa). Kelas B: (70→4 siswa), (80→10 siswa), (90→6 siswa). Jika kedua kelas digabung, tentukan rata-rata nilai gabungan!"
+                     : language === "en" ? "A bar chart shows quiz scores for two classes. Class A: (70→5 students), (80→8), (90→7). Class B: (70→4 students), (80→10), (90→6). If the classes are combined, find the combined mean!"
+                     : "棒グラフが2つのクラスの小テストの点数を示しています。Aクラス：(70→5人)、(80→8人)、(90→7人)。Bクラス：(70→4人)、(80→10人)、(90→6人)。2つのクラスを合わせた場合の合成平均を求めなさい！"}
+                   </p>
+@@ -1089,14 +1173,14 @@ const RataRataPage = () => {
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3 space-y-2">
+                       <p className="text-xs text-white/50">
+-                        {language === "id" ? "Kelas A: n=20, Kelas B: n=20" : language === "en" ? "Class A: n=20, Class B: n=20" : "Aクラス：n=20、Bクラス：n=20"}
++                        {language === "ms-MY" ? "Kelas A: n=20, Kelas B: n=20" : language === "zh-CN" ? "A班：n=20，B班：n=20" : language === "ru" ? "Класс A: n=20, класс B: n=20" : language === "id" ? "Kelas A: n=20, Kelas B: n=20" : language === "en" ? "Class A: n=20, Class B: n=20" : "Aクラス：n=20、Bクラス：n=20"}
+                       </p>
+                       <BlockMath math="\Sigma_A = 70(5)+80(8)+90(7) = 350+640+630 = 1620" />
+                       <BlockMath math="\Sigma_B = 70(4)+80(10)+90(6) = 280+800+540 = 1620" />
+-                      <BlockMath math="\bar{x}_{\text{combined}} = \frac{1620+1620}{20+20} = \frac{3240}{40} = 81" />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("combined")}}} = \\frac{1620+1620}{20+20} = \\frac{3240}{40} = 81`} />
+                     </div>
+                     <p><strong className="text-primary">
+-                      {language === "id" ? "Rata-rata gabungan kedua kelas = 81" : language === "en" ? "Combined mean of both classes = 81" : "2クラスの合成平均 = 81"}
++                      {language === "ms-MY" ? "Min gabungan kedua-dua kelas = 81" : language === "zh-CN" ? "两个班的合并平均数 = 81" : language === "ru" ? "Объединённое среднее двух классов = 81" : language === "id" ? "Rata-rata gabungan kedua kelas = 81" : language === "en" ? "Combined mean of both classes = 81" : "2クラスの合成平均 = 81"}
+                     </strong></p>
+                   </div>
+                 </div>
+@@ -1107,31 +1191,31 @@ const RataRataPage = () => {
+           {/* SUB-BAB 4: RATA-RATA GABUNGAN DATA BARU MASUK */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="konsep4" icon={<Target className="w-5 h-5" />} iconColor="text-cyan-400"
+-              title={language === "id" ? "📘 Sub-Bab 4: Rata-Rata Gabungan — Data Baru Masuk" : language === "en" ? "📘 Chapter 4: Combined Mean — Adding New Data" : "📘 第4節：合成平均 — 新しいデータの追加"} />
++              title={language === "ms-MY" ? "📘 Bab 4: Min Gabungan — Menambah Data Baharu" : language === "zh-CN" ? "📘 第4章：合并平均数——加入新数据" : language === "ru" ? "📘 Глава 4: Объединённое среднее — добавление новых данных" : language === "id" ? "📘 Sub-Bab 4: Rata-Rata Gabungan — Data Baru Masuk" : language === "en" ? "📘 Chapter 4: Combined Mean — Adding New Data" : "📘 第4節：合成平均 — 新しいデータの追加"} />
+             <div className="px-5 pb-5 space-y-4">
+               <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4 space-y-3">
+-                <p className="font-body text-sm font-semibold text-cyan-300">🎯 {language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
++                <p className="font-body text-sm font-semibold text-cyan-300">🎯 {language === "ms-MY" ? "Ringkasan Utama" : language === "zh-CN" ? "要点概述" : language === "ru" ? "Краткое содержание" : language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
+                 <p className="font-body text-sm text-white/80 leading-relaxed">
+-                  {language === "id" ? <>Dalam kehidupan nyata, data sering bertambah — misalnya ada siswa baru masuk kelas. Daripada menghitung ulang dari awal, kita gunakan <strong className="text-cyan-300">rumus rata-rata gabungan</strong> yang efisien.</>
++                  {language === "ms-MY" ? <>Dalam kehidupan sebenar, data sering bertambah — contohnya, pelajar baharu menyertai sebuah kelas. Daripada mengira semula dari awal, kita menggunakan <strong className="text-cyan-300">rumus min gabungan</strong> yang cekap.</> : language === "zh-CN" ? <>在现实生活中，数据常常会增加——例如有新同学加入班级。我们不必从头重新计算，而是使用高效的<strong className="text-cyan-300">合并平均数公式</strong>。</> : language === "ru" ? <>В реальной жизни данные часто пополняются — например, в класс приходят новые ученики. Вместо того чтобы считать всё заново, мы используем удобную <strong className="text-cyan-300">формулу объединённого среднего</strong>.</> : language === "id" ? <>Dalam kehidupan nyata, data sering bertambah — misalnya ada siswa baru masuk kelas. Daripada menghitung ulang dari awal, kita gunakan <strong className="text-cyan-300">rumus rata-rata gabungan</strong> yang efisien.</>
+                   : language === "en" ? <>In real life, data often grows — for example, new students join a class. Instead of recalculating from scratch, we use the efficient <strong className="text-cyan-300">combined mean formula</strong>.</>
+                   : <>現実には、データが増えることがよくあります — 例えば、クラスに新しい生徒が加わる場合。最初から再計算する代わりに、効率的な<strong className="text-cyan-300">合成平均公式</strong>を使います。</>}
+                 </p>
+                 <div className="bg-slate-900/60 rounded-lg p-4 space-y-3">
+                   <p className="font-body text-xs text-white/50 text-center mb-1">
+-                    {language === "id" ? "Rumus Rata-rata Gabungan (Penggabungan Dua Kelompok)" : language === "en" ? "Combined Mean Formula (Two Groups)" : "合成平均公式（2グループ）"}
++                    {language === "ms-MY" ? "Rumus Min Gabungan (Dua Kumpulan)" : language === "zh-CN" ? "合并平均数公式（两组）" : language === "ru" ? "Формула объединённого среднего (две группы)" : language === "id" ? "Rumus Rata-rata Gabungan (Penggabungan Dua Kelompok)" : language === "en" ? "Combined Mean Formula (Two Groups)" : "合成平均公式（2グループ）"}
+                   </p>
+-                  <BlockMath math="\bar{x}_{\text{combined}} = \frac{n_1 \cdot \bar{x}_1 + n_2 \cdot \bar{x}_2}{n_1 + n_2}" />
++                  <BlockMath math={`\\bar{x}_{\\text{${mw("combined")}}} = \\frac{n_1 \\cdot \\bar{x}_1 + n_2 \\cdot \\bar{x}_2}{n_1 + n_2}`} />
+                   <div className="grid grid-cols-2 gap-2 text-xs font-body">
+                     <div className="bg-cyan-900/30 rounded p-2">
+                       <p className="text-cyan-300 font-bold"><InlineMath math="n_1, \bar{x}_1" /></p>
+                       <p className="text-white/50">
+-                        {language === "id" ? "banyak data & rata-rata kelompok lama" : language === "en" ? "count & mean of old group" : "既存グループのデータ数と平均"}
++                        {language === "ms-MY" ? "bilangan & min kumpulan lama" : language === "zh-CN" ? "原有组的数据个数与平均数" : language === "ru" ? "количество и среднее старой группы" : language === "id" ? "banyak data & rata-rata kelompok lama" : language === "en" ? "count & mean of old group" : "既存グループのデータ数と平均"}
+                       </p>
+                     </div>
+                     <div className="bg-cyan-900/30 rounded p-2">
+                       <p className="text-cyan-300 font-bold"><InlineMath math="n_2, \bar{x}_2" /></p>
+                       <p className="text-white/50">
+-                        {language === "id" ? "banyak data & rata-rata kelompok baru" : language === "en" ? "count & mean of new group" : "新グループのデータ数と平均"}
++                        {language === "ms-MY" ? "bilangan & min kumpulan baharu" : language === "zh-CN" ? "新增组的数据个数与平均数" : language === "ru" ? "количество и среднее новой группы" : language === "id" ? "banyak data & rata-rata kelompok baru" : language === "en" ? "count & mean of new group" : "新グループのデータ数と平均"}
+                       </p>
+                     </div>
+                   </div>
+@@ -1140,28 +1224,28 @@ const RataRataPage = () => {
+                 {/* Visual illustration */}
+                 <div className="bg-slate-800/60 border border-cyan-500/20 rounded-xl p-4">
+                   <p className="font-body text-xs font-bold text-slate-300 mb-3 uppercase tracking-wide">
+-                    🔗 {language === "id" ? "Ilustrasi Penggabungan Data" : language === "en" ? "Data Combination Illustration" : "データ結合のイラスト"}
++                    🔗 {language === "ms-MY" ? "Ilustrasi Penggabungan Data" : language === "zh-CN" ? "数据合并示意图" : language === "ru" ? "Иллюстрация объединения данных" : language === "id" ? "Ilustrasi Penggabungan Data" : language === "en" ? "Data Combination Illustration" : "データ結合のイラスト"}
+                   </p>
+                   <div className="flex items-center justify-center gap-3 flex-wrap">
+                     <div className="bg-cyan-900/40 border border-cyan-500/40 rounded-xl p-3 text-center">
+                       <p className="text-xs text-cyan-300 font-bold">
+-                        {language === "id" ? "Kelompok Lama" : language === "en" ? "Old Group" : "既存グループ"}
++                        {language === "ms-MY" ? "Kumpulan Lama" : language === "zh-CN" ? "原有组" : language === "ru" ? "Старая группа" : language === "id" ? "Kelompok Lama" : language === "en" ? "Old Group" : "既存グループ"}
+                       </p>
+                       <p className="text-white text-sm font-bold"><InlineMath math="n_1 = 30, \; \bar{x}_1 = 75" /></p>
+                     </div>
+                     <div className="text-primary text-2xl font-bold">+</div>
+                     <div className="bg-green-900/40 border border-green-500/40 rounded-xl p-3 text-center">
+                       <p className="text-xs text-green-300 font-bold">
+-                        {language === "id" ? "Kelompok Baru" : language === "en" ? "New Group" : "新グループ"}
++                        {language === "ms-MY" ? "Kumpulan Baharu" : language === "zh-CN" ? "新增组" : language === "ru" ? "Новая группа" : language === "id" ? "Kelompok Baru" : language === "en" ? "New Group" : "新グループ"}
+                       </p>
+                       <p className="text-white text-sm font-bold"><InlineMath math="n_2 = 10, \; \bar{x}_2 = 85" /></p>
+                     </div>
+                     <div className="text-primary text-2xl font-bold">=</div>
+                     <div className="bg-yellow-900/40 border-2 border-yellow-500/60 rounded-xl p-3 text-center">
+                       <p className="text-xs text-yellow-300 font-bold">
+-                        {language === "id" ? "Gabungan" : language === "en" ? "Combined" : "合成"}
++                        {language === "ms-MY" ? "Gabungan" : language === "zh-CN" ? "合并后" : language === "ru" ? "Объединённая" : language === "id" ? "Gabungan" : language === "en" ? "Combined" : "合成"}
+                       </p>
+-                      <p className="text-yellow-200 text-sm font-bold"><InlineMath math="\bar{x} = \frac{30(75)+10(85)}{40} = 77{,}5" /></p>
++                      <p className="text-yellow-200 text-sm font-bold"><InlineMath math={`\\bar{x} = \\frac{30(75)+10(85)}{40} = 77${dec}5`} /></p>
+                     </div>
+                   </div>
+                 </div>
+@@ -1169,7 +1253,7 @@ const RataRataPage = () => {
+ 
+               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-yellow-200">
+-                  {language === "id" ? <><strong>Perhatikan:</strong> Rata-rata gabungan <em>tidak sama dengan</em> rata-rata dari dua rata-rata (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) kecuali <InlineMath math="n_1 = n_2" />. Selalu gunakan rumus dengan bobot <InlineMath math="n_1" /> dan <InlineMath math="n_2" />!</>
++                  {language === "ms-MY" ? <><strong>Nota:</strong> Min gabungan <em>tidak sama dengan</em> purata bagi dua min (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) kecuali <InlineMath math="n_1 = n_2" />. Sentiasa gunakan rumus berpemberat dengan <InlineMath math="n_1" /> dan <InlineMath math="n_2" />!</> : language === "zh-CN" ? <><strong>注意：</strong>合并平均数<em>并不等于</em>两个平均数的平均值（<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />），除非 <InlineMath math="n_1 = n_2" />。请始终使用含有 <InlineMath math="n_1" /> 和 <InlineMath math="n_2" /> 的加权公式！</> : language === "ru" ? <><strong>Примечание:</strong> объединённое среднее <em>не равно</em> среднему двух средних (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />), если только <InlineMath math="n_1 = n_2" />. Всегда используйте взвешенную формулу с <InlineMath math="n_1" /> и <InlineMath math="n_2" />!</> : language === "id" ? <><strong>Perhatikan:</strong> Rata-rata gabungan <em>tidak sama dengan</em> rata-rata dari dua rata-rata (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) kecuali <InlineMath math="n_1 = n_2" />. Selalu gunakan rumus dengan bobot <InlineMath math="n_1" /> dan <InlineMath math="n_2" />!</>
+                   : language === "en" ? <><strong>Note:</strong> The combined mean is <em>not the same as</em> the average of two means (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) unless <InlineMath math="n_1 = n_2" />. Always use the weighted formula with <InlineMath math="n_1" /> and <InlineMath math="n_2" />!</>
+                   : <><strong>注意：</strong>合成平均は<InlineMath math="n_1 = n_2" />の場合を除き、2つの平均の平均（<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />）とは<em>異なります</em>。常に<InlineMath math="n_1" />と<InlineMath math="n_2" />を使った加重公式を使いましょう！</>}
+                 </p>
+@@ -1181,7 +1265,7 @@ const RataRataPage = () => {
+           {/* Contoh Soal Sub-Bab 4 */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="contoh4" icon={<Calculator className="w-5 h-5" />} iconColor="text-cyan-400"
+-              title={language === "id" ? "📝 Contoh Soal — Rata-Rata Gabungan Data Baru Masuk" : language === "en" ? "📝 Practice Problems — Combined Mean (Adding New Data)" : "📝 練習問題 — 合成平均（新しいデータの追加）"} />
++              title={language === "ms-MY" ? "📝 Soalan Latihan — Min Gabungan (Menambah Data Baharu)" : language === "zh-CN" ? "📝 练习题——合并平均数（加入新数据）" : language === "ru" ? "📝 Задачи для практики — объединённое среднее (добавление новых данных)" : language === "id" ? "📝 Contoh Soal — Rata-Rata Gabungan Data Baru Masuk" : language === "en" ? "📝 Practice Problems — Combined Mean (Adding New Data)" : "📝 練習問題 — 合成平均（新しいデータの追加）"} />
+             <div className="px-5 pb-5 space-y-6">
+ 
+               <div className="border-l-4 border-green-500 pl-4 space-y-3">
+@@ -1191,7 +1275,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Kelas A memiliki 20 siswa dengan rata-rata nilai 78. Kelas B memiliki 10 siswa dengan rata-rata nilai 84. Jika kedua kelas digabung, berapa rata-rata nilainya?"
++                    {language === "ms-MY" ? "Kelas A mempunyai 20 orang pelajar dengan min markah 78. Kelas B mempunyai 10 orang pelajar dengan min markah 84. Jika kedua-dua kelas digabungkan, berapakah min gabungan?" : language === "zh-CN" ? "A班有20名学生，平均分为78；B班有10名学生，平均分为84。如果把两个班合并，合并平均数是多少？" : language === "ru" ? "В классе A 20 учеников, средний балл 78. В классе B 10 учеников, средний балл 84. Если классы объединить, чему равно объединённое среднее?" : language === "id" ? "Kelas A memiliki 20 siswa dengan rata-rata nilai 78. Kelas B memiliki 10 siswa dengan rata-rata nilai 84. Jika kedua kelas digabung, berapa rata-rata nilainya?"
+                     : language === "en" ? "Class A has 20 students with a mean score of 78. Class B has 10 students with a mean score of 84. If the classes are combined, what is the combined mean?"
+                     : "Aクラスは平均点78の生徒20人。Bクラスは平均点84の生徒10人。2つのクラスを合わせた場合の平均点は何ですか？"}
+                   </p>
+@@ -1200,7 +1284,7 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x}_{\text{combined}} = \frac{20 \times 78 + 10 \times 84}{20 + 10} = \frac{1560 + 840}{30} = \frac{2400}{30} = 80" />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("combined")}}} = \\frac{20 \\times 78 + 10 \\times 84}{20 + 10} = \\frac{1560 + 840}{30} = \\frac{2400}{30} = 80`} />
+                     </div>
+                     <p><strong className="text-primary">{t.combinedMean} = 80</strong></p>
+                   </div>
+@@ -1214,7 +1298,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Rata-rata berat 25 siswa kelas IX-A adalah 52 kg. Kemudian 5 siswa baru masuk dengan berat 48, 54, 56, 50, 52 kg. Tentukan rata-rata berat seluruh siswa sekarang!"
++                    {language === "ms-MY" ? "Min berat 25 orang pelajar kelas 9A ialah 52 kg. Kemudian 5 orang pelajar baharu menyertai kelas dengan berat 48, 54, 56, 50, 52 kg. Cari min berat baharu semua pelajar!" : language === "zh-CN" ? "九年级（A）班25名学生的平均体重是52千克。随后有5名新同学加入，体重分别为48、54、56、50、52千克。求所有学生的新平均体重！" : language === "ru" ? "Средняя масса 25 учеников 9А класса равна 52 кг. Затем присоединяются 5 новых учеников с массой 48, 54, 56, 50, 52 кг. Найдите новую среднюю массу всех учеников!" : language === "id" ? "Rata-rata berat 25 siswa kelas IX-A adalah 52 kg. Kemudian 5 siswa baru masuk dengan berat 48, 54, 56, 50, 52 kg. Tentukan rata-rata berat seluruh siswa sekarang!"
+                     : language === "en" ? "The mean weight of 25 students in class IX-A is 52 kg. Then 5 new students join with weights 48, 54, 56, 50, 52 kg. Find the new mean weight of all students!"
+                     : "IX-Aクラス25人の生徒の平均体重は52kgです。その後、体重48、54、56、50、52kgの5人の新しい生徒が加わりました。全生徒の新しい平均体重を求めなさい！"}
+                   </p>
+@@ -1222,18 +1306,18 @@ const RataRataPage = () => {
+                 <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
+                   <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+-                    <p><strong>{t.step(1)}</strong>{" "}{language === "id" ? "Cari rata-rata 5 siswa baru:" : language === "en" ? "Find the mean of the 5 new students:" : "5人の新しい生徒の平均を求める："}</p>
++                    <p><strong>{t.step(1)}</strong>{" "}{language === "ms-MY" ? "Cari min bagi 5 orang pelajar baharu:" : language === "zh-CN" ? "求5名新同学的平均数：" : language === "ru" ? "Найдём среднее 5 новых учеников:" : language === "id" ? "Cari rata-rata 5 siswa baru:" : language === "en" ? "Find the mean of the 5 new students:" : "5人の新しい生徒の平均を求める："}</p>
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x}_2 = \frac{48+54+56+50+52}{5} = \frac{260}{5} = 52 \,\mathrm{kg}" />
++                      <BlockMath math={`\\bar{x}_2 = \\frac{48+54+56+50+52}{5} = \\frac{260}{5} = 52 \\,${kgU}`} />
+                     </div>
+-                    <p><strong>{t.step(2)}</strong>{" "}{language === "id" ? "Hitung rata-rata gabungan:" : language === "en" ? "Calculate the combined mean:" : "合成平均を計算する："}</p>
++                    <p><strong>{t.step(2)}</strong>{" "}{language === "ms-MY" ? "Kira min gabungan:" : language === "zh-CN" ? "计算合并平均数：" : language === "ru" ? "Вычислим объединённое среднее:" : language === "id" ? "Hitung rata-rata gabungan:" : language === "en" ? "Calculate the combined mean:" : "合成平均を計算する："}</p>
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x}_{\text{combined}} = \frac{25 \times 52 + 5 \times 52}{30} = \frac{1300+260}{30} = \frac{1560}{30} = 52 \,\mathrm{kg}" />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("combined")}}} = \\frac{25 \\times 52 + 5 \\times 52}{30} = \\frac{1300+260}{30} = \\frac{1560}{30} = 52 \\,${kgU}`} />
+                     </div>
+                     <p><strong className="text-primary">
+-                      {language === "id" ? "Rata-rata berat tetap 52 kg" : language === "en" ? "Mean weight remains 52 kg" : "平均体重は52kgのまま"}
++                      {language === "ms-MY" ? "Min berat kekal 52 kg" : language === "zh-CN" ? "平均体重仍为52千克" : language === "ru" ? "Средняя масса остаётся равной 52 кг" : language === "id" ? "Rata-rata berat tetap 52 kg" : language === "en" ? "Mean weight remains 52 kg" : "平均体重は52kgのまま"}
+                     </strong>{" "}
+-                    ({language === "id" ? "karena rata-rata siswa baru sama dengan rata-rata awal" : language === "en" ? "because the new students' mean equals the original mean" : "新しい生徒の平均が元の平均と同じため"}).</p>
++                    ({language === "ms-MY" ? "kerana min pelajar baharu sama dengan min asal" : language === "zh-CN" ? "因为新同学的平均数与原来的平均数相等" : language === "ru" ? "потому что среднее новых учеников равно исходному среднему" : language === "id" ? "karena rata-rata siswa baru sama dengan rata-rata awal" : language === "en" ? "because the new students' mean equals the original mean" : "新しい生徒の平均が元の平均と同じため"}).</p>
+                   </div>
+                 </div>
+               </div>
+@@ -1245,7 +1329,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? <>Rata-rata nilai ujian <InlineMath math="n" /> siswa adalah 72. Setelah 8 siswa baru bergabung dengan rata-rata nilai 80, rata-rata keseluruhan menjadi 74. Tentukan nilai <InlineMath math="n" />!</>
++                    {language === "ms-MY" ? <>Min markah <InlineMath math="n" /> orang pelajar ialah 72. Selepas 8 orang pelajar baharu dengan min markah 80 menyertai mereka, min keseluruhan menjadi 74. Cari <InlineMath math="n" />!</> : language === "zh-CN" ? <><InlineMath math="n" /> 名学生的平均分是72。加入8名平均分为80的新同学后，总平均分变为74。求 <InlineMath math="n" />！</> : language === "ru" ? <>Средний балл <InlineMath math="n" /> учеников равен 72. После того как присоединились 8 новых учеников со средним баллом 80, общее среднее стало равно 74. Найдите <InlineMath math="n" />!</> : language === "id" ? <>Rata-rata nilai ujian <InlineMath math="n" /> siswa adalah 72. Setelah 8 siswa baru bergabung dengan rata-rata nilai 80, rata-rata keseluruhan menjadi 74. Tentukan nilai <InlineMath math="n" />!</>
+                     : language === "en" ? <>The mean score of <InlineMath math="n" /> students is 72. After 8 new students join with a mean score of 80, the overall mean becomes 74. Find <InlineMath math="n" />!</>
+                     : <><InlineMath math="n" />人の生徒の試験の平均点は72です。平均点80の8人の新しい生徒が加わった後、全体の平均が74になりました。<InlineMath math="n" />を求めなさい！</>}
+                   </p>
+@@ -1254,7 +1338,7 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-red-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <p>
+-                      {language === "id" ? <>Gunakan rumus rata-rata gabungan dan selesaikan untuk <InlineMath math="n" />:</>
++                      {language === "ms-MY" ? <>Gunakan rumus min gabungan dan selesaikan untuk <InlineMath math="n" />:</> : language === "zh-CN" ? <>使用合并平均数公式，解出 <InlineMath math="n" />：</> : language === "ru" ? <>Используем формулу объединённого среднего и найдём <InlineMath math="n" />:</> : language === "id" ? <>Gunakan rumus rata-rata gabungan dan selesaikan untuk <InlineMath math="n" />:</>
+                       : language === "en" ? <>Use the combined mean formula and solve for <InlineMath math="n" />:</>
+                       : <>合成平均公式を使って<InlineMath math="n" />について解く：</>}
+                     </p>
+@@ -1265,7 +1349,7 @@ const RataRataPage = () => {
+                       <BlockMath math="48 = 2n \implies n = 24" />
+                     </div>
+                     <p><strong className="text-primary">
+-                      {language === "id" ? "Banyak siswa awal = 24 siswa" : language === "en" ? "Original number of students = 24" : "最初の生徒数 = 24人"}
++                      {language === "ms-MY" ? "Bilangan asal pelajar = 24" : language === "zh-CN" ? "原来的学生人数 = 24" : language === "ru" ? "Исходное число учеников = 24" : language === "id" ? "Banyak siswa awal = 24 siswa" : language === "en" ? "Original number of students = 24" : "最初の生徒数 = 24人"}
+                     </strong></p>
+                   </div>
+                 </div>
+@@ -1276,51 +1360,51 @@ const RataRataPage = () => {
+           {/* SUB-BAB 5: DATA LAMA KELUAR */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="konsep5" icon={<Target className="w-5 h-5" />} iconColor="text-orange-400"
+-              title={language === "id" ? "📘 Sub-Bab 5: Rata-Rata Gabungan — Data Lama Keluar" : language === "en" ? "📘 Chapter 5: Mean After Data is Removed" : "📘 第5節：データが除外された後の平均"} />
++              title={language === "ms-MY" ? "📘 Bab 5: Min Selepas Data Dikeluarkan" : language === "zh-CN" ? "📘 第5章：去掉数据后的平均数" : language === "ru" ? "📘 Глава 5: Среднее после удаления данных" : language === "id" ? "📘 Sub-Bab 5: Rata-Rata Gabungan — Data Lama Keluar" : language === "en" ? "📘 Chapter 5: Mean After Data is Removed" : "📘 第5節：データが除外された後の平均"} />
+             <div className="px-5 pb-5 space-y-4">
+               <div className="bg-orange-500/10 border border-orange-500/30 rounded-lg p-4 space-y-3">
+-                <p className="font-body text-sm font-semibold text-orange-300">🎯 {language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
++                <p className="font-body text-sm font-semibold text-orange-300">🎯 {language === "ms-MY" ? "Ringkasan Utama" : language === "zh-CN" ? "要点概述" : language === "ru" ? "Краткое содержание" : language === "id" ? "Ringkasan Intisari" : language === "en" ? "Key Summary" : "要点まとめ"}</p>
+                 <p className="font-body text-sm text-white/80 leading-relaxed">
+-                  {language === "id" ? "Sebaliknya, kadang ada data yang keluar/dihapus dari kumpulan data — misalnya ada siswa yang pindah sekolah. Untuk menghitung rata-rata setelah data dikeluarkan, gunakan pendekatan kebalikan dari penggabungan."
++                  {language === "ms-MY" ? "Sebaliknya, kadangkala data dikeluarkan daripada set data — contohnya, seorang pelajar bertukar sekolah. Untuk mengira min selepas data dikeluarkan, gunakan pendekatan songsang bagi penggabungan." : language === "zh-CN" ? "反过来，有时数据会从数据集中被去掉——例如有学生转学。要计算去掉数据后的平均数，就要用与合并相反的方法。" : language === "ru" ? "И наоборот, иногда данные из набора удаляются — например, ученик переходит в другую школу. Чтобы вычислить среднее после удаления данных, нужно применить подход, обратный объединению." : language === "id" ? "Sebaliknya, kadang ada data yang keluar/dihapus dari kumpulan data — misalnya ada siswa yang pindah sekolah. Untuk menghitung rata-rata setelah data dikeluarkan, gunakan pendekatan kebalikan dari penggabungan."
+                   : language === "en" ? "Conversely, sometimes data is removed from a dataset — for example, a student transfers schools. To calculate the mean after data is removed, use the reverse approach of combination."
+                   : "逆に、データセットからデータが除外されることがあります — 例えば、生徒が転校する場合。データが除外された後の平均を計算するには、結合の逆のアプローチを使います。"}
+                 </p>
+                 <div className="bg-slate-900/60 rounded-lg p-4 space-y-2">
+                   <p className="font-body text-xs text-white/50 text-center mb-1">
+-                    {language === "id" ? "Rumus Setelah Data Dikeluarkan" : language === "en" ? "Formula After Data is Removed" : "データ除外後の公式"}
++                    {language === "ms-MY" ? "Rumus Selepas Data Dikeluarkan" : language === "zh-CN" ? "去掉数据后的公式" : language === "ru" ? "Формула после удаления данных" : language === "id" ? "Rumus Setelah Data Dikeluarkan" : language === "en" ? "Formula After Data is Removed" : "データ除外後の公式"}
+                   </p>
+-                  <BlockMath math="\bar{x}_{\text{remaining}} = \frac{n_{\text{initial}} \cdot \bar{x}_{\text{initial}} - \sum x_{\text{removed}}}{n_{\text{initial}} - n_{\text{removed}}}" />
++                  <BlockMath math={`\\bar{x}_{\\text{${mw("remaining")}}} = \\frac{n_{\\text{${mw("initial")}}} \\cdot \\bar{x}_{\\text{${mw("initial")}}} - \\sum x_{\\text{${mw("removed")}}}}{n_{\\text{${mw("initial")}}} - n_{\\text{${mw("removed")}}}}`} />
+                   <p className="font-body text-xs text-white/50 text-center">
+-                    {language === "id" ? "atau jika yang keluar adalah satu kelompok dengan rata-rata tertentu:" : language === "en" ? "or if the removed data is a group with a known mean:" : "または、除外されたデータが既知の平均を持つグループの場合："}
++                    {language === "ms-MY" ? "atau jika data yang dikeluarkan ialah satu kumpulan yang minnya diketahui:" : language === "zh-CN" ? "或者，若去掉的数据是一组平均数已知的数据：" : language === "ru" ? "или, если удалённые данные — это группа с известным средним:" : language === "id" ? "atau jika yang keluar adalah satu kelompok dengan rata-rata tertentu:" : language === "en" ? "or if the removed data is a group with a known mean:" : "または、除外されたデータが既知の平均を持つグループの場合："}
+                   </p>
+-                  <BlockMath math="\bar{x}_{\text{remaining}} = \frac{n_1 \bar{x}_1 - n_2 \bar{x}_2}{n_1 - n_2}" />
++                  <BlockMath math={`\\bar{x}_{\\text{${mw("remaining")}}} = \\frac{n_1 \\bar{x}_1 - n_2 \\bar{x}_2}{n_1 - n_2}`} />
+                 </div>
+ 
+                 {/* Visual illustration */}
+                 <div className="bg-slate-800/60 border border-orange-500/20 rounded-xl p-4">
+                   <p className="font-body text-xs font-bold text-slate-300 mb-3 uppercase tracking-wide">
+-                    🔀 {language === "id" ? "Ilustrasi Data Keluar" : language === "en" ? "Data Removal Illustration" : "データ除外のイラスト"}
++                    🔀 {language === "ms-MY" ? "Ilustrasi Pengeluaran Data" : language === "zh-CN" ? "去掉数据示意图" : language === "ru" ? "Иллюстрация удаления данных" : language === "id" ? "Ilustrasi Data Keluar" : language === "en" ? "Data Removal Illustration" : "データ除外のイラスト"}
+                   </p>
+                   <div className="flex items-center justify-center gap-3 flex-wrap">
+                     <div className="bg-orange-900/40 border border-orange-500/40 rounded-xl p-3 text-center">
+                       <p className="text-xs text-orange-300 font-bold">
+-                        {language === "id" ? "Data Awal" : language === "en" ? "Initial Data" : "初期データ"}
++                        {language === "ms-MY" ? "Data Awal" : language === "zh-CN" ? "原始数据" : language === "ru" ? "Исходные данные" : language === "id" ? "Data Awal" : language === "en" ? "Initial Data" : "初期データ"}
+                       </p>
+                       <p className="text-white text-sm font-bold"><InlineMath math="n=40, \bar{x}=80" /></p>
+                     </div>
+                     <div className="text-red-400 text-2xl font-bold">−</div>
+                     <div className="bg-red-900/40 border border-red-500/40 rounded-xl p-3 text-center">
+                       <p className="text-xs text-red-300 font-bold">
+-                        {language === "id" ? "Data Keluar" : language === "en" ? "Removed Data" : "除外データ"}
++                        {language === "ms-MY" ? "Data yang Dikeluarkan" : language === "zh-CN" ? "被去掉的数据" : language === "ru" ? "Удалённые данные" : language === "id" ? "Data Keluar" : language === "en" ? "Removed Data" : "除外データ"}
+                       </p>
+                       <p className="text-white text-sm font-bold"><InlineMath math="n=5, \bar{x}=90" /></p>
+                     </div>
+                     <div className="text-primary text-2xl font-bold">=</div>
+                     <div className="bg-yellow-900/40 border-2 border-yellow-500/60 rounded-xl p-3 text-center">
+                       <p className="text-xs text-yellow-300 font-bold">
+-                        {language === "id" ? "Data Sisa" : language === "en" ? "Remaining Data" : "残りデータ"}
++                        {language === "ms-MY" ? "Data yang Tinggal" : language === "zh-CN" ? "剩余数据" : language === "ru" ? "Оставшиеся данные" : language === "id" ? "Data Sisa" : language === "en" ? "Remaining Data" : "残りデータ"}
+                       </p>
+-                      <p className="text-yellow-200 text-sm font-bold"><InlineMath math="\bar{x} = \frac{40(80)-5(90)}{35} \approx 78{,}6" /></p>
++                      <p className="text-yellow-200 text-sm font-bold"><InlineMath math={`\\bar{x} = \\frac{40(80)-5(90)}{35} \\approx 78${dec}6`} /></p>
+                     </div>
+                   </div>
+                 </div>
+@@ -1328,7 +1412,7 @@ const RataRataPage = () => {
+ 
+               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-yellow-200">
+-                  {language === "id" ? <><strong>Logikanya:</strong> Total nilai semua data = rata-rata × banyak data. Kalau ada data yang keluar, kurangi total dengan nilai data yang keluar, lalu bagi dengan banyak data yang tersisa.</>
++                  {language === "ms-MY" ? <><strong>Logiknya:</strong> Jumlah semua data = min × bilangan data. Jika sebahagian data dikeluarkan, tolakkan jumlah data yang dikeluarkan daripada jumlah keseluruhan, kemudian bahagikan dengan bilangan data yang tinggal.</> : language === "zh-CN" ? <><strong>思路：</strong>全部数据的总和 = 平均数 × 数据个数。如果去掉一部分数据，就从总和中减去被去掉数据的和，再除以剩余的数据个数。</> : language === "ru" ? <><strong>Логика:</strong> сумма всех данных = среднее × количество. Если часть данных удалена, вычтите сумму удалённых данных из общей суммы, а затем разделите на количество оставшихся данных.</> : language === "id" ? <><strong>Logikanya:</strong> Total nilai semua data = rata-rata × banyak data. Kalau ada data yang keluar, kurangi total dengan nilai data yang keluar, lalu bagi dengan banyak data yang tersisa.</>
+                   : language === "en" ? <><strong>The logic:</strong> Total of all data = mean × count. If some data is removed, subtract the removed total from the overall total, then divide by the remaining count.</>
+                   : <><strong>論理：</strong>すべてのデータの合計 = 平均 × データ数。データが除外される場合、全体の合計から除外された合計を引き、残りのデータ数で割ります。</>}
+                 </p>
+@@ -1339,7 +1423,7 @@ const RataRataPage = () => {
+           {/* Contoh Soal Sub-Bab 5 */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="contoh5" icon={<Calculator className="w-5 h-5" />} iconColor="text-orange-400"
+-              title={language === "id" ? "📝 Contoh Soal — Rata-Rata Gabungan Data Lama Keluar" : language === "en" ? "📝 Practice Problems — Mean After Data Removal" : "📝 練習問題 — データ除外後の平均"} />
++              title={language === "ms-MY" ? "📝 Soalan Latihan — Min Selepas Data Dikeluarkan" : language === "zh-CN" ? "📝 练习题——去掉数据后的平均数" : language === "ru" ? "📝 Задачи для практики — среднее после удаления данных" : language === "id" ? "📝 Contoh Soal — Rata-Rata Gabungan Data Lama Keluar" : language === "en" ? "📝 Practice Problems — Mean After Data Removal" : "📝 練習問題 — データ除外後の平均"} />
+             <div className="px-5 pb-5 space-y-6">
+ 
+               <div className="border-l-4 border-green-500 pl-4 space-y-3">
+@@ -1349,7 +1433,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Rata-rata tinggi badan 30 siswa adalah 162 cm. Jika 3 siswa dengan tinggi 170, 168, dan 165 cm pindah sekolah, tentukan rata-rata tinggi badan siswa yang tersisa!"
++                    {language === "ms-MY" ? "Min ketinggian 30 orang pelajar ialah 162 cm. Jika 3 orang pelajar dengan ketinggian 170, 168 dan 165 cm bertukar sekolah, cari min ketinggian pelajar yang tinggal!" : language === "zh-CN" ? "30名学生的平均身高是162厘米。如果身高分别为170、168和165厘米的3名学生转学，求其余学生的平均身高！" : language === "ru" ? "Средний рост 30 учеников равен 162 см. Если 3 ученика с ростом 170, 168 и 165 см перейдут в другую школу, найдите средний рост оставшихся учеников!" : language === "id" ? "Rata-rata tinggi badan 30 siswa adalah 162 cm. Jika 3 siswa dengan tinggi 170, 168, dan 165 cm pindah sekolah, tentukan rata-rata tinggi badan siswa yang tersisa!"
+                     : language === "en" ? "The mean height of 30 students is 162 cm. If 3 students with heights 170, 168, and 165 cm transfer schools, find the mean height of the remaining students!"
+                     : "30人の生徒の平均身長は162cmです。身長170、168、165cmの3人の生徒が転校した場合、残りの生徒の平均身長を求めなさい！"}
+                   </p>
+@@ -1358,12 +1442,12 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3 space-y-2">
+-                      <BlockMath math="\text{Total}_{\text{initial}} = 30 \times 162 = 4860" />
+-                      <BlockMath math="\text{Total}_{\text{removed}} = 170+168+165 = 503" />
+-                      <BlockMath math="\bar{x}_{\text{remaining}} = \frac{4860 - 503}{30 - 3} = \frac{4357}{27} \approx 161{,}4 \,\mathrm{cm}" />
++                      <BlockMath math={`\\text{${mw("Total")}}_{\\text{${mw("initial")}}} = 30 \\times 162 = 4860`} />
++                      <BlockMath math={`\\text{${mw("Total")}}_{\\text{${mw("removed")}}} = 170+168+165 = 503`} />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("remaining")}}} = \\frac{4860 - 503}{30 - 3} = \\frac{4357}{27} \\approx 161${dec}4 \\,${cmU}`} />
+                     </div>
+                     <p><strong className="text-primary">
+-                      {language === "id" ? "Rata-rata tinggi sisa ≈ 161,4 cm" : language === "en" ? "Mean height of remaining students ≈ 161.4 cm" : "残りの生徒の平均身長 ≈ 161.4 cm"}
++                      {language === "ms-MY" ? "Min ketinggian pelajar yang tinggal ≈ 161.4 cm" : language === "zh-CN" ? "其余学生的平均身高 ≈ 161.4厘米" : language === "ru" ? "Средний рост оставшихся учеников ≈ 161,4 см" : language === "id" ? "Rata-rata tinggi sisa ≈ 161,4 cm" : language === "en" ? "Mean height of remaining students ≈ 161.4 cm" : "残りの生徒の平均身長 ≈ 161.4 cm"}
+                     </strong></p>
+                   </div>
+                 </div>
+@@ -1376,7 +1460,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Rata-rata nilai ujian 40 siswa adalah 76. Setelah 8 siswa dikeluarkan dari perhitungan (karena tidak hadir), rata-rata menjadi 75. Tentukan rata-rata nilai 8 siswa yang dikeluarkan!"
++                    {language === "ms-MY" ? "Min markah 40 orang pelajar ialah 76. Selepas 8 orang pelajar yang tidak hadir dikeluarkan daripada pengiraan, min menjadi 75. Cari min markah bagi 8 orang pelajar yang dikeluarkan itu!" : language === "zh-CN" ? "40名学生的平均分是76。把8名缺席的学生从计算中去掉后，平均分变为75。求被去掉的8名学生的平均分！" : language === "ru" ? "Средний балл 40 учеников равен 76. После исключения из расчёта 8 отсутствовавших учеников среднее стало равно 75. Найдите средний балл этих 8 исключённых учеников!" : language === "id" ? "Rata-rata nilai ujian 40 siswa adalah 76. Setelah 8 siswa dikeluarkan dari perhitungan (karena tidak hadir), rata-rata menjadi 75. Tentukan rata-rata nilai 8 siswa yang dikeluarkan!"
+                     : language === "en" ? "The mean score of 40 students is 76. After 8 absent students are removed from the calculation, the mean becomes 75. Find the mean score of the 8 removed students!"
+                     : "40人の生徒の試験の平均点は76です。8人の欠席した生徒が計算から除外された後、平均が75になりました。除外された8人の生徒の平均点を求めなさい！"}
+                   </p>
+@@ -1385,13 +1469,13 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <div className="bg-slate-900/50 rounded p-3 space-y-2">
+-                      <BlockMath math="\text{Total}_{\text{initial}} = 40 \times 76 = 3040" />
+-                      <BlockMath math="\text{Total}_{\text{remaining}} = 32 \times 75 = 2400" />
+-                      <BlockMath math="\text{Total}_{\text{removed}} = 3040 - 2400 = 640" />
+-                      <BlockMath math="\bar{x}_{\text{removed}} = \frac{640}{8} = 80" />
++                      <BlockMath math={`\\text{${mw("Total")}}_{\\text{${mw("initial")}}} = 40 \\times 76 = 3040`} />
++                      <BlockMath math={`\\text{${mw("Total")}}_{\\text{${mw("remaining")}}} = 32 \\times 75 = 2400`} />
++                      <BlockMath math={`\\text{${mw("Total")}}_{\\text{${mw("removed")}}} = 3040 - 2400 = 640`} />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("removed")}}} = \\frac{640}{8} = 80`} />
+                     </div>
+                     <p><strong className="text-primary">
+-                      {language === "id" ? "Rata-rata nilai 8 siswa yang dikeluarkan = 80" : language === "en" ? "Mean score of the 8 removed students = 80" : "除外された8人の生徒の平均点 = 80"}
++                      {language === "ms-MY" ? "Min markah 8 orang pelajar yang dikeluarkan = 80" : language === "zh-CN" ? "被去掉的8名学生的平均分 = 80" : language === "ru" ? "Средний балл 8 исключённых учеников = 80" : language === "id" ? "Rata-rata nilai 8 siswa yang dikeluarkan = 80" : language === "en" ? "Mean score of the 8 removed students = 80" : "除外された8人の生徒の平均点 = 80"}
+                     </strong></p>
+                   </div>
+                 </div>
+@@ -1404,7 +1488,7 @@ const RataRataPage = () => {
+                 </div>
+                 <div className="bg-slate-800/50 rounded-lg p-4">
+                   <p className="font-body text-sm text-white">
+-                    {language === "id" ? "Rata-rata nilai 50 siswa adalah 74. Setelah 10 siswa pindah keluar, rata-rata menjadi 72. Kemudian 5 siswa baru masuk dengan rata-rata nilai 80. Tentukan rata-rata nilai seluruh siswa akhirnya!"
++                    {language === "ms-MY" ? "Min markah 50 orang pelajar ialah 74. Selepas 10 orang pelajar keluar, min menjadi 72. Kemudian 5 orang pelajar baharu dengan min markah 80 menyertai mereka. Cari min markah akhir bagi semua pelajar!" : language === "zh-CN" ? "50名学生的平均分是74。10名学生离开后，平均分变为72。随后有5名平均分为80的新同学加入。求所有学生的最终平均分！" : language === "ru" ? "Средний балл 50 учеников равен 74. После ухода 10 учеников среднее стало равно 72. Затем присоединились 5 новых учеников со средним баллом 80. Найдите итоговый средний балл всех учеников!" : language === "id" ? "Rata-rata nilai 50 siswa adalah 74. Setelah 10 siswa pindah keluar, rata-rata menjadi 72. Kemudian 5 siswa baru masuk dengan rata-rata nilai 80. Tentukan rata-rata nilai seluruh siswa akhirnya!"
+                     : language === "en" ? "The mean score of 50 students is 74. After 10 students leave, the mean becomes 72. Then 5 new students join with a mean score of 80. Find the final mean score of all students!"
+                     : "50人の生徒の平均点は74です。10人の生徒が転校した後、平均が72になりました。その後、平均点80の5人の新しい生徒が加わりました。全生徒の最終的な平均点を求めなさい！"}
+                   </p>
+@@ -1413,22 +1497,22 @@ const RataRataPage = () => {
+                   <p className="font-body text-xs font-semibold text-red-400 mb-3">{t.discussion}</p>
+                   <div className="space-y-2 font-body text-sm text-white/80">
+                     <p><strong>{t.step(1)}</strong>{" "}
+-                      {language === "id" ? "Setelah 10 siswa keluar (40 siswa sisa, rata-rata 72):" : language === "en" ? "After 10 students leave (40 remaining, mean 72):" : "10人の生徒が転校後（残り40人、平均72）："}
++                      {language === "ms-MY" ? "Selepas 10 orang pelajar keluar (40 tinggal, min 72):" : language === "zh-CN" ? "10名学生离开后（剩下40名，平均数72）：" : language === "ru" ? "После ухода 10 учеников (осталось 40, среднее 72):" : language === "id" ? "Setelah 10 siswa keluar (40 siswa sisa, rata-rata 72):" : language === "en" ? "After 10 students leave (40 remaining, mean 72):" : "10人の生徒が転校後（残り40人、平均72）："}
+                     </p>
+                     <div className="bg-slate-900/50 rounded p-3">
+                       <p className="text-xs text-white/50 mb-1">
+-                        {language === "id" ? "Verifikasi:" : language === "en" ? "Verify:" : "確認："}
++                        {language === "ms-MY" ? "Semak:" : language === "zh-CN" ? "检验：" : language === "ru" ? "Проверка:" : language === "id" ? "Verifikasi:" : language === "en" ? "Verify:" : "確認："}
+                       </p>
+-                      <BlockMath math="\text{Total}_{\text{remaining}} = 40 \times 72 = 2880 \checkmark" />
++                      <BlockMath math={`\\text{${mw("Total")}}_{\\text{${mw("remaining")}}} = 40 \\times 72 = 2880 \\checkmark`} />
+                     </div>
+                     <p><strong>{t.step(2)}</strong>{" "}
+-                      {language === "id" ? "Masuk 5 siswa baru (total menjadi 45):" : language === "en" ? "5 new students join (total becomes 45):" : "5人の新しい生徒が加入（合計45人）："}
++                      {language === "ms-MY" ? "5 orang pelajar baharu menyertai (jumlah menjadi 45):" : language === "zh-CN" ? "5名新同学加入（总人数变为45）：" : language === "ru" ? "Присоединяются 5 новых учеников (всего становится 45):" : language === "id" ? "Masuk 5 siswa baru (total menjadi 45):" : language === "en" ? "5 new students join (total becomes 45):" : "5人の新しい生徒が加入（合計45人）："}
+                     </p>
+                     <div className="bg-slate-900/50 rounded p-3">
+-                      <BlockMath math="\bar{x}_{\text{final}} = \frac{40 \times 72 + 5 \times 80}{45} = \frac{2880 + 400}{45} = \frac{3280}{45} \approx 72{,}89" />
++                      <BlockMath math={`\\bar{x}_{\\text{${mw("final")}}} = \\frac{40 \\times 72 + 5 \\times 80}{45} = \\frac{2880 + 400}{45} = \\frac{3280}{45} \\approx 72${dec}89`} />
+                     </div>
+                     <p><strong className="text-primary">
+-                      {language === "id" ? "Rata-rata akhir ≈ 72,89" : language === "en" ? "Final mean ≈ 72.89" : "最終平均 ≈ 72.89"}
++                      {language === "ms-MY" ? "Min akhir ≈ 72.89" : language === "zh-CN" ? "最终平均数 ≈ 72.89" : language === "ru" ? "Итоговое среднее ≈ 72,89" : language === "id" ? "Rata-rata akhir ≈ 72,89" : language === "en" ? "Final mean ≈ 72.89" : "最終平均 ≈ 72.89"}
+                     </strong></p>
+                   </div>
+                 </div>
+@@ -1439,18 +1523,18 @@ const RataRataPage = () => {
+           {/* RANGKUMAN */}
+           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+             <SectionHeader id="rangkuman" icon={<TrendingUp className="w-5 h-5" />} iconColor="text-yellow-400"
+-              title={language === "id" ? "🏁 Rangkuman Rata-Rata" : language === "en" ? "🏁 Mean Summary" : "🏁 平均のまとめ"} />
++              title={language === "ms-MY" ? "🏁 Ringkasan Min" : language === "zh-CN" ? "🏁 平均数小结" : language === "ru" ? "🏁 Итоги: среднее" : language === "id" ? "🏁 Rangkuman Rata-Rata" : language === "en" ? "🏁 Mean Summary" : "🏁 平均のまとめ"} />
+             <div className="px-5 pb-5 space-y-4">
+               <div className="bg-slate-800/60 border border-cyan-500/20 rounded-xl p-4 space-y-3">
+                 <p className="font-body text-sm font-bold text-cyan-300 text-center mb-3">
+-                  ⭐ {language === "id" ? "Rumus-Rumus Kunci" : language === "en" ? "Key Formulas" : "主要公式"}
++                  ⭐ {language === "ms-MY" ? "Rumus Utama" : language === "zh-CN" ? "主要公式" : language === "ru" ? "Основные формулы" : language === "id" ? "Rumus-Rumus Kunci" : language === "en" ? "Key Formulas" : "主要公式"}
+                 </p>
+                 <div className="space-y-3">
+                   {[
+-                    { label: language === "id" ? "Rata-rata data tunggal" : language === "en" ? "Mean of individual data" : "個別データの平均", formula: "\\bar{x} = \\dfrac{\\sum x_i}{n}", color: "border-green-500/40 bg-green-900/20" },
+-                    { label: language === "id" ? "Rata-rata data berkelompok" : language === "en" ? "Mean from frequency table" : "度数分布表からの平均", formula: "\\bar{x} = \\dfrac{\\sum f_i \\cdot x_i}{\\sum f_i}", color: "border-blue-500/40 bg-blue-900/20" },
+-                    { label: language === "id" ? "Rata-rata gabungan" : language === "en" ? "Combined mean" : "合成平均", formula: "\\bar{x}_{\\text{combined}} = \\dfrac{n_1 \\bar{x}_1 + n_2 \\bar{x}_2}{n_1 + n_2}", color: "border-cyan-500/40 bg-cyan-900/20" },
+-                    { label: language === "id" ? "Rata-rata setelah data keluar" : language === "en" ? "Mean after data removed" : "データ除外後の平均", formula: "\\bar{x}_{\\text{remaining}} = \\dfrac{n_1 \\bar{x}_1 - n_2 \\bar{x}_2}{n_1 - n_2}", color: "border-orange-500/40 bg-orange-900/20" },
++                    { label: language === "ms-MY" ? "Min data tunggal" : language === "zh-CN" ? "单个数据的平均数" : language === "ru" ? "Среднее индивидуальных данных" : language === "id" ? "Rata-rata data tunggal" : language === "en" ? "Mean of individual data" : "個別データの平均", formula: "\\bar{x} = \\dfrac{\\sum x_i}{n}", color: "border-green-500/40 bg-green-900/20" },
++                    { label: language === "ms-MY" ? "Min daripada jadual kekerapan" : language === "zh-CN" ? "由频数表求平均数" : language === "ru" ? "Среднее по таблице частот" : language === "id" ? "Rata-rata data berkelompok" : language === "en" ? "Mean from frequency table" : "度数分布表からの平均", formula: "\\bar{x} = \\dfrac{\\sum f_i \\cdot x_i}{\\sum f_i}", color: "border-blue-500/40 bg-blue-900/20" },
++                    { label: language === "ms-MY" ? "Min gabungan" : language === "zh-CN" ? "合并平均数" : language === "ru" ? "Объединённое среднее" : language === "id" ? "Rata-rata gabungan" : language === "en" ? "Combined mean" : "合成平均", formula: `\\bar{x}_{\\text{${mw("combined")}}} = \\dfrac{n_1 \\bar{x}_1 + n_2 \\bar{x}_2}{n_1 + n_2}`, color: "border-cyan-500/40 bg-cyan-900/20" },
++                    { label: language === "ms-MY" ? "Min selepas data dikeluarkan" : language === "zh-CN" ? "去掉数据后的平均数" : language === "ru" ? "Среднее после удаления данных" : language === "id" ? "Rata-rata setelah data keluar" : language === "en" ? "Mean after data removed" : "データ除外後の平均", formula: `\\bar{x}_{\\text{${mw("remaining")}}} = \\dfrac{n_1 \\bar{x}_1 - n_2 \\bar{x}_2}{n_1 - n_2}`, color: "border-orange-500/40 bg-orange-900/20" },
+                   ].map(({ label, formula, color }) => (
+                     <div key={label} className={`border ${color} rounded-xl p-3`}>
+                       <p className="font-body text-xs text-white/60 mb-2">{label}</p>
+@@ -1463,7 +1547,7 @@ const RataRataPage = () => {
+               </div>
+               <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4">
+                 <p className="font-body text-sm text-cyan-200">
+-                  {language === "id" ? <><strong>Siap lanjut? 🎉</strong> Kamu sudah menguasai seluruh konsep Rata-rata! Lanjutkan ke materi berikutnya: Median dan Modus — dua ukuran pemusatan data lainnya yang sama pentingnya! 🚀</>
++                  {language === "ms-MY" ? <><strong>Sedia untuk meneruskan? 🎉</strong> Anda telah menguasai semua konsep Min! Teruskan ke topik seterusnya: Median dan Mod — dua ukuran kecenderungan memusat yang sama penting! 🚀</> : language === "zh-CN" ? <><strong>准备好继续了吗？🎉</strong>你已经掌握了平均数的所有概念！接下来学习下一个主题：中位数和众数——同样重要的两种集中趋势的度量！🚀</> : language === "ru" ? <><strong>Готовы продолжить? 🎉</strong> Вы освоили все понятия, связанные со средним! Переходите к следующей теме: медиана и мода — две не менее важные меры центральной тенденции! 🚀</> : language === "id" ? <><strong>Siap lanjut? 🎉</strong> Kamu sudah menguasai seluruh konsep Rata-rata! Lanjutkan ke materi berikutnya: Median dan Modus — dua ukuran pemusatan data lainnya yang sama pentingnya! 🚀</>
+                   : language === "en" ? <><strong>Ready to continue? 🎉</strong> You've mastered all the Mean concepts! Move on to the next topic: Median and Mode — two equally important measures of central tendency! 🚀</>
+                   : <><strong>続ける準備はできていますか？🎉</strong>平均のすべての概念をマスターしました！次の単元に進みましょう：中央値と最頻値 — 同様に重要な2つの中心傾向の指標！🚀</>}
+                 </p>
