@@ -88,6 +88,7 @@ const StatistikaPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-9"
       backLabel={backLabel}
+      introSlug="statistika"
     />
   );
 };

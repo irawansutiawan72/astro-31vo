@@ -43,6 +43,7 @@ const PersamaanGarisLurusPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={backLabel}
+      introSlug="persamaan-garis-lurus"
     />
   );
 };

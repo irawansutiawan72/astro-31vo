@@ -50,6 +50,7 @@ const LingkaranPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={pickLang(backLabels, language)}
+      introSlug="lingkaran"
     />
   );
 };

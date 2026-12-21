@@ -54,6 +54,7 @@ const KoordinatCartesiusPage = () => {
       subtopics={d.subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={d.backLabel}
+      introSlug="koordinat-cartesius"
     />
   );
 };

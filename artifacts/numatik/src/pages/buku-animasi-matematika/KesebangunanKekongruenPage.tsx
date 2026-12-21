@@ -125,6 +125,7 @@ const KesebangunanKekongruenPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-9"
       backLabel={t.backLabel}
+      introSlug="kesebangunan-kekongruenan"
     />
   );
 };

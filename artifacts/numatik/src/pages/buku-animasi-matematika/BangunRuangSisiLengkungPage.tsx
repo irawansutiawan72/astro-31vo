@@ -49,6 +49,7 @@ const BangunRuangSisiLengkungPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-9"
       backLabel={backLabel}
+      introSlug="bangun-ruang-sisi-lengkung"
     />
   );
 };

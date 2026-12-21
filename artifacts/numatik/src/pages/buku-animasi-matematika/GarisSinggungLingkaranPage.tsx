@@ -44,6 +44,7 @@ const GarisSinggungLingkaranPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={pickLang(backLabels, language)}
+      introSlug="garis-singgung-lingkaran"
     />
   );
 };
