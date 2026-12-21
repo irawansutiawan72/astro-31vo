@@ -148,7 +148,20 @@
         { "title": "Latihan perkalian bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-perkalian-smp" },
         { "title": "Latihan pembagian bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-pembagian-smp" },
         { "title": "Latihan operasi campuran bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp" },
-        { "title": "Latihan KPK dan FPB", "href": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp" }
+        { "title": "Latihan KPK dan FPB", "href": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp" },
+        { "title": "Panduan NUMATIK AI", "href": "/panduan/numatik-ai" },
+        { "title": "Panduan Kalkulator Scientific", "href": "/panduan/kalkulator-scientific" },
+        { "title": "Panduan Menghitung Cepat", "href": "/panduan/menghitung-cepat" },
+        { "title": "Trik perkalian dengan 11", "href": "/panduan/menghitung-cepat-perkalian-11" },
+        { "title": "Trik kuadrat bilangan berakhiran 5", "href": "/panduan/menghitung-cepat-kuadrat-berakhiran-5" },
+        { "title": "Trik kuadrat cepat", "href": "/panduan/menghitung-cepat-kuadrat-cepat" },
+        { "title": "Trik perkalian dekat 100", "href": "/panduan/menghitung-cepat-perkalian-dekat-100" },
+        { "title": "Panduan persentase cepat", "href": "/panduan/menghitung-cepat-persentase-cepat" },
+        { "title": "Trik penjumlahan dan pengurangan", "href": "/panduan/menghitung-cepat-penjumlahan-pengurangan" },
+        { "title": "Trik perkalian dua digit", "href": "/panduan/menghitung-cepat-perkalian-dua-digit" },
+        { "title": "Trik pembagian cepat", "href": "/panduan/menghitung-cepat-pembagian-cepat" },
+        { "title": "Panduan Konversi Satuan", "href": "/panduan/konversi-satuan" },
+        { "title": "Panduan Kumpulan Rumus", "href": "/panduan/kumpulan-rumus" }
       ]
     },
     {
@@ -187,7 +200,20 @@
         { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" },
         { "title": "Panduan latihan Eksponen dan Logaritma SMA", "href": "/panduan/latihan-eksponen-logaritma-sma" },
         { "title": "Latihan sifat-sifat eksponen", "href": "/panduan/latihan-eksponen-sifat-eksponen-sma" },
-        { "title": "Latihan persamaan eksponen SMA", "href": "/panduan/latihan-persamaan-eksponen-sma" }
+        { "title": "Latihan persamaan eksponen SMA", "href": "/panduan/latihan-persamaan-eksponen-sma" },
+        { "title": "Panduan NUMATIK AI", "href": "/panduan/numatik-ai" },
+        { "title": "Panduan Kalkulator Scientific", "href": "/panduan/kalkulator-scientific" },
+        { "title": "Panduan Menghitung Cepat", "href": "/panduan/menghitung-cepat" },
+        { "title": "Trik perkalian dengan 11", "href": "/panduan/menghitung-cepat-perkalian-11" },
+        { "title": "Trik kuadrat bilangan berakhiran 5", "href": "/panduan/menghitung-cepat-kuadrat-berakhiran-5" },
+        { "title": "Trik kuadrat cepat", "href": "/panduan/menghitung-cepat-kuadrat-cepat" },
+        { "title": "Trik perkalian dekat 100", "href": "/panduan/menghitung-cepat-perkalian-dekat-100" },
+        { "title": "Panduan persentase cepat", "href": "/panduan/menghitung-cepat-persentase-cepat" },
+        { "title": "Trik penjumlahan dan pengurangan", "href": "/panduan/menghitung-cepat-penjumlahan-pengurangan" },
+        { "title": "Trik perkalian dua digit", "href": "/panduan/menghitung-cepat-perkalian-dua-digit" },
+        { "title": "Trik pembagian cepat", "href": "/panduan/menghitung-cepat-pembagian-cepat" },
+        { "title": "Panduan Konversi Satuan", "href": "/panduan/konversi-satuan" },
+        { "title": "Panduan Kumpulan Rumus", "href": "/panduan/kumpulan-rumus" }
       ]
     }
   ],
@@ -2170,6 +2196,818 @@
         { "title": "Materi Matematika SMP", "href": "/materi/smp", "description": "Lanjutkan ke topik kelas menengah." },
         { "title": "Materi Matematika SMA", "href": "/materi/sma", "description": "Jelajahi materi jenjang atas." }
       ]
-      }
+      },
+    {
+      "slug": "numatik-ai",
+      "route": "/panduan/numatik-ai",
+      "practiceHref": "/chat-ai",
+      "actionHeading": "Ayo bertanya dan belajar",
+      "actionLabel": "Buka NUMATIK AI",
+      "title": "Panduan NUMATIK AI untuk Belajar Matematika | NUMATIK",
+      "description": "Cara memakai chat NUMATIK AI untuk bertanya, menyusun prompt yang jelas, dan memeriksa penjelasan matematika.",
+      "h1": "Belajar Matematika Bareng NUMATIK AI",
+      "intro": "Punya satu langkah hitung yang masih bikin dahi berkerut? NUMATIK AI menyediakan ruang chat untuk mengirim pertanyaan dan membaca balasan. Kamu juga bisa memilih topik cepat, mengetik pertanyaan sendiri, melampirkan gambar, atau memakai dikte suara jika browser mendukungnya. Yuk, gunakan AI sebagai teman berdiskusi, lalu cek kembali alasan dan hasil hitungnya.",
+      "images": [],
+      "takeaways": [
+        "Pertanyaan yang spesifik biasanya lebih mudah dijawab daripada permintaan singkat seperti “ajari matematika”.",
+        "Kamu dapat mengirim teks, memilih topik cepat, dan melampirkan gambar untuk disertakan bersama pertanyaan.",
+        "Dikte suara memasukkan transkripsi ke kolom chat pada browser yang menyediakan Speech Recognition.",
+        "Lampiran non-gambar ditampilkan sebagai nama file; jangan menganggap isi dokumen tersebut otomatis terbaca oleh chat."
+      ],
+      "steps": [
+        "Buka chat, pilih topik cepat bila sesuai, atau tulis sendiri konsep dan soal yang sedang kamu pelajari.",
+        "Jelaskan bagian yang membingungkan dan minta uraian bertahap, misalnya alasan memilih operasi atau rumus tertentu.",
+        "Jika memakai gambar, pastikan tulisan dan angka terlihat jelas, lalu sertakan pertanyaan yang menunjuk bagian yang ingin dibahas.",
+        "Baca jawaban perlahan. Cocokkan perhitungan dengan catatan, buku, atau guru; tanyakan lagi jika ada lompatan langkah."
+      ],
+      "example": {
+        "prompt": "Minta bantuan menjelaskan konversi 2,4 meter menjadi sentimeter tanpa hanya memberi hasil akhir.",
+        "steps": [
+          "Tulis bahwa kamu sedang belajar hubungan meter dan sentimeter, lalu masukkan nilai 2,4 meter.",
+          "Minta AI menunjukkan hubungan satuan: satu meter sama dengan seratus sentimeter.",
+          "Periksa operasi yang dipakai: 2,4 dikalikan 100 menghasilkan 240.",
+          "Cek satuannya. Jawaban akhir harus ditulis 240 sentimeter, bukan 240 meter."
+        ],
+        "result": "Contoh ini melatihmu meminta alasan dan memeriksa satuan. Jika balasan melewatkan langkah, tanyakan bagian itu secara khusus."
+      },
+      "tips": [
+        "Kirim satu tujuan belajar dalam satu pertanyaan agar balasan tidak melebar ke banyak topik.",
+        "Untuk soal bergambar, jelaskan angka atau simbol yang kurang terbaca; jangan mengandalkan gambar buram.",
+        "Minta contoh serupa yang berbeda angka, lalu kerjakan sendiri sebelum membaca pembahasannya."
+      ],
+      "commonMistakes": [
+        "Jangan menerima hasil AI sebagai jawaban pasti. Verifikasi perhitungan dan kesesuaiannya dengan soal.",
+        "Jangan mengunggah informasi pribadi yang tidak diperlukan saat bertanya tentang materi."
+      ],
+      "primaryLink": {
+        "title": "Mulai chat dengan NUMATIK AI",
+        "href": "/chat-ai"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan Kalkulator Scientific",
+          "href": "/panduan/kalkulator-scientific",
+          "description": "Periksa hitungan numerik dengan teliti."
+        },
+        {
+          "title": "Panduan Kumpulan Rumus",
+          "href": "/panduan/kumpulan-rumus",
+          "description": "Cari rumus sambil memahami artinya."
+        },
+        {
+          "title": "Panduan Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Latih strategi hitung mental."
+        }
+      ]
+    },
+    {
+      "slug": "kalkulator-scientific",
+      "route": "/panduan/kalkulator-scientific",
+      "practiceHref": "/kalkulator-scientific",
+      "actionHeading": "Coba hitung dengan kalkulator",
+      "actionLabel": "Buka Kalkulator Scientific",
+      "title": "Panduan Kalkulator Scientific NUMATIK | NUMATIK",
+      "description": "Kenali fungsi kalkulator scientific NUMATIK, mode sudut, tampilan pecahan, dan riwayat hitung.",
+      "h1": "Gunakan Kalkulator Scientific dengan Paham",
+      "intro": "Kalkulator scientific NUMATIK dapat membantu mengecek perhitungan yang memuat operasi dan fungsi matematika. Tombolnya mencakup trigonometri, logaritma, akar, pangkat, faktorial, persen, serta beberapa operasi seperti FPB dan KPK. Ayo pakai alat ini sambil tetap menuliskan alasan matematis, supaya hasil yang muncul bukan angka misterius.",
+      "images": [],
+      "takeaways": [
+        "Pilih mode DEG atau RAD sesuai satuan sudut pada soal sebelum menghitung nilai trigonometri.",
+        "Mode tampilan berganti antara normal, matematika, dan pecahan; gunakan yang paling membantu membaca hasil.",
+        "Kalkulator menyediakan pratinjau hitungan, tombol memori, jawaban terakhir, dan riwayat perhitungan.",
+        "Fungsi scientific termasuk sin, cos, tan, logaritma, akar, pangkat, faktorial, kombinasi, permutasi, FPB, dan KPK."
+      ],
+      "steps": [
+        "Tentukan dulu operasi yang dibutuhkan dan tulis ekspresinya dengan tanda kurung agar urutan hitung jelas.",
+        "Untuk sinus, cosinus, atau tangen, periksa apakah soal memakai derajat atau radian, lalu atur mode sudutnya.",
+        "Masukkan ekspresi, amati pratinjau, dan tekan sama dengan untuk menyimpan hasil ke riwayat.",
+        "Bandingkan hasil dengan perkiraan atau hitungan manual; gunakan riwayat untuk membuka kembali ekspresi sebelumnya."
+      ],
+      "example": {
+        "prompt": "Hitung sin 30° + akar kuadrat dari 49 dan jelaskan pemeriksaan sederhana hasilnya.",
+        "steps": [
+          "Pastikan mode sudut menunjukkan DEG karena sudut pada soal memakai tanda derajat.",
+          "Masukkan sin(30) + √(49). Nilai sin 30° adalah 0,5, sedangkan akar 49 adalah 7.",
+          "Jumlahkan 0,5 dan 7 sehingga diperoleh 7,5.",
+          "Cek komponen satu per satu agar jika salah input, kamu tahu bagian mana yang perlu diperbaiki."
+        ],
+        "result": "Hasilnya 7,5. Contoh ini memperlihatkan mengapa mode sudut perlu diperiksa sebelum menilai jawaban trigonometri."
+      },
+      "tips": [
+        "Gunakan tanda kurung untuk memastikan pembilang, penyebut, atau argumen fungsi dibaca sesuai maksudmu.",
+        "Saat memakai mode pecahan, ingat bahwa hasil tampilan berbeda dari penjelasan proses pengerjaannya.",
+        "Simpan satuan dan konteks soal pada catatan, karena kalkulator menghitung ekspresi yang dimasukkan."
+      ],
+      "commonMistakes": [
+        "Jangan memakai mode RAD untuk soal bersudut derajat, atau sebaliknya; hasil trigonometrinya bisa berubah.",
+        "Jangan menganggap tombol sama dengan memahami maksud soal. Tentukan model matematika sebelum memasukkan angka."
+      ],
+      "primaryLink": {
+        "title": "Buka Kalkulator Scientific NUMATIK",
+        "href": "/kalkulator-scientific"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan Kumpulan Rumus",
+          "href": "/panduan/kumpulan-rumus",
+          "description": "Pahami rumus sebelum menghitung."
+        },
+        {
+          "title": "Panduan Konversi Satuan",
+          "href": "/panduan/konversi-satuan",
+          "description": "Cek satuan besaran yang digunakan."
+        },
+        {
+          "title": "Panduan NUMATIK AI",
+          "href": "/panduan/numatik-ai",
+          "description": "Tanyakan konsep yang masih membingungkan."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat",
+      "route": "/panduan/menghitung-cepat",
+      "practiceHref": "/menghitung-cepat",
+      "actionHeading": "Pilih trik hitungmu",
+      "actionLabel": "Buka Menghitung Cepat",
+      "title": "Panduan Menghitung Cepat dan Trik Mental | NUMATIK",
+      "description": "Kenali menu Menghitung Cepat NUMATIK dan pilih trik sesuai operasi matematika yang ingin dilatih.",
+      "h1": "Ayo Berhitung Cepat dengan Strategi",
+      "intro": "Menghitung cepat bukan berarti menebak atau melewati pemahaman. Menu Menghitung Cepat NUMATIK menyediakan delapan bahasan: perkalian dengan 11, kuadrat berakhiran 5, kuadrat umum, perkalian dekat 100, persentase, penjumlahan-pengurangan, perkalian dua digit, dan pembagian. Pilih satu trik, pahami mengapa caranya bekerja, lalu buktikan dengan hitungan biasa.",
+      "images": [],
+      "takeaways": [
+        "Setiap trik cocok untuk bentuk hitungan tertentu, jadi kenali pola soalnya sebelum memilih cara.",
+        "Menu utamanya juga menautkan game latihan, tabel referensi, dan flashcard di samping delapan topik hitung.",
+        "Strategi seperti kompensasi, pemfaktoran, dan identitas aljabar membantu menjelaskan jalan pintas.",
+        "Kecepatan datang setelah kamu memahami langkah dan berlatih; tidak perlu buru-buru menghafal semua trik."
+      ],
+      "steps": [
+        "Pilih jenis operasi yang ingin kamu latih: tambah, kurang, kali, bagi, kuadrat, atau persentase.",
+        "Buka panduan topik yang sesuai dan baca ide dasarnya sebelum mencoba contoh.",
+        "Kerjakan satu contoh dengan menulis semua langkah, termasuk simpanan atau penyesuaian angka.",
+        "Periksa hasil memakai cara lain. Jika cocok, coba angka berbeda dan jelaskan strateginya dengan kata-katamu."
+      ],
+      "example": {
+        "prompt": "Gunakan trik kompensasi untuk menghitung 398 + 247 secara bertahap.",
+        "steps": [
+          "Perhatikan bahwa 398 dekat dengan 400, sehingga lebih mudah menjumlahkan 400 dengan 247.",
+          "Hitung 400 + 247 = 647.",
+          "Karena 398 tadi dinaikkan 2 menjadi 400, kurangi kembali 2 dari hasil: 647 − 2 = 645.",
+          "Cek dengan penjumlahan langsung atau perkiraan; 398 + 247 memang sedikit di bawah 400 + 250."
+        ],
+        "result": "Jadi, 398 + 247 = 645. Kompensasi mempercepat hitungan tanpa mengubah nilai akhir karena koreksinya ikut dilakukan."
+      },
+      "tips": [
+        "Mulai dari bilangan yang dekat dengan 10, 100, atau pasangan yang mudah dijumlahkan.",
+        "Tuliskan sisa dan simpanan agar tidak tertukar ketika contoh melibatkan angka lebih besar.",
+        "Latih satu strategi sampai mantap, baru bandingkan dengan strategi lain untuk kasus yang sama."
+      ],
+      "commonMistakes": [
+        "Jangan memakai satu trik untuk semua operasi; kecocokan pola lebih penting daripada terlihat cepat.",
+        "Jangan mengabaikan koreksi setelah membulatkan bilangan. Itulah bagian yang menjaga jawaban tetap tepat."
+      ],
+      "primaryLink": {
+        "title": "Jelajahi menu Menghitung Cepat",
+        "href": "/menghitung-cepat"
+      },
+      "relatedLinks": [
+        {
+          "title": "Perkalian dengan 11",
+          "href": "/panduan/menghitung-cepat-perkalian-11",
+          "description": "Sisipkan jumlah digit yang bersebelahan."
+        },
+        {
+          "title": "Kuadrat bilangan berakhiran 5",
+          "href": "/panduan/menghitung-cepat-kuadrat-berakhiran-5",
+          "description": "Gunakan pola n dikali n tambah satu."
+        },
+        {
+          "title": "Kuadrat cepat umum",
+          "href": "/panduan/menghitung-cepat-kuadrat-cepat",
+          "description": "Pilih patokan dan identitas kuadrat."
+        },
+        {
+          "title": "Perkalian dekat 100",
+          "href": "/panduan/menghitung-cepat-perkalian-dekat-100",
+          "description": "Manfaatkan selisih terhadap 100."
+        },
+        {
+          "title": "Persentase cepat",
+          "href": "/panduan/menghitung-cepat-persentase-cepat",
+          "description": "Pecah persen ke bagian yang mudah."
+        },
+        {
+          "title": "Penjumlahan dan pengurangan cepat",
+          "href": "/panduan/menghitung-cepat-penjumlahan-pengurangan",
+          "description": "Pakai kompensasi dan pengelompokan."
+        },
+        {
+          "title": "Perkalian dua digit",
+          "href": "/panduan/menghitung-cepat-perkalian-dua-digit",
+          "description": "Uraikan puluhan dan satuan."
+        },
+        {
+          "title": "Pembagian cepat",
+          "href": "/panduan/menghitung-cepat-pembagian-cepat",
+          "description": "Gunakan faktor dan uji keterbagian."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-perkalian-11",
+      "route": "/panduan/menghitung-cepat-perkalian-11",
+      "practiceHref": "/menghitung-cepat/perkalian-dengan-11",
+      "actionHeading": "Latih trik perkalian dengan 11",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Perkalian dengan 11 | NUMATIK",
+      "description": "Pelajari pola perkalian bilangan dua digit dengan 11, termasuk cara menangani jumlah digit yang mencapai 10.",
+      "h1": "Perkalian dengan 11: Sisipkan Jumlah Digit",
+      "intro": "Perkalian dua digit dengan 11 punya pola yang menyenangkan untuk diamati. Digit pertama dan terakhir tetap berada di sisi, sedangkan jumlah keduanya menjadi bagian tengah. Kuncinya, perhatikan nilai tempat dan jangan lupa menyimpan satu jika jumlah di tengah mencapai 10. Ayo pahami polanya, bukan sekadar menghafal susunan angka.",
+      "images": [],
+      "takeaways": [
+        "Untuk bilangan dua digit dengan digit a dan b, pola awalnya adalah a, lalu a+b, lalu b.",
+        "Jika jumlah digit mencapai dua digit, tulis satuannya di tengah dan bawa puluhannya ke digit kiri.",
+        "Alasannya berasal dari menguraikan bilangan menjadi puluhan dan satuan sebelum mengalikan 11.",
+        "Untuk bilangan yang lebih panjang, jumlahkan digit yang bersebelahan dan tetap perhatikan simpanan."
+      ],
+      "steps": [
+        "Pisahkan bilangan menjadi digit puluhan dan satuan, lalu jumlahkan kedua digit tersebut.",
+        "Jika hasil jumlah satu digit, letakkan di antara digit asal; digit kiri dan kanan tetap dipertahankan.",
+        "Jika hasil jumlahnya 10 atau lebih, tulis digit satuannya di tengah dan tambahkan angka puluhannya ke digit kiri.",
+        "Kalikan dengan cara bersusun atau uraikan nilai tempat untuk mengecek hasil trik."
+      ],
+      "example": {
+        "prompt": "Hitung 46 × 11 dengan pola sisip jumlah dan jelaskan simpanannya.",
+        "steps": [
+          "Pisahkan digit 46 menjadi 4 dan 6, lalu hitung jumlahnya: 4 + 6 = 10.",
+          "Karena jumlahnya 10, tulis 0 sebagai digit tengah dan simpan 1 untuk digit kiri.",
+          "Tambahkan simpanan ke digit kiri: 4 + 1 = 5; digit satuan kanan tetap 6.",
+          "Susun digitnya menjadi 506, lalu cek: 46 × 11 = 46 × (10 + 1) = 460 + 46."
+        ],
+        "result": "Hasilnya 506. Pemeriksaan nilai tempat memperlihatkan bahwa trik tetap benar saat jumlah digit tengah mencapai 10."
+      },
+      "tips": [
+        "Ucapkan tiga bagian hasil dari kiri ke kanan agar digit yang disisipkan tidak tertukar.",
+        "Untuk bilangan dengan lebih banyak digit, jumlahkan setiap pasangan bersebelahan dan kerjakan simpanan dengan teliti.",
+        "Coba periksa hasil lewat 10 kali bilangan ditambah bilangan asal."
+      ],
+      "commonMistakes": [
+        "Jangan menulis 10 sebagai satu digit tengah; digit tengah hanya satuan dan puluhannya harus dibawa.",
+        "Jangan mengubah digit paling kanan. Digit itu tetap sama dengan satuan bilangan semula."
+      ],
+      "primaryLink": {
+        "title": "Buka trik perkalian dengan 11",
+        "href": "/menghitung-cepat/perkalian-dengan-11"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Pilih strategi hitung mental lainnya."
+        },
+        {
+          "title": "Trik perkalian dua digit",
+          "href": "/panduan/menghitung-cepat-perkalian-dua-digit",
+          "description": "Lihat hubungan dengan nilai tempat."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-kuadrat-berakhiran-5",
+      "route": "/panduan/menghitung-cepat-kuadrat-berakhiran-5",
+      "practiceHref": "/menghitung-cepat/kuadrat-berakhiran-5",
+      "actionHeading": "Coba pola kuadrat berakhiran 5",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Kuadrat Bilangan Berakhiran 5 | NUMATIK",
+      "description": "Cara menghitung kuadrat bilangan berakhiran 5 dengan mengalikan bagian depan oleh bilangan sesudahnya.",
+      "h1": "Kuadrat Bilangan Berakhiran 5",
+      "intro": "Saat sebuah bilangan berakhir dengan 5, hasil kuadratnya selalu berakhir dengan 25. Bagian di depannya diperoleh dengan mengalikan kelompok digit sebelum 5 dengan bilangan sesudahnya. Pola ini berlaku karena bilangan dapat ditulis sebagai 10n + 5. Yuk, ikuti contoh sampai kamu bisa menjelaskan dari mana angka-angkanya berasal.",
+      "images": [],
+      "takeaways": [
+        "Ambil kelompok digit sebelum angka 5 sebagai n, lalu hitung n × (n + 1).",
+        "Letakkan hasil perkalian tersebut di depan 25 untuk membentuk kuadratnya.",
+        "Jika n memiliki beberapa digit, gunakan seluruh kelompok digit itu, bukan hanya digit terakhir.",
+        "Bukti aljabarnya berasal dari mengembangkan (10n + 5)² menjadi 100n(n + 1) + 25."
+      ],
+      "steps": [
+        "Tandai bagian sebelum angka 5 dan sebut nilainya n.",
+        "Kalikan n dengan bilangan setelahnya, yaitu n + 1.",
+        "Tulis hasil perkalian sebagai bagian depan dan tambahkan 25 sebagai dua digit paling kanan.",
+        "Verifikasi dengan mengalikan bilangan itu dengan dirinya sendiri, terutama saat hasil bagian depan lebih dari dua digit."
+      ],
+      "example": {
+        "prompt": "Gunakan pola ini untuk menghitung 85² dan tunjukkan arti setiap bagian.",
+        "steps": [
+          "Bagian sebelum angka 5 adalah 8, jadi n = 8.",
+          "Kalikan n dengan n + 1: 8 × 9 = 72.",
+          "Tambahkan 25 di belakang 72, sehingga diperoleh 7.225.",
+          "Cek dengan perkalian: 85 × 85 = 7.225."
+        ],
+        "result": "Jadi 85² = 7.225. Angka 72 datang dari 8 × 9, sedangkan 25 berasal dari pola bilangan yang berakhiran 5."
+      },
+      "tips": [
+        "Ucapkan “bagian depan kali satu lebih besar, lalu 25” agar urutan langkah mudah diingat.",
+        "Gunakan titik atau spasi pemisah ribuan saat hasilnya panjang supaya digit tetap terbaca.",
+        "Sesudah memahami polanya, buktikan satu contoh dengan identitas aljabar."
+      ],
+      "commonMistakes": [
+        "Jangan mengalikan n dengan dirinya sendiri; pasangan yang benar adalah n dan n + 1.",
+        "Jangan menulis hasil n(n+1) langsung sebagai dua digit jika nilainya lebih besar dari 99."
+      ],
+      "primaryLink": {
+        "title": "Buka trik kuadrat berakhiran 5",
+        "href": "/menghitung-cepat/kuadrat-berakhiran-5"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Jelajahi strategi hitung lainnya."
+        },
+        {
+          "title": "Trik kuadrat cepat umum",
+          "href": "/panduan/menghitung-cepat-kuadrat-cepat",
+          "description": "Bandingkan dengan identitas kuadrat."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-kuadrat-cepat",
+      "route": "/panduan/menghitung-cepat-kuadrat-cepat",
+      "practiceHref": "/menghitung-cepat/kuadrat-cepat",
+      "actionHeading": "Latih kuadrat cepat",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Kuadrat Cepat Umum | NUMATIK",
+      "description": "Pelajari dua strategi kuadrat cepat menggunakan patokan bilangan dan identitas aljabar.",
+      "h1": "Kuadrat Cepat dengan Patokan yang Mudah",
+      "intro": "Tidak semua bilangan yang dikuadratkan berakhiran 5. Untuk bilangan lain, kamu bisa memilih patokan yang dekat atau memecahnya menjadi a + b maupun a − b. Kedua cara bertumpu pada identitas aljabar, jadi bukan jalan pintas tanpa alasan. Ayo pilih patokan yang membuat hitungan paling ringan dan tetap cek tanda positif atau negatifnya.",
+      "images": [],
+      "takeaways": [
+        "Identitas (a + b)² menghasilkan a² + 2ab + b², sedangkan (a − b)² menghasilkan a² − 2ab + b².",
+        "Jika n dekat dengan patokan m, gunakan n² = (n + d)(n − d) + d² dengan d sebagai selisihnya.",
+        "Memilih kelipatan 10 atau 100 yang mudah dikuadratkan dapat menyederhanakan perkalian.",
+        "Tanda selisih penting: bilangan di bawah patokan memberi b negatif pada pemecahan a + b."
+      ],
+      "steps": [
+        "Cari kelipatan 10 atau 100 yang dekat dengan bilangan, lalu tetapkan sebagai patokan.",
+        "Hitung selisihnya dan tulis sebagai penjumlahan atau pengurangan dari patokan.",
+        "Substitusikan ke identitas kuadrat, hitung setiap bagian, lalu jumlahkan atau kurangkan sesuai tandanya.",
+        "Cek hasil dengan perkiraan kuadrat terdekat dan pastikan nilainya masuk akal."
+      ],
+      "example": {
+        "prompt": "Hitung 49² dengan memandang 49 sebagai satu kurang dari 50.",
+        "steps": [
+          "Pilih patokan 50 dan tulis 49 = 50 − 1.",
+          "Gunakan (a − b)² = a² − 2ab + b² dengan a = 50 dan b = 1.",
+          "Hitung 50² = 2.500, 2 × 50 × 1 = 100, dan 1² = 1.",
+          "Gabungkan: 2.500 − 100 + 1 = 2.401."
+        ],
+        "result": "Jadi 49² = 2.401. Hasilnya sedikit di bawah 50² = 2.500, sesuai karena 49 lebih kecil dari 50."
+      },
+      "tips": [
+        "Pilih patokan yang kuadratnya sudah mudah, seperti 20, 50, atau 100.",
+        "Tulis bentuk kurung sebelum menghitung agar tanda minus tidak hilang.",
+        "Untuk bilangan yang dekat dengan 100, bandingkan cara ini dengan trik perkalian dekat 100."
+      ],
+      "commonMistakes": [
+        "Jangan mengubah (a − b)² menjadi a² − b²; suku tengah −2ab juga harus dihitung.",
+        "Jangan lupa bahwa b² selalu positif meskipun b berasal dari selisih negatif."
+      ],
+      "primaryLink": {
+        "title": "Buka panduan kuadrat cepat",
+        "href": "/menghitung-cepat/kuadrat-cepat"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Pilih topik hitung lainnya."
+        },
+        {
+          "title": "Kuadrat bilangan berakhiran 5",
+          "href": "/panduan/menghitung-cepat-kuadrat-berakhiran-5",
+          "description": "Pelajari pola kuadrat khusus."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-perkalian-dekat-100",
+      "route": "/panduan/menghitung-cepat-perkalian-dekat-100",
+      "practiceHref": "/menghitung-cepat/perkalian-dekat-100",
+      "actionHeading": "Coba perkalian dekat 100",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Perkalian Bilangan Dekat 100 | NUMATIK",
+      "description": "Hitung perkalian dua bilangan dekat 100 dengan selisih, bagian kiri, dan bagian kanan.",
+      "h1": "Perkalian Bilangan Dekat 100",
+      "intro": "Ketika dua bilangan sama-sama dekat dengan 100, selisihnya bisa membuat perkalian lebih ringkas. Kurangi masing-masing bilangan dari 100, gunakan selisih untuk memperoleh bagian kiri, lalu kalikan selisih sebagai bagian kanan. Kita akan melihat mengapa bagian kanan perlu dipahami sebagai dua digit pada contoh yang hasilnya kecil.",
+      "images": [],
+      "takeaways": [
+        "Trik ini paling mudah digunakan ketika kedua bilangan berada dekat dengan 100.",
+        "Selisih dari 100 membentuk koreksi pada bagian kiri dan hasil kali selisih menjadi bagian kanan.",
+        "Untuk bilangan di atas 100, selisih dapat dipandang bertanda positif agar arah koreksinya tetap benar.",
+        "Bagian kanan harus ditulis sebagai dua digit ketika hasil kali selisih kurang dari 10."
+      ],
+      "steps": [
+        "Hitung jarak setiap bilangan terhadap 100 dan catat kedua selisihnya.",
+        "Kurangi selisih bilangan kedua dari bilangan pertama untuk memperoleh bagian kiri.",
+        "Kalikan kedua selisih untuk memperoleh bagian kanan; tambahkan nol di depan bila hasilnya satu digit.",
+        "Gabungkan bagian kiri dan kanan, lalu cocokkan dengan perkalian bersusun atau distributif."
+      ],
+      "example": {
+        "prompt": "Hitung 94 × 97 dengan melihat selisih masing-masing bilangan dari 100.",
+        "steps": [
+          "94 berjarak 6 dari 100, sedangkan 97 berjarak 3; catat selisih 6 dan 3.",
+          "Bagian kiri diperoleh dari 94 − 3 = 91; hasil yang sama didapat dari 97 − 6.",
+          "Bagian kanan adalah 6 × 3 = 18, sudah terdiri dari dua digit.",
+          "Gabungkan 91 sebagai ratusan dan 18 sebagai sisa: 9.118."
+        ],
+        "result": "Jadi 94 × 97 = 9.118. Bentuk distributif (100 − 6)(100 − 3) memberi hasil yang sama."
+      },
+      "tips": [
+        "Tulis selisih di bawah setiap bilangan supaya tidak tertukar saat menentukan bagian kiri.",
+        "Gunakan dua tempat untuk bagian kanan, misalnya 4 ditulis sebagai 04.",
+        "Periksa apakah jawaban kira-kira mendekati 100 × 100 = 10.000."
+      ],
+      "commonMistakes": [
+        "Jangan menulis bagian kanan satu digit tanpa nol di depannya karena susunan nilai tempat akan berubah.",
+        "Jangan memakai rumus ini tanpa meninjau tanda jika bilangan berada di atas patokan."
+      ],
+      "primaryLink": {
+        "title": "Buka trik perkalian dekat 100",
+        "href": "/menghitung-cepat/perkalian-dekat-100"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Lihat semua strategi hitung mental."
+        },
+        {
+          "title": "Kuadrat cepat umum",
+          "href": "/panduan/menghitung-cepat-kuadrat-cepat",
+          "description": "Gunakan patokan untuk bilangan dekat."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-persentase-cepat",
+      "route": "/panduan/menghitung-cepat-persentase-cepat",
+      "practiceHref": "/menghitung-cepat/persentase-cepat",
+      "actionHeading": "Latih persentase cepat",
+      "actionLabel": "Buka triknya",
+      "title": "Panduan Persentase Cepat | NUMATIK",
+      "description": "Cara menghitung persentase dengan memecah persen dan menukar urutan persentase secara setara.",
+      "h1": "Persentase Cepat dengan Pecahan yang Bersahabat",
+      "intro": "Persen berarti “per seratus”, jadi 1% dari suatu nilai bisa dicari dengan membaginya menjadi 100 bagian. Untuk persentase lain, kamu dapat memecahnya menjadi 10%, 5%, 25%, atau bagian sederhana lainnya. Ada juga strategi persentase balik: a% dari b sama dengan b% dari a. Ayo gunakan cara yang membuat salah satu hitungannya lebih mudah.",
+      "images": [],
+      "takeaways": [
+        "Untuk mencari p% dari N, ubah p% menjadi p per 100 lalu kalikan dengan N.",
+        "Persentase dapat dipecah menjadi penjumlahan bagian yang mudah, misalnya 12% = 10% + 2%.",
+        "Pertukaran a% dari b menjadi b% dari a dapat memudahkan hitungan pada angka tertentu.",
+        "Persentase selalu merujuk pada nilai dasar yang jelas; baca konteks sebelum menentukan N."
+      ],
+      "steps": [
+        "Tandai nilai dasar dan persentase yang ditanyakan agar tidak tertukar.",
+        "Pilih cara: hitung 1% lalu kalikan, pecah persen ke bagian sederhana, atau gunakan persentase balik.",
+        "Kerjakan tiap bagian dengan operasi yang sesuai dan jumlahkan bila persen dipecah.",
+        "Cek kewajaran: 10% harus sepersepuluh nilai dasar, sedangkan 50% adalah setengahnya."
+      ],
+      "example": {
+        "prompt": "Hitung 12% dari 250 dengan memecah persentasenya menjadi bagian mudah.",
+        "steps": [
+          "Uraikan 12% menjadi 10% + 2%.",
+          "Hitung 10% dari 250 dengan membagi 250 menjadi 10 bagian: hasilnya 25.",
+          "Hitung 2% sebagai dua kali 1%; 1% dari 250 adalah 2,5, jadi 2% = 5.",
+          "Jumlahkan 25 + 5 untuk memperoleh 30."
+        ],
+        "result": "Jadi 12% dari 250 adalah 30. Kamu dapat mengecek dengan 0,12 × 250 = 30."
+      },
+      "tips": [
+        "Hafalkan hubungan praktis seperti 50% = setengah, 25% = seperempat, dan 10% = sepersepuluh.",
+        "Gunakan persentase balik saat angka yang ditukar menghasilkan pembagian lebih mudah.",
+        "Tulis tanda persen pada setiap bagian sementara agar tidak mengubah nilainya."
+      ],
+      "commonMistakes": [
+        "Jangan mengalikan angka persen dengan nilai dasar tanpa membagi 100 atau mengubahnya ke desimal.",
+        "Jangan memakai harga awal dan harga akhir secara bergantian sebagai dasar persen."
+      ],
+      "primaryLink": {
+        "title": "Buka panduan persentase cepat",
+        "href": "/menghitung-cepat/persentase-cepat"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Temukan strategi hitung yang lain."
+        },
+        {
+          "title": "Kumpulan Rumus Matematika",
+          "href": "/panduan/kumpulan-rumus",
+          "description": "Tinjau rumus aritmetika sosial."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-penjumlahan-pengurangan",
+      "route": "/panduan/menghitung-cepat-penjumlahan-pengurangan",
+      "practiceHref": "/menghitung-cepat/penjumlahan-pengurangan",
+      "actionHeading": "Coba penjumlahan dan pengurangan cepat",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Penjumlahan dan Pengurangan Cepat | NUMATIK",
+      "description": "Latih kompensasi dan pengelompokan untuk penjumlahan atau pengurangan di kepala.",
+      "h1": "Tambah dan Kurang dengan Kompensasi",
+      "intro": "Angka yang dekat dengan puluhan atau ratusan sering lebih mudah dihitung setelah dibulatkan. Kamu boleh mengubahnya sebentar, asalkan perubahan itu dikoreksi lagi. Untuk penjumlahan beberapa bilangan, cari pasangan yang membentuk 10 atau 100. Ayo latih dua strategi ini supaya hitungan terasa lebih ringan tanpa kehilangan ketelitian.",
+      "images": [],
+      "takeaways": [
+        "Kompensasi berarti membulatkan bilangan ke angka yang mudah lalu mengembalikan selisihnya.",
+        "Dalam pengurangan bilangan dekat 100, kurangi angka bulat lalu tambahkan kembali selisih yang tadi dikurangkan berlebih.",
+        "Pengelompokan mengubah urutan penjumlahan agar pasangan mudah seperti 7 + 3 dapat dihitung lebih dahulu.",
+        "Strategi tetap menjaga nilai karena operasi hanya disusun ulang atau dikoreksi secara seimbang."
+      ],
+      "steps": [
+        "Cari bilangan yang hampir mencapai puluhan atau ratusan, lalu tentukan berapa selisihnya.",
+        "Hitung dengan bilangan bulat yang lebih mudah, misalnya mengganti 397 dengan 400.",
+        "Koreksi hasil dengan mengurangi atau menambah selisih sesuai arah perubahan awal.",
+        "Untuk beberapa suku, kelompokkan pasangan yang menghasilkan 10, 50, atau 100 sebelum menjumlahkan sisanya."
+      ],
+      "example": {
+        "prompt": "Hitung 1.002 − 597 menggunakan pembulatan dan koreksi.",
+        "steps": [
+          "597 dekat dengan 600, jadi ubah sementara pengurangan menjadi 1.002 − 600.",
+          "Hitung 1.002 − 600 = 402.",
+          "Tadi pengurang dinaikkan 3 dari 597 menjadi 600, sehingga hasil harus ditambah kembali 3.",
+          "Hitung 402 + 3 = 405 dan cek dengan perkiraan: sekitar 1.000 − 600 = 400."
+        ],
+        "result": "Jadi 1.002 − 597 = 405. Koreksi +3 diperlukan karena pengurangan awal memakai angka yang lebih besar."
+      },
+      "tips": [
+        "Tandai apakah bilangan dibulatkan naik atau turun; arah koreksi bergantung pada perubahan tersebut.",
+        "Pada penjumlahan panjang, susun ulang suku dengan tetap mempertahankan semua bilangan.",
+        "Uji hasil dengan perkiraan kasar sebelum menulis jawaban akhir."
+      ],
+      "commonMistakes": [
+        "Jangan lupa melakukan koreksi setelah memakai angka bulat.",
+        "Jangan menghilangkan satu bilangan saat mengelompokkan pasangan; cek kembali daftar awal."
+      ],
+      "primaryLink": {
+        "title": "Buka trik penjumlahan dan pengurangan",
+        "href": "/menghitung-cepat/penjumlahan-pengurangan"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Pilih trik operasi lainnya."
+        },
+        {
+          "title": "Persentase cepat",
+          "href": "/panduan/menghitung-cepat-persentase-cepat",
+          "description": "Pecah hitungan menjadi bagian mudah."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-perkalian-dua-digit",
+      "route": "/panduan/menghitung-cepat-perkalian-dua-digit",
+      "practiceHref": "/menghitung-cepat/perkalian-dua-digit",
+      "actionHeading": "Latih perkalian dua digit",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Perkalian Dua Digit | NUMATIK",
+      "description": "Pahami metode FOIL mental untuk mengalikan bilangan dua digit dengan nilai tempat dan simpanan.",
+      "h1": "Perkalian Dua Digit dengan Metode Silang",
+      "intro": "Perkalian dua digit bisa diurai menjadi puluhan dan satuan. Setelah semua bagian dikalikan, hasilnya digabungkan sesuai nilai tempat. Cara ini dekat dengan sifat distributif dan metode bersusun, hanya urutannya dibuat nyaman untuk dihitung. Yuk, pelajari alur satuan, bagian silang, lalu puluhan agar simpanan tidak tertinggal.",
+      "images": [],
+      "takeaways": [
+        "Bilangan dua digit ab dapat ditulis sebagai 10a + b, sehingga nilai tempatnya tetap terlihat.",
+        "Perkalian silang menghitung hasil kali puluhan-satuan dari kedua bilangan.",
+        "Urutan dari kanan ke kiri membantu mengelola satuan dan simpanan seperti perkalian bersusun.",
+        "FOIL adalah cara mengalikan setiap suku pada dua bentuk yang dikalikan, bukan rumus terpisah."
+      ],
+      "steps": [
+        "Pisahkan setiap bilangan menjadi bagian puluhan dan satuan, lalu mulai dari satuan kali satuan.",
+        "Tulis digit satuan hasil pertama dan simpan puluhannya untuk langkah silang.",
+        "Kalikan silang: puluhan pertama dengan satuan kedua, ditambah satuan pertama dengan puluhan kedua, lalu masukkan simpanan.",
+        "Hitung puluhan kali puluhan, tambahkan simpanan terakhir, lalu susun seluruh digit dari kiri ke kanan."
+      ],
+      "example": {
+        "prompt": "Hitung 34 × 26 dengan menguraikan puluhan dan satuannya.",
+        "steps": [
+          "Satuan: 4 × 6 = 24. Tulis 4 dan simpan 2.",
+          "Bagian silang: 3 × 6 + 4 × 2 + 2 = 18 + 8 + 2 = 28. Tulis 8 dan simpan 2.",
+          "Bagian puluhan: 3 × 2 + 2 = 8.",
+          "Baca hasil dari kiri ke kanan: 8, 8, dan 4."
+        ],
+        "result": "Jadi 34 × 26 = 884. Bentuk distributifnya, 30×20 + 30×6 + 4×20 + 4×6, juga menghasilkan 884."
+      },
+      "tips": [
+        "Ucapkan langkah sebagai “satuan, silang, puluhan” supaya urutan hitung terjaga.",
+        "Catat simpanan kecil di atas bagian berikutnya ketika berlatih di kertas.",
+        "Periksa hasil dengan perkiraan: 34×26 bernilai 884, dekat dengan 35×25 = 875."
+      ],
+      "commonMistakes": [
+        "Jangan menjumlahkan hasil silang tanpa memasukkan simpanan dari langkah sebelumnya.",
+        "Jangan mengalikan puluhan sebagai digit saja; ingat nilai tempatnya mewakili puluhan."
+      ],
+      "primaryLink": {
+        "title": "Buka trik perkalian dua digit",
+        "href": "/menghitung-cepat/perkalian-dua-digit"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Jelajahi strategi hitung mental."
+        },
+        {
+          "title": "Perkalian dengan 11",
+          "href": "/panduan/menghitung-cepat-perkalian-11",
+          "description": "Lihat pola khusus perkalian."
+        }
+      ]
+    },
+    {
+      "slug": "menghitung-cepat-pembagian-cepat",
+      "route": "/panduan/menghitung-cepat-pembagian-cepat",
+      "practiceHref": "/menghitung-cepat/pembagian-cepat",
+      "actionHeading": "Coba pembagian cepat",
+      "actionLabel": "Buka triknya",
+      "title": "Trik Pembagian Cepat | NUMATIK",
+      "description": "Gunakan uji keterbagian dan pemfaktoran pembagi untuk menyederhanakan pembagian.",
+      "h1": "Pembagian Cepat dengan Faktor yang Mudah",
+      "intro": "Pembagian terasa lebih ringan jika pembaginya diurai menjadi faktor yang mudah. Kamu juga bisa memakai uji keterbagian untuk mengetahui apakah pembagian habis tanpa sisa. Perhatikan bahwa membagi bertahap hanya aman jika faktor pembagi tetap semuanya digunakan. Ayo ikuti contoh sambil memeriksa setiap langkah dengan perkalian balik.",
+      "images": [],
+      "takeaways": [
+        "Bilangan habis dibagi 2 jika digit satuannya genap, dan habis dibagi 5 jika digit terakhirnya 0 atau 5.",
+        "Untuk uji 3 atau 9, jumlahkan semua digit lalu periksa keterbagian jumlah tersebut.",
+        "Pembagi dapat dipecah menjadi faktor, misalnya 24 = 6 × 4, lalu pembagian dilakukan bertahap.",
+        "Perkalian hasil bagi dengan pembagi harus mengembalikan bilangan semula saat pembagiannya tepat."
+      ],
+      "steps": [
+        "Periksa apakah bilangan mudah dibagi oleh pembagi atau faktor yang dikenal.",
+        "Jika pembagi rumit, uraikan menjadi faktor sederhana dan catat semua faktornya.",
+        "Bagi bilangan secara berurutan dengan faktor-faktor itu, lalu tulis hasil antara setiap tahap.",
+        "Kalikan hasil akhir dengan pembagi awal untuk memastikan jawabannya tepat."
+      ],
+      "example": {
+        "prompt": "Hitung 1.536 ÷ 24 dengan memecah 24 menjadi 6 × 4.",
+        "steps": [
+          "Faktorkan pembagi: 24 = 6 × 4.",
+          "Bagi 1.536 dengan 6 terlebih dahulu: hasilnya 256.",
+          "Bagi hasil itu dengan faktor yang tersisa, yaitu 4: 256 ÷ 4 = 64.",
+          "Periksa dengan perkalian: 64 × 24 = 64 × (20 + 4) = 1.280 + 256."
+        ],
+        "result": "Jadi 1.536 ÷ 24 = 64. Pemeriksaan perkalian menghasilkan kembali 1.536."
+      },
+      "tips": [
+        "Pilih urutan faktor yang membuat hasil antara tetap mudah dihitung.",
+        "Gunakan uji keterbagian sebagai petunjuk, bukan pengganti pemeriksaan nilai hasil.",
+        "Jika hasil berupa desimal atau bersisa, nyatakan bentuk jawaban sesuai permintaan soal."
+      ],
+      "commonMistakes": [
+        "Jangan berhenti setelah membagi dengan satu faktor; semua faktor pembagi harus digunakan.",
+        "Jangan mengacaukan aturan uji keterbagian, seperti jumlah digit untuk 3 dan digit terakhir untuk 5."
+      ],
+      "primaryLink": {
+        "title": "Buka trik pembagian cepat",
+        "href": "/menghitung-cepat/pembagian-cepat"
+      },
+      "relatedLinks": [
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Pilih topik hitung lainnya."
+        },
+        {
+          "title": "Kumpulan Rumus Matematika",
+          "href": "/panduan/kumpulan-rumus",
+          "description": "Tinjau FPB dan KPK sebagai prasyarat."
+        }
+      ]
+    },
+    {
+      "slug": "konversi-satuan",
+      "route": "/panduan/konversi-satuan",
+      "practiceHref": "/konversi-satuan",
+      "actionHeading": "Coba ubah satuan",
+      "actionLabel": "Buka Konversi Satuan",
+      "title": "Panduan Konversi Satuan NUMATIK | NUMATIK",
+      "description": "Cara menggunakan konverter satuan NUMATIK dan menjaga kategori, nilai, serta satuan tetap sesuai.",
+      "h1": "Konversi Satuan Tanpa Tertukar",
+      "intro": "Mengubah satuan bukan sekadar mengganti label di samping angka. Nilai perlu disesuaikan agar besaran yang sama tetap terwakili. Konverter satuan NUMATIK menyediakan kategori panjang, massa, waktu, luas, volume, suhu, kecepatan, sudut, dan data. Ayo pilih kategori dan satuan dengan teliti, lalu pahami mengapa hasilnya berubah.",
+      "images": [],
+      "takeaways": [
+        "Pilih kategori yang sesuai karena meter dan meter persegi mengukur besaran yang berbeda.",
+        "Alat menyediakan pilihan satuan asal dan tujuan, kolom nilai, tombol tukar, dan hasil konversi.",
+        "Konversi suhu memakai hubungan khusus antar skala, bukan sekadar faktor pengali yang sama seperti panjang.",
+        "Satuan waktu “bulan” pada daftar didefinisikan sebagai 30 hari, jadi baca label dan konteksnya."
+      ],
+      "steps": [
+        "Pilih kategori besaran, misalnya panjang, massa, atau volume.",
+        "Masukkan nilai awal, kemudian pilih satuan asal dan satuan tujuan dari daftar kategori yang sama.",
+        "Baca hasil beserta satuannya; gunakan tombol tukar untuk mengubah arah konversi bila diperlukan.",
+        "Periksa kewajaran hasil dengan hubungan dasar antarunit atau hitungan manual sederhana."
+      ],
+      "example": {
+        "prompt": "Ubah 2,4 meter menjadi sentimeter dan pastikan arah konversinya benar.",
+        "steps": [
+          "Pilih kategori panjang, masukkan 2,4, lalu pilih meter sebagai satuan asal.",
+          "Pilih sentimeter sebagai satuan tujuan.",
+          "Gunakan hubungan 1 meter = 100 sentimeter, sehingga 2,4 dikalikan 100.",
+          "Peroleh 240 sentimeter; angka membesar karena satu sentimeter lebih kecil daripada satu meter."
+        ],
+        "result": "Jadi 2,4 m = 240 cm. Penalaran ukuran membantu mendeteksi jika hasil justru mengecil saat berpindah ke unit lebih kecil."
+      },
+      "tips": [
+        "Tulis simbol satuan di samping angka setiap kali mencatat hasil konversi.",
+        "Untuk luas dan volume, ingat bahwa perubahan satuan melibatkan kuadrat atau kubik.",
+        "Gunakan hasil konverter sebagai pemeriksaan, lalu pelajari faktor konversinya agar makin mandiri."
+      ],
+      "commonMistakes": [
+        "Jangan memilih kategori luas untuk panjang hanya karena nama unitnya sama-sama memuat meter.",
+        "Jangan memakai aturan konversi Celsius-Fahrenheit seperti mengalikan faktor panjang."
+      ],
+      "primaryLink": {
+        "title": "Buka Konversi Satuan NUMATIK",
+        "href": "/konversi-satuan"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan Kumpulan Rumus",
+          "href": "/panduan/kumpulan-rumus",
+          "description": "Pelajari rumus luas dan volume."
+        },
+        {
+          "title": "Panduan Kalkulator Scientific",
+          "href": "/panduan/kalkulator-scientific",
+          "description": "Periksa operasi hitung dengan teliti."
+        }
+      ]
+    },
+    {
+      "slug": "kumpulan-rumus",
+      "route": "/panduan/kumpulan-rumus",
+      "practiceHref": "/kumpulan-rumus",
+      "actionHeading": "Jelajahi rumus matematika",
+      "actionLabel": "Buka Kumpulan Rumus",
+      "title": "Panduan Kumpulan Rumus Matematika NUMATIK | NUMATIK",
+      "description": "Temukan cara mencari, membaca, dan menggunakan rumus berdasarkan kelompok topik matematika.",
+      "h1": "Cari Rumus, Pahami Maknanya",
+      "intro": "Kumpulan Rumus NUMATIK menyajikan rumus menurut kategori dan kelompok, mulai dari bilangan, pecahan, aljabar, geometri, statistika, hingga peluang. Kamu dapat mencari istilah, membuka kategori, dan membaca keterangan simbol yang tersedia. Jadikan halaman ini peta untuk menemukan rumus, bukan daftar yang harus dihafal tanpa memahami kapan rumus itu dipakai.",
+      "images": [],
+      "takeaways": [
+        "Rumus dikelompokkan ke Bilangan dan Operasi, Aljabar dan Fungsi, Geometri dan Pengukuran, serta Statistika dan Peluang.",
+        "Setiap kategori dapat dibuka untuk melihat nama rumus, bentuk matematis, dan keterangan jika tersedia.",
+        "Pencarian membantu menyaring kategori atau nama rumus berdasarkan istilah yang kamu ketik.",
+        "Sebelum substitusi, pahami arti simbol dan pastikan informasi soal memenuhi syarat rumus."
+      ],
+      "steps": [
+        "Tentukan kata kunci dari topik yang sedang dipelajari, misalnya Pythagoras, median, atau volume tabung.",
+        "Gunakan pencarian atau telusuri kelompok topik, lalu buka kategori yang sesuai.",
+        "Baca rumus bersama keterangannya dan catat arti setiap variabel sebelum memasukkan angka.",
+        "Kerjakan contoh sendiri, kemudian cek satuan dan kondisi penggunaannya agar rumus tidak dipilih hanya karena tampak mirip."
+      ],
+      "example": {
+        "prompt": "Gunakan rumus Pythagoras untuk mencari sisi miring segitiga siku-siku dengan sisi 6 cm dan 8 cm.",
+        "steps": [
+          "Kenali bahwa yang dicari adalah sisi miring pada segitiga siku-siku, sehingga gunakan c² = a² + b².",
+          "Masukkan panjang kedua sisi siku-siku: c² = 6² + 8².",
+          "Hitung kuadratnya: c² = 36 + 64 = 100.",
+          "Ambil akar positif karena panjang sisi tidak negatif: c = 10 cm."
+        ],
+        "result": "Sisi miringnya 10 cm. Rumus membantu menyusun langkah, sementara identifikasi bentuk segitiga menentukan apakah rumusnya sesuai."
+      },
+      "tips": [
+        "Cari berdasarkan konsep atau nama besaran, lalu cocokkan keterangan dengan pertanyaan soal.",
+        "Buat kartu belajar berisi rumus, arti variabel, satuan, dan satu contoh buatanmu sendiri.",
+        "Bandingkan rumus yang mirip, misalnya luas dan keliling, dengan menanyakan besaran apa yang dicari."
+      ],
+      "commonMistakes": [
+        "Jangan memasukkan semua angka ke rumus sebelum memastikan arti masing-masing variabel.",
+        "Jangan lupa satuan atau syarat khusus, seperti sudut siku-siku pada teorema Pythagoras."
+      ],
+      "primaryLink": {
+        "title": "Buka Kumpulan Rumus NUMATIK",
+        "href": "/kumpulan-rumus"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan Kalkulator Scientific",
+          "href": "/panduan/kalkulator-scientific",
+          "description": "Periksa hasil hitungan setelah menyusun rumus."
+        },
+        {
+          "title": "Panduan Konversi Satuan",
+          "href": "/panduan/konversi-satuan",
+          "description": "Pastikan satuan hasil tetap tepat."
+        },
+        {
+          "title": "Menu Menghitung Cepat",
+          "href": "/panduan/menghitung-cepat",
+          "description": "Latih operasi hitung dengan strategi."
+        }
+      ]
+    }
   ]
 }
