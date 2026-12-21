@@ -13,6 +13,8 @@ const STATIC_INFO_LINKS = [
   { title: "Tentang Aplikasi", href: "/tentang-aplikasi" },
   { title: "Kontak", href: "/kontak" },
   { title: "Kebijakan Privasi", href: "/kebijakan-privasi" },
+  { title: "Biografi", href: "/biografi" },
+  { title: "Sumber Referensi", href: "/referensi" },
 ];
 
 function escapeHtml(value) {
@@ -118,17 +120,26 @@ function renderInformationPage(page) {
       const items = section.items?.length
         ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
         : "";
-      return `<section><h2>${escapeHtml(section.title)}</h2>${paragraphs}${items}${renderLinks(section.links)}</section>`;
+      const faqs = section.faqs?.length
+        ? `<div>${section.faqs.map((faq) => `<div><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></div>`).join("")}</div>`
+        : "";
+      return `<section><h2>${escapeHtml(section.title)}</h2>${paragraphs}${items}${faqs}${renderLinks(section.links)}</section>`;
     })
     .join("");
   return `<main class="seo-static-page"><h1>${escapeHtml(page.h1)}</h1><p class="seo-static-lead">${escapeHtml(page.intro)}</p>${sections}</main>${renderStaticInfoFooter()}`;
 }
 
 function renderPrivacyPolicy(page) {
+  const keyPoints = `<section><h2>${escapeHtml(page.keyPointsTitle)}</h2><ul>${page.keyPoints
+    .map((point) => `<li>${escapeHtml(point)}</li>`)
+    .join("")}</ul></section>`;
   const sections = page.sections
     .map((section) => `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>${renderLinks(section.links)}</section>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.effectiveSince)}</p><p class="seo-static-lead">${escapeHtml(page.intro)}</p>${sections}<p>${escapeHtml(page.contactLabel)}: <a href="mailto:numatik.app@gmail.com">numatik.app@gmail.com</a></p></main>${renderStaticInfoFooter()}`;
+  const faq = `<section><h2>${escapeHtml(page.faqTitle)}</h2>${page.faq
+    .map((item) => `<div><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></div>`)
+    .join("")}</section>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.effectiveSince)}</p><p class="seo-static-lead">${escapeHtml(page.intro)}</p>${keyPoints}${sections}${faq}<p>${escapeHtml(page.contactLabel)}: <a href="mailto:numatik.app@gmail.com">numatik.app@gmail.com</a></p></main>${renderStaticInfoFooter()}`;
 }
 
 function assertPracticeGuideReactRoutes(guides, appSource) {

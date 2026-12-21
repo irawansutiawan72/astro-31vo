@@ -3018,38 +3018,77 @@
       "title": "Tentang Aplikasi NUMATIK | Belajar Matematika",
       "description": "Kenali NUMATIK, platform belajar matematika untuk semua usia yang dibuat oleh Irawan Sutiawan, M.Pd., guru matematika di Bandung.",
       "h1": "Tentang NUMATIK",
-      "intro": "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) adalah platform belajar matematika yang menyajikan materi dan latihan secara interaktif. Kamu bisa mengaksesnya melalui web atau aplikasi Android.",
+      "intro": "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) adalah ruang belajar matematika yang memadukan materi, latihan, dan teknologi. Kamu dapat mengaksesnya melalui situs web dan aplikasi Android, lalu memilih topik sesuai jenjang serta kebutuhan belajarmu.",
       "sections": [
+        {
+          "title": "Apa itu NUMATIK?",
+          "paragraphs": [
+            "NUMATIK dirancang sebagai tempat untuk mempelajari konsep, mencoba soal, dan meninjau proses penyelesaian. Materi tidak hanya berisi hasil akhir: buku animasi memperlihatkan ide matematika melalui penjelasan dan visualisasi, sedangkan latihan memberi kesempatan untuk menguji pemahaman. Kamu bebas memilih bagian yang relevan, belajar bertahap, lalu kembali ke topik yang masih terasa menantang."
+          ]
+        },
         {
           "title": "Untuk siapa NUMATIK?",
           "paragraphs": [
-            "NUMATIK dapat digunakan oleh semua usia, dengan materi yang terutama disusun untuk membantu siswa SD, SMP, dan SMA belajar matematika. Guru dan orang tua juga dapat menjelajahi materi serta fitur yang tersedia untuk mendampingi proses belajar."
+            "NUMATIK dapat digunakan oleh semua usia. Materinya ditujukan untuk siswa SD, SMP, dan SMA yang ingin memahami pelajaran, mengulang konsep, atau berlatih mandiri. Guru dapat memanfaatkan materi dan LKPD sebagai pilihan pendamping kegiatan belajar, sedangkan orang tua dapat melihat topik yang sedang dipelajari anak dan ikut membahas langkahnya. Pilih materi sesuai jenjang dan kebutuhan; tidak perlu membuka semua fitur sekaligus."
           ]
         },
         {
           "title": "Fitur utama",
           "items": [
-            "Buku animasi dan materi matematika untuk membantu mengenali konsep melalui penjelasan dan visualisasi.",
-            "Latihan soal, Tugas-Latihan Mandiri, LKPD, dan pembahasan untuk membantu pengguna mencoba langkah penyelesaian.",
-            "Materi dan latihan persiapan TKA, serta fitur belajar untuk kebutuhan ujian.",
-            "Game matematika dan alat bantu seperti kalkulator scientific, konversi satuan, menghitung cepat, dan kumpulan rumus."
+            "Buku Animasi Matematika menyajikan materi dengan penjelasan dan visualisasi agar kamu dapat mengamati ide sebelum mengerjakan soal.",
+            "Tugas-Latihan Mandiri menyediakan latihan per topik beserta pembahasan yang dapat kamu gunakan untuk memeriksa proses berpikir.",
+            "LKPD interaktif memberi pilihan aktivitas lembar kerja untuk mendampingi belajar dan latihan.",
+            "Materi olimpiade menyediakan topik dan tantangan untuk melatih penalaran matematika.",
+            "Tes Kemampuan Akademik (TKA) memuat modul pemantapan, paket prediksi, dan try out untuk menemani persiapan belajar.",
+            "Kalkulator scientific, konversi satuan, fitur menghitung cepat, dan kumpulan rumus dapat membantu saat kamu memeriksa hitungan atau mencari strategi.",
+            "Game matematika menyediakan pilihan permainan sebagai selingan belajar.",
+            "Numatik AI dapat digunakan untuk bertanya tentang matematika dan belajar."
           ]
         },
         {
-          "title": "Pembuat dan tujuan",
+          "title": "Cara belajar yang disarankan",
           "paragraphs": [
-            "NUMATIK dibuat oleh Irawan Sutiawan, M.Pd., guru matematika di Bandung. Tujuannya adalah menyediakan ruang belajar matematika yang mudah dijelajahi, memberi kesempatan untuk berlatih, dan menyajikan pembahasan agar pengguna dapat meninjau cara memperoleh jawaban."
+            "Supaya belajarmu terarah, coba ikuti empat langkah sederhana ini:"
+          ],
+          "items": [
+            "Pilih jenjang dan satu topik yang sedang dipelajari atau masih ingin kamu pahami.",
+            "Baca penjelasan di buku animasi, amati contoh, dan catat istilah atau rumus yang belum jelas.",
+            "Kerjakan latihan atau LKPD tanpa melihat jawaban terlebih dahulu; tulis langkahmu agar mudah diperiksa.",
+            "Bandingkan pekerjaanmu dengan pembahasan, cari langkah yang perlu diperbaiki, lalu ulangi soal sejenis."
           ]
         },
         {
-          "title": "Akses web dan Android",
+          "title": "Pembuat, tujuan, dan perlindungan karya",
           "paragraphs": [
-            "Kamu dapat menggunakan NUMATIK melalui situs web. Versi Android juga tersedia untuk dipasang melalui Google Play."
+            "NUMATIK dibuat oleh Irawan Sutiawan, M.Pd., seorang guru matematika di Bandung. Tujuannya adalah menyediakan ruang belajar matematika yang mudah dijelajahi, memberi kesempatan untuk berlatih, dan menyajikan pembahasan agar siswa dapat meninjau cara memperoleh jawaban. Pengembangan NUMATIK berangkat dari kebutuhan belajar dan terus diarahkan agar materi serta fitur mudah dipahami.",
+            "Program komputer NUMATIK tercatat dalam Surat Pencatatan Ciptaan HAKI, Program Komputer, dengan Nomor Pencatatan 001486088. Informasi ini dicantumkan sebagai keterangan perlindungan karya."
+          ]
+        },
+        {
+          "title": "Platform web dan Android",
+          "paragraphs": [
+            "Kamu dapat membuka NUMATIK melalui situs web numatik.app. Aplikasi Android tersedia di Google Play dengan nama paket com.numatik.official. Pilih platform yang nyaman untukmu dan pastikan mengikuti petunjuk serta informasi terbaru yang ditampilkan pada masing-masing platform."
           ],
           "links": [
             {
+              "title": "Kunjungi numatik.app",
+              "href": "https://numatik.app"
+            },
+            {
               "title": "NUMATIK di Google Play",
               "href": "https://play.google.com/store/apps/details?id=com.numatik.official"
+            }
+          ]
+        },
+        {
+          "title": "Komitmen kualitas dan laporan kesalahan",
+          "paragraphs": [
+            "Kami berkomitmen menjaga kualitas materi dan pengalaman belajar. Jika kamu menemukan soal, jawaban, pembahasan, tautan, atau tampilan yang perlu diperbaiki, kirimkan laporan melalui halaman kontak. Sertakan nama halaman atau topik, nomor soal bila ada, dan penjelasan singkat tentang bagian yang menurutmu keliru. Informasi yang jelas membantu kami memahami laporan dan meninjaunya dengan tepat. Saran tentang materi atau penggunaan fitur juga kami sambut."
+          ],
+          "links": [
+            {
+              "title": "Hubungi NUMATIK",
+              "href": "/kontak"
             }
           ]
         }

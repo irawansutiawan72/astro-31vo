@@ -47,6 +47,20 @@ const ContactPage = () => {
                   {section.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
               )}
+              {section.faqs && (
+                <div className="mt-3 space-y-3">
+                  {section.faqs.map((faq) => (
+                    <div key={faq.question}>
+                      <h3 className="font-display text-sm font-bold text-white">
+                        {faq.question}
+                      </h3>
+                      <p className="mt-1 font-body text-sm leading-relaxed text-white/85">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
               {section.links && (
                 <nav aria-label={section.title} className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                   {section.links.map((link) => link.href.startsWith("/") ? (
@@ -75,13 +89,19 @@ const ContactPage = () => {
         <footer className="mt-8 border-t border-border pt-5">
           <nav aria-label="Informasi NUMATIK" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <Link to="/tentang-aplikasi" className="text-cyan-300 underline underline-offset-2">
-              {t("menuItems.about.label")}
+              {language === "id" ? "Tentang Aplikasi" : t("menuItems.about.label")}
             </Link>
             <Link to="/kontak" className="text-cyan-300 underline underline-offset-2">
               {t("menu.webInfo.links.contactPage")}
             </Link>
             <Link to="/kebijakan-privasi" className="text-cyan-300 underline underline-offset-2">
               {t("menu.webInfo.links.privacy")}
+            </Link>
+            <Link to="/biografi" className="text-cyan-300 underline underline-offset-2">
+              {t("menu.webInfo.links.biography")}
+            </Link>
+            <Link to="/referensi" className="text-cyan-300 underline underline-offset-2">
+              {t("menu.webInfo.links.references")}
             </Link>
           </nav>
         </footer>

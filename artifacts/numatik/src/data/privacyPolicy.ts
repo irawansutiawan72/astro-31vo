@@ -6,6 +6,15 @@ const id = {
   effectiveSince: "Berlaku sejak 3 Desember 2026",
   intro:
     "Kebijakan ini menjelaskan data yang diproses saat Anda menggunakan NUMATIK, termasuk layanan pihak ketiga yang digunakan oleh fitur tertentu.",
+  keyPointsTitle: "Poin penting",
+  keyPoints: [
+    "Data yang diproses bergantung pada halaman dan fitur yang Anda gunakan.",
+    "Pilihan seperti bahasa, tema, draf, progres, dan skor tertentu dapat tersimpan di browser.",
+    "Chat AI mengirim teks percakapan dan, jika dilampirkan, data gambar ke fungsi NUMATIK di Cloudflare; hanya teks yang diteruskan ke Groq.",
+    "Try Out TKA meminta login Google dan informasi peserta; sesi serta hasil dapat disimpan di Cloudflare D1 dan Google Sheets.",
+    "Jika iklan ditampilkan, pihak ketiga termasuk Google dapat memakai cookie dan teknologi serupa; Anda dapat mengatur iklan personal melalui tautan di bawah.",
+    "Data lokal dapat dihapus melalui pengaturan browser. Data Try Out di server tidak memiliki jadwal penghapusan otomatis yang ditentukan aplikasi.",
+  ],
   sections: [
     {
       title: "Data teknis dan analitik",
@@ -51,6 +60,29 @@ const id = {
       body: "Anda dapat menghapus data lokal melalui pengaturan browser dan memilih untuk tidak menggunakan fitur Chat AI atau Try Out. Data Try Out dapat tersimpan di basis data server dan Google Sheets untuk pengelolaan hasil; aplikasi tidak mencantumkan jadwal penghapusan otomatis. Untuk pertanyaan atau permintaan terkait data, hubungi:",
     },
   ],
+  faqTitle: "Pertanyaan umum tentang privasi",
+  faq: [
+    {
+      question: "Data apa yang diproses NUMATIK?",
+      answer: "Tergantung fitur: data teknis dan analitik, pilihan yang tersimpan di browser, isi pesan Chat AI, atau data peserta dan hasil Try Out sebagaimana dijelaskan dalam kebijakan ini.",
+    },
+    {
+      question: "Apakah saya perlu membuat akun?",
+      answer: "Kebutuhan data bergantung pada fitur. Try Out TKA menggunakan login Google dan meminta informasi peserta; periksa pemberitahuan fitur sebelum mengirim data.",
+    },
+    {
+      question: "Bagaimana cookie dan iklan yang dipersonalisasi dikelola?",
+      answer: "Jika iklan ditampilkan, pihak ketiga termasuk Google dapat memakai cookie dan teknologi serupa. Anda dapat mengatur iklan di Google Ads Settings atau aboutads.info, serta mengelola cookie melalui browser.",
+    },
+    {
+      question: "Bagaimana menghapus data lokal?",
+      answer: "Hapus data situs atau penyimpanan lokal NUMATIK melalui pengaturan browser. Penghapusan data lokal tidak otomatis menghapus data yang mungkin tersimpan di server untuk Try Out.",
+    },
+    {
+      question: "Bagaimana menghubungi NUMATIK tentang data?",
+      answer: "Kirim pertanyaan atau permintaan privasi ke numatik.app@gmail.com. Hindari mengirim kata sandi atau informasi sensitif yang tidak diperlukan.",
+    },
+  ],
   contactLabel: "Email kontak NUMATIK",
 };
 
@@ -62,6 +94,15 @@ const en: T = {
   effectiveSince: "Effective since December 3, 2026",
   intro:
     "This policy explains what data is processed when you use NUMATIK, including third-party services used by specific features.",
+  keyPointsTitle: "Key points",
+  keyPoints: [
+    "The data processed depends on the pages and features you use.",
+    "Some choices, such as language, theme, drafts, progress, and scores, may be stored in your browser.",
+    "AI Chat sends conversation text and, if attached, image data to NUMATIK's Cloudflare function; only text is forwarded to Groq.",
+    "The TKA Try Out asks for Google sign-in and participant details; sessions and results may be stored in Cloudflare D1 and Google Sheets.",
+    "If ads are displayed, third parties including Google may use cookies and similar technologies; use the links below to manage personalized ads.",
+    "You can remove local data through browser settings. The app does not set an automatic deletion schedule for server-side Try Out data.",
+  ],
   sections: [
     {
       title: "Technical data and analytics",
@@ -107,6 +148,29 @@ const en: T = {
       body: "You can remove local data through your browser settings and choose not to use AI Chat or the Try Out feature. Try Out data may remain in the server database and Google Sheets for result administration; the app does not specify an automatic deletion schedule. For questions or requests about data, contact:",
     },
   ],
+  faqTitle: "Privacy FAQs",
+  faq: [
+    {
+      question: "What data does NUMATIK process?",
+      answer: "It depends on the feature: technical and analytics data, browser-stored choices, AI Chat messages, or Try Out participant and result data as explained in this policy.",
+    },
+    {
+      question: "Do I need to create an account?",
+      answer: "Data requirements depend on the feature. The TKA Try Out uses Google sign-in and asks for participant details; review a feature's notice before submitting data.",
+    },
+    {
+      question: "How are cookies and personalized ads managed?",
+      answer: "If ads are displayed, third parties including Google may use cookies and similar technologies. Manage ads through Google Ads Settings or aboutads.info, and manage cookies in your browser.",
+    },
+    {
+      question: "How do I remove local data?",
+      answer: "Remove NUMATIK site data or local storage through your browser settings. Removing local data does not automatically delete data that may be stored on the server for Try Out.",
+    },
+    {
+      question: "How can I contact NUMATIK about data?",
+      answer: "Send privacy questions or requests to numatik.app@gmail.com. Avoid sending passwords or unnecessary sensitive information.",
+    },
+  ],
   contactLabel: "NUMATIK contact email",
 };
 
@@ -116,6 +180,15 @@ const msMY: T = {
   effectiveSince: "Berkuat kuasa sejak 3 Disember 2026",
   intro:
     "Dasar ini menerangkan data yang diproses apabila anda menggunakan NUMATIK, termasuk perkhidmatan pihak ketiga bagi ciri tertentu.",
+  keyPointsTitle: "Perkara penting",
+  keyPoints: [
+    "Data yang diproses bergantung pada halaman dan ciri yang anda gunakan.",
+    "Pilihan seperti bahasa, tema, draf, kemajuan dan skor tertentu mungkin disimpan dalam pelayar.",
+    "Chat AI menghantar teks perbualan dan, jika dilampirkan, data imej kepada fungsi NUMATIK di Cloudflare; hanya teks diteruskan kepada Groq.",
+    "Try Out TKA meminta log masuk Google dan maklumat peserta; sesi serta keputusan mungkin disimpan dalam Cloudflare D1 dan Google Sheets.",
+    "Jika iklan dipaparkan, pihak ketiga termasuk Google boleh menggunakan kuki dan teknologi serupa; gunakan pautan di bawah untuk mengurus iklan diperibadikan.",
+    "Data setempat boleh dipadam melalui tetapan pelayar. Aplikasi tidak menetapkan jadual pemadaman automatik bagi data Try Out di pelayan.",
+  ],
   sections: [
     {
       title: "Data teknikal dan analitik",
@@ -161,6 +234,29 @@ const msMY: T = {
       body: "Anda boleh memadam data setempat melalui tetapan pelayar dan memilih untuk tidak menggunakan Chat AI atau ciri Try Out. Data Try Out mungkin kekal dalam pangkalan data pelayan dan Google Sheets untuk pengurusan keputusan; aplikasi tidak menyatakan jadual pemadaman automatik. Untuk pertanyaan atau permintaan berkaitan data, hubungi:",
     },
   ],
+  faqTitle: "Soalan lazim tentang privasi",
+  faq: [
+    {
+      question: "Apakah data yang diproses oleh NUMATIK?",
+      answer: "Bergantung pada ciri: data teknikal dan analitik, pilihan dalam pelayar, mesej Chat AI, atau data peserta dan keputusan Try Out seperti yang diterangkan dalam dasar ini.",
+    },
+    {
+      question: "Adakah saya perlu membuat akaun?",
+      answer: "Keperluan data bergantung pada ciri. Try Out TKA menggunakan log masuk Google dan meminta maklumat peserta; semak notis ciri sebelum menghantar data.",
+    },
+    {
+      question: "Bagaimanakah kuki dan iklan diperibadikan diuruskan?",
+      answer: "Jika iklan dipaparkan, pihak ketiga termasuk Google mungkin menggunakan kuki dan teknologi serupa. Urus iklan melalui Google Ads Settings atau aboutads.info, dan urus kuki dalam pelayar.",
+    },
+    {
+      question: "Bagaimanakah saya memadam data setempat?",
+      answer: "Padam data laman atau storan setempat NUMATIK melalui tetapan pelayar. Pemadaman data setempat tidak memadam secara automatik data Try Out yang mungkin disimpan di pelayan.",
+    },
+    {
+      question: "Bagaimanakah saya menghubungi NUMATIK tentang data?",
+      answer: "Hantarkan pertanyaan atau permintaan privasi ke numatik.app@gmail.com. Elakkan menghantar kata laluan atau maklumat sensitif yang tidak diperlukan.",
+    },
+  ],
   contactLabel: "E-mel hubungan NUMATIK",
 };
 
@@ -170,6 +266,15 @@ const ja: T = {
   effectiveSince: "2026年12月3日より適用",
   intro:
     "本ポリシーでは、NUMATIKの利用時に処理されるデータと、各機能で利用する第三者サービスについて説明します。",
+  keyPointsTitle: "重要なポイント",
+  keyPoints: [
+    "処理されるデータは、利用するページや機能によって異なります。",
+    "言語、テーマ、下書き、進捗、スコアなどの一部はブラウザーに保存される場合があります。",
+    "AIチャットは会話テキストと、添付した場合は画像データをCloudflare上のNUMATIK機能に送信します。Groqに転送されるのはテキストのみです。",
+    "TKA模擬試験ではGoogleログインと受験者情報が必要です。セッションと結果はCloudflare D1やGoogle Sheetsに保存される場合があります。",
+    "広告が表示される場合、Googleなどの第三者はCookieなどの技術を使用することがあります。下記リンクからパーソナライズ広告を管理できます。",
+    "ローカルデータはブラウザー設定から削除できます。サーバー上の模擬試験データには、アプリが定めた自動削除期間がありません。",
+  ],
   sections: [
     {
       title: "技術データと分析",
@@ -215,6 +320,29 @@ const ja: T = {
       body: "ブラウザー設定からローカルデータを削除でき、AIチャットや模擬試験を利用しない選択もできます。模擬試験データは結果管理のためサーバーデータベースとGoogle Sheetsに保存される場合があります。アプリでは自動削除の期間を定めていません。データに関するお問い合わせや依頼は、次の連絡先までお送りください。",
     },
   ],
+  faqTitle: "プライバシーに関するよくある質問",
+  faq: [
+    {
+      question: "NUMATIKはどのようなデータを処理しますか？",
+      answer: "機能によって異なります。技術・分析データ、ブラウザーに保存された設定、AIチャットのメッセージ、または本ポリシーに記載された模擬試験の参加者情報や結果などです。",
+    },
+    {
+      question: "アカウント登録は必要ですか？",
+      answer: "必要な情報は機能によって異なります。TKA模擬試験ではGoogleログインと受験者情報が必要です。データ送信前に各機能の案内をご確認ください。",
+    },
+    {
+      question: "Cookieやパーソナライズ広告はどう管理できますか？",
+      answer: "広告が表示される場合、GoogleなどがCookieなどの技術を使うことがあります。Google Ads Settingsまたはaboutads.infoで広告を、ブラウザー設定でCookieを管理できます。",
+    },
+    {
+      question: "ローカルデータを削除するには？",
+      answer: "ブラウザー設定からNUMATIKのサイトデータまたはローカルストレージを削除してください。ローカルデータを消しても、サーバーに保存された模擬試験データは自動的に削除されません。",
+    },
+    {
+      question: "データについてNUMATIKに連絡するには？",
+      answer: "プライバシーに関する質問や依頼は numatik.app@gmail.com へお送りください。パスワードや不要な機微情報は送らないでください。",
+    },
+  ],
   contactLabel: "NUMATIKへの連絡先メール",
 };
 
@@ -224,6 +352,15 @@ const zhCN: T = {
   effectiveSince: "自 2026 年 12 月 3 日起生效",
   intro:
     "本政策说明您使用 NUMATIK 时会处理哪些数据，以及特定功能使用的第三方服务。",
+  keyPointsTitle: "要点",
+  keyPoints: [
+    "处理的数据取决于您使用的页面和功能。",
+    "语言、主题、草稿、进度和部分分数等选项可能保存在浏览器中。",
+    "AI 聊天会将对话文本以及（如有附件）图片数据发送到 Cloudflare 上的 NUMATIK 功能；只有文本会转发给 Groq。",
+    "TKA 模拟考试需要使用 Google 登录并提供考生信息；会话和结果可能保存在 Cloudflare D1 和 Google Sheets 中。",
+    "如果展示广告，Google 等第三方可能使用 Cookie 等类似技术；您可以通过下方链接管理个性化广告。",
+    "本地数据可通过浏览器设置删除。应用没有为服务器上的模拟考试数据设定自动删除期限。",
+  ],
   sections: [
     {
       title: "技术数据与分析",
@@ -269,6 +406,29 @@ const zhCN: T = {
       body: "您可以通过浏览器设置删除本地数据，也可以选择不使用 AI 聊天或模拟考试功能。模拟考试数据可能保存在服务器数据库和 Google Sheets 中以管理考试结果；应用未设定自动删除期限。如有数据相关问题或请求，请联系：",
     },
   ],
+  faqTitle: "隐私常见问题",
+  faq: [
+    {
+      question: "NUMATIK 会处理哪些数据？",
+      answer: "这取决于具体功能，可能包括技术和分析数据、浏览器中保存的选项、AI 聊天消息，或本政策说明的模拟考试考生信息和结果。",
+    },
+    {
+      question: "我需要注册账户吗？",
+      answer: "所需信息取决于具体功能。TKA 模拟考试需要使用 Google 登录并提供考生信息；提交数据前请阅读相应功能的提示。",
+    },
+    {
+      question: "如何管理 Cookie 和个性化广告？",
+      answer: "如果展示广告，Google 等第三方可能使用 Cookie 等类似技术。您可以通过 Google Ads Settings 或 aboutads.info 管理广告，并在浏览器设置中管理 Cookie。",
+    },
+    {
+      question: "如何删除本地数据？",
+      answer: "请在浏览器设置中删除 NUMATIK 的网站数据或本地存储。删除本地数据不会自动删除可能保存在服务器上的模拟考试数据。",
+    },
+    {
+      question: "如何就数据问题联系 NUMATIK？",
+      answer: "请将隐私问题或请求发送至 numatik.app@gmail.com。请勿发送密码或不必要的敏感信息。",
+    },
+  ],
   contactLabel: "NUMATIK 联系邮箱",
 };
 
@@ -278,6 +438,15 @@ const ru: T = {
   effectiveSince: "Действует с 3 декабря 2026 года",
   intro:
     "В этой политике описано, какие данные обрабатываются при использовании NUMATIK и какие сторонние сервисы применяются отдельными функциями.",
+  keyPointsTitle: "Ключевые моменты",
+  keyPoints: [
+    "Обрабатываемые данные зависят от страниц и функций, которыми вы пользуетесь.",
+    "Некоторые настройки, например язык, тема, черновики, прогресс и результаты, могут храниться в браузере.",
+    "Чат с ИИ отправляет текст переписки и, если приложено, данные изображения в функцию NUMATIK на Cloudflare; в Groq передаётся только текст.",
+    "Для пробного экзамена TKA требуется вход через Google и сведения об участнике; сессии и результаты могут храниться в Cloudflare D1 и Google Sheets.",
+    "Если показывается реклама, Google и другие третьи стороны могут использовать файлы cookie и похожие технологии; персонализированную рекламу можно настроить по ссылкам ниже.",
+    "Локальные данные можно удалить в настройках браузера. Приложение не устанавливает срок автоматического удаления данных экзамена на сервере.",
+  ],
   sections: [
     {
       title: "Технические данные и аналитика",
@@ -321,6 +490,29 @@ const ru: T = {
     {
       title: "Выбор, хранение и контакты",
       body: "Вы можете удалить локальные данные в настройках браузера и не пользоваться чатом с ИИ или пробным экзаменом. Данные экзамена могут храниться в серверной базе данных и Google Sheets для управления результатами; приложение не устанавливает срок автоматического удаления. По вопросам или запросам о данных свяжитесь с нами:",
+    },
+  ],
+  faqTitle: "Частые вопросы о конфиденциальности",
+  faq: [
+    {
+      question: "Какие данные обрабатывает NUMATIK?",
+      answer: "Это зависит от функции: технические данные и аналитика, настройки браузера, сообщения чата с ИИ или сведения об участнике и результатах экзамена, описанные в этой политике.",
+    },
+    {
+      question: "Нужно ли создавать аккаунт?",
+      answer: "Требования зависят от функции. Для пробного экзамена TKA нужен вход через Google и сведения об участнике; прочитайте уведомление функции перед отправкой данных.",
+    },
+    {
+      question: "Как управлять файлами cookie и персонализированной рекламой?",
+      answer: "Если показывается реклама, Google и другие третьи стороны могут использовать файлы cookie и похожие технологии. Настройте рекламу через Google Ads Settings или aboutads.info, а файлы cookie — в браузере.",
+    },
+    {
+      question: "Как удалить локальные данные?",
+      answer: "Удалите данные сайта NUMATIK или локальное хранилище в настройках браузера. Это не удалит автоматически данные пробного экзамена, которые могут храниться на сервере.",
+    },
+    {
+      question: "Как связаться с NUMATIK по поводу данных?",
+      answer: "Отправьте вопрос или запрос о конфиденциальности на numatik.app@gmail.com. Не указывайте пароли и лишнюю чувствительную информацию.",
     },
   ],
   contactLabel: "Контактный адрес NUMATIK",
