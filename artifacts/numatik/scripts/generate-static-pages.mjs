@@ -145,6 +145,9 @@ async function main() {
   for (const feature of content.features) {
     created.push(await writePage(template, feature, renderFeature(feature), content.siteUrl));
   }
+  for (const guide of content.practiceGuides ?? []) {
+    created.push(await writePage(template, guide, renderFeature(guide), content.siteUrl));
+  }
   console.log(`Generated ${created.length} static pages: ${created.join(", ")}`);
 }
 

@@ -755,5 +755,62 @@
         }
       ]
     }
+  ],
+  "practiceGuides": [
+    {
+      "slug": "latihan-eksponen-logaritma-sma",
+      "route": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
+      "title": "Latihan Mandiri Eksponen dan Logaritma SMA | NUMATIK",
+      "description": "Panduan hangat untuk berlatih sifat-sifat eksponen SMA, memilih jawaban, dan meninjau aturan perpangkatan.",
+      "h1": "Ayo Berlatih Sifat-Sifat Eksponen SMA",
+      "intro": "Siap menguatkan pemahaman eksponen? Ayo mulai dari satu aturan, lalu gunakan aturan itu untuk menyederhanakan bentuk berpangkat. Halaman latihan ini berada pada jalur Tugas-Latihan Mandiri SMA topik Eksponen dan Logaritma. Secara khusus, halaman yang dituju berjudul “Konsep dan Sifat-Sifat Eksponen” dan memuat 10 soal pilihan ganda dengan opsi A sampai E. Pilihan dapat diganti, dan tombol “Hapus pilihan” mengosongkan jawaban yang sudah ditandai.",
+      "images": [],
+      "takeaways": [
+        "Jika bilangan pokoknya sama dan bentuknya dikalikan, jumlahkan pangkatnya: a^m × a^n = a^(m+n). Contohnya, x² × x³ menjadi x⁵.",
+        "Untuk pembagian dengan bilangan pokok sama, kurangi pangkat pembilang dengan pangkat penyebut. Pastikan bilangan pokok tidak nol jika berada di penyebut.",
+        "Pangkat dari pangkat berarti pangkatnya dikalikan: (a^m)^n = a^(m×n). Pangkat nol memberi nilai 1 untuk bilangan pokok yang tidak nol.",
+        "Halaman latihan menampilkan 10 pertanyaan pilihan ganda. Kamu memilih opsi A–E, dapat mengganti pilihan, dan bisa menghapus semua pilihan untuk mengulang."
+      ],
+      "steps": [
+        "Sebelum membuka soal, tulis ringkas aturan perkalian, pembagian, pangkat dari pangkat, dan pangkat negatif. Catat juga syarat bilangan pokok yang tidak boleh nol.",
+        "Buka halaman latihan Sifat-Sifat Eksponen. Baca pertanyaan sampai selesai dan tandai bentuk yang perlu disederhanakan, misalnya perkalian atau pembagian berpangkat.",
+        "Kerjakan satu soal di kertas terlebih dahulu. Tuliskan perubahan pangkat pada setiap baris, lalu pilih opsi A–E yang sesuai dengan hasil hitunganmu.",
+        "Kalau ingin memperbaiki pilihan, klik opsi lain. Untuk memulai ulang semua jawaban, gunakan “Hapus pilihan”; setelah itu kerjakan lagi dengan aturan yang sudah kamu catat."
+      ],
+      "example": {
+        "prompt": "Sederhanakan 2³ × 2⁴. Contoh ini memakai bilangan pokok yang sama agar aturan perkalian pangkat terlihat jelas.",
+        "steps": [
+          "Perhatikan bahwa kedua faktor memiliki bilangan pokok 2. Karena dikalikan, pangkat 3 dan 4 dijumlahkan.",
+          "Tulis 2³ × 2⁴ = 2^(3+4) = 2⁷.",
+          "Hitung 2⁷ = 128. Pemeriksaan dengan perkalian berulang juga masuk akal: tiga faktor 2 ditambah empat faktor 2 menjadi tujuh faktor 2."
+        ],
+        "result": "Hasilnya 128. Kuncinya bukan mengalikan pangkat, melainkan menjumlahkannya karena bilangan pokok yang sama sedang dikalikan."
+      },
+      "tips": [
+        "Lingkari bilangan pokok dan beri garis bawah pada pangkatnya. Lakukan ini sebelum menghitung supaya kamu memilih aturan berdasarkan operasi yang benar.",
+        "Uji satu perubahan pangkat dengan menulis bentuk perkalian berulang jika kamu ragu. Cara ini membantu membedakan aturan perkalian dan pangkat dari pangkat.",
+        "Jangan buru-buru memilih opsi. Cocokkan bentuk aljabar dan hitungan angkanya, lalu pastikan tanda negatif atau pangkat nol tidak terlewat."
+      ],
+      "commonMistakes": [
+        "Jangan menjumlahkan pangkat jika bilangan pokoknya berbeda. Aturan a^m × a^n = a^(m+n) berlaku saat bilangan pokoknya sama.",
+        "Jangan menganggap (a^m)^n sama dengan a^(m+n). Pada pangkat dari pangkat, pangkatnya dikalikan; tulis tanda kurung agar susunannya jelas."
+      ],
+      "primaryLink": {
+        "title": "Pelajari konsep dan sifat-sifat eksponen",
+        "href": "/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
+      },
+      "relatedLinks": [
+        {
+          "title": "Latihan persamaan eksponen",
+          "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
+          "description": "Lanjutkan ke halaman latihan persamaan eksponen setelah nyaman memakai aturan perpangkatan."
+        },
+        {
+          "title": "Konsep dan sifat-sifat logaritma",
+          "href": "/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma",
+          "description": "Buka materi buku animasi untuk meninjau konsep logaritma dalam topik yang sama."
+        }
+      ]
+    }
   ]
 }

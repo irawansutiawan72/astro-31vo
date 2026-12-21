@@ -50,7 +50,13 @@ function contentWordCount(page) {
 
 async function main() {
   const content = JSON.parse(await readFile(CONTENT_FILE, "utf8"));
-  const pages = [content.homepage, ...content.materiHubs, content.featureIndex, ...content.features];
+  const pages = [
+    content.homepage,
+    ...content.materiHubs,
+    content.featureIndex,
+    ...content.features,
+    ...(content.practiceGuides ?? []),
+  ];
   const eligiblePaths = pages
     .filter((page) => contentWordCount(page) >= 250)
     .map((page) => page.route);
