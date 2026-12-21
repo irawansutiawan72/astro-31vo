@@ -2,10 +2,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getPublicFeatureImagePaths } from "./public-feature-images.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = process.env.SEO_STATIC_OUT_DIR ?? path.join(ROOT, "dist", "public");
 const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "data", "seoContent.json");
+const AVAILABLE_FEATURE_IMAGE_PATHS = new Set(getPublicFeatureImagePaths(path.join(ROOT, "public")));
 
 function escapeHtml(value) {
   return String(value)
@@ -74,6 +76,7 @@ function renderFeature(feature) {
   const steps = (items) => `<ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
   const exampleSteps = feature.example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
   const images = feature.images
+    .filter(({ src }) => AVAILABLE_FEATURE_IMAGE_PATHS.has(src))
     .map(({ src, alt, caption }) => `<figure class="my-6 overflow-hidden rounded-xl border border-border bg-card/70"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" class="h-auto w-full object-contain" /><figcaption class="px-4 py-3 text-sm text-muted-foreground">${escapeHtml(caption)}</figcaption></figure>`)
     .join("");
   const related = feature.relatedLinks

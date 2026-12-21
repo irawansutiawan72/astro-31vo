@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { visualizer } from "rollup-plugin-visualizer";
+import { getPublicFeatureImagePaths } from "./scripts/public-feature-images.mjs";
 
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
@@ -12,11 +13,18 @@ const port = Number(process.env.PORT || "18860");
 const basePath = process.env.BASE_PATH || "/";
 
 const IS_DEV = process.env.NODE_ENV !== "production";
+const availableFeatureImagePaths = getPublicFeatureImagePaths(
+  path.resolve(import.meta.dirname, "public"),
+);
 
 export default defineConfig({
   base: basePath,
 
   envPrefix: ["VITE_"],
+
+  define: {
+    __FEATURE_IMAGE_PATHS__: JSON.stringify(availableFeatureImagePaths),
+  },
 
   optimizeDeps: {
     noDiscovery: true,
