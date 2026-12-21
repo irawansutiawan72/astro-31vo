@@ -1,4 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useNavigate } from "react-router-dom";
+import type { MouseEvent } from "react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
@@ -60,12 +62,32 @@ const allTopics: Topic[] = [
 ];
 
 const TKAModulPemantapanPage = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
   const handleClick = (name: string) => {
     const path = routes[name];
-    if (path) { playPopSound(); navigate(path); }
+    if (path) {
+      playPopSound();
+      if (isNativeApp) navigate(path);
+    }
+  };
+  const handleTopicMouseEnter = (event: MouseEvent<HTMLElement>) => {
+    event.currentTarget.style.background = isWhite
+      ? "rgba(255,255,255,0.25)"
+      : "rgba(34,211,238,0.08)";
+    event.currentTarget.style.border = isWhite
+      ? "1px solid rgba(255,255,255,0.45)"
+      : "1px solid rgba(34,211,238,0.3)";
+  };
+  const handleTopicMouseLeave = (event: MouseEvent<HTMLElement>) => {
+    event.currentTarget.style.background = isWhite
+      ? "rgba(255,255,255,0.12)"
+      : "rgba(255,255,255,0.04)";
+    event.currentTarget.style.border = isWhite
+      ? "1px solid rgba(255,255,255,0.22)"
+      : "1px solid rgba(255,255,255,0.07)";
   };
 
   return (
@@ -122,17 +144,13 @@ const TKAModulPemantapanPage = () => {
           }}>
           <div className="px-3 py-3 flex flex-col gap-1.5">
             {allTopics.map((topic, ti) => {
-              const hasRoute = !!routes[topic.name];
-              return (
-                <button
-                  key={topic.name}
-                  onClick={() => handleClick(topic.name)}
-                  disabled={!hasRoute}
-                  className={`tka-menu-item group flex items-center gap-3 w-full rounded-xl px-4 py-3 text-left transition-all duration-200
+              const path = routes[topic.name];
+              const hasRoute = Boolean(path);
+              const className = `tka-menu-item group flex items-center gap-3 w-full rounded-xl px-4 py-3 text-left transition-all duration-200
                     ${hasRoute
                       ? "cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-                      : "cursor-not-allowed opacity-35"}`}
-                  style={hasRoute ? (isWhite ? {
+                      : "cursor-not-allowed opacity-35"}`;
+              const style = hasRoute ? (isWhite ? {
                     background: "rgba(255,255,255,0.12)",
                     border: "1px solid rgba(255,255,255,0.22)",
                   } : {
@@ -144,20 +162,9 @@ const TKAModulPemantapanPage = () => {
                   } : {
                     background: "rgba(255,255,255,0.02)",
                     border: "1px solid rgba(255,255,255,0.04)",
-                  })}
-                  onMouseEnter={e => {
-                    if (hasRoute) {
-                      (e.currentTarget as HTMLButtonElement).style.background = isWhite ? "rgba(255,255,255,0.25)" : "rgba(34,211,238,0.08)";
-                      (e.currentTarget as HTMLButtonElement).style.border = isWhite ? "1px solid rgba(255,255,255,0.45)" : "1px solid rgba(34,211,238,0.3)";
-                    }
-                  }}
-                  onMouseLeave={e => {
-                    if (hasRoute) {
-                      (e.currentTarget as HTMLButtonElement).style.background = isWhite ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.04)";
-                      (e.currentTarget as HTMLButtonElement).style.border = isWhite ? "1px solid rgba(255,255,255,0.22)" : "1px solid rgba(255,255,255,0.07)";
-                    }
-                  }}
-                >
+                  });
+              const topicContent = (
+                <>
                   {/* Number */}
                   <span className="shrink-0 w-6 h-6 rounded-md flex items-center justify-center font-display font-bold text-[10px]"
                     style={isWhite ? { background: "rgba(30,58,138,0.08)", color: "#1e3a8a", border: "1px solid rgba(30,58,138,0.2)" } : { background: "rgba(34,211,238,0.1)", color: "#22d3ee", border: "1px solid rgba(34,211,238,0.2)" }}>
@@ -184,6 +191,31 @@ const TKAModulPemantapanPage = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
                   )}
+                </>
+              );
+              return hasRoute && path && !isNativeApp ? (
+                <Link
+                  key={topic.name}
+                  to={path}
+                  onClick={() => handleClick(topic.name)}
+                  className={`${className} no-underline`}
+                  style={style}
+                  onMouseEnter={handleTopicMouseEnter}
+                  onMouseLeave={handleTopicMouseLeave}
+                >
+                  {topicContent}
+                </Link>
+              ) : (
+                <button
+                  key={topic.name}
+                  onClick={() => handleClick(topic.name)}
+                  disabled={!hasRoute}
+                  className={className}
+                  style={style}
+                  onMouseEnter={hasRoute ? handleTopicMouseEnter : undefined}
+                  onMouseLeave={hasRoute ? handleTopicMouseLeave : undefined}
+                >
+                  {topicContent}
                 </button>
               );
             })}

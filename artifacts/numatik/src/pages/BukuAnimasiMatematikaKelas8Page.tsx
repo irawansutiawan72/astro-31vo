@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -18,6 +19,7 @@ const TOPICS = [
 ] as const;
 
 const BukuAnimasiMatematikaKelas8Page = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -36,18 +38,34 @@ const BukuAnimasiMatematikaKelas8Page = () => {
 
         <div className="flex flex-col gap-3 animate-slide-up">
           {TOPICS.map((topic, i) => (
-            <button
-              key={topic.key}
-              onClick={() => { playPopSound(); navigate(topic.path); }}
-              className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
+            isNativeApp ? (
+              <button
+                key={topic.key}
+                onClick={() => { playPopSound(); navigate(topic.path); }}
+                className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
                 hover:border-primary/60 transition-all duration-300
                 cursor-pointer text-left animate-slide-up"
-              style={{ animationDelay: `${i * 0.03}s` }}
-            >
-              <BookOpen className="w-5 h-5 text-primary shrink-0 group-hover:scale-110 transition-transform" />
-              <span className="font-body text-sm text-white">{t(`materiMatematika.topics.kelas8.${topic.key}`)}</span>
-              <span className="ml-auto text-xs text-primary font-display">{t("materiMatematika.study")}</span>
-            </button>
+                style={{ animationDelay: `${i * 0.03}s` }}
+              >
+                <BookOpen className="w-5 h-5 text-primary shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="font-body text-sm text-white">{t(`materiMatematika.topics.kelas8.${topic.key}`)}</span>
+                <span className="ml-auto text-xs text-primary font-display">{t("materiMatematika.study")}</span>
+              </button>
+            ) : (
+              <Link
+                key={topic.key}
+                to={topic.path}
+                onClick={playPopSound}
+                className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
+                hover:border-primary/60 transition-all duration-300
+                cursor-pointer text-left animate-slide-up no-underline"
+                style={{ animationDelay: `${i * 0.03}s` }}
+              >
+                <BookOpen className="w-5 h-5 text-primary shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="font-body text-sm text-white">{t(`materiMatematika.topics.kelas8.${topic.key}`)}</span>
+                <span className="ml-auto text-xs text-primary font-display">{t("materiMatematika.study")}</span>
+              </Link>
+            )
           ))}
         </div>
 

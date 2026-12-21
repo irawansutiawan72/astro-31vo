@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import { Capacitor } from "@capacitor/core";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import {
@@ -12,7 +13,7 @@ import {
   Trophy,
   ShieldCheck,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useJenjang } from "@/hooks/useJenjang";
@@ -196,6 +197,7 @@ const allTopics: Topic[] = [
 ];
 
 const TKASDMenuPage = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { isDark, theme } = useTheme();
   const outerBg = isDark
@@ -235,36 +237,66 @@ const TKASDMenuPage = () => {
         </header>
 
         <section aria-label="Submenu Tes Kemampuan Akademik SD">
-          <button
-            type="button"
-            onClick={() => {
-              playPopSound();
-              navigate("/tka/sd/soal-pembahasan-2025-2026");
-            }}
-            className={`group flex w-full items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 ${
+          {isNativeApp ? (
+            <button
+              type="button"
+              onClick={() => {
+                playPopSound();
+                navigate("/tka/sd/soal-pembahasan-2025-2026");
+              }}
+              className={`group flex w-full items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 ${
+                isDark
+                  ? "border-amber-500/35 bg-card/70 text-white hover:bg-amber-500/10"
+                  : "border-amber-300 bg-white text-gray-800 shadow-sm hover:bg-amber-50"
+              }`}
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
+                <Trophy className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-sm font-bold leading-snug text-amber-600">
+                  Soal dan Pembahasan TKA Matematika 2025 - 2026
+                </span>
+                <span
+                  className={`mt-1 block text-xs ${isDark ? "text-white/55" : "text-gray-500"}`}
+                >
+                  30 soal · SD/MI
+                </span>
+              </span>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-amber-500 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </button>
+          ) : (
+            <Link
+              to="/tka/sd/soal-pembahasan-2025-2026"
+              onClick={playPopSound}
+              className={`group flex w-full items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 no-underline ${
               isDark
                 ? "border-amber-500/35 bg-card/70 text-white hover:bg-amber-500/10"
                 : "border-amber-300 bg-white text-gray-800 shadow-sm hover:bg-amber-50"
             }`}
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
-              <Trophy className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-display text-sm font-bold leading-snug text-amber-600">
-                Soal dan Pembahasan TKA Matematika 2025 - 2026
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-500">
+                <Trophy className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span
-                className={`mt-1 block text-xs ${isDark ? "text-white/55" : "text-gray-500"}`}
-              >
-                30 soal · SD/MI
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-sm font-bold leading-snug text-amber-600">
+                  Soal dan Pembahasan TKA Matematika 2025 - 2026
+                </span>
+                <span
+                  className={`mt-1 block text-xs ${isDark ? "text-white/55" : "text-gray-500"}`}
+                >
+                  30 soal · SD/MI
+                </span>
               </span>
-            </span>
-            <ChevronRight
-              className="h-4 w-4 shrink-0 text-amber-500 transition-transform group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </button>
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-amber-500 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          )}
         </section>
 
         <button
@@ -284,6 +316,7 @@ const TKASDMenuPage = () => {
 };
 
 const TKAPage = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const [jenjang] = useJenjang();
   const { theme } = useTheme();
@@ -331,7 +364,7 @@ const TKAPage = () => {
     color: isWhite ? "#1e3a8a" : "#22d3ee",
     opacity: 0.5,
   };
-  const handleMenuItemMouseEnter = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleMenuItemMouseEnter = (event: MouseEvent<HTMLElement>) => {
     event.currentTarget.style.background = isWhite
       ? "rgba(0,119,182,0.08)"
       : "rgba(34,211,238,0.08)";
@@ -339,7 +372,7 @@ const TKAPage = () => {
       ? "1px solid rgba(0,119,182,0.3)"
       : "1px solid rgba(34,211,238,0.3)";
   };
-  const handleMenuItemMouseLeave = (event: MouseEvent<HTMLButtonElement>) => {
+  const handleMenuItemMouseLeave = (event: MouseEvent<HTMLElement>) => {
     event.currentTarget.style.background = menuItemStyle.background;
     event.currentTarget.style.border = menuItemStyle.border;
   };
@@ -363,8 +396,17 @@ const TKAPage = () => {
     if (path) {
       sessionStorage.setItem("tka_showModul", "true");
       playPopSound();
-      navigate(path);
+      if (isNativeApp) navigate(path);
     }
+  };
+  const handlePredictionClick = (pkg: (typeof packages)[number]) => {
+    sessionStorage.setItem("tka_last_package_v2", String(pkg.id));
+    playPopSound();
+    if (isNativeApp) navigate(pkg.path);
+  };
+  const handleTryOutClick = (pkg: (typeof tryOutPackages)[number]) => {
+    playPopSound();
+    if (isNativeApp) navigate(pkg.path);
   };
 
   const toggleModul = () => {
@@ -458,15 +500,11 @@ const TKAPage = () => {
                   {allTopics
                     .filter((topic) => routes[topic.name])
                     .map((topic, ti) => {
-                      return (
-                        <button
-                          key={topic.name}
-                          onClick={() => handleTopicClick(topic.name)}
-                          className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-                          style={menuItemStyle}
-                          onMouseEnter={handleMenuItemMouseEnter}
-                          onMouseLeave={handleMenuItemMouseLeave}
-                        >
+                      const path = routes[topic.name];
+                      if (!path) return null;
+                      const itemClassName = "tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0";
+                      const itemContent = (
+                        <>
                           <span
                             className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
                             style={menuNumberStyle}
@@ -496,7 +534,31 @@ const TKAPage = () => {
                               d="M9 5l7 7-7 7"
                             />
                           </svg>
+                        </>
+                      );
+                      return isNativeApp ? (
+                        <button
+                          key={topic.name}
+                          onClick={() => handleTopicClick(topic.name)}
+                          className={itemClassName}
+                          style={menuItemStyle}
+                          onMouseEnter={handleMenuItemMouseEnter}
+                          onMouseLeave={handleMenuItemMouseLeave}
+                        >
+                          {itemContent}
                         </button>
+                      ) : (
+                        <Link
+                          key={topic.name}
+                          to={path}
+                          onClick={() => handleTopicClick(topic.name)}
+                          className={`${itemClassName} no-underline`}
+                          style={menuItemStyle}
+                          onMouseEnter={handleMenuItemMouseEnter}
+                          onMouseLeave={handleMenuItemMouseLeave}
+                        >
+                          {itemContent}
+                        </Link>
                       );
                     })}
                 </div>
@@ -544,23 +606,9 @@ const TKAPage = () => {
                 style={menuSurfaceStyle}
               >
                 <div className="px-2.5 py-2.5 flex flex-col gap-1">
-                  {packages.map((pkg) => (
-                    <button
-                      key={pkg.id}
-                      id={`tka-prediction-package-${pkg.id}`}
-                      onClick={() => {
-                        sessionStorage.setItem(
-                          "tka_last_package_v2",
-                          String(pkg.id),
-                        );
-                        playPopSound();
-                        navigate(pkg.path);
-                      }}
-                      className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-                      style={menuItemStyle}
-                      onMouseEnter={handleMenuItemMouseEnter}
-                      onMouseLeave={handleMenuItemMouseLeave}
-                    >
+                  {packages.map((pkg) => {
+                    const itemContent = (
+                      <>
                       <span
                         className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
                         style={menuNumberStyle}
@@ -593,8 +641,34 @@ const TKAPage = () => {
                         style={menuItemArrowStyle}
                         aria-hidden="true"
                       />
-                    </button>
-                  ))}
+                      </>
+                    );
+                    const itemProps = {
+                      id: `tka-prediction-package-${pkg.id}`,
+                      onClick: () => handlePredictionClick(pkg),
+                      style: menuItemStyle,
+                      onMouseEnter: handleMenuItemMouseEnter,
+                      onMouseLeave: handleMenuItemMouseLeave,
+                    };
+                    return isNativeApp ? (
+                      <button
+                        key={pkg.id}
+                        {...itemProps}
+                        className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
+                      >
+                        {itemContent}
+                      </button>
+                    ) : (
+                      <Link
+                        key={pkg.id}
+                        to={pkg.path}
+                        {...itemProps}
+                        className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 no-underline"
+                      >
+                        {itemContent}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -640,18 +714,9 @@ const TKAPage = () => {
                 style={menuSurfaceStyle}
               >
                 <div className="px-2.5 py-2.5 flex flex-col gap-1">
-                  {tryOutPackages.map((pkg) => (
-                    <button
-                      key={pkg.id}
-                      onClick={() => {
-                        playPopSound();
-                        navigate(pkg.path);
-                      }}
-                      className="tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-                      style={menuItemStyle}
-                      onMouseEnter={handleMenuItemMouseEnter}
-                      onMouseLeave={handleMenuItemMouseLeave}
-                    >
+                  {tryOutPackages.map((pkg) => {
+                    const itemContent = (
+                      <>
                       <span
                         className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center font-display font-bold text-[9px]"
                         style={menuNumberStyle}
@@ -685,8 +750,34 @@ const TKAPage = () => {
                         style={menuItemArrowStyle}
                         aria-hidden="true"
                       />
-                    </button>
-                  ))}
+                      </>
+                    );
+                    const itemClassName = "tka-menu-item group flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-left transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0";
+                    return isNativeApp ? (
+                      <button
+                        key={pkg.id}
+                        onClick={() => handleTryOutClick(pkg)}
+                        className={itemClassName}
+                        style={menuItemStyle}
+                        onMouseEnter={handleMenuItemMouseEnter}
+                        onMouseLeave={handleMenuItemMouseLeave}
+                      >
+                        {itemContent}
+                      </button>
+                    ) : (
+                      <Link
+                        key={pkg.id}
+                        to={pkg.path}
+                        onClick={() => handleTryOutClick(pkg)}
+                        className={`${itemClassName} no-underline`}
+                        style={menuItemStyle}
+                        onMouseEnter={handleMenuItemMouseEnter}
+                        onMouseLeave={handleMenuItemMouseLeave}
+                      >
+                        {itemContent}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -698,29 +789,53 @@ const TKAPage = () => {
           className="mb-6 animate-slide-up"
           style={{ animationDelay: "0.20s" }}
         >
-          <button
-            onClick={() => {
-              playPopSound();
-              navigate("/tka/soal-asli-2025");
-            }}
-            className="btn gold"
-          >
-            <span className="ic">
-              <Trophy aria-hidden="true" />
-            </span>
-            <span className="gold-copy">
-              <span className="tt gold-title">
-                SOAL DAN PEMBAHASAN TKA MATEMATIKA 2025 - 2026
+          {isNativeApp ? (
+            <button
+              onClick={() => {
+                playPopSound();
+                navigate("/tka/soal-asli-2025");
+              }}
+              className="btn gold"
+            >
+              <span className="ic">
+                <Trophy aria-hidden="true" />
               </span>
-              <span className="gold-sub">
-                30 Soal · Soal Resmi · Tahun 2025 - 2026
+              <span className="gold-copy">
+                <span className="tt gold-title">
+                  SOAL DAN PEMBAHASAN TKA MATEMATIKA 2025 - 2026
+                </span>
+                <span className="gold-sub">
+                  30 Soal · Soal Resmi · Tahun 2025 - 2026
+                </span>
               </span>
-            </span>
-            <span className="gold-badge">ASLI</span>
-            <span className="gold-chevron">
-              <ChevronRight aria-hidden="true" />
-            </span>
-          </button>
+              <span className="gold-badge">ASLI</span>
+              <span className="gold-chevron">
+                <ChevronRight aria-hidden="true" />
+              </span>
+            </button>
+          ) : (
+            <Link
+              to="/tka/soal-asli-2025"
+              onClick={playPopSound}
+              className="btn gold no-underline"
+            >
+              <span className="ic">
+                <Trophy aria-hidden="true" />
+              </span>
+              <span className="gold-copy">
+                <span className="tt gold-title">
+                  SOAL DAN PEMBAHASAN TKA MATEMATIKA 2025 - 2026
+                </span>
+                <span className="gold-sub">
+                  30 Soal · Soal Resmi · Tahun 2025 - 2026
+                </span>
+              </span>
+              <span className="gold-badge">ASLI</span>
+              <span className="gold-chevron">
+                <ChevronRight aria-hidden="true" />
+              </span>
+            </Link>
+          )}
         </div>
 
         <div className="mt-8 text-center">

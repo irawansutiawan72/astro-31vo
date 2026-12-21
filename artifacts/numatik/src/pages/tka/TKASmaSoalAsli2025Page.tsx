@@ -1,4 +1,5 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BookOpen, ChevronRight, FileText } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -29,6 +30,7 @@ const packages = [
 ] as const;
 
 const TKASmaSoalAsli2025Page = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const selectedPackageNumber = pathname.endsWith("/paket-1")
@@ -79,30 +81,48 @@ const TKASmaSoalAsli2025Page = () => {
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {packages.map((item) => (
-            <button
-              key={item.number}
-              type="button"
-              onClick={() => {
-                playPopSound();
-                navigate(`/tka/sma-soal-asli-2025/paket-${item.number}`);
-              }}
-              className="group flex min-h-36 cursor-pointer flex-col rounded-2xl border-2 border-cyan-400/50 bg-gradient-to-b from-slate-700 to-slate-900 p-5 text-left text-white shadow-[0_5px_0_#0e2938,0_10px_20px_rgba(0,0,0,0.3)] transition-all duration-200 hover:-translate-y-1 hover:border-cyan-300 hover:from-slate-600 hover:to-slate-800 hover:shadow-[0_7px_0_#0e2938,0_14px_24px_rgba(34,211,238,0.2)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-            >
-              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/40 bg-cyan-400/15 font-display text-sm font-bold text-cyan-200">
-                <FileText className="h-5 w-5" />
-              </span>
-              <span className="flex w-full items-center justify-between gap-3 font-display text-lg font-bold">
-                {item.number === 1
-                  ? "Paket Soal Matematika Umum"
-                  : "Paket Matematika Lanjut"}
-                <ChevronRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
-              </span>
-              <span className="mt-2 text-xs leading-relaxed text-white/60">
-                Soal asli TKA SMA 2025 · 25 soal · Jawaban dan pembahasan
-              </span>
-            </button>
-          ))}
+          {packages.map((item) => {
+            const path = `/tka/sma-soal-asli-2025/paket-${item.number}`;
+            const cardContent = (
+              <>
+                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/40 bg-cyan-400/15 font-display text-sm font-bold text-cyan-200">
+                  <FileText className="h-5 w-5" />
+                </span>
+                <span className="flex w-full items-center justify-between gap-3 font-display text-lg font-bold">
+                  {item.number === 1
+                    ? "Paket Soal Matematika Umum"
+                    : "Paket Matematika Lanjut"}
+                  <ChevronRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                </span>
+                <span className="mt-2 text-xs leading-relaxed text-white/60">
+                  Soal asli TKA SMA 2025 · 25 soal · Jawaban dan pembahasan
+                </span>
+              </>
+            );
+            const className = "group flex min-h-36 cursor-pointer flex-col rounded-2xl border-2 border-cyan-400/50 bg-gradient-to-b from-slate-700 to-slate-900 p-5 text-left text-white shadow-[0_5px_0_#0e2938,0_10px_20px_rgba(0,0,0,0.3)] transition-all duration-200 hover:-translate-y-1 hover:border-cyan-300 hover:from-slate-600 hover:to-slate-800 hover:shadow-[0_7px_0_#0e2938,0_14px_24px_rgba(34,211,238,0.2)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300";
+            return isNativeApp ? (
+              <button
+                key={item.number}
+                type="button"
+                onClick={() => {
+                  playPopSound();
+                  navigate(path);
+                }}
+                className={className}
+              >
+                {cardContent}
+              </button>
+            ) : (
+              <Link
+                key={item.number}
+                to={path}
+                onClick={playPopSound}
+                className={`${className} no-underline`}
+              >
+                {cardContent}
+              </Link>
+            );
+          })}
         </div>
       </main>
     </div>
