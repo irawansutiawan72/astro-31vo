@@ -39,6 +39,7 @@ const BangunRuangSisiDatarPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={backLabel}
+      introSlug="bangun-ruang-sisi-datar"
     />
   );
 };

@@ -55,6 +55,7 @@ const RelasiFungsiPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={t.back}
+      introSlug="relasi-dan-fungsi"
     />
   );
 };

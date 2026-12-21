@@ -39,6 +39,7 @@ const TeoremaPythagorasPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={backLabel}
+      introSlug="teorema-pythagoras"
     />
   );
 };

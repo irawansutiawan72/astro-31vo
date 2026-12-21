@@ -355,6 +355,322 @@ export const BAB_INTROS = {
     tips:
       "Tuliskan anggota dengan teliti dan jangan menghitung anggota yang sama dua kali. Saat memakai diagram Venn, isi bagian irisan terlebih dahulu sebelum menghitung bagian luar.",
   },
+  "pola-bilangan": {
+    title: "Pola Bilangan",
+    intro:
+      "Di kelas 8, kamu mengamati aturan yang membuat susunan bilangan berkembang. Pola dapat terlihat pada ubin, baris kursi, atau pertumbuhan tabungan dengan tambahan tetap. Dengan mencatat perubahan antar suku, kamu bisa menjelaskan bentuk berikutnya dan menghitung suku tertentu tanpa menyusun semuanya satu per satu.",
+    subtopics: [
+      {
+        title: "PENGERTIAN POLA, BARISAN BILANGAN DAN POLA-POLA KHUSUS",
+        description:
+          "Kenali aturan susunan angka melalui perubahan yang berulang.",
+      },
+      {
+        title: "BARISAN DAN DERET ARITMETIKA",
+        description:
+          "Gunakan beda tetap untuk menentukan suku dan jumlahnya.",
+      },
+      {
+        title: "BARISAN DAN DERET GEOMETRI",
+        description:
+          "Amati rasio tetap saat nilai bertambah berlipat.",
+      },
+    ],
+    tips:
+      "Tuliskan beberapa suku awal dan hitung selisih atau rasionya. Uji aturanmu pada suku berikutnya sebelum memakai rumus; cara ini mencegah pola yang hanya cocok untuk dua angka pertama. Kaitkan aturan dengan susunan benda yang kamu amati.",
+  },
+  "koordinat-cartesius": {
+    title: "Koordinat Cartesius",
+    intro:
+      "Di kelas 8, bidang koordinat membantumu menunjukkan letak titik dengan pasangan bilangan. Peta sederhana, denah tempat duduk, dan posisi pada permainan dapat dibaca memakai arah mendatar serta tegak. Kamu akan belajar menyatakan posisi, membandingkan letak, dan menghitung jarak melalui gambar yang teratur.",
+    subtopics: [
+      {
+        title: "UNSUR-UNSUR PADA DIAGRAM KARTESIUS",
+        description:
+          "Kenali sumbu, titik asal, kuadran, dan pasangan koordinat.",
+      },
+      {
+        title: "POSISI RELATIF TITIK TERHADAP SEMBARANG TITIK ACUAN DAN SUATU GARIS",
+        description:
+          "Jelaskan letak titik dengan memilih acuan dan garis.",
+      },
+      {
+        title: "POSISI RELATIF TITIK TERHADAP TITIK ACUAN",
+        description:
+          "Bandingkan koordinat untuk membaca arah dari titik acuan.",
+      },
+      {
+        title: "POSISI RELATIF TITIK TERHADAP SUATU GARIS",
+        description:
+          "Tentukan sisi garis tempat sebuah titik berada.",
+      },
+      {
+        title: "JARAK ANTAR DUA TITIK DAN JARAK TITIK KE GARIS",
+        description:
+          "Gunakan koordinat untuk menghitung jarak pada bidang.",
+      },
+    ],
+    tips:
+      "Baca koordinat berurutan: mendatar dahulu, lalu tegak. Tandai titik asal dan skala pada kedua sumbu sebelum menggambar, kemudian cek posisi dengan bergerak satu arah pada satu waktu. Pastikan tanda negatif menunjukkan arah yang tepat.",
+  },
+  "relasi-dan-fungsi": {
+    title: "Relasi dan Fungsi",
+    intro:
+      "Di kelas 8, kamu mempelajari cara memasangkan anggota dua kelompok dan menentukan kapan pasangan itu disebut fungsi. Contohnya, tabel harga dapat memasangkan banyak barang dengan total biaya. Diagram, tabel, rumus, dan grafik memberi cara berbeda untuk melihat hubungan yang sama.",
+    subtopics: [
+      {
+        title: "PENGERTIAN RELASI DAN PENYAJIANNYA",
+        description:
+          "Hubungkan dua himpunan melalui pasangan, diagram, atau tabel.",
+      },
+      {
+        title: "PENGERTIAN FUNGSI DAN PENYAJIANNYA",
+        description:
+          "Periksa apakah setiap masukan memiliki satu keluaran.",
+      },
+      {
+        title: "MENENTUKAN BANYAK FUNGSI DAN KORESPONDENSI SATU-SATU",
+        description:
+          "Hitung kemungkinan pemetaan dan pasangan yang saling unik.",
+      },
+      {
+        title: "NOTASI DAN RUMUS FUNGSI",
+        description:
+          "Gunakan notasi untuk mencari keluaran dari masukan.",
+      },
+      {
+        title: "GRAFIK FUNGSI (PENGAYAAN)",
+        description:
+          "Baca pola hubungan melalui titik-titik pada grafik.",
+      },
+    ],
+    tips:
+      "Saat memeriksa fungsi, telusuri setiap anggota daerah asal satu per satu. Pastikan tidak ada masukan dengan dua keluaran; setelah itu, cocokkan tabel atau rumus dengan beberapa pasangan yang diketahui. Tuliskan daerah asal dan hasilnya dengan jelas.",
+  },
+  spldv: {
+    title: "Sistem Persamaan Linear Dua Variabel",
+    intro:
+      "Di kelas 8, kamu memakai dua persamaan untuk mencari dua nilai yang belum diketahui. Situasi seperti membandingkan harga dua jenis barang dapat ditulis sebagai model SPLDV. Jawaban yang dicari harus memenuhi kedua persamaan sekaligus, bukan hanya salah satunya, dengan teliti.",
+    subtopics: [
+      {
+        title: "DEFINISI DAN BENTUK UMUM SPLDV BESERTA KAITANNYA DENGAN PLDV",
+        description:
+          "Kenali dua persamaan linear dengan dua variabel.",
+      },
+      {
+        title: "PENYELESAIAN SPLDV DENGAN METODE GRAFIK",
+        description:
+          "Temukan solusi pada titik potong dua garis.",
+      },
+      {
+        title: "PENYELESAIAN SPLDV DENGAN METODE SUBSTITUSI",
+        description:
+          "Ganti satu variabel menggunakan persamaan yang setara.",
+      },
+      {
+        title: "PENYELESAIAN SPLDV DENGAN METODE ELIMINASI",
+        description:
+          "Hilangkan satu variabel dengan menjumlahkan persamaan.",
+      },
+      {
+        title: "PENYELESAIAN SPLDV DENGAN METODE CAMPURAN",
+        description:
+          "Pilih eliminasi dan substitusi sesuai langkah termudah.",
+      },
+      {
+        title: "MEMBUAT MODEL DARI PERMASALAHAN YANG BERKAITAN DENGAN SPLDV",
+        description:
+          "Terjemahkan informasi cerita menjadi dua persamaan.",
+      },
+      {
+        title: "PENYELESAIAN MASALAH YANG BERKAITAN DENGAN SPLDV",
+        description:
+          "Tafsirkan pasangan solusi sesuai pertanyaan pada cerita.",
+      },
+    ],
+    tips:
+      "Tentukan arti setiap variabel sebelum menulis persamaan. Setelah menemukan pasangan nilai, substitusikan ke dua persamaan dan periksa apakah hasilnya benar-benar seimbang. Gunakan satuan dan konteks untuk menafsirkan jawaban dengan tepat.",
+  },
+  "persamaan-garis-lurus": {
+    title: "Persamaan Garis Lurus",
+    intro:
+      "Di kelas 8, kamu menghubungkan persamaan dengan garis pada bidang koordinat. Gradien menggambarkan perubahan satu besaran terhadap besaran lain, misalnya jarak yang ditempuh dari waktu ke waktu. Dari beberapa informasi, kamu dapat menggambar garis dan menentukan persamaannya dengan cermat pada bidang koordinat.",
+    subtopics: [
+      {
+        title: "GRAFIK PERSAMAAN GARIS LURUS",
+        description:
+          "Gambarkan pasangan titik yang memenuhi persamaan garis.",
+      },
+      {
+        title: "GRADIEN (KEMIRINGAN GARIS)",
+        description:
+          "Bandingkan perubahan vertikal dan horizontal pada garis.",
+      },
+      {
+        title: "HUBUNGAN 2 GARIS",
+        description:
+          "Kenali garis sejajar, berpotongan, atau saling tegak lurus.",
+      },
+      {
+        title: "MENENTUKAN PERSAMAAN GARIS LURUS",
+        description:
+          "Susun persamaan dari gradien dan titik yang diketahui.",
+      },
+      {
+        title: "APLIKASI PERSAMAAN GARIS PADA SOAL KONTEKSTUAL",
+        description:
+          "Modelkan perubahan tetap dalam situasi sehari-hari.",
+      },
+    ],
+    tips:
+      "Pilih dua titik yang mudah dibaca untuk menghitung gradien. Catat perubahan naik atau turun beserta gerak mendatarnya, lalu cek persamaan dengan memasukkan kembali koordinat titik. Cocokkan tanda gradien dengan arah garis pada grafik.",
+  },
+  "teorema-pythagoras": {
+    title: "Teorema Pythagoras",
+    intro:
+      "Di kelas 8, kamu menggunakan hubungan panjang sisi pada segitiga siku-siku. Teorema ini dapat membantu memperkirakan jarak diagonal, seperti panjang tangga yang bersandar pada dinding. Kenali dahulu sisi miring dan sudut siku-sikunya agar perhitungan tepat, lalu tulis satuannya secara runtut.",
+    subtopics: [
+      {
+        title: "PEMBUKTIAN TEOREMA PYTHAGORAS DAN MENGHITUNG PANJANG SISI SEGITIGA SIKU-SIKU",
+        description:
+          "Hubungkan kuadrat sisi-sisi untuk mencari panjang yang hilang.",
+      },
+      {
+        title: "TRIPLE PYTHAGORAS",
+        description:
+          "Kenali kelompok tiga panjang sisi yang memenuhi teorema.",
+      },
+      {
+        title: "PYTHAGORAS DAN JENIS-JENIS SEGITIGA",
+        description:
+          "Gunakan perbandingan kuadrat sisi untuk mengenali segitiga.",
+      },
+      {
+        title: "PERBANDINGAN SISI SEGITIGA SIKU-SIKU SUDUT KHUSUS",
+        description:
+          "Manfaatkan rasio sisi pada sudut khusus tertentu.",
+      },
+      {
+        title: "PENERAPAN TEOREMA PYTHAGORAS PADA MASALAH KONTEKSTUAL",
+        description:
+          "Modelkan jarak diagonal pada benda atau denah.",
+      },
+    ],
+    tips:
+      "Tandai sudut siku-siku, lalu cari sisi yang berhadapan dengannya: itulah sisi miring. Buat sketsa dan periksa bahwa hasil panjang tidak lebih pendek dari sisi-sisi lainnya. Gunakan satuan yang sama pada semua panjang sisi.",
+  },
+  lingkaran: {
+    title: "Lingkaran",
+    intro:
+      "Di kelas 8, kamu mempelajari unsur dan ukuran lingkaran yang sering terlihat pada roda, jam, serta benda berbentuk bundar. Hubungan jari-jari, diameter, sudut, busur, dan luas membantu menjelaskan ukuran bagian maupun seluruh lingkaran. Pahami tiap unsur sebelum memilih rumus yang tepat.",
+    subtopics: [
+      {
+        title: "UNSUR-UNSUR LINGKARAN",
+        description:
+          "Kenali pusat, jari-jari, diameter, tali busur, dan busur.",
+      },
+      {
+        title: "KELILING DAN LUAS LINGKARAN",
+        description:
+          "Hitung panjang tepi dan daerah yang dibatasi lingkaran.",
+      },
+      {
+        title: "KAITAN LINGKARAN DENGAN BANGUN DATAR LAINNYA",
+        description:
+          "Uraikan luas gabungan lingkaran dan bangun datar.",
+      },
+      {
+        title: "LINGKARAN DALAM DAN LINGKARAN LUAR SEGITIGA (PENGAYAAN)",
+        description:
+          "Amati lingkaran yang menyinggung sisi atau titik segitiga.",
+      },
+      {
+        title: "PANJANG BUSUR DAN LUAS JURING",
+        description:
+          "Tentukan bagian lingkaran dari besar sudut pusat.",
+      },
+      {
+        title: "SUDUT PUSAT DAN SUDUT KELILING",
+        description:
+          "Hubungkan sudut pada pusat dengan sudut di keliling.",
+      },
+      {
+        title: "PENERAPAN KONSEP LINGKARAN PADA PERMASALAHAN KONTEKSTUAL",
+        description:
+          "Pilih ukuran lingkaran yang sesuai dengan konteks soal.",
+      },
+    ],
+    tips:
+      "Bedakan jari-jari dan diameter sebelum memasukkan nilai ke rumus. Pada busur atau juring, cocokkan sudut pusat dengan bagian lingkaran yang ditanyakan dan tuliskan satuannya. Periksa apakah hasil luas atau keliling sesuai kebutuhan.",
+  },
+  "garis-singgung-lingkaran": {
+    title: "Garis Singgung Lingkaran",
+    intro:
+      "Di kelas 8, kamu mempelajari garis yang menyentuh lingkaran tepat pada satu titik. Gagasan ini juga muncul pada roda, sabuk, atau lintasan yang menyinggung lingkaran. Dengan menggambar jari-jari ke titik sentuh, hubungan tegak lurus membantu menentukan panjang yang belum diketahui.",
+    subtopics: [
+      {
+        title: "PENGERTIAN DAN SIFAT GARIS SINGGUNG LINGKARAN",
+        description:
+          "Kenali titik singgung dan hubungan garis dengan jari-jari.",
+      },
+      {
+        title: "MENGHITUNG PANJANG GARIS SINGGUNG DARI TITIK DI LUAR LINGKARAN",
+        description:
+          "Gunakan segitiga siku-siku untuk mencari panjang singgung.",
+      },
+      {
+        title: "GARIS SINGGUNG PERSEKUTUAN LUAR (GSPL)",
+        description:
+          "Tentukan jarak garis singgung pada dua lingkaran.",
+      },
+      {
+        title: "GARIS SINGGUNG PERSEKUTUAN DALAM (GSPD)",
+        description:
+          "Perhitungkan jumlah jari-jari pada garis singgung dalam.",
+      },
+      {
+        title: "SABUK LILITAN MINIMAL (PENERAPAN)",
+        description:
+          "Hitung bagian lurus dan lengkung lintasan sabuk.",
+      },
+    ],
+    tips:
+      "Tarik jari-jari ke titik singgung dan tandai sudut siku-siku. Pada dua lingkaran, tulis jarak pusat serta jari-jarinya dulu agar rumus luar dan dalam tidak tertukar. Gambar garis bantu sebelum menentukan panjang.",
+  },
+  "bangun-ruang-sisi-datar": {
+    title: "Bangun Ruang Sisi Datar",
+    intro:
+      "Di kelas 8, kamu mengenali bangun ruang yang dibatasi bidang datar melalui benda seperti kotak, dadu, dan kemasan. Perhatikan sisi, rusuk, titik sudut, serta ukuran sebelum menghitung luas permukaan atau volume. Sketsa membantu melihat bagian yang tersembunyi dan memahami bentuknya.",
+    subtopics: [
+      {
+        title: "KUBUS",
+        description:
+          "Hitung luas dan volume dari rusuk yang sama panjang.",
+      },
+      {
+        title: "BALOK",
+        description:
+          "Gunakan panjang, lebar, dan tinggi untuk mengukur kotak.",
+      },
+      {
+        title: "PRISMA",
+        description:
+          "Hubungkan bentuk alas dengan luas sisi dan volume.",
+      },
+      {
+        title: "LIMAS",
+        description:
+          "Pelajari alas, sisi tegak, tinggi, dan volumenya.",
+      },
+      {
+        title: "BANGUN RUANG SISI DATAR GABUNGAN",
+        description:
+          "Pisahkan bentuk gabungan agar luas atau volume terhitung.",
+      },
+    ],
+    tips:
+      "Buat gambar dan beri nama setiap ukuran sebelum memilih rumus. Untuk bangun gabungan, tandai bidang yang menempel karena bidang itu biasanya tidak dihitung sebagai permukaan luar. Periksa kembali satuan volume dan luas.",
+  },
 } as const;
 
 export type BabIntroSlug = keyof typeof BAB_INTROS;

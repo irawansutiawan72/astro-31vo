@@ -58,6 +58,7 @@ const SPLDVPage = () => {
       subtopics={t.subtopics}
       backPath="/buku-animasi-matematika/kelas-8"
       backLabel={t.backLabel}
+      introSlug="spldv"
     />
   );
 };
