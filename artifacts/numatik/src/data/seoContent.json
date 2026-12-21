@@ -811,6 +811,61 @@
           "description": "Buka materi buku animasi untuk meninjau konsep logaritma dalam topik yang sama."
         }
       ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-smp",
+      "route": "/tugas-latihan-mandiri/bilangan-bulat",
+      "title": "Latihan Mandiri Bilangan Bulat SMP | NUMATIK",
+      "description": "Panduan latihan bilangan bulat kelas 7 tentang operasi hitung, operasi campuran, KPK, dan FPB.",
+      "h1": "Ayo Berlatih Bilangan Bulat SMP",
+      "intro": "Ayo taklukkan bilangan bulat sedikit demi sedikit! Halaman Tugas-Latihan Mandiri ini mengajakmu memilih topik kelas 7 yang ingin dilatih, bukan menumpuk semua operasi sekaligus. Kartu topiknya mencantumkan penjumlahan 8 soal, pengurangan 5, perkalian 5, pembagian 5, operasi campuran 15, serta KPK dan FPB 10 soal. Pilih bagian yang sedang dipelajari, siapkan kertas, dan tulis langkahmu dengan rapi.",
+      "images": [],
+      "takeaways": [
+        "Pada garis bilangan, angka yang lebih ke kanan bernilai lebih besar. Jadi, -2 lebih besar daripada -6 walaupun nilai mutlak 6 lebih besar daripada 2.",
+        "Saat menjumlahkan dan mengurangkan, perhatikan tanda bilangan serta tanda operasinya. Mengurangkan bilangan negatif dapat diubah menjadi penjumlahan bilangan positif.",
+        "Dalam perkalian dan pembagian, hasil dua bilangan bertanda sama adalah positif; hasil dengan tanda berbeda adalah negatif. Hitung nilai angkanya setelah menentukan tanda.",
+        "Menu latihan menyediakan enam pilihan: penjumlahan, pengurangan, perkalian, pembagian, operasi campuran, dan KPK-FPB. Kamu dapat memilih satu sesuai kebutuhanmu."
+      ],
+      "steps": [
+        "Pilih satu kartu topik pada halaman Bilangan Bulat. Mulailah dari operasi yang sedang dipelajari atau bagian yang masih membuatmu ragu.",
+        "Baca satu soal dan tandai tanda negatif, tanda operasi, serta angka penting. Jika soal memuat beberapa operasi, tulis urutannya sebelum menghitung.",
+        "Kerjakan di kertas satu langkah per baris. Untuk operasi dengan bilangan negatif, kamu bisa menggambar garis bilangan atau menuliskan perubahan tanda secara eksplisit.",
+        "Setelah mencoba satu topik, kembali ke daftar dan pilih latihan berikutnya. Ulangi bagian yang sulit, lalu cek kembali hitunganmu dengan memasukkan hasil ke soal awal."
+      ],
+      "example": {
+        "prompt": "Hitung -6 - (-4). Perhatikan bahwa bilangan kedua negatif dan sedang dikurangkan.",
+        "steps": [
+          "Ubah pengurangan bilangan negatif menjadi penjumlahan lawannya: -6 - (-4) = -6 + 4.",
+          "Mulai dari -6 pada garis bilangan. Menambahkan 4 berarti bergerak empat langkah ke kanan.",
+          "Posisi akhirnya adalah -2, sehingga -6 - (-4) = -2."
+        ],
+        "result": "Hasilnya -2. Menuliskan perubahan operasi lebih dulu membantu menghindari kekeliruan tanda."
+      },
+      "tips": [
+        "Lingkari tanda negatif dan beri jarak antara tanda operasi dengan bilangan. Tampilan yang rapi memudahkanmu membedakan, misalnya, pengurangan dan bilangan negatif.",
+        "Saat mengerjakan operasi campuran, ikuti urutan operasi: kerjakan tanda kurung, perkalian atau pembagian, lalu penjumlahan atau pengurangan.",
+        "Untuk KPK dan FPB, tulis kelipatan atau faktor yang sedang dibandingkan. Jangan hanya menebak angka yang tampak cocok."
+      ],
+      "commonMistakes": [
+        "Jangan menganggap bilangan negatif dengan angka yang lebih besar selalu bernilai lebih besar. Bandingkan posisinya pada garis bilangan.",
+        "Jangan mengubah tanda tanpa melihat operasi. Tulis ulang bentuk seperti -6 - (-4) menjadi -6 + 4 sebelum menghitung."
+      ],
+      "primaryLink": {
+        "title": "Pelajari materi bilangan bulat kelas 7",
+        "href": "/buku-animasi-matematika/bilangan-bulat"
+      },
+      "relatedLinks": [
+        {
+          "title": "Latihan penjumlahan bilangan bulat",
+          "href": "/tugas-latihan-mandiri/bilangan-bulat/penjumlahan",
+          "description": "Buka subtopik penjumlahan untuk berlatih menghitung bilangan positif dan negatif."
+        },
+        {
+          "title": "LKPD bilangan bulat",
+          "href": "/lkpd/bilangan-bulat",
+          "description": "Coba lembar kerja bilangan bulat sebagai kegiatan belajar tambahan."
+        }
+      ]
     }
   ]
 }
