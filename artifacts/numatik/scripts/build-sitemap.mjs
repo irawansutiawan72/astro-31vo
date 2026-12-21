@@ -10,6 +10,7 @@ const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "dat
 const INFO_PATHS = [
   "/tentang-aplikasi",
   "/kebijakan-privasi",
+  "/kontak",
   "/biografi",
   "/referensi",
 ];

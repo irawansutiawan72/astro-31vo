@@ -29,18 +29,22 @@ const id = {
     },
     {
       title: "Iklan, cookie, dan teknologi serupa",
-      body: "Saat kebijakan ini dibuat, NUMATIK belum memuat script penayangan iklan. Karena NUMATIK digunakan oleh anak, jika iklan diaktifkan kami akan menandai situs sebagai ditujukan untuk anak sehingga iklan berbasis minat tidak ditampilkan. Google dan mitra pihak ketiga dapat menggunakan atau membaca cookie dan teknologi serupa untuk menayangkan dan mengukur iklan. Anda dapat mengatur preferensi iklan melalui Google Ads Settings atau pilihan iklan industri di aboutads.info. Anda juga dapat mengatur cookie melalui browser; pemblokiran cookie dapat memengaruhi sebagian layanan.",
+      body: "Jika iklan ditampilkan, pihak ketiga termasuk Google dapat menggunakan cookie dan teknologi serupa untuk menayangkan iklan berdasarkan kunjungan Anda ke situs ini dan situs lain, serta mengukur kinerja iklan. Anda dapat mengelola iklan yang dipersonalisasi melalui Google Ads Settings atau aboutads.info. Informasi tentang cara Google menggunakan data dari situs atau aplikasi yang memakai layanannya tersedia di halaman Partner Sites. Anda juga dapat mengatur cookie melalui browser; pemblokiran cookie dapat memengaruhi sebagian layanan.",
       links: [
         {
           label: "Google Ads Settings",
-          href: "https://adssettings.google.com/",
+          href: "https://adssettings.google.com",
         },
-        { label: "aboutads.info", href: "https://www.aboutads.info/choices/" },
+        { label: "aboutads.info", href: "https://www.aboutads.info" },
+        {
+          label: "Google Partner Sites",
+          href: "https://policies.google.com/technologies/partner-sites",
+        },
       ],
     },
     {
       title: "Pengguna anak dan peran orang tua",
-      body: "NUMATIK adalah aplikasi pendidikan yang dapat digunakan siswa. Anak sebaiknya menggunakan fitur yang meminta akun atau data peserta dengan pendampingan orang tua/wali atau guru. Orang tua/wali diharapkan membantu memastikan data yang dimasukkan hanya data yang diperlukan, mendampingi penggunaan Chat AI, dan menghubungi kami jika memiliki pertanyaan atau permintaan terkait data anak.",
+      body: "NUMATIK dapat digunakan oleh semua usia. Pengguna yang lebih muda sebaiknya didampingi orang tua/wali atau guru saat menggunakan fitur yang meminta data, seperti akun atau informasi peserta.",
     },
     {
       title: "Pilihan, penyimpanan, dan kontak",
@@ -81,18 +85,22 @@ const en: T = {
     },
     {
       title: "Ads, cookies, and similar technologies",
-      body: "At the time this policy was prepared, NUMATIK does not load an ad-serving script. Because children use NUMATIK, if ads are enabled we will mark the site as child-directed so interest-based ads are not shown. Google and third-party partners may use or read cookies and similar technologies to serve and measure ads. You can manage ad preferences in Google Ads Settings or use the advertising industry choices at aboutads.info. You can also manage cookies in your browser; blocking cookies may affect some services.",
+      body: "If ads are displayed, third parties including Google may use cookies and similar technologies to serve ads based on your visits to this and other sites, and to measure ad performance. You can manage personalized ads through Google Ads Settings or aboutads.info. Learn how Google uses data from sites or apps that use its services on the Partner Sites page. You can also manage cookies in your browser; blocking cookies may affect some services.",
       links: [
         {
           label: "Google Ads Settings",
-          href: "https://adssettings.google.com/",
+          href: "https://adssettings.google.com",
         },
-        { label: "aboutads.info", href: "https://www.aboutads.info/choices/" },
+        { label: "aboutads.info", href: "https://www.aboutads.info" },
+        {
+          label: "Google Partner Sites",
+          href: "https://policies.google.com/technologies/partner-sites",
+        },
       ],
     },
     {
       title: "Children and parents",
-      body: "NUMATIK is an educational app that students may use. Children should use features that request an account or participant information with guidance from a parent, guardian, or teacher. Parents and guardians should help ensure only required information is entered, supervise AI Chat use, and contact us with questions or requests about a child's data.",
+      body: "NUMATIK can be used by people of all ages. Younger users should be accompanied by a parent, guardian, or teacher when using features that request data, such as an account or participant information.",
     },
     {
       title: "Choices, storage, and contact",
@@ -131,18 +139,22 @@ const msMY: T = {
     },
     {
       title: "Iklan, kuki dan teknologi serupa",
-      body: "Semasa dasar ini disediakan, NUMATIK belum memuatkan skrip penyiaran iklan. Oleh sebab NUMATIK digunakan oleh kanak-kanak, jika iklan diaktifkan kami akan menandakan laman ini sebagai ditujukan kepada kanak-kanak supaya iklan berasaskan minat tidak dipaparkan. Google dan rakan pihak ketiga boleh menggunakan atau membaca kuki dan teknologi serupa untuk menyiarkan dan mengukur iklan. Anda boleh mengurus pilihan iklan melalui Google Ads Settings atau pilihan iklan industri di aboutads.info. Anda juga boleh mengurus kuki melalui pelayar; sekatan kuki mungkin menjejaskan sesetengah perkhidmatan.",
+      body: "Jika iklan dipaparkan, pihak ketiga termasuk Google boleh menggunakan kuki dan teknologi serupa untuk menyiarkan iklan berdasarkan lawatan anda ke laman ini dan laman lain, serta mengukur prestasi iklan. Anda boleh mengurus iklan diperibadikan melalui Google Ads Settings atau aboutads.info. Ketahui cara Google menggunakan data daripada laman atau aplikasi yang menggunakan perkhidmatannya di halaman Partner Sites. Anda juga boleh mengurus kuki melalui pelayar; sekatan kuki mungkin menjejaskan sesetengah perkhidmatan.",
       links: [
         {
           label: "Google Ads Settings",
-          href: "https://adssettings.google.com/",
+          href: "https://adssettings.google.com",
         },
-        { label: "aboutads.info", href: "https://www.aboutads.info/choices/" },
+        { label: "aboutads.info", href: "https://www.aboutads.info" },
+        {
+          label: "Google Partner Sites",
+          href: "https://policies.google.com/technologies/partner-sites",
+        },
       ],
     },
     {
       title: "Pengguna kanak-kanak dan peranan ibu bapa",
-      body: "NUMATIK ialah aplikasi pendidikan yang boleh digunakan oleh murid. Kanak-kanak wajar menggunakan ciri yang meminta akaun atau maklumat peserta dengan bimbingan ibu bapa/penjaga atau guru. Ibu bapa/penjaga digalakkan memastikan hanya maklumat yang diperlukan dimasukkan, memantau penggunaan Chat AI dan menghubungi kami tentang pertanyaan atau permintaan berkaitan data anak.",
+      body: "NUMATIK boleh digunakan oleh semua peringkat umur. Pengguna yang lebih muda wajar ditemani ibu bapa/penjaga atau guru apabila menggunakan ciri yang meminta data, seperti akaun atau maklumat peserta.",
     },
     {
       title: "Pilihan, penyimpanan dan hubungan",
@@ -181,18 +193,22 @@ const ja: T = {
     },
     {
       title: "広告、Cookie、類似技術",
-      body: "本ポリシーの作成時点で、NUMATIKは広告配信スクリプトを読み込んでいません。NUMATIKは子どもも利用するため、広告を有効にする場合はサイトを子ども向けとして指定し、インタレストベース広告を表示しないようにします。Googleと第三者パートナーは、広告の配信や測定のためCookieなどを使用または読み取ることがあります。Google Ads Settingsまたはaboutads.infoで広告の設定を管理できます。ブラウザーでもCookieを管理できますが、ブロックすると一部機能に影響する場合があります。",
+      body: "広告が表示される場合、Googleを含む第三者は、このサイトや他のサイトへの訪問に基づいて広告を配信したり、広告の効果を測定したりするために、Cookieなどの技術を使用することがあります。Google Ads Settingsまたはaboutads.infoでパーソナライズ広告を管理できます。Googleのサービスを利用するサイトやアプリからGoogleがデータを使用する方法は、Partner Sitesのページをご覧ください。ブラウザーでもCookieを管理できますが、ブロックすると一部機能に影響する場合があります。",
       links: [
         {
           label: "Google Ads Settings",
-          href: "https://adssettings.google.com/",
+          href: "https://adssettings.google.com",
         },
-        { label: "aboutads.info", href: "https://www.aboutads.info/choices/" },
+        { label: "aboutads.info", href: "https://www.aboutads.info" },
+        {
+          label: "Google Partner Sites",
+          href: "https://policies.google.com/technologies/partner-sites",
+        },
       ],
     },
     {
       title: "子どもの利用と保護者の役割",
-      body: "NUMATIKは生徒が利用する場合のある教育アプリです。アカウントや受験者情報が必要な機能は、保護者または教師の見守りのもとで利用してください。保護者は必要な情報だけを入力するよう確認し、AIチャットの利用を見守り、お子さまのデータに関する質問や依頼があれば当方にご連絡ください。",
+      body: "NUMATIKはあらゆる年齢の方にご利用いただけます。若い利用者がアカウントや参加者情報などのデータを求める機能を使う際は、保護者または教師と一緒に利用してください。",
     },
     {
       title: "選択、保存期間、お問い合わせ",
@@ -231,18 +247,22 @@ const zhCN: T = {
     },
     {
       title: "广告、Cookie 和类似技术",
-      body: "编写本政策时，NUMATIK 尚未加载广告投放脚本。由于儿童会使用 NUMATIK，如果启用广告，我们会将网站标记为面向儿童，因此不会展示基于兴趣的广告。Google 和第三方合作伙伴可能使用或读取 Cookie 等技术来投放和衡量广告。您可以在 Google Ads Settings 或 aboutads.info 管理广告偏好，也可以通过浏览器管理 Cookie；屏蔽 Cookie 可能影响部分服务。",
+      body: "如果展示广告，包括 Google 在内的第三方可能会使用 Cookie 等类似技术，根据您访问本网站及其他网站的情况投放广告并衡量广告效果。您可以通过 Google Ads Settings 或 aboutads.info 管理个性化广告。您可以在 Partner Sites 页面了解 Google 如何使用采用其服务的网站或应用中的数据。您也可以通过浏览器管理 Cookie；屏蔽 Cookie 可能影响部分服务。",
       links: [
         {
           label: "Google Ads Settings",
-          href: "https://adssettings.google.com/",
+          href: "https://adssettings.google.com",
         },
-        { label: "aboutads.info", href: "https://www.aboutads.info/choices/" },
+        { label: "aboutads.info", href: "https://www.aboutads.info" },
+        {
+          label: "Google Partner Sites",
+          href: "https://policies.google.com/technologies/partner-sites",
+        },
       ],
     },
     {
       title: "儿童用户与家长的责任",
-      body: "NUMATIK 是学生可能使用的教育应用。使用需要账户或参与者信息的功能时，儿童应由家长、监护人或教师陪同。家长和监护人应帮助确认只填写必需信息、监督 AI 聊天的使用，并就儿童数据相关问题或请求联系我们。",
+      body: "NUMATIK 适合所有年龄段使用。年龄较小的用户在使用需要提供数据（例如账户或参与者信息）的功能时，建议由家长、监护人或教师陪同。",
     },
     {
       title: "选择、保存与联系",
@@ -281,18 +301,22 @@ const ru: T = {
     },
     {
       title: "Реклама, файлы cookie и похожие технологии",
-      body: "На момент подготовки этой политики NUMATIK не загружает скрипт показа рекламы. Поскольку NUMATIK используют дети, при включении рекламы мы отметим сайт как предназначенный для детей, поэтому реклама на основе интересов показываться не будет. Google и сторонние партнёры могут использовать или считывать файлы cookie и похожие технологии для показа и измерения рекламы. Настройки рекламы можно изменить в Google Ads Settings или на aboutads.info. Cookie также можно настроить в браузере; их блокировка может повлиять на некоторые сервисы.",
+      body: "Если показывается реклама, третьи стороны, включая Google, могут использовать файлы cookie и похожие технологии, чтобы показывать рекламу с учётом посещений этого и других сайтов, а также измерять её эффективность. Персонализированную рекламу можно настроить в Google Ads Settings или на aboutads.info. О том, как Google использует данные с сайтов и из приложений, где применяются его сервисы, можно узнать на странице Partner Sites. Файлы cookie также можно настроить в браузере; их блокировка может повлиять на некоторые сервисы.",
       links: [
         {
           label: "Google Ads Settings",
-          href: "https://adssettings.google.com/",
+          href: "https://adssettings.google.com",
         },
-        { label: "aboutads.info", href: "https://www.aboutads.info/choices/" },
+        { label: "aboutads.info", href: "https://www.aboutads.info" },
+        {
+          label: "Google Partner Sites",
+          href: "https://policies.google.com/technologies/partner-sites",
+        },
       ],
     },
     {
       title: "Дети и роль родителей",
-      body: "NUMATIK — образовательное приложение, которым могут пользоваться школьники. Детям следует пользоваться функциями, запрашивающими аккаунт или данные участника, под присмотром родителей, опекунов или учителей. Родителям и опекунам следует проверять, что вводятся только необходимые сведения, следить за использованием чата с ИИ и обращаться к нам с вопросами или запросами о данных ребёнка.",
+      body: "NUMATIK могут использовать люди любого возраста. Младшим пользователям рекомендуется обращаться к функциям, запрашивающим данные (например, аккаунт или сведения об участнике), вместе с родителем, опекуном или учителем.",
     },
     {
       title: "Выбор, хранение и контакты",

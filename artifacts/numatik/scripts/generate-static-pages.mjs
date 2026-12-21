@@ -2,12 +2,18 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 import { getPublicFeatureImagePaths } from "./public-feature-images.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = process.env.SEO_STATIC_OUT_DIR ?? path.join(ROOT, "dist", "public");
 const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "data", "seoContent.json");
 const AVAILABLE_FEATURE_IMAGE_PATHS = new Set(getPublicFeatureImagePaths(path.join(ROOT, "public")));
+const STATIC_INFO_LINKS = [
+  { title: "Tentang Aplikasi", href: "/tentang-aplikasi" },
+  { title: "Kontak", href: "/kontak" },
+  { title: "Kebijakan Privasi", href: "/kebijakan-privasi" },
+];
 
 function escapeHtml(value) {
   return String(value)
@@ -23,6 +29,12 @@ function renderLinks(links) {
   return `<nav aria-label="Tautan terkait"><ul>${links
     .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
     .join("")}</ul></nav>`;
+}
+
+function renderStaticInfoFooter() {
+  return `<footer><nav aria-label="Informasi NUMATIK"><ul>${STATIC_INFO_LINKS
+    .map(({ title, href }) => `<li><a href="${href}">${title}</a></li>`)
+    .join("")}</ul></nav></footer>`;
 }
 
 function renderHome(home, features) {
@@ -56,7 +68,7 @@ function renderHub(hub) {
       .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
       .join("")}</section>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(hub.h1)}</h1><p class="seo-static-lead">${escapeHtml(hub.intro)}</p>${sections}<section><h2>Jelajahi fitur terkait</h2>${renderLinks(hub.links)}</section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(hub.h1)}</h1><p class="seo-static-lead">${escapeHtml(hub.intro)}</p>${sections}<section><h2>Jelajahi fitur terkait</h2>${renderLinks(hub.links)}</section></main>${renderStaticInfoFooter()}`;
 }
 
 function renderFeatureIndex(index, features) {
@@ -68,7 +80,7 @@ function renderFeatureIndex(index, features) {
   const cards = features
     .map((feature) => `<article><h3><a href="${escapeHtml(feature.route)}">${escapeHtml(feature.title)}</a></h3><p>${escapeHtml(feature.description)}</p></article>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(index.h1)}</h1><p class="seo-static-lead">${escapeHtml(index.intro)}</p>${sections}<section><h2>Jelajahi halaman fitur</h2>${cards}</section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(index.h1)}</h1><p class="seo-static-lead">${escapeHtml(index.intro)}</p>${sections}<section><h2>Jelajahi halaman fitur</h2>${cards}</section></main>${renderStaticInfoFooter()}`;
 }
 
 function renderFeature(feature) {
@@ -82,7 +94,7 @@ function renderFeature(feature) {
   const related = feature.relatedLinks
     .map(({ title, href, description }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
     .join("");
-  return `<main class="seo-static-page"><a class="seo-back-link" href="/fitur">← Semua fitur</a><h1>${escapeHtml(feature.h1)}</h1><p class="seo-static-lead">${escapeHtml(feature.intro)}</p>${images}<section><h2>Konsep dan manfaat</h2>${lists(feature.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(feature.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(feature.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(feature.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(feature.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(feature.commonMistakes)}</section><section><h2>Coba fitur terkait</h2><p><a href="${escapeHtml(feature.primaryLink.href)}">${escapeHtml(feature.primaryLink.title)}</a></p><ul>${related}</ul></section></main>`;
+  return `<main class="seo-static-page"><a class="seo-back-link" href="/fitur">← Semua fitur</a><h1>${escapeHtml(feature.h1)}</h1><p class="seo-static-lead">${escapeHtml(feature.intro)}</p>${images}<section><h2>Konsep dan manfaat</h2>${lists(feature.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(feature.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(feature.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(feature.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(feature.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(feature.commonMistakes)}</section><section><h2>Coba fitur terkait</h2><p><a href="${escapeHtml(feature.primaryLink.href)}">${escapeHtml(feature.primaryLink.title)}</a></p><ul>${related}</ul></section></main>${renderStaticInfoFooter()}`;
 }
 
 function renderPracticeGuide(guide) {
@@ -94,7 +106,29 @@ function renderPracticeGuide(guide) {
   const related = guide.relatedLinks
     .map(({ title, href, description }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(guide.h1)}</h1><p class="seo-static-lead">${escapeHtml(guide.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(guide.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(guide.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(guide.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(guide.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(guide.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(guide.commonMistakes)}</section><section><h2>Materi terkait</h2><p><a href="${escapeHtml(guide.primaryLink.href)}">${escapeHtml(guide.primaryLink.title)}</a></p><ul>${related}</ul></section><section><h2>${actionHeading}</h2><p><a href="${escapeHtml(guide.practiceHref)}">${actionLabel}</a></p></section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(guide.h1)}</h1><p class="seo-static-lead">${escapeHtml(guide.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(guide.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(guide.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(guide.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(guide.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(guide.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(guide.commonMistakes)}</section><section><h2>Materi terkait</h2><p><a href="${escapeHtml(guide.primaryLink.href)}">${escapeHtml(guide.primaryLink.title)}</a></p><ul>${related}</ul></section><section><h2>${actionHeading}</h2><p><a href="${escapeHtml(guide.practiceHref)}">${actionLabel}</a></p></section></main>${renderStaticInfoFooter()}`;
+}
+
+function renderInformationPage(page) {
+  const sections = page.sections
+    .map((section) => {
+      const paragraphs = (section.paragraphs ?? [])
+        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+        .join("");
+      const items = section.items?.length
+        ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+        : "";
+      return `<section><h2>${escapeHtml(section.title)}</h2>${paragraphs}${items}${renderLinks(section.links)}</section>`;
+    })
+    .join("");
+  return `<main class="seo-static-page"><h1>${escapeHtml(page.h1)}</h1><p class="seo-static-lead">${escapeHtml(page.intro)}</p>${sections}</main>${renderStaticInfoFooter()}`;
+}
+
+function renderPrivacyPolicy(page) {
+  const sections = page.sections
+    .map((section) => `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.body)}</p>${renderLinks(section.links)}</section>`)
+    .join("");
+  return `<main class="seo-static-page"><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.effectiveSince)}</p><p class="seo-static-lead">${escapeHtml(page.intro)}</p>${sections}<p>${escapeHtml(page.contactLabel)}: <a href="mailto:numatik.app@gmail.com">numatik.app@gmail.com</a></p></main>${renderStaticInfoFooter()}`;
 }
 
 function assertPracticeGuideReactRoutes(guides, appSource) {
@@ -116,6 +150,31 @@ function assertPracticeGuideReactRoutes(guides, appSource) {
   }
 }
 
+function assertContactReactRoute(contactPage, appSource) {
+  const routeDeclaration = '<Route path="/kontak" element={isNativeApp ? <NotFound /> : <ContactPage />} />';
+  if (contactPage.route !== "/kontak" || !appSource.includes(routeDeclaration)) {
+    throw new Error(`Contact information needs a web-only React route: ${routeDeclaration}`);
+  }
+}
+
+async function importTypeScriptSource(source) {
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    reportDiagnostics: true,
+  });
+  const errors = (transpiled.diagnostics ?? []).filter(
+    (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error,
+  );
+  if (errors.length) {
+    throw new Error(ts.formatDiagnosticsWithColorAndContext(errors, {
+      getCurrentDirectory: () => ROOT,
+      getCanonicalFileName: (fileName) => fileName,
+      getNewLine: () => "\n",
+    }));
+  }
+  return import(`data:text/javascript;base64,${Buffer.from(transpiled.outputText).toString("base64")}`);
+}
+
 function setMeta(html, key, value, attribute = "name") {
   const escapedValue = escapeHtml(value);
   const tag = new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`, "i");
@@ -133,6 +192,10 @@ function buildHtml(template, page, content, siteUrl) {
   if (!html.includes(`<div id="root">${content}</div>`)) {
     throw new Error("Cannot locate #root in the Vite index template.");
   }
+  html = html.replace(/<html\b[^>]*>/i, (openingTag) => {
+    const attributes = openingTag.slice(5, -1).replace(/\s+lang=(?:"[^"]*"|'[^']*')/i, "");
+    return `<html${attributes} lang="id">`;
+  });
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
   html = setMeta(html, "description", page.description);
   html = setMeta(html, "robots", "index,follow");
@@ -163,14 +226,21 @@ async function writePage(template, page, content, siteUrl) {
 }
 
 async function main() {
-  const [template, contentText, appSource] = await Promise.all([
+  const [template, contentText, appSource, privacySource, contactSource] = await Promise.all([
     readFile(path.join(OUT_DIR, "index.html"), "utf8"),
     readFile(CONTENT_FILE, "utf8"),
     readFile(path.join(ROOT, "src", "App.tsx"), "utf8"),
+    readFile(path.join(ROOT, "src", "data", "privacyPolicy.ts"), "utf8"),
+    readFile(path.join(ROOT, "src", "data", "contactPage.ts"), "utf8"),
+  ]);
+  const [privacyModule, contactModule] = await Promise.all([
+    importTypeScriptSource(privacySource),
+    importTypeScriptSource(contactSource),
   ]);
   const content = JSON.parse(contentText);
   const practiceGuides = content.practiceGuides ?? [];
   assertPracticeGuideReactRoutes(practiceGuides, appSource);
+  assertContactReactRoute(content.informationPages.contact, appSource);
   const created = [await writePage(template, content.homepage, renderHome(content.homepage, content.features), content.siteUrl)];
   for (const hub of content.materiHubs) {
     created.push(await writePage(template, hub, renderHub(hub), content.siteUrl));
@@ -182,6 +252,19 @@ async function main() {
   for (const guide of practiceGuides) {
     created.push(await writePage(template, guide, renderPracticeGuide(guide), content.siteUrl));
   }
+  created.push(await writePage(template, content.informationPages.about, renderInformationPage(content.informationPages.about), content.siteUrl));
+  const contactPage = {
+    ...content.informationPages.contact,
+    ...contactModule.contactPageTranslations.id,
+  };
+  created.push(await writePage(template, contactPage, renderInformationPage(contactPage), content.siteUrl));
+  const privacyPolicy = privacyModule.privacyPolicyTranslations.id;
+  const privacyPage = {
+    route: "/kebijakan-privasi",
+    title: privacyPolicy.title,
+    description: "Kebijakan Privasi NUMATIK menjelaskan data yang diproses, layanan pihak ketiga, cookie, dan pilihan pengguna.",
+  };
+  created.push(await writePage(template, privacyPage, renderPrivacyPolicy(privacyPolicy), content.siteUrl));
   console.log(`Generated ${created.length} static pages: ${created.join(", ")}`);
 }
 

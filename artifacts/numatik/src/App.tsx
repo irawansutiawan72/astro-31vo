@@ -205,6 +205,7 @@ const getVisibleTopicHeading = () => {
 // ── Lazy-loaded pages ──────────────────────────────────────────────────────
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
 const ExamBrowserPage = lazy(() => import("./pages/ExamBrowserPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 const LKPDPage = lazy(() => import("./pages/LKPDPage"));
 const SDWorksheetPage = lazy(() => import("./pages/lkpd/sd/SDWorksheetPage"));
@@ -5424,6 +5425,7 @@ const AppInner = () => {
                 <Route path="/donasi" element={<DonasiPage />} />
                 <Route path="/biografi" element={<BiografiPage />} />
                 <Route path="/kritik-saran" element={<KritikSaranPage />} />
+                <Route path="/kontak" element={isNativeApp ? <NotFound /> : <ContactPage />} />
                 <Route
                   path="/ucapan-terima-kasih"
                   element={<UcapanTerimaKasihPage />}

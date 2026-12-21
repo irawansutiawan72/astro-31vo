@@ -5,6 +5,7 @@ import seoContent from "@/data/seoContent.json";
 
 const informationLinks = [
   { to: "/tentang-aplikasi", labelKey: "menuItems.about.label" },
+  { to: "/kontak", labelKey: "menu.webInfo.links.contactPage" },
   { to: "/kebijakan-privasi", labelKey: "menu.webInfo.links.privacy" },
   { to: "/kritik-saran", labelKey: "menu.webInfo.links.feedback" },
   { to: "/biografi", labelKey: "menu.webInfo.links.biography" },

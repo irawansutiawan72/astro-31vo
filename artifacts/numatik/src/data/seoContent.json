@@ -62,6 +62,7 @@
       "description": "NUMATIK membantu siswa belajar matematika melalui materi, latihan, dan pengalaman interaktif. Gunakan fitur secara bertahap dan tetap cocokkan materi dengan kebutuhan belajarmu.",
       "links": [
         { "title": "Tentang Aplikasi", "href": "/tentang-aplikasi" },
+        { "title": "Kontak", "href": "/kontak" },
         { "title": "Biografi", "href": "/biografi" },
         { "title": "Sumber Referensi", "href": "/referensi" },
         { "title": "Kritik dan Saran", "href": "/kritik-saran" },
@@ -3010,5 +3011,54 @@
         }
       ]
     }
-  ]
+  ],
+  "informationPages": {
+    "about": {
+      "route": "/tentang-aplikasi",
+      "title": "Tentang Aplikasi NUMATIK | Belajar Matematika",
+      "description": "Kenali NUMATIK, platform belajar matematika untuk semua usia yang dibuat oleh Irawan Sutiawan, M.Pd., guru matematika di Bandung.",
+      "h1": "Tentang NUMATIK",
+      "intro": "NUMATIK (Numerasi Aktif dengan Teknologi Informasi dan Komunikasi) adalah platform belajar matematika yang menyajikan materi dan latihan secara interaktif. Kamu bisa mengaksesnya melalui web atau aplikasi Android.",
+      "sections": [
+        {
+          "title": "Untuk siapa NUMATIK?",
+          "paragraphs": [
+            "NUMATIK dapat digunakan oleh semua usia, dengan materi yang terutama disusun untuk membantu siswa SD, SMP, dan SMA belajar matematika. Guru dan orang tua juga dapat menjelajahi materi serta fitur yang tersedia untuk mendampingi proses belajar."
+          ]
+        },
+        {
+          "title": "Fitur utama",
+          "items": [
+            "Buku animasi dan materi matematika untuk membantu mengenali konsep melalui penjelasan dan visualisasi.",
+            "Latihan soal, Tugas-Latihan Mandiri, LKPD, dan pembahasan untuk membantu pengguna mencoba langkah penyelesaian.",
+            "Materi dan latihan persiapan TKA, serta fitur belajar untuk kebutuhan ujian.",
+            "Game matematika dan alat bantu seperti kalkulator scientific, konversi satuan, menghitung cepat, dan kumpulan rumus."
+          ]
+        },
+        {
+          "title": "Pembuat dan tujuan",
+          "paragraphs": [
+            "NUMATIK dibuat oleh Irawan Sutiawan, M.Pd., guru matematika di Bandung. Tujuannya adalah menyediakan ruang belajar matematika yang mudah dijelajahi, memberi kesempatan untuk berlatih, dan menyajikan pembahasan agar pengguna dapat meninjau cara memperoleh jawaban."
+          ]
+        },
+        {
+          "title": "Akses web dan Android",
+          "paragraphs": [
+            "Kamu dapat menggunakan NUMATIK melalui situs web. Versi Android juga tersedia untuk dipasang melalui Google Play."
+          ],
+          "links": [
+            {
+              "title": "NUMATIK di Google Play",
+              "href": "https://play.google.com/store/apps/details?id=com.numatik.official"
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "route": "/kontak",
+      "title": "Kontak NUMATIK | Hubungi Kami",
+      "description": "Hubungi NUMATIK melalui email untuk saran materi, laporan kesalahan soal, kerja sama sekolah, atau pertanyaan privasi."
+    }
+  }
 }
