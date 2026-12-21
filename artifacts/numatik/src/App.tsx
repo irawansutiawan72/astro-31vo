@@ -3940,9 +3940,7 @@ const AppInner = () => {
                   path="/"
                   element={isNativeApp ? <WelcomePage /> : <MenuPage />}
                 />
-                <Route path="/materi/sd" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
-                <Route path="/materi/smp" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
-                <Route path="/materi/sma" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
+                <Route path="/materi/:jenjang" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
                 <Route path="/fitur" element={isNativeApp ? <NotFound /> : <FiturShowcasePage />} />
                 <Route path="/fitur/:slug" element={isNativeApp ? <NotFound /> : <FiturShowcasePage />} />
                 <Route path="/panduan/:slug" element={isNativeApp ? <NotFound /> : <PracticeGuidePage />} />
