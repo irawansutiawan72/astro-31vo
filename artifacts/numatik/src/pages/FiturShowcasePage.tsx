@@ -70,6 +70,18 @@ const FiturShowcasePage = () => {
       <Link to="/fitur" className="seo-back-link">← Semua fitur</Link>
       <h1>{feature.h1}</h1>
       <p className="seo-static-lead">{feature.intro}</p>
+      {feature.images.map((image) => (
+        <figure key={image.src} className="my-6 overflow-hidden rounded-xl border border-border bg-card/70">
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+          <figcaption className="px-4 py-3 text-sm text-muted-foreground">{image.caption}</figcaption>
+        </figure>
+      ))}
       <section>
         <h2>Konsep dan manfaat</h2>
         <ul>{feature.takeaways.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -79,7 +91,7 @@ const FiturShowcasePage = () => {
         <ol>{feature.steps.map((item) => <li key={item}>{item}</li>)}</ol>
       </section>
       <section>
-        <h2>Contoh buatan</h2>
+        <h2>Contoh dan langkah</h2>
         <p>{feature.example.prompt}</p>
         <ol>{feature.example.steps.map((item) => <li key={item}>{item}</li>)}</ol>
         <p>{feature.example.result}</p>

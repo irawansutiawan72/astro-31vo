@@ -73,10 +73,13 @@ function renderFeature(feature) {
   const lists = (items) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
   const steps = (items) => `<ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
   const exampleSteps = feature.example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+  const images = feature.images
+    .map(({ src, alt, caption }) => `<figure class="my-6 overflow-hidden rounded-xl border border-border bg-card/70"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" class="h-auto w-full object-contain" /><figcaption class="px-4 py-3 text-sm text-muted-foreground">${escapeHtml(caption)}</figcaption></figure>`)
+    .join("");
   const related = feature.relatedLinks
     .map(({ title, href, description }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
     .join("");
-  return `<main class="seo-static-page"><a class="seo-back-link" href="/fitur">← Semua fitur</a><h1>${escapeHtml(feature.h1)}</h1><p class="seo-static-lead">${escapeHtml(feature.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(feature.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(feature.steps)}</section><section><h2>Contoh buatan</h2><p>${escapeHtml(feature.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(feature.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(feature.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(feature.commonMistakes)}</section><section><h2>Coba fitur terkait</h2><p><a href="${escapeHtml(feature.primaryLink.href)}">${escapeHtml(feature.primaryLink.title)}</a></p><ul>${related}</ul></section></main>`;
+  return `<main class="seo-static-page"><a class="seo-back-link" href="/fitur">← Semua fitur</a><h1>${escapeHtml(feature.h1)}</h1><p class="seo-static-lead">${escapeHtml(feature.intro)}</p>${images}<section><h2>Konsep dan manfaat</h2>${lists(feature.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(feature.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(feature.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(feature.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(feature.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(feature.commonMistakes)}</section><section><h2>Coba fitur terkait</h2><p><a href="${escapeHtml(feature.primaryLink.href)}">${escapeHtml(feature.primaryLink.title)}</a></p><ul>${related}</ul></section></main>`;
 }
 
 function setMeta(html, key, value, attribute = "name") {
