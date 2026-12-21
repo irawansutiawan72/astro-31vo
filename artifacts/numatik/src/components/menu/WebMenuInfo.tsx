@@ -1,7 +1,7 @@
 import { BookOpen, CheckCircle2, Gamepad2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import homeContent from "@/data/seoContent.json";
+import seoContent from "@/data/seoContent.json";
 
 const informationLinks = [
   { to: "/tentang-aplikasi", labelKey: "menuItems.about.label" },
@@ -62,24 +62,37 @@ const WebMenuInfo = () => {
 
         {isIndonesian && (
           <div className="seo-home-sections">
-            {homeContent.homepage.sections.map((section) => (
-              <section key={section.title} className="seo-home-section">
-                <h3>{section.title}</h3>
-                <p>{section.description}</p>
-                <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      {"href" in item && item.href ? (
-                        <Link to={item.href}>{item.title}</Link>
-                      ) : (
-                        <strong>{item.title}</strong>
-                      )}
-                      <span>{item.description}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {seoContent.homepage.sections.map((section) => {
+              const items = section.title === "Fitur unggulan"
+                ? [
+                    ...section.items,
+                    { title: "Jelajahi semua halaman fitur", href: "/fitur", description: "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." },
+                    ...seoContent.features.map((feature) => ({
+                      title: feature.title,
+                      href: feature.route,
+                      description: feature.description,
+                    })),
+                  ]
+                : section.items;
+              return (
+                <section key={section.title} className="seo-home-section">
+                  <h3>{section.title}</h3>
+                  <p>{section.description}</p>
+                  <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
+                    {items.map((item) => (
+                      <li key={item.title}>
+                        {"href" in item && item.href ? (
+                          <Link to={item.href}>{item.title}</Link>
+                        ) : (
+                          <strong>{item.title}</strong>
+                        )}
+                        <span>{item.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
           </div>
         )}
 
@@ -102,22 +115,22 @@ const WebMenuInfo = () => {
             {isIndonesian && (
               <>
                 <h3 className="font-bold text-[color:var(--menu-text)]">
-                  {homeContent.homepage.footer.title}
+                  {seoContent.homepage.footer.title}
                 </h3>
                 <p className="mt-1 max-w-3xl leading-7 text-[color:var(--menu-muted)]">
-                  {homeContent.homepage.footer.description}
+                  {seoContent.homepage.footer.description}
                 </p>
               </>
             )}
             <h3 className="font-bold text-[color:var(--menu-text)]">{t("menu.webInfo.contact")}</h3>
             <a
-              href={`mailto:${homeContent.homepage.footer.email}`}
+              href={`mailto:${seoContent.homepage.footer.email}`}
               className="mt-1 inline-flex min-h-11 items-center break-all text-[color:var(--menu-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {homeContent.homepage.footer.email}
+              {seoContent.homepage.footer.email}
             </a>
           </div>
-          <p className="mt-3 border-t border-border pt-4 text-sm text-[color:var(--menu-muted)]">{homeContent.homepage.footer.copyright}</p>
+          <p className="mt-3 border-t border-border pt-4 text-sm text-[color:var(--menu-muted)]">{seoContent.homepage.footer.copyright}</p>
         </footer>
       </div>
     </section>

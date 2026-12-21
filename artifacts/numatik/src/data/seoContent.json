@@ -176,5 +176,519 @@
         { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific" }
       ]
     }
+  ],
+  "featureIndex": {
+    "route": "/fitur",
+    "title": "Panduan Fitur Belajar Matematika NUMATIK | NUMATIK",
+    "description": "Kenali panduan fitur belajar matematika NUMATIK untuk siswa SD, SMP, dan SMA, mulai dari materi interaktif, LKPD, olimpiade, hingga game.",
+    "h1": "Jelajahi Fitur Belajar Matematika NUMATIK",
+    "intro": "Setiap siswa memiliki kebutuhan belajar yang berbeda. Ada yang ingin memahami konsep dari awal, berlatih memakai rumus, memeriksa penalaran, atau belajar lewat kegiatan interaktif. Indeks ini merangkum sembilan panduan fitur NUMATIK dan menjelaskan tujuan, cara memulai, serta kebiasaan yang membantu belajar lebih terarah.",
+    "sections": [
+      {
+        "title": "Pilih jalur sesuai tujuan belajarmu",
+        "paragraphs": [
+          "Untuk membangun dasar, mulailah dari buku animasi sesuai jenjang dan topik. Siswa SMP dapat meninjau bilangan bulat serta bangun ruang, sementara siswa SD dapat mengenali bentuk kubus melalui visualisasi jaring-jaring. Setiap panduan menghubungkan penjelasan dengan halaman materi yang bisa dibuka untuk mencoba lebih lanjut.",
+          "Jika ingin memperdalam penalaran, tersedia panduan olimpiade tentang modulo dan bilangan bulat serta topik integral untuk SMA. Baca konsep, ikuti contoh buatan, kemudian kerjakan latihan mandiri. Hindari menghafal hasil akhir saja; perhatikan alasan yang menghubungkan satu langkah dengan langkah berikutnya."
+        ]
+      },
+      {
+        "title": "Belajar aktif dan gunakan latihan sebagai umpan balik",
+        "paragraphs": [
+          "LKPD interaktif memberi pilihan aktivitas matematika yang dapat dicoba sendiri atau bersama pendamping. Game 3D menambahkan suasana eksplorasi dan tantangan singkat. Keduanya dapat menjadi selingan yang produktif, tetapi tidak menggantikan kebutuhan untuk membaca konsep dan menulis proses penyelesaian.",
+          "Untuk persiapan UTBK atau ujian mandiri, rencanakan sesi belajar, pilih subtopik yang perlu dikuatkan, dan evaluasi kesalahan setelah berlatih. Mulailah dari kemampuan yang sudah dimiliki, lalu tingkatkan kesulitan secara bertahap. Gunakan tautan di setiap halaman panduan untuk membuka materi terkait."
+        ]
+      },
+      {
+        "title": "Cara memakai panduan ini",
+        "paragraphs": [
+          "Pilih kartu fitur berdasarkan jenjang atau minatmu. Baca uraian dan contoh sampai kamu paham mengapa cara tersebut digunakan. Setelah itu, buka fitur aslinya, kerjakan satu aktivitas, dan catat bagian yang masih membingungkan. Jika menemui kesalahan, bandingkan prosesmu dengan penjelasan dan ulangi langkah yang belum tepat.",
+          "Materi yang tersedia mencakup bilangan, geometri, kalkulus, penalaran olimpiade, dan aktivitas interaktif. Setiap panduan dibuat sebagai pengantar menuju layanan yang sudah ada, bukan janji hasil ujian tertentu. Ikuti pembelajaran sesuai kebutuhan kelas dan mintalah bantuan guru ketika suatu konsep belum jelas."
+        ]
+      }
+    ]
+  },
+  "features": [
+    {
+      "slug": "bilangan-bulat-smp",
+      "route": "/fitur/bilangan-bulat-smp",
+      "title": "Bilangan Bulat SMP",
+      "description": "Panduan memahami bilangan positif dan negatif, operasi hitung, urutan operasi, KPK, dan FPB melalui buku animasi matematika SMP.",
+      "h1": "Belajar Bilangan Bulat SMP dengan Langkah Teratur",
+      "intro": "Bilangan bulat mencakup bilangan negatif, nol, dan bilangan positif. Topik ini menjadi dasar untuk memahami perubahan suhu, posisi di bawah atau di atas permukaan, serta operasi aljabar berikutnya. Buku animasi NUMATIK membagi materi menjadi penjumlahan, pengurangan, perkalian, pembagian, operasi campuran, serta KPK dan FPB agar kamu dapat belajar sesuai bagian yang dibutuhkan.",
+      "takeaways": [
+        "Garis bilangan membantu membandingkan bilangan negatif dan positif. Bilangan yang terletak lebih ke kanan memiliki nilai lebih besar, sehingga -2 lebih besar daripada -5.",
+        "Penjumlahan dan pengurangan dapat dimaknai sebagai bergerak maju atau mundur pada garis bilangan. Tanda bilangan perlu dibaca bersama operasinya, bukan diabaikan.",
+        "Dalam perkalian dan pembagian, tanda hasil mengikuti aturan tanda. Besar hasil ditentukan oleh operasi nilai mutlak bilangan yang dihitung.",
+        "Operasi campuran mengikuti urutan pengerjaan: kurung, pangkat, kali atau bagi, lalu tambah atau kurang. KPK dan FPB membantu menyelesaikan masalah kelipatan serta faktor."
+      ],
+      "steps": [
+        "Pilih bagian materi yang sedang dipelajari, misalnya pengurangan atau operasi campuran, dari menu bilangan bulat kelas 7.",
+        "Baca contoh dan perhatikan makna tanda. Jika perlu, gambar garis bilangan untuk melihat arah perubahan dari bilangan awal.",
+        "Kerjakan latihan tanpa melihat jawaban terlebih dahulu. Tuliskan satu operasi per baris agar perubahan tanda mudah dilacak.",
+        "Cocokkan cara dan hasil, bukan hanya angka akhir. Jika berbeda, cari langkah pertama yang keliru lalu ulangi dengan contoh serupa."
+      ],
+      "example": {
+        "prompt": "Suhu sebuah ruang pendingin mula-mula -4°C. Suhu naik 7°C. Berapa suhu akhirnya?",
+        "steps": [
+          "Nyatakan suhu awal sebagai -4 karena nilainya empat derajat di bawah nol.",
+          "Kenaikan 7°C berarti menambahkan 7, sehingga operasi yang digunakan adalah -4 + 7.",
+          "Mulai dari -4 pada garis bilangan lalu bergerak 7 langkah ke kanan. Posisi akhirnya adalah 3."
+        ],
+        "result": "Suhu akhir adalah 3°C. Memeriksa dengan garis bilangan membuat arah kenaikan lebih jelas daripada menghafal aturan tanda secara terpisah."
+      },
+      "tips": [
+        "Lingkari tanda negatif ketika membaca soal dan tulis tanda operasi dengan jelas. Cara ini membantu membedakan bilangan negatif dari operasi pengurangan.",
+        "Setelah menghitung, perkirakan apakah tanda hasil masuk akal. Misalnya, bilangan negatif ditambah kenaikan yang lebih besar dapat menghasilkan nilai positif.",
+        "Ulangi satu soal pada hari berikutnya tanpa membuka catatan. Jika hasil masih benar, lanjutkan ke variasi yang lebih menantang."
+      ],
+      "commonMistakes": [
+        "Menganggap -8 lebih besar daripada -3 karena angka 8 lebih besar. Pada garis bilangan, -8 berada lebih ke kiri sehingga nilainya justru lebih kecil.",
+        "Mengerjakan penjumlahan sebelum perkalian dalam operasi campuran. Ikuti urutan operasi dan selesaikan bagian dalam kurung terlebih dahulu."
+      ],
+      "primaryLink": {
+        "title": "Buka materi Bilangan Bulat kelas 7",
+        "href": "/buku-animasi-matematika/bilangan-bulat"
+      },
+      "relatedLinks": [
+        {
+          "title": "Latihan mandiri bilangan bulat",
+          "href": "/tugas-latihan-mandiri/bilangan-bulat",
+          "description": "Gunakan latihan untuk mencoba operasi hitung dan meninjau langkah penyelesaian."
+        },
+        {
+          "title": "LKPD bilangan bulat",
+          "href": "/lkpd/bilangan-bulat",
+          "description": "Pilih aktivitas lembar kerja untuk memperkuat pemahaman bilangan bulat."
+        }
+      ]
+    },
+    {
+      "slug": "bangun-ruang-sisi-datar-smp",
+      "route": "/fitur/bangun-ruang-sisi-datar-smp",
+      "title": "Bangun Ruang Sisi Datar SMP",
+      "description": "Panduan belajar kubus, balok, prisma, limas, jaring-jaring, luas permukaan, dan volume bangun ruang sisi datar SMP.",
+      "h1": "Memahami Bangun Ruang Sisi Datar SMP",
+      "intro": "Kubus, balok, prisma, dan limas dibatasi oleh bidang-bidang datar. Untuk menyelesaikan soal, kenali bentuk alas, sisi tegak, ukuran yang diketahui, dan apa yang ditanyakan sebelum memilih rumus. Buku animasi matematika SMP NUMATIK menyajikan materi bangun ruang sisi datar dalam bagian-bagian seperti kubus, balok, prisma, limas, dan bangun gabungan.",
+      "takeaways": [
+        "Kubus memiliki enam sisi persegi yang kongruen, sedangkan balok memiliki sisi berhadapan yang sama bentuk dan ukurannya. Gambar membantu membedakan rusuk, sisi, dan diagonal.",
+        "Prisma mempunyai dua alas kongruen dan sisi tegak berbentuk jajargenjang; pada prisma tegak, sisi tegaknya berupa persegi panjang. Bentuk alas menentukan nama prisma serta cara mencari luas alasnya.",
+        "Limas memiliki satu alas dan sisi tegak berbentuk segitiga yang bertemu pada satu puncak. Tinggi limas adalah jarak tegak lurus dari puncak ke bidang alas.",
+        "Luas permukaan menjumlahkan luas seluruh sisi luar. Volume mengukur ruang yang ditempati; untuk prisma gunakan luas alas kali tinggi, sedangkan limas memakai sepertiga hasil tersebut."
+      ],
+      "steps": [
+        "Buat sketsa bangun dan beri label pada ukuran yang diketahui, termasuk satuannya. Tandai apakah ukuran itu rusuk, tinggi tegak, atau garis miring.",
+        "Tentukan bangun penyusunnya dan pilih apakah soal menanyakan luas satu sisi, seluruh permukaan, atau volume.",
+        "Hitung luas alas atau sisi yang diperlukan terlebih dahulu. Pecah bangun gabungan menjadi bentuk sederhana jika satu rumus tidak langsung cocok.",
+        "Masukkan nilai ke rumus, hitung dengan urutan yang rapi, lalu periksa satuan akhir: satuan persegi untuk luas dan satuan kubik untuk volume."
+      ],
+      "example": {
+        "prompt": "Sebuah prisma memiliki alas persegi panjang berukuran 4 cm × 3 cm dan tinggi prisma 8 cm. Berapa volumenya?",
+        "steps": [
+          "Luas alas persegi panjang adalah 4 × 3 = 12 cm².",
+          "Volume prisma diperoleh dari luas alas dikalikan tinggi, jadi V = 12 × 8.",
+          "Hasil perkalian 12 × 8 adalah 96. Karena volume mengukur ruang tiga dimensi, satuannya cm³."
+        ],
+        "result": "Volume prisma adalah 96 cm³. Menentukan luas alas terlebih dahulu menunjukkan dari mana faktor dalam rumus volume berasal."
+      },
+      "tips": [
+        "Gunakan jaring-jaring untuk melihat sisi mana saja yang dihitung pada luas permukaan. Pasangkan sisi yang sama sebelum menjumlahkan luasnya.",
+        "Periksa kembali ukuran tinggi: tinggi bangun tegak lurus alas, bukan selalu sisi miring yang terlihat pada gambar perspektif."
+      ],
+      "commonMistakes": [
+        "Menjumlahkan hanya sisi yang tampak pada gambar. Luas permukaan harus mencakup semua sisi luar, termasuk sisi yang tidak terlihat.",
+        "Menulis cm² untuk volume atau cm³ untuk luas. Cocokkan pangkat satuan dengan jenis besaran yang dihitung."
+      ],
+      "primaryLink": {
+        "title": "Buka materi Bangun Ruang Sisi Datar kelas 8",
+        "href": "/buku-animasi-matematika/bangun-ruang-sisi-datar"
+      },
+      "relatedLinks": [
+        {
+          "title": "LKPD bangun ruang sisi datar",
+          "href": "/lkpd/bangun-ruang-sisi-datar",
+          "description": "Lanjutkan dengan aktivitas kubus, balok, prisma, limas, dan bangun gabungan."
+        },
+        {
+          "title": "Latihan bangun ruang sisi datar",
+          "href": "/tugas-latihan-mandiri/bangun-ruang-sisi-datar",
+          "description": "Coba soal latihan dan tinjau cara menyelesaikannya."
+        }
+      ]
+    },
+    {
+      "slug": "bangun-ruang-sisi-lengkung-smp",
+      "route": "/fitur/bangun-ruang-sisi-lengkung-smp",
+      "title": "Bangun Ruang Sisi Lengkung SMP",
+      "description": "Panduan memahami tabung, kerucut, bola, bangun gabungan, luas permukaan, dan volume untuk materi matematika SMP.",
+      "h1": "Belajar Bangun Ruang Sisi Lengkung SMP",
+      "intro": "Tabung, kerucut, dan bola mempunyai permukaan melengkung yang tidak dimiliki bangun ruang sisi datar. Sebelum memakai rumus, identifikasi jari-jari, diameter, tinggi, garis pelukis, serta bagian yang terbuka atau tertutup. Materi SMP NUMATIK mengelompokkan topik ini menjadi tabung, kerucut, bola, perubahan ukuran, dan bangun gabungan.",
+      "takeaways": [
+        "Tabung memiliki dua alas berbentuk lingkaran dan satu sisi lengkung. Volume menggunakan luas lingkaran alas dikalikan tinggi, sedangkan luas permukaannya memperhitungkan selimut dan kedua alas.",
+        "Kerucut memiliki satu alas lingkaran dan satu puncak. Garis pelukis adalah panjang sisi miring selimut; jangan menyamakannya dengan tinggi tegak kerucut.",
+        "Bola memiliki permukaan lengkung seluruhnya. Rumus luas dan volumenya bergantung pada jari-jari, sehingga diameter perlu dibagi dua lebih dahulu.",
+        "Bangun gabungan dapat dihitung dengan menjumlahkan atau mengurangi bagian yang diketahui. Tentukan permukaan luar yang benar-benar terlihat sebelum menghitung luas."
+      ],
+      "steps": [
+        "Buat sketsa dan tandai jari-jari, diameter, tinggi, serta garis pelukis. Ubah diameter menjadi jari-jari sebelum memasukkannya ke rumus.",
+        "Tentukan besaran yang ditanya. Luas permukaan memakai satuan persegi, sedangkan volume memakai satuan kubik.",
+        "Pilih rumus tabung, kerucut, atau bola sesuai bentuk. Jika ada gabungan, pisahkan menjadi komponen lalu tandai bagian yang saling menempel.",
+        "Gunakan nilai π yang sesuai dengan data, hitung setiap bagian, dan periksa apakah alas yang tertutup perlu dimasukkan ke luas permukaan."
+      ],
+      "example": {
+        "prompt": "Sebuah tabung tertutup memiliki jari-jari 3 cm dan tinggi 5 cm. Nyatakan volume dan luas permukaannya dalam bentuk π.",
+        "steps": [
+          "Volume tabung adalah luas alas kali tinggi: V = π × 3² × 5 = 45π cm³.",
+          "Luas permukaan tabung tertutup mencakup dua lingkaran dan selimut: L = 2πr² + 2πrt.",
+          "Substitusikan r = 3 dan t = 5, sehingga L = 18π + 30π = 48π cm²."
+        ],
+        "result": "Volume tabung adalah 45π cm³ dan luas permukaannya 48π cm². Bentuk π dipertahankan karena tidak ada pendekatan nilai π yang diminta."
+      },
+      "tips": [
+        "Tuliskan terlebih dahulu apakah ukuran yang diberikan adalah diameter atau jari-jari. Kesalahan membagi dua dapat mengubah hasil secara besar.",
+        "Pada bangun gabungan, buat daftar bidang yang menjadi permukaan luar dan bidang yang tertutup sambungan agar tidak menghitungnya dua kali.",
+        "Untuk volume tabung dan bola, kuadratkan jari-jari sebelum mengalikan nilai lain. Ikuti tanda kurung agar pangkat tidak diterapkan ke angka yang salah."
+      ],
+      "commonMistakes": [
+        "Menggunakan tinggi tegak sebagai garis pelukis pada kerucut. Jika diperlukan, hubungkan ketiganya dengan teorema Pythagoras.",
+        "Menghitung alas yang saling menempel sebagai bagian permukaan luar. Hanya permukaan yang terlihat dari luar yang dihitung."
+      ],
+      "primaryLink": {
+        "title": "Buka materi Bangun Ruang Sisi Lengkung kelas 9",
+        "href": "/buku-animasi-matematika/bangun-ruang-sisi-lengkung"
+      },
+      "relatedLinks": [
+        {
+          "title": "LKPD bangun ruang sisi lengkung",
+          "href": "/lkpd/bangun-ruang-sisi-lengkung",
+          "description": "Pilih aktivitas tabung, kerucut, bola, perubahan ukuran, atau bangun gabungan."
+        },
+        {
+          "title": "Latihan bangun ruang sisi lengkung",
+          "href": "/tugas-latihan-mandiri/bangun-ruang-sisi-lengkung",
+          "description": "Perkuat pemahaman rumus luas dan volume melalui latihan."
+        }
+      ]
+    },
+    {
+      "slug": "jaring-jaring-kubus-sd",
+      "route": "/fitur/jaring-jaring-kubus-sd",
+      "title": "Jaring-Jaring Kubus SD",
+      "description": "Panduan siswa SD mengenali enam sisi kubus dengan visualisasi jaring-jaring interaktif dan aktivitas LKPD.",
+      "h1": "Mengenal Jaring-Jaring Kubus untuk Siswa SD",
+      "intro": "Jaring-jaring kubus adalah susunan enam persegi yang dapat dilipat menjadi sebuah kubus. Melihat gambar datar lalu membayangkan bentuk ruangnya bisa terasa menantang bagi siswa SD. Pada aktivitas LKPD kubus NUMATIK, sisi-sisi kubus terbuka bertahap sehingga hubungan antara bangun ruang dan jaring-jaringnya dapat diamati secara visual.",
+      "takeaways": [
+        "Kubus mempunyai enam sisi berbentuk persegi yang sama besar. Setiap sisi pada jaring-jaring mewakili satu bidang pada kubus ketika seluruh bagian dilipat.",
+        "Sisi yang bertetangga pada gambar datar akan bertemu pada rusuk yang sama ketika dilipat. Sisi yang berhadapan tidak berbagi rusuk, meskipun keduanya memiliki ukuran sama.",
+        "Luas seluruh permukaan kubus merupakan jumlah luas enam persegi. Jika panjang rusuknya s, setiap sisi memiliki luas s × s dan totalnya enam kali luas tersebut.",
+        "Membuka dan menutup model membantu memperkirakan sisi mana yang menjadi depan, belakang, atas, bawah, kiri, dan kanan setelah bentuk dirakit."
+      ],
+      "steps": [
+        "Buka aktivitas kubus pada LKPD bangun ruang sisi datar. Amati kubus utuh sebelum menekan tombol pembuka sisi.",
+        "Buka satu sisi pada setiap langkah dan perhatikan sisi mana yang menjadi tetangga sisi tengah. Ikuti perubahan bentuk sampai seluruh sisi terbentang.",
+        "Hitung jumlah persegi pada jaring-jaring. Pastikan ada enam sisi, lalu cocokkan ukuran persegi dengan panjang rusuk kubus.",
+        "Bayangkan jaring-jaring dilipat kembali. Periksa apakah sisi-sisinya menutup tanpa tumpang tindih dan apakah semua bidang kubus terwakili."
+      ],
+      "example": {
+        "prompt": "Sebuah kubus memiliki panjang rusuk 4 cm. Berapa luas seluruh kertas yang diperlukan untuk menutup keenam sisinya tanpa tumpang tindih?",
+        "steps": [
+          "Jaring-jaring terdiri dari enam persegi. Luas satu persegi adalah 4 × 4 = 16 cm².",
+          "Kalikan luas satu sisi dengan enam karena setiap persegi menutup satu sisi kubus: 6 × 16 = 96.",
+          "Satuan luas tetap cm² karena yang dijumlahkan adalah bidang datar."
+        ],
+        "result": "Luas jaring-jaring adalah 96 cm². Menghitung per persegi membantu melihat alasan rumus luas permukaan kubus, bukan sekadar menghafal 6s²."
+      },
+      "tips": [
+        "Gunakan kertas bekas untuk menggambar enam persegi yang saling terhubung, lalu gunting dan lipat. Percobaan sederhana membuat posisi sisi lebih mudah dipahami.",
+        "Tandai satu sisi dengan warna berbeda sebelum melipat. Warna membantu melacak perpindahan sisi dari posisi datar ke posisi pada kubus."
+      ],
+      "commonMistakes": [
+        "Mengira setiap kumpulan enam persegi otomatis dapat menjadi jaring-jaring kubus. Susunannya harus dapat dilipat tanpa ada dua sisi menempati bidang yang sama.",
+        "Menghitung rusuk sebagai sisi. Sisi adalah bidang persegi, sedangkan rusuk merupakan garis tempat dua sisi bertemu."
+      ],
+      "primaryLink": {
+        "title": "Coba Laboratorium Kubus pada LKPD",
+        "href": "/lkpd/bangun-ruang-sisi-datar/kubus"
+      },
+      "relatedLinks": [
+        {
+          "title": "Mengenal bangun ruang SD",
+          "href": "/buku-animasi-matematika/sd/mengenal-bangun-ruang",
+          "description": "Kenali kubus, balok, bola, tabung, dan kerucut melalui ilustrasi serta aktivitas sederhana."
+        },
+        {
+          "title": "Materi bangun ruang sisi datar",
+          "href": "/buku-animasi-matematika/bangun-ruang-sisi-datar",
+          "description": "Lanjutkan belajar kubus, balok, prisma, limas, dan bangun gabungan."
+        }
+      ]
+    },
+    {
+      "slug": "integral-luas-volume-sma",
+      "route": "/fitur/integral-luas-volume-sma",
+      "title": "Integral untuk Luas dan Volume SMA",
+      "description": "Pelajari penggunaan integral tentu untuk luas daerah, luas antara kurva, serta volume benda putar dalam materi SMA.",
+      "h1": "Menggunakan Integral untuk Luas dan Volume SMA",
+      "intro": "Integral tentu dapat digunakan untuk mengakumulasi luas irisan tipis pada suatu interval. Untuk luas daerah, batas dan tanda fungsi perlu diperhatikan; untuk volume benda putar, setiap irisan membentuk cakram atau cincin. Materi integral SMA NUMATIK menguraikan penerapan luas daerah dan volume dengan contoh fungsi, interval, dan sumbu putar.",
+      "takeaways": [
+        "Integral bertanda menjumlahkan nilai di atas sumbu sebagai positif dan nilai di bawah sumbu sebagai negatif. Luas geometri selalu positif, sehingga interval perlu dipecah ketika grafik melintasi sumbu.",
+        "Luas antara dua kurva dihitung dari fungsi atas dikurangi fungsi bawah. Titik potong menentukan batas baru jika posisi kurva bertukar.",
+        "Pada metode cakram, luas irisan lingkaran adalah π kali kuadrat jari-jari. Volume diperoleh dengan mengintegrasikan luas irisan sepanjang interval.",
+        "Metode cincin digunakan jika daerah putar memiliki lubang. Kurangi kuadrat jari-jari dalam dari kuadrat jari-jari luar sebelum mengintegralkan."
+      ],
+      "steps": [
+        "Gambar atau periksa sketsa, tentukan interval, dan cari titik potong yang menjadi batas daerah. Uji tanda fungsi di dalam setiap bagian.",
+        "Untuk luas, tentukan kurva atas dan bawah atau posisi grafik terhadap sumbu. Pecah interval jika fungsi berganti tanda atau kurva bertukar posisi.",
+        "Untuk volume, identifikasi sumbu putar dan jari-jari setiap irisan. Pilih cakram atau cincin sesuai ada tidaknya lubang.",
+        "Susun integral tentu, hitung antiturunannya, lalu masukkan batas atas dan kurangi nilai pada batas bawah. Tulis satuan luas atau volume sesuai konteks."
+      ],
+      "example": {
+        "prompt": "Tentukan luas daerah di bawah grafik y = x dan di atas sumbu-X untuk 0 ≤ x ≤ 2.",
+        "steps": [
+          "Pada interval 0 sampai 2, nilai x tidak negatif, sehingga grafik berada di atas sumbu-X dan luas sama dengan integral fungsi.",
+          "Tuliskan A = ∫₀² x dx. Antiturunan x adalah x²/2.",
+          "Substitusikan batas: A = [x²/2]₀² = 2²/2 − 0²/2 = 2."
+        ],
+        "result": "Luas daerah adalah 2 satuan luas. Memeriksa tanda fungsi sebelum menghitung memastikan integral tidak menghasilkan pengurangan luas yang tidak dimaksud."
+      },
+      "tips": [
+        "Sketsa tidak harus presisi, tetapi tunjukkan sumbu, titik potong, interval, dan daerah yang dihitung. Gambar membantu mendeteksi kurva atas atau bawah.",
+        "Sebelum mengintegralkan, jelaskan arti setiap batas dan jari-jari. Langkah ini mengurangi kesalahan memilih model integral."
+      ],
+      "commonMistakes": [
+        "Menganggap integral bertanda selalu sama dengan luas geometri. Bagian di bawah sumbu-X dapat mengurangi nilai integral bersih.",
+        "Menggunakan jari-jari dalam sebagai radius luar pada metode cincin. Bandingkan jarak kurva ke sumbu putar sebelum menyusun selisih kuadrat."
+      ],
+      "primaryLink": {
+        "title": "Buka penerapan integral luas dan volume",
+        "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
+      },
+      "relatedLinks": [
+        {
+          "title": "Penerapan integral luas daerah",
+          "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah",
+          "description": "Pelajari pendekatan integral tentu untuk menentukan luas wilayah pada grafik."
+        },
+        {
+          "title": "Penerapan integral volume benda putar",
+          "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar",
+          "description": "Tinjau metode menghitung volume ketika suatu daerah diputar mengelilingi sumbu."
+        }
+      ]
+    },
+    {
+      "slug": "olimpiade-modulo-bilangan-bulat",
+      "route": "/fitur/olimpiade-modulo-bilangan-bulat",
+      "title": "Olimpiade Modulo dan Bilangan Bulat",
+      "description": "Panduan membangun penalaran olimpiade dengan sisa pembagian, pola modulo, sifat bilangan, dan strategi pembuktian dasar.",
+      "h1": "Strategi Modulo dan Bilangan Bulat untuk Olimpiade",
+      "intro": "Soal olimpiade bilangan bulat sering meminta pola atau sifat yang tetap berlaku untuk banyak bilangan. Modulo merangkum sisa pembagian sehingga pola angka besar dapat dipelajari lewat sisa yang berulang. Materi olimpiade NUMATIK membahas konsep modulo dan bilangan bulat, lalu mengajak siswa menuliskan alasan secara runtut sebelum menyimpulkan jawaban.",
+      "takeaways": [
+        "Setiap bilangan dapat ditulis sebagai pembagi dikali hasil bagi ditambah sisa. Untuk pembagi positif m, sisa standar berada dari 0 sampai m − 1.",
+        "Bilangan yang memiliki sisa sama saat dibagi m mempunyai selisih yang habis dibagi m. Gagasan ini membantu membandingkan bilangan tanpa menghitung nilainya secara penuh.",
+        "Sisa penjumlahan dan perkalian dapat dihitung dari sisa setiap faktor. Untuk pangkat, cari siklus sisa berulang lalu gunakan posisi pangkat pada siklus tersebut.",
+        "Argumen olimpiade perlu menjelaskan mengapa pola berlaku, bukan hanya menunjukkan beberapa contoh. Definisi, pembagian kasus, dan kesimpulan harus saling terhubung."
+      ],
+      "steps": [
+        "Tentukan apa yang ditanyakan: sisa pembagian, digit terakhir, keterbagian, atau kemungkinan nilai suatu ekspresi.",
+        "Pilih modulus yang sesuai. Digit terakhir biasanya berkaitan dengan modulo 10, sedangkan keterbagian oleh bilangan m berkaitan dengan modulo m.",
+        "Sederhanakan setiap bilangan menjadi sisanya, kemudian gunakan aturan penjumlahan, pengurangan, atau perkalian untuk memperoleh sisa ekspresi.",
+        "Tulis alasan lengkap dan periksa syarat sisa. Untuk pola pangkat, verifikasi bahwa siklus yang digunakan memang berulang pada modulus tersebut."
+      ],
+      "example": {
+        "prompt": "Tentukan digit terakhir dari 7⁴ tanpa mengalikan bilangan besar.",
+        "steps": [
+          "Digit terakhir sama dengan sisa pembagian bilangan oleh 10, jadi kita hitung 7⁴ modulo 10.",
+          "Sisa pangkat 7 berturut-turut adalah 7, 9, 3, 1, lalu pola tersebut berulang setiap empat pangkat.",
+          "Pangkat 4 berada pada urutan keempat siklus, sehingga sisanya adalah 1."
+        ],
+        "result": "Digit terakhir 7⁴ adalah 1. Menemukan siklus sisa membuat perhitungan pangkat besar lebih ringkas dan tetap dapat dijelaskan."
+      },
+      "tips": [
+        "Catat sisa yang muncul sampai ada pengulangan, bukan hanya menebak pola dari dua nilai awal. Siklus menjadi dasar untuk menentukan posisi pangkat.",
+        "Setelah memperoleh sisa, cocokkan dengan rentang yang diizinkan. Sisa modulo 10 harus berupa salah satu bilangan 0 sampai 9.",
+        "Untuk soal pembuktian, nyatakan alasan pemilihan modulus terlebih dahulu. Setelah itu, hubungkan hasil perhitungan dengan klaim yang diminta."
+      ],
+      "commonMistakes": [
+        "Menuliskan sisa negatif tanpa mengubahnya ke rentang standar ketika soal meminta sisa pembagian biasa.",
+        "Menganggap pola yang terlihat pada beberapa contoh pasti berlaku untuk semua bilangan. Jelaskan aturan modulo atau siklus yang membuktikannya."
+      ],
+      "primaryLink": {
+        "title": "Buka materi Olimpiade Modulo",
+        "href": "/olimpiade/modulo"
+      },
+      "relatedLinks": [
+        {
+          "title": "Olimpiade Bilangan Bulat",
+          "href": "/olimpiade/bilangan-bulat",
+          "description": "Pelajari sifat bilangan, digit, faktor, dan strategi penalaran bilangan bulat."
+        },
+        {
+          "title": "Menu Olimpiade Matematika",
+          "href": "/olimpiade",
+          "description": "Jelajahi topik olimpiade lain yang tersedia di NUMATIK."
+        }
+      ]
+    },
+    {
+      "slug": "game-3d-numatik",
+      "route": "/fitur/game-3d-numatik",
+      "title": "Game 3D Matematika NUMATIK",
+      "description": "Kenali Numatik World, City Rider, dan Metropolis sebagai pengalaman game 3D untuk eksplorasi dan tantangan matematika.",
+      "h1": "Belajar Sambil Menjelajah di Game 3D NUMATIK",
+      "intro": "Game 3D NUMATIK mengajak pemain bergerak di lingkungan virtual sambil menyelesaikan tantangan. Numatik World menempatkan peti berisi soal di pulau-pulau yang dapat dijelajahi, sedangkan City Rider dan Metropolis membawa pemain berkeliling kota. Panduan ini membantu memahami kontrol, tujuan permainan, dan cara menjadikan tantangan sebagai kesempatan mengulang konsep.",
+      "takeaways": [
+        "Eksplorasi membuat siswa aktif mencari lokasi atau peti, bukan hanya membaca pertanyaan pada layar. Setiap permainan memiliki aturan dan kontrol yang dijelaskan di halaman awal.",
+        "Pada Numatik World, WASD atau tombol arah digunakan untuk bergerak, sementara layar dapat diseret untuk mengubah pandangan. Tombol lompat membantu melewati area dalam permainan.",
+        "City Rider dan Metropolis menghubungkan penjelajahan kota dengan peti matematika. Mendekati atau membuka peti akan menampilkan tantangan yang perlu dijawab.",
+        "Game cocok sebagai pengayaan dan selingan belajar. Diskusikan cara memperoleh jawaban setelah bermain agar pengalaman bergerak tetap terhubung dengan konsep matematika."
+      ],
+      "steps": [
+        "Pilih salah satu game melalui daftar game NUMATIK. Baca petunjuk kontrol dan periksa apakah permainan menggunakan keyboard, layar sentuh, atau keduanya.",
+        "Mulai dari area awal dan cobalah gerakan dasar secara perlahan. Sesuaikan kamera dan arah gerak sebelum mengejar peti atau tujuan permainan.",
+        "Saat menemukan tantangan matematika, baca pertanyaan sampai selesai dan kerjakan di kertas bila memerlukan beberapa langkah.",
+        "Setelah menjawab, perhatikan umpan balik lalu lanjutkan eksplorasi. Jika bermain bersama teman, jelaskan strategi dan alasan jawaban secara bergantian."
+      ],
+      "example": {
+        "prompt": "Dalam satu tantangan buatan, pemain menemukan peti dengan soal: sebuah lintasan memiliki 3 bagian, masing-masing 8 meter. Berapa panjang lintasan seluruhnya?",
+        "steps": [
+          "Tentukan bahwa ada tiga bagian dengan panjang yang sama, yaitu masing-masing 8 meter.",
+          "Ulangi penjumlahan 8 + 8 + 8 atau tulis perkalian 3 × 8.",
+          "Hitung 3 × 8 = 24, lalu pertahankan satuan meter."
+        ],
+        "result": "Lintasan tersebut panjangnya 24 meter. Menuliskan model perkalian membantu menyelesaikan tantangan serupa ketika jumlah bagian bertambah."
+      },
+      "tips": [
+        "Jika kontrol terasa sulit, berhenti sejenak di area aman dan coba satu tombol pada satu waktu. Periksa petunjuk game daripada menekan banyak tombol sekaligus.",
+        "Gunakan kertas untuk mencatat hitungan yang panjang. Setelah permainan, tinjau kembali soal yang terasa sulit dan ulangi konsepnya di materi belajar.",
+        "Gunakan perangkat yang nyaman dan jeda setelah beberapa menit. Tujuan permainan tetap berlatih dengan aman serta menjaga fokus."
+      ],
+      "commonMistakes": [
+        "Terburu-buru bergerak tanpa membaca instruksi, sehingga pemain melewatkan cara membuka peti atau mengubah sudut kamera.",
+        "Menganggap game menggantikan latihan terstruktur. Tantangan dalam game singkat; lanjutkan belajar dengan materi dan latihan sesuai topik."
+      ],
+      "primaryLink": {
+        "title": "Jelajahi Numatik World",
+        "href": "/numatik-gamez/umum/numatik-world"
+      },
+      "relatedLinks": [
+        {
+          "title": "Numatik City Rider 3D",
+          "href": "/ruang-untuk-guru/numatik-game/city-ride",
+          "description": "Berkendara di kota dan cari peti yang berisi tantangan matematika."
+        },
+        {
+          "title": "Numatik Metropolis",
+          "href": "/game/numatik-metropolis",
+          "description": "Jelajahi kota 3D, gunakan kendaraan, dan pecahkan tantangan peti."
+        }
+      ]
+    },
+    {
+      "slug": "persiapan-utbk-ptn-sma",
+      "route": "/fitur/persiapan-utbk-ptn-sma",
+      "title": "Persiapan UTBK dan Ujian Mandiri PTN SMA",
+      "description": "Panduan belajar terstruktur untuk topik kuantitatif, penalaran matematika, dan strategi persiapan ujian masuk PTN.",
+      "h1": "Menyusun Persiapan UTBK dan Ujian Mandiri PTN",
+      "intro": "Persiapan ujian masuk perguruan tinggi memerlukan latihan teratur, pemahaman konsep, dan evaluasi kesalahan. NUMATIK memiliki menu intensif UTBK-SNBT untuk pengetahuan kuantitatif, penalaran matematika, dan penalaran umum kuantitatif, serta menu persiapan ujian mandiri PTN. Gunakan panduan ini untuk menyusun kebiasaan belajar; hasil setiap peserta tetap bergantung pada proses dan ketentuan ujian yang berlaku.",
+      "takeaways": [
+        "Pengetahuan kuantitatif menguji kemampuan memahami angka dan hubungan kuantitatif. Pastikan operasi, satuan, perbandingan, serta informasi pada soal dibaca secara teliti.",
+        "Penalaran matematika meminta siswa memilih model yang sesuai untuk situasi, lalu menggunakan model itu untuk menyusun kesimpulan yang dapat diperiksa.",
+        "Latihan yang bermanfaat tidak berhenti saat jawaban dipilih. Catat apakah kesalahan terjadi karena konsep, perhitungan, pemahaman soal, atau pengelolaan waktu.",
+        "Persiapan ujian mandiri dapat berbeda menurut perguruan tinggi dan tahun. Periksa pengumuman resmi penyelenggara untuk format, materi, jadwal, dan ketentuan terbaru."
+      ],
+      "steps": [
+        "Tentukan target belajar yang spesifik, misalnya memperkuat perbandingan atau mengulas penalaran matematika. Pecah target besar menjadi sesi singkat dan terukur.",
+        "Kerjakan satu set latihan tanpa membuka pembahasan terlebih dahulu. Jika berlatih dengan batas waktu, gunakan durasi yang realistis dan catat waktu yang terpakai.",
+        "Periksa jawaban dan kelompokkan kesalahan. Tulis ulang solusi yang benar dengan alasan agar kamu mengetahui konsep yang perlu ditinjau.",
+        "Jadwalkan pengulangan beberapa hari kemudian. Tambahkan topik baru setelah dasar yang lemah diperbaiki, dan sisakan waktu untuk istirahat."
+      ],
+      "example": {
+        "prompt": "Sebuah toko memberi potongan 15% untuk barang seharga Rp200.000. Berapa harga setelah potongan? Gunakan ini sebagai latihan persentase mandiri.",
+        "steps": [
+          "Hitung besar potongan: 15% × Rp200.000 = 0,15 × Rp200.000 = Rp30.000.",
+          "Kurangi harga awal dengan potongan: Rp200.000 − Rp30.000 = Rp170.000.",
+          "Periksa dengan cara lain: harga akhir adalah 85% dari harga awal, dan 0,85 × Rp200.000 juga sama dengan Rp170.000."
+        ],
+        "result": "Harga setelah potongan adalah Rp170.000. Pemeriksaan dengan persentase sisa membantu menemukan kesalahan hitung sebelum melanjutkan latihan."
+      },
+      "tips": [
+        "Buat catatan kesalahan singkat dengan tiga kolom: topik, penyebab, dan langkah perbaikan. Tinjau catatan ini setiap akhir sesi untuk memilih materi berikutnya.",
+        "Jaga konsistensi tidur dan jeda belajar. Sesi yang fokus dan realistis biasanya lebih mudah dipertahankan daripada belajar maraton tanpa evaluasi."
+      ],
+      "commonMistakes": [
+        "Mengerjakan banyak soal tetapi tidak meninjau penyebab jawaban keliru. Tanpa refleksi, kesalahan konsep yang sama mudah terulang.",
+        "Mengandalkan satu sumber untuk mengetahui ketentuan ujian terbaru. Gunakan halaman resmi penyelenggara untuk informasi pendaftaran dan format ujian."
+      ],
+      "primaryLink": {
+        "title": "Buka materi intensif UTBK-SNBT",
+        "href": "/ruang-untuk-guru/sma/intensif-utbk-snbt"
+      },
+      "relatedLinks": [
+        {
+          "title": "Penalaran Matematika UTBK-SNBT",
+          "href": "/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika",
+          "description": "Tinjau topik penalaran matematika yang tersedia pada menu intensif."
+        },
+        {
+          "title": "Persiapan ujian mandiri PTN",
+          "href": "/sma/persiapan-ujian-mandiri-ptn",
+          "description": "Jelajahi halaman persiapan ujian mandiri dan selalu cek informasi terbaru dari kampus."
+        }
+      ]
+    },
+    {
+      "slug": "lkpd-interaktif",
+      "route": "/fitur/lkpd-interaktif",
+      "title": "LKPD Matematika Interaktif",
+      "description": "Panduan memakai LKPD matematika NUMATIK untuk membaca tujuan, mengerjakan aktivitas, memeriksa pemahaman, dan meninjau hasil.",
+      "h1": "Belajar Terarah dengan LKPD Matematika Interaktif",
+      "intro": "Lembar Kerja Peserta Didik membantu mengubah materi menjadi kegiatan yang dapat dikerjakan. Di NUMATIK, menu LKPD mengelompokkan topik berdasarkan jenjang dan materi; sejumlah lembar menyertakan situasi kontekstual, pertanyaan, umpan balik, ringkasan, atau zona permainan. Siswa dapat mencoba secara mandiri atau menggunakannya bersama guru dan keluarga.",
+      "takeaways": [
+        "LKPD mengarahkan siswa untuk membaca konteks, mengenali informasi, mengerjakan tugas, dan menyampaikan hasil. Urutan kegiatan membantu proses belajar lebih terstruktur.",
+        "Aktivitas interaktif dapat memberi umpan balik ketika jawaban dipilih. Gunakan umpan balik untuk meninjau alasan, bukan hanya mengulang pilihan sampai benar.",
+        "Materi visual seperti laboratorium kubus atau jaring-jaring prisma membantu menghubungkan bentuk dua dimensi dengan bangun ruang yang dirakit.",
+        "Guru dapat memilih lembar yang cocok dengan tujuan pelajaran, sementara siswa dapat mengulang aktivitas dan mencatat pertanyaan yang ingin dibahas."
+      ],
+      "steps": [
+        "Buka menu LKPD dan pilih jenjang serta topik yang sesuai. Jika belum yakin, mulai dari materi yang sedang dipelajari di kelas.",
+        "Baca tujuan, instruksi, dan konteks sebelum mengerjakan. Catat informasi penting atau gambarkan situasi agar hubungan antarbesaran terlihat.",
+        "Jawab pertanyaan satu per satu dan tulis proses hitung pada kertas bila diperlukan. Periksa umpan balik setelah menyelesaikan setiap bagian.",
+        "Baca ringkasan atau pembahasan di akhir, lalu tandai konsep yang masih belum dipahami. Ulangi aktivitas setelah meninjau konsep tersebut."
+      ],
+      "example": {
+        "prompt": "Pada aktivitas kubus, seorang siswa diminta mencari luas seluruh sisi kubus dengan rusuk 3 cm.",
+        "steps": [
+          "Kenali bahwa kubus memiliki enam sisi persegi yang kongruen.",
+          "Hitung luas satu persegi: 3 × 3 = 9 cm².",
+          "Kalikan dengan banyak sisi: 6 × 9 = 54 cm², kemudian bandingkan prosesmu dengan ringkasan aktivitas."
+        ],
+        "result": "Luas seluruh sisi kubus adalah 54 cm². Menuliskan perhitungan per sisi menunjukkan mengapa enam bidang perlu dihitung. Gunakan prosedur ini pada aktivitas lain agar keterampilan berhitung semakin teliti."
+      },
+      "tips": [
+        "Baca arahan sebelum menekan tombol atau memilih jawaban. Beberapa aktivitas memiliki urutan khusus dan petunjuk yang membantu memahami visualisasi.",
+        "Simpan catatan soal yang sulit, bukan hanya skor. Catatan proses akan memudahkan guru atau teman membantu pada langkah yang tepat.",
+        "Jika aktivitas dikerjakan bersama, bergantian membaca petunjuk dan menjelaskan jawaban. Diskusi dapat mengungkap perbedaan pemahaman sebelum beralih topik."
+      ],
+      "commonMistakes": [
+        "Langsung menebak pilihan tanpa membaca konteks dan satuan. Informasi pada cerita sering menentukan operasi atau rumus yang digunakan.",
+        "Menganggap respons benar berarti seluruh konsep telah dikuasai. Coba jelaskan kembali alasan dan kerjakan satu contoh baru untuk memeriksa pemahaman."
+      ],
+      "primaryLink": {
+        "title": "Jelajahi menu LKPD",
+        "href": "/lkpd"
+      },
+      "relatedLinks": [
+        {
+          "title": "LKPD SD",
+          "href": "/lkpd/sd",
+          "description": "Buka lembar kerja dan aktivitas yang ditujukan untuk siswa sekolah dasar."
+        },
+        {
+          "title": "LKPD kubus interaktif",
+          "href": "/lkpd/bangun-ruang-sisi-datar/kubus",
+          "description": "Amati sisi kubus terbuka menjadi jaring-jaring melalui langkah interaktif."
+        }
+      ]
+    }
   ]
 }

@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const SITEMAP_FILE = path.join(PUBLIC_DIR, "sitemap.xml");
-const CONTENT_FILE = path.join(ROOT, "src", "data", "seoContent.json");
+const SITEMAP_FILE = process.env.SEO_SITEMAP_FILE ?? path.join(PUBLIC_DIR, "sitemap.xml");
+const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "data", "seoContent.json");
 const INFO_PATHS = [
   "/tentang-aplikasi",
   "/kebijakan-privasi",
@@ -14,6 +14,7 @@ const INFO_PATHS = [
   "/referensi",
 ];
 const EXCLUDED_KEYS = new Set(["route", "href"]);
+const EXCLUDED_ROOT_KEYS = new Set(["description", "slug", "title"]);
 
 function escapeXml(value) {
   return value
@@ -32,7 +33,7 @@ function contentWordCount(page) {
   const strings = [];
   const collect = (value, key = "", isRoot = false) => {
     if (typeof value === "string") {
-      if (!EXCLUDED_KEYS.has(key) && !(isRoot && key === "description")) strings.push(value);
+      if (!EXCLUDED_KEYS.has(key) && !(isRoot && EXCLUDED_ROOT_KEYS.has(key))) strings.push(value);
       return;
     }
     if (Array.isArray(value)) {
@@ -40,7 +41,7 @@ function contentWordCount(page) {
       return;
     }
     if (value && typeof value === "object") {
-      Object.entries(value).forEach(([childKey, childValue]) => collect(childValue, childKey, false));
+      Object.entries(value).forEach(([childKey, childValue]) => collect(childValue, childKey, isRoot));
     }
   };
   collect(page, "", true);
@@ -49,7 +50,7 @@ function contentWordCount(page) {
 
 async function main() {
   const content = JSON.parse(await readFile(CONTENT_FILE, "utf8"));
-  const pages = [content.homepage, ...content.materiHubs];
+  const pages = [content.homepage, ...content.materiHubs, content.featureIndex, ...content.features];
   const eligiblePaths = pages
     .filter((page) => contentWordCount(page) >= 250)
     .map((page) => page.route);
@@ -62,7 +63,7 @@ async function main() {
     .map((pathname) => `  <url><loc>${escapeXml(new URL(pathname.replace(/^\//, ""), `${content.siteUrl}/`).toString())}</loc></url>`)
     .join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-  await mkdir(PUBLIC_DIR, { recursive: true });
+  await mkdir(path.dirname(SITEMAP_FILE), { recursive: true });
   await writeFile(SITEMAP_FILE, sitemap, "utf8");
   console.log(`Wrote ${sitemapPaths.length} URLs to ${path.relative(ROOT, SITEMAP_FILE)}.`);
   for (const page of pages) {

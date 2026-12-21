@@ -4,8 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT_DIR = path.join(ROOT, "dist", "public");
-const CONTENT_FILE = path.join(ROOT, "src", "data", "seoContent.json");
+const OUT_DIR = process.env.SEO_STATIC_OUT_DIR ?? path.join(ROOT, "dist", "public");
+const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "data", "seoContent.json");
 
 function escapeHtml(value) {
   return String(value)
@@ -23,11 +23,24 @@ function renderLinks(links) {
     .join("")}</ul></nav>`;
 }
 
-function renderHome(home) {
+function renderHome(home, features) {
   const sections = home.sections
-    .map((section) => `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.description)}</p><ul>${section.items
-      .map((item) => `<li>${item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>` : `<strong>${escapeHtml(item.title)}</strong>`} — ${escapeHtml(item.description)}</li>`)
-      .join("")}</ul></section>`)
+    .map((section) => {
+      const items = section.title === "Fitur unggulan"
+        ? [
+            ...section.items,
+            { title: "Jelajahi semua halaman fitur", href: "/fitur", description: "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." },
+            ...features.map((feature) => ({
+              title: feature.title,
+              href: feature.route,
+              description: feature.description,
+            })),
+          ]
+        : section.items;
+      return `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.description)}</p><ul>${items
+        .map((item) => `<li>${item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>` : `<strong>${escapeHtml(item.title)}</strong>`} — ${escapeHtml(item.description)}</li>`)
+        .join("")}</ul></section>`;
+    })
     .join("");
   const links = home.footer.links
     .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
@@ -42,6 +55,28 @@ function renderHub(hub) {
       .join("")}</section>`)
     .join("");
   return `<main class="seo-static-page"><h1>${escapeHtml(hub.h1)}</h1><p class="seo-static-lead">${escapeHtml(hub.intro)}</p>${sections}<section><h2>Jelajahi fitur terkait</h2>${renderLinks(hub.links)}</section></main>`;
+}
+
+function renderFeatureIndex(index, features) {
+  const sections = index.sections
+    .map((section) => `<section><h2>${escapeHtml(section.title)}</h2>${section.paragraphs
+      .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+      .join("")}</section>`)
+    .join("");
+  const cards = features
+    .map((feature) => `<article><h3><a href="${escapeHtml(feature.route)}">${escapeHtml(feature.title)}</a></h3><p>${escapeHtml(feature.description)}</p></article>`)
+    .join("");
+  return `<main class="seo-static-page"><h1>${escapeHtml(index.h1)}</h1><p class="seo-static-lead">${escapeHtml(index.intro)}</p>${sections}<section><h2>Jelajahi halaman fitur</h2>${cards}</section></main>`;
+}
+
+function renderFeature(feature) {
+  const lists = (items) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+  const steps = (items) => `<ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
+  const exampleSteps = feature.example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+  const related = feature.relatedLinks
+    .map(({ title, href, description }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
+    .join("");
+  return `<main class="seo-static-page"><a class="seo-back-link" href="/fitur">← Semua fitur</a><h1>${escapeHtml(feature.h1)}</h1><p class="seo-static-lead">${escapeHtml(feature.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(feature.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(feature.steps)}</section><section><h2>Contoh buatan</h2><p>${escapeHtml(feature.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(feature.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(feature.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(feature.commonMistakes)}</section><section><h2>Coba fitur terkait</h2><p><a href="${escapeHtml(feature.primaryLink.href)}">${escapeHtml(feature.primaryLink.title)}</a></p><ul>${related}</ul></section></main>`;
 }
 
 function setMeta(html, key, value, attribute = "name") {
@@ -96,9 +131,13 @@ async function main() {
     readFile(CONTENT_FILE, "utf8"),
   ]);
   const content = JSON.parse(contentText);
-  const created = [await writePage(template, content.homepage, renderHome(content.homepage), content.siteUrl)];
+  const created = [await writePage(template, content.homepage, renderHome(content.homepage, content.features), content.siteUrl)];
   for (const hub of content.materiHubs) {
     created.push(await writePage(template, hub, renderHub(hub), content.siteUrl));
+  }
+  created.push(await writePage(template, content.featureIndex, renderFeatureIndex(content.featureIndex, content.features), content.siteUrl));
+  for (const feature of content.features) {
+    created.push(await writePage(template, feature, renderFeature(feature), content.siteUrl));
   }
   console.log(`Generated ${created.length} static pages: ${created.join(", ")}`);
 }
