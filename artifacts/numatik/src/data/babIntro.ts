@@ -2,7 +2,7 @@ export const BAB_INTROS = {
   "bilangan-bulat": {
     title: "Bilangan Bulat",
     intro:
-      "Di kelas 7, kamu mempelajari bilangan positif, nol, dan bilangan negatif sebagai satu kelompok bilangan. Materi ini berguna untuk membaca perubahan suhu, posisi di bawah permukaan laut, serta transaksi. Kamu akan berlatih memahami arah dan besar perubahan, bukan hanya menghafal aturan tanda.",
+      "Di kelas 7, kamu mempelajari bilangan positif, nol, dan bilangan negatif sebagai satu kelompok bilangan. Materi ini berguna untuk membaca perubahan suhu, posisi di bawah permukaan laut, serta transaksi. Kamu akan berlatih memahami arah dan besar perubahan, bukan hanya menghafal aturan tanda. Garis bilangan memberi gambaran posisi setiap nilai.",
     subtopics: [
       {
         title: "Penjumlahan bilangan bulat",
@@ -36,71 +36,71 @@ export const BAB_INTROS = {
       },
     ],
     tips:
-      "Gambar garis bilangan ketika arah gerak terasa membingungkan. Saat menghitung, tulis setiap langkah dan periksa kembali tanda positif atau negatifnya. Coba jelaskan alasanmu dengan kata-kata sendiri.",
+      "Gambar garis bilangan ketika arah gerak terasa membingungkan. Saat menghitung, tulis setiap langkah dan periksa kembali tanda positif atau negatifnya. Coba jelaskan alasanmu dengan kata-kata sendiri, lalu cek hasil dengan operasi kebalikan bila memungkinkan.",
   },
   "bilangan-rasional": {
     title: "Bilangan Rasional",
     intro:
-      "Di kelas 7, kamu mengenal bilangan rasional melalui pecahan dan desimal. Kamu memahami bagian dari keseluruhan, membandingkan, melakukan operasi hitung, dan membulatkan hasil. Keterampilan ini dipakai saat membagi makanan, membaca ukuran, dan menghitung harga.",
+      "Di kelas 7, kamu mengenal bilangan rasional melalui pecahan dan desimal. Kamu memahami bagian dari keseluruhan, membandingkan, melakukan operasi hitung, dan membulatkan hasil. Keterampilan ini dipakai saat membagi makanan, membaca ukuran, dan menghitung harga, misalnya saat memasak serta menghitung belanja.",
     subtopics: [
       {
         title: "Arti pecahan, pecahan senilai, dan perbandingan",
         description:
-          "Kenali pembilang dan penyebut, bentuk senilai, serta cara membandingkan pecahan.",
+          "Kenali pembilang, penyebut, pecahan senilai, dan cara membandingkannya.",
       },
       {
         title: "Pecahan campuran dan persen",
         description:
-          "Ubah pecahan biasa, campuran, dan persen ke bentuk yang setara.",
+          "Ubah pecahan biasa, campuran, dan persen ke bentuk setara.",
       },
       {
         title: "Penjumlahan dan pengurangan pecahan",
         description:
-          "Samakan penyebut sebelum menggabungkan atau mengurangi bagian pecahan.",
+          "Samakan penyebut sebelum menjumlahkan atau mengurangkan pecahan.",
       },
       {
         title: "Perkalian pecahan",
         description:
-          "Kalikan pembilang dengan pembilang dan penyebut dengan penyebut.",
+          "Kalikan pembilang dan penyebut secara berurutan.",
       },
       {
         title: "Pembagian pecahan",
         description:
-          "Kalikan pecahan pertama dengan kebalikan pecahan pembagi.",
+          "Kalikan dengan kebalikan pecahan pembagi.",
       },
       {
         title: "Bentuk desimal",
         description:
-          "Hubungkan nilai tempat desimal dengan pecahan berpenyebut sepuluh.",
+          "Hubungkan desimal dengan pecahan berpenyebut sepuluh.",
       },
       {
         title: "Penjumlahan dan pengurangan desimal",
         description:
-          "Sejajarkan koma desimal agar nilai tempat tidak tertukar.",
+          "Sejajarkan koma agar nilai tempat tetap tepat.",
       },
       {
         title: "Perkalian desimal",
         description:
-          "Kalikan seperti bilangan bulat, lalu tentukan letak koma hasilnya.",
+          "Kalikan dahulu, lalu tentukan letak koma hasilnya.",
       },
       {
         title: "Pembagian desimal",
         description:
-          "Geser koma pembagi dan yang dibagi dengan jumlah tempat yang sama.",
+          "Geser kedua koma dengan banyak tempat yang sama.",
       },
       {
         title: "Pembulatan desimal",
         description:
-          "Amati angka di sebelah kanan tempat pembulatan untuk menentukan hasil.",
+          "Periksa angka setelah tempat yang dibulatkan.",
       },
     ],
     tips:
-      "Pilih bentuk bilangan yang nyaman. Perkirakan hasil untuk mengecek kewajaran, lalu letakkan koma desimal dengan teliti.",
+      "Pilih bentuk bilangan yang nyaman dan perkirakan hasil sebelum menghitung. Samakan penyebut untuk penjumlahan pecahan, tulis koma desimal sejajar, lalu cek apakah jawaban mendekati perkiraanmu dan catat satuannya dengan teliti.",
   },
   aljabar: {
     title: "Aljabar",
     intro:
-      "Di kelas 7, kamu mulai menggunakan huruf untuk mewakili bilangan yang belum diketahui atau nilainya dapat berubah. Huruf, angka, dan operasi membentuk ekspresi aljabar. Dengan memahami koefisien, variabel, dan suku, kamu bisa menuliskan pola serta menyelesaikan masalah secara ringkas.",
+      "Di kelas 7, kamu mulai menggunakan huruf untuk mewakili bilangan yang belum diketahui atau nilainya dapat berubah. Huruf, angka, dan operasi membentuk ekspresi aljabar. Dengan memahami koefisien, variabel, dan suku, kamu bisa menuliskan pola serta menyelesaikan masalah secara ringkas. Contohnya, huruf dapat mewakili harga satu barang.",
     subtopics: [
       {
         title: "Pengertian dan unsur bentuk aljabar",
@@ -115,7 +115,7 @@ export const BAB_INTROS = {
       {
         title: "Perkalian bentuk aljabar",
         description:
-          "Gunakan sifat distributif untuk mengalikan bilangan atau suku aljabar.",
+          "Gunakan sifat distributif untuk perkalian bentuk aljabar.",
       },
       {
         title: "Pembagian bentuk aljabar",
@@ -125,7 +125,7 @@ export const BAB_INTROS = {
       {
         title: "Pemangkatan bentuk aljabar",
         description:
-          "Terapkan aturan pangkat dengan teliti pada koefisien dan variabel.",
+          "Terapkan aturan pangkat pada koefisien dan variabel.",
       },
       {
         title: "Substitusi bilangan",
@@ -140,16 +140,16 @@ export const BAB_INTROS = {
       {
         title: "Pecahan aljabar",
         description:
-          "Sederhanakan pembilang dan penyebut melalui faktor yang sama.",
+          "Sederhanakan pembilang dan penyebut dengan faktor sama.",
       },
     ],
     tips:
-      "Tandai suku sejenis sebelum menggabungkannya, lalu jaga tanda negatif saat membuka kurung. Setelah substitusi, gunakan tanda kurung pada nilai negatif agar perhitungan tetap jelas.",
+      "Tandai suku sejenis sebelum menggabungkannya, lalu jaga tanda negatif saat membuka kurung. Setelah substitusi, gunakan tanda kurung pada nilai negatif agar perhitungan tetap jelas. Periksa hasil dengan memasukkan nilainya kembali.",
   },
   "plsv-ptlsv": {
     title: "Persamaan dan Pertidaksamaan Linear Satu Variabel",
     intro:
-      "Di kelas 7, kamu belajar menggunakan variabel untuk menyatakan nilai yang belum diketahui. Persamaan menyatakan dua bentuk yang nilainya sama, sedangkan pertidaksamaan membandingkan nilainya. Keduanya membantu mengubah cerita sehari-hari menjadi model matematika yang bisa diselesaikan langkah demi langkah.",
+      "Di kelas 7, kamu belajar menggunakan variabel untuk menyatakan nilai yang belum diketahui. Persamaan menyatakan dua bentuk yang nilainya sama, sedangkan pertidaksamaan membandingkan nilainya. Keduanya membantu mengubah cerita sehari-hari menjadi model matematika yang bisa diselesaikan langkah demi langkah, misalnya batas uang saku.",
     subtopics: [
       {
         title: "Kalimat terbuka dan tertutup",
@@ -188,12 +188,12 @@ export const BAB_INTROS = {
       },
     ],
     tips:
-      "Baca soal cerita perlahan dan tentukan dahulu apa yang diwakili variabel. Setelah memperoleh jawaban, substitusikan kembali untuk mengecek persamaan atau menguji apakah syarat pertidaksamaan terpenuhi.",
+      "Baca soal cerita perlahan dan tentukan dahulu apa yang diwakili variabel. Setelah memperoleh jawaban, substitusikan kembali untuk mengecek persamaan atau menguji syarat pertidaksamaan. Tuliskan operasi yang sama pada kedua ruas.",
   },
   perbandingan: {
     title: "Perbandingan",
     intro:
-      "Di kelas 7, kamu memakai perbandingan untuk melihat hubungan antara dua besaran, misalnya jumlah bahan dan banyak porsi. Kamu akan belajar membaca rasio, menentukan kesetaraan, serta memahami skala. Pastikan satuan yang dibandingkan sejenis agar hasilnya tidak menyesatkan.",
+      "Di kelas 7, kamu memakai perbandingan untuk melihat hubungan antara dua besaran, misalnya jumlah bahan dan banyak porsi. Kamu akan belajar membaca rasio, menentukan kesetaraan, serta memahami skala. Pastikan satuan yang dibandingkan sejenis agar hasilnya tidak menyesatkan. Skala juga membantu membaca denah.",
     subtopics: [
       {
         title: "Perbandingan umum, satuan pembanding, dan rasio",
@@ -227,7 +227,7 @@ export const BAB_INTROS = {
   "aritmetika-sosial": {
     title: "Aritmetika Sosial",
     intro:
-      "Di kelas 7, kamu menerapkan hitungan matematika pada kegiatan ekonomi sehari-hari. Materi ini membahas harga, keuntungan, potongan, berat barang, bunga, dan pajak. Kamu akan berlatih membaca informasi dengan cermat agar dapat memilih nilai yang tepat sebelum melakukan perhitungan.",
+      "Di kelas 7, kamu menerapkan hitungan matematika pada kegiatan ekonomi sehari-hari. Materi ini membahas harga, keuntungan, potongan, berat barang, bunga, dan pajak. Kamu akan berlatih membaca informasi dengan cermat agar dapat memilih nilai yang tepat sebelum melakukan perhitungan, seperti saat membandingkan harga.",
     subtopics: [
       {
         title: "Jual beli, untung, dan rugi",
@@ -261,12 +261,12 @@ export const BAB_INTROS = {
       },
     ],
     tips:
-      "Lingkari angka yang diperlukan dan catat apa yang ditanyakan. Bedakan persentase dari nominal rupiah, lalu cek kembali apakah hasil akhirnya masuk akal dibandingkan harga atau berat awal.",
+      "Lingkari angka yang diperlukan dan catat apa yang ditanyakan. Bedakan persentase dari nominal rupiah, lalu cek kembali apakah hasilnya masuk akal dibandingkan harga atau berat awal. Tuliskan satuan pada jawaban akhir.",
   },
   "garis-dan-sudut": {
     title: "Garis dan Sudut",
     intro:
-      "Di kelas 7, kamu mempelajari posisi garis dan hubungan sudut yang terbentuk saat garis berpotongan atau sejajar. Konsep ini membantu membaca bentuk geometri dan menentukan besar sudut yang belum diketahui. Buat sketsa sederhana agar hubungan antarbagian terlihat jelas.",
+      "Di kelas 7, kamu mempelajari posisi garis dan hubungan sudut yang terbentuk saat garis berpotongan atau sejajar. Konsep ini membantu membaca bentuk geometri dan menentukan besar sudut yang belum diketahui. Buat sketsa sederhana agar hubungan antarbagian terlihat jelas, misalnya pada persimpangan jalan.",
     subtopics: [
       {
         title: "Hubungan dua garis",
@@ -290,12 +290,12 @@ export const BAB_INTROS = {
       },
     ],
     tips:
-      "Tandai garis sejajar dan sudut yang dicari pada gambar. Sebelum menghitung, sebutkan hubungan yang dipakai, misalnya sehadap atau pelurus, supaya alasan setiap langkah mudah diperiksa.",
+      "Tandai garis sejajar dan sudut yang dicari pada gambar. Sebelum menghitung, sebutkan hubungan yang dipakai, misalnya sehadap atau pelurus, supaya alasan setiap langkah mudah diperiksa. Cek jumlah sudut pada garis lurus.",
   },
   "segitiga-dan-segiempat": {
     title: "Segitiga dan Segiempat",
     intro:
-      "Di kelas 7, kamu mengenali sifat segitiga dan berbagai segiempat lalu menggunakannya untuk menghitung panjang, keliling, serta luas. Gambar dan ukuran pada soal saling berkaitan, jadi perhatikan sisi mana yang menjadi alas atau tinggi dan pastikan satuannya konsisten.",
+      "Di kelas 7, kamu mengenali sifat segitiga dan berbagai segiempat lalu menggunakannya untuk menghitung panjang, keliling, serta luas. Gambar dan ukuran pada soal saling berkaitan, jadi perhatikan sisi mana yang menjadi alas atau tinggi dan pastikan satuannya konsisten. Bentuk ini mudah ditemukan pada benda sekitar.",
     subtopics: [
       {
         title: "Garis berat, garis bagi, dan garis tinggi",
@@ -324,12 +324,12 @@ export const BAB_INTROS = {
       },
     ],
     tips:
-      "Beri tanda pada alas dan tinggi sebelum memasukkan angka ke rumus. Untuk bangun gabungan, pisahkan bagian-bagiannya, hitung satu per satu, lalu gabungkan hasil sesuai yang ditanyakan.",
+      "Beri tanda pada alas dan tinggi sebelum memasukkan angka ke rumus. Untuk bangun gabungan, pisahkan bagian-bagiannya, hitung satu per satu, lalu gabungkan hasil sesuai yang ditanyakan. Tulis satuan luas atau panjang dengan tepat.",
   },
   himpunan: {
     title: "Himpunan",
     intro:
-      "Di kelas 7, kamu belajar mengelompokkan benda atau bilangan berdasarkan ciri yang jelas. Kumpulan itu disebut himpunan, sedangkan anggotanya harus dapat ditentukan dengan pasti. Diagram Venn membantu menggambarkan irisan dan hubungan antarkelompok dalam masalah sehari-hari.",
+      "Di kelas 7, kamu belajar mengelompokkan benda atau bilangan berdasarkan ciri yang jelas. Kumpulan itu disebut himpunan, sedangkan anggotanya harus dapat ditentukan dengan pasti. Diagram Venn membantu menggambarkan irisan dan hubungan antarkelompok dalam masalah sehari-hari, misalnya pilihan kegiatan siswa di kelas.",
     subtopics: [
       {
         title: "Pengertian, keanggotaan, dan jenis himpunan",
