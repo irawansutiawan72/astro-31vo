@@ -7,6 +7,8 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { pickLang } from "@/lib/pickLang";
+import BabIntro from "@/components/BabIntro";
+import type { BabIntroSlug } from "@/data/babIntro";
 
 const COLOR_PALETTE_DARK = [
   { gradient: "from-blue-900/40 to-indigo-900/30",   border: "border-blue-500/30",   iconBg: "bg-blue-500/20",   iconColor: "text-blue-300",   leftBar: "from-blue-400 to-indigo-500" },
@@ -48,6 +50,7 @@ interface MateriTopicPageProps {
   backPath: string;
   backLabel: string;
   contextLabel?: string;
+  introSlug?: BabIntroSlug;
 }
 
 const id = {
@@ -90,7 +93,7 @@ const uiText = {
   ru,
 } satisfies Record<Language, T>;
 
-const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, contextLabel }: MateriTopicPageProps) => {
+const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, contextLabel, introSlug }: MateriTopicPageProps) => {
   const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { language } = useLanguage();
@@ -120,6 +123,8 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
             </span>
           </div>
         </div>
+
+        {introSlug && <BabIntro slug={introSlug} />}
 
         <div className="flex flex-col gap-4">
           {subtopics.map((subtopic, i) => {

@@ -132,6 +132,7 @@ const AljabarPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
       backLabel={c.backLabel}
+      introSlug="aljabar"
     />
   );
 };

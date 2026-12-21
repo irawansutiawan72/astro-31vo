@@ -45,6 +45,7 @@ const AritmetikaSosialPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
       backLabel={pickLang(backLabelMap, lang)}
+      introSlug="aritmetika-sosial"
     />
   );
 };
