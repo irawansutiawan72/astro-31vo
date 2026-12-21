@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT_DIR = path.join(ROOT, "dist", "public");
+const CONTENT_FILE = path.join(ROOT, "src", "data", "seoContent.json");
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function renderLinks(links) {
+  if (!links?.length) return "";
+  return `<nav aria-label="Tautan terkait"><ul>${links
+    .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
+    .join("")}</ul></nav>`;
+}
+
+function renderHome(home) {
+  const sections = home.sections
+    .map((section) => `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.description)}</p><ul>${section.items
+      .map((item) => `<li>${item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>` : `<strong>${escapeHtml(item.title)}</strong>`} — ${escapeHtml(item.description)}</li>`)
+      .join("")}</ul></section>`)
+    .join("");
+  const links = home.footer.links
+    .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
+    .join("");
+  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
+}
+
+function renderHub(hub) {
+  const sections = hub.sections
+    .map((section) => `<section><h2>${escapeHtml(section.title)}</h2>${section.paragraphs
+      .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+      .join("")}</section>`)
+    .join("");
+  return `<main class="seo-static-page"><h1>${escapeHtml(hub.h1)}</h1><p class="seo-static-lead">${escapeHtml(hub.intro)}</p>${sections}<section><h2>Jelajahi fitur terkait</h2>${renderLinks(hub.links)}</section></main>`;
+}
+
+function setMeta(html, key, value, attribute = "name") {
+  const escapedValue = escapeHtml(value);
+  const tag = new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`, "i");
+  const next = `<meta ${attribute}="${key}" content="${escapedValue}" />`;
+  return tag.test(html)
+    ? html.replace(tag, next)
+    : html.replace("</head>", `  ${next}\n  </head>`);
+}
+
+function buildHtml(template, page, content, siteUrl) {
+  let html = template.replace(
+    /<div id="root"><\/div>/,
+    `<div id="root">${content}</div>`,
+  );
+  if (!html.includes(`<div id="root">${content}</div>`)) {
+    throw new Error("Cannot locate #root in the Vite index template.");
+  }
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
+  html = setMeta(html, "description", page.description);
+  html = setMeta(html, "robots", "index,follow");
+  html = setMeta(html, "og:title", page.title, "property");
+  html = setMeta(html, "og:description", page.description, "property");
+  html = setMeta(html, "og:type", "website", "property");
+  html = setMeta(html, "og:url", new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString(), "property");
+  html = setMeta(html, "og:image", new URL("/logo-numatik.png", siteUrl).toString(), "property");
+  html = setMeta(html, "twitter:card", "summary_large_image");
+  html = setMeta(html, "twitter:title", page.title);
+  html = setMeta(html, "twitter:description", page.description);
+  const canonical = `<link rel="canonical" href="${escapeHtml(new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString())}" />`;
+  const canonicalPattern = /<link\s+rel="canonical"[^>]*>/i;
+  html = canonicalPattern.test(html)
+    ? html.replace(canonicalPattern, canonical)
+    : html.replace("</head>", `  ${canonical}\n  </head>`);
+  return html;
+}
+
+async function writePage(template, page, content, siteUrl) {
+  const relativePath = page.route === "/"
+    ? "index.html"
+    : path.join(page.route.replace(/^\/+|\/+$/g, ""), "index.html");
+  const output = path.join(OUT_DIR, relativePath);
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, buildHtml(template, page, content, siteUrl), "utf8");
+  return relativePath;
+}
+
+async function main() {
+  const [template, contentText] = await Promise.all([
+    readFile(path.join(OUT_DIR, "index.html"), "utf8"),
+    readFile(CONTENT_FILE, "utf8"),
+  ]);
+  const content = JSON.parse(contentText);
+  const created = [await writePage(template, content.homepage, renderHome(content.homepage), content.siteUrl)];
+  for (const hub of content.materiHubs) {
+    created.push(await writePage(template, hub, renderHub(hub), content.siteUrl));
+  }
+  console.log(`Generated ${created.length} static pages: ${created.join(", ")}`);
+}
+
+main().catch((error) => {
+  console.error("generate-static-pages failed:", error);
+  process.exitCode = 1;
+});

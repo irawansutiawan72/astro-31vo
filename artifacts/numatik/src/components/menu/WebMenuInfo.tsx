@@ -1,13 +1,14 @@
-import { BookOpen, CheckCircle2, Gamepad2, Heart } from "lucide-react";
+import { BookOpen, CheckCircle2, Gamepad2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import homeContent from "@/data/seoContent.json";
 
 const informationLinks = [
-  { to: "/referensi", labelKey: "menu.webInfo.links.references" },
+  { to: "/tentang-aplikasi", labelKey: "menuItems.about.label" },
   { to: "/kebijakan-privasi", labelKey: "menu.webInfo.links.privacy" },
-  { to: "/ucapan-terima-kasih", labelKey: "menu.webInfo.links.gratitude" },
   { to: "/kritik-saran", labelKey: "menu.webInfo.links.feedback" },
   { to: "/biografi", labelKey: "menu.webInfo.links.biography" },
+  { to: "/referensi", labelKey: "menu.webInfo.links.references" },
 ];
 
 const learningHighlights = [
@@ -29,7 +30,8 @@ const learningHighlights = [
 ];
 
 const WebMenuInfo = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isIndonesian = i18n.resolvedLanguage?.startsWith("id") ?? true;
 
   return (
     <section className="border-t border-border bg-card/70 px-5 py-9 text-[color:var(--menu-text)] sm:px-8 sm:py-12">
@@ -58,6 +60,29 @@ const WebMenuInfo = () => {
           ))}
         </div>
 
+        {isIndonesian && (
+          <div className="seo-home-sections">
+            {homeContent.homepage.sections.map((section) => (
+              <section key={section.title} className="seo-home-section">
+                <h3>{section.title}</h3>
+                <p>{section.description}</p>
+                <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      {"href" in item && item.href ? (
+                        <Link to={item.href}>{item.title}</Link>
+                      ) : (
+                        <strong>{item.title}</strong>
+                      )}
+                      <span>{item.description}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+
         <footer className="border-t border-border pt-5 text-sm text-[color:var(--menu-muted)] sm:text-base">
           <nav
             aria-label={t("menu.webInfo.informationLabel")}
@@ -72,24 +97,27 @@ const WebMenuInfo = () => {
                 {t(labelKey)}
               </Link>
             ))}
-            <Link
-              to="/donasi"
-              className="menu-web-donate inline-flex min-h-11 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <Heart aria-hidden="true" className="h-4 w-4" />
-              {t("menu.webInfo.links.donate")}
-            </Link>
           </nav>
           <div className="mt-4 border-t border-border pt-4">
+            {isIndonesian && (
+              <>
+                <h3 className="font-bold text-[color:var(--menu-text)]">
+                  {homeContent.homepage.footer.title}
+                </h3>
+                <p className="mt-1 max-w-3xl leading-7 text-[color:var(--menu-muted)]">
+                  {homeContent.homepage.footer.description}
+                </p>
+              </>
+            )}
             <h3 className="font-bold text-[color:var(--menu-text)]">{t("menu.webInfo.contact")}</h3>
             <a
-              href="mailto:numatik.app@gmail.com"
+              href={`mailto:${homeContent.homepage.footer.email}`}
               className="mt-1 inline-flex min-h-11 items-center break-all text-[color:var(--menu-accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              numatik.app@gmail.com
+              {homeContent.homepage.footer.email}
             </a>
           </div>
-          <p className="mt-3 border-t border-border pt-4 text-sm text-[color:var(--menu-muted)]">© 2026 NUMATIK</p>
+          <p className="mt-3 border-t border-border pt-4 text-sm text-[color:var(--menu-muted)]">{homeContent.homepage.footer.copyright}</p>
         </footer>
       </div>
     </section>

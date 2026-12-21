@@ -1,0 +1,180 @@
+{
+  "siteUrl": "https://numatik.app",
+  "homepage": {
+    "route": "/",
+    "title": "Belajar Matematika dengan Seru untuk SD, SMP, dan SMA | NUMATIK",
+    "description": "Belajar matematika SD, SMP, dan SMA melalui buku animasi, latihan, LKPD, TKA, dan game interaktif di NUMATIK.",
+    "h1": "Yuk, taklukkan matematika dengan cara yang seru!",
+    "lead": "NUMATIK adalah ruang belajar matematika untuk SD, SMP, dan SMA. Kamu bisa membaca materi melalui buku animasi, mencoba latihan dan LKPD, mempersiapkan diri untuk TKA, serta beristirahat sejenak dengan game matematika. Pilih topik yang sedang kamu pelajari, ikuti penjelasannya, lalu kerjakan latihan agar pemahamanmu semakin kuat.",
+    "sections": [
+      {
+        "title": "Pilih jenjangmu",
+        "description": "Mulailah dari materi yang sesuai dengan tingkat belajarmu. Setiap jenjang memiliki topik matematika yang berbeda, jadi kamu dapat bergerak dari konsep dasar menuju tantangan yang lebih tinggi.",
+        "items": [
+          { "title": "Belajar Matematika SD", "href": "/materi/sd", "description": "Kenali bilangan, operasi hitung, pengukuran, bangun, dan pola dengan langkah yang ramah untuk siswa SD." },
+          { "title": "Belajar Matematika SMP", "href": "/materi/smp", "description": "Perkuat bilangan, aljabar, geometri, statistika, peluang, dan topik SMP lainnya." },
+          { "title": "Belajar Matematika SMA", "href": "/materi/sma", "description": "Pelajari konsep SMA seperti fungsi, persamaan, trigonometri, dan kalkulus secara bertahap." }
+        ]
+      },
+      {
+        "title": "Game seru",
+        "description": "Game menjadi selingan belajar yang mengajakmu bergerak, menjelajah, dan memecahkan tantangan. Buka petunjuk di dalam game untuk memahami kontrol yang tersedia; beberapa game juga menyisipkan tantangan matematika.",
+        "items": [
+          { "title": "Numatik Gamez", "href": "/numatik-gamez", "description": "Pilih berbagai game matematika yang dikelompokkan menurut topik dan jenjang." },
+          { "title": "Numatik World", "href": "/numatik-gamez/umum/numatik-world", "description": "Jelajahi pulau menggunakan tombol WASD atau tombol arah, lalu lihat sekeliling dengan menyeret layar." },
+          { "title": "City Ride", "href": "/ruang-untuk-guru/numatik-game/city-ride", "description": "Berkendara mengelilingi kota dan temukan peti yang membuka tantangan matematika." },
+          { "title": "Numatik Metropolis", "href": "/game/numatik-metropolis", "description": "Jelajahi kota, temukan peti, dan selesaikan tantangan matematika." },
+          { "title": "Runner 3D", "href": "/game/numatik-runner", "description": "Coba permainan lari 3D yang menggabungkan gerak dan tantangan matematika." },
+          { "title": "Obby 3D", "href": "/game/obby-numatik-3d", "description": "Lewati rintangan dalam permainan obby 3D." },
+          { "title": "Kart 3D", "href": "/ruang-untuk-guru/numatik-game/kart", "description": "Coba pengalaman berkendara kart dalam dunia 3D." }
+        ]
+      },
+      {
+        "title": "Fitur unggulan",
+        "description": "Gunakan fitur sesuai kebutuhanmu: memahami konsep, berlatih mandiri, menyiapkan ujian, atau mencari alat bantu hitung.",
+        "items": [
+          { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
+          { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
+          { "title": "LKPD Interaktif", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
+          { "title": "TKA", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan TKA yang tersedia." },
+          { "title": "Olimpiade Matematika", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
+          { "title": "Numatik AI", "href": "/chat-ai", "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar." },
+          { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
+          { "title": "Menghitung Cepat", "href": "/menghitung-cepat", "description": "Pelajari strategi hitung mental dan latihan singkat." },
+          { "title": "Konversi Satuan", "href": "/konversi-satuan", "description": "Bantu mengubah satuan pengukuran." },
+          { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus", "description": "Lihat rumus matematika berdasarkan topik." }
+        ]
+      },
+      {
+        "title": "Cara belajar yang disarankan",
+        "description": "Belajar matematika akan lebih terarah jika kamu memberi waktu untuk memahami, mencoba, dan memperbaiki jawaban.",
+        "items": [
+          { "title": "1. Pilih satu topik", "description": "Mulai dari materi yang sedang dipelajari di kelas atau bagian yang masih terasa sulit." },
+          { "title": "2. Pahami konsepnya", "description": "Baca penjelasan dan amati contoh sebelum menghafal rumus." },
+          { "title": "3. Kerjakan latihan", "description": "Coba jawab sendiri lebih dahulu, tulis prosesnya, dan jangan buru-buru melihat pembahasan." },
+          { "title": "4. Tinjau dan ulangi", "description": "Bandingkan langkahmu dengan pembahasan, cari letak kekeliruan, lalu ulangi soal yang belum dikuasai." }
+        ]
+      }
+    ],
+    "footer": {
+      "title": "Tentang NUMATIK",
+      "description": "NUMATIK membantu siswa belajar matematika melalui materi, latihan, dan pengalaman interaktif. Gunakan fitur secara bertahap dan tetap cocokkan materi dengan kebutuhan belajarmu.",
+      "links": [
+        { "title": "Tentang Aplikasi", "href": "/tentang-aplikasi" },
+        { "title": "Biografi", "href": "/biografi" },
+        { "title": "Sumber Referensi", "href": "/referensi" },
+        { "title": "Kritik dan Saran", "href": "/kritik-saran" },
+        { "title": "Kebijakan Privasi", "href": "/kebijakan-privasi" }
+      ],
+      "email": "numatik.app@gmail.com",
+      "copyright": "© 2026 NUMATIK"
+    }
+  },
+  "materiHubs": [
+    {
+      "route": "/materi/sd",
+      "title": "Materi Matematika SD | NUMATIK",
+      "description": "Jelajahi panduan belajar matematika SD di NUMATIK: bilangan, operasi hitung, pengukuran, geometri, dan pola.",
+      "h1": "Belajar Matematika SD",
+      "intro": "Matematika SD dimulai dari mengenali bilangan dan memahami apa arti operasi hitung. Setelah itu, siswa berlatih menggunakan konsep tersebut untuk mengukur benda, membaca waktu, mengenali bentuk, serta menyelesaikan masalah sederhana. Di NUMATIK, pilih topik sesuai pelajaranmu dan pelajari satu gagasan dalam satu waktu.",
+      "sections": [
+        {
+          "title": "Bangun pemahaman dari contoh",
+          "paragraphs": [
+            "Saat belajar bilangan, perhatikan nilai tempat agar kamu tahu mengapa angka pada posisi berbeda memiliki nilai berbeda. Dalam penjumlahan dan pengurangan, gambar, benda, atau garis bilangan dapat membantu menunjukkan apa yang sedang dihitung. Untuk perkalian, pikirkan kelompok yang berisi jumlah sama; untuk pembagian, pikirkan cara membagi kelompok secara merata.",
+            "Topik pengukuran menghubungkan angka dengan benda nyata. Kamu dapat membandingkan panjang, membaca waktu, atau memilih satuan yang tepat. Pada geometri, amati sisi, sudut, dan bentuk sebelum menyebut nama bangun. Menggambar dan menyentuh benda di sekitarmu dapat membuat ciri-ciri bangun lebih mudah diingat."
+          ]
+        },
+        {
+          "title": "Contoh langkah demi langkah",
+          "paragraphs": [
+            "Misalnya, ada 4 kotak pensil dan setiap kotak berisi 3 pensil. Untuk mencari jumlah seluruh pensil, tulis 3 + 3 + 3 + 3. Karena ada empat kelompok yang masing-masing berisi tiga, bentuk perkalian yang sesuai adalah 4 × 3. Hasilnya 12, jadi ada 12 pensil.",
+            "Periksa jawaban dengan membagi 12 pensil menjadi 4 kelompok. Setiap kelompok mendapat 3 pensil, sama seperti informasi awal. Cara memeriksa ini membantu menghubungkan perkalian dengan pembagian dan membuatmu lebih yakin pada hasil."
+          ]
+        },
+        {
+          "title": "Belajar dengan tenang dan teliti",
+          "paragraphs": [
+            "Kesalahan yang sering terjadi adalah melewati langkah kecil, seperti salah menghitung banyak kelompok atau menukar satuan. Bacalah pertanyaan sampai selesai, lingkari informasi penting, lalu tulis satuan pada jawaban. Jika hasilmu berbeda dari pembahasan, jangan langsung menghapus semuanya. Cari langkah pertama yang berbeda dan perbaiki bagian itu.",
+            "Kamu dapat membuka buku animasi untuk memahami konsep, melanjutkan dengan LKPD atau latihan, kemudian mengulang soal yang belum benar. Belajar sedikit demi sedikit secara rutin lebih membantu daripada hanya menghafal jawaban. Mintalah bantuan guru atau orang dewasa jika petunjuk soal belum jelas."
+          ]
+        }
+      ],
+      "links": [
+        { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
+        { "title": "LKPD SD", "href": "/lkpd/sd" },
+        { "title": "Latihan mandiri", "href": "/tugas-latihan-mandiri" }
+      ]
+    },
+    {
+      "route": "/materi/smp",
+      "title": "Materi Matematika SMP | NUMATIK",
+      "description": "Jelajahi panduan belajar matematika SMP di NUMATIK: bilangan, aljabar, geometri, statistika, dan peluang.",
+      "h1": "Belajar Matematika SMP",
+      "intro": "Materi matematika SMP menghubungkan keterampilan berhitung dengan pola, simbol, bentuk, data, dan penalaran. Agar tidak terasa menumpuk, pilih satu topik, pahami istilah dan konsep dasarnya, lalu gunakan contoh untuk melihat bagaimana konsep tersebut dipakai. NUMATIK menyediakan buku animasi, latihan mandiri, LKPD, dan menu TKA untuk mendukung proses belajar.",
+      "sections": [
+        {
+          "title": "Hubungkan konsep dengan langkahnya",
+          "paragraphs": [
+            "Pada bilangan bulat, garis bilangan membantu membayangkan bilangan positif dan negatif. Dalam aljabar, huruf mewakili nilai yang belum diketahui atau berubah. Karena itu, suku sejenis dapat digabung, tetapi suku dengan variabel berbeda tidak boleh dijumlahkan begitu saja. Untuk persamaan, lakukan operasi yang sama pada kedua ruas agar keseimbangan tetap terjaga.",
+            "Pada geometri, gambar dapat membantu mengenali hubungan sisi, sudut, luas, dan volume. Jangan hanya menghafal rumus: periksa arti setiap ukuran dan satuannya. Statistika mengajakmu membaca data, membandingkan nilai, dan menjelaskan kesimpulan. Peluang membantu mengukur kemungkinan suatu hasil berdasarkan ruang sampel."
+          ]
+        },
+        {
+          "title": "Contoh langkah demi langkah",
+          "paragraphs": [
+            "Selesaikan persamaan 3x + 5 = 20. Tujuannya adalah membuat x berdiri sendiri. Kurangi kedua ruas dengan 5 sehingga 3x = 15. Kemudian bagi kedua ruas dengan 3, maka x = 5.",
+            "Periksa dengan mengganti x dengan 5 pada persamaan semula: 3(5) + 5 = 15 + 5 = 20. Kedua ruas sama, jadi x = 5 benar. Menuliskan alasan pada setiap operasi membantumu mengetahui dari mana jawaban berasal."
+          ]
+        },
+        {
+          "title": "Strategi belajar dan kesalahan umum",
+          "paragraphs": [
+            "Kesalahan yang sering muncul adalah memindahkan suku tanpa mengubah operasinya, salah mengelola tanda negatif, atau menggunakan rumus sebelum memastikan ukuran pada gambar. Tulis operasi pada kedua ruas secara eksplisit, beri tanda kurung pada bilangan negatif, dan catat satuan ketika menghitung ukuran.",
+            "Mulailah dari contoh yang sudah dibahas, tutup jawabannya, lalu coba kerjakan kembali. Setelah itu, kerjakan latihan baru dan tinjau pembahasannya. Untuk persiapan TKA, gunakan modul pemantapan untuk mengulang konsep dan paket latihan untuk mengecek bagian yang perlu dipelajari lagi. Hasil latihan adalah petunjuk belajar, bukan alasan untuk menyerah."
+          ]
+        }
+      ],
+      "links": [
+        { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
+        { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri" },
+        { "title": "TKA SMP", "href": "/tka" }
+      ]
+    },
+    {
+      "route": "/materi/sma",
+      "title": "Materi Matematika SMA | NUMATIK",
+      "description": "Jelajahi panduan belajar matematika SMA di NUMATIK: fungsi, aljabar, geometri, trigonometri, dan kalkulus.",
+      "h1": "Belajar Matematika SMA",
+      "intro": "Matematika SMA menuntutmu melihat hubungan antarkonsep dan menyusun alasan yang runtut. Fungsi, persamaan, geometri, trigonometri, statistika, dan kalkulus dapat dipelajari dengan membagi persoalan besar menjadi langkah yang lebih kecil. Pilih materi yang sesuai kebutuhan, tulis informasi yang diketahui, lalu tentukan konsep mana yang dapat menghubungkannya dengan pertanyaan.",
+      "sections": [
+        {
+          "title": "Pahami simbol dan representasi",
+          "paragraphs": [
+            "Fungsi menggambarkan hubungan antara masukan dan keluaran. Tabel, grafik, dan rumus dapat menyatakan hubungan yang sama dengan cara berbeda. Saat menganalisis fungsi, periksa domain, nilai fungsi, titik potong, dan perubahan grafik sesuai pertanyaan. Dalam trigonometri, perhatikan apakah sudut dinyatakan dalam derajat atau radian dan gunakan identitas sesuai konteks.",
+            "Pada kalkulus, limit membantu memahami perilaku fungsi di sekitar suatu nilai. Turunan menggambarkan laju perubahan, sedangkan integral dapat digunakan untuk mengakumulasi perubahan dan menghitung luas atau volume pada kondisi yang sesuai. Makna konsep perlu dipahami sebelum memasukkan angka ke rumus."
+          ]
+        },
+        {
+          "title": "Contoh langkah demi langkah",
+          "paragraphs": [
+            "Misalkan f(x) = 2x + 3 dan kamu diminta mencari f(4). Notasi f(4) berarti mengganti setiap x pada aturan fungsi dengan 4. Maka f(4) = 2(4) + 3 = 8 + 3 = 11.",
+            "Untuk memeriksa, lihat kembali aturan awal: setiap masukan dikalikan 2 lalu ditambah 3. Jika masukannya 4, hasil 11 mengikuti kedua operasi tersebut. Perhatikan bahwa f(4) adalah nilai fungsi pada masukan 4, bukan perkalian f × 4."
+          ]
+        },
+        {
+          "title": "Belajar dengan penalaran yang rapi",
+          "paragraphs": [
+            "Kesalahan umum ialah menggunakan notasi tanpa menjelaskan artinya, mengabaikan syarat domain, atau mencampur satuan sudut. Tulis definisi variabel, kondisi yang berlaku, dan alasan setiap transformasi. Ketika memakai kalkulator, gunakan sebagai alat pemeriksaan dan tetap pahami proses matematis di balik hasilnya.",
+            "Susun jadwal belajar berdasarkan topik dan tujuan. Baca konsep, kerjakan contoh tanpa melihat jawaban, lalu bandingkan prosesmu dengan pembahasan. Jika sedang mempersiapkan ujian masuk atau TKA, atur waktu latihan, catat tipe kesalahan, dan ulangi materi yang paling sering membuatmu ragu. NUMATIK menyediakan materi serta alat bantu; pilih yang sesuai dan mintalah pendampingan guru jika menemukan konsep yang belum jelas."
+          ]
+        }
+      ],
+      "links": [
+        { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
+        { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus" },
+        { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific" }
+      ]
+    }
+  ]
+}

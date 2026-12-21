@@ -1424,6 +1424,7 @@ const BankSoalTransformasiGeometriPage = lazy(
 );
 const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const MateriHubPage = lazy(() => import("./pages/MateriHubPage"));
 const PerkalianDengan11Page = lazy(
   () => import("./pages/menghitung-cepat/PerkalianDengan11Page"),
 );
@@ -3937,6 +3938,9 @@ const AppInner = () => {
                   path="/"
                   element={isNativeApp ? <WelcomePage /> : <MenuPage />}
                 />
+                <Route path="/materi/sd" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
+                <Route path="/materi/smp" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
+                <Route path="/materi/sma" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
                 <Route
                   path="/menu"
                   element={isNativeApp ? <MenuPage /> : <WebMenuRedirect />}
