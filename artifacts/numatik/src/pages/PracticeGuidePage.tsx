@@ -5,6 +5,8 @@ import seoContent from "@/data/seoContent.json";
 const PracticeGuidePage = () => {
   const { slug } = useParams();
   const guide = seoContent.practiceGuides.find((item) => item.slug === slug);
+  const actionLabel = guide && "actionLabel" in guide ? guide.actionLabel : "Mulai berlatih";
+  const actionHeading = guide && "actionHeading" in guide ? guide.actionHeading : "Mulai berlatih";
 
   useEffect(() => {
     if (!guide) return;
@@ -70,8 +72,8 @@ const PracticeGuidePage = () => {
         </ul>
       </section>
       <section>
-        <h2>Mulai berlatih</h2>
-        <p><Link to={guide.practiceHref}>Mulai berlatih</Link></p>
+        <h2>{actionHeading}</h2>
+        <p><Link to={guide.practiceHref}>{actionLabel}</Link></p>
       </section>
     </main>
   );

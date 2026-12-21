@@ -139,6 +139,7 @@
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
         { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri" },
         { "title": "TKA SMP", "href": "/tka" },
+        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp" },
         { "title": "Panduan latihan bilangan bulat SMP", "href": "/panduan/latihan-bilangan-bulat-smp" },
         { "title": "Latihan penjumlahan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp" },
         { "title": "Latihan pengurangan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp" },
@@ -1398,6 +1399,721 @@
           "href": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp",
           "description": "Lanjutkan ke latihan operasi yang menggabungkan beberapa langkah hitung."
         }
+      ]
+    },
+    {
+      "slug": "tka-smp",
+      "route": "/panduan/tka-smp",
+      "practiceHref": "/tka",
+      "actionHeading": "Jelajahi menu TKA",
+      "actionLabel": "Buka menu TKA SMP",
+      "title": "Panduan Persiapan TKA SMP | NUMATIK",
+      "description": "Peta belajar TKA SMP: modul pemantapan, paket prediksi, try out, dan strategi persiapan.",
+      "h1": "Ayo Siapkan Dirimu untuk TKA SMP",
+      "intro": "Persiapan TKA terasa lebih ringan jika dibagi menjadi sasaran kecil. Panduan ini mengenalkan sepuluh topik pemantapan yang dipilih dari menu, paket prediksi, try out, dan tips belajar. Daftar ini bukan peringkat resmi atau kisi-kisi. Contoh hitungan dibuat sendiri, bukan salinan soal ujian.",
+      "images": [],
+      "takeaways": [
+        "Mulai dari konsep yang belum mantap, bukan dari banyaknya halaman yang sudah dibuka. Catat topik yang membuatmu ragu agar latihan berikutnya punya tujuan.",
+        "Modul pemantapan mengelompokkan materi dan latihan menurut topik. Kamu dapat meninjau satu konsep, mencoba contoh, lalu beralih ke latihan.",
+        "Menu menyediakan paket prediksi dan try out sebagai sarana latihan. Hasil latihan menunjukkan bagian yang perlu kamu pelajari lagi, bukan jaminan nilai ujian.",
+        "Sepuluh topik pilihan di sini mencakup bilangan, perbandingan, aljabar, persamaan, pola, dan aritmetika sosial sebagai dasar belajar SMP."
+      ],
+      "steps": [
+        "Pilih satu topik dari daftar panduan dan buka modul aslinya melalui tombol di bagian bawah. Jangan merasa harus menyelesaikan semua topik dalam satu sesi.",
+        "Baca ringkasan materi dengan pensil dan kertas di dekatmu. Tulis istilah, aturan, atau rumus yang belum bisa kamu jelaskan dengan kata-katamu sendiri.",
+        "Coba contoh buatan di panduan sebelum membuka latihan. Tunjukkan alasan setiap langkah, bukan hanya menyalin hasil akhirnya.",
+        "Setelah beberapa topik ditinjau, pilih paket prediksi atau try out. Tandai soal yang belum lancar, lalu kembali ke modul yang sesuai."
+      ],
+      "example": {
+        "prompt": "Susun sesi belajar singkat untuk mengulang perbandingan dan persamaan linear.",
+        "steps": [
+          "Tinjau satu ringkasan perbandingan, lalu buat contoh sederhana seperti rasio 2 : 3 yang diperbesar dengan faktor 4.",
+          "Buka modul persamaan linear dan selesaikan contoh buatan 3x + 5 = 20 dengan mengurangi 5 lalu membagi 3.",
+          "Catat langkah yang terasa sulit dan pilih satu latihan untuk menguji pemahaman sebelum berpindah topik."
+        ],
+        "result": "Sesi belajar punya dua sasaran yang jelas dan catatan untuk ditinjau. Sesuaikan durasi dengan jadwalmu; keteraturan lebih berguna daripada terburu-buru."
+      },
+      "tips": [
+        "Buat daftar kecil berisi topik, tingkat percaya diri, dan hal yang perlu diulang. Perbarui setelah belajar, bukan berdasarkan tebakan.",
+        "Selingi membaca dengan mencoba satu hitungan sendiri. Menjelaskan alasan secara lisan membantu menemukan bagian konsep yang masih kabur.",
+        "Sisakan waktu untuk istirahat dan tidur. Rencana belajar yang realistis lebih mudah dipertahankan."
+      ],
+      "commonMistakes": [
+        "Jangan menganggap paket prediksi sebagai bocoran atau gambaran pasti soal ujian. Gunakan untuk berlatih membaca masalah dan mengatur strategi.",
+        "Jangan hanya menghitung banyaknya latihan. Periksa kesalahan, tulis penyebabnya, dan ulangi konsep yang mendasari."
+      ],
+      "primaryLink": {
+        "title": "Buka beranda TKA",
+        "href": "/tka"
+      },
+      "relatedLinks": [
+        { "title": "Bilangan bulat", "href": "/panduan/tka-bilangan-bulat-smp", "description": "Operasi bertanda." },
+        { "title": "Bilangan rasional", "href": "/panduan/tka-bilangan-rasional-smp", "description": "Pecahan desimal." },
+        { "title": "Perbandingan", "href": "/panduan/tka-perbandingan-smp", "description": "Rasio dan skala." },
+        { "title": "Pangkat dan irasional", "href": "/panduan/tka-pangkat-irasional-smp", "description": "Pangkat dan akar." },
+        { "title": "Persamaan linear", "href": "/panduan/tka-plsv-smp", "description": "Variabel linear." },
+        { "title": "SPLDV", "href": "/panduan/tka-spldv-smp", "description": "Sistem dua variabel." },
+        { "title": "Bentuk aljabar", "href": "/panduan/tka-bentuk-aljabar-smp", "description": "Ekspresi aljabar." },
+        { "title": "Relasi dan fungsi", "href": "/panduan/tka-relasi-fungsi-smp", "description": "Pemetaan input-output." },
+        { "title": "Pola bilangan", "href": "/panduan/tka-pola-bilangan-smp", "description": "Aturan berulang." },
+        { "title": "Aritmetika sosial", "href": "/panduan/tka-aritmetika-sosial-smp", "description": "Persen dan harga." },
+        { "title": "Paket prediksi", "href": "/panduan/prediksi-tka-smp", "description": "Paket latihan." },
+        { "title": "Try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Simulasi waktu." },
+        { "title": "Tips TKA", "href": "/panduan/tips-menghadapi-tka-smp", "description": "Strategi belajar." }
+      ]
+    },
+    {
+      "slug": "tka-bilangan-bulat-smp",
+      "route": "/panduan/tka-bilangan-bulat-smp",
+      "practiceHref": "/tka/modul-pemantapan/bilangan-bulat",
+      "actionHeading": "Buka modul bilangan bulat",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Modul Bilangan Bulat TKA SMP | NUMATIK",
+      "description": "Panduan mengulang operasi bilangan bulat, garis bilangan, dan pemeriksaan hasil.",
+      "h1": "Mantapkan Bilangan Bulat untuk TKA",
+      "intro": "Bilangan bulat muncul dalam banyak situasi: suhu, perubahan nilai, dan selisih. Sebelum berlatih, pastikan kamu membedakan tanda operasi dari tanda negatif pada bilangan. Kita susun langkah yang mudah diikuti, lalu gunakan contoh buatan untuk memeriksa aturan tanda. Buka modul pemantapan aslinya saat kamu siap mengulang materi dan latihan per topik.",
+      "images": [],
+      "takeaways": [
+        "Pada garis bilangan, bilangan yang letaknya lebih ke kanan nilainya lebih besar. Karena itu, -2 lebih besar daripada -7.",
+        "Untuk penjumlahan dengan tanda sama, jumlahkan nilai mutlak dan pertahankan tandanya. Jika tanda berbeda, cari selisih lalu ikuti tanda nilai mutlak yang lebih besar.",
+        "Pengurangan dapat ditulis sebagai penjumlahan lawan bilangan kedua: a - b = a + (-b).",
+        "Pada perkalian dan pembagian, tanda sama menghasilkan positif dan tanda berbeda menghasilkan negatif; pembagian dengan nol tidak terdefinisi."
+      ],
+      "steps": [
+        "Salin ekspresi dengan tanda kurung pada bilangan negatif, misalnya -8 - (-3).",
+        "Tentukan apakah operasinya penjumlahan, pengurangan, perkalian, atau pembagian sebelum memilih aturan tanda.",
+        "Hitung nilai mutlak secara terpisah, lalu pasangkan tanda hasil berdasarkan operasinya.",
+        "Periksa jawaban dengan garis bilangan atau operasi kebalikan agar kamu tahu letak kesalahan jika hasilnya berbeda."
+      ],
+      "example": {
+        "prompt": "Hitung -8 - (-3) dengan mengubah pengurangan menjadi penjumlahan.",
+        "steps": [
+          "Bilangan pertama tetap -8; tanda kurang berubah menjadi tambah dan lawan dari -3 adalah 3.",
+          "Ekspresi menjadi -8 + 3. Tanda berbeda, jadi hitung selisih nilai mutlak: 8 - 3 = 5.",
+          "Nilai mutlak 8 lebih besar dan berasal dari -8, maka hasilnya -5."
+        ],
+        "result": "Jadi, -8 - (-3) = -5. Cek di garis bilangan: dari -8 bergerak tiga langkah ke kanan dan tiba di -5."
+      },
+      "tips": [
+        "Beri lingkaran pada tanda minus yang melekat pada angka dan garis bawah pada tanda operasi.",
+        "Gambar garis bilangan kecil jika kamu masih ragu arah gerak saat menambah atau mengurangi bilangan negatif.",
+        "Untuk pembagian, cek hasil dengan mengalikan kembali hasil bagi dan pembaginya."
+      ],
+      "commonMistakes": [
+        "Jangan membalik tanda bilangan pertama saat mengubah pengurangan menjadi penjumlahan lawan.",
+        "Jangan menyimpulkan hasil negatif hanya karena ada tanda minus; lihat operasi dan kedua bilangan secara utuh."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan berikutnya." },
+        { "title": "Panduan bilangan rasional", "href": "/panduan/tka-bilangan-rasional-smp", "description": "Lanjutkan ke pecahan dan desimal." }
+      ]
+    },
+    {
+      "slug": "tka-bilangan-rasional-smp",
+      "route": "/panduan/tka-bilangan-rasional-smp",
+      "practiceHref": "/tka/modul-pemantapan/bilangan-rasional",
+      "actionHeading": "Buka modul bilangan rasional",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Modul Bilangan Rasional TKA SMP | NUMATIK",
+      "description": "Panduan mengulang pecahan, desimal, dan operasi bilangan rasional untuk persiapan TKA.",
+      "h1": "Ayo Kuatkan Bilangan Rasional",
+      "intro": "Pecahan dan desimal sama-sama dapat mewakili bilangan rasional. Kuncinya adalah menjaga nilai tetap setara saat menyederhanakan, membandingkan, atau menghitung. Di panduan ini kamu akan meninjau penyebut, nilai tempat, dan operasi dasar melalui contoh buatan. Setelah itu, modul TKA membantu kamu melanjutkan pemantapan topik bilangan rasional.",
+      "images": [],
+      "takeaways": [
+        "Pecahan senilai memiliki nilai yang sama meski pembilang dan penyebutnya berbeda, misalnya 1/2 = 2/4.",
+        "Untuk menjumlahkan pecahan, samakan penyebut terlebih dahulu; jangan menjumlahkan penyebut begitu saja.",
+        "Pada perkalian pecahan, kalikan pembilang dengan pembilang dan penyebut dengan penyebut. Untuk pembagian, kalikan dengan kebalikan pecahan kedua.",
+        "Saat membandingkan desimal, sejajarkan koma dan periksa nilai tempat sebelum menentukan bilangan yang lebih besar."
+      ],
+      "steps": [
+        "Kenali bentuk bilangan pada soal: pecahan, desimal, atau campuran. Jika membantu, ubah ke bentuk yang paling nyaman dihitung.",
+        "Sederhanakan pecahan dengan membagi pembilang dan penyebut oleh faktor yang sama.",
+        "Pilih aturan sesuai operasi. Untuk penjumlahan atau pengurangan, cari penyebut yang sama sebelum mengolah pembilang.",
+        "Periksa apakah jawaban masuk akal dengan perkiraan, garis bilangan, atau mengubahnya kembali ke bentuk awal."
+      ],
+      "example": {
+        "prompt": "Hitung 3/4 + 1/6 menggunakan penyebut yang sama.",
+        "steps": [
+          "Kelipatan persekutuan terkecil dari 4 dan 6 adalah 12, jadi ubah 3/4 menjadi 9/12 dan 1/6 menjadi 2/12.",
+          "Jumlahkan pembilang karena penyebutnya sudah sama: 9/12 + 2/12 = 11/12.",
+          "Periksa: 11/12 kurang dari 1, sesuai dengan perkiraan 3/4 ditambah bagian kecil 1/6."
+        ],
+        "result": "Hasilnya 11/12. Penyebut tetap 12 karena yang dijumlahkan adalah banyaknya bagian, bukan ukuran tiap bagian."
+      },
+      "tips": [
+        "Tuliskan garis pecahan dengan rapi supaya pembilang dan penyebut tidak tertukar.",
+        "Gunakan penyebut bersama terkecil bila mudah ditemukan, agar angka perhitungan tetap sederhana.",
+        "Untuk desimal, sejajarkan tanda koma sebelum menjumlahkan atau mengurangkan."
+      ],
+      "commonMistakes": [
+        "Jangan menjumlahkan penyebut saat menjumlahkan pecahan; samakan penyebut lebih dahulu.",
+        "Jangan membandingkan desimal hanya dari banyaknya angka setelah koma. Tambahkan nol di belakang jika perlu."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
+        { "title": "Panduan perbandingan", "href": "/panduan/tka-perbandingan-smp", "description": "Gunakan rasio untuk membandingkan besaran." }
+      ]
+    },
+    {
+      "slug": "tka-perbandingan-smp",
+      "route": "/panduan/tka-perbandingan-smp",
+      "practiceHref": "/tka/modul-pemantapan/perbandingan",
+      "actionHeading": "Buka modul perbandingan",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Modul Perbandingan TKA SMP | NUMATIK",
+      "description": "Panduan rasio, perbandingan senilai, dan skala sebagai bekal pemantapan TKA SMP.",
+      "h1": "Pahami Perbandingan dengan Santai",
+      "intro": "Perbandingan membantu kita melihat hubungan dua besaran, misalnya jumlah bahan dan banyak porsi. Agar tidak sekadar menghafal silang, tulis dulu apa arti setiap angka dan satuannya. Panduan ini mengajakmu membaca rasio, mengenali perubahan senilai, dan menyelesaikan contoh buatan secara bertahap sebelum membuka modul aslinya.",
+      "images": [],
+      "takeaways": [
+        "Rasio 2 : 3 menyatakan dua bagian untuk besaran pertama dan tiga bagian untuk besaran kedua; urutan besaran harus tetap.",
+        "Pada perbandingan senilai, jika satu besaran dikalikan faktor tertentu, besaran pasangannya juga dikalikan faktor yang sama.",
+        "Skala membandingkan ukuran pada gambar atau peta dengan ukuran sebenarnya setelah satuannya disamakan.",
+        "Perbandingan berbalik nilai perlu dikenali dari konteks: ketika satu besaran membesar, besaran lain dapat mengecil agar hasil kali tetap."
+      ],
+      "steps": [
+        "Tandai dua besaran yang dibandingkan dan tulis satuannya, misalnya gelas sirup dan gelas air.",
+        "Tentukan apakah hubungan senilai atau berbalik nilai berdasarkan situasi, bukan dari tampilan angka saja.",
+        "Susun rasio dengan urutan yang konsisten, lalu cari faktor pengali atau nilai yang belum diketahui.",
+        "Periksa jawaban dengan memasukkannya kembali ke rasio awal dan memastikan satuannya sesuai."
+      ],
+      "example": {
+        "prompt": "Resep memakai 2 gelas sirup untuk 3 gelas air. Berapa gelas air untuk 8 gelas sirup dengan rasa yang sama?",
+        "steps": [
+          "Sirup berubah dari 2 menjadi 8 gelas, berarti dikalikan 4.",
+          "Karena jumlah air berbanding senilai, kalikan 3 gelas air dengan faktor yang sama: 3 × 4 = 12.",
+          "Rasio awal 2 : 3 dan rasio baru 8 : 12 setara karena kedua bagian dikalikan 4."
+        ],
+        "result": "Diperlukan 12 gelas air. Menulis arti setiap bagian rasio mencegah angka sirup dan air tertukar."
+      },
+      "tips": [
+        "Gunakan tabel dua kolom untuk menjaga pasangan besaran tetap sejajar.",
+        "Samakan satuan sebelum menghitung skala atau rasio yang memakai satuan berbeda.",
+        "Cek apakah hasil yang lebih besar atau lebih kecil masuk akal terhadap konteks soal."
+      ],
+      "commonMistakes": [
+        "Jangan membalik urutan rasio di tengah perhitungan tanpa mengubah pasangan besaran.",
+        "Jangan langsung memakai perkalian silang sebelum memastikan hubungan kedua besaran dan satuannya."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul lain dari peta belajar." },
+        { "title": "Panduan bilangan rasional", "href": "/panduan/tka-bilangan-rasional-smp", "description": "Perkuat hitungan pecahan untuk rasio." }
+      ]
+    },
+    {
+      "slug": "tka-pangkat-irasional-smp",
+      "route": "/panduan/tka-pangkat-irasional-smp",
+      "practiceHref": "/tka/modul-pemantapan/bilangan-berpangkat-irasional",
+      "actionHeading": "Buka modul pangkat dan irasional",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Bilangan Berpangkat dan Irasional TKA SMP | NUMATIK",
+      "description": "Panduan sifat pangkat dan bilangan irasional dengan contoh buatan untuk persiapan TKA.",
+      "h1": "Kenali Pangkat dan Bilangan Irasional",
+      "intro": "Pangkat merangkum perkalian berulang, sedangkan bilangan irasional tidak dapat ditulis sebagai pecahan dua bilangan bulat. Keduanya lebih mudah dipahami jika kamu memisahkan aturan pangkat dari sifat akar. Kita akan mengulang ide dasarnya dengan angka sederhana dan contoh buatan, lalu kamu bisa membuka modul pemantapan yang tersedia.",
+      "images": [],
+      "takeaways": [
+        "Untuk basis sama yang dikalikan, pangkat dijumlahkan: 2³ × 2² = 2⁵. Aturan ini tidak berarti mengalikan angka pangkatnya.",
+        "Pangkat dari pangkat mengalikan eksponen: (a^m)^n = a^(m×n), dengan memperhatikan syarat bilangan pokok.",
+        "Akar kuadrat bilangan kuadrat sempurna seperti 49 bernilai bulat, yaitu 7; akar bilangan yang bukan kuadrat sempurna dapat irasional.",
+        "Bilangan irasional memiliki desimal tak berakhir dan tidak berulang, seperti √2. Bentuk akar sering dibiarkan sederhana agar nilainya tepat."
+      ],
+      "steps": [
+        "Tandai basis, pangkat, dan operasi yang menghubungkan bentuk berpangkat. Pilih sifat eksponen yang sesuai.",
+        "Untuk akar, periksa apakah bilangan di dalam akar merupakan kuadrat sempurna atau punya faktor kuadrat yang dapat dikeluarkan.",
+        "Tuliskan setiap perubahan dalam satu baris agar pangkat atau faktor akar tidak hilang.",
+        "Periksa hasil dengan mengubahnya kembali menjadi perkalian atau perkiraan desimal yang masuk akal."
+      ],
+      "example": {
+        "prompt": "Sederhanakan 2³ × 2² dan tentukan apakah √18 dapat disederhanakan.",
+        "steps": [
+          "Pada 2³ × 2², basisnya sama dan operasinya perkalian, jadi jumlahkan pangkat: 2^(3+2) = 2⁵ = 32.",
+          "Untuk √18, uraikan 18 menjadi 9 × 2.",
+          "Karena √9 = 3, maka √18 = 3√2; faktor √2 tetap karena 2 bukan kuadrat sempurna."
+        ],
+        "result": "Hasil pertama 32 dan bentuk sederhana √18 adalah 3√2. Contoh ini menunjukkan dua aturan berbeda yang tidak boleh dicampur."
+      },
+      "tips": [
+        "Buat kartu kecil berisi aturan perkalian pangkat, pembagian pangkat, dan pangkat dari pangkat.",
+        "Hafalkan beberapa kuadrat sempurna seperti 1, 4, 9, 16, 25, 36, dan 49 untuk mengenali akar dengan cepat.",
+        "Jangan membulatkan bentuk akar terlalu dini jika soal meminta bentuk eksak."
+      ],
+      "commonMistakes": [
+        "Jangan menjumlahkan eksponen pada operasi pangkat dari pangkat; pada bentuk itu eksponen dikalikan.",
+        "Jangan menyebut setiap akar sebagai bilangan irasional; akar dari kuadrat sempurna adalah bilangan rasional."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
+        { "title": "Panduan bentuk aljabar", "href": "/panduan/tka-bentuk-aljabar-smp", "description": "Lanjutkan latihan menyederhanakan ekspresi." }
+      ]
+    },
+    {
+      "slug": "tka-plsv-smp",
+      "route": "/panduan/tka-plsv-smp",
+      "practiceHref": "/tka/modul-pemantapan/plsv",
+      "actionHeading": "Buka modul persamaan linear",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Persamaan Linear Satu Variabel TKA SMP | NUMATIK",
+      "description": "Panduan menyelesaikan PLSV dan pertidaksamaan dengan langkah setara untuk persiapan TKA.",
+      "h1": "Ayo Mantapkan Persamaan Linear",
+      "intro": "Persamaan linear satu variabel mencari nilai yang membuat kedua ruas seimbang. Bayangkan persamaan seperti timbangan: setiap operasi pada satu ruas harus dilakukan juga pada ruas lainnya. Panduan ini membantu kamu menata langkah, menjaga kesetaraan, dan memeriksa solusi melalui contoh buatan sebelum membuka modul pemantapan TKA.",
+      "images": [],
+      "takeaways": [
+        "Tujuan menyelesaikan persamaan adalah mengisolasi variabel dengan melakukan operasi yang sama pada kedua ruas.",
+        "Suku dapat dipindah dengan operasi kebalikan, tetapi menulis operasi pada kedua ruas membuat alasan perubahan lebih jelas.",
+        "Untuk pertidaksamaan, arah tanda berubah jika kedua ruas dikalikan atau dibagi bilangan negatif.",
+        "Nilai yang ditemukan perlu disubstitusikan kembali ke persamaan awal untuk memastikan kedua ruas sama."
+      ],
+      "steps": [
+        "Sederhanakan setiap ruas jika ada tanda kurung atau suku sejenis.",
+        "Kumpulkan suku yang memuat variabel pada satu ruas dan bilangan tetap pada ruas lain dengan operasi yang setara.",
+        "Bagi atau kalikan kedua ruas untuk memperoleh nilai variabel, lalu tulis satuan bila konteks memerlukannya.",
+        "Substitusikan hasil ke bentuk awal. Untuk pertidaksamaan, cek lagi arah tanda setelah operasi dengan bilangan negatif."
+      ],
+      "example": {
+        "prompt": "Selesaikan persamaan buatan 3x + 5 = 20.",
+        "steps": [
+          "Kurangi kedua ruas dengan 5: 3x + 5 - 5 = 20 - 5, sehingga 3x = 15.",
+          "Bagi kedua ruas dengan 3: x = 5.",
+          "Cek: 3(5) + 5 = 15 + 5 = 20, sama dengan ruas kanan."
+        ],
+        "result": "Solusinya x = 5. Pengecekan membuktikan bahwa langkah yang dilakukan tetap menjaga kesetaraan persamaan."
+      },
+      "tips": [
+        "Tulis baris baru setiap kali melakukan operasi agar tidak kehilangan tanda.",
+        "Gunakan istilah ruas kiri dan ruas kanan untuk mengingat bahwa keseimbangan berlaku pada keduanya.",
+        "Saat mengerjakan pertidaksamaan, beri tanda khusus pada langkah membagi dengan bilangan negatif."
+      ],
+      "commonMistakes": [
+        "Jangan mengubah satu ruas saja; operasi yang sama harus menjaga kesetaraan kedua ruas.",
+        "Jangan lupa membalik tanda pertidaksamaan saat mengalikan atau membagi kedua ruas dengan bilangan negatif."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Lihat semua jalur persiapan." },
+        { "title": "Panduan SPLDV", "href": "/panduan/tka-spldv-smp", "description": "Gunakan persamaan untuk dua variabel." }
+      ]
+    },
+    {
+      "slug": "tka-spldv-smp",
+      "route": "/panduan/tka-spldv-smp",
+      "practiceHref": "/tka/modul-pemantapan/spldv",
+      "actionHeading": "Buka modul SPLDV",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan SPLDV TKA SMP | NUMATIK",
+      "description": "Panduan memahami sistem persamaan linear dua variabel melalui eliminasi dan substitusi.",
+      "h1": "Ayo Menyelesaikan SPLDV",
+      "intro": "SPLDV memuat dua persamaan yang melibatkan dua variabel. Solusinya adalah pasangan nilai yang memenuhi keduanya sekaligus. Kamu bisa memakai eliminasi, substitusi, atau gabungan keduanya; pilih cara yang membuat langkah paling jelas. Contoh di sini dibuat khusus untuk panduan, lalu modul asli menyediakan tempat untuk melanjutkan pemantapan.",
+      "images": [],
+      "takeaways": [
+        "Setiap persamaan menggambarkan hubungan antara dua variabel. Jawaban SPLDV bukan satu angka, melainkan pasangan nilai.",
+        "Eliminasi menghilangkan satu variabel dengan menjumlahkan atau mengurangkan persamaan yang koefisiennya sudah disamakan.",
+        "Substitusi mengganti satu variabel dengan bentuk yang setara dari persamaan lain.",
+        "Pasangan solusi perlu dicek pada kedua persamaan. Memenuhi hanya salah satu persamaan belum cukup."
+      ],
+      "steps": [
+        "Tulis kedua persamaan sejajar dan periksa urutan variabel serta tanda setiap suku.",
+        "Pilih variabel yang ingin dihilangkan atau diisolasi. Kalikan persamaan jika koefisiennya belum cocok.",
+        "Selesaikan variabel pertama, lalu masukkan nilainya ke salah satu persamaan untuk menemukan variabel kedua.",
+        "Substitusikan pasangan hasil ke kedua persamaan awal untuk memastikan semuanya seimbang."
+      ],
+      "example": {
+        "prompt": "Selesaikan sistem buatan x + y = 10 dan x - y = 2.",
+        "steps": [
+          "Jumlahkan kedua persamaan agar y dan -y saling menghilangkan: 2x = 12.",
+          "Bagi dengan 2 sehingga x = 6. Masukkan nilai ini ke x + y = 10.",
+          "Diperoleh 6 + y = 10, maka y = 4. Cek pada persamaan kedua: 6 - 4 = 2."
+        ],
+        "result": "Pasangan penyelesaiannya (x, y) = (6, 4), dan pasangan ini memenuhi kedua persamaan."
+      },
+      "tips": [
+        "Tandai koefisien dengan warna berbeda agar mudah melihat variabel yang akan dieliminasi.",
+        "Jika mengalikan persamaan, kalikan semua suku di ruas kiri dan kanan.",
+        "Simpan pengecekan pasangan solusi sebagai langkah terakhir, bukan pilihan tambahan."
+      ],
+      "commonMistakes": [
+        "Jangan menghilangkan variabel dengan menjumlahkan persamaan jika tanda koefisiennya belum menghasilkan nol.",
+        "Jangan berhenti setelah memperoleh x; SPLDV meminta nilai kedua variabel."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
+        { "title": "Panduan persamaan linear", "href": "/panduan/tka-plsv-smp", "description": "Ulangi persamaan satu variabel." }
+      ]
+    },
+    {
+      "slug": "tka-bentuk-aljabar-smp",
+      "route": "/panduan/tka-bentuk-aljabar-smp",
+      "practiceHref": "/tka/modul-pemantapan/aljabar",
+      "actionHeading": "Buka modul bentuk aljabar",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Bentuk Aljabar TKA SMP | NUMATIK",
+      "description": "Panduan menyederhanakan, mengelompokkan, dan mensubstitusikan bentuk aljabar.",
+      "h1": "Rapikan Bentuk Aljabar, Langkah demi Langkah",
+      "intro": "Huruf dalam aljabar mewakili nilai yang dapat berubah atau belum diketahui. Supaya ekspresi tidak terlihat menakutkan, kenali koefisien, variabel, konstanta, dan suku sejenis. Kita berlatih menyederhanakan contoh buatan dengan rapi, kemudian kamu dapat membuka modul TKA untuk melanjutkan materi dan latihan.",
+      "images": [],
+      "takeaways": [
+        "Suku sejenis mempunyai variabel dan pangkat variabel yang sama; koefisiennya dapat dijumlahkan atau dikurangkan.",
+        "Konstanta adalah suku tanpa variabel. Gabungkan konstanta hanya dengan konstanta.",
+        "Sifat distributif mengalikan faktor di luar kurung dengan setiap suku di dalamnya.",
+        "Substitusi mengganti variabel dengan nilai tertentu. Gunakan tanda kurung jika nilai pengganti negatif."
+      ],
+      "steps": [
+        "Pisahkan suku berdasarkan tanda tambah atau kurang, lalu tandai variabel dan pangkatnya.",
+        "Kelompokkan suku sejenis dan hitung koefisiennya, sambil mempertahankan bagian variabel.",
+        "Jika ada kurung, gunakan sifat distributif sebelum menggabungkan suku.",
+        "Masukkan nilai variabel jika diminta, kemudian hitung sesuai urutan operasi."
+      ],
+      "example": {
+        "prompt": "Sederhanakan ekspresi buatan 3x + 2x - 4 + 7.",
+        "steps": [
+          "Kelompokkan suku sejenis: 3x dan 2x sama-sama memiliki variabel x, sedangkan -4 dan 7 adalah konstanta.",
+          "Jumlahkan koefisien variabel: 3x + 2x = 5x.",
+          "Hitung konstanta: -4 + 7 = 3, sehingga bentuk akhirnya 5x + 3."
+        ],
+        "result": "Bentuk sederhana adalah 5x + 3. Nilainya belum menjadi satu angka karena x belum diberi nilai."
+      },
+      "tips": [
+        "Beri garis bawah pada bagian variabel dan lingkari koefisien sebelum menggabungkan suku.",
+        "Tuliskan tanda negatif bersama sukunya, jangan melepaskannya saat memindahkan atau menyederhanakan.",
+        "Coba substitusi nilai sederhana untuk mengecek apakah dua bentuk aljabar setara.",
+        "Gunakan warna berbeda untuk variabel dan konstanta saat mengelompokkan suku di kertas.",
+        "Cek dengan mengganti x memakai nilai kecil pada bentuk awal dan bentuk sederhana."
+      ],
+      "commonMistakes": [
+        "Jangan menjumlahkan suku yang variabel atau pangkatnya berbeda, seperti 2x dan 2x².",
+        "Jangan lupa mengalikan semua suku di dalam kurung saat memakai sifat distributif."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih materi pemantapan lainnya." },
+        { "title": "Panduan relasi dan fungsi", "href": "/panduan/tka-relasi-fungsi-smp", "description": "Lanjutkan ke aturan input-output." }
+      ]
+    },
+    {
+      "slug": "tka-relasi-fungsi-smp",
+      "route": "/panduan/tka-relasi-fungsi-smp",
+      "practiceHref": "/tka/modul-pemantapan/relasi-fungsi",
+      "actionHeading": "Buka modul relasi dan fungsi",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Relasi dan Fungsi TKA SMP | NUMATIK",
+      "description": "Panduan mengenali relasi, fungsi, pasangan berurutan, dan nilai fungsi.",
+      "h1": "Ayo Baca Relasi dan Fungsi",
+      "intro": "Relasi menghubungkan anggota satu himpunan dengan anggota himpunan lain. Fungsi adalah relasi khusus: setiap input yang dipakai memiliki tepat satu output. Pahami aturan ini lewat tabel kecil dan contoh buatan, bukan dengan menghafal gambar saja. Setelahnya, modul pemantapan membantu kamu melanjutkan pengenalan relasi dan fungsi.",
+      "images": [],
+      "takeaways": [
+        "Pasangan berurutan (x, y) menyatakan input x dipasangkan dengan output y.",
+        "Suatu relasi menjadi fungsi jika setiap anggota domain yang digunakan dipasangkan tepat dengan satu nilai output.",
+        "Nilai fungsi ditemukan dengan mengganti input pada aturan, lalu menghitung hasilnya.",
+        "Diagram panah atau tabel dapat membantu memeriksa apakah satu input mempunyai lebih dari satu output."
+      ],
+      "steps": [
+        "Tentukan himpunan input dan output, lalu baca aturan yang menghubungkan keduanya.",
+        "Periksa setiap input. Jika satu input mempunyai dua output berbeda, relasi tersebut bukan fungsi.",
+        "Untuk mencari nilai fungsi, masukkan input ke dalam aturan dengan tanda kurung.",
+        "Bandingkan hasil dengan tabel atau pasangan berurutan agar tidak salah membaca koordinat."
+      ],
+      "example": {
+        "prompt": "Diberikan fungsi buatan f(x) = 2x + 1. Tentukan f(3).",
+        "steps": [
+          "Ganti setiap x pada aturan dengan 3: f(3) = 2(3) + 1.",
+          "Kalikan lebih dahulu: 2 × 3 = 6.",
+          "Tambahkan 1 sehingga f(3) = 7."
+        ],
+        "result": "Output untuk input 3 adalah 7. Pasangan berurutannya dapat ditulis (3, 7)."
+      },
+      "tips": [
+        "Buat tabel input-output saat aturan memuat beberapa nilai yang perlu dibandingkan.",
+        "Gunakan tanda kurung saat memasukkan bilangan negatif sebagai input.",
+        "Tanyakan: apakah setiap input punya tepat satu output? Ini cara cepat menguji definisi fungsi.",
+        "Letakkan input di kolom kiri dan output di kolom kanan sebelum menuliskan pasangan berurutan.",
+        "Jika domain berisi beberapa nilai, cek satu per satu agar tidak melewatkan input yang memiliki pasangan ganda."
+      ],
+      "commonMistakes": [
+        "Jangan menyebut relasi sebagai fungsi hanya karena setiap output terlihat berbeda; periksa pemetaan dari setiap input.",
+        "Jangan menukar posisi input dan output dalam pasangan berurutan."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta materi." },
+        { "title": "Panduan bentuk aljabar", "href": "/panduan/tka-bentuk-aljabar-smp", "description": "Ulangi substitusi variabel." }
+      ]
+    },
+    {
+      "slug": "tka-pola-bilangan-smp",
+      "route": "/panduan/tka-pola-bilangan-smp",
+      "practiceHref": "/tka/modul-pemantapan/pola-bilangan",
+      "actionHeading": "Buka modul pola bilangan",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Pola Bilangan TKA SMP | NUMATIK",
+      "description": "Panduan menemukan aturan pola bilangan dan menguji suku berikutnya.",
+      "h1": "Temukan Aturan di Balik Pola Bilangan",
+      "intro": "Pola bilangan bukan tebak-tebakan; kita mencari aturan yang menjelaskan urutan dengan konsisten. Bandingkan perubahan antar suku, periksa apakah ada operasi berulang, lalu uji aturan pada lebih dari satu langkah. Contoh di panduan ini dibuat sendiri agar kamu bisa berlatih menguraikan alasan sebelum membuka modul pola bilangan TKA.",
+      "images": [],
+      "takeaways": [
+        "Selisih berurutan dapat membantu menemukan pola aritmetika, tetapi tidak semua pola hanya bertambah dengan selisih tetap.",
+        "Pola lain dapat memakai perkalian, pembagian, atau aturan yang bergantian. Catat perubahan dari satu suku ke suku berikutnya.",
+        "Aturan yang baik harus menjelaskan semua suku yang diberikan, bukan hanya dua angka pertama.",
+        "Jika diminta suku berikutnya, lanjutkan aturan yang sudah diuji dan tunjukkan cara memperoleh nilainya."
+      ],
+      "steps": [
+        "Tulis urutan dengan jarak yang cukup agar perubahan antar suku mudah dibaca.",
+        "Hitung selisih suku berurutan. Jika selisih tetap, uji pola penjumlahan atau pengurangan.",
+        "Jika selisih berubah, periksa rasio, selisih kedua, atau aturan bergantian yang sederhana.",
+        "Uji aturan pada semua suku yang diketahui, lalu gunakan untuk menentukan suku berikutnya."
+      ],
+      "example": {
+        "prompt": "Tentukan suku berikutnya dari pola buatan 4, 7, 10, 13, ...",
+        "steps": [
+          "Hitung selisih berurutan: 7 - 4 = 3, 10 - 7 = 3, dan 13 - 10 = 3.",
+          "Selisihnya tetap 3, jadi aturan yang sesuai adalah menambah 3 setiap langkah.",
+          "Tambahkan 3 pada suku terakhir: 13 + 3 = 16."
+        ],
+        "result": "Suku berikutnya adalah 16. Pemeriksaan selisih berulang mendukung aturan yang dipilih."
+      },
+      "tips": [
+        "Tulis baris selisih di bawah urutan bilangan agar perubahan tidak hanya dibaca sekilas.",
+        "Coba aturan pada lebih dari dua suku sebelum menyimpulkan pola.",
+        "Jika ada dua kemungkinan aturan, jelaskan aturan yang paling sederhana dan konsisten dengan semua informasi."
+      ],
+      "commonMistakes": [
+        "Jangan menebak suku selanjutnya tanpa menguji pola pada suku-suku sebelumnya.",
+        "Jangan menganggap semua urutan memakai penambahan tetap; periksa operasi lain bila selisih berubah."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan lainnya." },
+        { "title": "Panduan aritmetika sosial", "href": "/panduan/tka-aritmetika-sosial-smp", "description": "Gunakan hitungan dalam konteks sehari-hari." }
+      ]
+    },
+    {
+      "slug": "tka-aritmetika-sosial-smp",
+      "route": "/panduan/tka-aritmetika-sosial-smp",
+      "practiceHref": "/tka/modul-pemantapan/aritmetika-sosial",
+      "actionHeading": "Buka modul aritmetika sosial",
+      "actionLabel": "Pelajari modul ini",
+      "title": "Panduan Aritmetika Sosial TKA SMP | NUMATIK",
+      "description": "Panduan menghitung diskon, persentase, untung, dan harga dalam konteks sosial.",
+      "h1": "Hubungkan Aritmetika dengan Situasi Sehari-hari",
+      "intro": "Aritmetika sosial memakai hitungan untuk memahami harga, diskon, keuntungan, atau situasi sehari-hari lainnya. Sebelum menghitung, tentukan dulu angka yang menjadi acuan persentase. Panduan ini menyusun langkah sederhana melalui contoh buatan, lalu mengajakmu membuka modul pemantapan untuk berlatih lebih lanjut.",
+      "images": [],
+      "takeaways": [
+        "Persentase berarti bagian per seratus. Nilai 20% dari suatu harga dihitung dengan mengalikan harga dengan 20/100.",
+        "Diskon adalah potongan dari harga awal; harga setelah diskon diperoleh dengan mengurangi potongan dari harga awal.",
+        "Untung dan rugi dibandingkan dengan harga beli, bukan langsung dengan harga jual.",
+        "Tuliskan satuan uang dan acuan persentase agar hasil tidak tertukar antara nilai potongan dan harga akhir."
+      ],
+      "steps": [
+        "Baca situasi dan tandai harga awal, persentase, jumlah barang, atau nilai lain yang diberikan.",
+        "Tentukan yang ditanyakan: nilai persentase, potongan, harga setelah diskon, atau selisih untung-rugi.",
+        "Ubah persen menjadi pecahan per seratus dan hitung nilainya dari acuan yang tepat.",
+        "Periksa hasil: potongan harus lebih kecil daripada harga awal untuk diskon positif, dan jawaban tetap memakai satuan uang."
+      ],
+      "example": {
+        "prompt": "Sebuah barang buatan panduan berharga Rp120.000 dan mendapat diskon 25%. Berapa harga setelah diskon?",
+        "steps": [
+          "Hitung potongan: 25/100 × Rp120.000 = Rp30.000.",
+          "Kurangi harga awal dengan potongan: Rp120.000 - Rp30.000 = Rp90.000.",
+          "Periksa: potongan Rp30.000 adalah seperempat dari Rp120.000, sesuai dengan 25%."
+        ],
+        "result": "Harga setelah diskon adalah Rp90.000. Bedakan nilai potongan dengan harga yang harus dibayar."
+      },
+      "tips": [
+        "Cari 10%, 25%, atau 50% terlebih dahulu bila angka tersebut mudah dihitung, lalu gabungkan sesuai kebutuhan.",
+        "Tulis rumus dalam kalimat, misalnya potongan = persen diskon × harga awal.",
+        "Gunakan kalkulator hanya untuk memeriksa setelah kamu menyusun operasi dan acuan persentasenya."
+      ],
+      "commonMistakes": [
+        "Jangan langsung menyebut hasil persentase sebagai harga akhir; kurangi atau tambahkan sesuai konteks.",
+        "Jangan menghitung persentase dari harga yang keliru. Tandai dulu apakah acuannya harga beli, harga awal, atau nilai lain."
+      ],
+      "primaryLink": {
+        "title": "Buka menu modul pemantapan TKA",
+        "href": "/tka/modul-pemantapan"
+      },
+      "relatedLinks": [
+        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
+        { "title": "Panduan perbandingan", "href": "/panduan/tka-perbandingan-smp", "description": "Ulangi hubungan antarbesaran." }
+      ]
+    },
+    {
+      "slug": "prediksi-tka-smp",
+      "route": "/panduan/prediksi-tka-smp",
+      "practiceHref": "/tka/paket-1",
+      "actionHeading": "Jelajahi paket prediksi",
+      "actionLabel": "Buka menu paket prediksi",
+      "title": "Panduan Paket Prediksi TKA SMP | NUMATIK",
+      "description": "Gunakan paket prediksi TKA untuk latihan terarah, refleksi, dan pemantapan konsep.",
+      "h1": "Gunakan Prediksi TKA sebagai Teman Berlatih",
+      "intro": "Paket prediksi berguna untuk membiasakan diri membaca soal matematika dan menerapkan konsep yang sudah dipelajari. Paket bukan bocoran dan tidak menjamin soal ujian akan sama. Di menu NUMATIK tersedia sepuluh paket Prediksi TKA Matematika 2026, masing-masing berisi 30 soal. Gunakan hasilnya untuk menentukan langkah belajar berikutnya, bukan untuk menilai kemampuanmu dari satu percobaan.",
+      "images": [],
+      "takeaways": [
+        "Setiap paket memberi kesempatan berlatih mandiri dengan pilihan soal dan pembahasan yang tersedia pada halaman paket.",
+        "Mencoba paket setelah mengulang materi dapat menunjukkan topik yang sudah terasa lancar dan bagian yang perlu diperkuat.",
+        "Satu skor latihan tidak menggambarkan seluruh kemampuanmu. Catat pola kesalahan dan pelajari penyebabnya.",
+        "Contoh dalam panduan ini adalah contoh baru, bukan salinan dari soal prediksi atau soal ujian asli."
+      ],
+      "steps": [
+        "Pilih satu paket dari menu prediksi dan siapkan waktu serta kertas kerja agar kamu bisa menulis proses hitung.",
+        "Kerjakan dahulu tanpa melihat pembahasan. Tandai soal yang jawabannya masih berupa tebakan atau langkahnya belum mantap.",
+        "Setelah selesai, tinjau pembahasan dan kelompokkan kesalahan: salah konsep, salah hitung, atau kurang teliti membaca.",
+        "Pilih satu modul pemantapan yang sesuai, pelajari kembali, lalu coba paket lain untuk melihat perkembangan."
+      ],
+      "example": {
+        "prompt": "Bagaimana meninjau satu soal rasio latihan tanpa hanya mengingat jawabannya?",
+        "steps": [
+          "Tulis arti setiap besaran dan urutan rasionya sebelum melakukan operasi.",
+          "Selesaikan dengan faktor pengali atau tabel yang sesuai, lalu jelaskan mengapa kedua besaran berubah sebanding.",
+          "Buat contoh baru dengan angka berbeda dan gunakan langkah yang sama untuk menguji pemahaman."
+        ],
+        "result": "Jika kamu dapat menjelaskan alasan dan mengerjakan contoh baru, konsepnya lebih kuat daripada sekadar mengingat pilihan jawaban."
+      },
+      "tips": [
+        "Mulai dari satu paket, lalu beri jeda untuk membahas kesalahan sebelum membuka paket berikutnya.",
+        "Gunakan catatan kesalahan sebagai peta belajar: satu baris untuk topik, penyebab, dan perbaikan.",
+        "Tetap cek informasi ujian dari sumber resmi; paket prediksi adalah bahan latihan, bukan pengumuman ujian."
+      ],
+      "commonMistakes": [
+        "Jangan menganggap paket prediksi sebagai jaminan kisi-kisi atau bocoran soal.",
+        "Jangan berpindah paket tanpa meninjau kesalahan yang sama; ulangi konsep yang mendasari terlebih dahulu."
+      ],
+      "primaryLink": {
+        "title": "Buka menu TKA dan pilih paket prediksi",
+        "href": "/tka"
+      },
+      "relatedLinks": [
+        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul sebelum berlatih." },
+        { "title": "Panduan try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Kenali latihan berbatas waktu." }
+      ]
+    },
+    {
+      "slug": "try-out-tka-smp",
+      "route": "/panduan/try-out-tka-smp",
+      "practiceHref": "/tka/try-out-1",
+      "actionHeading": "Buka try out TKA",
+      "actionLabel": "Mulai try out",
+      "title": "Panduan Try Out TKA SMP | NUMATIK",
+      "description": "Panduan memakai try out TKA sebagai simulasi latihan dan bahan refleksi belajar.",
+      "h1": "Ayo Coba Try Out TKA dengan Strategi",
+      "intro": "Try out dapat membantumu berlatih fokus, membaca instruksi, dan mengatur waktu dalam satu sesi. Menu NUMATIK menyediakan sepuluh paket Try Out TKA Matematika; setiap paket menampilkan 30 soal dan durasi 75 menit. Angka ini adalah pengaturan pada simulasi di aplikasi, bukan pernyataan tentang ketentuan ujian resmi. Kerjakan dengan tenang, lalu gunakan hasilnya untuk menyusun rencana pemantapan.",
+      "images": [],
+      "takeaways": [
+        "Simulasi berjalan lebih terarah jika kamu menyiapkan tempat belajar, alat tulis, dan waktu tanpa gangguan.",
+        "Instruksi try out di aplikasi meminta layar penuh jika perangkat mendukungnya dan memberi peringatan saat sesi terganggu.",
+        "Try out adalah latihan untuk menguji cara belajar dan pengelolaan waktu; hasilnya bukan prediksi pasti nilai ujian.",
+        "Pembahasan setelah latihan berguna untuk memahami alasan jawaban, bukan sekadar mencari angka skor."
+      ],
+      "steps": [
+        "Pilih satu paket dan baca petunjuk di layar sebelum memulai. Pastikan perangkat serta jaringan siap digunakan.",
+        "Atur waktu kerja dengan wajar. Jika satu soal terasa buntu, lanjutkan ke soal lain bila fitur ujian mengizinkan, lalu kembali setelahnya.",
+        "Tulis hitungan di kertas dan tandai soal yang ingin ditinjau. Hindari mengandalkan ingatan untuk langkah panjang.",
+        "Setelah sesi selesai, kelompokkan soal yang perlu diulang menurut topik dan buka modul pemantapan yang sesuai."
+      ],
+      "example": {
+        "prompt": "Kamu memiliki sesi simulasi 75 menit dan ingin membagi waktu secara terencana.",
+        "steps": [
+          "Bagi durasi secara kasar menjadi tiga bagian: membaca seluruh soal, mengerjakan, lalu meninjau kembali.",
+          "Gunakan pembagian itu sebagai pengingat, bukan aturan kaku. Sesuaikan dengan panjang soal dan instruksi yang tampil.",
+          "Catat soal yang menghabiskan waktu agar setelah sesi kamu tahu konsep mana yang perlu dilatih."
+        ],
+        "result": "Rencana sederhana membantu menjaga fokus tanpa menganggap semua soal memiliki tingkat kesulitan yang sama."
+      },
+      "tips": [
+        "Baca petunjuk dan batas waktu pada layar setiap kali memulai paket, karena itulah acuan sesi yang sedang kamu buka.",
+        "Simpan catatan topik yang ragu, bukan hanya jawaban akhir.",
+        "Sesudah simulasi, istirahat sejenak lalu tinjau beberapa kesalahan dengan pikiran segar."
+      ],
+      "commonMistakes": [
+        "Jangan menyamakan durasi simulasi dalam aplikasi dengan aturan ujian resmi yang dapat berubah.",
+        "Jangan buru-buru mengejar skor; pahami dahulu apakah kesalahan berasal dari konsep, strategi, atau ketelitian."
+      ],
+      "primaryLink": {
+        "title": "Buka menu try out TKA",
+        "href": "/tka"
+      },
+      "relatedLinks": [
+        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Susun materi sebelum simulasi." },
+        { "title": "Panduan paket prediksi TKA", "href": "/panduan/prediksi-tka-smp", "description": "Latihan soal tanpa simulasi waktu." }
+      ]
+    },
+    {
+      "slug": "tips-menghadapi-tka-smp",
+      "route": "/panduan/tips-menghadapi-tka-smp",
+      "practiceHref": "/tka/tips",
+      "actionHeading": "Lihat tips di menu TKA",
+      "actionLabel": "Buka tips TKA",
+      "title": "Tips Menghadapi TKA SMP | NUMATIK",
+      "description": "Strategi belajar TKA SMP yang realistis: rencana, latihan, evaluasi, dan menjaga fokus.",
+      "h1": "Siapkan TKA dengan Langkah Kecil yang Konsisten",
+      "intro": "Ayo susun persiapan yang terasa mungkin dilakukan! Kamu tidak perlu menguasai semuanya dalam satu malam. Pilih topik, belajar sedikit demi sedikit, berlatih dengan contoh, lalu tinjau bagian yang masih membingungkan. Tips di halaman ini adalah strategi belajar umum; sesuaikan dengan jadwal sekolah dan petunjuk resmi ujian yang berlaku.",
+      "images": [],
+      "takeaways": [
+        "Rencana belajar akan lebih mudah dijalankan jika dibagi menjadi sasaran kecil yang jelas, misalnya satu konsep dan beberapa latihan.",
+        "Memahami cara memperoleh jawaban lebih tahan lama daripada menghafal pilihan atau hasil akhir.",
+        "Latihan teratur membantu menemukan bagian yang perlu diulang, tetapi istirahat juga bagian dari persiapan.",
+        "Baca instruksi pada setiap simulasi dan periksa pengumuman resmi untuk informasi tentang ujian sebenarnya."
+      ],
+      "steps": [
+        "Tuliskan topik yang ingin dipelajari dan pilih satu yang paling perlu diperkuat hari ini.",
+        "Baca ringkasan, kerjakan contoh buatan, lalu tutup catatan dan coba jelaskan kembali idenya.",
+        "Kerjakan latihan secara bertahap. Jika buntu, tandai soal, lanjutkan, dan kembali setelah pikiran lebih segar.",
+        "Di akhir sesi, catat satu kemajuan dan satu hal yang akan kamu ulangi pada sesi berikutnya."
+      ],
+      "example": {
+        "prompt": "Buat rencana belajar tiga hari untuk mengulang aljabar, perbandingan, dan pola bilangan.",
+        "steps": [
+          "Hari pertama, tinjau suku sejenis dan sederhanakan dua contoh buatan.",
+          "Hari kedua, buat tabel rasio dan jelaskan faktor pengalinya; gunakan satu soal cerita sederhana.",
+          "Hari ketiga, cari aturan pada pola bilangan, lalu tinjau catatan kesalahan dari dua hari sebelumnya."
+        ],
+        "result": "Rencana itu membagi tiga topik ke sesi singkat dan memberi ruang untuk meninjau kembali, bukan menjanjikan hasil ujian tertentu."
+      },
+      "tips": [
+        "Letakkan ponsel atau hal yang mengganggu di luar jangkauan selama satu sesi pendek.",
+        "Minta teman atau guru mendengarkan penjelasanmu; pertanyaan mereka dapat menunjukkan bagian yang belum jelas.",
+        "Jaga waktu tidur dan beri jeda. Belajar dengan tubuh lelah sering membuat perhatian cepat turun."
+      ],
+      "commonMistakes": [
+        "Jangan menunggu sampai sehari sebelum ujian untuk mulai belajar; buat jadwal ringan yang dapat kamu ulang.",
+        "Jangan menilai diri hanya dari satu hasil latihan. Gunakan kesalahan sebagai petunjuk topik yang perlu dipelajari."
+      ],
+      "primaryLink": {
+        "title": "Buka halaman tips TKA",
+        "href": "/tka/tips"
+      },
+      "relatedLinks": [
+        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul belajar terarah." },
+        { "title": "Panduan try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Uji strategi dalam simulasi." }
       ]
     }
   ]

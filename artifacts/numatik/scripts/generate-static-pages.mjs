@@ -89,10 +89,12 @@ function renderPracticeGuide(guide) {
   const lists = (items) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
   const steps = (items) => `<ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
   const exampleSteps = guide.example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+  const actionLabel = escapeHtml(guide.actionLabel ?? "Mulai berlatih");
+  const actionHeading = escapeHtml(guide.actionHeading ?? "Mulai berlatih");
   const related = guide.relatedLinks
     .map(({ title, href, description }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(guide.h1)}</h1><p class="seo-static-lead">${escapeHtml(guide.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(guide.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(guide.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(guide.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(guide.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(guide.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(guide.commonMistakes)}</section><section><h2>Materi terkait</h2><p><a href="${escapeHtml(guide.primaryLink.href)}">${escapeHtml(guide.primaryLink.title)}</a></p><ul>${related}</ul></section><section><h2>Mulai berlatih</h2><p><a href="${escapeHtml(guide.practiceHref)}">Mulai berlatih</a></p></section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(guide.h1)}</h1><p class="seo-static-lead">${escapeHtml(guide.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(guide.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(guide.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(guide.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(guide.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(guide.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(guide.commonMistakes)}</section><section><h2>Materi terkait</h2><p><a href="${escapeHtml(guide.primaryLink.href)}">${escapeHtml(guide.primaryLink.title)}</a></p><ul>${related}</ul></section><section><h2>${actionHeading}</h2><p><a href="${escapeHtml(guide.practiceHref)}">${actionLabel}</a></p></section></main>`;
 }
 
 function assertPracticeGuideReactRoutes(guides, appSource) {
