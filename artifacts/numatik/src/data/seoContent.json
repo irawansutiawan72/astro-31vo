@@ -103,7 +103,8 @@
       "links": [
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
         { "title": "LKPD SD", "href": "/lkpd/sd" },
-        { "title": "Latihan mandiri", "href": "/tugas-latihan-mandiri" }
+        { "title": "Latihan mandiri", "href": "/tugas-latihan-mandiri" },
+        { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" }
       ]
     },
     {
@@ -140,6 +141,7 @@
         { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri" },
         { "title": "TKA SMP", "href": "/tka" },
         { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp" },
+        { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" },
         { "title": "Panduan latihan bilangan bulat SMP", "href": "/panduan/latihan-bilangan-bulat-smp" },
         { "title": "Latihan penjumlahan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp" },
         { "title": "Latihan pengurangan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp" },
@@ -182,6 +184,7 @@
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
         { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus" },
         { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific" },
+        { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" },
         { "title": "Panduan latihan Eksponen dan Logaritma SMA", "href": "/panduan/latihan-eksponen-logaritma-sma" },
         { "title": "Latihan sifat-sifat eksponen", "href": "/panduan/latihan-eksponen-sifat-eksponen-sma" },
         { "title": "Latihan persamaan eksponen SMA", "href": "/panduan/latihan-persamaan-eksponen-sma" }
@@ -2115,6 +2118,58 @@
         { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul belajar terarah." },
         { "title": "Panduan try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Uji strategi dalam simulasi." }
       ]
-    }
+    },
+    {
+      "slug": "kokurikuler-matematika",
+      "route": "/panduan/kokurikuler-matematika",
+      "practiceHref": "/ruang-untuk-guru/kokulikuler",
+      "actionHeading": "Jelajahi aktivitas kokurikuler",
+      "actionLabel": "Buka kegiatan",
+      "title": "Panduan Kokurikuler Matematika SD, SMP, dan SMA | NUMATIK",
+      "description": "Panduan memilih kegiatan kokurikuler matematika berdasarkan jenjang, kelas, jenis, dan semester.",
+      "h1": "Ayo Rancang Kokurikuler Matematika yang Seru",
+      "intro": "Kokurikuler mengajak matematika bertemu dengan kegiatan nyata, proyek, permainan, eksplorasi, atau investigasi. Di NUMATIK, halaman kegiatan dapat menampilkan pilihan untuk SD, SMP, dan SMA sesuai jenjang yang dipakai. Panduan ini membantumu memilih kelas, memakai filter, lalu membaca rancangan aktivitas sebelum memakainya sebagai inspirasi belajar.",
+      "images": [],
+      "takeaways": [
+        "Kategori aktivitas yang tersedia meliputi Proyek, Olimpiade, Eksplorasi, Investigasi, dan Permainan.",
+        "Pilihan kelas menyesuaikan jenjang: kelas 1–6 untuk SD, 7–9 untuk SMP, dan 10–12 untuk SMA.",
+        "Filter jenis kegiatan dan semester membantu menyaring daftar agar kamu tidak perlu menelusuri semuanya sekaligus.",
+        "Kartu yang dibuka dapat memuat tujuan, langkah, alat dan bahan, indikator, serta produk atau asesmen jika informasinya tersedia."
+      ],
+      "steps": [
+        "Buka halaman kokurikuler dan pastikan jenjang yang sedang dipakai sesuai dengan kelompok siswa yang ingin kamu lihat.",
+        "Pilih kelas, lalu gunakan filter jenis dan semester untuk mempersempit pilihan aktivitas.",
+        "Buka kartu yang menarik. Baca deskripsi lebih dahulu, kemudian periksa tujuan, urutan langkah, bahan, dan indikator yang ditampilkan.",
+        "Pilih satu rancangan sebagai inspirasi. Sesuaikan waktu, alat, dan konteks dengan kondisi kelas sebelum kegiatan dilaksanakan."
+      ],
+      "example": {
+        "prompt": "Rancang sesi kokurikuler buatan untuk kelas 7 yang melatih membaca pola dan bekerja sama.",
+        "steps": [
+          "Tentukan tujuan sederhana: setiap kelompok mampu menjelaskan aturan dari satu urutan bilangan.",
+          "Siapkan kartu angka buatan, misalnya 5, 9, 13, dan 17. Minta kelompok menuliskan perubahan antarangka.",
+          "Ajak tiap kelompok membuat satu pola baru, menukar kartu, lalu memeriksa apakah kelompok lain dapat menjelaskan aturannya.",
+          "Tutup kegiatan dengan refleksi singkat tentang strategi dan kerja sama, bukan hanya jawaban akhir."
+        ],
+        "result": "Sesi contoh menghubungkan pola bilangan dengan diskusi kelompok. Guru dapat mengubah angka, durasi, dan alat agar cocok dengan kelasnya."
+      },
+      "tips": [
+        "Mulai dari tujuan belajar, baru pilih bentuk aktivitas yang paling mendukung tujuan tersebut.",
+        "Pastikan alat aman dan mudah diperoleh; siapkan alternatif sederhana jika bahan tertentu tidak tersedia.",
+        "Beri ruang bagi siswa untuk menjelaskan proses dan berbagi peran, bukan hanya menyelesaikan produk."
+      ],
+      "commonMistakes": [
+        "Jangan menganggap semua aktivitas cocok untuk setiap kelas. Periksa jenjang, materi, waktu, dan kebutuhan siswa.",
+        "Jangan membaca judul saja; lihat langkah dan alat agar rencana yang dipilih benar-benar dapat dilakukan."
+      ],
+      "primaryLink": {
+        "title": "Buka halaman Kokurikuler Matematika",
+        "href": "/ruang-untuk-guru/kokulikuler"
+      },
+      "relatedLinks": [
+        { "title": "Materi Matematika SD", "href": "/materi/sd", "description": "Temukan jalur belajar jenjang dasar." },
+        { "title": "Materi Matematika SMP", "href": "/materi/smp", "description": "Lanjutkan ke topik kelas menengah." },
+        { "title": "Materi Matematika SMA", "href": "/materi/sma", "description": "Jelajahi materi jenjang atas." }
+      ]
+      }
   ]
 }
