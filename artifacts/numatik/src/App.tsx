@@ -1426,6 +1426,7 @@ const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const MateriHubPage = lazy(() => import("./pages/MateriHubPage"));
 const FiturShowcasePage = lazy(() => import("./pages/FiturShowcasePage"));
+const PracticeGuidePage = lazy(() => import("./pages/PracticeGuidePage"));
 const PerkalianDengan11Page = lazy(
   () => import("./pages/menghitung-cepat/PerkalianDengan11Page"),
 );
@@ -3944,6 +3945,7 @@ const AppInner = () => {
                 <Route path="/materi/sma" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
                 <Route path="/fitur" element={isNativeApp ? <NotFound /> : <FiturShowcasePage />} />
                 <Route path="/fitur/:slug" element={isNativeApp ? <NotFound /> : <FiturShowcasePage />} />
+                <Route path="/panduan/:slug" element={isNativeApp ? <NotFound /> : <PracticeGuidePage />} />
                 <Route
                   path="/menu"
                   element={isNativeApp ? <MenuPage /> : <WebMenuRedirect />}

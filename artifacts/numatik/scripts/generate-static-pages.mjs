@@ -85,6 +85,35 @@ function renderFeature(feature) {
   return `<main class="seo-static-page"><a class="seo-back-link" href="/fitur">← Semua fitur</a><h1>${escapeHtml(feature.h1)}</h1><p class="seo-static-lead">${escapeHtml(feature.intro)}</p>${images}<section><h2>Konsep dan manfaat</h2>${lists(feature.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(feature.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(feature.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(feature.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(feature.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(feature.commonMistakes)}</section><section><h2>Coba fitur terkait</h2><p><a href="${escapeHtml(feature.primaryLink.href)}">${escapeHtml(feature.primaryLink.title)}</a></p><ul>${related}</ul></section></main>`;
 }
 
+function renderPracticeGuide(guide) {
+  const lists = (items) => `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+  const steps = (items) => `<ol>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
+  const exampleSteps = guide.example.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+  const related = guide.relatedLinks
+    .map(({ title, href, description }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
+    .join("");
+  return `<main class="seo-static-page"><h1>${escapeHtml(guide.h1)}</h1><p class="seo-static-lead">${escapeHtml(guide.intro)}</p><section><h2>Konsep dan manfaat</h2>${lists(guide.takeaways)}</section><section><h2>Cara menggunakan</h2>${steps(guide.steps)}</section><section><h2>Contoh dan langkah</h2><p>${escapeHtml(guide.example.prompt)}</p><ol>${exampleSteps}</ol><p>${escapeHtml(guide.example.result)}</p></section><section><h2>Tips belajar</h2>${lists(guide.tips)}</section><section><h2>Kesalahan yang perlu dihindari</h2>${lists(guide.commonMistakes)}</section><section><h2>Materi terkait</h2><p><a href="${escapeHtml(guide.primaryLink.href)}">${escapeHtml(guide.primaryLink.title)}</a></p><ul>${related}</ul></section><section><h2>Mulai berlatih</h2><p><a href="${escapeHtml(guide.practiceHref)}">Mulai berlatih</a></p></section></main>`;
+}
+
+function assertPracticeGuideReactRoutes(guides, appSource) {
+  if (!guides.length) return;
+  const routeDeclaration = '<Route path="/panduan/:slug" element={isNativeApp ? <NotFound /> : <PracticeGuidePage />} />';
+  if (!appSource.includes(routeDeclaration)) {
+    throw new Error(`Practice guides need a React route: ${routeDeclaration}`);
+  }
+
+  const seenRoutes = new Set();
+  for (const guide of guides) {
+    if (guide.route !== `/panduan/${guide.slug}` || seenRoutes.has(guide.route)) {
+      throw new Error(`Practice guide "${guide.slug}" has no unique React route counterpart at /panduan/:slug.`);
+    }
+    if (!guide.practiceHref?.startsWith("/") || guide.practiceHref.startsWith("/panduan/")) {
+      throw new Error(`Practice guide "${guide.slug}" needs its original interactive practice route in practiceHref.`);
+    }
+    seenRoutes.add(guide.route);
+  }
+}
+
 function setMeta(html, key, value, attribute = "name") {
   const escapedValue = escapeHtml(value);
   const tag = new RegExp(`<meta\\s+${attribute}="${key}"[^>]*>`, "i");
@@ -132,11 +161,14 @@ async function writePage(template, page, content, siteUrl) {
 }
 
 async function main() {
-  const [template, contentText] = await Promise.all([
+  const [template, contentText, appSource] = await Promise.all([
     readFile(path.join(OUT_DIR, "index.html"), "utf8"),
     readFile(CONTENT_FILE, "utf8"),
+    readFile(path.join(ROOT, "src", "App.tsx"), "utf8"),
   ]);
   const content = JSON.parse(contentText);
+  const practiceGuides = content.practiceGuides ?? [];
+  assertPracticeGuideReactRoutes(practiceGuides, appSource);
   const created = [await writePage(template, content.homepage, renderHome(content.homepage, content.features), content.siteUrl)];
   for (const hub of content.materiHubs) {
     created.push(await writePage(template, hub, renderHub(hub), content.siteUrl));
@@ -145,8 +177,8 @@ async function main() {
   for (const feature of content.features) {
     created.push(await writePage(template, feature, renderFeature(feature), content.siteUrl));
   }
-  for (const guide of content.practiceGuides ?? []) {
-    created.push(await writePage(template, guide, renderFeature(guide), content.siteUrl));
+  for (const guide of practiceGuides) {
+    created.push(await writePage(template, guide, renderPracticeGuide(guide), content.siteUrl));
   }
   console.log(`Generated ${created.length} static pages: ${created.join(", ")}`);
 }

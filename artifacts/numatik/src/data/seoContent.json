@@ -138,7 +138,14 @@
       "links": [
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
         { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri" },
-        { "title": "TKA SMP", "href": "/tka" }
+        { "title": "TKA SMP", "href": "/tka" },
+        { "title": "Panduan latihan bilangan bulat SMP", "href": "/panduan/latihan-bilangan-bulat-smp" },
+        { "title": "Latihan penjumlahan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp" },
+        { "title": "Latihan pengurangan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp" },
+        { "title": "Latihan perkalian bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-perkalian-smp" },
+        { "title": "Latihan pembagian bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-pembagian-smp" },
+        { "title": "Latihan operasi campuran bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp" },
+        { "title": "Latihan KPK dan FPB", "href": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp" }
       ]
     },
     {
@@ -173,7 +180,10 @@
       "links": [
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
         { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus" },
-        { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific" }
+        { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific" },
+        { "title": "Panduan latihan Eksponen dan Logaritma SMA", "href": "/panduan/latihan-eksponen-logaritma-sma" },
+        { "title": "Latihan sifat-sifat eksponen", "href": "/panduan/latihan-eksponen-sifat-eksponen-sma" },
+        { "title": "Latihan persamaan eksponen SMA", "href": "/panduan/latihan-persamaan-eksponen-sma" }
       ]
     }
   ],
@@ -266,6 +276,41 @@
           "title": "LKPD bilangan bulat",
           "href": "/lkpd/bilangan-bulat",
           "description": "Pilih aktivitas lembar kerja untuk memperkuat pemahaman bilangan bulat."
+        },
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Kenali enam pilihan topik latihan bilangan bulat dan cara memulainya."
+        },
+        {
+          "title": "Latihan penjumlahan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp",
+          "description": "Pelajari strategi menjumlahkan bilangan bulat dengan tanda sama atau berbeda."
+        },
+        {
+          "title": "Latihan pengurangan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp",
+          "description": "Ubah pengurangan menjadi penjumlahan lawan bilangan, lalu hitung dengan teliti."
+        },
+        {
+          "title": "Latihan perkalian bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-perkalian-smp",
+          "description": "Tentukan tanda hasil kali dan hitung nilai mutlaknya."
+        },
+        {
+          "title": "Latihan pembagian bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pembagian-smp",
+          "description": "Gunakan aturan tanda dan hubungan pembagian dengan perkalian."
+        },
+        {
+          "title": "Latihan operasi campuran bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp",
+          "description": "Ikuti urutan operasi agar perhitungan beberapa langkah tetap rapi."
+        },
+        {
+          "title": "Latihan KPK dan FPB",
+          "href": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp",
+          "description": "Pahami perbedaan kelipatan persekutuan terkecil dan faktor persekutuan terbesar."
         }
       ]
     },
@@ -691,6 +736,21 @@
           "title": "Persiapan ujian mandiri PTN",
           "href": "/sma/persiapan-ujian-mandiri-ptn",
           "description": "Jelajahi halaman persiapan ujian mandiri dan selalu cek informasi terbaru dari kampus."
+        },
+        {
+          "title": "Panduan latihan Eksponen dan Logaritma SMA",
+          "href": "/panduan/latihan-eksponen-logaritma-sma",
+          "description": "Lihat subtopik latihan eksponen yang tersedia dan pilih panduan yang sesuai."
+        },
+        {
+          "title": "Latihan sifat-sifat eksponen",
+          "href": "/panduan/latihan-eksponen-sifat-eksponen-sma",
+          "description": "Tinjau aturan perpangkatan sebelum mencoba soal pilihan ganda."
+        },
+        {
+          "title": "Latihan persamaan eksponen SMA",
+          "href": "/panduan/latihan-persamaan-eksponen-sma",
+          "description": "Ikuti langkah menyamakan bilangan pokok dan menyelesaikan persamaan eksponen."
         }
       ]
     },
@@ -758,12 +818,13 @@
   ],
   "practiceGuides": [
     {
-      "slug": "latihan-eksponen-logaritma-sma",
-      "route": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
-      "title": "Latihan Mandiri Eksponen dan Logaritma SMA | NUMATIK",
+      "slug": "latihan-eksponen-sifat-eksponen-sma",
+      "route": "/panduan/latihan-eksponen-sifat-eksponen-sma",
+      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
+      "title": "Panduan Latihan Sifat-Sifat Eksponen SMA | NUMATIK",
       "description": "Panduan hangat untuk berlatih sifat-sifat eksponen SMA, memilih jawaban, dan meninjau aturan perpangkatan.",
       "h1": "Ayo Berlatih Sifat-Sifat Eksponen SMA",
-      "intro": "Siap menguatkan pemahaman eksponen? Ayo mulai dari satu aturan, lalu gunakan aturan itu untuk menyederhanakan bentuk berpangkat. Halaman latihan ini berada pada jalur Tugas-Latihan Mandiri SMA topik Eksponen dan Logaritma. Secara khusus, halaman yang dituju berjudul “Konsep dan Sifat-Sifat Eksponen” dan memuat 10 soal pilihan ganda dengan opsi A sampai E. Pilihan dapat diganti, dan tombol “Hapus pilihan” mengosongkan jawaban yang sudah ditandai.",
+      "intro": "Siap menguatkan pemahaman eksponen? Ayo mulai dari satu aturan, lalu gunakan aturan itu untuk menyederhanakan bentuk berpangkat. Panduan ini menyiapkanmu untuk halaman Tugas-Latihan Mandiri SMA “Konsep dan Sifat-Sifat Eksponen”. Latihan aslinya memuat 10 soal pilihan ganda dengan opsi A sampai E. Pilihan dapat diganti, dan tombol “Hapus pilihan” mengosongkan jawaban yang sudah ditandai. Baca langkah di sini, lalu tekan “Mulai berlatih” saat siap mencoba soal.",
       "images": [],
       "takeaways": [
         "Jika bilangan pokoknya sama dan bentuknya dikalikan, jumlahkan pangkatnya: a^m × a^n = a^(m+n). Contohnya, x² × x³ menjadi x⁵.",
@@ -773,7 +834,7 @@
       ],
       "steps": [
         "Sebelum membuka soal, tulis ringkas aturan perkalian, pembagian, pangkat dari pangkat, dan pangkat negatif. Catat juga syarat bilangan pokok yang tidak boleh nol.",
-        "Buka halaman latihan Sifat-Sifat Eksponen. Baca pertanyaan sampai selesai dan tandai bentuk yang perlu disederhanakan, misalnya perkalian atau pembagian berpangkat.",
+        "Setelah membaca panduan, tekan “Mulai berlatih”. Baca pertanyaan sampai selesai dan tandai bentuk yang perlu disederhanakan, misalnya perkalian atau pembagian berpangkat.",
         "Kerjakan satu soal di kertas terlebih dahulu. Tuliskan perubahan pangkat pada setiap baris, lalu pilih opsi A–E yang sesuai dengan hasil hitunganmu.",
         "Kalau ingin memperbaiki pilihan, klik opsi lain. Untuk memulai ulang semua jawaban, gunakan “Hapus pilihan”; setelah itu kerjakan lagi dengan aturan yang sudah kamu catat."
       ],
@@ -801,24 +862,137 @@
       },
       "relatedLinks": [
         {
-          "title": "Latihan persamaan eksponen",
-          "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
-          "description": "Lanjutkan ke halaman latihan persamaan eksponen setelah nyaman memakai aturan perpangkatan."
+          "title": "Panduan latihan Eksponen dan Logaritma SMA",
+          "href": "/panduan/latihan-eksponen-logaritma-sma",
+          "description": "Lihat peta topik latihan SMA dan pilih panduan yang ingin kamu buka."
         },
         {
-          "title": "Konsep dan sifat-sifat logaritma",
-          "href": "/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma",
-          "description": "Buka materi buku animasi untuk meninjau konsep logaritma dalam topik yang sama."
+          "title": "Panduan latihan persamaan eksponen",
+          "href": "/panduan/latihan-persamaan-eksponen-sma",
+          "description": "Lanjutkan ke panduan menyelesaikan persamaan eksponen setelah memahami aturan pangkat."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-eksponen-logaritma-sma",
+      "route": "/panduan/latihan-eksponen-logaritma-sma",
+      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma",
+      "title": "Panduan Tugas-Latihan Eksponen dan Logaritma SMA | NUMATIK",
+      "description": "Kenali dua subtopik latihan Eksponen dan Logaritma SMA dan susun langkah belajar yang nyaman.",
+      "h1": "Panduan Latihan Eksponen dan Logaritma SMA",
+      "intro": "Ayo petakan dulu perjalanan belajarmu! Topik Eksponen dan Logaritma ada di menu Tugas-Latihan Mandiri SMA. Dari materi latihan yang tersedia, ada dua subtopik yang bisa langsung dipilih: Konsep dan Sifat-Sifat Eksponen serta Persamaan Eksponen. Panduan hub ini membantumu memilih jalur, mengingat konsep kunci, dan menyiapkan cara belajar sebelum membuka halaman latihan aslinya.",
+      "images": [],
+      "takeaways": [
+        "Sifat eksponen merapikan perkalian, pembagian, pangkat dari pangkat, dan pangkat negatif. Periksa bilangan pokok dan syaratnya sebelum menyederhanakan.",
+        "Persamaan eksponen mencari nilai variabel yang membuat dua bentuk berpangkat sama. Jika bisa menulis kedua ruas dengan bilangan pokok yang sama, bandingkan pangkatnya.",
+        "Latihan Sifat-Sifat Eksponen memuat 10 soal pilihan ganda; latihan Persamaan Eksponen memuat 21. Kedua halaman menyediakan pilihan A–E dan tombol “Hapus pilihan”.",
+        "Logaritma termasuk dalam nama kelompok materi, tetapi dua halaman latihan yang tersedia pada jalur ini berfokus pada sifat dan persamaan eksponen."
+      ],
+      "steps": [
+        "Tentukan tujuanmu: merapikan bentuk berpangkat atau mencari nilai variabel pada persamaan. Pilih panduan subtopik yang paling sesuai dengan kebutuhanmu.",
+        "Baca ringkasan aturan dan kerjakan contoh buatan di panduan. Coba jelaskan dengan kata-katamu sendiri mengapa pangkat dijumlahkan atau disamakan.",
+        "Tekan “Mulai berlatih” untuk membuka halaman latihan asli. Kerjakan soal di kertas dulu, lalu tandai opsi A–E yang menurutmu cocok.",
+        "Tinjau lagi tiap langkah setelah memilih. Jika ingin mengulang pilihan, gunakan tombol hapus pada halaman latihan dan coba kembali dengan strategi yang lebih rapi."
+      ],
+      "example": {
+        "prompt": "Gunakan hubungan eksponen dan logaritma untuk memahami 2³ = 8 dan bentuk logaritmanya.",
+        "steps": [
+          "Persamaan 2³ = 8 berarti 2 harus dipangkatkan 3 agar menghasilkan 8.",
+          "Dalam bentuk logaritma, informasi yang sama ditulis log₂ 8 = 3: basisnya 2, hasilnya 8, dan nilai logaritmanya 3.",
+          "Cek dengan mengubah log₂ 8 = 3 kembali menjadi 2³ = 8."
+        ],
+        "result": "Kedua penulisan menyatakan hubungan yang sama. Contoh ini membantu menghubungkan nama kelompok topik dengan konsepnya, meskipun halaman latihan yang tersedia berfokus pada eksponen."
+      },
+      "tips": [
+        "Jangan membuka banyak subtopik sekaligus. Mantapkan satu aturan, lalu lanjutkan saat kamu bisa menerangkan langkahnya tanpa menebak.",
+        "Simpan satu halaman catatan berisi sifat eksponen dan hubungan logaritma. Beri contoh kecil di samping setiap aturan.",
+        "Kalau opsi pilihan ganda terlihat mirip, substitusikan atau sederhanakan kembali untuk menguji mana yang sesuai."
+      ],
+      "commonMistakes": [
+        "Jangan menganggap semua topik di kelompok ini memiliki halaman latihan. Pilih dua subtopik yang memang tersedia dan gunakan buku animasi untuk konsep pendamping lainnya.",
+        "Jangan menyamakan logaritma dengan operasi pembagian. Periksa basis, bilangan yang dilogaritmakan, serta hasilnya."
+      ],
+      "primaryLink": {
+        "title": "Buka menu latihan Eksponen dan Logaritma SMA",
+        "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan sifat-sifat eksponen",
+          "href": "/panduan/latihan-eksponen-sifat-eksponen-sma",
+          "description": "Kenali aturan perpangkatan sebelum mencoba latihan pilihan gandanya."
+        },
+        {
+          "title": "Panduan persamaan eksponen",
+          "href": "/panduan/latihan-persamaan-eksponen-sma",
+          "description": "Lihat strategi menyamakan basis dan menyelesaikan persamaan berpangkat."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-persamaan-eksponen-sma",
+      "route": "/panduan/latihan-persamaan-eksponen-sma",
+      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
+      "title": "Panduan Latihan Persamaan Eksponen SMA | NUMATIK",
+      "description": "Panduan langkah demi langkah untuk berlatih persamaan eksponen SMA dengan teliti.",
+      "h1": "Ayo Selesaikan Persamaan Eksponen",
+      "intro": "Persamaan berpangkat bisa tampak rumit, tetapi kita dapat memecahnya menjadi langkah kecil. Panduan ini menemanimu berlatih pada subtopik Persamaan Eksponen di Tugas-Latihan Mandiri SMA. Halaman latihan aslinya menampilkan soal pilihan ganda dengan opsi A sampai E serta tombol untuk menghapus pilihan. Kita mulai dengan mengenali basis, menyusun ulang bentuk, lalu memeriksa nilai yang diperoleh.",
+      "images": [],
+      "takeaways": [
+        "Persamaan eksponen memuat variabel pada pangkat. Tujuannya mencari nilai variabel yang membuat persamaan benar, bukan sekadar menyederhanakan bentuk.",
+        "Jika kedua ruas dapat ditulis sebagai pangkat dari bilangan pokok yang sama dan basisnya memenuhi syarat, pangkatnya dapat disamakan.",
+        "Jika basis belum sama, ubah angka ke bentuk pangkat yang sesuai. Contohnya, 8 dapat ditulis sebagai 2³ sehingga lebih mudah dibandingkan dengan 2 berpangkat.",
+        "Setelah mendapat calon nilai variabel, substitusikan kembali ke persamaan awal. Pemeriksaan ini membantu menemukan kesalahan aljabar."
+      ],
+      "steps": [
+        "Baca kedua ruas dan tandai bilangan pokok serta pangkat yang memuat variabel. Perhatikan juga akar, pecahan, dan tanda kurung.",
+        "Coba ubah kedua ruas menjadi pangkat dengan basis yang sama. Tuliskan perubahan bentuk satu per satu supaya tidak ada sifat eksponen yang terlewat.",
+        "Jika basis sudah sama dan memenuhi syarat, samakan pangkatnya lalu selesaikan persamaan aljabar yang terbentuk.",
+        "Substitusikan hasil ke persamaan semula. Setelah yakin, tekan “Mulai berlatih” dan gunakan cara serupa pada soal yang tersedia."
+      ],
+      "example": {
+        "prompt": "Tentukan x jika 3^(x+1) = 27.",
+        "steps": [
+          "Tulis 27 sebagai 3³, sehingga persamaan menjadi 3^(x+1) = 3³.",
+          "Karena bilangan pokok sama, samakan pangkatnya: x + 1 = 3.",
+          "Kurangi kedua ruas dengan 1, maka x = 2. Cek: 3^(2+1) = 3³ = 27."
+        ],
+        "result": "Nilai x adalah 2. Menuliskan alasan untuk setiap perubahan membuat solusi lebih mudah ditinjau."
+      },
+      "tips": [
+        "Hafalkan beberapa bentuk pangkat yang sering muncul, seperti 4 = 2², 8 = 2³, 9 = 3², dan 27 = 3³.",
+        "Sebelum menyamakan pangkat, pastikan basis di kedua ruas benar-benar sama dan persamaan ekuivalen.",
+        "Kerjakan aljabar setelah basis cocok. Pisahkan tahap mengubah eksponen dari tahap menyelesaikan persamaan."
+      ],
+      "commonMistakes": [
+        "Jangan menyamakan pangkat ketika basisnya berbeda. Ubah basis terlebih dahulu atau pilih metode lain yang sesuai.",
+        "Jangan lupa memeriksa hasil di persamaan awal; kesalahan tanda saat memindahkan suku dapat menghasilkan nilai yang keliru."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan persamaan eksponen SMA",
+        "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan Eksponen dan Logaritma SMA",
+          "href": "/panduan/latihan-eksponen-logaritma-sma",
+          "description": "Kembali ke hub untuk memilih subtopik latihan yang tersedia."
+        },
+        {
+          "title": "Panduan sifat-sifat eksponen",
+          "href": "/panduan/latihan-eksponen-sifat-eksponen-sma",
+          "description": "Ulangi aturan perpangkatan yang digunakan saat menyusun persamaan."
         }
       ]
     },
     {
       "slug": "latihan-bilangan-bulat-smp",
-      "route": "/tugas-latihan-mandiri/bilangan-bulat",
+      "route": "/panduan/latihan-bilangan-bulat-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat",
       "title": "Latihan Mandiri Bilangan Bulat SMP | NUMATIK",
       "description": "Panduan latihan bilangan bulat kelas 7 tentang operasi hitung, operasi campuran, KPK, dan FPB.",
       "h1": "Ayo Berlatih Bilangan Bulat SMP",
-      "intro": "Ayo taklukkan bilangan bulat sedikit demi sedikit! Halaman Tugas-Latihan Mandiri ini mengajakmu memilih topik kelas 7 yang ingin dilatih, bukan menumpuk semua operasi sekaligus. Kartu topiknya mencantumkan penjumlahan 8 soal, pengurangan 5, perkalian 5, pembagian 5, operasi campuran 15, serta KPK dan FPB 10 soal. Pilih bagian yang sedang dipelajari, siapkan kertas, dan tulis langkahmu dengan rapi.",
+      "intro": "Ayo taklukkan bilangan bulat sedikit demi sedikit! Panduan ini mengajakmu memilih topik kelas 7 yang ingin dilatih, bukan menumpuk semua operasi sekaligus. Di halaman latihan aslinya, kartu mencantumkan penjumlahan 8 soal, pengurangan 5, perkalian 5, pembagian 5, operasi campuran 15, serta KPK dan FPB 10 soal. Pilih bagian yang sedang dipelajari, siapkan kertas, dan tulis langkahmu dengan rapi.",
       "images": [],
       "takeaways": [
         "Pada garis bilangan, angka yang lebih ke kanan bernilai lebih besar. Jadi, -2 lebih besar daripada -6 walaupun nilai mutlak 6 lebih besar daripada 2.",
@@ -856,14 +1030,373 @@
       },
       "relatedLinks": [
         {
-          "title": "Latihan penjumlahan bilangan bulat",
-          "href": "/tugas-latihan-mandiri/bilangan-bulat/penjumlahan",
-          "description": "Buka subtopik penjumlahan untuk berlatih menghitung bilangan positif dan negatif."
+          "title": "Panduan penjumlahan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp",
+          "description": "Latihan dasar menjumlahkan bilangan bertanda."
         },
         {
-          "title": "LKPD bilangan bulat",
-          "href": "/lkpd/bilangan-bulat",
-          "description": "Coba lembar kerja bilangan bulat sebagai kegiatan belajar tambahan."
+          "title": "Panduan pengurangan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp",
+          "description": "Ubah pengurangan menjadi penjumlahan lawan."
+        },
+        {
+          "title": "Panduan perkalian bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-perkalian-smp",
+          "description": "Tentukan tanda dan nilai hasil kali."
+        },
+        {
+          "title": "Panduan pembagian bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pembagian-smp",
+          "description": "Terapkan tanda, lalu cek dengan perkalian."
+        },
+        {
+          "title": "Panduan operasi campuran bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp",
+          "description": "Ikuti urutan hitung bilangan bulat."
+        },
+        {
+          "title": "Panduan KPK dan FPB",
+          "href": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp",
+          "description": "Cari kelipatan dan faktor bersama."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-penjumlahan-smp",
+      "route": "/panduan/latihan-bilangan-bulat-penjumlahan-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/penjumlahan",
+      "title": "Panduan Penjumlahan Bilangan Bulat SMP | NUMATIK",
+      "description": "Panduan latihan penjumlahan bilangan bulat positif dan negatif untuk siswa SMP.",
+      "h1": "Ayo Menjumlahkan Bilangan Bulat",
+      "intro": "Penjumlahan bilangan bulat jadi lebih mudah kalau kamu membaca tandanya dengan teliti. Ada dua keadaan utama: tanda kedua bilangan sama atau berbeda. Di panduan ini kita pelajari keduanya pelan-pelan, lalu kamu bisa menekan “Mulai berlatih” untuk membuka latihan penjumlahan kelas 7. Siapkan garis bilangan atau kertas coretan; alat sederhana itu bisa membuat arah hitungan terlihat jelas.",
+      "images": [],
+      "takeaways": [
+        "Jika kedua bilangan bertanda sama, jumlahkan nilai mutlaknya dan pertahankan tandanya. Contoh: -3 + (-5) = -8.",
+        "Jika tandanya berbeda, kurangi nilai mutlak yang lebih kecil dari yang lebih besar. Gunakan tanda dari bilangan yang nilai mutlaknya lebih besar.",
+        "Menambahkan nol tidak mengubah bilangan. Pada garis bilangan, bilangan positif bergerak ke kanan dan bilangan negatif bergerak ke kiri.",
+        "Tanda bilangan dan operasi adalah dua hal berbeda. Baca ekspresi dari kiri ke kanan sebelum menentukan langkah hitung."
+      ],
+      "steps": [
+        "Lingkari tanda pada setiap bilangan. Pastikan kamu tidak mencampur tanda negatif yang melekat pada angka dengan tanda tambah di antaranya.",
+        "Bandingkan tanda kedua bilangan. Jika sama, jumlahkan nilai mutlak; jika berbeda, cari selisih nilai mutlaknya.",
+        "Untuk tanda berbeda, tentukan tanda jawaban dengan melihat bilangan yang nilai mutlaknya lebih besar.",
+        "Cek dengan garis bilangan: mulai dari bilangan pertama, lalu bergerak sesuai tanda dan besar bilangan kedua."
+      ],
+      "example": {
+        "prompt": "Hitung -9 + 4 dengan memperhatikan tanda dan arah gerak.",
+        "steps": [
+          "Tanda bilangan berbeda, jadi cari selisih nilai mutlaknya: 9 - 4 = 5.",
+          "Nilai mutlak 9 lebih besar daripada 4 dan berasal dari -9, maka hasil bertanda negatif.",
+          "Pada garis bilangan, mulai di -9 lalu bergerak 4 langkah ke kanan. Kamu tiba di -5."
+        ],
+        "result": "Jadi, -9 + 4 = -5. Garis bilangan dan aturan selisih memberi jawaban yang sama."
+      },
+      "tips": [
+        "Tulis nilai mutlak dalam kolom kecil sebelum menentukan tanda. Ini membantu saat kedua tanda berbeda.",
+        "Latih satu soal dengan garis bilangan, lalu ulangi tanpa gambar. Bandingkan apakah hasil dan alasannya tetap sama.",
+        "Ucapkan aturanmu saat menghitung: “tandanya berbeda, kurangi, ikut tanda yang lebih besar nilai mutlaknya.”"
+      ],
+      "commonMistakes": [
+        "Jangan selalu menjumlahkan angka ketika tanda berbeda. Untuk -9 + 4, yang dihitung adalah selisih 9 dan 4.",
+        "Jangan memilih tanda jawaban hanya dari angka yang ditulis terakhir. Bandingkan nilai mutlak kedua bilangan."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan penjumlahan",
+        "href": "/tugas-latihan-mandiri/bilangan-bulat/penjumlahan"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Kembali ke hub untuk memilih operasi bilangan bulat lainnya."
+        },
+        {
+          "title": "Panduan pengurangan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp",
+          "description": "Lanjutkan ke cara mengubah pengurangan menjadi penjumlahan lawan bilangan."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-pengurangan-smp",
+      "route": "/panduan/latihan-bilangan-bulat-pengurangan-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/pengurangan",
+      "title": "Panduan Pengurangan Bilangan Bulat SMP | NUMATIK",
+      "description": "Pelajari strategi mengurangkan bilangan bulat dengan mengubahnya menjadi penjumlahan.",
+      "h1": "Ayo Mengurangkan Bilangan Bulat",
+      "intro": "Ketemu dua tanda minus dan mulai bingung? Tenang, kita urai bersama. Kunci pengurangan bilangan bulat adalah mengubahnya menjadi penjumlahan lawan bilangan yang dikurangkan. Setelah bentuknya berubah, gunakan aturan penjumlahan bilangan bertanda. Ikuti contoh berikut, kemudian pilih “Mulai berlatih” untuk menuju subtopik pengurangan pada Tugas-Latihan Mandiri kelas 7.",
+      "images": [],
+      "takeaways": [
+        "Aturan dasarnya: a - b = a + (-b). Bilangan pertama tetap, tanda operasi menjadi tambah, dan tanda bilangan kedua dibalik.",
+        "Mengurangkan bilangan positif berarti bergerak ke kiri pada garis bilangan; mengurangkan bilangan negatif berarti bergerak ke kanan.",
+        "Setelah mengubah operasi, gunakan aturan penjumlahan: bandingkan tanda dan nilai mutlak untuk menentukan hasil.",
+        "Tanda kurung membuat bilangan yang dikurangkan lebih mudah dikenali, terutama jika bilangan itu sudah negatif."
+      ],
+      "steps": [
+        "Salin ekspresi dengan tanda kurung pada bilangan kedua, misalnya 5 - (-3).",
+        "Ubah tanda kurang menjadi tambah dan balik tanda bilangan kedua: 5 + 3.",
+        "Kerjakan penjumlahan yang baru. Jika tandanya sama, jumlahkan nilai mutlak dan pertahankan tanda.",
+        "Periksa dengan garis bilangan atau operasi kebalikan. Jika a - b = c, maka c + b seharusnya kembali menjadi a."
+      ],
+      "example": {
+        "prompt": "Hitung 5 - (-3). Perhatikan bahwa bilangan kedua bernilai negatif.",
+        "steps": [
+          "Ubah pengurangan menjadi penjumlahan lawan bilangan kedua: 5 - (-3) = 5 + 3.",
+          "Kedua bilangan sekarang positif, jadi jumlahkan 5 dan 3.",
+          "Hasilnya 8. Pada garis bilangan, mengurangkan -3 berarti bergerak tiga langkah ke kanan dari 5."
+        ],
+        "result": "Jadi, 5 - (-3) = 8. Dua tanda negatif tidak otomatis berarti hasil akhirnya negatif; ikuti perubahan operasinya."
+      },
+      "tips": [
+        "Tulis bentuk a + (-b) sebelum berhitung. Satu baris tambahan ini sering mencegah salah tanda.",
+        "Coba periksa jawaban dengan penjumlahan balik. Masukkan bilangan yang dikurangkan dan lihat apakah kembali ke bilangan awal.",
+        "Jika ragu arah gerak, gambar garis bilangan kecil dan tandai titik awalnya."
+      ],
+      "commonMistakes": [
+        "Jangan membalik tanda bilangan pertama. Yang dibalik hanya tanda bilangan kedua setelah operasi diubah menjadi penjumlahan.",
+        "Jangan menganggap 5 - (-3) sama dengan 5 - 3. Tanda kurung menunjukkan bahwa yang dikurangkan adalah bilangan negatif."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan pengurangan",
+        "href": "/tugas-latihan-mandiri/bilangan-bulat/pengurangan"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Kembali ke hub untuk melihat semua pilihan latihan bilangan bulat."
+        },
+        {
+          "title": "Panduan penjumlahan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp",
+          "description": "Ulangi aturan penjumlahan yang dipakai setelah mengubah operasi kurang."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-perkalian-smp",
+      "route": "/panduan/latihan-bilangan-bulat-perkalian-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/perkalian",
+      "title": "Panduan Perkalian Bilangan Bulat SMP | NUMATIK",
+      "description": "Panduan memahami tanda dan hasil perkalian bilangan bulat untuk latihan matematika SMP.",
+      "h1": "Ayo Mengalikan Bilangan Bulat",
+      "intro": "Perkalian bilangan bulat punya dua bagian yang perlu kamu perhatikan: tanda hasil dan besar hasilnya. Kita tentukan tanda lebih dahulu, lalu kalikan nilai bilangannya seperti biasa. Dengan urutan itu, soal yang melibatkan bilangan negatif terasa lebih teratur. Yuk, pahami contoh di panduan ini, kemudian tekan “Mulai berlatih” untuk mencoba subtopik perkalian.",
+      "images": [],
+      "takeaways": [
+        "Dua bilangan dengan tanda sama menghasilkan perkalian positif: positif kali positif positif, dan negatif kali negatif juga positif.",
+        "Dua bilangan dengan tanda berbeda menghasilkan perkalian negatif. Setelah menentukan tanda, kalikan nilai mutlaknya.",
+        "Mengalikan dengan 1 tidak mengubah bilangan, sedangkan mengalikan dengan 0 selalu menghasilkan 0.",
+        "Perkalian dapat dipandang sebagai penjumlahan berulang untuk bilangan positif; aturan tanda memperluasnya ke bilangan negatif."
+      ],
+      "steps": [
+        "Tentukan tanda kedua faktor. Catat apakah tandanya sama atau berbeda sebelum mengalikan angkanya.",
+        "Gunakan aturan tanda: sama berarti positif, berbeda berarti negatif.",
+        "Kalikan nilai mutlak kedua bilangan untuk mendapatkan besar hasil.",
+        "Gabungkan besar hasil dan tanda yang sudah ditentukan, lalu periksa perkalian angka tanpa tanda."
+      ],
+      "example": {
+        "prompt": "Hitung (-7) × (-3). Tentukan tandanya sebelum mengalikan nilainya.",
+        "steps": [
+          "Kedua faktor bertanda negatif, jadi tandanya sama dan hasil perkalian akan positif.",
+          "Kalikan nilai mutlak: 7 × 3 = 21.",
+          "Gabungkan tanda positif dengan hasil 21."
+        ],
+        "result": "Maka, (-7) × (-3) = 21. Memisahkan tanda dan nilai membuat langkahnya mudah diperiksa."
+      },
+      "tips": [
+        "Hafalkan pola tanda dengan contoh kecil: (-2)×3 negatif, sedangkan (-2)×(-3) positif.",
+        "Tutup tanda sejenak untuk menghitung nilai mutlak, lalu kembalikan tanda hasil pada langkah terakhir.",
+        "Periksa apakah hasilmu masuk akal: hasil kali bilangan bernilai mutlak besar biasanya juga memiliki nilai mutlak besar.",
+        "Jika faktor lebih besar, hitung nilai mutlak dengan perkalian bersusun, baru tentukan tanda hasilnya."
+      ],
+      "commonMistakes": [
+        "Jangan menerapkan aturan tanda penjumlahan pada perkalian. Pada perkalian, dua tanda negatif menghasilkan positif.",
+        "Jangan menambahkan nilai mutlak saat diminta mengalikan. Hitung hasil kali terlebih dahulu."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan perkalian",
+        "href": "/tugas-latihan-mandiri/bilangan-bulat/perkalian"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Kembali ke daftar latihan untuk memilih operasi lainnya."
+        },
+        {
+          "title": "Panduan pembagian bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pembagian-smp",
+          "description": "Pelajari aturan tanda yang sama pada pembagian bilangan bulat."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-pembagian-smp",
+      "route": "/panduan/latihan-bilangan-bulat-pembagian-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/pembagian",
+      "title": "Panduan Pembagian Bilangan Bulat SMP | NUMATIK",
+      "description": "Panduan menerapkan aturan tanda dan hubungan pembagian pada bilangan bulat.",
+      "h1": "Ayo Membagi Bilangan Bulat",
+      "intro": "Pembagian bilangan bulat akan terasa lebih sederhana jika kamu memisahkan tanda dari hitungannya. Tentukan dulu apakah hasilnya positif atau negatif, baru bagi nilai mutlaknya. Panduan ini membantumu melihat kaitan pembagian dengan perkalian dan mengingat hal penting tentang pembagi nol. Setelah siap, tekan “Mulai berlatih” untuk membuka latihan pembagian kelas 7.",
+      "images": [],
+      "takeaways": [
+        "Dua bilangan bertanda sama menghasilkan hasil bagi positif; tanda berbeda menghasilkan hasil bagi negatif.",
+        "Bagi nilai mutlak untuk menentukan besar hasil, lalu pasangkan dengan tanda yang sudah ditentukan.",
+        "Pembagian dapat diperiksa dengan perkalian: jika a ÷ b = c, maka c × b harus menghasilkan a.",
+        "Pembagian dengan nol tidak terdefinisi. Sementara itu, nol dibagi bilangan bukan nol hasilnya nol."
+      ],
+      "steps": [
+        "Tandai pembilang dan pembagi. Perhatikan apakah masing-masing positif, negatif, atau nol.",
+        "Tentukan tanda hasil dengan membandingkan tanda kedua bilangan.",
+        "Bagi nilai mutlaknya. Jika hasil tidak bulat, pertahankan bentuk pecahan sesuai kebutuhan soal.",
+        "Periksa dengan mengalikan hasil bagi dengan pembagi dan pastikan kembali ke bilangan semula."
+      ],
+      "example": {
+        "prompt": "Hitung -48 ÷ 6 dan periksa hasilnya menggunakan perkalian.",
+        "steps": [
+          "Tanda bilangan berbeda, jadi hasil bagi bertanda negatif.",
+          "Bagi nilai mutlaknya: 48 ÷ 6 = 8.",
+          "Gabungkan tanda dan nilai: -8. Pemeriksaan: -8 × 6 = -48."
+        ],
+        "result": "Jadi, -48 ÷ 6 = -8. Pemeriksaan dengan perkalian memastikan tanda dan besar hasil sama-sama tepat."
+      },
+      "tips": [
+        "Tentukan tanda sebelum membagi agar kamu tidak perlu mengulang seluruh hitungan.",
+        "Jika pembagian terasa sulit, cari perkalian yang menghasilkan bilangan tersebut. Contohnya, 48 ÷ 6 dapat ditelusuri lewat 6 × 8.",
+        "Tuliskan nilai mutlak pada baris terpisah supaya tanda negatif tetap terlihat.",
+        "Periksa kembali hasil dengan perkalian, bukan hanya mengulang cara bagi yang sama.",
+        "Jika hasil bagi harus bulat, periksa apakah nilai mutlak pembilang habis dibagi nilai mutlak pembagi."
+      ],
+      "commonMistakes": [
+        "Jangan menganggap hasil bagi dua bilangan negatif tetap negatif; tanda yang sama menghasilkan hasil positif.",
+        "Jangan membagi dengan nol. Periksa pembagi sebelum mengerjakan operasi."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan pembagian",
+        "href": "/tugas-latihan-mandiri/bilangan-bulat/pembagian"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Kembali ke hub dan pilih jenis latihan yang kamu perlukan."
+        },
+        {
+          "title": "Panduan perkalian bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-perkalian-smp",
+          "description": "Gunakan aturan tanda yang sama untuk memahami hasil perkalian."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-operasi-campuran-smp",
+      "route": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/operasi-campuran",
+      "title": "Panduan Operasi Campuran Bilangan Bulat SMP | NUMATIK",
+      "description": "Panduan mengikuti urutan operasi saat menghitung soal campuran bilangan bulat.",
+      "h1": "Ayo Menyusun Langkah Operasi Campuran",
+      "intro": "Dalam operasi campuran, jawaban yang benar bergantung pada urutan langkah, bukan sekadar cepat menghitung. Kita mulai dari tanda kurung, lanjut ke operasi yang didahulukan, lalu menyelesaikan penjumlahan atau pengurangan. Tulis hitungan per baris agar tanda negatif tidak terselip. Yuk, ikuti contoh buatan berikut dan lanjutkan ke latihan asli lewat tombol “Mulai berlatih”.",
+      "images": [],
+      "takeaways": [
+        "Selesaikan bagian di dalam tanda kurung terlebih dahulu. Jika ada pangkat, hitung setelah tanda kurung sesuai urutan operasi yang dipakai.",
+        "Perkalian dan pembagian dikerjakan sebelum penjumlahan dan pengurangan; jika setara, kerjakan dari kiri ke kanan.",
+        "Penjumlahan dan pengurangan berada pada tingkat yang sama, sehingga hitung dari kiri ke kanan setelah operasi sebelumnya selesai.",
+        "Tanda negatif yang melekat pada bilangan tetap ikut dalam operasi. Gunakan tanda kurung untuk menuliskan bilangan negatif dengan jelas."
+      ],
+      "steps": [
+        "Salin ekspresi dengan rapi dan tandai semua tanda kurung serta bilangan negatif.",
+        "Selesaikan operasi di dalam kurung. Tulis hasilnya kembali di ekspresi sebelum melanjutkan.",
+        "Kerjakan perkalian atau pembagian dari kiri ke kanan, kemudian penjumlahan atau pengurangan dari kiri ke kanan.",
+        "Periksa tiap baris agar hanya satu operasi yang berubah. Cara ini memudahkanmu menemukan langkah yang perlu diperbaiki."
+      ],
+      "example": {
+        "prompt": "Hitung 18 - 3 × (-4 + 1). Ikuti urutan operasi, bukan urutan baca biasa.",
+        "steps": [
+          "Kerjakan kurung: -4 + 1 = -3, sehingga ekspresinya menjadi 18 - 3 × (-3).",
+          "Kerjakan perkalian: 3 × (-3) = -9. Sekarang hitung 18 - (-9).",
+          "Mengurangkan bilangan negatif sama dengan menambah lawannya: 18 + 9 = 27."
+        ],
+        "result": "Hasilnya 27. Mengubah satu bagian setiap baris membuat urutan dan tanda mudah dipantau."
+      },
+      "tips": [
+        "Gunakan warna atau garis bawah berbeda untuk kurung, perkalian, dan penjumlahan agar urutannya cepat terlihat.",
+        "Jangan melakukan beberapa perubahan mental sekaligus. Tulis ulang ekspresi setelah setiap operasi.",
+        "Setelah mendapat hasil, hitung ulang satu baris yang paling rawan tanda, terutama pengurangan bilangan negatif."
+      ],
+      "commonMistakes": [
+        "Jangan menjumlahkan sebelum perkalian atau pembagian selesai, kecuali tanda kurung memang mengubah urutannya.",
+        "Jangan menghapus tanda kurung negatif tanpa menghitung isi kurung dan meninjau tanda operasi di luarnya."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan operasi campuran",
+        "href": "/tugas-latihan-mandiri/bilangan-bulat/operasi-campuran"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Pilih topik dasar jika ingin mengulang satu operasi terlebih dahulu."
+        },
+        {
+          "title": "Panduan pengurangan bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-pengurangan-smp",
+          "description": "Ulangi perubahan tanda pada pengurangan bilangan negatif."
+        }
+      ]
+    },
+    {
+      "slug": "latihan-bilangan-bulat-kpk-fpb-smp",
+      "route": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp",
+      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/kpk-fpb",
+      "title": "Panduan Latihan KPK dan FPB SMP | NUMATIK",
+      "description": "Panduan memahami kelipatan dan faktor untuk menentukan KPK serta FPB.",
+      "h1": "Ayo Memahami KPK dan FPB",
+      "intro": "KPK dan FPB sama-sama memakai kelipatan atau faktor, tetapi menjawab kebutuhan yang berbeda. KPK mencari kelipatan persekutuan terkecil, sedangkan FPB mencari faktor persekutuan terbesar. Ayo pisahkan pengertiannya, lalu gunakan faktorisasi prima agar perhitunganmu lebih teratur. Sesudah memahami contoh di panduan ini, tekan “Mulai berlatih” untuk membuka topik KPK-FPB kelas 7.",
+      "images": [],
+      "takeaways": [
+        "Kelipatan suatu bilangan diperoleh dengan mengalikan bilangan itu dengan 1, 2, 3, dan seterusnya. KPK adalah kelipatan bersama paling kecil yang bukan nol.",
+        "Faktor membagi suatu bilangan tanpa sisa. FPB adalah faktor bersama yang nilainya paling besar.",
+        "Dalam faktorisasi prima, KPK mengambil pangkat terbesar dari setiap faktor prima; FPB mengambil pangkat terkecil yang sama-sama muncul.",
+        "KPK sering membantu saat mencari waktu kejadian berulang yang bertemu lagi. FPB membantu membagi benda menjadi kelompok sama besar tanpa sisa."
+      ],
+      "steps": [
+        "Baca pertanyaan dan tentukan apakah yang dicari kelipatan bersama atau faktor bersama. Petunjuk konteks sering membedakan KPK dari FPB.",
+        "Uraikan setiap bilangan menjadi faktor prima. Tulis pangkat tiap faktor dengan jelas.",
+        "Untuk KPK, pilih pangkat terbesar; untuk FPB, pilih pangkat terkecil yang muncul pada semua bilangan.",
+        "Kalikan faktor terpilih dan cek hasilnya. KPK harus habis dibagi bilangan-bilangan awal, sedangkan FPB harus membagi semuanya."
+      ],
+      "example": {
+        "prompt": "Tentukan KPK dan FPB dari 12 dan 18 menggunakan faktorisasi prima.",
+        "steps": [
+          "Uraikan: 12 = 2² × 3 dan 18 = 2 × 3².",
+          "KPK mengambil pangkat terbesar: 2² × 3² = 4 × 9 = 36.",
+          "FPB mengambil pangkat terkecil yang sama: 2 × 3 = 6."
+        ],
+        "result": "KPK dari 12 dan 18 adalah 36, sedangkan FPB-nya 6. Periksa: 36 habis dibagi keduanya dan 6 juga membagi keduanya."
+      },
+      "tips": [
+        "Tulis faktorisasi prima sejajar supaya mudah membandingkan pangkat yang sama.",
+        "Lingkari kata seperti “berulang bersama” atau “dibagi sama banyak” untuk mengenali apakah konteks mengarah ke KPK atau FPB.",
+        "Periksa jawaban dengan membagi hasil KPK dan FPB menggunakan bilangan awal."
+      ],
+      "commonMistakes": [
+        "Jangan tertukar memilih pangkat maksimum dan minimum: KPK mengambil yang terbesar, FPB mengambil yang terkecil bersama.",
+        "Jangan memasukkan faktor yang tidak muncul pada bilangan mana pun saat menyusun hasil."
+      ],
+      "primaryLink": {
+        "title": "Mulai latihan KPK dan FPB",
+        "href": "/tugas-latihan-mandiri/bilangan-bulat/kpk-fpb"
+      },
+      "relatedLinks": [
+        {
+          "title": "Panduan latihan bilangan bulat SMP",
+          "href": "/panduan/latihan-bilangan-bulat-smp",
+          "description": "Kembali ke hub latihan untuk melihat seluruh topik bilangan bulat."
+        },
+        {
+          "title": "Panduan operasi campuran bilangan bulat",
+          "href": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp",
+          "description": "Lanjutkan ke latihan operasi yang menggabungkan beberapa langkah hitung."
         }
       ]
     }

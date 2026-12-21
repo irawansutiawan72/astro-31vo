@@ -13,7 +13,7 @@ const INFO_PATHS = [
   "/biografi",
   "/referensi",
 ];
-const EXCLUDED_KEYS = new Set(["route", "href", "src", "alt"]);
+const EXCLUDED_KEYS = new Set(["route", "href", "practiceHref", "src", "alt"]);
 const EXCLUDED_ROOT_KEYS = new Set(["description", "slug", "title"]);
 
 function escapeXml(value) {
