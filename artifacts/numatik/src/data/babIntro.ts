@@ -671,6 +671,288 @@ export const BAB_INTROS = {
     tips:
       "Buat gambar dan beri nama setiap ukuran sebelum memilih rumus. Untuk bangun gabungan, tandai bidang yang menempel karena bidang itu biasanya tidak dihitung sebagai permukaan luar. Periksa kembali satuan volume dan luas.",
   },
+  "bilangan-berpangkat": {
+    title: "Bilangan Berpangkat",
+    intro:
+      "Di kelas 9, kamu menggunakan pangkat untuk menulis perkalian berulang secara ringkas dan menangani bilangan yang sangat besar atau kecil. Notasi ini berguna saat membaca ukuran mikroskopis, jarak astronomi, maupun pertumbuhan berulang. Pahami arti pangkat sebelum menerapkan sifat-sifatnya, terutama saat basisnya berbeda.",
+    subtopics: [
+      {
+        title: "PENGERTIAN DAN NOTASI PANGKAT",
+        description:
+          "Baca basis dan eksponen sebagai perkalian berulang.",
+      },
+      {
+        title: "SIFAT-SIFAT OPERASI BILANGAN BERPANGKAT",
+        description:
+          "Sederhanakan perkalian dan pembagian dengan basis sesuai.",
+      },
+      {
+        title: "BENTUK AKAR",
+        description:
+          "Hubungkan akar dengan pangkat pecahan dan kuadrat.",
+      },
+      {
+        title: "NOTASI ILMIAH",
+        description:
+          "Tuliskan bilangan ekstrem dengan faktor sepuluh berpangkat.",
+      },
+    ],
+    tips:
+      "Periksa apakah basisnya sama sebelum menggabungkan pangkat. Saat memakai notasi ilmiah, pastikan angka depan berada antara satu dan sepuluh, lalu cocokkan besar pangkat dengan nilai semula. Uji hasil dengan mengubahnya kembali ke bentuk biasa.",
+  },
+  "kesebangunan-kekongruenan": {
+    title: "Kesebangunan dan Kekongruenan",
+    intro:
+      "Di kelas 9, kamu membandingkan bentuk yang sama rupa atau sama persis ukurannya. Kesebangunan membantu memperkirakan tinggi benda dari bayangan atau membaca skala gambar, sedangkan kekongruenan memastikan sisi dan sudut bersesuaian sama. Kuncinya adalah memasangkan bagian dengan urutan yang tepat.",
+    subtopics: [
+      {
+        title: "DEFINISI KESEBANGUNAN DAN KEKONGRUENAN",
+        description:
+          "Bedakan sudut sepadan sama dan panjang berskala.",
+      },
+      {
+        title: "MENGHITUNG PANJANG RUSUK BANGUN DATAR YANG SEBANGUN",
+        description:
+          "Gunakan perbandingan sisi bersesuaian untuk mencari panjang.",
+      },
+      {
+        title: "SEGITIGA – SEGITIGA YANG SEBANGUN",
+        description:
+          "Cocokkan sudut dan sisi pada pasangan segitiga.",
+      },
+      {
+        title: "MENEMUKAN PERBANDINGAN/RASIO RUSUK-RUSUK SEGITIGA SIKU SIKU DENGAN KONSEP KESEBANGUNAN",
+        description:
+          "Pakai segitiga sebangun untuk membandingkan sisi siku-siku.",
+      },
+      {
+        title: "KEKONGRUENAN PADA BANGUN DATAR",
+        description:
+          "Pastikan bentuk dan ukuran bangun yang dibandingkan sama.",
+      },
+    ],
+    tips:
+      "Tandai sudut atau sisi yang bersesuaian dengan simbol yang sama. Susun rasio dalam urutan pasangan konsisten, lalu cek apakah hasilnya masuk akal terhadap ukuran gambar. Jangan memasangkan sisi hanya karena posisinya berdekatan.",
+  },
+  "transformasi-geometri": {
+    title: "Transformasi Geometri",
+    intro:
+      "Di kelas 9, kamu mempelajari perubahan posisi dan ukuran bangun pada bidang koordinat. Pergeseran, pencerminan, dan perputaran mudah dijumpai pada motif, peta, atau gerakan benda. Dengan mencatat aturan koordinat, kamu dapat menentukan bayangan titik tanpa menebak dari gambar. Setiap transformasi memiliki aturan yang berbeda.",
+    subtopics: [
+      {
+        title: "TRANSLASI (PERGESERAN)",
+        description:
+          "Geser setiap titik dengan perubahan koordinat yang sama.",
+      },
+      {
+        title: "REFLEKSI (PENCERMINAN)",
+        description:
+          "Cerminkan titik terhadap garis atau sumbu tertentu.",
+      },
+      {
+        title: "ROTASI (PERPUTARAN)",
+        description:
+          "Putar titik mengelilingi pusat dengan sudut yang ditentukan.",
+      },
+      {
+        title: "DILATASI (PERKALIAN/PERUBAHAN UKURAN)",
+        description:
+          "Ubah jarak titik dari pusat dengan faktor skala.",
+      },
+    ],
+    tips:
+      "Catat pusat dan aturan transformasi sebelum menghitung koordinat bayangan. Cek satu titik pada bidang untuk memastikan arah pergeseran atau putaran sudah sesuai. Perhatikan tanda koordinat setelah pencerminan atau rotasi ketika membuat sketsa.",
+  },
+  "bangun-ruang-sisi-lengkung": {
+    title: "Bangun Ruang Sisi Lengkung",
+    intro:
+      "Di kelas 9, kamu mempelajari tabung, kerucut, dan bola melalui benda seperti kaleng, corong, serta bola permainan. Ukuran jari-jari dan tinggi menentukan luas maupun volume. Gambar penampang dapat membantumu melihat bentuk yang membentuk permukaan lengkung. Pastikan ukuran yang diketahui sesuai bangunnya.",
+    subtopics: [
+      {
+        title: "TABUNG",
+        description:
+          "Hubungkan dua alas lingkaran dengan selimut tabung.",
+      },
+      {
+        title: "KERUCUT",
+        description:
+          "Kenali alas, tinggi, garis pelukis, dan puncaknya.",
+      },
+      {
+        title: "BOLA",
+        description:
+          "Gunakan jari-jari untuk menghitung luas dan volume bola.",
+      },
+      {
+        title: "PERUBAHAN LUAS DAN VOLUME BANGUN RUANG SISI LENGKUNG",
+        description:
+          "Amati dampak perubahan ukuran terhadap luas dan volume.",
+      },
+      {
+        title: "BANGUN RUANG SISI LENGKUNG GABUNGAN",
+        description:
+          "Pisahkan tabung, kerucut, atau bola sebelum menghitung.",
+      },
+    ],
+    tips:
+      "Tulis jari-jari, diameter, dan tinggi secara terpisah. Untuk bangun gabungan, tentukan bagian yang ditanyakan lalu hindari menghitung bidang sambungan sebagai permukaan luar. Ubah satuan terlebih dahulu agar semua ukuran tetap sebanding.",
+  },
+  statistika: {
+    title: "Statistika",
+    intro:
+      "Di kelas 9, kamu belajar mengumpulkan, menyajikan, dan membaca data sebelum menarik kesimpulan. Contohnya, nilai kelas atau waktu perjalanan dapat diringkas dengan ukuran tertentu. Memilih ukuran yang tepat membuat cerita di balik data lebih mudah dipahami. Penyajian yang rapi memudahkan perbandingan.",
+    subtopics: [
+      {
+        title: "PENGANTAR STATISTIKA, PENGUMPULAN DATA DAN PENYAJIAN DATA",
+        description:
+          "Susun data dalam tabel atau diagram yang mudah dibaca.",
+      },
+      {
+        title: "UKURAN PEMUSATAN DATA (RATA-RATA DAN RATA-RATA GABUNGAN)",
+        description:
+          "Ringkas kumpulan nilai dengan rata-rata yang sesuai.",
+      },
+      {
+        title: "UKURAN PEMUSATAN DATA (MEDIAN DAN MODUS)",
+        description:
+          "Temukan nilai tengah dan nilai yang paling sering muncul.",
+      },
+      {
+        title: "UKURAN LETAK DATA (KUARTIL)",
+        description:
+          "Bagi data terurut menjadi bagian untuk membaca letaknya.",
+      },
+      {
+        title: "UKURAN PENYEBARAN DATA (JANGKAUAN, JANGKAUAN INTERKUARTIL, SIMPANGAN KUARTIL)",
+        description:
+          "Bandingkan sebaran data lewat ukuran jarak antarnilai.",
+      },
+    ],
+    tips:
+      "Urutkan data sebelum mencari median atau kuartil. Perhatikan nilai ekstrem dan konteks pertanyaan; rata-rata, median, dan modus menceritakan sisi data yang berbeda. Tulis langkah perhitungan agar kesimpulanmu dapat ditelusuri dengan jelas.",
+  },
+  peluang: {
+    title: "Peluang",
+    intro:
+      "Di kelas 9, kamu mengukur seberapa mungkin suatu kejadian terjadi dengan membandingkan hasil yang diinginkan terhadap semua kemungkinan. Percobaan melempar koin atau mengambil kartu memberi contoh sederhana. Catat hasil dengan rapi agar perkiraan berdasarkan percobaan dapat dibandingkan dengan peluang teoretik.",
+    subtopics: [
+      {
+        title: "RUANG SAMPEL DAN TITIK SAMPEL",
+        description:
+          "Daftarkan semua hasil yang mungkin dari percobaan.",
+      },
+      {
+        title: "PELUANG EMPIRIK DAN FREKUENSI RELATIF",
+        description:
+          "Perkirakan peluang dari hasil percobaan yang dicatat.",
+      },
+      {
+        title: "PELUANG TEORETIK",
+        description:
+          "Bandingkan hasil yang diharapkan dengan ruang sampel.",
+      },
+      {
+        title: "FREKUENSI HARAPAN",
+        description:
+          "Perkirakan banyak kemunculan dari peluang suatu kejadian.",
+      },
+      {
+        title: "KOMPLEMEN SUATU KEJADIAN",
+        description:
+          "Hitung peluang kejadian dengan memakai peluang kebalikannya.",
+      },
+      {
+        title: "PELUANG KEJADIAN MAJEMUK",
+        description:
+          "Analisis dua kejadian dengan aturan yang sesuai.",
+      },
+    ],
+    tips:
+      "Tentukan dahulu apakah hasil percobaan sama mungkin terjadi. Buat daftar ruang sampel yang lengkap, dan bedakan peluang dari satu percobaan dengan frekuensi hasil pengamatan. Semakin banyak percobaan, amati bagaimana frekuensi relatif berubah.",
+  },
+  "persamaan-kuadrat": {
+    title: "Persamaan Kuadrat",
+    intro:
+      "Di kelas 9, kamu mencari nilai yang memenuhi persamaan dengan pangkat tertinggi dua. Persamaan kuadrat dapat memodelkan bentuk lintasan atau ukuran yang berubah, tetapi setiap model perlu diperiksa sesuai konteks. Beberapa cara penyelesaian memberi sudut pandang berbeda terhadap akar-akarnya dalam praktik.",
+    subtopics: [
+      {
+        title: "BENTUK UMUM PERSAMAAN KUADRAT",
+        description:
+          "Kenali koefisien, variabel, dan konstanta pada persamaan.",
+      },
+      {
+        title: "MENENTUKAN AKAR-AKAR PERSAMAAN KUADRAT DENGAN PEMFAKTORAN",
+        description:
+          "Uraikan bentuk menjadi faktor untuk menemukan akar.",
+      },
+      {
+        title: "MENENTUKAN AKAR-AKAR PERSAMAAN KUADRAT DENGAN RUMUS KUADRATIK",
+        description:
+          "Masukkan koefisien ke rumus kuadratik secara cermat.",
+      },
+      {
+        title: "AKAR-AKAR PERSAMAAN KUADRAT DENGAN PELENGKAP KUADRAT",
+        description:
+          "Susun kuadrat sempurna untuk memperoleh nilai akar.",
+      },
+      {
+        title: "DISKRIMINAN",
+        description:
+          "Periksa banyak dan jenis akar melalui nilai diskriminan.",
+      },
+      {
+        title: "MENYUSUN PERSAMAAN KUADRAT BARU",
+        description:
+          "Bangun persamaan dari informasi akar yang diketahui.",
+      },
+      {
+        title: "PENERAPAN PERSAMAAN KUADRAT PADA PERMASALAHAN KONTEKSTUAL",
+        description:
+          "Hubungkan akar dengan arti ukuran pada masalah.",
+      },
+    ],
+    tips:
+      "Catat koefisien a, b, dan c beserta tandanya. Setelah memperoleh akar, substitusikan kembali ke persamaan awal dan buang solusi yang tidak sesuai konteks. Pilih metode yang membuat perhitungan tetap rapi.",
+  },
+  "fungsi-kuadrat": {
+    title: "Fungsi Kuadrat",
+    intro:
+      "Di kelas 9, kamu melihat bagaimana fungsi kuadrat membentuk grafik parabola dan menghubungkan nilai masukan dengan keluaran. Bentuknya dapat menggambarkan lintasan atau perubahan yang memiliki titik tertinggi maupun terendah. Tabel nilai dan ciri grafik membantu menafsirkan fungsi secara lebih jelas.",
+    subtopics: [
+      {
+        title: "BENTUK UMUM DAN KARAKTERISTIK GRAFIK",
+        description:
+          "Hubungkan koefisien dengan arah buka dan bentuk parabola.",
+      },
+      {
+        title: "TITIK POTONG TERHADAP SUMBU-SUMBU",
+        description:
+          "Cari titik saat grafik bertemu sumbu koordinat.",
+      },
+      {
+        title: "SUMBU SIMETRI DAN TITIK PUNCAK (OPTIMUM)",
+        description:
+          "Tentukan garis simetri serta nilai maksimum atau minimum.",
+      },
+      {
+        title: "MENGGAMBAR GRAFIK FUNGSI KUADRAT",
+        description:
+          "Plot titik penting untuk membentuk parabola yang tepat.",
+      },
+      {
+        title: "MENYUSUN FUNGSI KUADRAT",
+        description:
+          "Bangun fungsi dari akar atau titik yang diketahui.",
+      },
+      {
+        title: "PENERAPAN FUNGSI KUADRAT (NILAI MAKSIMUM/MINIMUM)",
+        description:
+          "Tafsirkan titik optimum dalam persoalan sehari-hari.",
+      },
+    ],
+    tips:
+      "Buat tabel beberapa nilai x sebelum menggambar kurva. Tandai titik potong dan puncaknya, lalu periksa apakah arah buka sesuai tanda koefisien kuadrat. Gunakan pasangan titik di sekitar sumbu simetri untuk mengecek bentuk grafik.",
+  },
 } as const;
 
 export type BabIntroSlug = keyof typeof BAB_INTROS;

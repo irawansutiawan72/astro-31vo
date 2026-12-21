@@ -55,6 +55,7 @@ const PersamaanKuadratPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-9"
       backLabel={backLabel}
+      introSlug="persamaan-kuadrat"
     />
   );
 };
