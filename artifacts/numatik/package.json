@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node ../../scripts/ensure-deps.mjs && node ../../scripts/prepare-asset-decoders.mjs && node scripts/build-search-index.mjs && node ../../scripts/build-city.mjs",
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "prebuild": "node scripts/ensure-deps.mjs && node ../../scripts/prepare-asset-decoders.mjs && node scripts/build-sitemap.mjs && node scripts/build-search-index.mjs && node ../../scripts/build-city.mjs",
+    "prebuild": "node scripts/ensure-deps.mjs && node ../../scripts/prepare-asset-decoders.mjs && node scripts/build-sitemap.mjs && node scripts/build-sitemap-materi.mjs && node scripts/build-search-index.mjs && node ../../scripts/build-city.mjs",
     "build": "NODE_OPTIONS='--max-old-space-size=4096' vite build --config vite.config.ts && node scripts/generate-static-pages.mjs",
     "build:city": "node ../../scripts/build-city.mjs",
     "build:search-index": "node scripts/build-search-index.mjs",

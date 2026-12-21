@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const SITEMAP_FILE = process.env.SEO_SITEMAP_FILE ?? path.join(PUBLIC_DIR, "sitemap.xml");
+const SITEMAP_FILE = process.env.SEO_SITEMAP_FILE ?? path.join(PUBLIC_DIR, "sitemap-utama.xml");
 const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "data", "seoContent.json");
 const INFO_PATHS = [
   "/tentang-aplikasi",
