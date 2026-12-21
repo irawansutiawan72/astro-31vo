@@ -1,9 +1,11 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
+import homeContent from "@/data/seoContent.json";
 
 const WebMenuIntro = () => {
   const headingId = useId();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isIndonesian = i18n.resolvedLanguage?.startsWith("id") ?? true;
 
   return (
     <section
@@ -18,10 +20,10 @@ const WebMenuIntro = () => {
         />
         <div className="min-w-0">
           <h1 id={headingId} className="text-lg font-bold leading-snug text-[color:var(--menu-text)] sm:text-2xl">
-            {t("menu.webIntro.title")}
+            {isIndonesian ? homeContent.homepage.h1 : t("menu.webIntro.title")}
           </h1>
           <p className="mt-2 text-sm leading-6 text-[color:var(--menu-muted)] sm:text-base sm:leading-7">
-            {t("menu.webIntro.description")}
+            {isIndonesian ? homeContent.homepage.lead : t("menu.webIntro.description")}
           </p>
         </div>
       </div>

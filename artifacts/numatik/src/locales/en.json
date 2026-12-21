@@ -142,6 +142,7 @@
         "references": "References",
         "feedback": "Feedback",
         "privacy": "Privacy policy",
+        "contactPage": "Contact",
         "donate": "Donate"
       },
       "contact": "Contact"
@@ -339,6 +340,7 @@
     },
     "academic": {
       "label": "ACADEMIC ABILITY TEST",
+      "webLabel": "Academic Competency Test",
       "desc": "Test your academic abilities"
     },
     "examBrowser": {

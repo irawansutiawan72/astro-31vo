@@ -142,6 +142,7 @@
         "references": "参考資料",
         "feedback": "ご意見・ご感想",
         "privacy": "プライバシーポリシー",
+        "contactPage": "お問い合わせ",
         "donate": "寄付"
       },
       "contact": "お問い合わせ"
@@ -339,6 +340,7 @@
     },
     "academic": {
       "label": "学力テスト",
+      "webLabel": "学力テスト",
       "desc": "学力を試してみよう"
     },
     "examBrowser": {

@@ -1,11 +1,16 @@
+import { Capacitor } from "@capacitor/core";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslation } from "react-i18next";
 import { pickLang } from "@/lib/pickLang";
 import { privacyPolicyTranslations } from "@/data/privacyPolicy";
 import PageNavigation from "@/components/PageNavigation";
 import Starfield from "@/components/Starfield";
+import { Link } from "react-router-dom";
 
 const PrivacyPolicyPage = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const { language } = useLanguage();
+  const { t } = useTranslation();
   const copy = pickLang(privacyPolicyTranslations, language);
 
   return (
@@ -22,6 +27,16 @@ const PrivacyPolicyPage = () => {
         </header>
 
         <div className="space-y-4">
+          {!isNativeApp && (
+            <section className="rounded-xl border border-border bg-card/80 p-5 backdrop-blur">
+              <h2 className="mb-2 font-display text-base font-bold text-accent">
+                {copy.keyPointsTitle}
+              </h2>
+              <ul className="list-disc space-y-1 pl-5 font-body text-sm leading-relaxed text-white/85">
+                {copy.keyPoints.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            </section>
+          )}
           {copy.sections.map((section) => (
             <section
               key={section.title}
@@ -50,6 +65,25 @@ const PrivacyPolicyPage = () => {
               )}
             </section>
           ))}
+          {!isNativeApp && (
+            <section className="rounded-xl border border-border bg-card/80 p-5 backdrop-blur">
+              <h2 className="mb-3 font-display text-base font-bold text-accent">
+                {copy.faqTitle}
+              </h2>
+              <div className="space-y-3">
+                {copy.faq.map((item) => (
+                  <div key={item.question}>
+                    <h3 className="font-display text-sm font-bold text-white">
+                      {item.question}
+                    </h3>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/85">
+                      {item.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
         <p className="mt-5 rounded-xl border border-border bg-card/80 p-5 font-body text-sm text-white/85 backdrop-blur">
@@ -61,6 +95,27 @@ const PrivacyPolicyPage = () => {
             numatik.app@gmail.com
           </a>
         </p>
+        {!isNativeApp && (
+          <footer className="mt-8 border-t border-border pt-5">
+            <nav aria-label="Informasi NUMATIK" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              <Link to="/tentang-aplikasi" className="text-cyan-300 underline underline-offset-2">
+                {language === "id" ? "Tentang Aplikasi" : t("menuItems.about.label")}
+              </Link>
+              <Link to="/kontak" className="text-cyan-300 underline underline-offset-2">
+                {t("menu.webInfo.links.contactPage")}
+              </Link>
+              <Link to="/kebijakan-privasi" className="text-cyan-300 underline underline-offset-2">
+                {t("menu.webInfo.links.privacy")}
+              </Link>
+              <Link to="/biografi" className="text-cyan-300 underline underline-offset-2">
+                {t("menu.webInfo.links.biography")}
+              </Link>
+              <Link to="/referensi" className="text-cyan-300 underline underline-offset-2">
+                {t("menu.webInfo.links.references")}
+              </Link>
+            </nav>
+          </footer>
+        )}
       </article>
     </main>
   );

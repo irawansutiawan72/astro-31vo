@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import Snowfall from "@/components/Snowfall";
 import PageNavigation from "@/components/PageNavigation";
@@ -89,6 +90,7 @@ export default function DirectTopicMenu({
   kind: MenuKind;
   jenjangOverride?: JenjangAktif;
 }) {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -233,7 +235,40 @@ export default function DirectTopicMenu({
                                       : isSdGame
                                         ? `/numatik-gamez/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
                                         : bookTopicPath;
-                                  return (
+                                  const topicClassName = `group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left ${
+                                    topicPath
+                                        ? light
+                                          ? "border border-cyan-200 bg-white hover:border-cyan-400 hover:bg-cyan-50"
+                                          : "border border-primary/30 bg-card/70 hover:border-primary/60"
+                                        : `opacity-60 cursor-not-allowed ${light ? "border border-slate-200 bg-slate-50" : "border border-white/10 bg-white/[0.04]"}`
+                                  }`;
+                                  const topicContent = (
+                                    <>
+                                        <span className={`h-2 w-2 shrink-0 rounded-full ${topicPath ? "bg-cyan-500" : light ? "bg-slate-300" : "bg-white/20"}`} />
+                                        <span className={`flex-1 font-body text-xs leading-relaxed ${light ? "text-slate-700" : "text-white/75"}`}>
+                                          {topic}
+                                        </span>
+                                        <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${
+                                          topicPath
+                                            ? "bg-cyan-500/15 text-cyan-600"
+                                            : light
+                                              ? "bg-slate-100 text-slate-500"
+                                              : "bg-white/10 text-white/55"
+                                        }`}>
+                                          {topicPath ? actionLabel : "Segera hadir"}
+                                        </span>
+                                    </>
+                                  );
+                                  return topicPath && !isNativeApp ? (
+                                    <Link
+                                        key={topic}
+                                        to={topicPath}
+                                        onClick={playPopSound}
+                                        className={`${topicClassName} no-underline`}
+                                    >
+                                        {topicContent}
+                                    </Link>
+                                  ) : (
                                     <button
                                       key={topic}
                                       type="button"
@@ -244,27 +279,9 @@ export default function DirectTopicMenu({
                                         playPopSound();
                                         navigate(topicPath);
                                       }}
-                                      className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left ${
-                                        topicPath
-                                          ? light
-                                            ? "border border-cyan-200 bg-white hover:border-cyan-400 hover:bg-cyan-50"
-                                            : "border border-primary/30 bg-card/70 hover:border-primary/60"
-                                          : `opacity-60 cursor-not-allowed ${light ? "border border-slate-200 bg-slate-50" : "border border-white/10 bg-white/[0.04]"}`
-                                      }`}
+                                      className={topicClassName}
                                     >
-                                      <span className={`h-2 w-2 shrink-0 rounded-full ${topicPath ? "bg-cyan-500" : light ? "bg-slate-300" : "bg-white/20"}`} />
-                                      <span className={`flex-1 font-body text-xs leading-relaxed ${light ? "text-slate-700" : "text-white/75"}`}>
-                                        {topic}
-                                      </span>
-                                      <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${
-                                        topicPath
-                                          ? "bg-cyan-500/15 text-cyan-600"
-                                          : light
-                                            ? "bg-slate-100 text-slate-500"
-                                            : "bg-white/10 text-white/55"
-                                      }`}>
-                                        {topicPath ? actionLabel : "Segera hadir"}
-                                      </span>
+                                      {topicContent}
                                     </button>
                                   );
                                 })}
@@ -283,15 +300,9 @@ export default function DirectTopicMenu({
               kind === "materi" || kind === "latihan"
                 ? t(`materiMatematika.topics.kelas${grade}.${topicKey}`)
                 : label;
-            return (
-              <button
-                key={slug}
-                onClick={() => {
-                  playPopSound();
-                  navigate(path);
-                }}
-                className={`group flex items-center gap-4 rounded-xl px-5 py-4 transition-all cursor-pointer text-left ${light ? "bg-white/90 border border-slate-200 shadow-sm hover:bg-cyan-50 hover:border-cyan-300" : "bg-card/80 backdrop-blur border border-border hover:border-primary/60"}`}
-              >
+            const topicClassName = `group flex items-center gap-4 rounded-xl px-5 py-4 transition-all cursor-pointer text-left ${light ? "bg-white/90 border border-slate-200 shadow-sm hover:bg-cyan-50 hover:border-cyan-300" : "bg-card/80 backdrop-blur border border-border hover:border-primary/60"}`;
+            const topicContent = (
+              <>
                 <Icon className="w-5 h-5 text-primary shrink-0 group-hover:scale-110 transition-transform" />
                 <span
                   className={`font-body text-sm ${light ? "text-slate-800" : "text-white"}`}
@@ -301,7 +312,28 @@ export default function DirectTopicMenu({
                 <span className="ml-auto text-xs text-primary font-display">
                   {actionLabel}
                 </span>
+              </>
+            );
+            return isNativeApp ? (
+              <button
+                key={slug}
+                onClick={() => {
+                  playPopSound();
+                  navigate(path);
+                }}
+                className={topicClassName}
+              >
+                {topicContent}
               </button>
+            ) : (
+              <Link
+                key={slug}
+                to={path}
+                onClick={playPopSound}
+                className={`${topicClassName} no-underline`}
+              >
+                {topicContent}
+              </Link>
             );
           })}
         </div>

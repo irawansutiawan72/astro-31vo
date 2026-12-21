@@ -142,6 +142,7 @@
         "references": "Sumber Referensi",
         "feedback": "Kritik & Saran",
         "privacy": "Kebijakan Privasi",
+        "contactPage": "Kontak",
         "donate": "Donasi"
       },
       "contact": "Kontak"
@@ -339,6 +340,7 @@
     },
     "academic": {
       "label": "TES KEMAMPUAN AKADEMIK",
+      "webLabel": "Tes Kemampuan Akademik",
       "desc": "Uji kemampuan akademikmu"
     },
     "examBrowser": {

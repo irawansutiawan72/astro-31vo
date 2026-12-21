@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen, ChevronRight } from "lucide-react";
@@ -6,6 +7,8 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { pickLang } from "@/lib/pickLang";
+import BabIntro from "@/components/BabIntro";
+import type { BabIntroSlug } from "@/data/babIntro";
 
 const COLOR_PALETTE_DARK = [
   { gradient: "from-blue-900/40 to-indigo-900/30",   border: "border-blue-500/30",   iconBg: "bg-blue-500/20",   iconColor: "text-blue-300",   leftBar: "from-blue-400 to-indigo-500" },
@@ -47,6 +50,7 @@ interface MateriTopicPageProps {
   backPath: string;
   backLabel: string;
   contextLabel?: string;
+  introSlug?: BabIntroSlug;
 }
 
 const id = {
@@ -89,7 +93,8 @@ const uiText = {
   ru,
 } satisfies Record<Language, T>;
 
-const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, contextLabel }: MateriTopicPageProps) => {
+const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, contextLabel, introSlug }: MateriTopicPageProps) => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
@@ -119,18 +124,15 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
           </div>
         </div>
 
+        {introSlug && <BabIntro slug={introSlug} />}
+
         <div className="flex flex-col gap-4">
           {subtopics.map((subtopic, i) => {
             const c = COLOR_PALETTE[i % COLOR_PALETTE.length];
             const isComingSoon = !subtopic.path || subtopic.path === "/coming-soon";
-            return (
-              <button
-                key={subtopic.label}
-                onClick={() => { if (!isComingSoon) { playPopSound(); navigate(subtopic.path); } }}
-                disabled={isComingSoon}
-                className={`water-btn group relative rounded-2xl overflow-hidden text-left transition-all duration-300 animate-slide-up ${isComingSoon ? 'opacity-50 cursor-not-allowed' : 'hover:scale-[1.01] cursor-pointer'}`}
-                style={{ animationDelay: `${i * 0.07}s`, background: 'var(--btn-bg)' }}
-              >
+            const cardClassName = `water-btn group relative rounded-2xl overflow-hidden text-left transition-all duration-300 animate-slide-up ${isComingSoon ? 'opacity-50 cursor-not-allowed' : 'hover:scale-[1.01] cursor-pointer'}`;
+            const cardContent = (
+              <>
                 <div className={`absolute inset-0 bg-gradient-to-br ${c.gradient} backdrop-blur`} />
                 <div className={`absolute inset-0 border ${c.border} rounded-2xl ${isComingSoon ? '' : 'group-hover:border-opacity-80'} transition-colors`} />
                 <div className={`absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b ${c.leftBar} rounded-l-2xl`} />
@@ -152,7 +154,29 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
                     <ChevronRight className={`w-5 h-5 ${c.iconColor} group-hover:translate-x-1 transition-transform shrink-0`} />
                   )}
                 </div>
+              </>
+            );
+            return isComingSoon || isNativeApp ? (
+              <button
+                key={subtopic.label}
+                type="button"
+                onClick={() => { if (!isComingSoon) { playPopSound(); navigate(subtopic.path); } }}
+                disabled={isComingSoon}
+                className={cardClassName}
+                style={{ animationDelay: `${i * 0.07}s`, background: 'var(--btn-bg)' }}
+              >
+                {cardContent}
               </button>
+            ) : (
+              <Link
+                key={subtopic.label}
+                to={subtopic.path}
+                onClick={playPopSound}
+                className={`${cardClassName} no-underline`}
+                style={{ animationDelay: `${i * 0.07}s`, background: 'var(--btn-bg)' }}
+              >
+                {cardContent}
+              </Link>
             );
           })}
         </div>

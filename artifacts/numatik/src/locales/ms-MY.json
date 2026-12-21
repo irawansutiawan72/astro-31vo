@@ -486,6 +486,7 @@
         "references": "Sumber Rujukan",
         "feedback": "Maklum Balas",
         "privacy": "Dasar Privasi",
+        "contactPage": "Hubungi",
         "donate": "Sumbangan"
       },
       "contact": "Hubungi"
@@ -683,6 +684,7 @@
     },
     "academic": {
       "label": "UJIAN KEUPAYAAN AKADEMIK",
+      "webLabel": "Ujian Kemahiran Akademik",
       "desc": "Uji keupayaan akademik anda"
     },
     "examBrowser": {

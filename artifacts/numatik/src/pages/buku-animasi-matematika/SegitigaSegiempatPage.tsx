@@ -43,6 +43,7 @@ const SegitigaSegiempatPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
       backLabel={pickLang(backLabel, lang)}
+      introSlug="segitiga-dan-segiempat"
     />
   );
 };

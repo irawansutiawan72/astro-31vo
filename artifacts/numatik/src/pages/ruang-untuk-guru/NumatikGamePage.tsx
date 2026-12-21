@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -149,8 +150,19 @@ const games = [
   },
 ];
 
+const webHiddenGamePaths = new Set([
+  "/game/numatik-metropolis",
+  "/game/numatik-runner",
+  "/game/obby-numatik-3d",
+  "/ruang-untuk-guru/numatik-game/kart",
+]);
+
 const NumatikGamePage = () => {
   const navigate = useNavigate();
+  const isNativeApp = Capacitor.isNativePlatform();
+  const visibleGames = isNativeApp
+    ? games
+    : games.filter((game) => !webHiddenGamePaths.has(game.path));
 
   const handleClick = (path: string) => {
     playPopSound();
@@ -178,12 +190,12 @@ const NumatikGamePage = () => {
 
         <div className="rounded-3xl border border-cyan-200/20 bg-gradient-to-br from-cyan-500/10 via-blue-500/8 to-violet-500/10 p-5 mb-8 backdrop-blur text-center">
           <p className="text-sm text-white/65 font-body">
-            <span className="text-cyan-300 font-bold">{games.length} game</span> tersedia &mdash; klik untuk langsung bermain bersama siswa
+            <span className="text-cyan-300 font-bold">{visibleGames.length} game</span> tersedia &mdash; klik untuk langsung bermain bersama siswa
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 desktop:grid-cols-4 phone-land:grid-cols-2 gap-3 mb-10">
-          {games.map((game, i) => {
+          {visibleGames.map((game, i) => {
             const isStrike = game.path.endsWith("/numatik-strike");
             const isWorld = game.path.endsWith("/numatik-world");
             const isKart = game.path.endsWith("/numatik-game/kart");

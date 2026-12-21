@@ -31,6 +31,11 @@ import { useSound } from "@/contexts/SoundContext";
 type DeepSearchItem = { path: string; title: string; content: string };
 
 const normalizeBrandName = (text: string) => text.replace(/NUMATIK/gi, "Numatik");
+const WEB_MENU_SECTION_LABELS: Record<string, string> = {
+  learn: "Belajar",
+  practice: "Latihan dan tes",
+  tools: "Alat bantu",
+};
 
 const formatMenuLabel = (label: string) => {
   if (/[А-ЯЁ]/.test(label) && label === label.toLocaleUpperCase("ru")) {
@@ -75,7 +80,7 @@ const MenuPage = () => {
   const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { soundOn } = useSound();
   const BrandHeading = isNativeApp ? "h1" : "div";
   const [searchQuery, setSearchQuery] = useState("");
@@ -89,7 +94,9 @@ const MenuPage = () => {
   const isMenuItemDisabled = (_item: MenuItemConfig) => false;
   const soonLabel = t("menu.jenjang.soon");
   const getMenuItemLabel = (item: MenuItemConfig) =>
-    item.key === "ujiMandiri" && jenjang === "sma"
+    item.key === "academic" && !isNativeApp
+      ? t("menuItems.academic.webLabel")
+      : item.key === "ujiMandiri" && jenjang === "sma"
       ? t("menu.ujiMandiriSma")
       : item.key === "questionBank" && jenjang === "sma"
         ? t("menu.questionBankSma")
@@ -373,7 +380,10 @@ const MenuPage = () => {
         const sectionItems = MENU_ITEMS
           .filter((item) => item.group === section.group)
           .map(getSmaCardSwap);
-        const sectionLabel = t(section.labelKey);
+        const sectionLabel =
+          !isNativeApp && i18n.resolvedLanguage?.startsWith("id")
+            ? WEB_MENU_SECTION_LABELS[section.group] ?? t(section.labelKey)
+            : t(section.labelKey);
         return (
           <section key={section.group} className={`menu-primary-section menu-section-${section.group}`}>
             <h2 className="menu-section-title">{sectionLabel}</h2>
@@ -401,7 +411,9 @@ const MenuPage = () => {
                               {formatMenuLabel(getMenuItemLabel(item))}
                             </span>
                             <span className="menu-academic-label-short">
-                              {formatMenuLabel(t("menu.academic"))}
+                              {formatMenuLabel(
+                                isNativeApp ? t("menu.academic") : t("menuItems.academic.webLabel"),
+                              )}
                             </span>
                           </span>
                         ) : formatMenuLabel(getMenuItemLabel(item))}

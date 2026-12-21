@@ -1,47 +1,21 @@
 #!/usr/bin/env node
-import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const APP_FILE = path.join(ROOT, "src", "App.tsx");
 const PUBLIC_DIR = path.join(ROOT, "public");
-const SITEMAP_FILE = path.join(PUBLIC_DIR, "sitemap.xml");
-const SITE_URL = "https://numatik.app";
-const INFO_PATHS = new Set([
+const SITEMAP_FILE = process.env.SEO_SITEMAP_FILE ?? path.join(PUBLIC_DIR, "sitemap-utama.xml");
+const CONTENT_FILE = process.env.SEO_CONTENT_FILE ?? path.join(ROOT, "src", "data", "seoContent.json");
+const INFO_PATHS = [
   "/tentang-aplikasi",
+  "/kebijakan-privasi",
+  "/kontak",
   "/biografi",
   "/referensi",
-  "/kritik-saran",
-  "/kebijakan-privasi",
-]);
-const EXCLUDED_PATHS = new Set([
-  "/video-pembelajaran",
-  "/pengaturan",
-  "/donasi",
-  "/tugas-latihan-mandiri/lingkaran/kaitan-bangun-datar",
-]);
-
-function isWithin(pathname, basePath) {
-  return pathname === basePath || pathname.startsWith(`${basePath}/`);
-}
-
-function resolvePageFile(specifier) {
-  const basePath = path.resolve(ROOT, "src", specifier);
-  return [".tsx", ".ts", ".jsx", ".js", ""]
-    .map((extension) => basePath + extension)
-    .find((filePath) => existsSync(filePath));
-}
-
-function isQuestionPage(source) {
-  return /\bQUESTIONS_BY_LANG\b|\b(?:const|let|var)\s+(?:questions|soal(?:[A-Z]\w*)?)\s*(?::[^=;]+)?=/i.test(source);
-}
-
-function isPlaceholder(componentName, source) {
-  return /(?:Navigate|Redirect|ComingSoon|TryOut|ExamBrowser|SmaTopicMenuPage)/i.test(componentName)
-    || /(?:segera hadir|segera disiapkan|coming soon)/i.test(source);
-}
+];
+const EXCLUDED_KEYS = new Set(["route", "href", "practiceHref", "src", "alt"]);
+const EXCLUDED_ROOT_KEYS = new Set(["description", "slug", "title"]);
 
 function escapeXml(value) {
   return value
@@ -52,66 +26,56 @@ function escapeXml(value) {
     .replaceAll("'", "&apos;");
 }
 
+function countWords(value) {
+  return value.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function contentWordCount(page) {
+  const strings = [];
+  const collect = (value, key = "", isRoot = false) => {
+    if (typeof value === "string") {
+      if (!EXCLUDED_KEYS.has(key) && !(isRoot && EXCLUDED_ROOT_KEYS.has(key))) strings.push(value);
+      return;
+    }
+    if (Array.isArray(value)) {
+      value.forEach((item) => collect(item));
+      return;
+    }
+    if (value && typeof value === "object") {
+      Object.entries(value).forEach(([childKey, childValue]) => collect(childValue, childKey, isRoot));
+    }
+  };
+  collect(page, "", true);
+  return countWords(strings.join(" "));
+}
+
 async function main() {
-  const appSource = await readFile(APP_FILE, "utf8");
-  const componentFiles = new Map();
-  const lazyImport = /const\s+(\w+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\(\s*["']([^"']+)["']\s*\)/g;
-  const directImport = /import\s+(\w+)\s+from\s+["'](\.\/[^"']+)["']/g;
-
-  for (const [, componentName, specifier] of appSource.matchAll(lazyImport)) {
-    componentFiles.set(componentName, specifier);
-  }
-  for (const [, componentName, specifier] of appSource.matchAll(directImport)) {
-    componentFiles.set(componentName, specifier);
-  }
-
-  const routes = [...appSource.matchAll(/<Route\s+path=["']([^"']+)["'][^>]*element=\{<(\w+)/g)]
-    .map(([, pathname, componentName]) => ({ pathname, componentName }))
-    .filter(({ pathname }) => !pathname.includes(":") && !pathname.includes("*"));
-  const sitemapPaths = new Set(["/", ...INFO_PATHS]);
-
-  for (const { pathname, componentName } of routes) {
-    if (EXCLUDED_PATHS.has(pathname)) continue;
-
-    const isBookPage = isWithin(pathname, "/buku-animasi-matematika");
-    const isSmaBookPage = isWithin(pathname, "/ruang-untuk-guru/sma/buku-animasi");
-    const isPracticeLeaf = isWithin(pathname, "/tugas-latihan-mandiri")
-      && pathname.split("/").filter(Boolean).length >= 3;
-    const isSmaPracticePage = isWithin(pathname, "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri");
-    const isInfoPage = INFO_PATHS.has(pathname);
-
-    if (!isBookPage && !isSmaBookPage && !isPracticeLeaf && !isSmaPracticePage && !isInfoPage) continue;
-
-    const specifier = componentFiles.get(componentName);
-    if (!specifier) {
-      throw new Error(`Missing App.tsx import for sitemap route ${pathname} (${componentName})`);
-    }
-
-    const sourcePath = resolvePageFile(specifier);
-    if (!sourcePath) {
-      throw new Error(`Cannot resolve App.tsx import for sitemap route ${pathname}: ${specifier}`);
-    }
-
-    const source = await readFile(sourcePath, "utf8");
-    if (isPlaceholder(componentName, source)) continue;
-    if (isSmaPracticePage && !isQuestionPage(source)) continue;
-
-    sitemapPaths.add(pathname);
-  }
-
-  const sortedPaths = [...sitemapPaths].sort((left, right) => {
-    if (left === "/") return -1;
-    if (right === "/") return 1;
-    return left.localeCompare(right);
+  const content = JSON.parse(await readFile(CONTENT_FILE, "utf8"));
+  const pages = [
+    content.homepage,
+    ...content.materiHubs,
+    content.featureIndex,
+    ...content.features,
+    ...(content.practiceGuides ?? []),
+  ];
+  const eligiblePaths = pages
+    .filter((page) => contentWordCount(page) >= 250)
+    .map((page) => page.route);
+  const sitemapPaths = [...new Set(["/", ...INFO_PATHS, ...eligiblePaths])].sort((a, b) => {
+    if (a === "/") return -1;
+    if (b === "/") return 1;
+    return a.localeCompare(b);
   });
-  const entries = sortedPaths
-    .map((pathname) => `  <url><loc>${escapeXml(`${SITE_URL}${pathname}`)}</loc></url>`)
+  const urls = sitemapPaths
+    .map((pathname) => `  <url><loc>${escapeXml(new URL(pathname.replace(/^\//, ""), `${content.siteUrl}/`).toString())}</loc></url>`)
     .join("\n");
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-
-  await mkdir(PUBLIC_DIR, { recursive: true });
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  await mkdir(path.dirname(SITEMAP_FILE), { recursive: true });
   await writeFile(SITEMAP_FILE, sitemap, "utf8");
-  console.log(`Wrote ${sortedPaths.length} URLs to ${path.relative(ROOT, SITEMAP_FILE)}.`);
+  console.log(`Wrote ${sitemapPaths.length} URLs to ${path.relative(ROOT, SITEMAP_FILE)}.`);
+  for (const page of pages) {
+    console.log(`${page.route}: ${contentWordCount(page)} words`);
+  }
 }
 
 main().catch((error) => {

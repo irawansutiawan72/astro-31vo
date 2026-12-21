@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
@@ -293,6 +294,7 @@ const StarChip = ({ color }: { color: string }) => (
 
 /* ── Page ─────────────────────────────────────────────── */
 const OlimpiadePage = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const [jenjang] = useJenjang();
   const isSd = jenjang === "sd";
@@ -399,14 +401,7 @@ const OlimpiadePage = () => {
                 {cat.topics.map((topic, ti) => {
                   const path = topic.path ?? routes[topic.name];
                   const hasRoute = Boolean(path);
-                  return (
-                    <button
-                      key={topic.name}
-                      onClick={() => handleClick(path)}
-                      disabled={!hasRoute}
-                      aria-disabled={!hasRoute}
-                      title={!hasRoute ? "Konten materi ini sedang disiapkan" : undefined}
-                        className={`olympiad-topic-button group flex items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 shadow-md
+                  const className = `olympiad-topic-button group flex items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 shadow-md
                         ${hasRoute
                           ? isLight
                             ? `cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 ${cat.light.button}`
@@ -414,11 +409,9 @@ const OlimpiadePage = () => {
                           : isLight
                             ? "bg-white/55 border border-slate-200 cursor-not-allowed opacity-50"
                             : "bg-white/5 border border-white/10 cursor-not-allowed opacity-40"
-                        }`}
-                      style={{
-                        animationDelay: `${(ci * 0.06) + (ti * 0.025)}s`,
-                      }}
-                    >
+                        }`;
+                  const tileContent = (
+                    <>
                       {/* Colored left indicator */}
                       <div className={`w-1.5 h-9 rounded-full shrink-0 ${isLight ? cat.light.bar : cat.bar} opacity-80 group-hover:opacity-100 transition-opacity`} />
 
@@ -448,6 +441,32 @@ const OlimpiadePage = () => {
                           {isSd ? "Belum tersedia" : "Segera hadir"}
                         </span>
                       )}
+                    </>
+                  );
+                  const style = {
+                    animationDelay: `${(ci * 0.06) + (ti * 0.025)}s`,
+                  };
+                  return hasRoute && path && !isNativeApp ? (
+                    <Link
+                      key={topic.name}
+                      to={path}
+                      onClick={playPopSound}
+                      className={`${className} no-underline`}
+                      style={style}
+                    >
+                      {tileContent}
+                    </Link>
+                  ) : (
+                    <button
+                      key={topic.name}
+                      onClick={() => handleClick(path)}
+                      disabled={!hasRoute}
+                      aria-disabled={!hasRoute}
+                      title={!hasRoute ? "Konten materi ini sedang disiapkan" : undefined}
+                      className={className}
+                      style={style}
+                    >
+                      {tileContent}
                     </button>
                   );
                 })}

@@ -205,6 +205,7 @@ const getVisibleTopicHeading = () => {
 // ── Lazy-loaded pages ──────────────────────────────────────────────────────
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
 const ExamBrowserPage = lazy(() => import("./pages/ExamBrowserPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 const LKPDPage = lazy(() => import("./pages/LKPDPage"));
 const SDWorksheetPage = lazy(() => import("./pages/lkpd/sd/SDWorksheetPage"));
@@ -1424,6 +1425,9 @@ const BankSoalTransformasiGeometriPage = lazy(
 );
 const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const MateriHubPage = lazy(() => import("./pages/MateriHubPage"));
+const FiturShowcasePage = lazy(() => import("./pages/FiturShowcasePage"));
+const PracticeGuidePage = lazy(() => import("./pages/PracticeGuidePage"));
 const PerkalianDengan11Page = lazy(
   () => import("./pages/menghitung-cepat/PerkalianDengan11Page"),
 );
@@ -3937,6 +3941,10 @@ const AppInner = () => {
                   path="/"
                   element={isNativeApp ? <WelcomePage /> : <MenuPage />}
                 />
+                <Route path="/materi/:jenjang" element={isNativeApp ? <NotFound /> : <MateriHubPage />} />
+                <Route path="/fitur" element={isNativeApp ? <NotFound /> : <FiturShowcasePage />} />
+                <Route path="/fitur/:slug" element={isNativeApp ? <NotFound /> : <FiturShowcasePage />} />
+                <Route path="/panduan/:slug" element={isNativeApp ? <NotFound /> : <PracticeGuidePage />} />
                 <Route
                   path="/menu"
                   element={isNativeApp ? <MenuPage /> : <WebMenuRedirect />}
@@ -5417,6 +5425,7 @@ const AppInner = () => {
                 <Route path="/donasi" element={<DonasiPage />} />
                 <Route path="/biografi" element={<BiografiPage />} />
                 <Route path="/kritik-saran" element={<KritikSaranPage />} />
+                <Route path="/kontak" element={isNativeApp ? <NotFound /> : <ContactPage />} />
                 <Route
                   path="/ucapan-terima-kasih"
                   element={<UcapanTerimaKasihPage />}

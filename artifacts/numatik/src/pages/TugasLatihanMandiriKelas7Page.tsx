@@ -1,4 +1,5 @@
-import { useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
@@ -18,6 +19,7 @@ const topicsKelas7 = [
 ];
 
 const TugasLatihanMandiriKelas7Page = () => {
+  const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -36,21 +38,37 @@ const TugasLatihanMandiriKelas7Page = () => {
 
         <div className="flex flex-col gap-3 animate-slide-up">
           {topicsKelas7.map((topic, i) => (
-            <button
-              key={topic.path}
-              onClick={() => {
-                playPopSound();
-                navigate(topic.path);
-              }}
-              className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
+            isNativeApp ? (
+              <button
+                key={topic.path}
+                onClick={() => {
+                  playPopSound();
+                  navigate(topic.path);
+                }}
+                className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
                 hover:border-accent/60 transition-all duration-300
                 cursor-pointer text-left animate-slide-up"
-              style={{ animationDelay: `${i * 0.03}s` }}
-            >
-              <BookOpen className="w-5 h-5 text-accent shrink-0 group-hover:scale-110 transition-transform" />
-              <span className="font-body text-sm text-white">{t(topic.labelKey)}</span>
-              <span className="ml-auto text-xs text-accent font-display">{t('practice.openButton')}</span>
-            </button>
+                style={{ animationDelay: `${i * 0.03}s` }}
+              >
+                <BookOpen className="w-5 h-5 text-accent shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="font-body text-sm text-white">{t(topic.labelKey)}</span>
+                <span className="ml-auto text-xs text-accent font-display">{t('practice.openButton')}</span>
+              </button>
+            ) : (
+              <Link
+                key={topic.path}
+                to={topic.path}
+                onClick={playPopSound}
+                className="group flex items-center gap-4 bg-card/80 backdrop-blur border border-border rounded-xl px-5 py-4
+                hover:border-accent/60 transition-all duration-300
+                cursor-pointer text-left animate-slide-up no-underline"
+                style={{ animationDelay: `${i * 0.03}s` }}
+              >
+                <BookOpen className="w-5 h-5 text-accent shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="font-body text-sm text-white">{t(topic.labelKey)}</span>
+                <span className="ml-auto text-xs text-accent font-display">{t('practice.openButton')}</span>
+              </Link>
+            )
           ))}
         </div>
 

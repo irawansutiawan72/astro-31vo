@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 
+declare const __FEATURE_IMAGE_PATHS__: string[];
+
 declare module "react-katex" {
   import * as React from "react";
 

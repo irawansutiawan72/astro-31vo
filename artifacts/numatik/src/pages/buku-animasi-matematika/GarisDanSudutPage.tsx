@@ -97,6 +97,7 @@ const GarisDanSudutPage = () => {
       subtopics={t.subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
       backLabel={t.backLabel}
+      introSlug="garis-dan-sudut"
     />
   );
 };

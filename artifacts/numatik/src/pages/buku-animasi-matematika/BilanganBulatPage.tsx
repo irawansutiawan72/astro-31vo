@@ -118,6 +118,7 @@ const BilanganBulatPage = () => {
       subtopics={subtopics}
       backPath="/buku-animasi-matematika/kelas-7"
       backLabel={c.backLabel}
+      introSlug="bilangan-bulat"
     />
   );
 };
