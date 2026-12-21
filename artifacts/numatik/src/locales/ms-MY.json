@@ -684,6 +684,7 @@
     },
     "academic": {
       "label": "UJIAN KEUPAYAAN AKADEMIK",
+      "webLabel": "Ujian Kemahiran Akademik",
       "desc": "Uji keupayaan akademik anda"
     },
     "examBrowser": {

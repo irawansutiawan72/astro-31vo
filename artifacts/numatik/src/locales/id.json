@@ -340,6 +340,7 @@
     },
     "academic": {
       "label": "TES KEMAMPUAN AKADEMIK",
+      "webLabel": "Tes Kemampuan Akademik",
       "desc": "Uji kemampuan akademikmu"
     },
     "examBrowser": {

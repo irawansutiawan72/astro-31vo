@@ -94,7 +94,9 @@ const MenuPage = () => {
   const isMenuItemDisabled = (_item: MenuItemConfig) => false;
   const soonLabel = t("menu.jenjang.soon");
   const getMenuItemLabel = (item: MenuItemConfig) =>
-    item.key === "ujiMandiri" && jenjang === "sma"
+    item.key === "academic" && !isNativeApp
+      ? t("menuItems.academic.webLabel")
+      : item.key === "ujiMandiri" && jenjang === "sma"
       ? t("menu.ujiMandiriSma")
       : item.key === "questionBank" && jenjang === "sma"
         ? t("menu.questionBankSma")
@@ -409,7 +411,9 @@ const MenuPage = () => {
                               {formatMenuLabel(getMenuItemLabel(item))}
                             </span>
                             <span className="menu-academic-label-short">
-                              {formatMenuLabel(t("menu.academic"))}
+                              {formatMenuLabel(
+                                isNativeApp ? t("menu.academic") : t("menuItems.academic.webLabel"),
+                              )}
                             </span>
                           </span>
                         ) : formatMenuLabel(getMenuItemLabel(item))}

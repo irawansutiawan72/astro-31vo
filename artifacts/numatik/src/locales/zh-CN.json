@@ -684,6 +684,7 @@
     },
     "academic": {
       "label": "学业能力测试",
+      "webLabel": "学术能力测试",
       "desc": "测试你的学业能力"
     },
     "examBrowser": {

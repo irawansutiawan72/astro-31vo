@@ -340,6 +340,7 @@
     },
     "academic": {
       "label": "学力テスト",
+      "webLabel": "学力テスト",
       "desc": "学力を試してみよう"
     },
     "examBrowser": {

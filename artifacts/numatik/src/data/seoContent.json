@@ -3,9 +3,9 @@
   "homepage": {
     "route": "/",
     "title": "Belajar Matematika dengan Seru untuk SD, SMP, dan SMA | NUMATIK",
-    "description": "Belajar matematika SD, SMP, dan SMA melalui buku animasi, latihan, LKPD, TKA, dan game interaktif di NUMATIK.",
+    "description": "Belajar matematika SD, SMP, dan SMA melalui buku animasi, latihan, LKPD, Tes Kemampuan Akademik (TKA), dan game interaktif di NUMATIK.",
     "h1": "Yuk, taklukkan matematika dengan cara yang seru!",
-    "lead": "NUMATIK adalah ruang belajar matematika untuk SD, SMP, dan SMA. Kamu bisa membaca materi melalui buku animasi, mencoba latihan dan LKPD, mempersiapkan diri untuk TKA, serta beristirahat sejenak dengan game matematika. Pilih topik yang sedang kamu pelajari, ikuti penjelasannya, lalu kerjakan latihan agar pemahamanmu semakin kuat.",
+    "lead": "NUMATIK adalah ruang belajar matematika untuk SD, SMP, dan SMA. Kamu bisa membaca materi melalui buku animasi, mencoba latihan dan LKPD, mempersiapkan diri untuk Tes Kemampuan Akademik (TKA), serta beristirahat sejenak dengan game matematika. Pilih topik yang sedang kamu pelajari, ikuti penjelasannya, lalu kerjakan latihan agar pemahamanmu semakin kuat.",
     "sections": [
       {
         "title": "Pilih jenjangmu",
@@ -37,7 +37,7 @@
           { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
           { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
           { "title": "LKPD Interaktif", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
-          { "title": "TKA", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan TKA yang tersedia." },
+          { "title": "Tes Kemampuan Akademik (TKA)", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
           { "title": "Olimpiade Matematika", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
           { "title": "Numatik AI", "href": "/chat-ai", "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar." },
           { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
@@ -114,7 +114,7 @@
       "title": "Materi Matematika SMP | NUMATIK",
       "description": "Jelajahi panduan belajar matematika SMP di NUMATIK: bilangan, aljabar, geometri, statistika, dan peluang.",
       "h1": "Belajar Matematika SMP",
-      "intro": "Materi matematika SMP menghubungkan keterampilan berhitung dengan pola, simbol, bentuk, data, dan penalaran. Agar tidak terasa menumpuk, pilih satu topik, pahami istilah dan konsep dasarnya, lalu gunakan contoh untuk melihat bagaimana konsep tersebut dipakai. NUMATIK menyediakan buku animasi, latihan mandiri, LKPD, dan menu TKA untuk mendukung proses belajar.",
+      "intro": "Materi matematika SMP menghubungkan keterampilan berhitung dengan pola, simbol, bentuk, data, dan penalaran. Agar tidak terasa menumpuk, pilih satu topik, pahami istilah dan konsep dasarnya, lalu gunakan contoh untuk melihat bagaimana konsep tersebut dipakai. NUMATIK menyediakan buku animasi, latihan mandiri, LKPD, dan menu Tes Kemampuan Akademik (TKA) untuk mendukung proses belajar.",
       "sections": [
         {
           "title": "Hubungkan konsep dengan langkahnya",
@@ -141,8 +141,8 @@
       "links": [
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
         { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri" },
-        { "title": "TKA SMP", "href": "/tka" },
-        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp" },
+        { "title": "Tes Kemampuan Akademik (TKA) SMP", "href": "/tka" },
+        { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp" },
         { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" },
         { "title": "Panduan latihan bilangan bulat SMP", "href": "/panduan/latihan-bilangan-bulat-smp" },
         { "title": "Latihan penjumlahan bilangan bulat", "href": "/panduan/latihan-bilangan-bulat-penjumlahan-smp" },
@@ -1436,12 +1436,12 @@
       "slug": "tka-smp",
       "route": "/panduan/tka-smp",
       "practiceHref": "/tka",
-      "actionHeading": "Jelajahi menu TKA",
-      "actionLabel": "Buka menu TKA SMP",
-      "title": "Panduan Persiapan TKA SMP | NUMATIK",
-      "description": "Peta belajar TKA SMP: modul pemantapan, paket prediksi, try out, dan strategi persiapan.",
-      "h1": "Ayo Siapkan Dirimu untuk TKA SMP",
-      "intro": "Persiapan TKA terasa lebih ringan jika dibagi menjadi sasaran kecil. Panduan ini mengenalkan sepuluh topik pemantapan yang dipilih dari menu, paket prediksi, try out, dan tips belajar. Daftar ini bukan peringkat resmi atau kisi-kisi. Contoh hitungan dibuat sendiri, bukan salinan soal ujian.",
+      "actionHeading": "Jelajahi menu Tes Kemampuan Akademik (TKA)",
+      "actionLabel": "Buka menu Tes Kemampuan Akademik (TKA) SMP",
+      "title": "Panduan Persiapan Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Peta belajar Tes Kemampuan Akademik (TKA) SMP: modul pemantapan, paket prediksi, try out, dan strategi persiapan.",
+      "h1": "Ayo Siapkan Dirimu untuk Tes Kemampuan Akademik (TKA) SMP",
+      "intro": "Persiapan Tes Kemampuan Akademik (TKA) terasa lebih ringan jika dibagi menjadi sasaran kecil. Panduan ini mengenalkan sepuluh topik pemantapan yang dipilih dari menu, paket prediksi, try out, dan tips belajar. Daftar ini bukan peringkat resmi atau kisi-kisi. Contoh hitungan dibuat sendiri, bukan salinan soal ujian.",
       "images": [],
       "takeaways": [
         "Mulai dari konsep yang belum mantap, bukan dari banyaknya halaman yang sudah dibuka. Catat topik yang membuatmu ragu agar latihan berikutnya punya tujuan.",
@@ -1474,7 +1474,7 @@
         "Jangan hanya menghitung banyaknya latihan. Periksa kesalahan, tulis penyebabnya, dan ulangi konsep yang mendasari."
       ],
       "primaryLink": {
-        "title": "Buka beranda TKA",
+        "title": "Buka beranda Tes Kemampuan Akademik (TKA)",
         "href": "/tka"
       },
       "relatedLinks": [
@@ -1489,8 +1489,8 @@
         { "title": "Pola bilangan", "href": "/panduan/tka-pola-bilangan-smp", "description": "Aturan berulang." },
         { "title": "Aritmetika sosial", "href": "/panduan/tka-aritmetika-sosial-smp", "description": "Persen dan harga." },
         { "title": "Paket prediksi", "href": "/panduan/prediksi-tka-smp", "description": "Paket latihan." },
-        { "title": "Try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Simulasi waktu." },
-        { "title": "Tips TKA", "href": "/panduan/tips-menghadapi-tka-smp", "description": "Strategi belajar." }
+        { "title": "Try out Tes Kemampuan Akademik (TKA)", "href": "/panduan/try-out-tka-smp", "description": "Simulasi waktu." },
+        { "title": "Tips Tes Kemampuan Akademik (TKA)", "href": "/panduan/tips-menghadapi-tka-smp", "description": "Strategi belajar." }
       ]
     },
     {
@@ -1499,9 +1499,9 @@
       "practiceHref": "/tka/modul-pemantapan/bilangan-bulat",
       "actionHeading": "Buka modul bilangan bulat",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Modul Bilangan Bulat TKA SMP | NUMATIK",
+      "title": "Panduan Modul Bilangan Bulat untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
       "description": "Panduan mengulang operasi bilangan bulat, garis bilangan, dan pemeriksaan hasil.",
-      "h1": "Mantapkan Bilangan Bulat untuk TKA",
+      "h1": "Mantapkan Bilangan Bulat untuk Tes Kemampuan Akademik (TKA)",
       "intro": "Bilangan bulat muncul dalam banyak situasi: suhu, perubahan nilai, dan selisih. Sebelum berlatih, pastikan kamu membedakan tanda operasi dari tanda negatif pada bilangan. Kita susun langkah yang mudah diikuti, lalu gunakan contoh buatan untuk memeriksa aturan tanda. Buka modul pemantapan aslinya saat kamu siap mengulang materi dan latihan per topik.",
       "images": [],
       "takeaways": [
@@ -1535,11 +1535,11 @@
         "Jangan menyimpulkan hasil negatif hanya karena ada tanda minus; lihat operasi dan kedua bilangan secara utuh."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan berikutnya." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan berikutnya." },
         { "title": "Panduan bilangan rasional", "href": "/panduan/tka-bilangan-rasional-smp", "description": "Lanjutkan ke pecahan dan desimal." }
       ]
     },
@@ -1549,10 +1549,10 @@
       "practiceHref": "/tka/modul-pemantapan/bilangan-rasional",
       "actionHeading": "Buka modul bilangan rasional",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Modul Bilangan Rasional TKA SMP | NUMATIK",
-      "description": "Panduan mengulang pecahan, desimal, dan operasi bilangan rasional untuk persiapan TKA.",
+      "title": "Panduan Modul Bilangan Rasional untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Panduan mengulang pecahan, desimal, dan operasi bilangan rasional untuk persiapan Tes Kemampuan Akademik (TKA).",
       "h1": "Ayo Kuatkan Bilangan Rasional",
-      "intro": "Pecahan dan desimal sama-sama dapat mewakili bilangan rasional. Kuncinya adalah menjaga nilai tetap setara saat menyederhanakan, membandingkan, atau menghitung. Di panduan ini kamu akan meninjau penyebut, nilai tempat, dan operasi dasar melalui contoh buatan. Setelah itu, modul TKA membantu kamu melanjutkan pemantapan topik bilangan rasional.",
+      "intro": "Pecahan dan desimal sama-sama dapat mewakili bilangan rasional. Kuncinya adalah menjaga nilai tetap setara saat menyederhanakan, membandingkan, atau menghitung. Di panduan ini kamu akan meninjau penyebut, nilai tempat, dan operasi dasar melalui contoh buatan. Setelah itu, modul Tes Kemampuan Akademik (TKA) membantu kamu melanjutkan pemantapan topik bilangan rasional.",
       "images": [],
       "takeaways": [
         "Pecahan senilai memiliki nilai yang sama meski pembilang dan penyebutnya berbeda, misalnya 1/2 = 2/4.",
@@ -1585,11 +1585,11 @@
         "Jangan membandingkan desimal hanya dari banyaknya angka setelah koma. Tambahkan nol di belakang jika perlu."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
         { "title": "Panduan perbandingan", "href": "/panduan/tka-perbandingan-smp", "description": "Gunakan rasio untuk membandingkan besaran." }
       ]
     },
@@ -1599,8 +1599,8 @@
       "practiceHref": "/tka/modul-pemantapan/perbandingan",
       "actionHeading": "Buka modul perbandingan",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Modul Perbandingan TKA SMP | NUMATIK",
-      "description": "Panduan rasio, perbandingan senilai, dan skala sebagai bekal pemantapan TKA SMP.",
+      "title": "Panduan Modul Perbandingan untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Panduan rasio, perbandingan senilai, dan skala sebagai bekal pemantapan Tes Kemampuan Akademik (TKA) SMP.",
       "h1": "Pahami Perbandingan dengan Santai",
       "intro": "Perbandingan membantu kita melihat hubungan dua besaran, misalnya jumlah bahan dan banyak porsi. Agar tidak sekadar menghafal silang, tulis dulu apa arti setiap angka dan satuannya. Panduan ini mengajakmu membaca rasio, mengenali perubahan senilai, dan menyelesaikan contoh buatan secara bertahap sebelum membuka modul aslinya.",
       "images": [],
@@ -1635,11 +1635,11 @@
         "Jangan langsung memakai perkalian silang sebelum memastikan hubungan kedua besaran dan satuannya."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul lain dari peta belajar." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih modul lain dari peta belajar." },
         { "title": "Panduan bilangan rasional", "href": "/panduan/tka-bilangan-rasional-smp", "description": "Perkuat hitungan pecahan untuk rasio." }
       ]
     },
@@ -1649,8 +1649,8 @@
       "practiceHref": "/tka/modul-pemantapan/bilangan-berpangkat-irasional",
       "actionHeading": "Buka modul pangkat dan irasional",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Bilangan Berpangkat dan Irasional TKA SMP | NUMATIK",
-      "description": "Panduan sifat pangkat dan bilangan irasional dengan contoh buatan untuk persiapan TKA.",
+      "title": "Panduan Bilangan Berpangkat dan Irasional untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Panduan sifat pangkat dan bilangan irasional dengan contoh buatan untuk persiapan Tes Kemampuan Akademik (TKA).",
       "h1": "Kenali Pangkat dan Bilangan Irasional",
       "intro": "Pangkat merangkum perkalian berulang, sedangkan bilangan irasional tidak dapat ditulis sebagai pecahan dua bilangan bulat. Keduanya lebih mudah dipahami jika kamu memisahkan aturan pangkat dari sifat akar. Kita akan mengulang ide dasarnya dengan angka sederhana dan contoh buatan, lalu kamu bisa membuka modul pemantapan yang tersedia.",
       "images": [],
@@ -1685,11 +1685,11 @@
         "Jangan menyebut setiap akar sebagai bilangan irasional; akar dari kuadrat sempurna adalah bilangan rasional."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
         { "title": "Panduan bentuk aljabar", "href": "/panduan/tka-bentuk-aljabar-smp", "description": "Lanjutkan latihan menyederhanakan ekspresi." }
       ]
     },
@@ -1699,10 +1699,10 @@
       "practiceHref": "/tka/modul-pemantapan/plsv",
       "actionHeading": "Buka modul persamaan linear",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Persamaan Linear Satu Variabel TKA SMP | NUMATIK",
-      "description": "Panduan menyelesaikan PLSV dan pertidaksamaan dengan langkah setara untuk persiapan TKA.",
+      "title": "Panduan Persamaan Linear Satu Variabel untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Panduan menyelesaikan PLSV dan pertidaksamaan dengan langkah setara untuk persiapan Tes Kemampuan Akademik (TKA).",
       "h1": "Ayo Mantapkan Persamaan Linear",
-      "intro": "Persamaan linear satu variabel mencari nilai yang membuat kedua ruas seimbang. Bayangkan persamaan seperti timbangan: setiap operasi pada satu ruas harus dilakukan juga pada ruas lainnya. Panduan ini membantu kamu menata langkah, menjaga kesetaraan, dan memeriksa solusi melalui contoh buatan sebelum membuka modul pemantapan TKA.",
+      "intro": "Persamaan linear satu variabel mencari nilai yang membuat kedua ruas seimbang. Bayangkan persamaan seperti timbangan: setiap operasi pada satu ruas harus dilakukan juga pada ruas lainnya. Panduan ini membantu kamu menata langkah, menjaga kesetaraan, dan memeriksa solusi melalui contoh buatan sebelum membuka modul pemantapan Tes Kemampuan Akademik (TKA).",
       "images": [],
       "takeaways": [
         "Tujuan menyelesaikan persamaan adalah mengisolasi variabel dengan melakukan operasi yang sama pada kedua ruas.",
@@ -1735,11 +1735,11 @@
         "Jangan lupa membalik tanda pertidaksamaan saat mengalikan atau membagi kedua ruas dengan bilangan negatif."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Lihat semua jalur persiapan." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Lihat semua jalur persiapan." },
         { "title": "Panduan SPLDV", "href": "/panduan/tka-spldv-smp", "description": "Gunakan persamaan untuk dua variabel." }
       ]
     },
@@ -1749,7 +1749,7 @@
       "practiceHref": "/tka/modul-pemantapan/spldv",
       "actionHeading": "Buka modul SPLDV",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan SPLDV TKA SMP | NUMATIK",
+      "title": "Panduan SPLDV untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
       "description": "Panduan memahami sistem persamaan linear dua variabel melalui eliminasi dan substitusi.",
       "h1": "Ayo Menyelesaikan SPLDV",
       "intro": "SPLDV memuat dua persamaan yang melibatkan dua variabel. Solusinya adalah pasangan nilai yang memenuhi keduanya sekaligus. Kamu bisa memakai eliminasi, substitusi, atau gabungan keduanya; pilih cara yang membuat langkah paling jelas. Contoh di sini dibuat khusus untuk panduan, lalu modul asli menyediakan tempat untuk melanjutkan pemantapan.",
@@ -1785,11 +1785,11 @@
         "Jangan berhenti setelah memperoleh x; SPLDV meminta nilai kedua variabel."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
         { "title": "Panduan persamaan linear", "href": "/panduan/tka-plsv-smp", "description": "Ulangi persamaan satu variabel." }
       ]
     },
@@ -1799,10 +1799,10 @@
       "practiceHref": "/tka/modul-pemantapan/aljabar",
       "actionHeading": "Buka modul bentuk aljabar",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Bentuk Aljabar TKA SMP | NUMATIK",
+      "title": "Panduan Bentuk Aljabar untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
       "description": "Panduan menyederhanakan, mengelompokkan, dan mensubstitusikan bentuk aljabar.",
       "h1": "Rapikan Bentuk Aljabar, Langkah demi Langkah",
-      "intro": "Huruf dalam aljabar mewakili nilai yang dapat berubah atau belum diketahui. Supaya ekspresi tidak terlihat menakutkan, kenali koefisien, variabel, konstanta, dan suku sejenis. Kita berlatih menyederhanakan contoh buatan dengan rapi, kemudian kamu dapat membuka modul TKA untuk melanjutkan materi dan latihan.",
+      "intro": "Huruf dalam aljabar mewakili nilai yang dapat berubah atau belum diketahui. Supaya ekspresi tidak terlihat menakutkan, kenali koefisien, variabel, konstanta, dan suku sejenis. Kita berlatih menyederhanakan contoh buatan dengan rapi, kemudian kamu dapat membuka modul Tes Kemampuan Akademik (TKA) untuk melanjutkan materi dan latihan.",
       "images": [],
       "takeaways": [
         "Suku sejenis mempunyai variabel dan pangkat variabel yang sama; koefisiennya dapat dijumlahkan atau dikurangkan.",
@@ -1837,11 +1837,11 @@
         "Jangan lupa mengalikan semua suku di dalam kurung saat memakai sifat distributif."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih materi pemantapan lainnya." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih materi pemantapan lainnya." },
         { "title": "Panduan relasi dan fungsi", "href": "/panduan/tka-relasi-fungsi-smp", "description": "Lanjutkan ke aturan input-output." }
       ]
     },
@@ -1851,7 +1851,7 @@
       "practiceHref": "/tka/modul-pemantapan/relasi-fungsi",
       "actionHeading": "Buka modul relasi dan fungsi",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Relasi dan Fungsi TKA SMP | NUMATIK",
+      "title": "Panduan Relasi dan Fungsi untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
       "description": "Panduan mengenali relasi, fungsi, pasangan berurutan, dan nilai fungsi.",
       "h1": "Ayo Baca Relasi dan Fungsi",
       "intro": "Relasi menghubungkan anggota satu himpunan dengan anggota himpunan lain. Fungsi adalah relasi khusus: setiap input yang dipakai memiliki tepat satu output. Pahami aturan ini lewat tabel kecil dan contoh buatan, bukan dengan menghafal gambar saja. Setelahnya, modul pemantapan membantu kamu melanjutkan pengenalan relasi dan fungsi.",
@@ -1889,11 +1889,11 @@
         "Jangan menukar posisi input dan output dalam pasangan berurutan."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta materi." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta materi." },
         { "title": "Panduan bentuk aljabar", "href": "/panduan/tka-bentuk-aljabar-smp", "description": "Ulangi substitusi variabel." }
       ]
     },
@@ -1903,10 +1903,10 @@
       "practiceHref": "/tka/modul-pemantapan/pola-bilangan",
       "actionHeading": "Buka modul pola bilangan",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Pola Bilangan TKA SMP | NUMATIK",
+      "title": "Panduan Pola Bilangan untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
       "description": "Panduan menemukan aturan pola bilangan dan menguji suku berikutnya.",
       "h1": "Temukan Aturan di Balik Pola Bilangan",
-      "intro": "Pola bilangan bukan tebak-tebakan; kita mencari aturan yang menjelaskan urutan dengan konsisten. Bandingkan perubahan antar suku, periksa apakah ada operasi berulang, lalu uji aturan pada lebih dari satu langkah. Contoh di panduan ini dibuat sendiri agar kamu bisa berlatih menguraikan alasan sebelum membuka modul pola bilangan TKA.",
+      "intro": "Pola bilangan bukan tebak-tebakan; kita mencari aturan yang menjelaskan urutan dengan konsisten. Bandingkan perubahan antar suku, periksa apakah ada operasi berulang, lalu uji aturan pada lebih dari satu langkah. Contoh di panduan ini dibuat sendiri agar kamu bisa berlatih menguraikan alasan sebelum membuka modul pola bilangan Tes Kemampuan Akademik (TKA).",
       "images": [],
       "takeaways": [
         "Selisih berurutan dapat membantu menemukan pola aritmetika, tetapi tidak semua pola hanya bertambah dengan selisih tetap.",
@@ -1939,11 +1939,11 @@
         "Jangan menganggap semua urutan memakai penambahan tetap; periksa operasi lain bila selisih berubah."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan lainnya." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan lainnya." },
         { "title": "Panduan aritmetika sosial", "href": "/panduan/tka-aritmetika-sosial-smp", "description": "Gunakan hitungan dalam konteks sehari-hari." }
       ]
     },
@@ -1953,7 +1953,7 @@
       "practiceHref": "/tka/modul-pemantapan/aritmetika-sosial",
       "actionHeading": "Buka modul aritmetika sosial",
       "actionLabel": "Pelajari modul ini",
-      "title": "Panduan Aritmetika Sosial TKA SMP | NUMATIK",
+      "title": "Panduan Aritmetika Sosial untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
       "description": "Panduan menghitung diskon, persentase, untung, dan harga dalam konteks sosial.",
       "h1": "Hubungkan Aritmetika dengan Situasi Sehari-hari",
       "intro": "Aritmetika sosial memakai hitungan untuk memahami harga, diskon, keuntungan, atau situasi sehari-hari lainnya. Sebelum menghitung, tentukan dulu angka yang menjadi acuan persentase. Panduan ini menyusun langkah sederhana melalui contoh buatan, lalu mengajakmu membuka modul pemantapan untuk berlatih lebih lanjut.",
@@ -1989,11 +1989,11 @@
         "Jangan menghitung persentase dari harga yang keliru. Tandai dulu apakah acuannya harga beli, harga awal, atau nilai lain."
       ],
       "primaryLink": {
-        "title": "Buka menu modul pemantapan TKA",
+        "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
         "href": "/tka/modul-pemantapan"
       },
       "relatedLinks": [
-        { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
+        { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
         { "title": "Panduan perbandingan", "href": "/panduan/tka-perbandingan-smp", "description": "Ulangi hubungan antarbesaran." }
       ]
     },
@@ -2003,10 +2003,10 @@
       "practiceHref": "/tka/paket-1",
       "actionHeading": "Jelajahi paket prediksi",
       "actionLabel": "Buka menu paket prediksi",
-      "title": "Panduan Paket Prediksi TKA SMP | NUMATIK",
-      "description": "Gunakan paket prediksi TKA untuk latihan terarah, refleksi, dan pemantapan konsep.",
-      "h1": "Gunakan Prediksi TKA sebagai Teman Berlatih",
-      "intro": "Paket prediksi berguna untuk membiasakan diri membaca soal matematika dan menerapkan konsep yang sudah dipelajari. Paket bukan bocoran dan tidak menjamin soal ujian akan sama. Di menu NUMATIK tersedia sepuluh paket Prediksi TKA Matematika 2026, masing-masing berisi 30 soal. Gunakan hasilnya untuk menentukan langkah belajar berikutnya, bukan untuk menilai kemampuanmu dari satu percobaan.",
+      "title": "Panduan Paket Prediksi Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Gunakan paket prediksi Tes Kemampuan Akademik (TKA) untuk latihan terarah, refleksi, dan pemantapan konsep.",
+      "h1": "Gunakan Prediksi Tes Kemampuan Akademik (TKA) sebagai Teman Berlatih",
+      "intro": "Paket prediksi berguna untuk membiasakan diri membaca soal matematika dan menerapkan konsep yang sudah dipelajari. Paket bukan bocoran dan tidak menjamin soal ujian akan sama. Di menu NUMATIK tersedia sepuluh paket Prediksi Tes Kemampuan Akademik (TKA) Matematika 2026, masing-masing berisi 30 soal. Gunakan hasilnya untuk menentukan langkah belajar berikutnya, bukan untuk menilai kemampuanmu dari satu percobaan.",
       "images": [],
       "takeaways": [
         "Setiap paket memberi kesempatan berlatih mandiri dengan pilihan soal dan pembahasan yang tersedia pada halaman paket.",
@@ -2039,24 +2039,24 @@
         "Jangan berpindah paket tanpa meninjau kesalahan yang sama; ulangi konsep yang mendasari terlebih dahulu."
       ],
       "primaryLink": {
-        "title": "Buka menu TKA dan pilih paket prediksi",
+        "title": "Buka menu Tes Kemampuan Akademik (TKA) dan pilih paket prediksi",
         "href": "/tka"
       },
       "relatedLinks": [
-        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul sebelum berlatih." },
-        { "title": "Panduan try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Kenali latihan berbatas waktu." }
+        { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih modul sebelum berlatih." },
+        { "title": "Panduan try out Tes Kemampuan Akademik (TKA)", "href": "/panduan/try-out-tka-smp", "description": "Kenali latihan berbatas waktu." }
       ]
     },
     {
       "slug": "try-out-tka-smp",
       "route": "/panduan/try-out-tka-smp",
       "practiceHref": "/tka/try-out-1",
-      "actionHeading": "Buka try out TKA",
+      "actionHeading": "Buka try out Tes Kemampuan Akademik (TKA)",
       "actionLabel": "Mulai try out",
-      "title": "Panduan Try Out TKA SMP | NUMATIK",
-      "description": "Panduan memakai try out TKA sebagai simulasi latihan dan bahan refleksi belajar.",
-      "h1": "Ayo Coba Try Out TKA dengan Strategi",
-      "intro": "Try out dapat membantumu berlatih fokus, membaca instruksi, dan mengatur waktu dalam satu sesi. Menu NUMATIK menyediakan sepuluh paket Try Out TKA Matematika; setiap paket menampilkan 30 soal dan durasi 75 menit. Angka ini adalah pengaturan pada simulasi di aplikasi, bukan pernyataan tentang ketentuan ujian resmi. Kerjakan dengan tenang, lalu gunakan hasilnya untuk menyusun rencana pemantapan.",
+      "title": "Panduan Try Out Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Panduan memakai try out Tes Kemampuan Akademik (TKA) sebagai simulasi latihan dan bahan refleksi belajar.",
+      "h1": "Ayo Coba Try Out Tes Kemampuan Akademik (TKA) dengan Strategi",
+      "intro": "Try out dapat membantumu berlatih fokus, membaca instruksi, dan mengatur waktu dalam satu sesi. Menu NUMATIK menyediakan sepuluh paket Try Out Tes Kemampuan Akademik (TKA) Matematika; setiap paket menampilkan 30 soal dan durasi 75 menit. Angka ini adalah pengaturan pada simulasi di aplikasi, bukan pernyataan tentang ketentuan ujian resmi. Kerjakan dengan tenang, lalu gunakan hasilnya untuk menyusun rencana pemantapan.",
       "images": [],
       "takeaways": [
         "Simulasi berjalan lebih terarah jika kamu menyiapkan tempat belajar, alat tulis, dan waktu tanpa gangguan.",
@@ -2089,23 +2089,23 @@
         "Jangan buru-buru mengejar skor; pahami dahulu apakah kesalahan berasal dari konsep, strategi, atau ketelitian."
       ],
       "primaryLink": {
-        "title": "Buka menu try out TKA",
+        "title": "Buka menu try out Tes Kemampuan Akademik (TKA)",
         "href": "/tka"
       },
       "relatedLinks": [
-        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Susun materi sebelum simulasi." },
-        { "title": "Panduan paket prediksi TKA", "href": "/panduan/prediksi-tka-smp", "description": "Latihan soal tanpa simulasi waktu." }
+        { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Susun materi sebelum simulasi." },
+        { "title": "Panduan paket prediksi Tes Kemampuan Akademik (TKA)", "href": "/panduan/prediksi-tka-smp", "description": "Latihan soal tanpa simulasi waktu." }
       ]
     },
     {
       "slug": "tips-menghadapi-tka-smp",
       "route": "/panduan/tips-menghadapi-tka-smp",
       "practiceHref": "/tka/tips",
-      "actionHeading": "Lihat tips di menu TKA",
-      "actionLabel": "Buka tips TKA",
-      "title": "Tips Menghadapi TKA SMP | NUMATIK",
-      "description": "Strategi belajar TKA SMP yang realistis: rencana, latihan, evaluasi, dan menjaga fokus.",
-      "h1": "Siapkan TKA dengan Langkah Kecil yang Konsisten",
+      "actionHeading": "Lihat tips di menu Tes Kemampuan Akademik (TKA)",
+      "actionLabel": "Buka tips Tes Kemampuan Akademik (TKA)",
+      "title": "Tips Menghadapi Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
+      "description": "Strategi belajar Tes Kemampuan Akademik (TKA) SMP yang realistis: rencana, latihan, evaluasi, dan menjaga fokus.",
+      "h1": "Siapkan Tes Kemampuan Akademik (TKA) dengan Langkah Kecil yang Konsisten",
       "intro": "Ayo susun persiapan yang terasa mungkin dilakukan! Kamu tidak perlu menguasai semuanya dalam satu malam. Pilih topik, belajar sedikit demi sedikit, berlatih dengan contoh, lalu tinjau bagian yang masih membingungkan. Tips di halaman ini adalah strategi belajar umum; sesuaikan dengan jadwal sekolah dan petunjuk resmi ujian yang berlaku.",
       "images": [],
       "takeaways": [
@@ -2139,12 +2139,12 @@
         "Jangan menilai diri hanya dari satu hasil latihan. Gunakan kesalahan sebagai petunjuk topik yang perlu dipelajari."
       ],
       "primaryLink": {
-        "title": "Buka halaman tips TKA",
+        "title": "Buka halaman tips Tes Kemampuan Akademik (TKA)",
         "href": "/tka/tips"
       },
       "relatedLinks": [
-        { "title": "Panduan persiapan TKA SMP", "href": "/panduan/tka-smp", "description": "Pilih modul belajar terarah." },
-        { "title": "Panduan try out TKA", "href": "/panduan/try-out-tka-smp", "description": "Uji strategi dalam simulasi." }
+        { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih modul belajar terarah." },
+        { "title": "Panduan try out Tes Kemampuan Akademik (TKA)", "href": "/panduan/try-out-tka-smp", "description": "Uji strategi dalam simulasi." }
       ]
     },
     {

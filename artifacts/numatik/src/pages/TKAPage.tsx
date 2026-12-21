@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useJenjang } from "@/hooks/useJenjang";
@@ -199,6 +200,7 @@ const allTopics: Topic[] = [
 const TKASDMenuPage = () => {
   const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { isDark, theme } = useTheme();
   const outerBg = isDark
     ? "gradient-space"
@@ -224,7 +226,7 @@ const TKASDMenuPage = () => {
             className="absolute left-3 top-3 h-10 w-10 object-contain"
           />
           <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-amber-500">
-            Tes Kemampuan Akademik
+            {isNativeApp ? "Tes Kemampuan Akademik" : t("menuItems.academic.webLabel")}
           </p>
           <h1 className="font-display text-xl font-bold text-amber-500">
             MATEMATIKA — SD/MI
@@ -318,6 +320,7 @@ const TKASDMenuPage = () => {
 const TKAPage = () => {
   const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [jenjang] = useJenjang();
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
@@ -437,7 +440,7 @@ const TKAPage = () => {
             <Brain className="w-8 h-8 text-cyan-400" />
           </div>
           <h1 className="font-display text-2xl md:text-3xl font-bold text-primary text-glow-cyan mb-1 text-center tracking-wide">
-            TES KEMAMPUAN AKADEMIK
+            {isNativeApp ? "TES KEMAMPUAN AKADEMIK" : t("menuItems.academic.webLabel")}
           </h1>
           <p className="font-display text-xl md:text-2xl font-bold text-cyan-300 text-center tracking-wider mb-2 animate-pulse">
             TAHUN AJARAN 2026 - 2027

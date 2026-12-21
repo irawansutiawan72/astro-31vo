@@ -340,6 +340,7 @@
     },
     "academic": {
       "label": "ACADEMIC ABILITY TEST",
+      "webLabel": "Academic Competency Test",
       "desc": "Test your academic abilities"
     },
     "examBrowser": {
