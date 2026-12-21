@@ -1,4 +1,4 @@
-diff --git a/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/MedianModusPage.tsx b/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/MedianModusPage.tsx
+iff --git a/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/MedianModusPage.tsx b/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/MedianModusPage.tsx
 index db3352d..ffeee1b 100644
 --- a/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/MedianModusPage.tsx
 +++ b/artifacts/numatik/src/pages/buku-animasi-matematika/statistika/MedianModusPage.tsx
