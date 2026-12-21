@@ -353,7 +353,7 @@ export const BAB_INTROS = {
       },
     ],
     tips:
-      "Tuliskan anggota dengan teliti dan jangan menghitung anggota yang sama dua kali. Saat memakai diagram Venn, isi bagian irisan terlebih dahulu sebelum menghitung bagian luar.",
+      "Tuliskan anggota dengan teliti dan jangan menghitung anggota yang sama dua kali. Saat memakai diagram Venn, isi bagian irisan terlebih dahulu sebelum menghitung bagian luar. Beri nama setiap kelompok agar informasi tidak tertukar.",
   },
   "pola-bilangan": {
     title: "Pola Bilangan",
