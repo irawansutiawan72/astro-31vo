@@ -29,8 +29,24 @@ function escapeHtml(value) {
 function renderLinks(links) {
   if (!links?.length) return "";
   return `<nav aria-label="Tautan terkait"><ul>${links
-    .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
+    .map((link) => {
+      const label = link.label ?? link.title;
+      if (!label || label.trim().toLowerCase() === "undefined") {
+        throw new Error(`Link has an empty or undefined label: ${link.href}`);
+      }
+      return `<li><a href="${escapeHtml(link.href)}">${escapeHtml(label)}</a></li>`;
+    })
     .join("")}</ul></nav>`;
+}
+
+function assertValidGeneratedLinkText(html) {
+  const linkTextPattern = /<a\b[^>]*>([^<]*)<\/a>/gi;
+  for (const match of html.matchAll(linkTextPattern)) {
+    const label = match[1].replace(/&(?:amp|lt|gt|quot|#39);/g, "").trim();
+    if (!label || label.toLowerCase() === "undefined") {
+      throw new Error("Generated static page contains an empty or undefined link label.");
+    }
+  }
 }
 
 function renderStaticInfoFooter() {
@@ -231,8 +247,10 @@ async function writePage(template, page, content, siteUrl) {
     ? "index.html"
     : path.join(page.route.replace(/^\/+|\/+$/g, ""), "index.html");
   const output = path.join(OUT_DIR, relativePath);
+  const html = buildHtml(template, page, content, siteUrl);
+  assertValidGeneratedLinkText(html);
   await mkdir(path.dirname(output), { recursive: true });
-  await writeFile(output, buildHtml(template, page, content, siteUrl), "utf8");
+  await writeFile(output, html, "utf8");
   return relativePath;
 }
 
