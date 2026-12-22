@@ -73,7 +73,7 @@ const SmaDeretGeometriTakHinggaPage = () => {
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
       `}</style>
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret" />
+      <PageNavigation prevPath="/sma/buku-animasi/barisan-dan-deret" />
         <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-20 sm:px-7 sm:pt-11 lg:px-10">
         <header className="series-enter relative mb-8 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(13,47,74,.97),rgba(28,27,61,.96)_55%,rgba(78,35,72,.9))] px-5 py-7 shadow-2xl shadow-black/30 sm:px-9 sm:py-10" data-testid="infinite-series-hero">
           <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border border-cyan-100/10" />

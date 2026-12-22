@@ -1423,7 +1423,7 @@ const SmaBukuAnimasiTranslasiPage = () => {
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-x-hidden overflow-y-auto">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri" />
+      <PageNavigation prevPath="/sma/buku-animasi/transformasi-geometri" />
       <div className="relative z-10 max-w-3xl w-full px-4 pt-20 pb-12">
         <MoveRight className="w-10 h-10 text-cyan-400 mx-auto mb-3" />
         <h1 className="font-display text-xl md:text-2xl font-bold text-cyan-400 text-center mb-1">{t.pageTitle}</h1>

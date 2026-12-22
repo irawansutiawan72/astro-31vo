@@ -7,7 +7,7 @@ const TugasLatihanMandiriPage = ({ jenjangOverride }: { jenjangOverride?: Jenjan
   const jenjang = jenjangOverride ?? selectedJenjang;
 
   if (!jenjangOverride && jenjang === "sd") {
-    return <Navigate to="/tugas-latihan-mandiri/sd" replace />;
+    return <Navigate to="/sd/tugas-latihan-mandiri" replace />;
   }
 
   return <DirectTopicMenu kind="latihan" jenjangOverride={jenjang} />;

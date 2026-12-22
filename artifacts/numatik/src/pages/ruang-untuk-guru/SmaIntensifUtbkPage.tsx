@@ -12,19 +12,19 @@ const SmaIntensifUtbkPage = () => {
       key: "quantitativeKnowledge",
       icon: Calculator,
       title: t("menu.intensifUtbkTopics.quantitativeKnowledge"),
-      path: "/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif",
+      path: "/sma/intensif-utbk-snbt/pengetahuan-kuantitatif",
     },
     {
       key: "mathReasoning",
       icon: Brain,
       title: t("menu.intensifUtbkTopics.mathReasoning"),
-      path: "/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika",
+      path: "/sma/intensif-utbk-snbt/penalaran-matematika",
     },
     {
       key: "generalQuantitative",
       icon: Target,
       title: t("menu.intensifUtbkTopics.generalQuantitative"),
-      path: "/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif",
+      path: "/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif",
     },
   ];
 

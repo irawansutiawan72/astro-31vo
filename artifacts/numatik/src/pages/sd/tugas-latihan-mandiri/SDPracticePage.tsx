@@ -640,7 +640,7 @@ export default function SDPracticePage() {
   const score = questions.filter((question) => answers[question.id] === question.answerIndex).length;
 
   if (!gradeData || !chapter || !topic || !Number.isInteger(chapterIndex) || !Number.isInteger(topicIndex)) {
-    return <Navigate to="/tugas-latihan-mandiri/sd" replace />;
+    return <Navigate to="/sd/tugas-latihan-mandiri" replace />;
   }
 
   const retry = () => {
@@ -652,7 +652,7 @@ export default function SDPracticePage() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-sky-100 via-violet-50 to-amber-100 text-slate-800">
       <Starfield />
-      <PageNavigation prevPath="/tugas-latihan-mandiri/sd" />
+      <PageNavigation prevPath="/sd/tugas-latihan-mandiri" />
       <main className="relative z-10 mx-auto max-w-4xl px-4 pb-14 pt-20">
         <header className="mb-7 overflow-hidden rounded-[2rem] border border-white/80 bg-white/85 p-6 text-center shadow-xl shadow-sky-900/10 backdrop-blur md:p-8">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 text-white shadow-lg shadow-violet-300/50">
@@ -803,7 +803,7 @@ export default function SDPracticePage() {
             )}
             <button
               type="button"
-              onClick={() => navigate("/tugas-latihan-mandiri/sd")}
+              onClick={() => navigate("/sd/tugas-latihan-mandiri")}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/15 px-6 py-3 font-bold text-white transition-colors hover:bg-white/25"
             >
               <ArrowLeft className="h-5 w-5" /> Kembali ke subtopik

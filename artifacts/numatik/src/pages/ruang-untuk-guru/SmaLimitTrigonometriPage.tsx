@@ -807,7 +807,7 @@ const SmaLimitTrigonometriPage = () => {
   return (
     <div className="animation-submaterial-route sma-trigonometry-route relative min-h-[100dvh] overflow-hidden bg-[#070d1a] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/limit-dan-kontinuitas" />
+      <PageNavigation prevPath="/sma/buku-animasi/limit-dan-kontinuitas" />
 
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-6 px-4 pb-24 pt-8 sm:px-7 sm:pt-12">
         <header className="rounded-[2rem] border border-cyan-300/30 bg-card/85 p-5 shadow-xl shadow-cyan-950/20 sm:p-8">

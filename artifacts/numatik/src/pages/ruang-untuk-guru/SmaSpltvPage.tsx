@@ -211,7 +211,7 @@ const SmaSpltvPage = () => {
           *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
       `}</style>
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear" />
+      <PageNavigation prevPath="/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear" />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-28 pt-8 sm:px-7 sm:pt-12 lg:px-10">
         <header className="relative mb-10 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(15,36,63,.94),rgba(16,22,43,.92)_60%,rgba(44,31,70,.76))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-9 sm:py-10" data-testid="lesson-hero">

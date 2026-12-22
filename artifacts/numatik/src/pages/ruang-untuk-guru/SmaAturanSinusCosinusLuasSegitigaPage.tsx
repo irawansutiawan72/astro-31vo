@@ -141,7 +141,7 @@ const SmaAturanSinusCosinusLuasSegitigaPage = () => (
       .lesson-delay { animation-delay: .1s; }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
     `}</style>
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri" />
+    <PageNavigation prevPath="/sma/buku-animasi/perbandingan-trigonometri" />
     <main className="relative z-10 mx-auto w-full max-w-5xl min-w-0 px-3 pb-20 pt-8 sm:px-6 sm:pt-12">
       <header className="lesson-rise relative mb-6 overflow-hidden rounded-[2rem] border border-amber-100/20 bg-[linear-gradient(125deg,rgba(91,61,33,.97),rgba(28,53,66,.97)_58%,rgba(37,75,77,.95))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-8 sm:py-9">
         <div className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border-[18px] border-amber-100/[.08]" />

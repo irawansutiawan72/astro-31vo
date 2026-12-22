@@ -25,14 +25,14 @@ const SmaNumatikGamezPage = () => {
     ? getSmaGameSubmaterial(topicSlug, subtopicSlug)
     : undefined;
 
-  if (topicSlug && !topic) return <Navigate to="/numatik-gamez/sma" replace />;
-  if (subtopicSlug && !entry) return <Navigate to={topic ? `/numatik-gamez/sma/${topic.slug}` : "/numatik-gamez/sma"} replace />;
+  if (topicSlug && !topic) return <Navigate to="/sma/numatik-gamez" replace />;
+  if (subtopicSlug && !entry) return <Navigate to={topic ? `/sma/numatik-gamez/${topic.slug}` : "/sma/numatik-gamez"} replace />;
 
   if (entry && variant) {
     return (
       <SubmaterialGameDispatcher
         entryOverride={entry}
-        backPathOverride={`/numatik-gamez/sma/${topicSlug}/${subtopicSlug}`}
+        backPathOverride={`/sma/numatik-gamez/${topicSlug}/${subtopicSlug}`}
       />
     );
   }
@@ -41,8 +41,8 @@ const SmaNumatikGamezPage = () => {
     return (
       <SubmaterialGameVariantsChooser
         entryOverride={entry}
-        gameBasePath={`/numatik-gamez/sma/${topicSlug}/${subtopicSlug}`}
-        parentPathOverride={`/numatik-gamez/sma/${topicSlug}`}
+        gameBasePath={`/sma/numatik-gamez/${topicSlug}/${subtopicSlug}`}
+        parentPathOverride={`/sma/numatik-gamez/${topicSlug}`}
       />
     );
   }
@@ -52,7 +52,7 @@ const SmaNumatikGamezPage = () => {
     ? "Pilih submateri dari Buku Animasi Matematika SMA."
     : "Pilih materi SMA dari Buku Animasi Matematika.";
   const items = topic?.subtopics ?? topics;
-  const backPath = topic ? "/numatik-gamez/sma" : "/menu";
+  const backPath = topic ? "/sma/numatik-gamez" : "/menu";
 
   return (
     <div className={`relative min-h-screen flex flex-col items-center overflow-hidden ${isLight ? "gradient-snow" : "gradient-space"}`}>
@@ -67,8 +67,8 @@ const SmaNumatikGamezPage = () => {
         <div className="flex flex-col gap-3">
           {items.map((item) => {
             const path = topic
-              ? `/numatik-gamez/sma/${topic.slug}/${item.slug}`
-              : `/numatik-gamez/sma/${item.slug}`;
+              ? `/sma/numatik-gamez/${topic.slug}/${item.slug}`
+              : `/sma/numatik-gamez/${item.slug}`;
             return (
               <button
                 key={item.slug}

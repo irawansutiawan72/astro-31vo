@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import PageNavigation from "@/components/PageNavigation";
 import Starfield from "@/components/Starfield";
 
-const BASE_PATH = "/ruang-untuk-guru/sma/buku-animasi/lingkaran";
+const BASE_PATH = "/sma/buku-animasi/lingkaran";
 
 function Equation({ math, label }: { math: string; label?: string }) {
   return (

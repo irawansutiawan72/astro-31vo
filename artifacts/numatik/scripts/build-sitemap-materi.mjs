@@ -11,10 +11,17 @@ const CONTENT_FILE = path.join(ROOT, "src", "data", "seoContent.json");
 const BASE_PATHS = [
   "/buku-animasi-matematika",
   "/materi",
+  "/sd",
+  "/smp",
+  "/sma",
   "/tugas-latihan-mandiri",
   "/olimpiade",
   "/lkpd",
   "/tka",
+  "/bank-soal",
+  "/uji-mandiri",
+  "/video-pembelajaran",
+  "/numatik-gamez",
   "/numatik-gamez/umum",
   "/exam-browser",
   "/game",
@@ -87,19 +94,94 @@ function collectSeoRoutes(value, routes = new Set()) {
   return routes;
 }
 
-function isVerifiedTextRoute(routePath, seoRoutes) {
-  if (seoRoutes.has(routePath) && routePath.startsWith("/materi/")) return true;
-  if (routePath === "/buku-animasi-matematika") return true;
-  if (!routePath.startsWith("/buku-animasi-matematika/")) return false;
+function toFinalRoute(routePath) {
+  if (
+    routePath.startsWith("/sd/") ||
+    routePath.startsWith("/smp/") ||
+    routePath.startsWith("/sma/") ||
+    routePath === "/materi" ||
+    routePath.startsWith("/materi/")
+  ) return routePath;
 
-  const relative = routePath.slice("/buku-animasi-matematika/".length);
-  if (!relative || relative.includes("*") || relative.includes(":")) return false;
-
-  if (relative.startsWith("sd/")) {
-    return relative.split("/").length === 2;
+  const mappings = [
+    ["/buku-animasi-matematika/sd", "/sd/buku-animasi"],
+    ["/buku-animasi-matematika", "/smp/buku-animasi"],
+    ["/tugas-latihan-mandiri/sd", "/sd/tugas-latihan-mandiri"],
+    ["/tugas-latihan-mandiri", "/smp/tugas-latihan-mandiri"],
+    ["/lkpd/sd", "/sd/lkpd"],
+    ["/lkpd", "/smp/lkpd"],
+    ["/bank-soal/sd", "/sd/bank-soal"],
+    ["/bank-soal", "/smp/bank-soal"],
+    ["/uji-mandiri/sd", "/sd/uji-mandiri"],
+    ["/uji-mandiri", "/smp/uji-mandiri"],
+    ["/tka/sma-soal-asli-2025", "/sma/tka"],
+    ["/tka", "/smp/tka"],
+    ["/olimpiade", "/smp/olimpiade"],
+    ["/video-pembelajaran", "/smp/video-pembelajaran"],
+    ["/numatik-gamez", "/smp/numatik-gamez"],
+  ];
+  for (const [oldPrefix, newPrefix] of mappings) {
+    if (routePath === oldPrefix) return newPrefix;
+    if (routePath.startsWith(`${oldPrefix}/`)) {
+      return `${newPrefix}${routePath.slice(oldPrefix.length)}`;
+    }
   }
+  if (routePath === "/ruang-untuk-guru/kokulikuler") return "/sma/kokurikuler";
+  if (routePath.startsWith("/ruang-untuk-guru/kokulikuler/")) {
+    return `/sma/kokurikuler${routePath.slice("/ruang-untuk-guru/kokulikuler".length)}`;
+  }
+  return null;
+}
 
-  return !relative.includes("/") && /^[-a-z0-9]+$/.test(relative);
+function isVerifiedTextRoute(routePath, seoRoutes) {
+  if (routePath.includes(":") || routePath.includes("*")) return false;
+  if (routePath.startsWith("/materi/") && seoRoutes.has(routePath)) return true;
+  if (
+    routePath === "/sd/buku-animasi" ||
+    routePath === "/smp/buku-animasi" ||
+    routePath === "/sma/buku-animasi" ||
+    routePath === "/sd/tka" ||
+    routePath === "/smp/tka" ||
+    routePath === "/sma/tka" ||
+    routePath === "/sma/persiapan-ujian-mandiri-ptn" ||
+    routePath === "/sma/intensif-utbk-snbt" ||
+    routePath === "/sd/tugas-latihan-mandiri" ||
+    routePath === "/smp/tugas-latihan-mandiri" ||
+    routePath === "/sma/tugas-latihan-mandiri" ||
+    routePath === "/sd/lkpd" ||
+    routePath === "/smp/lkpd" ||
+    routePath === "/sma/lkpd" ||
+    routePath === "/sd/bank-soal" ||
+    routePath === "/smp/bank-soal" ||
+    routePath === "/sd/uji-mandiri" ||
+    routePath === "/smp/uji-mandiri" ||
+    routePath === "/sd/olimpiade" ||
+    routePath === "/smp/olimpiade" ||
+    routePath === "/sma/olimpiade" ||
+    routePath === "/sd/video-pembelajaran" ||
+    routePath === "/smp/video-pembelajaran" ||
+    routePath === "/sma/video-pembelajaran" ||
+    routePath === "/smp/numatik-gamez" ||
+    routePath === "/sma/numatik-gamez" ||
+    routePath === "/sd/numatik-gamez" ||
+    routePath === "/smp/kokurikuler" ||
+    routePath === "/sma/kokurikuler" ||
+    routePath === "/sd/kokurikuler"
+  ) return true;
+
+  if (
+    routePath.startsWith("/sd/buku-animasi/") ||
+    routePath.startsWith("/smp/buku-animasi/") ||
+    routePath.startsWith("/sma/buku-animasi/")
+  ) return true;
+
+  if (
+    routePath.startsWith("/smp/numatik-gamez/") ||
+    routePath.startsWith("/sd/numatik-gamez/") ||
+    routePath.startsWith("/sma/numatik-gamez/")
+  ) return false;
+
+  return false;
 }
 
 function isExcludedRoute(routePath, elementText) {
@@ -188,9 +270,11 @@ async function main() {
   const explicitMaterialRoutes = (content.materiHubs ?? [])
     .map((hub) => hub.route)
     .filter((route) => typeof route === "string" && route.startsWith("/materi/"));
-  const beforePaths = [...new Set([...extractedPaths, ...explicitMaterialRoutes])].sort((a, b) =>
-    a.localeCompare(b),
-  );
+  const beforePaths = [...new Set(
+    [...extractedPaths, ...explicitMaterialRoutes]
+      .map(toFinalRoute)
+      .filter((route) => route && !route.includes(":") && !route.includes("*"))
+  )].sort((a, b) => a.localeCompare(b));
   const keptRoutes = beforePaths.filter((route) =>
     isVerifiedTextRoute(route, seoRoutes),
   );

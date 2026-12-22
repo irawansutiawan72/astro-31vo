@@ -52,7 +52,7 @@ const TKASmaSoalAsli2025Page = () => {
         timeLabel="Tidak dicantumkan"
         discussionSectionTitle="Tips dan Trik"
         stepsSectionTitle="Step by Step Penyelesaian"
-        backPath="/tka/sma-soal-asli-2025"
+        backPath="/sma/tka"
         questions={selectedPackage.questions}
         discussions={selectedPackage.discussions}
         imagePrefix={`/tka-sma-2025-paket-${selectedPackage.number}`}
@@ -82,7 +82,7 @@ const TKASmaSoalAsli2025Page = () => {
 
         <div className="grid gap-4 sm:grid-cols-2">
           {packages.map((item) => {
-            const path = `/tka/sma-soal-asli-2025/paket-${item.number}`;
+            const path = `/sma/tka/paket-${item.number}`;
             const cardContent = (
               <>
                 <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/40 bg-cyan-400/15 font-display text-sm font-bold text-cyan-200">

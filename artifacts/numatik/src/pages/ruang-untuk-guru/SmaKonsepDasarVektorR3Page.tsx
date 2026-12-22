@@ -225,7 +225,7 @@ const SmaKonsepDasarVektorR3Page = () => {
   return (
     <div className="animation-submaterial-route sma-vektor-route relative min-h-[100dvh] overflow-hidden bg-[#080f1e] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga" />
+      <PageNavigation prevPath="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga" />
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-28 pt-8 sm:px-7 sm:pt-12">
         <header className="relative mb-10 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(15,36,63,.94),rgba(16,22,43,.92)_60%,rgba(44,31,70,.76))] px-5 py-8 shadow-2xl sm:px-9 sm:py-10">
           <div className="mb-5 flex flex-wrap gap-2">

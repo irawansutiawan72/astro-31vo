@@ -115,7 +115,7 @@ const guruMenuItems = [
   {
     label: "KOKULIKULER",
     icon: Trophy,
-    path: "/ruang-untuk-guru/kokulikuler",
+    path: "/sma/kokurikuler",
     desc: "Aktivitas kokulikuler matematika: proyek, olimpiade, eksplorasi, investigasi & permainan per materi",
   },
   {

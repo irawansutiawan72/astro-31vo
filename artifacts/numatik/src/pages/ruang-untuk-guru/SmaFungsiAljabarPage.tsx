@@ -190,7 +190,7 @@ const SmaFungsiAljabarPage = () => (
       .algebra-enter { animation: algebra-enter .55s cubic-bezier(.2,.7,.2,1) both; }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     `}</style>
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya" />
+    <PageNavigation prevPath="/sma/buku-animasi/fungsi-dan-pemodelannya" />
     <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:pt-12 lg:px-10">
       <header className="algebra-enter relative mb-10 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(12,72,84,.95),rgba(17,24,48,.97)_58%,rgba(74,38,88,.94))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-9 sm:py-10">
         <div className="relative">

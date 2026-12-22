@@ -218,7 +218,7 @@ const SmaFungsiNonAljabarPage = () => (
       .non-algebraic-curve { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: non-algebraic-draw 1.3s ease-out forwards; }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
     `}</style>
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya" />
+    <PageNavigation prevPath="/sma/buku-animasi/fungsi-dan-pemodelannya" />
     <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:pt-12 lg:px-10">
       <header className="non-algebraic-enter relative mb-10 overflow-hidden rounded-[2rem] border border-violet-100/15 bg-[linear-gradient(125deg,rgba(48,34,91,.96),rgba(17,24,48,.97)_58%,rgba(12,65,75,.94))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-9 sm:py-10">
         <div className="relative">

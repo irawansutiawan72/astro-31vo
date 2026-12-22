@@ -126,7 +126,7 @@ const SmaPersamaanGarisBidangR3Page = () => {
         .r3-line-flow { stroke-dasharray: 8 8; animation: r3-line-flow 1.6s linear infinite; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
       `}</style>
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga" />
+      <PageNavigation prevPath="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga" />
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:pt-12 lg:px-10">
         <header className="relative mb-10 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(15,36,63,.97),rgba(16,22,43,.96)_58%,rgba(54,37,71,.9))] px-5 py-8 sm:px-9 sm:py-10">
           <p className="mb-2 text-xs font-black uppercase tracking-[.24em] text-amber-200">Persamaan garis dan bidang datar pada R3</p>

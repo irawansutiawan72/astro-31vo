@@ -536,7 +536,7 @@ const PolaAritmetikaPage = ({ audience = "kelas8" }: PolaAritmetikaPageProps) =>
        <PageNavigation
          prevPath={
            isSmaTeacherPage
-             ? "/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret"
+             ? "/sma/buku-animasi/barisan-dan-deret"
              : undefined
          }
        />
@@ -1072,7 +1072,7 @@ const PolaAritmetikaPage = ({ audience = "kelas8" }: PolaAritmetikaPageProps) =>
               playPopSound();
               navigate(
                 isSmaTeacherPage
-                  ? "/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret"
+                  ? "/sma/buku-animasi/barisan-dan-deret"
                   : "/buku-animasi-matematika/pola-bilangan",
               );
             }}

@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
 import { useTheme } from "@/contexts/ThemeContext";
 import Starfield from "@/components/Starfield";
 import Snowfall from "@/components/Snowfall";
@@ -173,6 +174,9 @@ const SubmaterialGameVariantsChooserK9 = () => {
   }
 
   const parentPath = `/numatik-gamez/${entry.parentSlug}`;
+  const visibleVariants = Capacitor.isNativePlatform()
+    ? VARIANTS
+    : VARIANTS.filter((variant) => variant.variantSlug !== "city-rider");
 
   return (
     <div className={`numatik-game-submaterial-chooser relative min-h-screen flex flex-col items-center overflow-hidden ${isLight ? "gradient-snow" : "gradient-space"}`}>
@@ -198,7 +202,7 @@ const SubmaterialGameVariantsChooserK9 = () => {
         </div>
 
         <div className="flex flex-col gap-3">
-          {VARIANTS.map((v, i) => {
+          {visibleVariants.map((v, i) => {
             const path = `/numatik-gamez/${entry.parentSlug}/${entry.slug}/${v.variantSlug}`;
             const isStrike = v.variantSlug === "numatik-strike";
             const isWorld = v.variantSlug === "numatik-world";

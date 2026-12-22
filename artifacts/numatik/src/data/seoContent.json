@@ -23,25 +23,25 @@
           {
             "title": "Game 3D",
             "items": [
-              { "title": "Numatik Strike", "href": "/numatik-gamez/umum/numatik-strike", "description": "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi." },
-              { "title": "Numatik World", "href": "/numatik-gamez/umum/numatik-world", "description": "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika." },
-              { "title": "Numatik City Rider 3D", "href": "/ruang-untuk-guru/numatik-game/city-ride", "description": "Berkendara mengelilingi kota, temukan peti, dan jawab tantangan matematika." }
+              { "title": "Numatik Strike", "href": "/smp/numatik-gamez/umum/numatik-strike", "description": "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi." },
+              { "title": "Numatik World", "href": "/smp/numatik-gamez/umum/numatik-world", "description": "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika." },
+              { "title": "Galaksi Tempur", "href": "/smp/numatik-gamez/umum/asteroid-blaster", "description": "Tembak pesawat musuh dan jawab pertanyaan matematika yang muncul." }
             ]
           },
           {
             "title": "Game 2D",
             "items": [
-              { "title": "Tetris", "href": "/numatik-gamez/umum/tetris", "description": "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level." },
-              { "title": "Lari Matematika", "href": "/numatik-gamez/umum/dino-run", "description": "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor." },
-              { "title": "Flappy Rocket", "href": "/numatik-gamez/umum/flappy-rocket", "description": "Terbangkan roket melewati gerbang neon dan jawab soal bonus." },
-              { "title": "Snake Matematika", "href": "/numatik-gamez/umum/snake-math", "description": "Arahkan ular ke jawaban yang benar." },
-              { "title": "Galaksi Tempur", "href": "/numatik-gamez/umum/asteroid-blaster", "description": "Tembak pesawat musuh dan jawab pertanyaan matematika." },
-              { "title": "Tembak Tank", "href": "/numatik-gamez/umum/tembak-tank", "description": "Arahkan meriam dan hancurkan target dengan jawaban matematika." },
-              { "title": "Kereta Koin Math", "href": "/numatik-gamez/umum/kereta-koin-math", "description": "Pindah jalur untuk mengambil koin jawaban benar dan kumpulkan skor." },
-              { "title": "Space Impact Math", "href": "/numatik-gamez/umum/space-impact", "description": "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up." },
-              { "title": "Pac-Man Math", "href": "/numatik-gamez/umum/pacman-math", "description": "Telan pelet jawaban benar dan kuasai labirin." },
-              { "title": "Pecah Jawaban", "href": "/numatik-gamez/umum/pecah-jawaban", "description": "Pantulkan meteor untuk menghancurkan kristal jawaban benar." },
-              { "title": "Zum Math", "href": "/numatik-gamez/umum/zuma-math", "description": "Tembak bola warna untuk membuat kluster dan jawab soal matematika." }
+              { "title": "Tetris", "href": "/smp/numatik-gamez/umum/tetris", "description": "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level." },
+              { "title": "Lari Matematika", "href": "/smp/numatik-gamez/umum/dino-run", "description": "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor." },
+              { "title": "Flappy Rocket", "href": "/smp/numatik-gamez/umum/flappy-rocket", "description": "Terbangkan roket melewati gerbang neon dan jawab soal bonus." },
+              { "title": "Snake Matematika", "href": "/smp/numatik-gamez/umum/snake-math", "description": "Arahkan ular ke jawaban yang benar." },
+              { "title": "Galaksi Tempur", "href": "/smp/numatik-gamez/umum/asteroid-blaster", "description": "Tembak pesawat musuh dan jawab pertanyaan matematika." },
+              { "title": "Tembak Tank", "href": "/smp/numatik-gamez/umum/tembak-tank", "description": "Arahkan meriam dan hancurkan target dengan jawaban matematika." },
+              { "title": "Kereta Koin Math", "href": "/smp/numatik-gamez/umum/kereta-koin-math", "description": "Pindah jalur untuk mengambil koin jawaban benar dan kumpulkan skor." },
+              { "title": "Space Impact Math", "href": "/smp/numatik-gamez/umum/space-impact", "description": "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up." },
+              { "title": "Pac-Man Math", "href": "/smp/numatik-gamez/umum/pacman-math", "description": "Telan pelet jawaban benar dan kuasai labirin." },
+              { "title": "Pecah Jawaban", "href": "/smp/numatik-gamez/umum/pecah-jawaban", "description": "Pantulkan meteor untuk menghancurkan kristal jawaban benar." },
+              { "title": "Zum Math", "href": "/smp/numatik-gamez/umum/zuma-math", "description": "Tembak bola warna untuk membuat kluster dan jawab soal matematika." }
             ]
           }
         ]
@@ -50,11 +50,11 @@
         "title": "Fitur utama",
         "description": "Gunakan fitur utama untuk memahami konsep, berlatih mandiri, menyiapkan ujian, atau mencari alat bantu hitung.",
         "items": [
-          { "title": "Buku Animasi", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
-          { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
-          { "title": "LKPD", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
-          { "title": "TKA", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
-          { "title": "Olimpiade", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
+          { "title": "Buku Animasi", "href": "/smp/buku-animasi", "description": "Baca materi dan amati visualisasi konsep matematika." },
+          { "title": "Tugas-Latihan Mandiri", "href": "/smp/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
+          { "title": "LKPD", "href": "/smp/lkpd", "description": "Coba lembar kerja matematika interaktif." },
+          { "title": "TKA", "href": "/smp/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
+          { "title": "Olimpiade", "href": "/smp/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
           { "title": "Numatik AI", "href": "/chat-ai", "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar." },
           { "title": "Kalkulator", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
           { "title": "Menghitung Cepat", "href": "/menghitung-cepat", "description": "Pelajari strategi hitung mental dan latihan singkat." },
@@ -138,9 +138,9 @@
         }
       ],
       "links": [
-        { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
-        { "title": "LKPD SD", "href": "/lkpd/sd" },
-        { "title": "Latihan mandiri", "href": "/tugas-latihan-mandiri" },
+        { "title": "Buku Animasi Matematika", "href": "/smp/buku-animasi" },
+        { "title": "LKPD SD", "href": "/sd/lkpd" },
+        { "title": "Latihan mandiri", "href": "/smp/tugas-latihan-mandiri" },
         { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" }
       ]
     },
@@ -174,9 +174,9 @@
         }
       ],
       "links": [
-        { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
-        { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri" },
-        { "title": "Tes Kemampuan Akademik (TKA) SMP", "href": "/tka" },
+        { "title": "Buku Animasi Matematika", "href": "/smp/buku-animasi" },
+        { "title": "Tugas-Latihan Mandiri", "href": "/smp/tugas-latihan-mandiri" },
+        { "title": "Tes Kemampuan Akademik (TKA) SMP", "href": "/smp/tka" },
         { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp" },
         { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" },
         { "title": "Panduan latihan bilangan bulat SMP", "href": "/panduan/latihan-bilangan-bulat-smp" },
@@ -231,7 +231,7 @@
         }
       ],
       "links": [
-        { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
+        { "title": "Buku Animasi Matematika", "href": "/smp/buku-animasi" },
         { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus" },
         { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific" },
         { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" },
@@ -271,7 +271,7 @@
       {
         "title": "Belajar aktif dan gunakan latihan sebagai umpan balik",
         "paragraphs": [
-          "LKPD interaktif memberi pilihan aktivitas matematika yang dapat dicoba sendiri atau bersama pendamping. Numatik World dan Numatik City Rider 3D memberi pengalaman eksplorasi dengan tantangan matematika. Keduanya dapat menjadi selingan yang produktif, tetapi tidak menggantikan kebutuhan untuk membaca konsep dan menulis proses penyelesaian.",
+          "LKPD interaktif memberi pilihan aktivitas matematika yang dapat dicoba sendiri atau bersama pendamping. Numatik World dan Galaksi Tempur memberi pengalaman eksplorasi dengan tantangan matematika. Keduanya dapat menjadi selingan yang produktif, tetapi tidak menggantikan kebutuhan untuk membaca konsep dan menulis proses penyelesaian.",
           "Untuk persiapan UTBK atau ujian mandiri, rencanakan sesi belajar, pilih subtopik yang perlu dikuatkan, dan evaluasi kesalahan setelah berlatih. Mulailah dari kemampuan yang sudah dimiliki, lalu tingkatkan kesulitan secara bertahap. Gunakan tautan di setiap halaman panduan untuk membuka materi terkait."
         ]
       },
@@ -331,17 +331,17 @@
       ],
       "primaryLink": {
         "title": "Buka materi Bilangan Bulat kelas 7",
-        "href": "/buku-animasi-matematika/bilangan-bulat"
+        "href": "/smp/buku-animasi/bilangan-bulat"
       },
       "relatedLinks": [
         {
           "title": "Latihan mandiri bilangan bulat",
-          "href": "/tugas-latihan-mandiri/bilangan-bulat",
+          "href": "/smp/tugas-latihan-mandiri/bilangan-bulat",
           "description": "Gunakan latihan untuk mencoba operasi hitung dan meninjau langkah penyelesaian."
         },
         {
           "title": "LKPD bilangan bulat",
-          "href": "/lkpd/bilangan-bulat",
+          "href": "/smp/lkpd/bilangan-bulat",
           "description": "Pilih aktivitas lembar kerja untuk memperkuat pemahaman bilangan bulat."
         },
         {
@@ -426,17 +426,17 @@
       ],
       "primaryLink": {
         "title": "Buka materi Bangun Ruang Sisi Datar kelas 8",
-        "href": "/buku-animasi-matematika/bangun-ruang-sisi-datar"
+        "href": "/smp/buku-animasi/bangun-ruang-sisi-datar"
       },
       "relatedLinks": [
         {
           "title": "LKPD bangun ruang sisi datar",
-          "href": "/lkpd/bangun-ruang-sisi-datar",
+          "href": "/smp/lkpd/bangun-ruang-sisi-datar",
           "description": "Lanjutkan dengan aktivitas kubus, balok, prisma, limas, dan bangun gabungan."
         },
         {
           "title": "Latihan bangun ruang sisi datar",
-          "href": "/tugas-latihan-mandiri/bangun-ruang-sisi-datar",
+          "href": "/smp/tugas-latihan-mandiri/bangun-ruang-sisi-datar",
           "description": "Coba soal latihan dan tinjau cara menyelesaikannya."
         }
       ]
@@ -487,17 +487,17 @@
       ],
       "primaryLink": {
         "title": "Buka materi Bangun Ruang Sisi Lengkung kelas 9",
-        "href": "/buku-animasi-matematika/bangun-ruang-sisi-lengkung"
+        "href": "/smp/buku-animasi/bangun-ruang-sisi-lengkung"
       },
       "relatedLinks": [
         {
           "title": "LKPD bangun ruang sisi lengkung",
-          "href": "/lkpd/bangun-ruang-sisi-lengkung",
+          "href": "/smp/lkpd/bangun-ruang-sisi-lengkung",
           "description": "Pilih aktivitas tabung, kerucut, bola, perubahan ukuran, atau bangun gabungan."
         },
         {
           "title": "Latihan bangun ruang sisi lengkung",
-          "href": "/tugas-latihan-mandiri/bangun-ruang-sisi-lengkung",
+          "href": "/smp/tugas-latihan-mandiri/bangun-ruang-sisi-lengkung",
           "description": "Perkuat pemahaman rumus luas dan volume melalui latihan."
         }
       ]
@@ -547,17 +547,17 @@
       ],
       "primaryLink": {
         "title": "Buka materi jaring-jaring kubus kelas 5",
-        "href": "/buku-animasi-matematika/sd/kelas-5/g5-cube-net"
+        "href": "/sd/buku-animasi/kelas-5/g5-cube-net"
       },
       "relatedLinks": [
         {
           "title": "Mengenal bangun ruang SD",
-          "href": "/buku-animasi-matematika/sd/mengenal-bangun-ruang",
+          "href": "/sd/buku-animasi/mengenal-bangun-ruang",
           "description": "Kenali kubus, balok, bola, tabung, dan kerucut melalui ilustrasi serta aktivitas sederhana."
         },
         {
           "title": "Materi bangun ruang sisi datar",
-          "href": "/buku-animasi-matematika/bangun-ruang-sisi-datar",
+          "href": "/smp/buku-animasi/bangun-ruang-sisi-datar",
           "description": "Lanjutkan belajar kubus, balok, prisma, limas, dan bangun gabungan."
         }
       ]
@@ -607,17 +607,17 @@
       ],
       "primaryLink": {
         "title": "Buka penerapan integral luas dan volume",
-        "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
+        "href": "/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
       },
       "relatedLinks": [
         {
           "title": "Penerapan integral luas daerah",
-          "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah",
+          "href": "/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah",
           "description": "Pelajari pendekatan integral tentu untuk menentukan luas wilayah pada grafik."
         },
         {
           "title": "Penerapan integral volume benda putar",
-          "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar",
+          "href": "/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar",
           "description": "Tinjau metode menghitung volume ketika suatu daerah diputar mengelilingi sumbu."
         }
       ]
@@ -668,17 +668,17 @@
       ],
       "primaryLink": {
         "title": "Buka materi Olimpiade Modulo",
-        "href": "/olimpiade/modulo"
+        "href": "/smp/olimpiade/modulo"
       },
       "relatedLinks": [
         {
           "title": "Olimpiade Bilangan Bulat",
-          "href": "/olimpiade/bilangan-bulat",
+          "href": "/smp/olimpiade/bilangan-bulat",
           "description": "Pelajari sifat bilangan, digit, faktor, dan strategi penalaran bilangan bulat."
         },
         {
           "title": "Menu Olimpiade Matematika",
-          "href": "/olimpiade",
+          "href": "/smp/olimpiade",
           "description": "Jelajahi topik olimpiade lain yang tersedia di NUMATIK."
         }
       ]
@@ -687,9 +687,9 @@
       "slug": "game-3d-numatik",
       "route": "/fitur/game-3d-numatik",
       "title": "Game 3D Matematika NUMATIK",
-      "description": "Kenali Numatik Strike, Numatik World, dan Numatik City Rider 3D sebagai pengalaman game 3D dengan tantangan matematika.",
+      "description": "Kenali Numatik Strike dan Numatik World sebagai pengalaman game 3D dengan tantangan matematika.",
       "h1": "Belajar Sambil Menjelajah di Game 3D NUMATIK",
-      "intro": "Ayo belajar sambil menjelajah! Di halaman ini kamu akan mengenal tiga game 3D NUMATIK: Numatik Strike, Numatik World, dan Numatik City Rider 3D. Ketiganya mengajakmu menjelajahi arena atau lingkungan permainan dan menjawab tantangan matematika. Baca petunjuk yang tersedia, nikmati eksplorasinya, lalu gunakan setiap soal sebagai kesempatan mengingat kembali konsep.",
+      "intro": "Ayo belajar sambil menjelajah! Di halaman ini kamu akan mengenal dua game 3D NUMATIK: Numatik Strike dan Numatik World. Keduanya mengajakmu menjelajahi arena atau lingkungan permainan dan menjawab tantangan matematika. Baca petunjuk yang tersedia, nikmati eksplorasinya, lalu gunakan setiap soal sebagai kesempatan mengingat kembali konsep.",
       "images": [
         {
           "src": "/fitur/game-3d-numatik-1.png",
@@ -701,11 +701,11 @@
         "Eksplorasi mengajakmu aktif mencari lokasi dan peti, bukan hanya membaca soal. Setiap game punya petunjuk kontrol, jadi luangkan waktu mengenalinya.",
         "Di Numatik Strike, masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi.",
         "Di Numatik World, tombol WASD atau tombol arah menggerakkan karakter. Kamu juga dapat menggeser tampilan dan memakai tombol lompat.",
-        "Numatik City Rider 3D menghadirkan suasana berkendara di kota dan peti matematika. Temukan tantangannya, baca soal dengan teliti, lalu pikirkan jawabannya.",
+        "Galaksi Tempur mengajakmu menjawab pertanyaan matematika sambil menembak pesawat musuh yang membawa tantangan.",
         "Anggap game sebagai selingan belajar yang seru. Setelah menjawab, coba jelaskan cara berpikirmu agar pengalaman bermain tetap nyambung dengan matematika."
       ],
       "steps": [
-        "Pilih Numatik Strike, Numatik World, atau Numatik City Rider 3D dari menu game. Sebelum mulai, baca petunjuk yang tersedia untuk mengenali kontrolnya.",
+        "Pilih Numatik Strike, Numatik World, atau Galaksi Tempur dari menu game. Sebelum mulai, baca petunjuk yang tersedia untuk mengenali kontrolnya.",
         "Coba gerakan dasar dengan santai. Biasakan diri dengan arah gerak dan tampilan sebelum melanjutkan menjelajah atau mencari peti.",
         "Saat menemukan soal, baca sampai selesai. Catat hitungan di kertas jika perlu beberapa langkah, lalu periksa kembali sebelum memilih jawaban.",
         "Lanjutkan petualangan dan ceritakan strategi yang kamu pakai. Kalau bermain bersama teman, bergantian menjelaskan alasan agar semua ikut belajar."
@@ -730,27 +730,27 @@
       ],
       "primaryLink": {
         "title": "Jelajahi Numatik World",
-        "href": "/numatik-gamez/umum/numatik-world"
+        "href": "/smp/numatik-gamez/umum/numatik-world"
       },
       "relatedLinks": [
         {
           "title": "Numatik Strike",
-          "href": "/numatik-gamez/umum/numatik-strike",
+          "href": "/smp/numatik-gamez/umum/numatik-strike",
           "description": "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menyelesaikan misi."
         },
         {
           "title": "Numatik World",
-          "href": "/numatik-gamez/umum/numatik-world",
+          "href": "/smp/numatik-gamez/umum/numatik-world",
           "description": "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika."
         },
         {
-          "title": "Numatik City Rider 3D",
-          "href": "/ruang-untuk-guru/numatik-game/city-ride",
-          "description": "Berkendara di kota dan cari peti yang berisi tantangan matematika."
+          "title": "Galaksi Tempur",
+          "href": "/smp/numatik-gamez/umum/asteroid-blaster",
+          "description": "Tembak pesawat musuh dan jawab pertanyaan matematika yang muncul."
         },
         {
           "title": "Numatik Gamez",
-          "href": "/numatik-gamez",
+          "href": "/smp/numatik-gamez",
           "description": "Pilih game matematika 2D seperti Tetris, Lari Matematika, dan Flappy Rocket."
         }
       ]
@@ -802,12 +802,12 @@
       ],
       "primaryLink": {
         "title": "Buka materi intensif UTBK-SNBT",
-        "href": "/ruang-untuk-guru/sma/intensif-utbk-snbt"
+        "href": "/sma/intensif-utbk-snbt"
       },
       "relatedLinks": [
         {
           "title": "Penalaran Matematika UTBK-SNBT",
-          "href": "/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika",
+          "href": "/sma/intensif-utbk-snbt/penalaran-matematika",
           "description": "Tinjau topik penalaran matematika yang tersedia pada menu intensif."
         },
         {
@@ -878,17 +878,17 @@
       ],
       "primaryLink": {
         "title": "Jelajahi menu LKPD",
-        "href": "/lkpd"
+        "href": "/smp/lkpd"
       },
       "relatedLinks": [
         {
           "title": "LKPD SD",
-          "href": "/lkpd/sd",
+          "href": "/sd/lkpd",
           "description": "Buka lembar kerja dan aktivitas yang ditujukan untuk siswa sekolah dasar."
         },
         {
           "title": "LKPD kubus interaktif",
-          "href": "/lkpd/bangun-ruang-sisi-datar/kubus",
+          "href": "/smp/lkpd/bangun-ruang-sisi-datar/kubus",
           "description": "Amati sisi kubus terbuka menjadi jaring-jaring melalui langkah interaktif."
         }
       ]
@@ -898,7 +898,7 @@
     {
       "slug": "latihan-eksponen-sifat-eksponen-sma",
       "route": "/panduan/latihan-eksponen-sifat-eksponen-sma",
-      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
+      "practiceHref": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
       "title": "Panduan Latihan Sifat-Sifat Eksponen SMA | NUMATIK",
       "description": "Panduan hangat untuk berlatih sifat-sifat eksponen SMA, memilih jawaban, dan meninjau aturan perpangkatan.",
       "h1": "Ayo Berlatih Sifat-Sifat Eksponen SMA",
@@ -936,7 +936,7 @@
       ],
       "primaryLink": {
         "title": "Pelajari konsep dan sifat-sifat eksponen",
-        "href": "/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
+        "href": "/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
       },
       "relatedLinks": [
         {
@@ -954,7 +954,7 @@
     {
       "slug": "latihan-eksponen-logaritma-sma",
       "route": "/panduan/latihan-eksponen-logaritma-sma",
-      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma",
+      "practiceHref": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma",
       "title": "Panduan Tugas-Latihan Eksponen dan Logaritma SMA | NUMATIK",
       "description": "Kenali dua subtopik latihan Eksponen dan Logaritma SMA dan susun langkah belajar yang nyaman.",
       "h1": "Panduan Latihan Eksponen dan Logaritma SMA",
@@ -992,7 +992,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu latihan Eksponen dan Logaritma SMA",
-        "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma"
+        "href": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma"
       },
       "relatedLinks": [
         {
@@ -1010,7 +1010,7 @@
     {
       "slug": "latihan-persamaan-eksponen-sma",
       "route": "/panduan/latihan-persamaan-eksponen-sma",
-      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
+      "practiceHref": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
       "title": "Panduan Latihan Persamaan Eksponen SMA | NUMATIK",
       "description": "Panduan langkah demi langkah untuk berlatih persamaan eksponen SMA dengan teliti.",
       "h1": "Ayo Selesaikan Persamaan Eksponen",
@@ -1048,7 +1048,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan persamaan eksponen SMA",
-        "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
+        "href": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
       },
       "relatedLinks": [
         {
@@ -1066,7 +1066,7 @@
     {
       "slug": "latihan-bilangan-bulat-smp",
       "route": "/panduan/latihan-bilangan-bulat-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat",
       "title": "Latihan Mandiri Bilangan Bulat SMP | NUMATIK",
       "description": "Panduan latihan bilangan bulat kelas 7 tentang operasi hitung, operasi campuran, KPK, dan FPB.",
       "h1": "Ayo Berlatih Bilangan Bulat SMP",
@@ -1104,7 +1104,7 @@
       ],
       "primaryLink": {
         "title": "Pelajari materi bilangan bulat kelas 7",
-        "href": "/buku-animasi-matematika/bilangan-bulat"
+        "href": "/smp/buku-animasi/bilangan-bulat"
       },
       "relatedLinks": [
         {
@@ -1142,7 +1142,7 @@
     {
       "slug": "latihan-bilangan-bulat-penjumlahan-smp",
       "route": "/panduan/latihan-bilangan-bulat-penjumlahan-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/penjumlahan",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat/penjumlahan",
       "title": "Panduan Penjumlahan Bilangan Bulat SMP | NUMATIK",
       "description": "Panduan latihan penjumlahan bilangan bulat positif dan negatif untuk siswa SMP.",
       "h1": "Ayo Menjumlahkan Bilangan Bulat",
@@ -1180,7 +1180,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan penjumlahan",
-        "href": "/tugas-latihan-mandiri/bilangan-bulat/penjumlahan"
+        "href": "/smp/tugas-latihan-mandiri/bilangan-bulat/penjumlahan"
       },
       "relatedLinks": [
         {
@@ -1198,7 +1198,7 @@
     {
       "slug": "latihan-bilangan-bulat-pengurangan-smp",
       "route": "/panduan/latihan-bilangan-bulat-pengurangan-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/pengurangan",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat/pengurangan",
       "title": "Panduan Pengurangan Bilangan Bulat SMP | NUMATIK",
       "description": "Pelajari strategi mengurangkan bilangan bulat dengan mengubahnya menjadi penjumlahan.",
       "h1": "Ayo Mengurangkan Bilangan Bulat",
@@ -1236,7 +1236,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan pengurangan",
-        "href": "/tugas-latihan-mandiri/bilangan-bulat/pengurangan"
+        "href": "/smp/tugas-latihan-mandiri/bilangan-bulat/pengurangan"
       },
       "relatedLinks": [
         {
@@ -1254,7 +1254,7 @@
     {
       "slug": "latihan-bilangan-bulat-perkalian-smp",
       "route": "/panduan/latihan-bilangan-bulat-perkalian-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/perkalian",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat/perkalian",
       "title": "Panduan Perkalian Bilangan Bulat SMP | NUMATIK",
       "description": "Panduan memahami tanda dan hasil perkalian bilangan bulat untuk latihan matematika SMP.",
       "h1": "Ayo Mengalikan Bilangan Bulat",
@@ -1293,7 +1293,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan perkalian",
-        "href": "/tugas-latihan-mandiri/bilangan-bulat/perkalian"
+        "href": "/smp/tugas-latihan-mandiri/bilangan-bulat/perkalian"
       },
       "relatedLinks": [
         {
@@ -1311,7 +1311,7 @@
     {
       "slug": "latihan-bilangan-bulat-pembagian-smp",
       "route": "/panduan/latihan-bilangan-bulat-pembagian-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/pembagian",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat/pembagian",
       "title": "Panduan Pembagian Bilangan Bulat SMP | NUMATIK",
       "description": "Panduan menerapkan aturan tanda dan hubungan pembagian pada bilangan bulat.",
       "h1": "Ayo Membagi Bilangan Bulat",
@@ -1351,7 +1351,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan pembagian",
-        "href": "/tugas-latihan-mandiri/bilangan-bulat/pembagian"
+        "href": "/smp/tugas-latihan-mandiri/bilangan-bulat/pembagian"
       },
       "relatedLinks": [
         {
@@ -1369,7 +1369,7 @@
     {
       "slug": "latihan-bilangan-bulat-operasi-campuran-smp",
       "route": "/panduan/latihan-bilangan-bulat-operasi-campuran-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/operasi-campuran",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat/operasi-campuran",
       "title": "Panduan Operasi Campuran Bilangan Bulat SMP | NUMATIK",
       "description": "Panduan mengikuti urutan operasi saat menghitung soal campuran bilangan bulat.",
       "h1": "Ayo Menyusun Langkah Operasi Campuran",
@@ -1407,7 +1407,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan operasi campuran",
-        "href": "/tugas-latihan-mandiri/bilangan-bulat/operasi-campuran"
+        "href": "/smp/tugas-latihan-mandiri/bilangan-bulat/operasi-campuran"
       },
       "relatedLinks": [
         {
@@ -1425,7 +1425,7 @@
     {
       "slug": "latihan-bilangan-bulat-kpk-fpb-smp",
       "route": "/panduan/latihan-bilangan-bulat-kpk-fpb-smp",
-      "practiceHref": "/tugas-latihan-mandiri/bilangan-bulat/kpk-fpb",
+      "practiceHref": "/smp/tugas-latihan-mandiri/bilangan-bulat/kpk-fpb",
       "title": "Panduan Latihan KPK dan FPB SMP | NUMATIK",
       "description": "Panduan memahami kelipatan dan faktor untuk menentukan KPK serta FPB.",
       "h1": "Ayo Memahami KPK dan FPB",
@@ -1463,7 +1463,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan KPK dan FPB",
-        "href": "/tugas-latihan-mandiri/bilangan-bulat/kpk-fpb"
+        "href": "/smp/tugas-latihan-mandiri/bilangan-bulat/kpk-fpb"
       },
       "relatedLinks": [
         {
@@ -1481,7 +1481,7 @@
     {
       "slug": "tka-smp",
       "route": "/panduan/tka-smp",
-      "practiceHref": "/tka",
+      "practiceHref": "/smp/tka",
       "actionHeading": "Jelajahi menu Tes Kemampuan Akademik (TKA)",
       "actionLabel": "Buka menu Tes Kemampuan Akademik (TKA) SMP",
       "title": "Panduan Persiapan Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1521,7 +1521,7 @@
       ],
       "primaryLink": {
         "title": "Buka beranda Tes Kemampuan Akademik (TKA)",
-        "href": "/tka"
+        "href": "/smp/tka"
       },
       "relatedLinks": [
         { "title": "Bilangan bulat", "href": "/panduan/tka-bilangan-bulat-smp", "description": "Operasi bertanda." },
@@ -1542,7 +1542,7 @@
     {
       "slug": "tka-bilangan-bulat-smp",
       "route": "/panduan/tka-bilangan-bulat-smp",
-      "practiceHref": "/tka/modul-pemantapan/bilangan-bulat",
+      "practiceHref": "/smp/tka/modul-pemantapan/bilangan-bulat",
       "actionHeading": "Buka modul bilangan bulat",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Modul Bilangan Bulat untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1582,7 +1582,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan berikutnya." },
@@ -1592,7 +1592,7 @@
     {
       "slug": "tka-bilangan-rasional-smp",
       "route": "/panduan/tka-bilangan-rasional-smp",
-      "practiceHref": "/tka/modul-pemantapan/bilangan-rasional",
+      "practiceHref": "/smp/tka/modul-pemantapan/bilangan-rasional",
       "actionHeading": "Buka modul bilangan rasional",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Modul Bilangan Rasional untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1632,7 +1632,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
@@ -1642,7 +1642,7 @@
     {
       "slug": "tka-perbandingan-smp",
       "route": "/panduan/tka-perbandingan-smp",
-      "practiceHref": "/tka/modul-pemantapan/perbandingan",
+      "practiceHref": "/smp/tka/modul-pemantapan/perbandingan",
       "actionHeading": "Buka modul perbandingan",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Modul Perbandingan untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1682,7 +1682,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih modul lain dari peta belajar." },
@@ -1692,7 +1692,7 @@
     {
       "slug": "tka-pangkat-irasional-smp",
       "route": "/panduan/tka-pangkat-irasional-smp",
-      "practiceHref": "/tka/modul-pemantapan/bilangan-berpangkat-irasional",
+      "practiceHref": "/smp/tka/modul-pemantapan/bilangan-berpangkat-irasional",
       "actionHeading": "Buka modul pangkat dan irasional",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Bilangan Berpangkat dan Irasional untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1732,7 +1732,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta persiapan." },
@@ -1742,7 +1742,7 @@
     {
       "slug": "tka-plsv-smp",
       "route": "/panduan/tka-plsv-smp",
-      "practiceHref": "/tka/modul-pemantapan/plsv",
+      "practiceHref": "/smp/tka/modul-pemantapan/plsv",
       "actionHeading": "Buka modul persamaan linear",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Persamaan Linear Satu Variabel untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1782,7 +1782,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Lihat semua jalur persiapan." },
@@ -1792,7 +1792,7 @@
     {
       "slug": "tka-spldv-smp",
       "route": "/panduan/tka-spldv-smp",
-      "practiceHref": "/tka/modul-pemantapan/spldv",
+      "practiceHref": "/smp/tka/modul-pemantapan/spldv",
       "actionHeading": "Buka modul SPLDV",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan SPLDV untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1832,7 +1832,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
@@ -1842,7 +1842,7 @@
     {
       "slug": "tka-bentuk-aljabar-smp",
       "route": "/panduan/tka-bentuk-aljabar-smp",
-      "practiceHref": "/tka/modul-pemantapan/aljabar",
+      "practiceHref": "/smp/tka/modul-pemantapan/aljabar",
       "actionHeading": "Buka modul bentuk aljabar",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Bentuk Aljabar untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1884,7 +1884,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih materi pemantapan lainnya." },
@@ -1894,7 +1894,7 @@
     {
       "slug": "tka-relasi-fungsi-smp",
       "route": "/panduan/tka-relasi-fungsi-smp",
-      "practiceHref": "/tka/modul-pemantapan/relasi-fungsi",
+      "practiceHref": "/smp/tka/modul-pemantapan/relasi-fungsi",
       "actionHeading": "Buka modul relasi dan fungsi",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Relasi dan Fungsi untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1936,7 +1936,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta materi." },
@@ -1946,7 +1946,7 @@
     {
       "slug": "tka-pola-bilangan-smp",
       "route": "/panduan/tka-pola-bilangan-smp",
-      "practiceHref": "/tka/modul-pemantapan/pola-bilangan",
+      "practiceHref": "/smp/tka/modul-pemantapan/pola-bilangan",
       "actionHeading": "Buka modul pola bilangan",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Pola Bilangan untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -1986,7 +1986,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih topik pemantapan lainnya." },
@@ -1996,7 +1996,7 @@
     {
       "slug": "tka-aritmetika-sosial-smp",
       "route": "/panduan/tka-aritmetika-sosial-smp",
-      "practiceHref": "/tka/modul-pemantapan/aritmetika-sosial",
+      "practiceHref": "/smp/tka/modul-pemantapan/aritmetika-sosial",
       "actionHeading": "Buka modul aritmetika sosial",
       "actionLabel": "Pelajari modul ini",
       "title": "Panduan Aritmetika Sosial untuk Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -2036,7 +2036,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu modul pemantapan Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/modul-pemantapan"
+        "href": "/smp/tka/modul-pemantapan"
       },
       "relatedLinks": [
         { "title": "Panduan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Kembali ke peta pemantapan." },
@@ -2046,7 +2046,7 @@
     {
       "slug": "prediksi-tka-smp",
       "route": "/panduan/prediksi-tka-smp",
-      "practiceHref": "/tka/paket-1",
+      "practiceHref": "/smp/tka/paket-1",
       "actionHeading": "Jelajahi paket prediksi",
       "actionLabel": "Buka menu paket prediksi",
       "title": "Panduan Paket Prediksi Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -2086,7 +2086,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu Tes Kemampuan Akademik (TKA) dan pilih paket prediksi",
-        "href": "/tka"
+        "href": "/smp/tka"
       },
       "relatedLinks": [
         { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih modul sebelum berlatih." },
@@ -2096,7 +2096,7 @@
     {
       "slug": "try-out-tka-smp",
       "route": "/panduan/try-out-tka-smp",
-      "practiceHref": "/tka/try-out-1",
+      "practiceHref": "/smp/tka/try-out-1",
       "actionHeading": "Buka try out Tes Kemampuan Akademik (TKA)",
       "actionLabel": "Mulai try out",
       "title": "Panduan Try Out Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -2136,7 +2136,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu try out Tes Kemampuan Akademik (TKA)",
-        "href": "/tka"
+        "href": "/smp/tka"
       },
       "relatedLinks": [
         { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Susun materi sebelum simulasi." },
@@ -2146,7 +2146,7 @@
     {
       "slug": "tips-menghadapi-tka-smp",
       "route": "/panduan/tips-menghadapi-tka-smp",
-      "practiceHref": "/tka/tips",
+      "practiceHref": "/smp/tka/tips",
       "actionHeading": "Lihat tips di menu Tes Kemampuan Akademik (TKA)",
       "actionLabel": "Buka tips Tes Kemampuan Akademik (TKA)",
       "title": "Tips Menghadapi Tes Kemampuan Akademik (TKA) SMP | NUMATIK",
@@ -2186,7 +2186,7 @@
       ],
       "primaryLink": {
         "title": "Buka halaman tips Tes Kemampuan Akademik (TKA)",
-        "href": "/tka/tips"
+        "href": "/smp/tka/tips"
       },
       "relatedLinks": [
         { "title": "Panduan persiapan Tes Kemampuan Akademik (TKA) SMP", "href": "/panduan/tka-smp", "description": "Pilih modul belajar terarah." },
@@ -2196,7 +2196,7 @@
     {
       "slug": "kokurikuler-matematika",
       "route": "/panduan/kokurikuler-matematika",
-      "practiceHref": "/ruang-untuk-guru/kokulikuler",
+      "practiceHref": "/sma/kokurikuler",
       "actionHeading": "Jelajahi aktivitas kokurikuler",
       "actionLabel": "Buka kegiatan",
       "title": "Panduan Kokurikuler Matematika SD, SMP, dan SMA | NUMATIK",
@@ -2237,7 +2237,7 @@
       ],
       "primaryLink": {
         "title": "Buka halaman Kokurikuler Matematika",
-        "href": "/ruang-untuk-guru/kokulikuler"
+        "href": "/sma/kokurikuler"
       },
       "relatedLinks": [
         { "title": "Materi Matematika SD", "href": "/materi/sd", "description": "Temukan jalur belajar jenjang dasar." },

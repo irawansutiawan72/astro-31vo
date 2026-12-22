@@ -317,11 +317,16 @@ const TKASDMenuPage = () => {
   );
 };
 
-const TKAPage = () => {
+const TKAPage = ({
+  jenjangOverride,
+}: {
+  jenjangOverride?: "sd" | "smp" | "sma";
+} = {}) => {
   const isNativeApp = Capacitor.isNativePlatform();
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const [jenjang] = useJenjang();
+  const [storedJenjang] = useJenjang();
+  const jenjang = jenjangOverride ?? storedJenjang;
   const { theme } = useTheme();
   const isWhite = theme !== "dark" && theme !== "ocean";
   const menuSurfaceStyle = {

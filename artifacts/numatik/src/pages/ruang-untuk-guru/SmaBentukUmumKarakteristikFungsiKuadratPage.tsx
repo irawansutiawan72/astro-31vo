@@ -613,7 +613,7 @@ const SmaBentukUmumKarakteristikFungsiKuadratPage = () => {
         .quadratic-function-playing .function-vertex{animation:function-point-bounce 1.1s ease-in-out infinite,function-point-glow 1.8s ease-in-out infinite}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
       `}</style>
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat" />
+      <PageNavigation prevPath="/sma/buku-animasi/fungsi-kuadrat" />
       <main className="relative z-10 mx-auto w-full max-w-6xl space-y-8 px-4 pb-24 pt-8 sm:px-7 sm:pt-12">
         <header className="relative overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-[linear-gradient(125deg,#08243a,#181735_55%,#4b1e48)] px-5 py-8 shadow-2xl sm:px-9 sm:py-11">
           <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full border border-cyan-100/10" />

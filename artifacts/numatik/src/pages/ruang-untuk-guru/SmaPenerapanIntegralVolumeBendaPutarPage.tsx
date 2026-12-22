@@ -1173,7 +1173,7 @@ const SmaPenerapanIntegralVolumeBendaPutarPage = () => {
   return <div className="relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
     <Starfield />
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[540px] bg-[radial-gradient(ellipse_at_top,_rgba(34,211,238,0.2),_transparent_65%)]" />
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi" />
+    <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi" />
     <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
       <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100"><Sparkles className="h-4 w-4 text-amber-200" aria-hidden="true" />{t.badge}</div>
@@ -1271,7 +1271,7 @@ const SmaPenerapanIntegralVolumeBendaPutarPage = () => {
       </Panel>
       <div className="flex flex-col items-center gap-3 pt-3 text-center">
         <p className="text-xs text-white/45">{t.title} · Numatik</p>
-        <a className="rounded-xl border border-cyan-200/20 bg-cyan-300/[.06] px-4 py-2 text-sm text-cyan-100" href="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi">{t.back}</a>
+        <a className="rounded-xl border border-cyan-200/20 bg-cyan-300/[.06] px-4 py-2 text-sm text-cyan-100" href="/sma/buku-animasi/integral-fungsi">{t.back}</a>
       </div>
     </main>
   </div>;

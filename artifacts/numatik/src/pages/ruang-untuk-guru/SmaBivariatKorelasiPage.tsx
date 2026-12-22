@@ -1371,7 +1371,7 @@ const SmaBivariatKorelasiPage = () => {
   return (
     <div className="animation-submaterial-route sma-statistika-route relative min-h-[100dvh] overflow-hidden bg-[#080f1e] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat" />
+      <PageNavigation prevPath="/sma/buku-animasi/statistika-data-bivariat" />
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-6 px-4 pb-14 pt-20 sm:px-6">
         <header className="relative overflow-hidden rounded-3xl border border-indigo-300/20 bg-gradient-to-br from-indigo-950/90 via-slate-900/90 to-cyan-950/80 p-5 shadow-2xl shadow-indigo-950/30 sm:p-8">
           <div className="absolute -right-8 -top-10 opacity-20" aria-hidden="true">
@@ -1507,7 +1507,7 @@ const SmaBivariatKorelasiPage = () => {
 
         <div className="pb-2 text-center">
           <a
-            href="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat"
+            href="/sma/buku-animasi/statistika-data-bivariat"
             className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

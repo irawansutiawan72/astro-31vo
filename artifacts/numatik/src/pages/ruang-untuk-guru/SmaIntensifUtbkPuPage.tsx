@@ -11,7 +11,7 @@ const SmaIntensifUtbkPuPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden gradient-space text-white">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/intensif-utbk-snbt" />
+      <PageNavigation prevPath="/sma/intensif-utbk-snbt" />
       <main className="relative z-10 mx-auto w-full max-w-3xl px-4 py-10">
         <Target className="mx-auto mb-4 h-12 w-12 text-primary" aria-hidden="true" />
         <h1 className="mb-2 text-center font-display text-2xl font-bold text-primary text-glow-cyan md:text-3xl">
@@ -24,7 +24,7 @@ const SmaIntensifUtbkPuPage = () => {
         <button
           type="button"
           onClick={() =>
-            navigate("/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum")
+            navigate("/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum")
           }
           className="group flex min-h-24 w-full items-center gap-4 rounded-xl border border-cyan-400/40 bg-card/80 px-5 py-5 text-left shadow-[0_8px_24px_rgba(34,211,238,0.08)] transition-all hover:-translate-y-1 hover:border-cyan-300/70 hover:bg-cyan-950/40 hover:shadow-[0_12px_30px_rgba(34,211,238,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
         >
@@ -43,7 +43,7 @@ const SmaIntensifUtbkPuPage = () => {
         <div className="mt-8 text-center">
           <button
             type="button"
-            onClick={() => navigate("/ruang-untuk-guru/sma/intensif-utbk-snbt")}
+            onClick={() => navigate("/sma/intensif-utbk-snbt")}
             className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

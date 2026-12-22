@@ -10,7 +10,7 @@ const SmaIntensifUtbkPm2026Page = () => (
     timeLabel="Tidak dicantumkan"
     discussionSectionTitle="Tips dan Trik"
     stepsSectionTitle="Step by Step Penyelesaian"
-    backPath="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika"
+    backPath="/sma/intensif-utbk-snbt/penalaran-matematika"
     questions={intensifUtbkPm2026Questions}
     discussions={intensifUtbkPm2026Discussions}
     imagePrefix=""

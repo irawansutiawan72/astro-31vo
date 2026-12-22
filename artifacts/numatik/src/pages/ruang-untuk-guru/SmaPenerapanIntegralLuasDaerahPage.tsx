@@ -449,7 +449,7 @@ const SmaPenerapanIntegralLuasDaerahPage = () => {
   const t=pickLang(translations,language);
   return <div className="relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
     <Starfield/><div className="pointer-events-none absolute inset-x-0 top-0 h-[540px] bg-[radial-gradient(ellipse_at_top,_rgba(34,211,238,0.2),_transparent_65%)]"/>
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi"/>
+    <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi"/>
     <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
       <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100"><Sparkles className="h-4 w-4 text-amber-200"/>{t.badge}</div>
@@ -533,7 +533,7 @@ const SmaPenerapanIntegralLuasDaerahPage = () => {
         <div className="grid gap-3 sm:grid-cols-2">{[t.tip1Title,t.tip2Title,t.tip3Title,t.tip4Title].map((title,i)=><article key={title} className={`rounded-2xl border p-4 ${["border-cyan-200/25 bg-cyan-400/10","border-violet-200/25 bg-violet-400/10","border-amber-200/25 bg-amber-400/10","border-emerald-200/25 bg-emerald-400/10"][i]}`}><h3 className="font-display font-bold">0{i+1} · {title}</h3><p className="mt-2 text-sm text-white/75">{[t.tip1,t.tip2,t.tip3,t.tip4][i]}</p></article>)}</div>
       </Panel>
       <Panel title={t.summaryTitle} eyebrow={t.xEyebrow} icon={<CheckCircle2 className="h-5 w-5"/>}><ol className="list-decimal space-y-2 pl-5 marker:text-cyan-200"><li>{t.summary1}</li><li>{t.summary2}</li><li>{t.summary3}</li><li>{t.summary4}</li></ol><p className="rounded-xl border border-emerald-200/15 bg-emerald-200/[.045] p-3 text-emerald-50/90">{t.closing}</p></Panel>
-      <div className="flex flex-col items-center gap-3 pt-3 text-center"><p className="text-xs text-white/45">{t.title} · Numatik</p><a className="rounded-xl border border-cyan-200/20 bg-cyan-300/[.06] px-4 py-2 text-sm text-cyan-100" href="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi">{t.back}</a></div>
+      <div className="flex flex-col items-center gap-3 pt-3 text-center"><p className="text-xs text-white/45">{t.title} · Numatik</p><a className="rounded-xl border border-cyan-200/20 bg-cyan-300/[.06] px-4 py-2 text-sm text-cyan-100" href="/sma/buku-animasi/integral-fungsi">{t.back}</a></div>
     </main>
   </div>;
 };

@@ -232,7 +232,7 @@ const SmaTurunanTrigonometriDasarAturanRantaiPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden gradient-space">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi-trigonometri" />
+      <PageNavigation prevPath="/sma/buku-animasi/turunan-fungsi-trigonometri" />
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6">
         <header className="mb-10 overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-[linear-gradient(135deg,rgba(8,47,73,.94),rgba(36,24,70,.92),rgba(8,19,38,.98))] p-5 sm:p-8">
           <div className="flex items-center gap-2 font-body text-[10px] font-black uppercase tracking-[.2em] text-cyan-100/70">

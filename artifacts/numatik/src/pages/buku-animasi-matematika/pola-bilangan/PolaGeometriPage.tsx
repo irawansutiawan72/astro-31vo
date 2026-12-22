@@ -445,7 +445,7 @@ const PolaGeometriPage = ({ audience = "kelas8" }: PolaGeometriPageProps) => {
   const t = pickLang(translations, language);
   const isSmaTeacherPage = audience === "sma";
   const backPath = isSmaTeacherPage
-    ? "/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret"
+    ? "/sma/buku-animasi/barisan-dan-deret"
     : "/buku-animasi-matematika/pola-bilangan";
   const breadcrumb = isSmaTeacherPage
     ? language === "id"

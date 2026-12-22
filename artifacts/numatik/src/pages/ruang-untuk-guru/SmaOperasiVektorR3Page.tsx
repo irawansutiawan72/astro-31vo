@@ -119,7 +119,7 @@ const SmaOperasiVektorR3Page = () => {
   return (
     <div className="animation-submaterial-route sma-vektor-route relative min-h-[100dvh] overflow-hidden bg-[#080f1e] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga" />
+      <PageNavigation prevPath="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga" />
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:pt-12 lg:px-10">
         <header className="relative mb-12 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(15,36,63,.96),rgba(16,22,43,.94)_58%,rgba(54,37,71,.85))] px-5 py-7 shadow-2xl sm:px-9 sm:py-10" data-testid="lesson-hero">
           <p className="mb-2 font-body text-xs font-bold uppercase tracking-[.24em] text-amber-200">Jumlah &amp; selisih vektor · vektor satuan pada R3</p>

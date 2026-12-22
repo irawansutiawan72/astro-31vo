@@ -156,7 +156,7 @@ const SmaBentukAkarPage = () => {
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden gradient-space text-white">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma" />
+      <PageNavigation prevPath="/sma/buku-animasi/eksponen-dan-logaritma" />
       <main className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-20 pt-12">
         <header className="mb-8 rounded-[2rem] border border-cyan-300/25 bg-gradient-to-br from-cyan-950/90 via-indigo-950/80 to-fuchsia-950/70 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
           <BookOpen className="mx-auto mb-4 h-10 w-10 text-cyan-300" />

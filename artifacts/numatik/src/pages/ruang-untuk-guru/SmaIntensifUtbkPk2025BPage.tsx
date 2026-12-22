@@ -13,7 +13,7 @@ const SmaIntensifUtbkPk2025BPage = () => (
     timeLabel="Paket B"
     discussionSectionTitle="Tips dan Trik"
     stepsSectionTitle="Step by Step Penyelesaian"
-    backPath="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif"
+    backPath="/sma/intensif-utbk-snbt/pengetahuan-kuantitatif"
     questions={intensifUtbkPk2025BQuestions}
     discussions={intensifUtbkPk2025BDiscussions}
     imagePrefix=""

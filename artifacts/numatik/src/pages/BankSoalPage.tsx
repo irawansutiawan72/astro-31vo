@@ -71,7 +71,7 @@ const BankSoalPage = () => {
   const { t } = useTranslation();
   const [jenjang] = useJenjang();
 
-  if (jenjang === "sd") return <Navigate to="/bank-soal/sd" replace />;
+  if (jenjang === "sd") return <Navigate to="/sd/bank-soal" replace />;
 
   const handleClick = (path: string) => {
     playPopSound();
