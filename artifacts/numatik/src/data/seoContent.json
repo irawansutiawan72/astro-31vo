@@ -47,19 +47,37 @@
         ]
       },
       {
-        "title": "Fitur unggulan",
-        "description": "Gunakan fitur sesuai kebutuhanmu: memahami konsep, berlatih mandiri, menyiapkan ujian, atau mencari alat bantu hitung.",
+        "title": "Fitur utama",
+        "description": "Gunakan fitur utama untuk memahami konsep, berlatih mandiri, menyiapkan ujian, atau mencari alat bantu hitung.",
         "items": [
-          { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
+          { "title": "Buku Animasi", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
           { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
-          { "title": "LKPD Interaktif", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
-          { "title": "Tes Kemampuan Akademik (TKA)", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
-          { "title": "Olimpiade Matematika", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
+          { "title": "LKPD", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
+          { "title": "TKA", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
+          { "title": "Olimpiade", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
           { "title": "Numatik AI", "href": "/chat-ai", "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar." },
-          { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
+          { "title": "Kalkulator", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
           { "title": "Menghitung Cepat", "href": "/menghitung-cepat", "description": "Pelajari strategi hitung mental dan latihan singkat." },
           { "title": "Konversi Satuan", "href": "/konversi-satuan", "description": "Bantu mengubah satuan pengukuran." },
           { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus", "description": "Lihat rumus matematika berdasarkan topik." }
+        ]
+      },
+      {
+        "title": "Panduan lengkap",
+        "description": "Buka indeks fitur dan pilih panduan halaman yang sesuai kebutuhan belajarmu.",
+        "items": [
+          { "title": "Jelajahi semua halaman fitur", "href": "/fitur", "description": "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." }
+        ]
+      },
+      {
+        "title": "Panduan populer",
+        "description": "Panduan yang sering dibuka untuk belajar dan berlatih.",
+        "items": [
+          { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Rangkaikan persiapan belajar dan latihan Tes Kemampuan Akademik untuk SMP." },
+          { "title": "Panduan Menghitung Cepat", "href": "/panduan/menghitung-cepat", "description": "Pelajari strategi hitung mental yang dapat dipraktikkan." },
+          { "title": "Panduan Numatik AI", "href": "/panduan/numatik-ai", "description": "Ketahui cara memakai asisten matematika NUMATIK." },
+          { "title": "Panduan Kumpulan Rumus", "href": "/panduan/kumpulan-rumus", "description": "Temukan cara memakai kumpulan rumus berdasarkan topik." },
+          { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika", "description": "Lihat ide kegiatan kokurikuler yang menghubungkan matematika dengan pembelajaran." }
         ]
       },
       {
@@ -76,6 +94,7 @@
     "footer": {
       "title": "Tentang NUMATIK",
       "description": "NUMATIK membantu siswa belajar matematika melalui materi, latihan, dan pengalaman interaktif. Gunakan fitur secara bertahap dan tetap cocokkan materi dengan kebutuhan belajarmu.",
+      "biographySentence": "NUMATIK dibuat oleh seorang guru matematika di Bandung.",
       "links": [
         { "title": "Tentang Aplikasi", "href": "/tentang-aplikasi" },
         { "title": "Kontak", "href": "/kontak" },

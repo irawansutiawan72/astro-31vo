@@ -66,10 +66,11 @@ function renderHome(home, features) {
           .join("");
         return `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.description)}</p>${subgroups}</section>`;
       }
-      const items = section.title === "Fitur unggulan"
+      const items = section.title === "Fitur utama"
+        ? section.items
+        : section.title === "Panduan lengkap"
         ? [
             ...section.items,
-            { title: "Jelajahi semua halaman fitur", href: "/fitur", description: "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." },
             ...features.map((feature) => ({
               title: feature.title,
               href: feature.route,
@@ -85,7 +86,7 @@ function renderHome(home, features) {
   const links = home.footer.links
     .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><p>${escapeHtml(home.footer.biographySentence)} <a href="/biografi">Biografi</a></p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
 }
 
 function renderHub(hub) {

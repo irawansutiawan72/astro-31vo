@@ -64,10 +64,11 @@ const WebMenuInfo = () => {
         {isIndonesian && (
           <div className="seo-home-sections">
             {seoContent.homepage.sections.map((section) => {
-              const items = section.title === "Fitur unggulan"
+              const items = section.title === "Fitur utama"
+                ? section.items
+                : section.title === "Panduan lengkap"
                 ? [
                     ...section.items,
-                    { title: "Jelajahi semua halaman fitur", href: "/fitur", description: "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." },
                     ...seoContent.features.map((feature) => ({
                       title: feature.title,
                       href: feature.route,
@@ -136,6 +137,12 @@ const WebMenuInfo = () => {
                 </h3>
                 <p className="mt-1 max-w-3xl leading-7 text-[color:var(--menu-muted)]">
                   {seoContent.homepage.footer.description}
+                </p>
+                <p className="mt-2 max-w-3xl leading-7 text-[color:var(--menu-muted)]">
+                  {seoContent.homepage.footer.biographySentence}{" "}
+                  <Link to="/biografi" className="text-[color:var(--menu-accent)] underline underline-offset-4">
+                    Baca biografi
+                  </Link>
                 </p>
               </>
             )}
