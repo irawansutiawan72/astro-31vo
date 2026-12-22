@@ -13776,3 +13776,478 @@ html.light-mode
     border-radius: 18px;
   }
 }
+
+.menu-web .seo-home-sections {
+  gap: clamp(1.1rem, 2.4vw, 1.75rem);
+  margin-bottom: 2.5rem;
+}
+
+.menu-web .seo-home-section {
+  --seo-home-accent: #2563eb;
+  --seo-home-accent-strong: #1d4ed8;
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--seo-home-accent) 24%, hsl(var(--border)));
+  border-radius: 26px;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--seo-home-accent) 10%, transparent),
+      transparent 18rem
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, hsl(var(--card)) 94%, var(--seo-home-accent) 6%),
+      hsl(var(--card))
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 4px 0 color-mix(in srgb, var(--seo-home-accent) 13%, hsl(var(--card))),
+    0 12px 28px rgba(30, 64, 175, 0.07);
+}
+
+.menu-web .seo-home-section--games {
+  --seo-home-accent: #7c3aed;
+  --seo-home-accent-strong: #6d28d9;
+}
+
+.menu-web .seo-home-section--features {
+  --seo-home-accent: #0891b2;
+  --seo-home-accent-strong: #0e7490;
+}
+
+.menu-web .seo-home-section--complete-guide {
+  --seo-home-accent: #d97706;
+  --seo-home-accent-strong: #b45309;
+}
+
+.menu-web .seo-home-section--popular-guide {
+  --seo-home-accent: #db2777;
+  --seo-home-accent-strong: #be185d;
+}
+
+.menu-web .seo-home-section--learning-steps {
+  --seo-home-accent: #0f766e;
+  --seo-home-accent-strong: #0f766e;
+}
+
+.menu-web .seo-home-section-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 0.85rem;
+}
+
+.menu-web .seo-home-section-icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 3.25rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--seo-home-accent) 24%, white);
+  border-radius: 1.1rem;
+  color: var(--seo-home-accent-strong);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--seo-home-accent) 9%, white),
+    color-mix(in srgb, var(--seo-home-accent) 19%, white)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 0 color-mix(in srgb, var(--seo-home-accent) 18%, white);
+}
+
+.menu-web .seo-home-section-icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  stroke-width: 2.2;
+}
+
+.menu-web .seo-home-section-heading-copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.menu-web .seo-home-section-eyebrow {
+  color: var(--seo-home-accent-strong);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+}
+
+.menu-web .seo-home-section h3 {
+  margin: 0;
+  color: var(--seo-home-accent-strong);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.menu-web .seo-home-section-mark {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  color: color-mix(in srgb, var(--seo-home-accent) 24%, transparent);
+  font-size: clamp(1.2rem, 3vw, 2.15rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+
+.menu-web .seo-home-section > p {
+  position: relative;
+  z-index: 1;
+  max-width: 72ch;
+  margin: 0;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.menu-web .seo-home-section ul {
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.menu-web .seo-home-section li {
+  border-color: color-mix(in srgb, var(--seo-home-accent) 19%, hsl(var(--border)));
+  border-radius: 17px;
+  padding: 1rem;
+  background: color-mix(in srgb, hsl(var(--card)) 93%, var(--seo-home-accent) 7%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.menu-web .seo-home-section li a {
+  color: var(--seo-home-accent-strong);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.menu-web .seo-home-section li a:hover {
+  text-decoration: underline;
+}
+
+.menu-web .seo-home-section li a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--seo-home-accent);
+  outline-offset: 3px;
+}
+
+.menu-web .seo-home-section li > span {
+  color: #475569;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.menu-web .seo-home-subgroup {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px dashed color-mix(in srgb, var(--seo-home-accent) 32%, hsl(var(--border)));
+}
+
+.menu-web .seo-home-subgroup-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.menu-web .seo-home-subgroup-icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: 0 0 2.2rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--seo-home-accent) 20%, hsl(var(--border)));
+  border-radius: 0.75rem;
+  color: var(--seo-home-accent-strong);
+  background: color-mix(in srgb, hsl(var(--card)) 84%, var(--seo-home-accent) 16%);
+}
+
+.menu-web .seo-home-subgroup-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.menu-web .seo-home-subgroup h4 {
+  margin: 0;
+  color: var(--seo-home-accent-strong);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.menu-web .seo-home-subgroup-mark {
+  margin-left: auto;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--seo-home-accent) 20%, hsl(var(--border)));
+  border-radius: 999px;
+  color: var(--seo-home-accent-strong);
+  background: color-mix(in srgb, hsl(var(--card)) 84%, var(--seo-home-accent) 16%);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.menu-web .seo-game-preview {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.1rem;
+  padding: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--seo-home-accent) 22%, hsl(var(--border)));
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, hsl(var(--card)) 86%, var(--seo-home-accent) 14%);
+}
+
+.menu-web .seo-game-preview__window {
+  max-width: 46rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--seo-home-accent) 20%, hsl(var(--border)));
+  border-radius: 1rem;
+  background: hsl(var(--background));
+  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.1);
+}
+
+.menu-web .seo-game-preview__topbar,
+.menu-web .seo-game-preview__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.menu-web .seo-game-preview__brand,
+.menu-web .seo-game-preview__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--seo-home-accent-strong);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.menu-web .seo-game-preview__brand svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.menu-web .seo-game-preview__live {
+  padding: 0.22rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--seo-home-accent) 12%, hsl(var(--card)));
+  letter-spacing: 0.06em;
+}
+
+.menu-web .seo-game-preview__live span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+}
+
+.menu-web .seo-game-preview__board {
+  position: relative;
+  height: clamp(7rem, 18vw, 9.5rem);
+  overflow: hidden;
+  border-block: 1px solid color-mix(in srgb, var(--seo-home-accent) 14%, hsl(var(--border)));
+  background-color: color-mix(in srgb, hsl(var(--background)) 91%, var(--seo-home-accent) 9%);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--seo-home-accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--seo-home-accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.menu-web .seo-game-preview__equation {
+  position: absolute;
+  top: 17%;
+  left: 43%;
+  color: var(--seo-home-accent-strong);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  animation: seo-game-equation-float 2.8s ease-in-out infinite;
+}
+
+.menu-web .seo-game-preview__math {
+  position: absolute;
+  color: color-mix(in srgb, var(--seo-home-accent) 48%, transparent);
+  font-size: 1.3rem;
+  font-weight: 900;
+  animation: seo-game-math-float 3.4s ease-in-out infinite;
+}
+
+.menu-web .seo-game-preview__math--pi {
+  top: 22%;
+  left: 16%;
+}
+
+.menu-web .seo-game-preview__math--root {
+  top: 16%;
+  right: 12%;
+  animation-delay: -1.7s;
+}
+
+.menu-web .seo-game-preview__runner {
+  position: absolute;
+  bottom: 17%;
+  left: 17%;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--seo-home-accent) 32%, white);
+  border-radius: 0.85rem;
+  color: white;
+  background: linear-gradient(145deg, #a78bfa, #6d28d9);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--seo-home-accent) 25%, transparent);
+  animation: seo-game-runner-bounce 1.05s ease-in-out infinite;
+}
+
+.menu-web .seo-game-preview__runner svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.menu-web .seo-game-preview__obstacle {
+  position: absolute;
+  bottom: 18%;
+  left: 78%;
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid #f59e0b;
+  border-radius: 0.5rem;
+  color: #92400e;
+  background: #fef3c7;
+  font-weight: 900;
+  animation: seo-game-obstacle-cross 3.8s ease-in-out infinite;
+}
+
+.menu-web .seo-game-preview__track {
+  position: absolute;
+  right: 0;
+  bottom: 12%;
+  left: 0;
+  height: 2px;
+  background: color-mix(in srgb, var(--seo-home-accent) 35%, transparent);
+}
+
+.menu-web .seo-game-preview__caption {
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.menu-web .seo-game-preview__points {
+  color: #15803d;
+  font-weight: 900;
+}
+
+[data-theme="dark"] .menu-web .seo-home-section > p,
+[data-theme="dark"] .menu-web .seo-home-section li > span,
+[data-theme="dark"] .menu-web .seo-game-preview__caption,
+[data-theme="ocean"] .menu-web .seo-home-section > p,
+[data-theme="ocean"] .menu-web .seo-home-section li > span,
+[data-theme="ocean"] .menu-web .seo-game-preview__caption {
+  color: #e2e8f0;
+}
+
+@keyframes seo-game-runner-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-0.55rem) rotate(5deg);
+  }
+}
+
+@keyframes seo-game-obstacle-cross {
+  0% {
+    left: 78%;
+    opacity: 0;
+  }
+  10%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    left: 20%;
+    opacity: 0;
+  }
+}
+
+@keyframes seo-game-equation-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.35rem);
+  }
+}
+
+@keyframes seo-game-math-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  50% {
+    transform: translateY(-0.4rem) rotate(7deg);
+  }
+}
+
+@media (hover: hover) {
+  .menu-web .seo-home-section li:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--seo-home-accent) 42%, hsl(var(--border)));
+    box-shadow: 0 7px 16px color-mix(in srgb, var(--seo-home-accent) 12%, transparent);
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-web .seo-home-section-mark {
+    font-size: 1.15rem;
+  }
+
+  .menu-web .seo-home-section-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-basis: 2.8rem;
+  }
+
+  .menu-web .seo-game-preview__topbar,
+  .menu-web .seo-game-preview__caption {
+    padding-inline: 0.6rem;
+  }
+
+  .menu-web .seo-game-preview__brand,
+  .menu-web .seo-game-preview__live {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-web .seo-game-preview *,
+  .menu-web .seo-home-section li {
+    animation: none !important;
+    transition: none !important;
+  }
+}
