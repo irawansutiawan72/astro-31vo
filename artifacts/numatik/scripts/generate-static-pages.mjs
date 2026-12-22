@@ -255,6 +255,16 @@ function buildHtml(template, page, content, siteUrl) {
   html = setMeta(html, "twitter:title", page.title);
   html = setMeta(html, "twitter:description", page.description);
   html = setMeta(html, "twitter:image", new URL("/logo-numatik.png", siteUrl).toString());
+  const shouldNoIndex =
+    page.route.startsWith("/numatik-gamez/umum/") ||
+    page.route.startsWith("/game/") ||
+    page.route.startsWith("/ruang-untuk-guru/numatik-game/") ||
+    page.route === "/exam-browser" ||
+    page.route.startsWith("/exam-browser/") ||
+    /^\/tka\/(?:try-out-|paket-|soal-asli-|sma-soal-asli-)/.test(page.route);
+  if (shouldNoIndex) {
+    html = setMeta(html, "robots", "noindex");
+  }
   const canonical = `<link rel="canonical" href="${escapeHtml(new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString())}" />`;
   const canonicalPattern = /<link\s+rel="canonical"[^>]*>/i;
   html = canonicalPattern.test(html)
