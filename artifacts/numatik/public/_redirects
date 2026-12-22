@@ -1,0 +1,35 @@
+/ruang-untuk-guru/sma/buku-animasi/* /sma/buku-animasi/:splat 301
+/ruang-untuk-guru/sma/buku-animasi /sma/buku-animasi 301
+
+/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/* /sma/tugas-latihan-mandiri/:splat 301
+/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri /sma/tugas-latihan-mandiri 301
+
+/ruang-untuk-guru/sma/lkpd/* /sma/lkpd/:splat 301
+/ruang-untuk-guru/sma/lkpd /sma/lkpd 301
+
+/ruang-untuk-guru/sma/olimpiade/* /sma/olimpiade/:splat 301
+/ruang-untuk-guru/sma/olimpiade /sma/olimpiade 301
+
+/ruang-untuk-guru/sma/intensif-utbk-snbt/* /sma/intensif-utbk-snbt/:splat 301
+/ruang-untuk-guru/sma/intensif-utbk-snbt /sma/intensif-utbk-snbt 301
+
+/ruang-untuk-guru/sma/tes-kemampuan-akademik/* /sma/tka/:splat 301
+/ruang-untuk-guru/sma/tes-kemampuan-akademik /sma/tka 301
+
+/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/* /sma/persiapan-ujian-mandiri-ptn/:splat 301
+/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn /sma/persiapan-ujian-mandiri-ptn 301
+
+/buku-animasi-matematika/sd/* /sd/buku-animasi/:splat 301
+/buku-animasi-matematika/sd /sd/buku-animasi 301
+
+/tugas-latihan-mandiri/sd/* /sd/tugas-latihan-mandiri/:splat 301
+/tugas-latihan-mandiri/sd /sd/tugas-latihan-mandiri 301
+
+/lkpd/sd/* /sd/lkpd/:splat 301
+/lkpd/sd /sd/lkpd 301
+
+/bank-soal/sd/* /sd/bank-soal/:splat 301
+/bank-soal/sd /sd/bank-soal 301
+
+/uji-mandiri/sd/* /sd/uji-mandiri/:splat 301
+/uji-mandiri/sd /sd/uji-mandiri 301
