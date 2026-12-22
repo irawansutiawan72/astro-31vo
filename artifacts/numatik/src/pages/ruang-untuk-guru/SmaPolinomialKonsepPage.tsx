@@ -7,7 +7,7 @@ import Starfield from "@/components/Starfield";
 
 const InlineMath = ({ math }: { math: string }) => <KatexInlineMath math={math} />;
 
-const PAGE_PATH = "/ruang-untuk-guru/sma/buku-animasi/polinomial";
+const PAGE_PATH = "/sma/buku-animasi/polinomial";
 
 const lessonMap = [
   ["polinomial-konsep", "Konsep dan bentuk polinomial"],

@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import PageNavigation from "@/components/PageNavigation";
 import Starfield from "@/components/Starfield";
 
-const MENU_PATH = "/ruang-untuk-guru/sma/buku-animasi/polinomial";
+const MENU_PATH = "/sma/buku-animasi/polinomial";
 const InlineMath = ({ math }: { math: string }) => <KatexInlineMath math={math} />;
 
 function Equation({ math, label }: { math: string; label?: string }) {

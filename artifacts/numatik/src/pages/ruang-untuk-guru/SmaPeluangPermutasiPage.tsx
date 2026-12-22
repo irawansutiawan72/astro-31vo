@@ -130,8 +130,8 @@ const SmaPeluangPermutasiPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden gradient-space">
       <PageNavigation
-        prevPath="/ruang-untuk-guru/sma/buku-animasi/peluang"
-        nextPath="/ruang-untuk-guru/sma/buku-animasi/peluang/kombinasi"
+        prevPath="/sma/buku-animasi/peluang"
+        nextPath="/sma/buku-animasi/peluang/kombinasi"
       />
       <Starfield />
       <main className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">

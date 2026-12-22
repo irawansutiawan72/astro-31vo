@@ -7,7 +7,7 @@ import Starfield from "@/components/Starfield";
 
 const InlineMath = ({ math }: { math: string }) => <KatexInlineMath math={math} />;
 
-const MENU_PATH = "/ruang-untuk-guru/sma/buku-animasi/polinomial";
+const MENU_PATH = "/sma/buku-animasi/polinomial";
 
 function Equation({ math, label }: { math: string; label?: string }) {
   return (

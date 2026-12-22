@@ -1526,7 +1526,7 @@ const SmaStatistikaBivariatDiagramPencarPage = () => {
   return (
     <div className="animation-submaterial-route sma-statistika-route relative min-h-[100dvh] overflow-hidden bg-[#080f1e] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat" />
+      <PageNavigation prevPath="/sma/buku-animasi/statistika-data-bivariat" />
       <main className="relative z-10 mx-auto w-full max-w-3xl space-y-6 px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
         <header className="overflow-hidden rounded-3xl border border-cyan-200/20 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 p-5 shadow-2xl shadow-cyan-950/20 sm:p-8">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-300/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-cyan-100">

@@ -110,7 +110,7 @@ const SmaPeluangEkspansiBinomialPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden gradient-space">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/peluang" />
+      <PageNavigation prevPath="/sma/buku-animasi/peluang" />
       <main className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
         <header className="mx-auto mb-9 max-w-4xl pt-20 text-center sm:pt-0" data-testid="lesson-header">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-200/[.06] px-3 py-1.5 font-body text-[10px] font-black uppercase tracking-[.2em] text-cyan-100"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" />Peluang · Pola yang terus berkembang</div>

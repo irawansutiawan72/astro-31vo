@@ -84,7 +84,7 @@ const SmaIntensifUtbkPenalaranUmumPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden gradient-space text-white">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif" />
+      <PageNavigation prevPath="/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif" />
       <main className="relative z-10 mx-auto w-full max-w-3xl px-4 py-10">
         <Target className="mx-auto mb-4 h-12 w-12 text-primary" aria-hidden="true" />
         <h1 className="mb-2 text-center font-display text-2xl font-bold text-primary text-glow-cyan md:text-3xl">
@@ -142,7 +142,7 @@ const SmaIntensifUtbkPenalaranUmumPage = () => {
         <div className="text-center">
           <button
             type="button"
-            onClick={() => navigate("/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif")}
+            onClick={() => navigate("/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif")}
             className="inline-flex items-center gap-2 font-body text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

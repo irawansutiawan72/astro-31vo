@@ -436,7 +436,7 @@ const SmaEksponenLogaritmaPage = () => {
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden gradient-space text-white">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma" />
+      <PageNavigation prevPath="/sma/buku-animasi/eksponen-dan-logaritma" />
 
       <main className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-14 pt-10">
         <BookOpen className="mx-auto mb-3 h-10 w-10 text-primary" />

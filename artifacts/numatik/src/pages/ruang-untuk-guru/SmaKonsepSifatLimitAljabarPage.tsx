@@ -735,7 +735,7 @@ const SmaKonsepSifatLimitAljabarPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#070d1a] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi" />
+      <PageNavigation prevPath="/sma/buku-animasi/limit-fungsi" />
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-6 px-4 pb-24 pt-8 sm:px-7 sm:pt-12">
         <header className="relative overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-gradient-to-br from-cyan-950 via-indigo-950 to-fuchsia-950 px-5 py-8 shadow-2xl shadow-cyan-950/30 sm:px-9 sm:py-11">
           <div className="absolute -right-10 -top-20 h-64 w-64 rounded-full border border-cyan-200/10" />

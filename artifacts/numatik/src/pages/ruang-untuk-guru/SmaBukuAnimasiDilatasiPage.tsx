@@ -1984,7 +1984,7 @@ const SmaBukuAnimasiDilatasiPage = () => {
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri" />
+      <PageNavigation prevPath="/sma/buku-animasi/transformasi-geometri" />
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
         <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
         <h1 className="font-display text-xl md:text-2xl font-bold text-primary text-glow-cyan mb-2 text-center">
@@ -3141,7 +3141,7 @@ const SmaBukuAnimasiDilatasiPage = () => {
 
         <div className="mt-8 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri"); }}
+            onClick={() => { playPopSound(); navigate("/sma/buku-animasi/transformasi-geometri"); }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             {dt.kembaliTransformasi}

@@ -321,7 +321,7 @@ const SmaPertidaksamaanTrigonometriPage = () => (
   <div className="sma-trigonometry-route relative min-h-screen overflow-x-hidden bg-[#080d22] text-white">
     <Starfield />
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,_rgba(14,165,233,0.19),_transparent_68%)]" />
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri" />
+    <PageNavigation prevPath="/sma/buku-animasi/perbandingan-trigonometri" />
     <main className="relative z-10 mx-auto w-full max-w-5xl px-3 pb-16 pt-16 sm:px-5 sm:pt-20">
       <header className="relative mb-5 overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-gradient-to-br from-[#153b60] via-[#17254a] to-[#39244a] p-5 shadow-2xl shadow-indigo-950/40 sm:p-8 md:p-10">
         <div className="pointer-events-none absolute -right-8 -top-10 h-44 w-44 rounded-full border-[22px] border-cyan-200/10" />

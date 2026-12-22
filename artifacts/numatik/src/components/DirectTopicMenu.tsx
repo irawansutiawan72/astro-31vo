@@ -229,9 +229,9 @@ export default function DirectTopicMenu({
                                                 ? SD_GRADE_6_TOPIC_ROUTES[chapterIndex]?.[topicIndex]
                                                 : undefined;
                                   const topicPath = isSdLkpd
-                                    ? `/lkpd/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
+                                    ? `/sd/lkpd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
                                     : isSdPractice
-                                      ? `/tugas-latihan-mandiri/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
+                                      ? `/sd/tugas-latihan-mandiri/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
                                       : isSdGame
                                         ? `/numatik-gamez/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
                                         : bookTopicPath;

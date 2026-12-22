@@ -101,7 +101,7 @@ const SmaLKPDPage = () => {
   const percentage = questions ? Math.round((score / questions.length) * 100) : 0;
 
   if (!topic || !subtopic || !questions) {
-    return <Navigate to="/ruang-untuk-guru/sma/lkpd" replace />;
+    return <Navigate to="/sma/lkpd" replace />;
   }
 
   const updateAnswer = (questionId: string, value: Answer) => {
@@ -193,7 +193,7 @@ const SmaLKPDPage = () => {
   return (
     <div className="relative min-h-screen overflow-hidden gradient-space text-white">
       <Starfield />
-      <PageNavigation prevPath={`/ruang-untuk-guru/sma/lkpd/${topicSlug}`} />
+      <PageNavigation prevPath={`/sma/lkpd/${topicSlug}`} />
       <main className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-20 pt-16">
         <header className="mb-8 text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-100">
@@ -523,7 +523,7 @@ const SmaLKPDPage = () => {
               </button>
               <button
                 type="button"
-                onClick={() => navigate(`/ruang-untuk-guru/sma/lkpd/${topicSlug}`)}
+                onClick={() => navigate(`/sma/lkpd/${topicSlug}`)}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-cyan-200/25 px-5 py-3 font-semibold text-cyan-100 transition-colors hover:bg-cyan-500/10"
               >
                 <ArrowLeft className="h-4 w-4" />

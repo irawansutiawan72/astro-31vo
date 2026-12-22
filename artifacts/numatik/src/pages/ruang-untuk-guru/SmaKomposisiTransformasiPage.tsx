@@ -194,7 +194,7 @@ const SmaKomposisiTransformasiPage = () => (
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       }
     `}</style>
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri" />
+    <PageNavigation prevPath="/sma/buku-animasi/transformasi-geometri" />
     <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:pt-12 lg:px-10">
       <header className="composition-enter relative mb-10 overflow-hidden rounded-[2rem] border border-violet-100/15 bg-[linear-gradient(125deg,rgba(42,27,70,.97),rgba(17,24,48,.97)_58%,rgba(12,48,62,.94))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-9 sm:py-10">
         <div className="pointer-events-none absolute -right-10 -top-14 h-64 w-64 rounded-full border border-violet-100/10" />

@@ -4,7 +4,7 @@ import { SD_ANIMATED_BOOK_TOPICS, SD_GRADE_2_CHAPTER_TRANSLATIONS } from "@/data
 import type { SubmaterialEntry } from "@/data/mga-k7/types";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
-import { buildSDTopicGameQuestions } from "@/pages/tugas-latihan-mandiri/sd/SDPracticePage";
+import { buildSDTopicGameQuestions } from "./pages/tugas-latihan-mandiri/sd/SDPracticePage";
 
 const SubmaterialGameVariantsChooser = lazy(
   () => import("@/components/mga-k7/SubmaterialGameVariantsChooser"),

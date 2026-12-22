@@ -370,7 +370,7 @@ const SmaLimitTakHinggaAljabarPage = () => {
         .infinity-slide{animation:infinity-slide .45s ease-out both}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
       `}</style>
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi" />
+      <PageNavigation prevPath="/sma/buku-animasi/limit-fungsi" />
       <main className="relative z-10 mx-auto w-full max-w-6xl space-y-7 px-4 pb-24 pt-8 sm:px-7 sm:pt-12">
         <header className="relative overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-[linear-gradient(125deg,#08243a,#181735_55%,#4b1e48)] px-5 py-8 shadow-2xl sm:px-9 sm:py-11">
           <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full border border-cyan-100/10" />

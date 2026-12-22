@@ -111,9 +111,9 @@ const WebMenuRedirect = () => {
   );
 };
 
-const SMA_BOOKS_PATH = "/ruang-untuk-guru/sma/buku-animasi";
-const SMA_PRACTICE_PATH = "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri";
-const SMA_LKPD_PATH = "/ruang-untuk-guru/sma/lkpd";
+const SMA_BOOKS_PATH = "/sma/buku-animasi";
+const SMA_PRACTICE_PATH = "/sma/tugas-latihan-mandiri";
+const SMA_LKPD_PATH = "/sma/lkpd";
 const CONTENT_PATHS = {
   books: "/buku-animasi-matematika",
   practice: "/tugas-latihan-mandiri",
@@ -3968,16 +3968,16 @@ const AppInner = () => {
                   element={<ExamBrowserTryOut2Page />}
                 />
                 <Route
-                  path="/uji-mandiri/sd"
+                  path="/sd/uji-mandiri"
                   element={<UjiMandiriPage jenjangOverride="sd" />}
                 />
                 <Route path="/uji-mandiri" element={<UjiMandiriPage />} />
                 <Route
-                  path="/lkpd/sd/:grade/:chapterIndex/:topicIndex"
+                  path="/sd/lkpd/:grade/:chapterIndex/:topicIndex"
                   element={<SDWorksheetPage />}
                 />
                 <Route
-                  path="/lkpd/sd"
+                  path="/sd/lkpd"
                   element={<LKPDMenuPage jenjangOverride="sd" />}
                 />
                 <Route path="/lkpd" element={<LKPDMenuPage />} />
@@ -4577,49 +4577,49 @@ const AppInner = () => {
                     element={<Navigate to="/ruang-untuk-guru" replace />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt"
+                    path="/sma/intensif-utbk-snbt"
                     element={<SmaIntensifUtbkPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif"
+                    path="/sma/intensif-utbk-snbt/pengetahuan-kuantitatif"
                     element={<SmaIntensifUtbkPkPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2026"
+                    path="/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2026"
                     element={<SmaIntensifUtbkPk2026Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2025"
+                    path="/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2025"
                     element={<SmaIntensifUtbkPk2025Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2025-b"
+                    path="/sma/intensif-utbk-snbt/pengetahuan-kuantitatif/tahun-2025-b"
                     element={<SmaIntensifUtbkPk2025BPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika"
+                    path="/sma/intensif-utbk-snbt/penalaran-matematika"
                     element={<SmaIntensifUtbkPmPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika/tahun-2026"
+                    path="/sma/intensif-utbk-snbt/penalaran-matematika/tahun-2026"
                     element={<SmaIntensifUtbkPm2026Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif"
+                    path="/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif"
                     element={<SmaIntensifUtbkPuPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum"
+                    path="/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum"
                     element={<SmaIntensifUtbkPenalaranUmumPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn"
+                    path="/sma/persiapan-ujian-mandiri-ptn"
                     element={
                       <Navigate to="/sma/persiapan-ujian-mandiri-ptn" replace />
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
@@ -4628,7 +4628,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634"
@@ -4637,7 +4637,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
@@ -4646,7 +4646,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-b"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-b"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
@@ -4655,7 +4655,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
@@ -4664,7 +4664,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
@@ -4673,7 +4673,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
@@ -4682,7 +4682,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924"
@@ -4691,7 +4691,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-624"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-624"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
@@ -4700,7 +4700,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-923"
+                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-923"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
@@ -4709,7 +4709,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm"
+                    path="/sma/persiapan-ujian-mandiri-ptn/um-ugm"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
@@ -4718,7 +4718,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/um-ugm/tes-kemampuan-dasar-umum-2019"
+                    path="/sma/persiapan-ujian-mandiri-ptn/um-ugm/tes-kemampuan-dasar-umum-2019"
                     element={
                       <Navigate
                         to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
@@ -4727,7 +4727,7 @@ const AppInner = () => {
                     }
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/lkpd/:topicSlug/:subtopicSlug"
+                    path="/sma/lkpd/:topicSlug/:subtopicSlug"
                     element={<SmaLKPDPage />}
                   />
                   <Route
@@ -4739,535 +4739,535 @@ const AppInner = () => {
                     element={<SmaTopicMenuPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
                     element={<SmaEksponenLogaritmaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/konsep-integral-tak-tentu"
+                    path="/sma/buku-animasi/integral-fungsi/konsep-integral-tak-tentu"
                     element={<SmaKonsepIntegralTakTentuPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/integral-substitusi"
+                    path="/sma/buku-animasi/integral-fungsi/integral-substitusi"
                     element={<SmaIntegralSubstitusiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/integral-fungsi-trigonometri"
+                    path="/sma/buku-animasi/integral-fungsi-trigonometri/integral-fungsi-trigonometri"
                     element={<SmaIntegralFungsiTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/teknik-pengintegralan"
+                    path="/sma/buku-animasi/integral-fungsi-trigonometri/teknik-pengintegralan"
                     element={<SmaTeknikPengintegralanTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
+                    path="/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
                     element={<SmaPenerapanIntegralTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/integral-parsial"
+                    path="/sma/buku-animasi/integral-fungsi/integral-parsial"
                     element={<SmaIntegralParsialPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/integral-tentu-fungsi-aljabar"
+                    path="/sma/buku-animasi/integral-fungsi/integral-tentu-fungsi-aljabar"
                     element={<SmaIntegralTentuFungsiAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah"
+                    path="/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah"
                     element={<SmaPenerapanIntegralLuasDaerahPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar"
+                    path="/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar"
                     element={<SmaPenerapanIntegralVolumeBendaPutarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen"
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen"
                     element={<SmaEksponenLogaritmaLatihanPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
                     element={<SmaPersamaanEksponenLatihanPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma"
                     element={<SmaLogaritmaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/perbandingan-trigonometri-segitiga-siku-siku"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/perbandingan-trigonometri-segitiga-siku-siku"
                     element={<SmaPerbandinganTrigonometriSegitigaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/sudut-sudut-istimewa-dan-relasi-sudut"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/sudut-sudut-istimewa-dan-relasi-sudut"
                     element={<SmaSudutIstimewaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/penerapan-dan-pemodelan-trigonometri"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/penerapan-dan-pemodelan-trigonometri"
                     element={<SmaNilaiKuadranPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/identitas-dan-rumus-rumus-trigonometri"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/identitas-dan-rumus-rumus-trigonometri"
                     element={<SmaIdentitasTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/rumus-rumus-trigonometri"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/rumus-rumus-trigonometri"
                     element={<SmaRumusRumusTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/persamaan-trigonometri"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/persamaan-trigonometri"
                     element={<SmaPersamaanTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/pertidaksamaan-trigonometri"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/pertidaksamaan-trigonometri"
                     element={<SmaPertidaksamaanTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/grafik-fungsi-trigonometri"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/grafik-fungsi-trigonometri"
                     element={<SmaGrafikFungsiTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri/aturan-sinus-cosinus-dan-luas-segitiga"
+                    path="/sma/buku-animasi/perbandingan-trigonometri/aturan-sinus-cosinus-dan-luas-segitiga"
                     element={<SmaAturanSinusCosinusLuasSegitigaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/persamaan-logaritma"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/persamaan-logaritma"
                     element={<SmaPersamaanLogaritmaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/pertidaksamaan-logaritma"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/pertidaksamaan-logaritma"
                     element={<SmaPertidaksamaanLogaritmaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/bentuk-akar-dan-merasionalkan-penyebut"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/bentuk-akar-dan-merasionalkan-penyebut"
                     element={<SmaBentukAkarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/fungsi-eksponen"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/fungsi-eksponen"
                     element={<SmaFungsiEksponenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/persamaan-eksponen"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/persamaan-eksponen"
                     element={<SmaPersamaanEksponenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/pertidaksamaan-eksponen"
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/pertidaksamaan-eksponen"
                     element={<SmaPertidaksamaanEksponenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-eksponen/eksplorasi-fungsi-eksponen"
+                    path="/sma/buku-animasi/fungsi-eksponen/eksplorasi-fungsi-eksponen"
                     element={<SmaFungsiEksponenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret/barisan-dan-deret-aritmatika"
+                    path="/sma/buku-animasi/barisan-dan-deret/barisan-dan-deret-aritmatika"
                     element={<SmaBarisanDeretAritmetikaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret/barisan-dan-deret-geometri"
+                    path="/sma/buku-animasi/barisan-dan-deret/barisan-dan-deret-geometri"
                     element={<SmaBarisanDeretGeometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/barisan-dan-deret/deret-geometri-tak-hingga"
+                    path="/sma/buku-animasi/barisan-dan-deret/deret-geometri-tak-hingga"
                     element={<SmaDeretGeometriTakHinggaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/konsep-dasar-vektor"
+                    path="/sma/buku-animasi/vektor-dan-operasinya/konsep-dasar-vektor"
                     element={<SmaKonsepDasarVektorPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/konsep-dasar-vektor-r3"
+                    path="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/konsep-dasar-vektor-r3"
                     element={<SmaKonsepDasarVektorR3Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/operasi-vektor-r3"
+                    path="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/operasi-vektor-r3"
                     element={<SmaOperasiVektorR3Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/perkalian-vektor-r3"
+                    path="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/perkalian-vektor-r3"
                     element={<SmaPerkalianVektorR3Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/operasi-vektor-secara-geometris"
+                    path="/sma/buku-animasi/vektor-dan-operasinya/operasi-vektor-secara-geometris"
                     element={<SmaOperasiVektorPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/vektor-pada-sistem-koordinat-kartesius"
+                    path="/sma/buku-animasi/vektor-dan-operasinya/vektor-pada-sistem-koordinat-kartesius"
                     element={<SmaVektorPadaSistemKoordinatKartesiusPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/operasi-aljabar-pada-vektor"
+                    path="/sma/buku-animasi/vektor-dan-operasinya/operasi-aljabar-pada-vektor"
                     element={<SmaSudutAntaraDuaVektorPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/sudut-antara-dua-vektor-r3"
+                    path="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/sudut-antara-dua-vektor-r3"
                     element={<SmaSudutAntaraDuaVektorR3Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/vektor-dan-operasinya/proyeksi-vektor"
+                    path="/sma/buku-animasi/vektor-dan-operasinya/proyeksi-vektor"
                     element={<SmaProyeksiVektorPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/proyeksi-vektor-r3"
+                    path="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/proyeksi-vektor-r3"
                     element={<SmaProyeksiVektorR3Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/persamaan-garis-dan-bidang-datar-r3"
+                    path="/sma/buku-animasi/geometri-analitik-vektor-dimensi-tiga/persamaan-garis-dan-bidang-datar-r3"
                     element={<SmaPersamaanGarisBidangR3Page />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/translasi"
+                    path="/sma/buku-animasi/transformasi-geometri/translasi"
                     element={<SmaBukuAnimasiTranslasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/refleksi"
+                    path="/sma/buku-animasi/transformasi-geometri/refleksi"
                     element={<SmaBukuAnimasiRefleksiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/rotasi"
+                    path="/sma/buku-animasi/transformasi-geometri/rotasi"
                     element={<SmaBukuAnimasiRotasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/dilatasi"
+                    path="/sma/buku-animasi/transformasi-geometri/dilatasi"
                     element={<SmaBukuAnimasiDilatasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/transformasi-menggunakan-matriks"
+                    path="/sma/buku-animasi/transformasi-geometri/transformasi-menggunakan-matriks"
                     element={<SmaTransformasiMatriksPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/transformasi-geometri/komposisi-transformasi-geometri"
+                    path="/sma/buku-animasi/transformasi-geometri/komposisi-transformasi-geometri"
                     element={<SmaKomposisiTransformasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-logaritma"
+                    path="/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-logaritma"
                     element={<SmaFungsiLogaritmaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-aljabar"
+                    path="/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-aljabar"
                     element={<SmaFungsiAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-non-aljabar"
+                    path="/sma/buku-animasi/fungsi-dan-pemodelannya/fungsi-non-aljabar"
                     element={<SmaFungsiNonAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear/sistem-persamaan-linear-tiga-variabel"
+                    path="/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear/sistem-persamaan-linear-tiga-variabel"
                     element={<SmaSpltvPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear/sistem-pertidaksamaan-linear-dua-variabel"
+                    path="/sma/buku-animasi/sistem-persamaan-dan-pertidaksamaan-linear/sistem-pertidaksamaan-linear-dua-variabel"
                     element={<SmaSptdvPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/matriks/konsep-jenis-kesamaan-transpose-matriks"
+                    path="/sma/buku-animasi/matriks/konsep-jenis-kesamaan-transpose-matriks"
                     element={<SmaKonsepJenisKesamaanTransposeMatriksPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/matriks/operasi-aljabar-matriks"
+                    path="/sma/buku-animasi/matriks/operasi-aljabar-matriks"
                     element={<SmaOperasiAljabarMatriksPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/matriks/determinan-dan-invers-matriks"
+                    path="/sma/buku-animasi/matriks/determinan-dan-invers-matriks"
                     element={<SmaDeterminanInversMatriksPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/matriks/penerapan-matriks-pada-spl"
+                    path="/sma/buku-animasi/matriks/penerapan-matriks-pada-spl"
                     element={<SmaPenerapanMatriksPadaSPLPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/polinomial/konsep-dasar-dan-operasi-polinomial"
+                    path="/sma/buku-animasi/polinomial/konsep-dasar-dan-operasi-polinomial"
                     element={<SmaPolinomialKonsepPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/polinomial/nilai-polinomial-dan-metode-horner"
+                    path="/sma/buku-animasi/polinomial/nilai-polinomial-dan-metode-horner"
                     element={<SmaNilaiPolinomialHornerPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/polinomial/pembagian-polinomial"
+                    path="/sma/buku-animasi/polinomial/pembagian-polinomial"
                     element={<SmaPembagianPolinomialPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/polinomial/teorema-sisa-dan-teorema-faktor"
+                    path="/sma/buku-animasi/polinomial/teorema-sisa-dan-teorema-faktor"
                     element={<SmaPolinomialTeoremaFaktorPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/polinomial/persamaan-polinomial-dan-teorema-vieta"
+                    path="/sma/buku-animasi/polinomial/persamaan-polinomial-dan-teorema-vieta"
                     element={<SmaPersamaanPolinomialVietaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika/penyajian-data"
+                    path="/sma/buku-animasi/statistika/penyajian-data"
                     element={<SmaStatistikaPenyajianDataPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika/ukuran-pemusatan-data"
+                    path="/sma/buku-animasi/statistika/ukuran-pemusatan-data"
                     element={<SmaStatistikaUkuranPemusatanDataPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika/ukuran-letak-data"
+                    path="/sma/buku-animasi/statistika/ukuran-letak-data"
                     element={<SmaStatistikaUkuranLetakDataPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika/ukuran-penempatan-penyebaran-data"
+                    path="/sma/buku-animasi/statistika/ukuran-penempatan-penyebaran-data"
                     element={<SmaStatistikaUkuranPenyebaranDataPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/diagram-pencar"
+                    path="/sma/buku-animasi/statistika-data-bivariat/diagram-pencar"
                     element={<SmaStatistikaBivariatDiagramPencarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/membaca-pola-hubungan-dua-variabel"
+                    path="/sma/buku-animasi/statistika-data-bivariat/membaca-pola-hubungan-dua-variabel"
                     element={<SmaBivariatPolaHubunganPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/regresi-linear-metode-kuadrat-terkecil"
+                    path="/sma/buku-animasi/statistika-data-bivariat/regresi-linear-metode-kuadrat-terkecil"
                     element={<SmaBivariatRegresiLinearPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/memprediksi-data-dengan-garis-regresi"
+                    path="/sma/buku-animasi/statistika-data-bivariat/memprediksi-data-dengan-garis-regresi"
                     element={<SmaBivariatPrediksiRegresiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/analisis-korelasi"
+                    path="/sma/buku-animasi/statistika-data-bivariat/analisis-korelasi"
                     element={<SmaBivariatKorelasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/menafsirkan-data-secara-kritis"
+                    path="/sma/buku-animasi/statistika-data-bivariat/menafsirkan-data-secara-kritis"
                     element={<SmaBivariatInterpretasiKritisPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/asosiasi-data-kategorikal-tabel-dua-arah"
+                    path="/sma/buku-animasi/statistika-data-bivariat/asosiasi-data-kategorikal-tabel-dua-arah"
                     element={<SmaBivariatTabelDuaArahPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/statistika-data-bivariat/proyek-mini-data-sekitar-kita"
+                    path="/sma/buku-animasi/statistika-data-bivariat/proyek-mini-data-sekitar-kita"
                     element={<SmaBivariatProyekMiniPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/aturan-perkalian-dan-penjumlahan"
+                    path="/sma/buku-animasi/peluang/aturan-perkalian-dan-penjumlahan"
                     element={<SmaPeluangAturanPerkalianPenjumlahanPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/kombinasi"
+                    path="/sma/buku-animasi/peluang/kombinasi"
                     element={<SmaPeluangKombinasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/permutasi"
+                    path="/sma/buku-animasi/peluang/permutasi"
                     element={<SmaPeluangPermutasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/ekspansi-binomial"
+                    path="/sma/buku-animasi/peluang/ekspansi-binomial"
                     element={<SmaPeluangEkspansiBinomialPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/ruang-sampel-dan-distribusi-peluang-kejadian"
+                    path="/sma/buku-animasi/peluang/ruang-sampel-dan-distribusi-peluang-kejadian"
                     element={<SmaPeluangRuangSampelDistribusiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/frekuensi-harapan"
+                    path="/sma/buku-animasi/peluang/frekuensi-harapan"
                     element={<SmaPeluangFrekuensiHarapanKomplemenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/kejadian-majemuk"
+                    path="/sma/buku-animasi/peluang/kejadian-majemuk"
                     element={<SmaPeluangKejadianMajemukPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/peluang/komplemen-suatu-kejadian"
+                    path="/sma/buku-animasi/peluang/komplemen-suatu-kejadian"
                     element={<SmaPeluangFrekuensiHarapanKomplemenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/lingkaran/definisi-dan-bentuk-umum-persamaan-lingkaran"
+                    path="/sma/buku-animasi/lingkaran/definisi-dan-bentuk-umum-persamaan-lingkaran"
                     element={<SmaDefinisiBentukUmumPersamaanLingkaranPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/parabola"
+                    path="/sma/buku-animasi/irisan-kerucut/parabola"
                     element={<SmaParabolaIrisanKerucutPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/elips"
+                    path="/sma/buku-animasi/irisan-kerucut/elips"
                     element={<SmaElipsIrisanKerucutPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/hiperbola"
+                    path="/sma/buku-animasi/irisan-kerucut/hiperbola"
                     element={<SmaHiperbolaIrisanKerucutPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut/penerapan-irisan-kerucut"
+                    path="/sma/buku-animasi/irisan-kerucut/penerapan-irisan-kerucut"
                     element={<SmaPenerapanIrisanKerucutPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/lingkaran/kuasa-titik-terhadap-lingkaran-dan-garis"
+                    path="/sma/buku-animasi/lingkaran/kuasa-titik-terhadap-lingkaran-dan-garis"
                     element={<SmaKuasaTitikLingkaranDanGarisPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/lingkaran/persamaan-garis-singgung-lingkaran"
+                    path="/sma/buku-animasi/lingkaran/persamaan-garis-singgung-lingkaran"
                     element={<SmaPersamaanGarisSinggungLingkaranPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/lingkaran/hubungan-dua-lingkaran"
+                    path="/sma/buku-animasi/lingkaran/hubungan-dua-lingkaran"
                     element={<SmaHubunganDuaLingkaranPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/relasi-dan-fungsi"
+                    path="/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/relasi-dan-fungsi"
                     element={<SmaRelasiDanFungsiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/fungsi-invers"
+                    path="/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/fungsi-invers"
                     element={<SmaFungsiInversPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/fungsi-komposisi"
+                    path="/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/fungsi-komposisi"
                     element={<SmaFungsiKomposisiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/menyelesaikan-permasalahan-operasi-invers-komposisi-fungsi"
+                    path="/sma/buku-animasi/komposisi-fungsi-dan-fungsi-invers/menyelesaikan-permasalahan-operasi-invers-komposisi-fungsi"
                     element={<SmaPenerapanOperasiInversKomposisiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/kedudukan-titik-garis-dan-bidang-dalam-ruang"
+                    path="/sma/buku-animasi/geometri-ruang/kedudukan-titik-garis-dan-bidang-dalam-ruang"
                     element={<SmaGeometriRuangKedudukanPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/jarak-pada-bangun-ruang-1"
+                    path="/sma/buku-animasi/geometri-ruang/jarak-pada-bangun-ruang-1"
                     element={<SmaJarakPadaBangunRuangPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/jarak-pada-bangun-ruang-2"
+                    path="/sma/buku-animasi/geometri-ruang/jarak-pada-bangun-ruang-2"
                     element={<SmaJarakGarisBidangBangunRuangPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/sudut-pada-bangun-ruang"
+                    path="/sma/buku-animasi/geometri-ruang/sudut-pada-bangun-ruang"
                     element={<SmaSudutBangunRuangPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/proyeksi-pada-bidang"
+                    path="/sma/buku-animasi/geometri-ruang/proyeksi-pada-bidang"
                     element={<SmaProyeksiPadaBidangPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/geometri-ruang/masalah-yang-melibatkan-geometri-ruang"
+                    path="/sma/buku-animasi/geometri-ruang/masalah-yang-melibatkan-geometri-ruang"
                     element={<SmaMasalahGeometriRuangPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/konsep-dan-sifat-limit-fungsi-aljabar"
+                    path="/sma/buku-animasi/limit-fungsi/konsep-dan-sifat-limit-fungsi-aljabar"
                     element={<SmaKonsepSifatLimitAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/menentukan-nilai-limit-fungsi-aljabar"
+                    path="/sma/buku-animasi/limit-fungsi/menentukan-nilai-limit-fungsi-aljabar"
                     element={<SmaNilaiLimitTakTentuAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/limit-fungsi/limit-fungsi-tak-hingga"
+                    path="/sma/buku-animasi/limit-fungsi/limit-fungsi-tak-hingga"
                     element={<SmaLimitTakHinggaAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri"
+                    path="/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri"
                     element={<SmaLimitTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri-tak-hingga"
+                    path="/sma/buku-animasi/limit-dan-kontinuitas/limit-trigonometri-tak-hingga"
                     element={<SmaLimitTrigonometriTakHinggaPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi-trigonometri/turunan-trigonometri-dan-aturan-rantai"
+                    path="/sma/buku-animasi/turunan-fungsi-trigonometri/turunan-trigonometri-dan-aturan-rantai"
                     element={<SmaTurunanTrigonometriDasarAturanRantaiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi-trigonometri/garis-singgung-dan-garis-normal"
+                    path="/sma/buku-animasi/turunan-fungsi-trigonometri/garis-singgung-dan-garis-normal"
                     element={<SmaPenerapanTurunanTrigonometriPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/konsep-dan-sifat-turunan-fungsi-aljabar"
+                    path="/sma/buku-animasi/turunan-fungsi/konsep-dan-sifat-turunan-fungsi-aljabar"
                     element={<SmaKonsepSifatTurunanAljabarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/turunan-fungsi/penerapan-turunan-garis-singgung"
+                    path="/sma/buku-animasi/turunan-fungsi/penerapan-turunan-garis-singgung"
                     element={<SmaPenerapanTurunanPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/bentuk-umum-persamaan-kuadrat"
+                    path="/sma/buku-animasi/persamaan-kuadrat/bentuk-umum-persamaan-kuadrat"
                     element={<SmaBentukUmumPersamaanKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-pemfaktoran"
+                    path="/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-pemfaktoran"
                     element={<SmaAkarPersamaanKuadratPemfaktoranPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-rumus-kuadratik"
+                    path="/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-rumus-kuadratik"
                     element={<SmaRumusKuadratikPersamaanKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-pelengkap-kuadrat"
+                    path="/sma/buku-animasi/persamaan-kuadrat/akar-persamaan-kuadrat-dengan-pelengkap-kuadrat"
                     element={<SmaPelengkapKuadratPersamaanKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/diskriminan"
+                    path="/sma/buku-animasi/persamaan-kuadrat/diskriminan"
                     element={<SmaDiskriminanPersamaanKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/menyusun-persamaan-kuadrat-baru"
+                    path="/sma/buku-animasi/persamaan-kuadrat/menyusun-persamaan-kuadrat-baru"
                     element={<SmaMenyusunPersamaanKuadratBaruPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/persamaan-kuadrat/penerapan-persamaan-kuadrat-pada-permasalahan-kontekstual"
+                    path="/sma/buku-animasi/persamaan-kuadrat/penerapan-persamaan-kuadrat-pada-permasalahan-kontekstual"
                     element={<SmaPenerapanPersamaanKuadratKontekstualPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/bentuk-umum-karakteristik-grafik-fungsi-kuadrat"
+                    path="/sma/buku-animasi/fungsi-kuadrat/bentuk-umum-karakteristik-grafik-fungsi-kuadrat"
                     element={<SmaBentukUmumKarakteristikFungsiKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/titik-potong-terhadap-sumbu-sumbu"
+                    path="/sma/buku-animasi/fungsi-kuadrat/titik-potong-terhadap-sumbu-sumbu"
                     element={<SmaTitikPotongFungsiKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/sumbu-simetri-titik-puncak-optimum"
+                    path="/sma/buku-animasi/fungsi-kuadrat/sumbu-simetri-titik-puncak-optimum"
                     element={<SmaSumbuSimetriTitikPuncakFungsiKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/menggambar-grafik-fungsi-kuadrat"
+                    path="/sma/buku-animasi/fungsi-kuadrat/menggambar-grafik-fungsi-kuadrat"
                     element={<SmaMenggambarGrafikFungsiKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/menyusun-fungsi-kuadrat"
+                    path="/sma/buku-animasi/fungsi-kuadrat/menyusun-fungsi-kuadrat"
                     element={<SmaMenyusunFungsiKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/fungsi-kuadrat/penerapan-fungsi-kuadrat"
+                    path="/sma/buku-animasi/fungsi-kuadrat/penerapan-fungsi-kuadrat"
                     element={<SmaPenerapanFungsiKuadratPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/konsep-dan-bentuk-bilangan-kompleks"
+                    path="/sma/buku-animasi/bilangan-kompleks/konsep-dan-bentuk-bilangan-kompleks"
                     element={<SmaBilanganKompleksDasarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/operasi-aljabar-bilangan-kompleks"
+                    path="/sma/buku-animasi/bilangan-kompleks/operasi-aljabar-bilangan-kompleks"
                     element={<SmaBilanganKompleksOperasiPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/konjugat-dan-pembagian"
+                    path="/sma/buku-animasi/bilangan-kompleks/konjugat-dan-pembagian"
                     element={<SmaBilanganKompleksKonjugatPembagianPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/persamaan-kuadrat-berakar-kompleks"
+                    path="/sma/buku-animasi/bilangan-kompleks/persamaan-kuadrat-berakar-kompleks"
                     element={<SmaPersamaanKuadratAkarKompleksPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/bidang-kompleks-diagram-argand"
+                    path="/sma/buku-animasi/bilangan-kompleks/bidang-kompleks-diagram-argand"
                     element={<SmaBidangKompleksArgandPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/konjugat-modulus-dan-argumen"
+                    path="/sma/buku-animasi/bilangan-kompleks/konjugat-modulus-dan-argumen"
                     element={<SmaKompleksModulusArgumenPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/bentuk-polar-bilangan-kompleks"
+                    path="/sma/buku-animasi/bilangan-kompleks/bentuk-polar-bilangan-kompleks"
                     element={<SmaKompleksBentukPolarPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/teorema-de-moivre"
+                    path="/sma/buku-animasi/bilangan-kompleks/teorema-de-moivre"
                     element={<SmaKompleksDeMoivrePage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/akar-n-bentuk-eksponen-euler"
+                    path="/sma/buku-animasi/bilangan-kompleks/akar-n-bentuk-eksponen-euler"
                     element={<SmaKompleksAkarEulerPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks/polinomial-akar-kompleks-identitas-polinomial"
+                    path="/sma/buku-animasi/bilangan-kompleks/polinomial-akar-kompleks-identitas-polinomial"
                     element={<SmaKompleksPolinomialAkarPage />}
                   />
                   <Route
@@ -5275,11 +5275,11 @@ const AppInner = () => {
                     element={<Navigate to="/ruang-untuk-guru/sma" replace />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/olimpiade"
+                    path="/sma/olimpiade"
                     element={<Navigate to="/ruang-untuk-guru/sma" replace />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/tes-kemampuan-akademik"
+                    path="/sma/tka"
                     element={<Navigate to="/ruang-untuk-guru/sma" replace />}
                   />
                   <Route
@@ -5742,9 +5742,9 @@ const AppInner = () => {
                   path="/papan-peringkat"
                   element={<PapanPeringkatPage />}
                 />
-                <Route path="/bank-soal/sd" element={<BankSoalSDPage />} />
+                <Route path="/sd/bank-soal" element={<BankSoalSDPage />} />
                 <Route
-                  path="/bank-soal/sd/:grade/:chapterIndex"
+                  path="/sd/bank-soal/:grade/:chapterIndex"
                   element={<BankSoalSDPage />}
                 />
                 <Route path="/bank-soal" element={<BankSoalPage />} />
@@ -5919,11 +5919,11 @@ const AppInner = () => {
                   element={<Navigate to="/tugas-latihan-mandiri" replace />}
                 />
                 <Route
-                  path="/tugas-latihan-mandiri/sd/:grade/:chapterIndex/:topicIndex"
+                  path="/sd/tugas-latihan-mandiri/:grade/:chapterIndex/:topicIndex"
                   element={<SDPracticePage />}
                 />
                 <Route
-                  path="/tugas-latihan-mandiri/sd"
+                  path="/sd/tugas-latihan-mandiri"
                   element={<TugasLatihanMandiriPage jenjangOverride="sd" />}
                 />
                 <Route
@@ -7229,109 +7229,109 @@ const AppInner = () => {
                   element={<BukuAnimasiMatematikaPage />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membilang-benda-1-sampai-5"
+                  path="/sd/buku-animasi/membilang-benda-1-sampai-5"
                   element={<MembilangBenda1Sampai5Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membilang-benda-6-sampai-10"
+                  path="/sd/buku-animasi/membilang-benda-6-sampai-10"
                   element={<MembilangBenda6Sampai10Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membilang-11-sampai-15"
+                  path="/sd/buku-animasi/membilang-11-sampai-15"
                   element={<Membilang11Sampai15Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membilang-16-sampai-20"
+                  path="/sd/buku-animasi/membilang-16-sampai-20"
                   element={<Membilang16Sampai20Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membaca-menulis-lambang-bilangan-1-sampai-10"
+                  path="/sd/buku-animasi/membaca-menulis-lambang-bilangan-1-sampai-10"
                   element={<MembacaMenulisLambangBilangan1Sampai10Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membaca-menulis-lambang-bilangan-11-sampai-20"
+                  path="/sd/buku-animasi/membaca-menulis-lambang-bilangan-11-sampai-20"
                   element={<MembacaMenulisLambangBilangan11Sampai20Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membandingkan-banyak-benda"
+                  path="/sd/buku-animasi/membandingkan-banyak-benda"
                   element={<MembandingkanBanyakBendaPage />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membandingkan-mengurutkan-bilangan-sampai-20"
+                  path="/sd/buku-animasi/membandingkan-mengurutkan-bilangan-sampai-20"
                   element={<MembandingkanMengurutkanBilanganSampai20Page />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/mengurutkan-bilangan"
+                  path="/sd/buku-animasi/mengurutkan-bilangan"
                   element={<MengurutkanBilanganPage />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/konsep-menjumlah-menggabung-benda"
+                  path="/sd/buku-animasi/konsep-menjumlah-menggabung-benda"
                   element={
                     <PenjumlahanPenguranganSampai10Page lessonId="combine-objects" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/penjumlahan-gambar-garis-bilangan"
+                  path="/sd/buku-animasi/penjumlahan-gambar-garis-bilangan"
                   element={
                     <PenjumlahanPenguranganSampai10Page lessonId="addition-number-line" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/fakta-dasar-penjumlahan-sampai-10"
+                  path="/sd/buku-animasi/fakta-dasar-penjumlahan-sampai-10"
                   element={
                     <PenjumlahanPenguranganSampai10Page lessonId="addition-facts" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/konsep-mengurang-mengambil-memisah"
+                  path="/sd/buku-animasi/konsep-mengurang-mengambil-memisah"
                   element={
                     <PenjumlahanPenguranganSampai10Page lessonId="take-away" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/fakta-dasar-pengurangan-sampai-10"
+                  path="/sd/buku-animasi/fakta-dasar-pengurangan-sampai-10"
                   element={
                     <PenjumlahanPenguranganSampai10Page lessonId="subtraction-facts" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/cerita-sederhana-penjumlahan-pengurangan"
+                  path="/sd/buku-animasi/cerita-sederhana-penjumlahan-pengurangan"
                   element={
                     <PenjumlahanPenguranganSampai10Page lessonId="story-problems" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/penjumlahan-tanpa-menyimpan"
+                  path="/sd/buku-animasi/penjumlahan-tanpa-menyimpan"
                   element={
                     <PenjumlahanPenguranganSampai20Page lessonId="addition-no-carry" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/penjumlahan-dengan-strategi"
+                  path="/sd/buku-animasi/penjumlahan-dengan-strategi"
                   element={
                     <PenjumlahanPenguranganSampai20Page lessonId="addition-strategies" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/pengurangan-tanpa-meminjam"
+                  path="/sd/buku-animasi/pengurangan-tanpa-meminjam"
                   element={
                     <PenjumlahanPenguranganSampai20Page lessonId="subtraction-no-borrow" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/pengurangan-dengan-strategi"
+                  path="/sd/buku-animasi/pengurangan-dengan-strategi"
                   element={
                     <PenjumlahanPenguranganSampai20Page lessonId="subtraction-strategies" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/soal-cerita-penjumlahan-pengurangan-sampai-20"
+                  path="/sd/buku-animasi/soal-cerita-penjumlahan-pengurangan-sampai-20"
                   element={
                     <PenjumlahanPenguranganSampai20Page lessonId="story-problems" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-penjumlahan-tanpa-menyimpan"
+                  path="/sd/buku-animasi/kelas-2-penjumlahan-tanpa-menyimpan"
                   element={
                     <PenjumlahanPenguranganSampai20Page
                       key="k2-add-no-carry"
@@ -7340,7 +7340,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-penjumlahan-dengan-menyimpan"
+                  path="/sd/buku-animasi/kelas-2-penjumlahan-dengan-menyimpan"
                   element={
                     <PenjumlahanPenguranganSampai20Page
                       key="k2-add-with-carry"
@@ -7349,7 +7349,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-pengurangan-tanpa-meminjam"
+                  path="/sd/buku-animasi/kelas-2-pengurangan-tanpa-meminjam"
                   element={
                     <PenjumlahanPenguranganSampai20Page
                       key="k2-subtract-no-borrow"
@@ -7358,7 +7358,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-pengurangan-dengan-meminjam"
+                  path="/sd/buku-animasi/kelas-2-pengurangan-dengan-meminjam"
                   element={
                     <PenjumlahanPenguranganSampai20Page
                       key="k2-subtract-with-borrow"
@@ -7367,7 +7367,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-hubungan-penjumlahan-pengurangan"
+                  path="/sd/buku-animasi/kelas-2-hubungan-penjumlahan-pengurangan"
                   element={
                     <PenjumlahanPenguranganSampai20Page
                       key="k2-operation-family"
@@ -7376,37 +7376,37 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membandingkan-panjang-pendek"
+                  path="/sd/buku-animasi/membandingkan-panjang-pendek"
                   element={<PengukuranPanjangPage lessonId="compare-lengths" />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/mengukur-satuan-tidak-baku"
+                  path="/sd/buku-animasi/mengukur-satuan-tidak-baku"
                   element={
                     <PengukuranPanjangPage lessonId="nonstandard-units" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/mengukur-dengan-benda-lain"
+                  path="/sd/buku-animasi/mengukur-dengan-benda-lain"
                   element={<PengukuranPanjangPage lessonId="object-units" />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/pola-gambar-warna"
+                  path="/sd/buku-animasi/pola-gambar-warna"
                   element={
                     <PolaDanDataSederhanaPage lessonId="picture-patterns" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/pola-bilangan-sederhana"
+                  path="/sd/buku-animasi/pola-bilangan-sederhana"
                   element={
                     <PolaDanDataSederhanaPage lessonId="number-patterns" />
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/mengumpulkan-membaca-data-gambar"
+                  path="/sd/buku-animasi/mengumpulkan-membaca-data-gambar"
                   element={<PolaDanDataSederhanaPage lessonId="picture-data" />}
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/mengenal-bangun-datar"
+                  path="/sd/buku-animasi/mengenal-bangun-datar"
                   element={
                     <MengenalBentukPage
                       key="plane-shapes"
@@ -7415,7 +7415,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/ciri-ciri-bangun-datar"
+                  path="/sd/buku-animasi/ciri-ciri-bangun-datar"
                   element={
                     <MengenalBentukPage
                       key="plane-features"
@@ -7424,7 +7424,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-mengenal-bangun-datar"
+                  path="/sd/buku-animasi/kelas-2-mengenal-bangun-datar"
                   element={
                     <MengenalBentukPage
                       key="k2-plane-shapes"
@@ -7433,7 +7433,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-ciri-bangun-datar"
+                  path="/sd/buku-animasi/kelas-2-ciri-bangun-datar"
                   element={
                     <MengenalBentukPage
                       key="k2-plane-features"
@@ -7442,7 +7442,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-menyusun-membagi-bangun-datar"
+                  path="/sd/buku-animasi/kelas-2-menyusun-membagi-bangun-datar"
                   element={
                     <MengenalBentukPage
                       key="k2-plane-compose-split"
@@ -7451,7 +7451,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-perkalian-penjumlahan-berulang"
+                  path="/sd/buku-animasi/kelas-2-perkalian-penjumlahan-berulang"
                   element={
                     <PerkalianPembagianKelas2Page
                       key="k2-multiplication-as-repeated-addition"
@@ -7460,7 +7460,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-perkalian-2-3"
+                  path="/sd/buku-animasi/kelas-2-perkalian-2-3"
                   element={
                     <PerkalianPembagianKelas2Page
                       key="k2-multiplication-2-3"
@@ -7469,7 +7469,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-perkalian-4-5"
+                  path="/sd/buku-animasi/kelas-2-perkalian-4-5"
                   element={
                     <PerkalianPembagianKelas2Page
                       key="k2-multiplication-4-5"
@@ -7478,7 +7478,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-perkalian-6-10"
+                  path="/sd/buku-animasi/kelas-2-perkalian-6-10"
                   element={
                     <PerkalianPembagianKelas2Page
                       key="k2-multiplication-6-10"
@@ -7487,7 +7487,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-pembagian-sama-banyak"
+                  path="/sd/buku-animasi/kelas-2-pembagian-sama-banyak"
                   element={
                     <PerkalianPembagianKelas2Page
                       key="k2-equal-sharing-division"
@@ -7496,7 +7496,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-hubungan-perkalian-pembagian"
+                  path="/sd/buku-animasi/kelas-2-hubungan-perkalian-pembagian"
                   element={
                     <PerkalianPembagianKelas2Page
                       key="k2-multiplication-division-family"
@@ -7505,7 +7505,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-pengukuran-panjang-cm-m"
+                  path="/sd/buku-animasi/kelas-2-pengukuran-panjang-cm-m"
                   element={
                     <PengukuranPanjangBeratKelas2Page
                       key="k2-standard-length-units"
@@ -7514,7 +7514,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-perbandingan-estimasi-panjang"
+                  path="/sd/buku-animasi/kelas-2-perbandingan-estimasi-panjang"
                   element={
                     <PengukuranPanjangBeratKelas2Page
                       key="k2-compare-estimate-length"
@@ -7523,7 +7523,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-berat-satuan-tidak-baku"
+                  path="/sd/buku-animasi/kelas-2-berat-satuan-tidak-baku"
                   element={
                     <PengukuranPanjangBeratKelas2Page
                       key="k2-nonstandard-weight"
@@ -7532,7 +7532,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-berat-kg-gram"
+                  path="/sd/buku-animasi/kelas-2-berat-kg-gram"
                   element={
                     <PengukuranPanjangBeratKelas2Page
                       key="k2-standard-weight-units"
@@ -7541,7 +7541,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-waktu-jam-penuh-setengah"
+                  path="/sd/buku-animasi/kelas-2-waktu-jam-penuh-setengah"
                   element={
                     <WaktuKelas2Page
                       key="k2-read-hour-half-hour"
@@ -7550,7 +7550,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-waktu-membaca-menit"
+                  path="/sd/buku-animasi/kelas-2-waktu-membaca-menit"
                   element={
                     <WaktuKelas2Page
                       key="k2-read-clock-minutes"
@@ -7559,7 +7559,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-waktu-hari-minggu-bulan"
+                  path="/sd/buku-animasi/kelas-2-waktu-hari-minggu-bulan"
                   element={
                     <WaktuKelas2Page
                       key="k2-days-weeks-months"
@@ -7568,7 +7568,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-mengenal-bangun-ruang"
+                  path="/sd/buku-animasi/kelas-2-mengenal-bangun-ruang"
                   element={
                     <BangunRuangDataKelas2Page
                       key="k2-solid-shapes"
@@ -7577,7 +7577,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-ciri-bangun-ruang"
+                  path="/sd/buku-animasi/kelas-2-ciri-bangun-ruang"
                   element={
                     <BangunRuangDataKelas2Page
                       key="k2-solid-features"
@@ -7586,7 +7586,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-mengumpulkan-menyajikan-data"
+                  path="/sd/buku-animasi/kelas-2-mengumpulkan-menyajikan-data"
                   element={
                     <BangunRuangDataKelas2Page
                       key="k2-collect-display-data"
@@ -7595,7 +7595,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-membaca-data-latihan"
+                  path="/sd/buku-animasi/kelas-2-membaca-data-latihan"
                   element={
                     <BangunRuangDataKelas2Page
                       key="k2-read-data"
@@ -7606,33 +7606,33 @@ const AppInner = () => {
                 {GRADE_3_LESSON_ID_GROUPS.flat().map((lessonId) => (
                   <Route
                     key={lessonId}
-                    path={`/buku-animasi-matematika/sd/kelas-3/${lessonId}`}
+                    path={`/sd/buku-animasi/kelas-3/${lessonId}`}
                     element={<Kelas3Page key={lessonId} lessonId={lessonId} />}
                   />
                 ))}
                 {GRADE_4_LESSON_ID_GROUPS.flat().map((lessonId) => (
                   <Route
                     key={lessonId}
-                    path={`/buku-animasi-matematika/sd/kelas-4/${lessonId}`}
+                    path={`/sd/buku-animasi/kelas-4/${lessonId}`}
                     element={<Kelas4Page key={lessonId} lessonId={lessonId} />}
                   />
                 ))}
                 {GRADE_5_LESSON_ID_GROUPS.flat().map((lessonId) => (
                   <Route
                     key={lessonId}
-                    path={`/buku-animasi-matematika/sd/kelas-5/${lessonId}`}
+                    path={`/sd/buku-animasi/kelas-5/${lessonId}`}
                     element={<Kelas5Page key={lessonId} lessonId={lessonId} />}
                   />
                 ))}
                 {GRADE_6_LESSON_ID_GROUPS.flat().map((lessonId) => (
                   <Route
                     key={lessonId}
-                    path={`/buku-animasi-matematika/sd/kelas-6/${lessonId}`}
+                    path={`/sd/buku-animasi/kelas-6/${lessonId}`}
                     element={<Kelas6Page key={lessonId} lessonId={lessonId} />}
                   />
                 ))}
                 <Route
-                  path="/buku-animasi-matematika/sd/mengenal-bangun-ruang"
+                  path="/sd/buku-animasi/mengenal-bangun-ruang"
                   element={
                     <MengenalBentukPage
                       key="solid-shapes"
@@ -7641,7 +7641,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/mengelompokkan-benda-berdasarkan-bentuk"
+                  path="/sd/buku-animasi/mengelompokkan-benda-berdasarkan-bentuk"
                   element={
                     <MengenalBentukPage
                       key="shape-groups"
@@ -7650,7 +7650,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membilang-21-sampai-50"
+                  path="/sd/buku-animasi/membilang-21-sampai-50"
                   element={
                     <MembilangSampai100Page
                       key="count-21-50"
@@ -7659,7 +7659,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membilang-51-sampai-100"
+                  path="/sd/buku-animasi/membilang-51-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="count-51-100"
@@ -7668,7 +7668,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membaca-menulis-bilangan-sampai-100"
+                  path="/sd/buku-animasi/membaca-menulis-bilangan-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="read-write-100"
@@ -7677,7 +7677,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/nilai-tempat-puluhan-satuan-sampai-100"
+                  path="/sd/buku-animasi/nilai-tempat-puluhan-satuan-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="place-value-100"
@@ -7686,7 +7686,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/membandingkan-mengurutkan-bilangan-sampai-100"
+                  path="/sd/buku-animasi/membandingkan-mengurutkan-bilangan-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="compare-order-100"
@@ -7695,7 +7695,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-membaca-menulis-sampai-100"
+                  path="/sd/buku-animasi/kelas-2-membaca-menulis-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="k2-read-write-100"
@@ -7704,7 +7704,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-nilai-tempat-sampai-100"
+                  path="/sd/buku-animasi/kelas-2-nilai-tempat-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="k2-place-value-100"
@@ -7713,7 +7713,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-membandingkan-sampai-100"
+                  path="/sd/buku-animasi/kelas-2-membandingkan-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="k2-compare-100"
@@ -7722,7 +7722,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-mengurutkan-pola-sampai-100"
+                  path="/sd/buku-animasi/kelas-2-mengurutkan-pola-sampai-100"
                   element={
                     <MembilangSampai100Page
                       key="k2-order-patterns-100"
@@ -7731,7 +7731,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-membilang-membaca-menulis-sampai-1000"
+                  path="/sd/buku-animasi/kelas-2-membilang-membaca-menulis-sampai-1000"
                   element={
                     <MembilangSampai100Page
                       key="k2-read-write-1000"
@@ -7740,7 +7740,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-nilai-tempat-sampai-1000"
+                  path="/sd/buku-animasi/kelas-2-nilai-tempat-sampai-1000"
                   element={
                     <MembilangSampai100Page
                       key="k2-place-value-1000"
@@ -7749,7 +7749,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-membandingkan-mengurutkan-sampai-1000"
+                  path="/sd/buku-animasi/kelas-2-membandingkan-mengurutkan-sampai-1000"
                   element={
                     <MembilangSampai100Page
                       key="k2-compare-order-1000"
@@ -7758,7 +7758,7 @@ const AppInner = () => {
                   }
                 />
                 <Route
-                  path="/buku-animasi-matematika/sd/kelas-2-penjumlahan-pengurangan-sederhana-sampai-1000"
+                  path="/sd/buku-animasi/kelas-2-penjumlahan-pengurangan-sederhana-sampai-1000"
                   element={
                     <MembilangSampai100Page
                       key="k2-add-subtract-1000"

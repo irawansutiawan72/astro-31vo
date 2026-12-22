@@ -7,7 +7,7 @@ const LKPDMenuPage = ({ jenjangOverride }: { jenjangOverride?: JenjangAktif }) =
   const jenjang = jenjangOverride ?? selectedJenjang;
 
   if (!jenjangOverride && jenjang === "sd") {
-    return <Navigate to="/lkpd/sd" replace />;
+    return <Navigate to="/sd/lkpd" replace />;
   }
 
   return <DirectTopicMenu kind="lkpd" jenjangOverride={jenjang} />;

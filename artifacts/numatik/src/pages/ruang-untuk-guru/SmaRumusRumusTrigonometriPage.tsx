@@ -78,7 +78,7 @@ const SmaRumusRumusTrigonometriPage = () => (
       .rumus-rise-delay { animation-delay: .12s; }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
     `}</style>
-    <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/perbandingan-trigonometri" />
+    <PageNavigation prevPath="/sma/buku-animasi/perbandingan-trigonometri" />
     <main className="relative z-10 mx-auto w-full max-w-6xl min-w-0 px-3 pb-24 pt-8 sm:px-7 sm:pt-12">
       <header className="rumus-rise relative mb-8 min-w-0 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(15,48,70,.97),rgba(16,25,45,.95)_57%,rgba(66,43,66,.9))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-9 sm:py-10">
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-cyan-100/10" />

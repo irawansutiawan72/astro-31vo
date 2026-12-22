@@ -607,7 +607,7 @@ const SmaElipsIrisanKerucutPage = () => {
         .ellipse-bob{animation:ellipse-bob 4s ease-in-out infinite}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
       `}</style>
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/irisan-kerucut" />
+      <PageNavigation prevPath="/sma/buku-animasi/irisan-kerucut" />
       <main className="relative z-10 mx-auto w-full max-w-7xl space-y-10 px-4 pb-24 pt-8 sm:px-7 sm:pt-12">
         <header className="relative overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-[linear-gradient(125deg,#08243a,#181735_55%,#4b1e48)] px-5 py-8 shadow-2xl sm:px-9 sm:py-11">
           <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full border border-cyan-100/10" />

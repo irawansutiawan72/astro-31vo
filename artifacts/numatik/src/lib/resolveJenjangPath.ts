@@ -2,26 +2,26 @@ import type { JenjangAktif } from "@/hooks/useJenjang";
 
 const JENJANG_PATHS: Record<string, Partial<Record<JenjangAktif, string>>> = {
   "/buku-animasi-matematika": {
-    sma: "/ruang-untuk-guru/sma/buku-animasi",
+    sma: "/sma/buku-animasi",
   },
   "/tugas-latihan-mandiri": {
-    sd: "/tugas-latihan-mandiri/sd",
-    sma: "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri",
+    sd: "/sd/tugas-latihan-mandiri",
+    sma: "/sma/tugas-latihan-mandiri",
   },
   "/tka": {
     sma: "/tka/sma-soal-asli-2025",
   },
   "/uji-mandiri": {
-    sd: "/uji-mandiri/sd",
-    sma: "/ruang-untuk-guru/sma/intensif-utbk-snbt",
+    sd: "/sd/uji-mandiri",
+    sma: "/sma/intensif-utbk-snbt",
   },
   "/bank-soal": {
-    sd: "/bank-soal/sd",
+    sd: "/sd/bank-soal",
     sma: "/sma/persiapan-ujian-mandiri-ptn",
   },
   "/lkpd": {
-    sd: "/lkpd/sd",
-    sma: "/ruang-untuk-guru/sma/lkpd",
+    sd: "/sd/lkpd",
+    sma: "/sma/lkpd",
   },
 };
 

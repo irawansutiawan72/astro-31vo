@@ -1528,7 +1528,7 @@ const SmaBilanganKompleksKonjugatPembagianPage = () => {
   return (
     <div className="animation-submaterial-route sma-statistika-route relative min-h-[100dvh] overflow-hidden bg-[#080f1e] text-slate-100">
       <Starfield />
-      <PageNavigation prevPath="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks" />
+      <PageNavigation prevPath="/sma/buku-animasi/bilangan-kompleks" />
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-6 px-4 pb-14 pt-20 sm:px-6">
         <header className="relative overflow-hidden rounded-3xl border border-indigo-300/20 bg-gradient-to-br from-indigo-950/90 via-slate-900/90 to-cyan-950/80 p-5 shadow-2xl shadow-indigo-950/30 sm:p-8">
           <div className="absolute -right-7 -top-8 opacity-25" aria-hidden="true">
@@ -1626,7 +1626,7 @@ const SmaBilanganKompleksKonjugatPembagianPage = () => {
       </main>
       <div className="pointer-events-none fixed bottom-5 left-5 z-20 hidden md:block">
         <a
-          href="/ruang-untuk-guru/sma/buku-animasi/bilangan-kompleks"
+          href="/sma/buku-animasi/bilangan-kompleks"
           className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-4 py-2 text-sm font-bold text-slate-200 shadow-lg backdrop-blur transition hover:bg-slate-800"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

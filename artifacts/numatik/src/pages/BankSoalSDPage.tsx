@@ -9,7 +9,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import { SD_ANIMATED_BOOK_TOPICS, SD_GRADE_2_CHAPTER_TRANSLATIONS } from "@/data/sdAnimatedBookTopics";
-import { buildSDTopicGameQuestions, type SDTopicGameQuestion } from "@/pages/tugas-latihan-mandiri/sd/SDPracticePage";
+import { buildSDTopicGameQuestions, type SDTopicGameQuestion } from "./pages/tugas-latihan-mandiri/sd/SDPracticePage";
 
 type QuestionCategory = "Mudah" | "Sedang" | "Sulit" | "Kontekstual";
 type BankQuestion = SDTopicGameQuestion & {
@@ -85,18 +85,18 @@ export default function BankSoalSDPage() {
 
   const hasTopicParams = gradeParam !== undefined || chapterParam !== undefined;
   if (hasTopicParams && (!chapter || !Number.isInteger(grade) || !Number.isInteger(chapterIndex))) {
-    return <Navigate to="/bank-soal/sd" replace />;
+    return <Navigate to="/sd/bank-soal" replace />;
   }
 
   if (chapter && grade !== undefined && chapterIndex !== undefined) {
     return (
       <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
         <Starfield />
-        <PageNavigation prevPath="/bank-soal/sd" />
+        <PageNavigation prevPath="/sd/bank-soal" />
         <main className="relative z-10 mx-auto w-full max-w-4xl px-4 py-8 md:py-12">
           <button
             type="button"
-            onClick={() => navigate("/bank-soal/sd")}
+            onClick={() => navigate("/sd/bank-soal")}
             className="mb-6 inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm text-white/75 hover:bg-white/10"
           >
             <ArrowLeft size={16} /> Kembali ke topik
@@ -204,7 +204,7 @@ export default function BankSoalSDPage() {
                         type="button"
                         onClick={() => {
                           playPopSound();
-                          navigate(`/bank-soal/sd/${gradeItem.grade}/${chapterIndex}`);
+                          navigate(`/sd/bank-soal/${gradeItem.grade}/${chapterIndex}`);
                         }}
                         className="flex min-h-14 items-center gap-3 rounded-xl border border-cyan-200/15 bg-cyan-300/[0.04] px-4 py-3 text-left transition hover:border-cyan-200/50 hover:bg-cyan-300/10"
                       >

@@ -139,7 +139,7 @@
       ],
       "links": [
         { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika" },
-        { "title": "LKPD SD", "href": "/lkpd/sd" },
+        { "title": "LKPD SD", "href": "/sd/lkpd" },
         { "title": "Latihan mandiri", "href": "/tugas-latihan-mandiri" },
         { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika" }
       ]
@@ -547,12 +547,12 @@
       ],
       "primaryLink": {
         "title": "Buka materi jaring-jaring kubus kelas 5",
-        "href": "/buku-animasi-matematika/sd/kelas-5/g5-cube-net"
+        "href": "/sd/buku-animasi/kelas-5/g5-cube-net"
       },
       "relatedLinks": [
         {
           "title": "Mengenal bangun ruang SD",
-          "href": "/buku-animasi-matematika/sd/mengenal-bangun-ruang",
+          "href": "/sd/buku-animasi/mengenal-bangun-ruang",
           "description": "Kenali kubus, balok, bola, tabung, dan kerucut melalui ilustrasi serta aktivitas sederhana."
         },
         {
@@ -607,17 +607,17 @@
       ],
       "primaryLink": {
         "title": "Buka penerapan integral luas dan volume",
-        "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
+        "href": "/sma/buku-animasi/integral-fungsi-trigonometri/penerapan-integral-luas-dan-volume"
       },
       "relatedLinks": [
         {
           "title": "Penerapan integral luas daerah",
-          "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah",
+          "href": "/sma/buku-animasi/integral-fungsi/penerapan-integral-luas-daerah",
           "description": "Pelajari pendekatan integral tentu untuk menentukan luas wilayah pada grafik."
         },
         {
           "title": "Penerapan integral volume benda putar",
-          "href": "/ruang-untuk-guru/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar",
+          "href": "/sma/buku-animasi/integral-fungsi/penerapan-integral-volume-benda-putar",
           "description": "Tinjau metode menghitung volume ketika suatu daerah diputar mengelilingi sumbu."
         }
       ]
@@ -802,12 +802,12 @@
       ],
       "primaryLink": {
         "title": "Buka materi intensif UTBK-SNBT",
-        "href": "/ruang-untuk-guru/sma/intensif-utbk-snbt"
+        "href": "/sma/intensif-utbk-snbt"
       },
       "relatedLinks": [
         {
           "title": "Penalaran Matematika UTBK-SNBT",
-          "href": "/ruang-untuk-guru/sma/intensif-utbk-snbt/penalaran-matematika",
+          "href": "/sma/intensif-utbk-snbt/penalaran-matematika",
           "description": "Tinjau topik penalaran matematika yang tersedia pada menu intensif."
         },
         {
@@ -883,7 +883,7 @@
       "relatedLinks": [
         {
           "title": "LKPD SD",
-          "href": "/lkpd/sd",
+          "href": "/sd/lkpd",
           "description": "Buka lembar kerja dan aktivitas yang ditujukan untuk siswa sekolah dasar."
         },
         {
@@ -898,7 +898,7 @@
     {
       "slug": "latihan-eksponen-sifat-eksponen-sma",
       "route": "/panduan/latihan-eksponen-sifat-eksponen-sma",
-      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
+      "practiceHref": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen",
       "title": "Panduan Latihan Sifat-Sifat Eksponen SMA | NUMATIK",
       "description": "Panduan hangat untuk berlatih sifat-sifat eksponen SMA, memilih jawaban, dan meninjau aturan perpangkatan.",
       "h1": "Ayo Berlatih Sifat-Sifat Eksponen SMA",
@@ -936,7 +936,7 @@
       ],
       "primaryLink": {
         "title": "Pelajari konsep dan sifat-sifat eksponen",
-        "href": "/ruang-untuk-guru/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
+        "href": "/sma/buku-animasi/eksponen-dan-logaritma/sifat-sifat-eksponen"
       },
       "relatedLinks": [
         {
@@ -954,7 +954,7 @@
     {
       "slug": "latihan-eksponen-logaritma-sma",
       "route": "/panduan/latihan-eksponen-logaritma-sma",
-      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma",
+      "practiceHref": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma",
       "title": "Panduan Tugas-Latihan Eksponen dan Logaritma SMA | NUMATIK",
       "description": "Kenali dua subtopik latihan Eksponen dan Logaritma SMA dan susun langkah belajar yang nyaman.",
       "h1": "Panduan Latihan Eksponen dan Logaritma SMA",
@@ -992,7 +992,7 @@
       ],
       "primaryLink": {
         "title": "Buka menu latihan Eksponen dan Logaritma SMA",
-        "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma"
+        "href": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma"
       },
       "relatedLinks": [
         {
@@ -1010,7 +1010,7 @@
     {
       "slug": "latihan-persamaan-eksponen-sma",
       "route": "/panduan/latihan-persamaan-eksponen-sma",
-      "practiceHref": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
+      "practiceHref": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen",
       "title": "Panduan Latihan Persamaan Eksponen SMA | NUMATIK",
       "description": "Panduan langkah demi langkah untuk berlatih persamaan eksponen SMA dengan teliti.",
       "h1": "Ayo Selesaikan Persamaan Eksponen",
@@ -1048,7 +1048,7 @@
       ],
       "primaryLink": {
         "title": "Mulai latihan persamaan eksponen SMA",
-        "href": "/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
+        "href": "/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
       },
       "relatedLinks": [
         {

@@ -60,6 +60,32 @@ function replaceAtSegmentBoundary(text, oldPrefix, newPrefix) {
   return { text: result, count };
 }
 
+function replaceRoutesOutsideImports(text, prefixPairs) {
+  const importPattern = /(import\s*\(\s*["'][^"']+["']\s*\)|from\s+["'][^"']+["']|import\s+["'][^"']+["'])/g;
+  let result = "";
+  let position = 0;
+  let countByPrefix = new Map(prefixPairs.map(([oldPrefix]) => [oldPrefix, 0]));
+  for (const match of text.matchAll(importPattern)) {
+    const index = match.index ?? 0;
+    let segment = text.slice(position, index);
+    for (const [oldPrefix, newPrefix] of prefixPairs) {
+      const replacement = replaceAtSegmentBoundary(segment, oldPrefix, newPrefix);
+      segment = replacement.text;
+      countByPrefix.set(oldPrefix, (countByPrefix.get(oldPrefix) ?? 0) + replacement.count);
+    }
+    result += segment + match[0];
+    position = index + match[0].length;
+  }
+  let tail = text.slice(position);
+  for (const [oldPrefix, newPrefix] of prefixPairs) {
+    const replacement = replaceAtSegmentBoundary(tail, oldPrefix, newPrefix);
+    tail = replacement.text;
+    countByPrefix.set(oldPrefix, (countByPrefix.get(oldPrefix) ?? 0) + replacement.count);
+  }
+  result += tail;
+  return { text: result, countByPrefix };
+}
+
 async function main() {
   const files = [
     ...await listFiles(path.join(ROOT, "src")),
@@ -67,13 +93,11 @@ async function main() {
   ];
   const changed = [];
   for (const file of files) {
+    if (file === fileURLToPath(import.meta.url) || file.endsWith("/src/lib/routePrefix.ts")) continue;
     let text = await readFile(file, "utf8");
-    const counts = new Map(PREFIXES.map(([oldPrefix]) => [oldPrefix, 0]));
-    for (const [oldPrefix, newPrefix] of PREFIXES) {
-      const result = replaceAtSegmentBoundary(text, oldPrefix, newPrefix);
-      text = result.text;
-      counts.set(oldPrefix, result.count);
-    }
+    const result = replaceRoutesOutsideImports(text, PREFIXES);
+    text = result.text;
+    const counts = result.countByPrefix;
     const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
     if (total > 0) {
       await writeFile(file, text, "utf8");

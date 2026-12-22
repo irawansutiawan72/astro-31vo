@@ -13,7 +13,7 @@ const SmaIntensifUtbkPk2025Page = () => (
     timeLabel="28 Mei 2025 — Sesi 2"
     discussionSectionTitle="Tips dan Trik"
     stepsSectionTitle="Step by Step Penyelesaian"
-    backPath="/ruang-untuk-guru/sma/intensif-utbk-snbt/pengetahuan-kuantitatif"
+    backPath="/sma/intensif-utbk-snbt/pengetahuan-kuantitatif"
     questions={intensifUtbkPk2025Questions}
     discussions={intensifUtbkPk2025Discussions}
     imagePrefix=""
