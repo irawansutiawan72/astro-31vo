@@ -244,7 +244,7 @@ const TKASDMenuPage = () => {
               type="button"
               onClick={() => {
                 playPopSound();
-                navigate("/tka/sd/soal-pembahasan-2025-2026");
+                navigate("/sd/tka/soal-pembahasan-2025-2026");
               }}
               className={`group flex w-full items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 ${
                 isDark
@@ -272,7 +272,7 @@ const TKASDMenuPage = () => {
             </button>
           ) : (
             <Link
-              to="/tka/sd/soal-pembahasan-2025-2026"
+              to="/sd/tka/soal-pembahasan-2025-2026"
               onClick={playPopSound}
               className={`group flex w-full items-center gap-3 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 no-underline ${
               isDark
