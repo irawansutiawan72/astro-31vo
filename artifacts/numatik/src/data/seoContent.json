@@ -32,16 +32,13 @@
             "title": "Game 2D",
             "items": [
               { "title": "Tetris", "href": "/smp/numatik-gamez/umum/tetris", "description": "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level." },
-              { "title": "Lari Matematika", "href": "/smp/numatik-gamez/umum/dino-run", "description": "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor." },
+              { "title": "Turtle Run Math", "href": "/smp/numatik-gamez/umum/dino-run", "description": "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor." },
               { "title": "Flappy Rocket", "href": "/smp/numatik-gamez/umum/flappy-rocket", "description": "Terbangkan roket melewati gerbang neon dan jawab soal bonus." },
               { "title": "Snake Matematika", "href": "/smp/numatik-gamez/umum/snake-math", "description": "Arahkan ular ke jawaban yang benar." },
+              { "title": "Meteor Pantul NUMATIK", "href": "/numatik-gamez/bilangan-bulat/penjumlahan/meteor-pantul", "description": "Pantulkan meteor dengan pesawatmu dan hancurkan kristal asteroid! Jawab soal bonus untuk skor besar." },
               { "title": "Galaksi Tempur", "href": "/smp/numatik-gamez/umum/asteroid-blaster", "description": "Tembak pesawat musuh dan jawab pertanyaan matematika." },
               { "title": "Tembak Tank", "href": "/smp/numatik-gamez/umum/tembak-tank", "description": "Arahkan meriam dan hancurkan target dengan jawaban matematika." },
-              { "title": "Kereta Koin Math", "href": "/smp/numatik-gamez/umum/kereta-koin-math", "description": "Pindah jalur untuk mengambil koin jawaban benar dan kumpulkan skor." },
-              { "title": "Space Impact Math", "href": "/smp/numatik-gamez/umum/space-impact", "description": "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up." },
-              { "title": "Pac-Man Math", "href": "/smp/numatik-gamez/umum/pacman-math", "description": "Telan pelet jawaban benar dan kuasai labirin." },
-              { "title": "Pecah Jawaban", "href": "/smp/numatik-gamez/umum/pecah-jawaban", "description": "Pantulkan meteor untuk menghancurkan kristal jawaban benar." },
-              { "title": "Zum Math", "href": "/smp/numatik-gamez/umum/zuma-math", "description": "Tembak bola warna untuk membuat kluster dan jawab soal matematika." }
+              { "title": "Space Impact Math", "href": "/smp/numatik-gamez/umum/space-impact", "description": "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up." }
             ]
           }
         ]

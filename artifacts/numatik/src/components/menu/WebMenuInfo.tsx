@@ -208,7 +208,7 @@ const WebMenuInfo = () => {
                               <li key={item.title}>
                                 <Link
                                   to={item.href}
-                                  state={item.title === "Numatik Ride" ? { backPath: "/" } : undefined}
+                                  state={item.title === "Numatik Ride" ? { returnToPreviousPage: true } : undefined}
                                 >
                                   {item.title}
                                 </Link>

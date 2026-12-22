@@ -95,14 +95,12 @@ const NumatikCityRiderPage = ({
   const activeAcceleratorsRef = useRef(new Set<string>());
   const location = useLocation();
   const navigate = useNavigate();
-  const locationBackPath =
+  const returnToPreviousPage =
     typeof location.state === "object" &&
     location.state !== null &&
-    "backPath" in location.state &&
-    typeof location.state.backPath === "string"
-      ? location.state.backPath
-      : undefined;
-  const backPath = providedBackPath ?? locationBackPath ?? "/ruang-untuk-guru/numatik-game";
+    "returnToPreviousPage" in location.state &&
+    location.state.returnToPreviousPage === true;
+  const backPath = providedBackPath ?? "/ruang-untuk-guru/numatik-game";
   const { soundOn, volume } = useSound();
   const [gameError, setGameError] = useState<string | null>(null);
   const [started, setStarted] = useState(false);
@@ -356,7 +354,11 @@ const NumatikCityRiderPage = ({
       <div className="city-game__vignette" />
 
       <header className="city-game__topbar">
-        <button className="city-game__back" type="button" onClick={() => navigate(backPath)}>
+        <button
+          className="city-game__back"
+          type="button"
+          onClick={() => returnToPreviousPage ? navigate(-1) : navigate(backPath)}
+        >
           <ArrowLeft size={17} />
           <span>Kembali</span>
         </button>
