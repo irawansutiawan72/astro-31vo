@@ -422,7 +422,7 @@ const latihanDasarAljabarDenganSoalTka = [
 const AljabarPage = () => (
   <TKAPemantapanLayout
     title="BENTUK ALJABAR"
-    backPath="/tka/modul-pemantapan"
+    backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
     contohSoal={contohSoal}
     latihanDasar={latihanDasarAljabarDenganSoalTka}

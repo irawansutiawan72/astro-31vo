@@ -103,6 +103,22 @@ function toFinalRoute(routePath) {
     routePath.startsWith("/materi/")
   ) return routePath;
 
+  const specialMappings = [
+    ["/buku-animasi-matematika/sd", "/sd/buku-animasi"],
+    ["/tka/sd", "/sd/tka"],
+    ["/lkpd/sd", "/sd/lkpd"],
+    ["/bank-soal/sd", "/sd/bank-soal"],
+    ["/uji-mandiri/sd", "/sd/uji-mandiri"],
+    ["/tugas-latihan-mandiri/sd", "/sd/tugas-latihan-mandiri"],
+    ["/numatik-gamez/sd", "/sd/numatik-gamez"],
+  ];
+  for (const [oldPrefix, newPrefix] of specialMappings) {
+    if (routePath === oldPrefix) return newPrefix;
+    if (routePath.startsWith(`${oldPrefix}/`)) {
+      return `${newPrefix}${routePath.slice(oldPrefix.length)}`;
+    }
+  }
+
   const mappings = [
     ["/sd/tka", "/sd/tka"],
     ["/sd/numatik-gamez", "/sd/numatik-gamez"],

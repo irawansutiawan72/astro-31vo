@@ -258,7 +258,7 @@ const latihanDasar: LatihanSoal[] = [
 const AritmetikaSosialPage = () => (
   <TKAPemantapanLayout
     title="ARITMETIKA SOSIAL"
-    backPath="/tka/modul-pemantapan"
+    backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
     contohSoal={contohSoal}
     latihanDasar={latihanDasar}

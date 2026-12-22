@@ -7,29 +7,29 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const routes: Record<string, string> = {
-  "Bilangan Bulat": "/tka/modul-pemantapan/bilangan-bulat",
-  "Bilangan Rasional": "/tka/modul-pemantapan/bilangan-rasional",
-  "Perbandingan": "/tka/modul-pemantapan/perbandingan",
-  "Bilangan Berpangkat dan Irasional": "/tka/modul-pemantapan/bilangan-berpangkat-irasional",
-  "Persamaan Dan Pertidaksamaan Linear Satu Variabel": "/tka/modul-pemantapan/plsv",
-  "Sistem Persamaan Linear Dua Variabel": "/tka/modul-pemantapan/spldv",
-  "Bentuk Aljabar": "/tka/modul-pemantapan/aljabar",
-  "Relasi dan Fungsi": "/tka/modul-pemantapan/relasi-fungsi",
-  "Pola Bilangan": "/tka/modul-pemantapan/pola-bilangan",
-  "Aritmetika Sosial": "/tka/modul-pemantapan/aritmetika-sosial",
-  "Himpunan": "/tka/modul-pemantapan/himpunan",
-  "Persamaan Garis": "/tka/modul-pemantapan/persamaan-garis",
-  "Garis dan Sudut": "/tka/modul-pemantapan/garis-sudut",
-  "Teorema Pythagoras": "/tka/modul-pemantapan/teorema-pythagoras",
-  "Segitiga dan Segiempat": "/tka/modul-pemantapan/segitiga-segiempat",
-  "Lingkaran": "/tka/modul-pemantapan/lingkaran",
-  "Koordinat Kartesius": "/tka/modul-pemantapan/koordinat-cartesius",
-  "Kesebangunan dan Kekongruenan": "/tka/modul-pemantapan/kesebangunan",
-  "Transformasi Geometri": "/tka/modul-pemantapan/transformasi-geometri",
-  "Bangun Ruang Sisi Datar": "/tka/modul-pemantapan/bangun-ruang-sisi-datar",
-  "Bangun Ruang Sisi Lengkung": "/tka/modul-pemantapan/bangun-ruang-sisi-lengkung",
-  "Statistika": "/tka/modul-pemantapan/statistika",
-  "Peluang": "/tka/modul-pemantapan/peluang",
+  "Bilangan Bulat": "/smp/tka/modul-pemantapan/bilangan-bulat",
+  "Bilangan Rasional": "/smp/tka/modul-pemantapan/bilangan-rasional",
+  "Perbandingan": "/smp/tka/modul-pemantapan/perbandingan",
+  "Bilangan Berpangkat dan Irasional": "/smp/tka/modul-pemantapan/bilangan-berpangkat-irasional",
+  "Persamaan Dan Pertidaksamaan Linear Satu Variabel": "/smp/tka/modul-pemantapan/plsv",
+  "Sistem Persamaan Linear Dua Variabel": "/smp/tka/modul-pemantapan/spldv",
+  "Bentuk Aljabar": "/smp/tka/modul-pemantapan/aljabar",
+  "Relasi dan Fungsi": "/smp/tka/modul-pemantapan/relasi-fungsi",
+  "Pola Bilangan": "/smp/tka/modul-pemantapan/pola-bilangan",
+  "Aritmetika Sosial": "/smp/tka/modul-pemantapan/aritmetika-sosial",
+  "Himpunan": "/smp/tka/modul-pemantapan/himpunan",
+  "Persamaan Garis": "/smp/tka/modul-pemantapan/persamaan-garis",
+  "Garis dan Sudut": "/smp/tka/modul-pemantapan/garis-sudut",
+  "Teorema Pythagoras": "/smp/tka/modul-pemantapan/teorema-pythagoras",
+  "Segitiga dan Segiempat": "/smp/tka/modul-pemantapan/segitiga-segiempat",
+  "Lingkaran": "/smp/tka/modul-pemantapan/lingkaran",
+  "Koordinat Kartesius": "/smp/tka/modul-pemantapan/koordinat-cartesius",
+  "Kesebangunan dan Kekongruenan": "/smp/tka/modul-pemantapan/kesebangunan",
+  "Transformasi Geometri": "/smp/tka/modul-pemantapan/transformasi-geometri",
+  "Bangun Ruang Sisi Datar": "/smp/tka/modul-pemantapan/bangun-ruang-sisi-datar",
+  "Bangun Ruang Sisi Lengkung": "/smp/tka/modul-pemantapan/bangun-ruang-sisi-lengkung",
+  "Statistika": "/smp/tka/modul-pemantapan/statistika",
+  "Peluang": "/smp/tka/modul-pemantapan/peluang",
 };
 
 
@@ -93,7 +93,7 @@ const TKAModulPemantapanPage = () => {
   return (
     <div className="tka-menu-page relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">
       <Starfield />
-      <PageNavigation prevPath="/tka" />
+      <PageNavigation prevPath="/smp/tka" />
 
       <div className="relative z-10 max-w-2xl w-full px-4 py-10">
 
@@ -233,7 +233,7 @@ const TKAModulPemantapanPage = () => {
             </p>
           </div>
           <button
-            onClick={() => { playPopSound(); navigate("/tka"); }}
+            onClick={() => { playPopSound(); navigate("/smp/tka"); }}
             className="text-sm text-white/30 hover:text-cyan-400 transition-colors cursor-pointer font-body mt-1"
           >
             ← Kembali ke TKA

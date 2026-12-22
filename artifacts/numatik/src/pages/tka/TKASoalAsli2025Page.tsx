@@ -1855,7 +1855,7 @@ const TKASoalAsli2025Page = () => {
 
         <div className="mt-6 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/tka"); }}
+            onClick={() => { playPopSound(); navigate("/smp/tka"); }}
             className={`text-sm hover:text-amber-400 transition-colors cursor-pointer font-body ${isDark ? "text-muted-foreground" : "text-gray-500"}`}
           >
             ← Kembali ke TKA

@@ -10,6 +10,7 @@
     "build": "NODE_OPTIONS='--max-old-space-size=4096' vite build --config vite.config.ts && node scripts/generate-static-pages.mjs",
     "build:city": "node ../../scripts/build-city.mjs",
     "build:search-index": "node scripts/build-search-index.mjs",
+    "check:jenjang-routes": "node scripts/check-jenjang-links.mjs",
     "preview": "node scripts/ensure-deps.mjs && vite preview --config vite.config.ts --host 0.0.0.0",
     "serve": "pnpm run preview",
     "typecheck": "tsc -p tsconfig.json --noEmit"

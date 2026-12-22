@@ -569,7 +569,7 @@ const latihanDasarSPLDVDenganTambahanDitukarNomor = latihanDasarSPLDVDenganTamba
 const SPLDVPage = () => (
   <TKAPemantapanLayout
     title="SISTEM PERSAMAAN LINEAR DUA VARIABEL"
-    backPath="/tka/modul-pemantapan"
+    backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
     contohSoal={contohSoal}
     latihanDasar={latihanDasarSPLDVDenganTambahanDitukarNomor}

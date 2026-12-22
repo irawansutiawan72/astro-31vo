@@ -230,7 +230,43 @@ function setMeta(html, key, value, attribute = "name") {
     : html.replace("</head>", `  ${next}\n  </head>`);
 }
 
+function normalizeCanonicalRoute(routePath) {
+  const specialMappings = [
+    ["/buku-animasi-matematika/sd", "/sd/buku-animasi"],
+    ["/tka/sd", "/sd/tka"],
+    ["/lkpd/sd", "/sd/lkpd"],
+    ["/bank-soal/sd", "/sd/bank-soal"],
+    ["/uji-mandiri/sd", "/sd/uji-mandiri"],
+    ["/tugas-latihan-mandiri/sd", "/sd/tugas-latihan-mandiri"],
+    ["/numatik-gamez/sd", "/sd/numatik-gamez"],
+  ];
+  for (const [oldPrefix, newPrefix] of specialMappings) {
+    if (routePath === oldPrefix) return newPrefix;
+    if (routePath.startsWith(`${oldPrefix}/`)) return `${newPrefix}${routePath.slice(oldPrefix.length)}`;
+  }
+  if (routePath.startsWith("/sd/") || routePath.startsWith("/smp/") || routePath.startsWith("/sma/")) {
+    return routePath;
+  }
+  const mappings = [
+    ["/buku-animasi-matematika", "/smp/buku-animasi"],
+    ["/tugas-latihan-mandiri", "/smp/tugas-latihan-mandiri"],
+    ["/lkpd", "/smp/lkpd"],
+    ["/tka", "/smp/tka"],
+    ["/olimpiade", "/smp/olimpiade"],
+    ["/numatik-gamez", "/smp/numatik-gamez"],
+    ["/uji-mandiri", "/smp/uji-mandiri"],
+    ["/bank-soal", "/smp/bank-soal"],
+    ["/video-pembelajaran", "/smp/video-pembelajaran"],
+  ];
+  for (const [oldPrefix, newPrefix] of mappings) {
+    if (routePath === oldPrefix) return newPrefix;
+    if (routePath.startsWith(`${oldPrefix}/`)) return `${newPrefix}${routePath.slice(oldPrefix.length)}`;
+  }
+  return routePath;
+}
+
 function buildHtml(template, page, content, siteUrl) {
+  const canonicalRoute = normalizeCanonicalRoute(page.route);
   let html = template.replace(
     /<div id="root"><\/div>/,
     `<div id="root">${content}</div>`,
@@ -248,7 +284,7 @@ function buildHtml(template, page, content, siteUrl) {
   html = setMeta(html, "og:title", page.title, "property");
   html = setMeta(html, "og:description", page.description, "property");
   html = setMeta(html, "og:type", "website", "property");
-  html = setMeta(html, "og:url", new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString(), "property");
+  html = setMeta(html, "og:url", new URL(canonicalRoute.replace(/^\//, ""), `${siteUrl}/`).toString(), "property");
   html = setMeta(html, "og:image", new URL("/logo-numatik.png", siteUrl).toString(), "property");
   html = setMeta(html, "og:locale", "id_ID", "property");
   html = setMeta(html, "twitter:card", "summary_large_image");
@@ -265,7 +301,7 @@ function buildHtml(template, page, content, siteUrl) {
   if (shouldNoIndex) {
     html = setMeta(html, "robots", "noindex");
   }
-  const canonical = `<link rel="canonical" href="${escapeHtml(new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString())}" />`;
+  const canonical = `<link rel="canonical" href="${escapeHtml(new URL(canonicalRoute.replace(/^\//, ""), `${siteUrl}/`).toString())}" />`;
   const canonicalPattern = /<link\s+rel="canonical"[^>]*>/i;
   html = canonicalPattern.test(html)
     ? html.replace(canonicalPattern, canonical)
@@ -274,9 +310,10 @@ function buildHtml(template, page, content, siteUrl) {
 }
 
 async function writePage(template, page, content, siteUrl) {
-  const relativePath = page.route === "/"
+  const canonicalRoute = normalizeCanonicalRoute(page.route);
+  const relativePath = canonicalRoute === "/"
     ? "index.html"
-    : path.join(page.route.replace(/^\/+|\/+$/g, ""), "index.html");
+    : path.join(canonicalRoute.replace(/^\/+|\/+$/g, ""), "index.html");
   const output = path.join(OUT_DIR, relativePath);
   const html = buildHtml(template, page, content, siteUrl);
   assertValidGeneratedLinkText(html);

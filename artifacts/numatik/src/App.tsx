@@ -136,6 +136,12 @@ const LegacyJenjangMenuRedirect = ({ base }: { base: string }) => {
   return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
 };
 
+const LegacySmpTkaRedirect = () => {
+  const location = useLocation();
+  const path = location.pathname.replace(/^\/tka/, "/smp/tka");
+  return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
+};
+
 const WebMenuRedirect = () => {
   const location = useLocation();
   return (
@@ -4103,7 +4109,7 @@ const AppInner = () => {
                 />
                 <Route
                   path="/sd/buku-animasi"
-                  element={<BukuAnimasiMatematikaPage />}
+                  element={<BukuAnimasiMatematikaPage jenjangOverride="sd" />}
                 />
                 <Route
                   path="/sd/tka"
@@ -4137,7 +4143,7 @@ const AppInner = () => {
                 />
                 <Route
                   path="/smp/buku-animasi"
-                  element={<BukuAnimasiMatematikaPage />}
+                  element={<BukuAnimasiMatematikaPage jenjangOverride="smp" />}
                 />
                 <Route
                   path="/smp/tka"
@@ -4171,15 +4177,30 @@ const AppInner = () => {
                 />
                 <Route
                   path="/smp/buku-animasi/*"
-                  element={<BukuAnimasiMatematikaPage />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/buku-animasi"
+                      newPrefix="/buku-animasi-matematika"
+                    />
+                  }
                 />
                 <Route
                   path="/smp/tugas-latihan-mandiri/*"
-                  element={<TugasLatihanMandiriPage jenjangOverride="smp" />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/tugas-latihan-mandiri"
+                      newPrefix="/tugas-latihan-mandiri"
+                    />
+                  }
                 />
                 <Route
                   path="/smp/lkpd/*"
-                  element={<LKPDMenuPage jenjangOverride="smp" />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/lkpd"
+                      newPrefix="/lkpd"
+                    />
+                  }
                 />
                 <Route
                   path="/smp/bank-soal/*"
@@ -4191,7 +4212,12 @@ const AppInner = () => {
                 />
                 <Route
                   path="/smp/numatik-gamez/*"
-                  element={<NumatikGamezPage jenjangOverride="smp" />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/numatik-gamez"
+                      newPrefix="/numatik-gamez"
+                    />
+                  }
                 />
                 <Route
                   path="/smp/olimpiade/*"
@@ -5710,69 +5736,69 @@ const AppInner = () => {
                   path="/olimpiade/peluang"
                   element={<OlimpiadePeluangPage />}
                 />
-                <Route path="/tka"                 element={<LegacyJenjangMenuRedirect base="/tka" />} />
+                <Route path="/smp/tka" element={<TKAPage jenjangOverride="smp" />} />
                 <Route
                   path="/sd/tka/soal-pembahasan-2025-2026"
                   element={<TKASD2026Page />}
                 />
-                <Route path="/tka/tips" element={<TKATipsPage />} />
+                <Route path="/smp/tka/tips" element={<TKATipsPage />} />
                 <Route
-                  path="/tka/paket-1"
+                  path="/smp/tka/paket-1"
                   element={<TKAPrediksiMatematika2026Page />}
                 />
                 <Route
-                  path="/tka/paket-2"
+                  path="/smp/tka/paket-2"
                   element={<TKAPrediksiMatematika2026Paket2Page />}
                 />
                 <Route
-                  path="/tka/paket-3"
+                  path="/smp/tka/paket-3"
                   element={<TKAPrediksiMatematika2026Paket3Page />}
                 />
                 <Route
-                  path="/tka/paket-4"
+                  path="/smp/tka/paket-4"
                   element={<TKAPrediksiMatematika2026Paket4Page />}
                 />
                 <Route
-                  path="/tka/paket-5"
+                  path="/smp/tka/paket-5"
                   element={<TKAPrediksiMatematika2026Paket5Page />}
                 />
                 <Route
-                  path="/tka/paket-6"
+                  path="/smp/tka/paket-6"
                   element={<TKAPrediksiMatematika2026Paket6Page />}
                 />
                 <Route
-                  path="/tka/paket-7"
+                  path="/smp/tka/paket-7"
                   element={<TKAPrediksiMatematika2026Paket7Page />}
                 />
                 <Route
-                  path="/tka/paket-8"
+                  path="/smp/tka/paket-8"
                   element={<TKAPrediksiMatematika2026Paket8Page />}
                 />
                 <Route
-                  path="/tka/paket-9"
+                  path="/smp/tka/paket-9"
                   element={<TKAPrediksiMatematika2026Paket9Page />}
                 />
                 <Route
-                  path="/tka/paket-10"
+                  path="/smp/tka/paket-10"
                   element={<TKAPrediksiMatematika2026Paket10Page />}
                 />
-                <Route path="/tka/try-out-1" element={<TKATryOut1Page />} />
-                <Route path="/tka/try-out-2" element={<TKATryOut2Page />} />
-                <Route path="/tka/try-out-3" element={<TKATryOut3Page />} />
-                <Route path="/tka/try-out-4" element={<TKATryOut4Page />} />
-                <Route path="/tka/try-out-5" element={<TKATryOut5Page />} />
-                <Route path="/tka/try-out-6" element={<TKATryOut6Page />} />
-                <Route path="/tka/try-out-7" element={<TKATryOut7Page />} />
-                <Route path="/tka/try-out-8" element={<TKATryOut8Page />} />
-                <Route path="/tka/try-out-9" element={<TKATryOut9Page />} />
-                <Route path="/tka/try-out-10" element={<TKATryOut10Page />} />
-                <Route path="/tka/paket-13" element={<TKAPrediksiMatematika2026Paket7Page />} />
-                <Route path="/tka/paket-16" element={<TKAPrediksiMatematika2026Paket5Page />} />
-                <Route path="/tka/paket-17" element={<TKAPrediksiMatematika2026Paket3Page />} />
-                <Route path="/tka/paket-18" element={<TKAPrediksiMatematika2026Paket9Page />} />
-                <Route path="/tka/paket-19" element={<TKAPrediksiMatematika2026Paket10Page />} />
+                <Route path="/smp/tka/try-out-1" element={<TKATryOut1Page />} />
+                <Route path="/smp/tka/try-out-2" element={<TKATryOut2Page />} />
+                <Route path="/smp/tka/try-out-3" element={<TKATryOut3Page />} />
+                <Route path="/smp/tka/try-out-4" element={<TKATryOut4Page />} />
+                <Route path="/smp/tka/try-out-5" element={<TKATryOut5Page />} />
+                <Route path="/smp/tka/try-out-6" element={<TKATryOut6Page />} />
+                <Route path="/smp/tka/try-out-7" element={<TKATryOut7Page />} />
+                <Route path="/smp/tka/try-out-8" element={<TKATryOut8Page />} />
+                <Route path="/smp/tka/try-out-9" element={<TKATryOut9Page />} />
+                <Route path="/smp/tka/try-out-10" element={<TKATryOut10Page />} />
+                <Route path="/smp/tka/paket-13" element={<TKAPrediksiMatematika2026Paket7Page />} />
+                <Route path="/smp/tka/paket-16" element={<TKAPrediksiMatematika2026Paket5Page />} />
+                <Route path="/smp/tka/paket-17" element={<TKAPrediksiMatematika2026Paket3Page />} />
+                <Route path="/smp/tka/paket-18" element={<TKAPrediksiMatematika2026Paket9Page />} />
+                <Route path="/smp/tka/paket-19" element={<TKAPrediksiMatematika2026Paket10Page />} />
                 <Route
-                  path="/tka/soal-asli-2025"
+                  path="/smp/tka/soal-asli-2025"
                   element={<TKASoalAsli2025Page />}
                 />
                 {/* Fallback lama TKA SMA; satu kali ke /sma/tka. */}
@@ -5794,108 +5820,116 @@ const AppInner = () => {
                   element={<Navigate to="/sd/tka/soal-pembahasan-2025-2026" replace />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan"
+                  path="/smp/tka/modul-pemantapan"
                   element={<TKAModulPemantapanPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bilangan-bulat"
+                  path="/smp/tka/modul-pemantapan/bilangan-bulat"
                   element={<TKAPemantapanBilanganBulatPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bilangan-rasional"
+                  path="/smp/tka/modul-pemantapan/bilangan-rasional"
                   element={<TKAPemantapanBilanganRasionalPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bilangan-berpangkat"
+                  path="/smp/tka/modul-pemantapan/bilangan-berpangkat"
                   element={<TKAPemantapanBilanganBerpangkatPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bilangan-irasional"
+                  path="/smp/tka/modul-pemantapan/bilangan-irasional"
                   element={<TKAPemantapanBilanganIrasionalPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bilangan-berpangkat-irasional"
+                  path="/smp/tka/modul-pemantapan/bilangan-berpangkat-irasional"
                   element={<TKAPemantapanBilanganBerpangkatIrasionalPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/himpunan"
+                  path="/smp/tka/modul-pemantapan/himpunan"
                   element={<TKAPemantapanHimpunanPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/relasi-fungsi"
+                  path="/smp/tka/modul-pemantapan/relasi-fungsi"
                   element={<TKAPemantapanRelasiFungsiPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/perbandingan"
+                  path="/smp/tka/modul-pemantapan/perbandingan"
                   element={<TKAPemantapanPerbandinganPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/aljabar"
+                  path="/smp/tka/modul-pemantapan/aljabar"
                   element={<TKAPemantapanAljabarPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/plsv"
+                  path="/smp/tka/modul-pemantapan/plsv"
                   element={<TKAPemantapanPLSVPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/aritmetika-sosial"
+                  path="/smp/tka/modul-pemantapan/aritmetika-sosial"
                   element={<TKAPemantapanAritmetikaSosialPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/pola-bilangan"
+                  path="/smp/tka/modul-pemantapan/pola-bilangan"
                   element={<TKAPemantapanPolaBilanganPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/spldv"
+                  path="/smp/tka/modul-pemantapan/spldv"
                   element={<TKAPemantapanSPLDVPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/garis-sudut"
+                  path="/smp/tka/modul-pemantapan/garis-sudut"
                   element={<TKAPemantapanGarisSudutPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/teorema-pythagoras"
+                  path="/smp/tka/modul-pemantapan/teorema-pythagoras"
                   element={<TKAPemantapanTeoremaPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/segitiga-segiempat"
+                  path="/smp/tka/modul-pemantapan/segitiga-segiempat"
                   element={<TKAPemantapanSegitigaSegiempatPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/lingkaran"
+                  path="/smp/tka/modul-pemantapan/lingkaran"
                   element={<TKAPemantapanLingkaranPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bangun-ruang-sisi-datar"
+                  path="/smp/tka/modul-pemantapan/bangun-ruang-sisi-datar"
                   element={<TKAPemantapanBangunRuangSisiDatarPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/bangun-ruang-sisi-lengkung"
+                  path="/smp/tka/modul-pemantapan/bangun-ruang-sisi-lengkung"
                   element={<TKAPemantapanBangunRuangSisiLengkungPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/kesebangunan"
+                  path="/smp/tka/modul-pemantapan/kesebangunan"
                   element={<TKAPemantapanKesebangunanPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/transformasi-geometri"
+                  path="/smp/tka/modul-pemantapan/transformasi-geometri"
                   element={<TKAPemantapanTransformasiPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/statistika"
+                  path="/smp/tka/modul-pemantapan/statistika"
                   element={<TKAPemantapanStatistikaPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/peluang"
+                  path="/smp/tka/modul-pemantapan/peluang"
                   element={<TKAPemantapanPeluangPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/persamaan-garis"
+                  path="/smp/tka/modul-pemantapan/persamaan-garis"
                   element={<TKAPemantapanPersamaanGarisPage />}
                 />
                 <Route
-                  path="/tka/modul-pemantapan/koordinat-cartesius"
+                  path="/smp/tka/modul-pemantapan/koordinat-cartesius"
                   element={<TKAPemantapanKoordinatCartesiusPage />}
+                />
+                <Route
+                  path="/tka"
+                  element={<Navigate to="/smp/tka" replace />}
+                />
+                <Route
+                  path="/tka/*"
+                  element={<LegacySmpTkaRedirect />}
                 />
                 <Route
                   path="/papan-peringkat"

@@ -7,7 +7,7 @@ const TKAPrediksiMatematika2026Paket9Page = () => (
     packageNumber={9}
     discussionSectionTitle="Tips dan Trik"
     stepsSectionTitle="Step by Step Penyelesaian"
-    backPath="/tka"
+    backPath="/smp/tka"
     questions={paket11YogyakartaQuestions}
     discussions={paket11YogyakartaPembahasan}
   />

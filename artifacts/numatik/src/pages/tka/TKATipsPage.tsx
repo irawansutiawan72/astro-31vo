@@ -104,7 +104,7 @@ const TKATipsPage = () => {
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-x-hidden overflow-y-auto">
       <Starfield />
-      <PageNavigation prevPath="/tka" />
+      <PageNavigation prevPath="/smp/tka" />
 
       <div className="relative z-10 max-w-2xl w-full px-4 pt-10 pb-16">
         {/* Header */}
@@ -157,7 +157,7 @@ const TKATipsPage = () => {
 
         <div className="mt-8 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/tka"); }}
+            onClick={() => { playPopSound(); navigate("/smp/tka"); }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             ← Kembali ke TKA

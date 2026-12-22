@@ -1,7 +1,16 @@
 #!/usr/bin/env node
 
+import { readFile } from "node:fs/promises";
 const BASE_URL = process.env.NUMATIK_CHECK_URL ?? "http://127.0.0.1:4173";
 const ROUTES = {
+  smp: [
+    "/smp/numatik-gamez",
+    "/smp/lkpd",
+    "/smp/tugas-latihan-mandiri",
+    "/smp/bank-soal",
+    "/smp/buku-animasi",
+    "/smp/tka",
+  ],
   sd: [
     "/sd/numatik-gamez",
     "/sd/lkpd",
@@ -19,6 +28,22 @@ const ROUTES = {
     "/sma/tka",
   ],
 };
+
+const appSource = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
+const appRoutes = [];
+for (const match of appSource.matchAll(/path=["']([^"']+)["']/g)) {
+  const route = match[1];
+  if (route.includes("*") || route.includes(":")) continue;
+  appRoutes.push(route);
+}
+
+const legacyAppRoots = appRoutes.filter((route) =>
+  /^\/(buku-animasi-matematika|tugas-latihan-mandiri|lkpd|tka|numatik-gamez|olimpiade|uji-mandiri|bank-soal|video-pembelajaran)(\/|$)/.test(route),
+);
+if (legacyAppRoots.length) {
+  console.log(`App.tsx canonical mismatch candidates: ${legacyAppRoots.length}`);
+  console.log(legacyAppRoots.slice(0, 40).join("\n"));
+}
 
 let chromium;
 try {

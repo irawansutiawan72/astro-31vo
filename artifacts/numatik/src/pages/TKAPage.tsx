@@ -20,49 +20,49 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { useJenjang } from "@/hooks/useJenjang";
 
 const packages = [
-  { id: 1, label: "Prediksi TKA Matematika 1", path: "/tka/paket-1", soal: 30 },
-  { id: 2, label: "Prediksi TKA Matematika 2", path: "/tka/paket-2", soal: 30 },
+  { id: 1, label: "Prediksi TKA Matematika 1", path: "/smp/tka/paket-1", soal: 30 },
+  { id: 2, label: "Prediksi TKA Matematika 2", path: "/smp/tka/paket-2", soal: 30 },
   {
     id: 3,
     label: "Prediksi TKA Matematika 3",
-    path: "/tka/paket-3",
+    path: "/smp/tka/paket-3",
     soal: 30,
   },
-  { id: 4, label: "Prediksi TKA Matematika 4", path: "/tka/paket-4", soal: 30 },
+  { id: 4, label: "Prediksi TKA Matematika 4", path: "/smp/tka/paket-4", soal: 30 },
   {
     id: 5,
     label: "Prediksi TKA Matematika 5",
-    path: "/tka/paket-5",
+    path: "/smp/tka/paket-5",
     soal: 30,
   },
   {
     id: 6,
     label: "Prediksi TKA Matematika 6",
-    path: "/tka/paket-6",
+    path: "/smp/tka/paket-6",
     soal: 30,
   },
   {
     id: 7,
     label: "Prediksi TKA Matematika 7",
-    path: "/tka/paket-7",
+    path: "/smp/tka/paket-7",
     soal: 30,
   },
   {
     id: 8,
     label: "Prediksi TKA Matematika 8",
-    path: "/tka/paket-8",
+    path: "/smp/tka/paket-8",
     soal: 30,
   },
   {
     id: 9,
     label: "Prediksi TKA Matematika 9",
-    path: "/tka/paket-9",
+    path: "/smp/tka/paket-9",
     soal: 30,
   },
   {
     id: 10,
     label: "Prediksi TKA Matematika 10",
-    path: "/tka/paket-10",
+    path: "/smp/tka/paket-10",
     soal: 30,
   },
 ];
@@ -71,102 +71,102 @@ const tryOutPackages = [
   {
     id: 1,
     label: "Try Out TKA Matematika Paket 1",
-    path: "/tka/try-out-1",
+    path: "/smp/tka/try-out-1",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 2,
     label: "Try Out TKA Matematika Paket 2",
-    path: "/tka/try-out-2",
+    path: "/smp/tka/try-out-2",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 3,
     label: "Try Out TKA Matematika Paket 3",
-    path: "/tka/try-out-3",
+    path: "/smp/tka/try-out-3",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 4,
     label: "Try Out TKA Matematika Paket 4",
-    path: "/tka/try-out-4",
+    path: "/smp/tka/try-out-4",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 5,
     label: "Try Out TKA Matematika Paket 5",
-    path: "/tka/try-out-5",
+    path: "/smp/tka/try-out-5",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 6,
     label: "Try Out TKA Matematika Paket 6",
-    path: "/tka/try-out-6",
+    path: "/smp/tka/try-out-6",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 7,
     label: "Try Out TKA Matematika Paket 7",
-    path: "/tka/try-out-7",
+    path: "/smp/tka/try-out-7",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 8,
     label: "Try Out TKA Matematika Paket 8",
-    path: "/tka/try-out-8",
+    path: "/smp/tka/try-out-8",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 9,
     label: "Try Out TKA Matematika Paket 9",
-    path: "/tka/try-out-9",
+    path: "/smp/tka/try-out-9",
     soal: 30,
     waktu: "75 menit",
   },
   {
     id: 10,
     label: "Try Out TKA Matematika Paket 10",
-    path: "/tka/try-out-10",
+    path: "/smp/tka/try-out-10",
     soal: 30,
     waktu: "75 menit",
   },
 ];
 
 const routes: Record<string, string> = {
-  "Bilangan Bulat": "/tka/modul-pemantapan/bilangan-bulat",
-  "Bilangan Rasional": "/tka/modul-pemantapan/bilangan-rasional",
-  "Bentuk Aljabar": "/tka/modul-pemantapan/aljabar",
+  "Bilangan Bulat": "/smp/tka/modul-pemantapan/bilangan-bulat",
+  "Bilangan Rasional": "/smp/tka/modul-pemantapan/bilangan-rasional",
+  "Bentuk Aljabar": "/smp/tka/modul-pemantapan/aljabar",
   "Persamaan dan Pertidaksamaan Linear Satu Variabel":
-    "/tka/modul-pemantapan/plsv",
-  Perbandingan: "/tka/modul-pemantapan/perbandingan",
-  "Aritmetika Sosial": "/tka/modul-pemantapan/aritmetika-sosial",
-  Himpunan: "/tka/modul-pemantapan/himpunan",
-  "Garis dan Sudut": "/tka/modul-pemantapan/garis-sudut",
-  "Segitiga & Segiempat": "/tka/modul-pemantapan/segitiga-segiempat",
-  "Pola Bilangan": "/tka/modul-pemantapan/pola-bilangan",
-  "Relasi dan Fungsi": "/tka/modul-pemantapan/relasi-fungsi",
-  "Sistem Persamaan Linear Dua Variabel": "/tka/modul-pemantapan/spldv",
-  "Teorema Pythagoras": "/tka/modul-pemantapan/teorema-pythagoras",
-  Lingkaran: "/tka/modul-pemantapan/lingkaran",
-  "Bangun Ruang Sisi Datar": "/tka/modul-pemantapan/bangun-ruang-sisi-datar",
+    "/smp/tka/modul-pemantapan/plsv",
+  Perbandingan: "/smp/tka/modul-pemantapan/perbandingan",
+  "Aritmetika Sosial": "/smp/tka/modul-pemantapan/aritmetika-sosial",
+  Himpunan: "/smp/tka/modul-pemantapan/himpunan",
+  "Garis dan Sudut": "/smp/tka/modul-pemantapan/garis-sudut",
+  "Segitiga & Segiempat": "/smp/tka/modul-pemantapan/segitiga-segiempat",
+  "Pola Bilangan": "/smp/tka/modul-pemantapan/pola-bilangan",
+  "Relasi dan Fungsi": "/smp/tka/modul-pemantapan/relasi-fungsi",
+  "Sistem Persamaan Linear Dua Variabel": "/smp/tka/modul-pemantapan/spldv",
+  "Teorema Pythagoras": "/smp/tka/modul-pemantapan/teorema-pythagoras",
+  Lingkaran: "/smp/tka/modul-pemantapan/lingkaran",
+  "Bangun Ruang Sisi Datar": "/smp/tka/modul-pemantapan/bangun-ruang-sisi-datar",
   "Bilangan Berpangkat dan Irasional":
-    "/tka/modul-pemantapan/bilangan-berpangkat-irasional",
-  "Kesebangunan & Kekongruenan": "/tka/modul-pemantapan/kesebangunan",
-  "Transformasi Geometri": "/tka/modul-pemantapan/transformasi-geometri",
+    "/smp/tka/modul-pemantapan/bilangan-berpangkat-irasional",
+  "Kesebangunan & Kekongruenan": "/smp/tka/modul-pemantapan/kesebangunan",
+  "Transformasi Geometri": "/smp/tka/modul-pemantapan/transformasi-geometri",
   "Bangun Ruang Sisi Lengkung":
-    "/tka/modul-pemantapan/bangun-ruang-sisi-lengkung",
-  "Persamaan Garis": "/tka/modul-pemantapan/persamaan-garis",
-  "Koordinat Kartesius": "/tka/modul-pemantapan/koordinat-cartesius",
-  Statistika: "/tka/modul-pemantapan/statistika",
-  Peluang: "/tka/modul-pemantapan/peluang",
+    "/smp/tka/modul-pemantapan/bangun-ruang-sisi-lengkung",
+  "Persamaan Garis": "/smp/tka/modul-pemantapan/persamaan-garis",
+  "Koordinat Kartesius": "/smp/tka/modul-pemantapan/koordinat-cartesius",
+  Statistika: "/smp/tka/modul-pemantapan/statistika",
+  Peluang: "/smp/tka/modul-pemantapan/peluang",
 };
 
 type Topic = { name: string; emoji: string };
@@ -801,7 +801,7 @@ const TKAPage = ({
             <button
               onClick={() => {
                 playPopSound();
-                navigate("/tka/soal-asli-2025");
+                navigate("/smp/tka/soal-asli-2025");
               }}
               className="btn gold"
             >
@@ -823,7 +823,7 @@ const TKAPage = ({
             </button>
           ) : (
             <Link
-              to="/tka/soal-asli-2025"
+              to="/smp/tka/soal-asli-2025"
               onClick={playPopSound}
               className="btn gold no-underline"
             >

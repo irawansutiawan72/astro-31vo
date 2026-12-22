@@ -1,93 +1,57 @@
-/ruang-untuk-guru/sma/buku-animasi/* /sma/buku-animasi/:splat 301
-/ruang-untuk-guru/sma/buku-animasi /sma/buku-animasi 301
-
-/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/* /sma/tugas-latihan-mandiri/:splat 301
-/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri /sma/tugas-latihan-mandiri 301
-
-/ruang-untuk-guru/sma/lkpd/* /sma/lkpd/:splat 301
-/ruang-untuk-guru/sma/lkpd /sma/lkpd 301
-
-/ruang-untuk-guru/sma/olimpiade/* /sma/olimpiade/:splat 301
-/ruang-untuk-guru/sma/olimpiade /sma/olimpiade 301
-
-/ruang-untuk-guru/sma/intensif-utbk-snbt/* /sma/intensif-utbk-snbt/:splat 301
-/ruang-untuk-guru/sma/intensif-utbk-snbt /sma/intensif-utbk-snbt 301
-
-/ruang-untuk-guru/sma/tes-kemampuan-akademik/* /sma/tka/:splat 301
-/ruang-untuk-guru/sma/tes-kemampuan-akademik /sma/tka 301
-
-/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/* /sma/persiapan-ujian-mandiri-ptn/:splat 301
-/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn /sma/persiapan-ujian-mandiri-ptn 301
-
-# Pola lama dengan jenjang di tengah
-/tka/sd/* /sd/tka/:splat 301
-/tka/sd /sd/tka 301
-/numatik-gamez/sd/* /sd/numatik-gamez/:splat 301
-/numatik-gamez/sd /sd/numatik-gamez 301
-/numatik-gamez/sma/* /sma/numatik-gamez/:splat 301
-/numatik-gamez/sma /sma/numatik-gamez 301
-/ruang-untuk-guru/sd/* /ruang-untuk-guru/:splat 301
-/ruang-untuk-guru/sd /ruang-untuk-guru 301
-
-# Pola lama dengan jenjang di tengah
-/numatik-gamez/sd/* /sd/numatik-gamez/:splat 301
-/numatik-gamez/sd /sd/numatik-gamez 301
-/numatik-gamez/sma/* /sma/numatik-gamez/:splat 301
-/numatik-gamez/sma /sma/numatik-gamez 301
-/tka/sd/* /sd/tka/:splat 301
-/tka/sd /sd/tka 301
-/tka/sma-soal-asli-2025/* /sma/tka/:splat 301
-/tka/sma-soal-asli-2025 /sma/tka 301
-/ruang-untuk-guru/sd/* /ruang-untuk-guru/:splat 301
-/ruang-untuk-guru/sd /ruang-untuk-guru 301
-
+# SD: redirect lama yang membawa segmen jenjang di tengah
 /buku-animasi-matematika/sd/* /sd/buku-animasi/:splat 301
 /buku-animasi-matematika/sd /sd/buku-animasi 301
-
 /tugas-latihan-mandiri/sd/* /sd/tugas-latihan-mandiri/:splat 301
 /tugas-latihan-mandiri/sd /sd/tugas-latihan-mandiri 301
-
 /lkpd/sd/* /sd/lkpd/:splat 301
 /lkpd/sd /sd/lkpd 301
-
 /bank-soal/sd/* /sd/bank-soal/:splat 301
 /bank-soal/sd /sd/bank-soal 301
-
 /uji-mandiri/sd/* /sd/uji-mandiri/:splat 301
 /uji-mandiri/sd /sd/uji-mandiri 301
+/numatik-gamez/sd/* /sd/numatik-gamez/:splat 301
+/numatik-gamez/sd /sd/numatik-gamez 301
+/tka/sd/* /sd/tka/:splat 301
+/tka/sd /sd/tka 301
 
-# Menu lama umum: target default SMP
+# SMA legacy routes
+/ruang-untuk-guru/sma/buku-animasi/* /sma/buku-animasi/:splat 301
+/ruang-untuk-guru/sma/buku-animasi /sma/buku-animasi 301
+/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri/* /sma/tugas-latihan-mandiri/:splat 301
+/ruang-untuk-guru/sma/tugas-tugas-latihan-mandiri /sma/tugas-latihan-mandiri 301
+/ruang-untuk-guru/sma/lkpd/* /sma/lkpd/:splat 301
+/ruang-untuk-guru/sma/lkpd /sma/lkpd 301
+/ruang-untuk-guru/sma/olimpiade/* /sma/olimpiade/:splat 301
+/ruang-untuk-guru/sma/olimpiade /sma/olimpiade 301
+/ruang-untuk-guru/sma/intensif-utbk-snbt/* /sma/intensif-utbk-snbt/:splat 301
+/ruang-untuk-guru/sma/intensif-utbk-snbt /sma/intensif-utbk-snbt 301
+/ruang-untuk-guru/sma/tes-kemampuan-akademik/* /sma/tka/:splat 301
+/ruang-untuk-guru/sma/tes-kemampuan-akademik /sma/tka 301
+/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/* /sma/persiapan-ujian-mandiri-ptn/:splat 301
+/ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn /sma/persiapan-ujian-mandiri-ptn 301
+/numatik-gamez/sma/* /sma/numatik-gamez/:splat 301
+/numatik-gamez/sma /sma/numatik-gamez 301
+/tka/sma-soal-asli-2025/* /sma/tka/:splat 301
+/tka/sma-soal-asli-2025 /sma/tka 301
+
+# SMP: alamat lama umum beralih ke prefix kanonik /smp
 /buku-animasi-matematika/* /smp/buku-animasi/:splat 301
 /buku-animasi-matematika /smp/buku-animasi 301
+/tka/* /smp/tka/:splat 301
+/tka /smp/tka 301
 /tugas-latihan-mandiri/* /smp/tugas-latihan-mandiri/:splat 301
 /tugas-latihan-mandiri /smp/tugas-latihan-mandiri 301
 /lkpd/* /smp/lkpd/:splat 301
 /lkpd /smp/lkpd 301
-/bank-soal/* /smp/bank-soal/:splat 301
-/bank-soal /smp/bank-soal 301
-/uji-mandiri/* /smp/uji-mandiri/:splat 301
-/uji-mandiri /smp/uji-mandiri 301
-/numatik-gamez/* /smp/numatik-gamez/:splat 301
-/numatik-gamez /smp/numatik-gamez 301
 /olimpiade/* /smp/olimpiade/:splat 301
 /olimpiade /smp/olimpiade 301
+/numatik-gamez/* /smp/numatik-gamez/:splat 301
+/numatik-gamez /smp/numatik-gamez 301
+/uji-mandiri/* /smp/uji-mandiri/:splat 301
+/uji-mandiri /smp/uji-mandiri 301
+/bank-soal/* /smp/bank-soal/:splat 301
+/bank-soal /smp/bank-soal 301
 /video-pembelajaran/* /smp/video-pembelajaran/:splat 301
 /video-pembelajaran /smp/video-pembelajaran 301
-/ruang-untuk-guru/kokulikuler/* /sma/kokurikuler/:splat 301
-/ruang-untuk-guru/kokulikuler /sma/kokurikuler 301
-
-# Prefix SMP yang sudah memakai segmen SMP
-/lkpd/smp/* /smp/lkpd/:splat 301
-/lkpd/smp /smp/lkpd 301
-/tugas-latihan-mandiri/smp/* /smp/tugas-latihan-mandiri/:splat 301
-/tugas-latihan-mandiri/smp /smp/tugas-latihan-mandiri 301
-/bank-soal/smp/* /smp/bank-soal/:splat 301
-/bank-soal/smp /smp/bank-soal 301
-/uji-mandiri/smp/* /smp/uji-mandiri/:splat 301
-/uji-mandiri/smp /smp/uji-mandiri 301
-
-# TKA SMA lama
-/tka/sma-soal-asli-2025/* /sma/tka/:splat 301
-/tka/sma-soal-asli-2025 /sma/tka 301
-/tka/* /smp/tka/:splat 301
-/tka /smp/tka 301
+/ruang-untuk-guru/kokulikuler/* /smp/kokurikuler/:splat 301
+/ruang-untuk-guru/kokulikuler /smp/kokurikuler 301

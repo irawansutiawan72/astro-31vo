@@ -1612,7 +1612,7 @@ const TKAPrediksiMatematika2026Paket7Page = () => {
         {/* Footer */}
         <div className="mt-8 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/tka"); }}
+            onClick={() => { playPopSound(); navigate("/smp/tka"); }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             ← Kembali ke TKA
