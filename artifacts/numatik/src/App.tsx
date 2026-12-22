@@ -5950,7 +5950,7 @@ const AppInner = () => {
                 <Route path="/coming-soon" element={<ComingSoonPage />} />
                 <Route
                   path="/intensif-utbk/*"
-                  element={<Navigate to="/ruang-untuk-guru/sma" replace />}
+                  element={<Navigate to="/sma/intensif-utbk-snbt" replace />}
                 />
                 <Route
                   path="/menghitung-cepat"

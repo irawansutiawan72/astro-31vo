@@ -11,6 +11,9 @@ const CONTENT_FILE = path.join(ROOT, "src", "data", "seoContent.json");
 const BASE_PATHS = [
   "/buku-animasi-matematika",
   "/materi",
+  "/sd",
+  "/smp",
+  "/sma",
   "/tugas-latihan-mandiri",
   "/olimpiade",
   "/lkpd",
@@ -90,6 +93,23 @@ function collectSeoRoutes(value, routes = new Set()) {
 function isVerifiedTextRoute(routePath, seoRoutes) {
   if (seoRoutes.has(routePath) && routePath.startsWith("/materi/")) return true;
   if (routePath === "/buku-animasi-matematika") return true;
+  if (
+    routePath === "/sd/buku-animasi" ||
+    routePath === "/smp/buku-animasi" ||
+    routePath === "/sma/buku-animasi" ||
+    routePath === "/sd/tka" ||
+    routePath === "/smp/tka" ||
+    routePath === "/sma/tka" ||
+    routePath === "/sma/persiapan-ujian-mandiri-ptn" ||
+    routePath === "/sma/intensif-utbk-snbt"
+  ) return true;
+  if (
+    routePath.startsWith("/sd/buku-animasi/") ||
+    routePath.startsWith("/smp/buku-animasi/") ||
+    routePath.startsWith("/sma/buku-animasi/")
+  ) {
+    return !routePath.includes(":") && !routePath.includes("*");
+  }
   if (!routePath.startsWith("/buku-animasi-matematika/")) return false;
 
   const relative = routePath.slice("/buku-animasi-matematika/".length);
