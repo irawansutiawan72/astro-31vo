@@ -104,6 +104,38 @@ function titleFromPath(routePath) {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function toFinalRoute(routePath) {
+  if (
+    routePath.startsWith("/sd/") ||
+    routePath.startsWith("/smp/") ||
+    routePath.startsWith("/sma/") ||
+    routePath.startsWith("/materi/")
+  ) return routePath;
+  const mappings = [
+    ["/buku-animasi-matematika/sd", "/sd/buku-animasi"],
+    ["/buku-animasi-matematika", "/smp/buku-animasi"],
+    ["/tugas-latihan-mandiri/sd", "/sd/tugas-latihan-mandiri"],
+    ["/tugas-latihan-mandiri", "/smp/tugas-latihan-mandiri"],
+    ["/lkpd/sd", "/sd/lkpd"],
+    ["/lkpd", "/smp/lkpd"],
+    ["/bank-soal/sd", "/sd/bank-soal"],
+    ["/bank-soal", "/smp/bank-soal"],
+    ["/uji-mandiri/sd", "/sd/uji-mandiri"],
+    ["/uji-mandiri", "/smp/uji-mandiri"],
+    ["/tka/sma-soal-asli-2025", "/sma/tka"],
+    ["/tka", "/smp/tka"],
+    ["/olimpiade", "/smp/olimpiade"],
+    ["/video-pembelajaran", "/smp/video-pembelajaran"],
+    ["/numatik-gamez", "/smp/numatik-gamez"],
+  ];
+  for (const [oldPrefix, newPrefix] of mappings) {
+    if (routePath === oldPrefix) return newPrefix;
+    if (routePath.startsWith(`${oldPrefix}/`)) return `${newPrefix}${routePath.slice(oldPrefix.length)}`;
+  }
+  if (routePath === "/ruang-untuk-guru/kokulikuler") return "/sma/kokurikuler";
+  return null;
+}
+
 async function main() {
   const appSource = await readFile(APP_TSX, "utf8");
 
@@ -131,6 +163,11 @@ async function main() {
   let skipped = 0;
 
   for (const { routePath, componentName } of routes) {
+    const finalRoutePath = toFinalRoute(routePath);
+    if (!finalRoutePath) {
+      skipped++;
+      continue;
+    }
     const specifier = componentToSpecifier.get(componentName);
     if (!specifier) {
       skipped++;
@@ -148,13 +185,13 @@ async function main() {
       fileCache.set(resolved, source);
     }
 
-    const fallbackTitle = titleFromPath(routePath);
+    const fallbackTitle = titleFromPath(finalRoutePath);
     const title = extractTitle(source, fallbackTitle);
     const texts = extractReadableText(source);
     let content = texts.join(" \u00b7 ");
     if (content.length > MAX_CONTENT_CHARS) content = content.slice(0, MAX_CONTENT_CHARS);
 
-    index.push({ path: routePath, title, content });
+    index.push({ path: finalRoutePath, title, content });
   }
 
   await mkdir(path.dirname(OUT_FILE), { recursive: true });
