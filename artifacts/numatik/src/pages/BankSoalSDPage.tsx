@@ -9,7 +9,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import { SD_ANIMATED_BOOK_TOPICS, SD_GRADE_2_CHAPTER_TRANSLATIONS } from "@/data/sdAnimatedBookTopics";
-import { buildSDTopicGameQuestions, type SDTopicGameQuestion } from "./pages/sd/tugas-latihan-mandiri/SDPracticePage";
+import { buildSDTopicGameQuestions, type SDTopicGameQuestion } from "./sd/tugas-latihan-mandiri/SDPracticePage";
 
 type QuestionCategory = "Mudah" | "Sedang" | "Sulit" | "Kontekstual";
 type BankQuestion = SDTopicGameQuestion & {

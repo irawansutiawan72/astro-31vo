@@ -1,7 +1,7 @@
 import {
   AnimatedBookLessonPage,
   type AnimatedBookLesson,
-} from "./pages/sd/buku-animasi/Kelas4Page";
+} from "./Kelas4Page";
 import {
   GRADE_5_LESSON_ID_GROUPS,
   GRADE_5_LESSONS,
