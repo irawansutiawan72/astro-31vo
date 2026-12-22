@@ -4004,6 +4004,18 @@ const AppInner = () => {
                   element={<ExamBrowserTryOut2Page />}
                 />
                 <Route
+                  path="/ruang-untuk-guru/sma"
+                  element={<Navigate to="/sma" replace />}
+                />
+                <Route
+                  path="/ruang-untuk-guru/sma/*"
+                  element={<LegacySmaPrefixRedirect />}
+                />
+                <Route
+                  path="/ruang-untuk-guru/kokulikuler"
+                  element={<Navigate to="/sma/kokurikuler" replace />}
+                />
+                <Route
                   path="/sd/buku-animasi"
                   element={<BukuAnimasiMatematikaPage />}
                 />
