@@ -3824,7 +3824,7 @@ const AppInner = () => {
       canonical.rel = "canonical";
       document.head.append(canonical);
     }
-    canonical.href = `https://numatik.app${pathname}`;
+    canonical.href = `https://www.numatik.app${pathname}`;
 
     return () => {
       headingObserver?.disconnect();
