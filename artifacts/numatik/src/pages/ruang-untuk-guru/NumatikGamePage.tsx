@@ -169,7 +169,11 @@ const NumatikGamePage = () => {
   const isNativeApp = Capacitor.isNativePlatform();
   const visibleGames = isNativeApp
     ? games
-    : games.filter((game) => !webHiddenGamePaths.has(game.path));
+    : games.filter(
+        (game) =>
+          !webHiddenGamePaths.has(game.path) &&
+          game.path !== "/ruang-untuk-guru/numatik-game/city-ride",
+      );
 
   const handleClick = (path: string) => {
     playPopSound();

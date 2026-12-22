@@ -10,7 +10,7 @@ const NumatikGamezPage = ({
   const [storedJenjang] = useJenjang();
   const jenjang = jenjangOverride ?? storedJenjang;
   return jenjang === "sma"
-    ? <Navigate to="/numatik-gamez/sma" replace />
+    ? <Navigate to="/sma/numatik-gamez" replace />
     : <DirectTopicMenu kind="game" />;
 };
 
