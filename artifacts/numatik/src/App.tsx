@@ -209,7 +209,7 @@ const ExamBrowserPage = lazy(() => import("./pages/ExamBrowserPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 const LKPDPage = lazy(() => import("./pages/LKPDPage"));
-const SDWorksheetPage = lazy(() => import("./pages/lkpd/sd/SDWorksheetPage"));
+const SDWorksheetPage = lazy(() => import("./pages/sd/lkpd/SDWorksheetPage"));
 const LKPDPerbandinganPage = lazy(() => import("./pages/LKPDPerbandinganPage"));
 const BertingkatLKPDPage = lazy(
   () => import("./pages/lkpd/perbandingan/BertingkatLKPDPage"),
@@ -1474,7 +1474,7 @@ const TugasLatihanMandiriKelas9Page = lazy(
   () => import("./pages/TugasLatihanMandiriKelas9Page"),
 );
 const SDPracticePage = lazy(
-  () => import("./pages/tugas-latihan-mandiri/sd/SDPracticePage"),
+  () => import("./pages/sd/tugas-latihan-mandiri/SDPracticePage"),
 );
 
 // Kelas 7 Topic Pages
@@ -2717,82 +2717,82 @@ const BukuAnimasiMatematikaKelas9Page = lazy(
   () => import("./pages/BukuAnimasiMatematikaKelas9Page"),
 );
 const MembilangBenda1Sampai5Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/MembilangBenda1Sampai5Page"),
+  () => import("./pages/sd/buku-animasi/MembilangBenda1Sampai5Page"),
 );
 const MembilangBenda6Sampai10Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/MembilangBenda6Sampai10Page"),
+    import("./pages/sd/buku-animasi/MembilangBenda6Sampai10Page"),
 );
 const Membilang11Sampai15Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/Membilang11Sampai15Page"),
+  () => import("./pages/sd/buku-animasi/Membilang11Sampai15Page"),
 );
 const Membilang16Sampai20Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/Membilang16Sampai20Page"),
+  () => import("./pages/sd/buku-animasi/Membilang16Sampai20Page"),
 );
 const MembacaMenulisLambangBilangan1Sampai10Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/MembacaMenulisLambangBilangan1Sampai10Page"),
+    import("./pages/sd/buku-animasi/MembacaMenulisLambangBilangan1Sampai10Page"),
 );
 const MembacaMenulisLambangBilangan11Sampai20Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/MembacaMenulisLambangBilangan11Sampai20Page"),
+    import("./pages/sd/buku-animasi/MembacaMenulisLambangBilangan11Sampai20Page"),
 );
 const MembandingkanBanyakBendaPage = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/MembandingkanBanyakBendaPage"),
+    import("./pages/sd/buku-animasi/MembandingkanBanyakBendaPage"),
 );
 const MembandingkanMengurutkanBilanganSampai20Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/MembandingkanMengurutkanBilanganSampai20Page"),
+    import("./pages/sd/buku-animasi/MembandingkanMengurutkanBilanganSampai20Page"),
 );
 const MengurutkanBilanganPage = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/MengurutkanBilanganPage"),
+  () => import("./pages/sd/buku-animasi/MengurutkanBilanganPage"),
 );
 const PenjumlahanPenguranganSampai10Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/PenjumlahanPenguranganSampai10Page"),
+    import("./pages/sd/buku-animasi/PenjumlahanPenguranganSampai10Page"),
 );
 const PenjumlahanPenguranganSampai20Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/PenjumlahanPenguranganSampai20Page"),
+    import("./pages/sd/buku-animasi/PenjumlahanPenguranganSampai20Page"),
 );
 const PengukuranPanjangPage = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/PengukuranPanjangPage"),
+  () => import("./pages/sd/buku-animasi/PengukuranPanjangPage"),
 );
 const PolaDanDataSederhanaPage = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/PolaDanDataSederhanaPage"),
+  () => import("./pages/sd/buku-animasi/PolaDanDataSederhanaPage"),
 );
 const MengenalBentukPage = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/MengenalBentukPage"),
+  () => import("./pages/sd/buku-animasi/MengenalBentukPage"),
 );
 const MembilangSampai100Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/MembilangSampai100Page"),
+  () => import("./pages/sd/buku-animasi/MembilangSampai100Page"),
 );
 const PerkalianPembagianKelas2Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/PerkalianPembagianKelas2Page"),
+    import("./pages/sd/buku-animasi/PerkalianPembagianKelas2Page"),
 );
 const PengukuranPanjangBeratKelas2Page = lazy(
   () =>
-    import("./pages/buku-animasi-matematika/sd/PengukuranPanjangBeratKelas2Page"),
+    import("./pages/sd/buku-animasi/PengukuranPanjangBeratKelas2Page"),
 );
 const WaktuKelas2Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/WaktuKelas2Page"),
+  () => import("./pages/sd/buku-animasi/WaktuKelas2Page"),
 );
 const BangunRuangDataKelas2Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/BangunRuangDataKelas2Page"),
+  () => import("./pages/sd/buku-animasi/BangunRuangDataKelas2Page"),
 );
 const Kelas3Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/Kelas3Page"),
+  () => import("./pages/sd/buku-animasi/Kelas3Page"),
 );
 const Kelas4Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/Kelas4Page"),
+  () => import("./pages/sd/buku-animasi/Kelas4Page"),
 );
 const Kelas5Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/Kelas5Page"),
+  () => import("./pages/sd/buku-animasi/Kelas5Page"),
 );
 const Kelas6Page = lazy(
-  () => import("./pages/buku-animasi-matematika/sd/Kelas6Page"),
+  () => import("./pages/sd/buku-animasi/Kelas6Page"),
 );
 const BilanganBulatMMK7Page = lazy(
   () => import("./pages/buku-animasi-matematika/BilanganBulatPage"),
@@ -4611,120 +4611,6 @@ const AppInner = () => {
                   <Route
                     path="/sma/intensif-utbk-snbt/penalaran-umum-kuantitatif/penalaran-umum"
                     element={<SmaIntensifUtbkPenalaranUmumPage />}
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn"
-                    element={
-                      <Navigate to="/sma/persiapan-ujian-mandiri-ptn" replace />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-634"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-b"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-dasar-umum-2019-934"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-924"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-624"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-624"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-923"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm/tes-kemampuan-saintek-2019-923"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/um-ugm"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
-                        replace
-                      />
-                    }
-                  />
-                  <Route
-                    path="/sma/persiapan-ujian-mandiri-ptn/um-ugm/tes-kemampuan-dasar-umum-2019"
-                    element={
-                      <Navigate
-                        to="/sma/persiapan-ujian-mandiri-ptn/utul-ugm"
-                        replace
-                      />
-                    }
                   />
                   <Route
                     path="/sma/lkpd/:topicSlug/:subtopicSlug"
