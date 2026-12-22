@@ -231,9 +231,11 @@ function buildHtml(template, page, content, siteUrl) {
   html = setMeta(html, "og:type", "website", "property");
   html = setMeta(html, "og:url", new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString(), "property");
   html = setMeta(html, "og:image", new URL("/logo-numatik.png", siteUrl).toString(), "property");
+  html = setMeta(html, "og:locale", "id_ID", "property");
   html = setMeta(html, "twitter:card", "summary_large_image");
   html = setMeta(html, "twitter:title", page.title);
   html = setMeta(html, "twitter:description", page.description);
+  html = setMeta(html, "twitter:image", new URL("/logo-numatik.png", siteUrl).toString());
   const canonical = `<link rel="canonical" href="${escapeHtml(new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString())}" />`;
   const canonicalPattern = /<link\s+rel="canonical"[^>]*>/i;
   html = canonicalPattern.test(html)
