@@ -49,6 +49,16 @@ function assertValidGeneratedLinkText(html) {
   }
 }
 
+function assertValidStaticEmailLinks(html) {
+  for (const match of html.matchAll(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) {
+    const email = match[1];
+    const mailtoPattern = new RegExp(`<a\\b[^>]*href=["']mailto:${email.replaceAll(".", "\\.")}["'][^>]*>${email}</a>`, "i");
+    if (!mailtoPattern.test(html)) {
+      throw new Error(`Static page email is not rendered as a plain mailto link: ${email}`);
+    }
+  }
+}
+
 function renderStaticInfoFooter() {
   return `<footer><nav aria-label="Informasi NUMATIK"><ul>${STATIC_INFO_LINKS
     .map(({ title, href }) => `<li><a href="${href}">${title}</a></li>`)
@@ -260,6 +270,7 @@ async function writePage(template, page, content, siteUrl) {
   const output = path.join(OUT_DIR, relativePath);
   const html = buildHtml(template, page, content, siteUrl);
   assertValidGeneratedLinkText(html);
+  assertValidStaticEmailLinks(html);
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html, "utf8");
   return relativePath;
