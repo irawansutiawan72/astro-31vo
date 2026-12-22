@@ -79,18 +79,34 @@ const WebMenuInfo = () => {
                 <section key={section.title} className="seo-home-section">
                   <h3>{section.title}</h3>
                   <p>{section.description}</p>
-                  <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
-                    {items.map((item) => (
-                      <li key={item.title}>
-                        {"href" in item && item.href ? (
-                          <Link to={item.href}>{item.title}</Link>
-                        ) : (
-                          <strong>{item.title}</strong>
-                        )}
-                        <span>{item.description}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {"subgroups" in section ? (
+                    section.subgroups.map((subgroup) => (
+                      <div key={subgroup.title} className="mt-5">
+                        <h4 className="font-bold text-[color:var(--menu-text)]">{subgroup.title}</h4>
+                        <ul>
+                          {subgroup.items.map((item) => (
+                            <li key={item.title}>
+                              <Link to={item.href}>{item.title}</Link>
+                              <span>{item.description}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  ) : (
+                    <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
+                      {items.map((item) => (
+                        <li key={item.title}>
+                          {"href" in item && item.href ? (
+                            <Link to={item.href}>{item.title}</Link>
+                          ) : (
+                            <strong>{item.title}</strong>
+                          )}
+                          <span>{item.description}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
               );
             })}

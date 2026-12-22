@@ -58,6 +58,14 @@ function renderStaticInfoFooter() {
 function renderHome(home, features) {
   const sections = home.sections
     .map((section) => {
+      if (section.subgroups) {
+        const subgroups = section.subgroups
+          .map((subgroup) => `<section><h3>${escapeHtml(subgroup.title)}</h3><ul>${subgroup.items
+            .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.description)}</li>`)
+            .join("")}</ul></section>`)
+          .join("");
+        return `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.description)}</p>${subgroups}</section>`;
+      }
       const items = section.title === "Fitur unggulan"
         ? [
             ...section.items,

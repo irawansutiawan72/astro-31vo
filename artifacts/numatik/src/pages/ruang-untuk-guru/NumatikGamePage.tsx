@@ -60,7 +60,7 @@ const games = [
     icon: <Flag className="w-7 h-7 text-rose-400 shrink-0 group-hover:scale-110 transition-transform" />,
   },
   {
-    label: "Turtle Run Math",
+    label: "Lari Matematika",
     emoji: "🐢",
     path: "/numatik-gamez/umum/dino-run",
     desc: "Loncat dan tiarap hindari rintangan! Jawab soal untuk bonus skor!",
@@ -74,7 +74,7 @@ const games = [
     icon: <Rocket className="w-7 h-7 text-cyan-400 shrink-0 group-hover:scale-110 transition-transform" />,
   },
   {
-    label: "Shoot Tank",
+    label: "Tembak Tank",
     emoji: "💥",
     path: "/numatik-gamez/umum/tembak-tank",
     desc: "Arahkan meriam dan hancurkan target dengan jawaban matematika!",
@@ -88,14 +88,14 @@ const games = [
     icon: <Plane className="w-7 h-7 text-cyan-300 shrink-0 group-hover:scale-110 transition-transform" />,
   },
   {
-    label: "Meteor Pantul NUMATIK",
+    label: "Pecah Jawaban",
     emoji: "🛸☄️",
     path: "/numatik-gamez/umum/pecah-jawaban",
     desc: "Pantulkan meteor untuk menghancurkan kristal jawaban benar!",
     icon: <Disc className="w-7 h-7 text-red-400 shrink-0 group-hover:scale-110 transition-transform" />,
   },
   {
-    label: "Tetris Numatik",
+    label: "Tetris",
     emoji: "🧩",
     path: "/numatik-gamez/umum/tetris",
     desc: "Susun blok warna-warni, kumpulkan skor tertinggi dan naiki level!",
@@ -112,7 +112,7 @@ const games = [
     label: "Numatik Strike",
     emoji: "",
     path: "/numatik-gamez/umum/numatik-strike",
-    desc: "Siap beraksi? Masuki arena 3D, bidik jitu, dan hadapi para teroris!",
+    desc: "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi!",
     icon: (
       <span className="relative inline-flex w-7 h-7 shrink-0 text-cyan-300 group-hover:scale-110 transition-transform">
         <Cuboid className="absolute inset-0 w-7 h-7" />
@@ -121,7 +121,7 @@ const games = [
     ),
   },
   {
-    label: "NUMATIK WORLD",
+    label: "Numatik World",
     emoji: "🌈",
     path: "/numatik-gamez/umum/numatik-world",
     desc: "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika!",
@@ -142,7 +142,14 @@ const games = [
     icon: <Circle className="w-7 h-7 text-purple-400 shrink-0 group-hover:scale-110 transition-transform" />,
   },
   {
-    label: "Spider Math",
+    label: "Kereta Koin Math",
+    emoji: "🚆",
+    path: "/numatik-gamez/umum/kereta-koin-math",
+    desc: "Pindah jalur untuk mengambil koin jawaban benar dan kumpulkan skor!",
+    icon: <Flag className="w-7 h-7 text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />,
+  },
+  {
+    label: "Pac-Man Math",
     emoji: "👾",
     path: "/numatik-gamez/umum/pacman-math",
     desc: "Telan pelet jawaban benar, hindari hantu, dan kuasai labirin!",
