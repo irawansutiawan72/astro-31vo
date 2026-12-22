@@ -112,6 +112,9 @@ function toFinalRoute(routePath) {
     routePath.startsWith("/materi/")
   ) return routePath;
   const mappings = [
+    ["/sd/tka", "/sd/tka"],
+    ["/sd/numatik-gamez", "/sd/numatik-gamez"],
+    ["/sma/numatik-gamez", "/sma/numatik-gamez"],
     ["/sd/buku-animasi", "/sd/buku-animasi"],
     ["/buku-animasi-matematika", "/smp/buku-animasi"],
     ["/sd/tugas-latihan-mandiri", "/sd/tugas-latihan-mandiri"],
