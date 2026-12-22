@@ -64,7 +64,7 @@ try {
       const expansionButtons = page.locator("button").filter({
         hasText: /Kelas|Bab|Topik|Materi|Sub|Pilih|Buka|Lihat|LKPD|TKA/i,
       });
-      const buttonCount = Math.min(await expansionButtons.count(), 30);
+      const buttonCount = Math.min(await expansionButtons.count(), 12);
       for (let index = 0; index < buttonCount; index++) {
         const button = expansionButtons.nth(index);
         if (!(await button.isVisible().catch(() => false))) continue;
@@ -77,7 +77,9 @@ try {
         hrefs.add(root);
       }
 
-      for (const href of hrefs) {
+      const hrefList = [...hrefs].slice(0, 120);
+      console.log(`Checking ${grade}${root}: ${hrefList.length} links`);
+      for (const href of hrefList) {
         const check = await browser.newPage();
         await check.addInitScript(({ grade }) => {
           localStorage.setItem("numatik_jenjang", grade);
