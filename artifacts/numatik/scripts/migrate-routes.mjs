@@ -17,6 +17,12 @@ const PREFIXES = [
   ["/lkpd/sd", "/sd/lkpd"],
   ["/bank-soal/sd", "/sd/bank-soal"],
   ["/uji-mandiri/sd", "/sd/uji-mandiri"],
+  ["/tka/sma-soal-asli-2025", "/sma/tka"],
+  ["/ruang-untuk-guru/kokulikuler", "/sma/kokurikuler"],
+  ["/lkpd/smp", "/smp/lkpd"],
+  ["/bank-soal/smp", "/smp/bank-soal"],
+  ["/tugas-latihan-mandiri/smp", "/smp/tugas-latihan-mandiri"],
+  ["/uji-mandiri/smp", "/smp/uji-mandiri"],
 ];
 
 async function listFiles(directory) {
@@ -93,7 +99,13 @@ async function main() {
   ];
   const changed = [];
   for (const file of files) {
-    if (file === fileURLToPath(import.meta.url) || file.endsWith("/src/lib/routePrefix.ts")) continue;
+    if (
+      file === fileURLToPath(import.meta.url) ||
+      file.endsWith("/src/lib/routePrefix.ts") ||
+      file.endsWith("/src/lib/resolveJenjangPath.ts") ||
+      file.endsWith("/src/data/menuConfig.ts") ||
+      file.endsWith("/src/App.tsx")
+    ) continue;
     let text = await readFile(file, "utf8");
     const result = replaceRoutesOutsideImports(text, PREFIXES);
     text = result.text;

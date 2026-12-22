@@ -20,11 +20,17 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
   const { pathname } = useLocation();
   const { t } = useTranslation();
   const isAnimatedBookSubtopic =
-    /^\/buku-animasi-matematika\/[^/]+\/[^/]+/.test(pathname);
+    /^\/(?:buku-animasi-matematika|sd\/buku-animasi|smp\/buku-animasi|sma\/buku-animasi)\/[^/]+(?:\/[^/]+)?/.test(pathname);
   const resolvedPrevPath = pathname.startsWith("/tka/modul-pemantapan/")
     ? "/tka/modul-pemantapan"
     : isAnimatedBookSubtopic
-      ? "/buku-animasi-matematika"
+      ? pathname.startsWith("/sd/buku-animasi")
+        ? "/sd/buku-animasi"
+        : pathname.startsWith("/smp/buku-animasi")
+          ? "/smp/buku-animasi"
+          : pathname.startsWith("/sma/buku-animasi")
+            ? "/sma/buku-animasi"
+            : "/buku-animasi-matematika"
       : prevPath;
   const resolvedNextPath = isAnimatedBookSubtopic ? undefined : nextPath;
 
@@ -34,7 +40,7 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
   ) || pathname === "/numatik-world"
     || pathname.startsWith("/numatik-strike/")
     || pathname.startsWith("/city-rider/");
-  const deepContentRoute = /^\/(buku-animasi-matematika|tugas-latihan-mandiri|lkpd)\/[^/]+\/[^/]+/.test(pathname);
+  const deepContentRoute = /^\/(?:buku-animasi-matematika|tugas-latihan-mandiri|lkpd|sd\/(?:buku-animasi|tugas-latihan-mandiri|lkpd)|smp\/(?:buku-animasi|tugas-latihan-mandiri|lkpd)|sma\/(?:buku-animasi|tugas-latihan-mandiri|lkpd))\/[^/]+\/[^/]+/.test(pathname);
   const hideTopControls = deepGameRoute || deepContentRoute;
 
   if (!isVisible || hidden) return null;

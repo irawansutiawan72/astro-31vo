@@ -9,6 +9,8 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { pickLang } from "@/lib/pickLang";
 import BabIntro from "@/components/BabIntro";
 import type { BabIntroSlug } from "@/data/babIntro";
+import { useJenjang } from "@/hooks/useJenjang";
+import { resolveJenjangPath } from "@/lib/resolveJenjangPath";
 
 const COLOR_PALETTE_DARK = [
   { gradient: "from-blue-900/40 to-indigo-900/30",   border: "border-blue-500/30",   iconBg: "bg-blue-500/20",   iconColor: "text-blue-300",   leftBar: "from-blue-400 to-indigo-500" },
@@ -98,7 +100,8 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isDark } = useTheme();
-  const allTopicsPath = "/buku-animasi-matematika";
+  const [jenjang] = useJenjang();
+  const allTopicsPath = resolveJenjangPath("/buku-animasi-matematika", jenjang);
   const ui = pickLang(uiText, language);
   const COLOR_PALETTE = isDark ? COLOR_PALETTE_DARK : COLOR_PALETTE_LIGHT;
 
@@ -130,6 +133,9 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
           {subtopics.map((subtopic, i) => {
             const c = COLOR_PALETTE[i % COLOR_PALETTE.length];
             const isComingSoon = !subtopic.path || subtopic.path === "/coming-soon";
+            const resolvedSubtopicPath = subtopic.path
+              ? resolveJenjangPath(subtopic.path, jenjang)
+              : subtopic.path;
             const cardClassName = `water-btn group relative rounded-2xl overflow-hidden text-left transition-all duration-300 animate-slide-up ${isComingSoon ? 'opacity-50 cursor-not-allowed' : 'hover:scale-[1.01] cursor-pointer'}`;
             const cardContent = (
               <>
@@ -160,7 +166,7 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
               <button
                 key={subtopic.label}
                 type="button"
-                onClick={() => { if (!isComingSoon) { playPopSound(); navigate(subtopic.path); } }}
+                onClick={() => { if (!isComingSoon && resolvedSubtopicPath) { playPopSound(); navigate(resolvedSubtopicPath); } }}
                 disabled={isComingSoon}
                 className={cardClassName}
                 style={{ animationDelay: `${i * 0.07}s`, background: 'var(--btn-bg)' }}
@@ -170,7 +176,7 @@ const MateriTopicPage = ({ title, emoji, kelas, subtopics, backPath, backLabel, 
             ) : (
               <Link
                 key={subtopic.label}
-                to={subtopic.path}
+                to={resolvedSubtopicPath ?? allTopicsPath}
                 onClick={playPopSound}
                 className={`${cardClassName} no-underline`}
                 style={{ animationDelay: `${i * 0.07}s`, background: 'var(--btn-bg)' }}

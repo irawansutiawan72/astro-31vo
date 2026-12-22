@@ -6,7 +6,7 @@ import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { getSmaTopicsForMode, type SmaLearningMode } from "@/data/smaTopics";
 
-const BASE_PATH = "/ruang-untuk-guru/sma";
+const BASE_PATH = "/sma";
 
 const modeConfig: Record<SmaLearningMode, {
   title: string;
@@ -22,7 +22,7 @@ const modeConfig: Record<SmaLearningMode, {
     accentClass: "text-primary",
     icon: BookOpen,
   },
-  "tugas-tugas-latihan-mandiri": {
+  "tugas-latihan-mandiri": {
     title: "TUGAS-LATIHAN MANDIRI SMA",
     subtitle: "Pilih topik untuk melihat subtopik latihan matematika SMA.",
     actionLabel: "PILIH TOPIK",
@@ -43,9 +43,11 @@ const SmaTopicMenuPage = () => {
   const { t } = useTranslation();
   const { mode: modeParam, topicSlug } = useParams<{ mode: string; topicSlug?: string }>();
   const mode =
-    modeParam === "buku-animasi" || modeParam === "tugas-tugas-latihan-mandiri" || modeParam === "lkpd"
+    modeParam === "buku-animasi" || modeParam === "lkpd"
       ? modeParam
-      : null;
+      : modeParam === "tugas-latihan-mandiri" || modeParam === "tugas-tugas-latihan-mandiri"
+        ? "tugas-latihan-mandiri"
+        : null;
   if (!mode) return <Navigate to={BASE_PATH} replace />;
 
   const config = modeConfig[mode];

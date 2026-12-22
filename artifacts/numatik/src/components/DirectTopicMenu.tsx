@@ -9,6 +9,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
 import { useJenjang, type JenjangAktif } from "@/hooks/useJenjang";
+import { resolveJenjangPath } from "@/lib/resolveJenjangPath";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import {
@@ -113,6 +114,7 @@ export default function DirectTopicMenu({
         : kind === "game"
           ? "/numatik-gamez"
           : "/lkpd";
+  const resolvedBase = resolveJenjangPath(base, jenjang);
   const Icon =
     kind === "materi"
       ? BookOpen
@@ -233,8 +235,11 @@ export default function DirectTopicMenu({
                                     : isSdPractice
                                       ? `/sd/tugas-latihan-mandiri/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
                                       : isSdGame
-                                        ? `/numatik-gamez/sd/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
+                                        ? `/sd/numatik-gamez/${gradeItem.grade}/${chapterIndex}/${topicIndex}`
                                         : bookTopicPath;
+                                  const resolvedTopicPath = topicPath
+                                    ? resolveJenjangPath(topicPath, jenjang)
+                                    : undefined;
                                   const topicClassName = `group flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left ${
                                     topicPath
                                         ? light
@@ -262,7 +267,7 @@ export default function DirectTopicMenu({
                                   return topicPath && !isNativeApp ? (
                                     <Link
                                         key={topic}
-                                        to={topicPath}
+                                        to={resolvedTopicPath ?? topicPath}
                                         onClick={playPopSound}
                                         className={`${topicClassName} no-underline`}
                                     >
@@ -277,7 +282,7 @@ export default function DirectTopicMenu({
                                       onClick={() => {
                                         if (!topicPath) return;
                                         playPopSound();
-                                        navigate(topicPath);
+                                        navigate(resolvedTopicPath ?? topicPath);
                                       }}
                                       className={topicClassName}
                                     >
@@ -295,7 +300,7 @@ export default function DirectTopicMenu({
               ))}
             </div>
           ) : topics.map(([grade, topicKey, label, slug]) => {
-            const path = `${base}/${slug}`;
+            const path = `${resolvedBase}/${slug}`;
             const topicLabel =
               kind === "materi" || kind === "latihan"
                 ? t(`materiMatematika.topics.kelas${grade}.${topicKey}`)

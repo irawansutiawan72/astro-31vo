@@ -66,6 +66,8 @@ import TugasLatihanMandiriPage from "./pages/TugasLatihanMandiriPage";
 import UjiMandiriPage from "./pages/UjiMandiriPage";
 import UcapanTerimaKasihPage from "./pages/UcapanTerimaKasihPage";
 import VideoPembelajaranPage from "./pages/VideoPembelajaranPage";
+import { useJenjang } from "@/hooks/useJenjang";
+import { resolveJenjangPath } from "@/lib/resolveJenjangPath";
 
 const LegacyMathBookRedirect = () => {
   const location = useLocation();
@@ -97,6 +99,40 @@ const LegacyLKPDRedirect = () => {
     /^\/lkpd\/kelas-[789](?=\/|$)/,
     "/lkpd",
   );
+  return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
+};
+
+const JenjangPrefixRedirect = ({
+  oldPrefix,
+  newPrefix,
+}: {
+  oldPrefix: string;
+  newPrefix: string;
+}) => {
+  const location = useLocation();
+  const suffix = location.pathname.slice(oldPrefix.length);
+  const path = `${newPrefix}${suffix}`;
+  return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
+};
+
+const LegacySmaPrefixRedirect = () => {
+  const location = useLocation();
+  let path = location.pathname.replace(
+    /^\/ruang-untuk-guru\/sma/,
+    "/sma",
+  );
+  path = path.replace(
+    "/tugas-tugas-latihan-mandiri",
+    "/tugas-latihan-mandiri",
+  );
+  return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
+};
+
+const LegacyJenjangMenuRedirect = ({ base }: { base: string }) => {
+  const location = useLocation();
+  const [jenjang] = useJenjang();
+  const suffix = location.pathname.slice(base.length);
+  const path = `${resolveJenjangPath(base, jenjang)}${suffix}`;
   return <Navigate to={`${path}${location.search}${location.hash}`} replace />;
 };
 
@@ -3968,10 +4004,31 @@ const AppInner = () => {
                   element={<ExamBrowserTryOut2Page />}
                 />
                 <Route
+                  path="/sd/buku-animasi"
+                  element={<BukuAnimasiMatematikaPage />}
+                />
+                <Route
+                  path="/sd/tka"
+                  element={<TKAPage jenjangOverride="sd" />}
+                />
+                <Route path="/sd/kokurikuler" element={<KokulikulerPage />} />
+                <Route
+                  path="/sd/video-pembelajaran"
+                  element={<VideoPembelajaranPage />}
+                />
+                <Route
+                  path="/sd/numatik-gamez"
+                  element={<NumatikGamezPage jenjangOverride="sd" />}
+                />
+                <Route path="/sd/olimpiade" element={<OlimpiadePage />} />
+                <Route
                   path="/sd/uji-mandiri"
                   element={<UjiMandiriPage jenjangOverride="sd" />}
                 />
-                <Route path="/uji-mandiri" element={<UjiMandiriPage />} />
+                <Route
+                  path="/uji-mandiri"
+                  element={<LegacyJenjangMenuRedirect base="/uji-mandiri" />}
+                />
                 <Route
                   path="/sd/lkpd/:grade/:chapterIndex/:topicIndex"
                   element={<SDWorksheetPage />}
@@ -3980,7 +4037,104 @@ const AppInner = () => {
                   path="/sd/lkpd"
                   element={<LKPDMenuPage jenjangOverride="sd" />}
                 />
-                <Route path="/lkpd" element={<LKPDMenuPage />} />
+                <Route
+                  path="/smp/buku-animasi"
+                  element={<BukuAnimasiMatematikaPage />}
+                />
+                <Route
+                  path="/smp/tka"
+                  element={<TKAPage jenjangOverride="smp" />}
+                />
+                <Route path="/smp/kokurikuler" element={<KokulikulerPage />} />
+                <Route
+                  path="/smp/video-pembelajaran"
+                  element={<VideoPembelajaranPage />}
+                />
+                <Route
+                  path="/smp/numatik-gamez"
+                  element={<NumatikGamezPage jenjangOverride="smp" />}
+                />
+                <Route path="/smp/olimpiade" element={<OlimpiadePage />} />
+                <Route
+                  path="/smp/uji-mandiri"
+                  element={<UjiMandiriPage jenjangOverride="smp" />}
+                />
+                <Route
+                  path="/smp/bank-soal"
+                  element={<BankSoalPage />}
+                />
+                <Route
+                  path="/smp/lkpd"
+                  element={<LKPDMenuPage jenjangOverride="smp" />}
+                />
+                <Route
+                  path="/smp/tugas-latihan-mandiri"
+                  element={<TugasLatihanMandiriPage jenjangOverride="smp" />}
+                />
+                <Route
+                  path="/smp/buku-animasi/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/buku-animasi"
+                      newPrefix="/buku-animasi-matematika"
+                    />
+                  }
+                />
+                <Route
+                  path="/smp/tugas-latihan-mandiri/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/tugas-latihan-mandiri"
+                      newPrefix="/tugas-latihan-mandiri"
+                    />
+                  }
+                />
+                <Route
+                  path="/smp/lkpd/*"
+                  element={
+                    <JenjangPrefixRedirect oldPrefix="/smp/lkpd" newPrefix="/lkpd" />
+                  }
+                />
+                <Route
+                  path="/smp/bank-soal/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/bank-soal"
+                      newPrefix="/bank-soal"
+                    />
+                  }
+                />
+                <Route
+                  path="/smp/uji-mandiri/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/uji-mandiri"
+                      newPrefix="/uji-mandiri"
+                    />
+                  }
+                />
+                <Route
+                  path="/smp/numatik-gamez/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/numatik-gamez"
+                      newPrefix="/numatik-gamez"
+                    />
+                  }
+                />
+                <Route
+                  path="/smp/olimpiade/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/smp/olimpiade"
+                      newPrefix="/olimpiade"
+                    />
+                  }
+                />
+                <Route
+                  path="/lkpd"
+                  element={<LegacyJenjangMenuRedirect base="/lkpd" />}
+                />
                 <Route path="/lkpd/kelas-7" element={<LegacyLKPDRedirect />} />
                 <Route
                   path="/lkpd/kelas-7/*"
@@ -4573,6 +4727,10 @@ const AppInner = () => {
                     element={<Navigate to="/sma" replace />}
                   />
                   <Route
+                    path="/ruang-untuk-guru/sma/*"
+                    element={<LegacySmaPrefixRedirect />}
+                  />
+                  <Route
                     path="/ruang-untuk-guru/sd/*"
                     element={<Navigate to="/ruang-untuk-guru" replace />}
                   />
@@ -4617,11 +4775,55 @@ const AppInner = () => {
                     element={<SmaLKPDPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/:mode"
+                    path="/sma/tka"
+                    element={<TKASmaSoalAsli2025Page />}
+                  />
+                  <Route
+                    path="/sma/tka/paket-1"
+                    element={<TKASmaSoalAsli2025Page />}
+                  />
+                  <Route
+                    path="/sma/tka/paket-2"
+                    element={<TKASmaSoalAsli2025Page />}
+                  />
+                  <Route
+                    path="/sma/kokurikuler"
+                    element={<KokulikulerPage />}
+                  />
+                  <Route
+                    path="/sma/video-pembelajaran"
+                    element={<VideoPembelajaranPage />}
+                  />
+                  <Route
+                    path="/sma/numatik-gamez"
+                    element={<SmaNumatikGamezPage />}
+                  />
+                  <Route
+                    path="/sma/numatik-gamez/:topicSlug"
+                    element={<SmaNumatikGamezPage />}
+                  />
+                  <Route
+                    path="/sma/numatik-gamez/:topicSlug/:subtopicSlug"
+                    element={<SmaNumatikGamezPage />}
+                  />
+                  <Route
+                    path="/sma/numatik-gamez/:topicSlug/:subtopicSlug/:variant"
+                    element={<SmaNumatikGamezPage />}
+                  />
+                  <Route
+                    path="/sma/olimpiade"
+                    element={<OlimpiadePage />}
+                  />
+                  <Route
+                    path="/sma/:mode"
                     element={<SmaTopicMenuPage />}
                   />
                   <Route
-                    path="/ruang-untuk-guru/sma/:mode/:topicSlug"
+                    path="/sma/:mode/:topicSlug"
+                    element={<SmaTopicMenuPage />}
+                  />
+                  <Route
+                    path="/sma/:mode/:topicSlug/:subtopicSlug"
                     element={<SmaTopicMenuPage />}
                   />
                   <Route
@@ -5158,15 +5360,7 @@ const AppInner = () => {
                   />
                   <Route
                     path="/ruang-untuk-guru/sma/:mode/:topicSlug/:subtopicSlug"
-                    element={<Navigate to="/ruang-untuk-guru/sma" replace />}
-                  />
-                  <Route
-                    path="/sma/olimpiade"
-                    element={<Navigate to="/ruang-untuk-guru/sma" replace />}
-                  />
-                  <Route
-                    path="/sma/tka"
-                    element={<Navigate to="/ruang-untuk-guru/sma" replace />}
+                    element={<Navigate to="/sma" replace />}
                   />
                   <Route
                     path="/ruang-untuk-guru/exam-browser"
@@ -5247,7 +5441,7 @@ const AppInner = () => {
                   />
                   <Route
                     path="/ruang-untuk-guru/kokulikuler"
-                    element={<KokulikulerPage />}
+                    element={<Navigate to="/sma/kokurikuler" replace />}
                   />
                   <Route
                     path="/ruang-untuk-guru/prota"
@@ -5315,7 +5509,9 @@ const AppInner = () => {
                 />
                 <Route
                   path="/video-pembelajaran"
-                  element={<VideoPembelajaranPage />}
+                  element={
+                    <LegacyJenjangMenuRedirect base="/video-pembelajaran" />
+                  }
                 />
                 <Route path="/donasi" element={<DonasiPage />} />
                 <Route path="/biografi" element={<BiografiPage />} />
@@ -5325,7 +5521,10 @@ const AppInner = () => {
                   path="/ucapan-terima-kasih"
                   element={<UcapanTerimaKasihPage />}
                 />
-                <Route path="/olimpiade" element={<OlimpiadePage />} />
+                <Route
+                  path="/olimpiade"
+                  element={<LegacyJenjangMenuRedirect base="/olimpiade" />}
+                />
                 <Route
                   path="/olimpiade/logika-strategi"
                   element={<OlimpiadeLogikaStrategiPage />}
@@ -5443,7 +5642,7 @@ const AppInner = () => {
                   path="/olimpiade/peluang"
                   element={<OlimpiadePeluangPage />}
                 />
-                <Route path="/tka" element={<TKAPage />} />
+                <Route path="/tka"                 element={<LegacyJenjangMenuRedirect base="/tka" />} />
                 <Route
                   path="/tka/sd/soal-pembahasan-2025-2026"
                   element={<TKASD2026Page />}
@@ -5510,15 +5709,15 @@ const AppInner = () => {
                 />
                 <Route
                   path="/tka/sma-soal-asli-2025"
-                  element={<TKASmaSoalAsli2025Page />}
+                  element={<Navigate to="/sma/tka" replace />}
                 />
                 <Route
                   path="/tka/sma-soal-asli-2025/paket-1"
-                  element={<TKASmaSoalAsli2025Page />}
+                  element={<Navigate to="/sma/tka/paket-1" replace />}
                 />
                 <Route
                   path="/tka/sma-soal-asli-2025/paket-2"
-                  element={<TKASmaSoalAsli2025Page />}
+                  element={<Navigate to="/sma/tka/paket-2" replace />}
                 />
                 <Route
                   path="/tka/modul-pemantapan"
@@ -5633,7 +5832,10 @@ const AppInner = () => {
                   path="/sd/bank-soal/:grade/:chapterIndex"
                   element={<BankSoalSDPage />}
                 />
-                <Route path="/bank-soal" element={<BankSoalPage />} />
+                <Route
+                  path="/bank-soal"
+                  element={<LegacyJenjangMenuRedirect base="/bank-soal" />}
+                />
                 <Route
                   path="/bank-soal/bilangan-bulat"
                   element={<BankSoalBilanganBulatPage />}
@@ -5814,7 +6016,7 @@ const AppInner = () => {
                 />
                 <Route
                   path="/tugas-latihan-mandiri"
-                  element={<TugasLatihanMandiriPage />}
+                  element={<LegacyJenjangMenuRedirect base="/tugas-latihan-mandiri" />}
                 />
                 <Route
                   path="/latihan-mandiri/kelas-7"
@@ -6592,7 +6794,10 @@ const AppInner = () => {
                   path="/numatik-gamez/kelas-9/*"
                   element={<LegacyNumatikGamezRedirect />}
                 />
-                <Route path="/numatik-gamez" element={<NumatikGamezPage />} />
+                <Route
+                  path="/numatik-gamez"
+                  element={<LegacyJenjangMenuRedirect base="/numatik-gamez" />}
+                />
                 <Route
                   path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex"
                   element={<SDGameTopicPage />}
@@ -6603,19 +6808,36 @@ const AppInner = () => {
                 />
                 <Route
                   path="/numatik-gamez/sma"
-                  element={<SmaNumatikGamezPage />}
+                  element={
+                    <Navigate to="/sma/numatik-gamez" replace />
+                  }
                 />
                 <Route
                   path="/numatik-gamez/sma/:topicSlug"
-                  element={<SmaNumatikGamezPage />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/numatik-gamez/sma"
+                      newPrefix="/sma/numatik-gamez"
+                    />
+                  }
                 />
                 <Route
                   path="/numatik-gamez/sma/:topicSlug/:subtopicSlug"
-                  element={<SmaNumatikGamezPage />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/numatik-gamez/sma"
+                      newPrefix="/sma/numatik-gamez"
+                    />
+                  }
                 />
                 <Route
                   path="/numatik-gamez/sma/:topicSlug/:subtopicSlug/:variant"
-                  element={<SmaNumatikGamezPage />}
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/numatik-gamez/sma"
+                      newPrefix="/sma/numatik-gamez"
+                    />
+                  }
                 />
                 <Route
                   path="/numatik-gamez/umum"
@@ -7112,7 +7334,9 @@ const AppInner = () => {
                 />
                 <Route
                   path="/buku-animasi-matematika"
-                  element={<BukuAnimasiMatematikaPage />}
+                  element={
+                    <LegacyJenjangMenuRedirect base="/buku-animasi-matematika" />
+                  }
                 />
                 <Route
                   path="/sd/buku-animasi/membilang-benda-1-sampai-5"

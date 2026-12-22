@@ -2196,7 +2196,7 @@
     {
       "slug": "kokurikuler-matematika",
       "route": "/panduan/kokurikuler-matematika",
-      "practiceHref": "/ruang-untuk-guru/kokulikuler",
+      "practiceHref": "/sma/kokurikuler",
       "actionHeading": "Jelajahi aktivitas kokurikuler",
       "actionLabel": "Buka kegiatan",
       "title": "Panduan Kokurikuler Matematika SD, SMP, dan SMA | NUMATIK",
@@ -2237,7 +2237,7 @@
       ],
       "primaryLink": {
         "title": "Buka halaman Kokurikuler Matematika",
-        "href": "/ruang-untuk-guru/kokulikuler"
+        "href": "/sma/kokurikuler"
       },
       "relatedLinks": [
         { "title": "Materi Matematika SD", "href": "/materi/sd", "description": "Temukan jalur belajar jenjang dasar." },
