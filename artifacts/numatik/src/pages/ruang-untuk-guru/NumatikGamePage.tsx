@@ -112,7 +112,7 @@ const games = [
     label: "Numatik Strike",
     emoji: "",
     path: "/numatik-gamez/umum/numatik-strike",
-    desc: "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi!",
+    desc: "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi.",
     icon: (
       <span className="relative inline-flex w-7 h-7 shrink-0 text-cyan-300 group-hover:scale-110 transition-transform">
         <Cuboid className="absolute inset-0 w-7 h-7" />
