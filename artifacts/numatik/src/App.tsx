@@ -4003,6 +4003,73 @@ const AppInner = () => {
                   path="/exam-browser/try-out-2"
                   element={<ExamBrowserTryOut2Page />}
                 />
+                {/* Fallback klien untuk rute SD lama; tetap satu kali ke awalan /sd. */}
+                <Route
+                  path="/buku-animasi-matematika/sd"
+                  element={<Navigate to="/sd/buku-animasi" replace />}
+                />
+                <Route
+                  path="/buku-animasi-matematika/sd/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/buku-animasi-matematika/sd"
+                      newPrefix="/sd/buku-animasi"
+                    />
+                  }
+                />
+                <Route
+                  path="/tugas-latihan-mandiri/sd"
+                  element={<Navigate to="/sd/tugas-latihan-mandiri" replace />}
+                />
+                <Route
+                  path="/tugas-latihan-mandiri/sd/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/tugas-latihan-mandiri/sd"
+                      newPrefix="/sd/tugas-latihan-mandiri"
+                    />
+                  }
+                />
+                <Route
+                  path="/lkpd/sd"
+                  element={<Navigate to="/sd/lkpd" replace />}
+                />
+                <Route
+                  path="/lkpd/sd/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/lkpd/sd"
+                      newPrefix="/sd/lkpd"
+                    />
+                  }
+                />
+                <Route
+                  path="/bank-soal/sd"
+                  element={<Navigate to="/sd/bank-soal" replace />}
+                />
+                <Route
+                  path="/bank-soal/sd/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/bank-soal/sd"
+                      newPrefix="/sd/bank-soal"
+                    />
+                  }
+                />
+                <Route
+                  path="/uji-mandiri/sd"
+                  element={<Navigate to="/sd/uji-mandiri" replace />}
+                />
+                <Route
+                  path="/uji-mandiri/sd/*"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/uji-mandiri/sd"
+                      newPrefix="/sd/uji-mandiri"
+                    />
+                  }
+                />
+                {/* Fallback lama SMA: semua ber-Navigate replace ke rute baru, bukan duplikat halaman. */}
                 <Route
                   path="/ruang-untuk-guru/sma"
                   element={<Navigate to="/sma" replace />}
@@ -4085,63 +4152,31 @@ const AppInner = () => {
                 />
                 <Route
                   path="/smp/buku-animasi/*"
-                  element={
-                    <JenjangPrefixRedirect
-                      oldPrefix="/smp/buku-animasi"
-                      newPrefix="/buku-animasi-matematika"
-                    />
-                  }
+                  element={<BukuAnimasiMatematikaPage />}
                 />
                 <Route
                   path="/smp/tugas-latihan-mandiri/*"
-                  element={
-                    <JenjangPrefixRedirect
-                      oldPrefix="/smp/tugas-latihan-mandiri"
-                      newPrefix="/tugas-latihan-mandiri"
-                    />
-                  }
+                  element={<TugasLatihanMandiriPage jenjangOverride="smp" />}
                 />
                 <Route
                   path="/smp/lkpd/*"
-                  element={
-                    <JenjangPrefixRedirect oldPrefix="/smp/lkpd" newPrefix="/lkpd" />
-                  }
+                  element={<LKPDMenuPage jenjangOverride="smp" />}
                 />
                 <Route
                   path="/smp/bank-soal/*"
-                  element={
-                    <JenjangPrefixRedirect
-                      oldPrefix="/smp/bank-soal"
-                      newPrefix="/bank-soal"
-                    />
-                  }
+                  element={<BankSoalPage />}
                 />
                 <Route
                   path="/smp/uji-mandiri/*"
-                  element={
-                    <JenjangPrefixRedirect
-                      oldPrefix="/smp/uji-mandiri"
-                      newPrefix="/uji-mandiri"
-                    />
-                  }
+                  element={<UjiMandiriPage jenjangOverride="smp" />}
                 />
                 <Route
                   path="/smp/numatik-gamez/*"
-                  element={
-                    <JenjangPrefixRedirect
-                      oldPrefix="/smp/numatik-gamez"
-                      newPrefix="/numatik-gamez"
-                    />
-                  }
+                  element={<NumatikGamezPage jenjangOverride="smp" />}
                 />
                 <Route
                   path="/smp/olimpiade/*"
-                  element={
-                    <JenjangPrefixRedirect
-                      oldPrefix="/smp/olimpiade"
-                      newPrefix="/olimpiade"
-                    />
-                  }
+                  element={<OlimpiadePage />}
                 />
                 <Route
                   path="/lkpd"
@@ -4734,6 +4769,7 @@ const AppInner = () => {
                     path="/ruang-untuk-guru"
                     element={<RuangUntukGuruPage />}
                   />
+                  {/* Fallback lama SMA di dalam layout guru; tidak ada konten duplikat. */}
                   <Route
                     path="/ruang-untuk-guru/sma"
                     element={<Navigate to="/sma" replace />}
@@ -5719,6 +5755,7 @@ const AppInner = () => {
                   path="/tka/soal-asli-2025"
                   element={<TKASoalAsli2025Page />}
                 />
+                {/* Fallback lama TKA SMA; satu kali ke /sma/tka. */}
                 <Route
                   path="/tka/sma-soal-asli-2025"
                   element={<Navigate to="/sma/tka" replace />}
