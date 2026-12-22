@@ -1,5 +1,5 @@
 {
-  "siteUrl": "https://numatik.app",
+  "siteUrl": "https://www.numatik.app",
   "homepage": {
     "route": "/",
     "title": "Belajar Matematika dengan Seru untuk SD, SMP, dan SMA | NUMATIK",
@@ -19,31 +19,65 @@
       {
         "title": "Game seru",
         "description": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, ikuti petunjuknya, dan cobalah tantangan matematika yang tersedia.",
-        "items": [
-          { "title": "Numatik Gamez", "href": "/numatik-gamez", "description": "Pilih berbagai game matematika yang dikelompokkan menurut topik dan jenjang." },
-          { "title": "Numatik World", "href": "/numatik-gamez/umum/numatik-world", "description": "Jelajahi pulau menggunakan tombol WASD atau tombol arah, lalu lihat sekeliling dengan menyeret layar." },
-          { "title": "City Ride", "href": "/ruang-untuk-guru/numatik-game/city-ride", "description": "Berkendara mengelilingi kota dan temukan peti yang membuka tantangan matematika." },
-          { "title": "Tetris Numatik", "href": "/numatik-gamez/umum/tetris", "description": "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level." },
-          { "title": "Lari Matematika", "href": "/numatik-gamez/umum/dino-run", "description": "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor." },
-          { "title": "Flappy Rocket", "href": "/numatik-gamez/umum/flappy-rocket", "description": "Terbangkan roket melewati gerbang neon dan jawab soal bonus." },
-          { "title": "Snake Matematika", "href": "/numatik-gamez/umum/snake-math", "description": "Arahkan ular ke jawaban yang benar." },
-          { "title": "Zum Math", "href": "/numatik-gamez/umum/zuma-math", "description": "Tembak dan cocokkan bola warna untuk menjawab soal matematika." }
+        "subgroups": [
+          {
+            "title": "Game 3D",
+            "items": [
+              { "title": "Numatik Strike", "href": "/numatik-gamez/umum/numatik-strike", "description": "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi." },
+              { "title": "Numatik World", "href": "/numatik-gamez/umum/numatik-world", "description": "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika." },
+              { "title": "Numatik City Rider 3D", "href": "/ruang-untuk-guru/numatik-game/city-ride", "description": "Berkendara mengelilingi kota, temukan peti, dan jawab tantangan matematika." }
+            ]
+          },
+          {
+            "title": "Game 2D",
+            "items": [
+              { "title": "Tetris", "href": "/numatik-gamez/umum/tetris", "description": "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level." },
+              { "title": "Lari Matematika", "href": "/numatik-gamez/umum/dino-run", "description": "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor." },
+              { "title": "Flappy Rocket", "href": "/numatik-gamez/umum/flappy-rocket", "description": "Terbangkan roket melewati gerbang neon dan jawab soal bonus." },
+              { "title": "Snake Matematika", "href": "/numatik-gamez/umum/snake-math", "description": "Arahkan ular ke jawaban yang benar." },
+              { "title": "Galaksi Tempur", "href": "/numatik-gamez/umum/asteroid-blaster", "description": "Tembak pesawat musuh dan jawab pertanyaan matematika." },
+              { "title": "Tembak Tank", "href": "/numatik-gamez/umum/tembak-tank", "description": "Arahkan meriam dan hancurkan target dengan jawaban matematika." },
+              { "title": "Kereta Koin Math", "href": "/numatik-gamez/umum/kereta-koin-math", "description": "Pindah jalur untuk mengambil koin jawaban benar dan kumpulkan skor." },
+              { "title": "Space Impact Math", "href": "/numatik-gamez/umum/space-impact", "description": "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up." },
+              { "title": "Pac-Man Math", "href": "/numatik-gamez/umum/pacman-math", "description": "Telan pelet jawaban benar dan kuasai labirin." },
+              { "title": "Pecah Jawaban", "href": "/numatik-gamez/umum/pecah-jawaban", "description": "Pantulkan meteor untuk menghancurkan kristal jawaban benar." },
+              { "title": "Zum Math", "href": "/numatik-gamez/umum/zuma-math", "description": "Tembak bola warna untuk membuat kluster dan jawab soal matematika." }
+            ]
+          }
         ]
       },
       {
-        "title": "Fitur unggulan",
-        "description": "Gunakan fitur sesuai kebutuhanmu: memahami konsep, berlatih mandiri, menyiapkan ujian, atau mencari alat bantu hitung.",
+        "title": "Fitur utama",
+        "description": "Gunakan fitur utama untuk memahami konsep, berlatih mandiri, menyiapkan ujian, atau mencari alat bantu hitung.",
         "items": [
-          { "title": "Buku Animasi Matematika", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
+          { "title": "Buku Animasi", "href": "/buku-animasi-matematika", "description": "Baca materi dan amati visualisasi konsep matematika." },
           { "title": "Tugas-Latihan Mandiri", "href": "/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
-          { "title": "LKPD Interaktif", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
-          { "title": "Tes Kemampuan Akademik (TKA)", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
-          { "title": "Olimpiade Matematika", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
+          { "title": "LKPD", "href": "/lkpd", "description": "Coba lembar kerja matematika interaktif." },
+          { "title": "TKA", "href": "/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
+          { "title": "Olimpiade", "href": "/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
           { "title": "Numatik AI", "href": "/chat-ai", "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar." },
-          { "title": "Kalkulator Scientific", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
+          { "title": "Kalkulator", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },
           { "title": "Menghitung Cepat", "href": "/menghitung-cepat", "description": "Pelajari strategi hitung mental dan latihan singkat." },
           { "title": "Konversi Satuan", "href": "/konversi-satuan", "description": "Bantu mengubah satuan pengukuran." },
           { "title": "Kumpulan Rumus", "href": "/kumpulan-rumus", "description": "Lihat rumus matematika berdasarkan topik." }
+        ]
+      },
+      {
+        "title": "Panduan lengkap",
+        "description": "Buka indeks fitur dan pilih panduan halaman yang sesuai kebutuhan belajarmu.",
+        "items": [
+          { "title": "Jelajahi semua halaman fitur", "href": "/fitur", "description": "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." }
+        ]
+      },
+      {
+        "title": "Panduan populer",
+        "description": "Panduan yang sering dibuka untuk belajar dan berlatih.",
+        "items": [
+          { "title": "Panduan TKA SMP", "href": "/panduan/tka-smp", "description": "Rangkaikan persiapan belajar dan latihan Tes Kemampuan Akademik untuk SMP." },
+          { "title": "Panduan Menghitung Cepat", "href": "/panduan/menghitung-cepat", "description": "Pelajari strategi hitung mental yang dapat dipraktikkan." },
+          { "title": "Panduan Numatik AI", "href": "/panduan/numatik-ai", "description": "Ketahui cara memakai asisten matematika NUMATIK." },
+          { "title": "Panduan Kumpulan Rumus", "href": "/panduan/kumpulan-rumus", "description": "Temukan cara memakai kumpulan rumus berdasarkan topik." },
+          { "title": "Panduan Kokurikuler Matematika", "href": "/panduan/kokurikuler-matematika", "description": "Lihat ide kegiatan kokurikuler yang menghubungkan matematika dengan pembelajaran." }
         ]
       },
       {
@@ -60,6 +94,7 @@
     "footer": {
       "title": "Tentang NUMATIK",
       "description": "NUMATIK membantu siswa belajar matematika melalui materi, latihan, dan pengalaman interaktif. Gunakan fitur secara bertahap dan tetap cocokkan materi dengan kebutuhan belajarmu.",
+      "biographySentence": "NUMATIK dibuat oleh seorang guru matematika di Bandung.",
       "links": [
         { "title": "Tentang Aplikasi", "href": "/tentang-aplikasi" },
         { "title": "Kontak", "href": "/kontak" },
@@ -236,7 +271,7 @@
       {
         "title": "Belajar aktif dan gunakan latihan sebagai umpan balik",
         "paragraphs": [
-          "LKPD interaktif memberi pilihan aktivitas matematika yang dapat dicoba sendiri atau bersama pendamping. Numatik World dan City Rider memberi pengalaman eksplorasi dengan tantangan matematika. Keduanya dapat menjadi selingan yang produktif, tetapi tidak menggantikan kebutuhan untuk membaca konsep dan menulis proses penyelesaian.",
+          "LKPD interaktif memberi pilihan aktivitas matematika yang dapat dicoba sendiri atau bersama pendamping. Numatik World dan Numatik City Rider 3D memberi pengalaman eksplorasi dengan tantangan matematika. Keduanya dapat menjadi selingan yang produktif, tetapi tidak menggantikan kebutuhan untuk membaca konsep dan menulis proses penyelesaian.",
           "Untuk persiapan UTBK atau ujian mandiri, rencanakan sesi belajar, pilih subtopik yang perlu dikuatkan, dan evaluasi kesalahan setelah berlatih. Mulailah dari kemampuan yang sudah dimiliki, lalu tingkatkan kesulitan secara bertahap. Gunakan tautan di setiap halaman panduan untuk membuka materi terkait."
         ]
       },
@@ -652,9 +687,9 @@
       "slug": "game-3d-numatik",
       "route": "/fitur/game-3d-numatik",
       "title": "Game 3D Matematika NUMATIK",
-      "description": "Kenali Numatik World dan City Rider sebagai pengalaman game 3D dengan eksplorasi dan tantangan matematika.",
+      "description": "Kenali Numatik Strike, Numatik World, dan Numatik City Rider 3D sebagai pengalaman game 3D dengan tantangan matematika.",
       "h1": "Belajar Sambil Menjelajah di Game 3D NUMATIK",
-      "intro": "Ayo belajar sambil menjelajah! Di halaman ini kamu akan mengenal dua game 3D NUMATIK: Numatik World dan City Rider. Keduanya mengajakmu menjelajahi lingkungan permainan dan menemukan tantangan matematika. Baca petunjuk yang tersedia, nikmati eksplorasinya, lalu gunakan setiap soal sebagai kesempatan mengingat kembali konsep.",
+      "intro": "Ayo belajar sambil menjelajah! Di halaman ini kamu akan mengenal tiga game 3D NUMATIK: Numatik Strike, Numatik World, dan Numatik City Rider 3D. Ketiganya mengajakmu menjelajahi arena atau lingkungan permainan dan menjawab tantangan matematika. Baca petunjuk yang tersedia, nikmati eksplorasinya, lalu gunakan setiap soal sebagai kesempatan mengingat kembali konsep.",
       "images": [
         {
           "src": "/fitur/game-3d-numatik-1.png",
@@ -664,12 +699,13 @@
       ],
       "takeaways": [
         "Eksplorasi mengajakmu aktif mencari lokasi dan peti, bukan hanya membaca soal. Setiap game punya petunjuk kontrol, jadi luangkan waktu mengenalinya.",
+        "Di Numatik Strike, masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menaklukkan misi.",
         "Di Numatik World, tombol WASD atau tombol arah menggerakkan karakter. Kamu juga dapat menggeser tampilan dan memakai tombol lompat.",
-        "City Rider menghadirkan suasana berkendara di kota dan peti matematika. Temukan tantangannya, baca soal dengan teliti, lalu pikirkan jawabannya.",
+        "Numatik City Rider 3D menghadirkan suasana berkendara di kota dan peti matematika. Temukan tantangannya, baca soal dengan teliti, lalu pikirkan jawabannya.",
         "Anggap game sebagai selingan belajar yang seru. Setelah menjawab, coba jelaskan cara berpikirmu agar pengalaman bermain tetap nyambung dengan matematika."
       ],
       "steps": [
-        "Pilih Numatik World atau City Rider dari menu game. Sebelum mulai, baca petunjuk yang tersedia untuk mengenali kontrolnya.",
+        "Pilih Numatik Strike, Numatik World, atau Numatik City Rider 3D dari menu game. Sebelum mulai, baca petunjuk yang tersedia untuk mengenali kontrolnya.",
         "Coba gerakan dasar dengan santai. Biasakan diri dengan arah gerak dan tampilan sebelum melanjutkan menjelajah atau mencari peti.",
         "Saat menemukan soal, baca sampai selesai. Catat hitungan di kertas jika perlu beberapa langkah, lalu periksa kembali sebelum memilih jawaban.",
         "Lanjutkan petualangan dan ceritakan strategi yang kamu pakai. Kalau bermain bersama teman, bergantian menjelaskan alasan agar semua ikut belajar."
@@ -697,6 +733,16 @@
         "href": "/numatik-gamez/umum/numatik-world"
       },
       "relatedLinks": [
+        {
+          "title": "Numatik Strike",
+          "href": "/numatik-gamez/umum/numatik-strike",
+          "description": "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika untuk menyelesaikan misi."
+        },
+        {
+          "title": "Numatik World",
+          "href": "/numatik-gamez/umum/numatik-world",
+          "description": "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika."
+        },
         {
           "title": "Numatik City Rider 3D",
           "href": "/ruang-untuk-guru/numatik-game/city-ride",
@@ -3071,8 +3117,8 @@
           ],
           "links": [
             {
-              "title": "Kunjungi numatik.app",
-              "href": "https://numatik.app"
+              "title": "Kunjungi www.numatik.app",
+              "href": "https://www.numatik.app"
             },
             {
               "title": "NUMATIK di Google Play",

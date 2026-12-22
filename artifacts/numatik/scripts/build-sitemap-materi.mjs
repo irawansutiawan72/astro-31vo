@@ -10,13 +10,22 @@ const APP_FILE = path.join(ROOT, "src", "App.tsx");
 const CONTENT_FILE = path.join(ROOT, "src", "data", "seoContent.json");
 const BASE_PATHS = [
   "/buku-animasi-matematika",
+  "/materi",
   "/tugas-latihan-mandiri",
   "/olimpiade",
   "/lkpd",
   "/tka",
   "/numatik-gamez/umum",
+  "/exam-browser",
+  "/game",
+  "/ruang-untuk-guru/numatik-game",
 ];
-const EXCLUDED_PATHS = ["/bank-soal", "/game"];
+const EXCLUDED_PATHS = ["/bank-soal"];
+const GROUP_LABELS = {
+  games: "Layar game",
+  interactive: "Latihan dan ujian interaktif",
+  unverified: "Rute tanpa teks penjelasan terverifikasi",
+};
 
 function escapeXml(value) {
   return value
@@ -31,6 +40,66 @@ function isInScope(routePath) {
   return BASE_PATHS.some(
     (basePath) => routePath === basePath || routePath.startsWith(`${basePath}/`),
   );
+}
+
+function classifyExcludedRoute(routePath) {
+  if (
+    routePath === "/numatik-gamez/umum" ||
+    routePath.startsWith("/numatik-gamez/umum/")
+  ) {
+    return routePath === "/numatik-gamez/umum" ? null : "games";
+  }
+  if (routePath.startsWith("/game/")) return "games";
+  if (routePath === "/ruang-untuk-guru/numatik-game" || routePath.startsWith("/ruang-untuk-guru/numatik-game/")) {
+    return "games";
+  }
+  if (
+    routePath === "/tugas-latihan-mandiri" ||
+    routePath.startsWith("/tugas-latihan-mandiri/") ||
+    routePath === "/exam-browser" ||
+    routePath.startsWith("/exam-browser/") ||
+    routePath === "/tka" ||
+    routePath.startsWith("/tka/")
+  ) {
+    return "interactive";
+  }
+  if (
+    routePath === "/lkpd" ||
+    routePath.startsWith("/lkpd/")
+  ) {
+    return "interactive";
+  }
+  return "unverified";
+}
+
+function collectSeoRoutes(value, routes = new Set()) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectSeoRoutes(item, routes);
+  } else if (value && typeof value === "object") {
+    if (typeof value.route === "string" && value.route.startsWith("/")) {
+      routes.add(value.route);
+    }
+    if (typeof value.href === "string" && value.href.startsWith("/")) {
+      routes.add(value.href);
+    }
+    for (const nested of Object.values(value)) collectSeoRoutes(nested, routes);
+  }
+  return routes;
+}
+
+function isVerifiedTextRoute(routePath, seoRoutes) {
+  if (seoRoutes.has(routePath) && routePath.startsWith("/materi/")) return true;
+  if (routePath === "/buku-animasi-matematika") return true;
+  if (!routePath.startsWith("/buku-animasi-matematika/")) return false;
+
+  const relative = routePath.slice("/buku-animasi-matematika/".length);
+  if (!relative || relative.includes("*") || relative.includes(":")) return false;
+
+  if (relative.startsWith("sd/")) {
+    return relative.split("/").length === 2;
+  }
+
+  return !relative.includes("/") && /^[-a-z0-9]+$/.test(relative);
 }
 
 function isExcludedRoute(routePath, elementText) {
@@ -88,6 +157,18 @@ function extractRoutePaths(sourceFile) {
   return [...routePaths].sort((a, b) => a.localeCompare(b));
 }
 
+function writeReport(beforeCount, keptRoutes, excludedRoutes) {
+  console.log(`Sitemap-materi: ${beforeCount} alamat sebelum penyaringan.`);
+  console.log(`Sitemap-materi: ${keptRoutes.length} alamat setelah penyaringan.`);
+  for (const group of ["games", "interactive", "unverified"]) {
+    const routes = excludedRoutes
+      .filter(({ group: routeGroup }) => routeGroup === group)
+      .map(({ route }) => route);
+    console.log(`${GROUP_LABELS[group]} dikeluarkan (${routes.length}):`);
+    if (routes.length) console.log(routes.join("\n"));
+  }
+}
+
 async function main() {
   const [appSource, contentText] = await Promise.all([
     readFile(APP_FILE, "utf8"),
@@ -100,8 +181,27 @@ async function main() {
     true,
     ts.ScriptKind.TSX,
   );
-  const { siteUrl } = JSON.parse(contentText);
-  const paths = extractRoutePaths(sourceFile);
+  const content = JSON.parse(contentText);
+  const { siteUrl } = content;
+  const extractedPaths = extractRoutePaths(sourceFile);
+  const seoRoutes = collectSeoRoutes(content);
+  const explicitMaterialRoutes = (content.materiHubs ?? [])
+    .map((hub) => hub.route)
+    .filter((route) => typeof route === "string" && route.startsWith("/materi/"));
+  const beforePaths = [...new Set([...extractedPaths, ...explicitMaterialRoutes])].sort((a, b) =>
+    a.localeCompare(b),
+  );
+  const keptRoutes = beforePaths.filter((route) =>
+    isVerifiedTextRoute(route, seoRoutes),
+  );
+  const excludedRoutes = beforePaths
+    .filter((route) => !keptRoutes.includes(route))
+    .map((route) => ({
+      route,
+      group: classifyExcludedRoute(route),
+    }));
+  writeReport(beforePaths.length, keptRoutes, excludedRoutes);
+  const paths = keptRoutes;
   const routeUrls = paths
     .map(
       (pathname) =>

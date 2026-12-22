@@ -29,8 +29,34 @@ function escapeHtml(value) {
 function renderLinks(links) {
   if (!links?.length) return "";
   return `<nav aria-label="Tautan terkait"><ul>${links
-    .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
+    .map((link) => {
+      const label = link.label ?? link.title;
+      if (!label || label.trim().toLowerCase() === "undefined") {
+        throw new Error(`Link has an empty or undefined label: ${link.href}`);
+      }
+      return `<li><a href="${escapeHtml(link.href)}">${escapeHtml(label)}</a></li>`;
+    })
     .join("")}</ul></nav>`;
+}
+
+function assertValidGeneratedLinkText(html) {
+  const linkTextPattern = /<a\b[^>]*>([^<]*)<\/a>/gi;
+  for (const match of html.matchAll(linkTextPattern)) {
+    const label = match[1].replace(/&(?:amp|lt|gt|quot|#39);/g, "").trim();
+    if (!label || label.toLowerCase() === "undefined") {
+      throw new Error("Generated static page contains an empty or undefined link label.");
+    }
+  }
+}
+
+function assertValidStaticEmailLinks(html) {
+  for (const match of html.matchAll(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g)) {
+    const email = match[1];
+    const mailtoPattern = new RegExp(`<a\\b[^>]*href=["']mailto:${email.replaceAll(".", "\\.")}["'][^>]*>${email}</a>`, "i");
+    if (!mailtoPattern.test(html)) {
+      throw new Error(`Static page email is not rendered as a plain mailto link: ${email}`);
+    }
+  }
 }
 
 function renderStaticInfoFooter() {
@@ -42,10 +68,19 @@ function renderStaticInfoFooter() {
 function renderHome(home, features) {
   const sections = home.sections
     .map((section) => {
-      const items = section.title === "Fitur unggulan"
+      if (section.subgroups) {
+        const subgroups = section.subgroups
+          .map((subgroup) => `<section><h3>${escapeHtml(subgroup.title)}</h3><ul>${subgroup.items
+            .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.description)}</li>`)
+            .join("")}</ul></section>`)
+          .join("");
+        return `<section><h2>${escapeHtml(section.title)}</h2><p>${escapeHtml(section.description)}</p>${subgroups}</section>`;
+      }
+      const items = section.title === "Fitur utama"
+        ? section.items
+        : section.title === "Panduan lengkap"
         ? [
             ...section.items,
-            { title: "Jelajahi semua halaman fitur", href: "/fitur", description: "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." },
             ...features.map((feature) => ({
               title: feature.title,
               href: feature.route,
@@ -61,7 +96,7 @@ function renderHome(home, features) {
   const links = home.footer.links
     .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><p>${escapeHtml(home.footer.biographySentence)} <a href="/biografi">Biografi</a></p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
 }
 
 function renderHub(hub) {
@@ -215,9 +250,21 @@ function buildHtml(template, page, content, siteUrl) {
   html = setMeta(html, "og:type", "website", "property");
   html = setMeta(html, "og:url", new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString(), "property");
   html = setMeta(html, "og:image", new URL("/logo-numatik.png", siteUrl).toString(), "property");
+  html = setMeta(html, "og:locale", "id_ID", "property");
   html = setMeta(html, "twitter:card", "summary_large_image");
   html = setMeta(html, "twitter:title", page.title);
   html = setMeta(html, "twitter:description", page.description);
+  html = setMeta(html, "twitter:image", new URL("/logo-numatik.png", siteUrl).toString());
+  const shouldNoIndex =
+    page.route.startsWith("/numatik-gamez/umum/") ||
+    page.route.startsWith("/game/") ||
+    page.route.startsWith("/ruang-untuk-guru/numatik-game/") ||
+    page.route === "/exam-browser" ||
+    page.route.startsWith("/exam-browser/") ||
+    /^\/tka\/(?:try-out-|paket-|soal-asli-|sma-soal-asli-)/.test(page.route);
+  if (shouldNoIndex) {
+    html = setMeta(html, "robots", "noindex");
+  }
   const canonical = `<link rel="canonical" href="${escapeHtml(new URL(page.route.replace(/^\//, ""), `${siteUrl}/`).toString())}" />`;
   const canonicalPattern = /<link\s+rel="canonical"[^>]*>/i;
   html = canonicalPattern.test(html)
@@ -231,8 +278,11 @@ async function writePage(template, page, content, siteUrl) {
     ? "index.html"
     : path.join(page.route.replace(/^\/+|\/+$/g, ""), "index.html");
   const output = path.join(OUT_DIR, relativePath);
+  const html = buildHtml(template, page, content, siteUrl);
+  assertValidGeneratedLinkText(html);
+  assertValidStaticEmailLinks(html);
   await mkdir(path.dirname(output), { recursive: true });
-  await writeFile(output, buildHtml(template, page, content, siteUrl), "utf8");
+  await writeFile(output, html, "utf8");
   return relativePath;
 }
 

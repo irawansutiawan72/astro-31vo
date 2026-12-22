@@ -64,10 +64,11 @@ const WebMenuInfo = () => {
         {isIndonesian && (
           <div className="seo-home-sections">
             {seoContent.homepage.sections.map((section) => {
-              const items = section.title === "Fitur unggulan"
+              const items = section.title === "Fitur utama"
+                ? section.items
+                : section.title === "Panduan lengkap"
                 ? [
                     ...section.items,
-                    { title: "Jelajahi semua halaman fitur", href: "/fitur", description: "Buka indeks fitur untuk membaca panduan penggunaan setiap layanan NUMATIK." },
                     ...seoContent.features.map((feature) => ({
                       title: feature.title,
                       href: feature.route,
@@ -79,18 +80,34 @@ const WebMenuInfo = () => {
                 <section key={section.title} className="seo-home-section">
                   <h3>{section.title}</h3>
                   <p>{section.description}</p>
-                  <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
-                    {items.map((item) => (
-                      <li key={item.title}>
-                        {"href" in item && item.href ? (
-                          <Link to={item.href}>{item.title}</Link>
-                        ) : (
-                          <strong>{item.title}</strong>
-                        )}
-                        <span>{item.description}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {"subgroups" in section ? (
+                    section.subgroups.map((subgroup) => (
+                      <div key={subgroup.title} className="mt-5">
+                        <h4 className="font-bold text-[color:var(--menu-text)]">{subgroup.title}</h4>
+                        <ul>
+                          {subgroup.items.map((item) => (
+                            <li key={item.title}>
+                              <Link to={item.href}>{item.title}</Link>
+                              <span>{item.description}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  ) : (
+                    <ul className={section.title === "Cara belajar yang disarankan" ? "seo-home-steps" : undefined}>
+                      {items.map((item) => (
+                        <li key={item.title}>
+                          {"href" in item && item.href ? (
+                            <Link to={item.href}>{item.title}</Link>
+                          ) : (
+                            <strong>{item.title}</strong>
+                          )}
+                          <span>{item.description}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
               );
             })}
@@ -120,6 +137,12 @@ const WebMenuInfo = () => {
                 </h3>
                 <p className="mt-1 max-w-3xl leading-7 text-[color:var(--menu-muted)]">
                   {seoContent.homepage.footer.description}
+                </p>
+                <p className="mt-2 max-w-3xl leading-7 text-[color:var(--menu-muted)]">
+                  {seoContent.homepage.footer.biographySentence}{" "}
+                  <Link to="/biografi" className="text-[color:var(--menu-accent)] underline underline-offset-4">
+                    Baca biografi
+                  </Link>
                 </p>
               </>
             )}

@@ -19,6 +19,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { playPopSound, startGlobalAmbient } from "@/hooks/useAudio";
+import useNoIndex from "@/hooks/useNoIndex";
 import {
   DESKTOP_SIDEBAR_QUERY,
   LANDSCAPE_MOBILE_SIDEBAR_QUERY,
@@ -3731,6 +3732,14 @@ const AppInner = () => {
   // GA4: track route changes
   const location = useLocation();
   const { pathname, search } = location;
+  const shouldNoIndex =
+    pathname.startsWith("/numatik-gamez/umum/") ||
+    pathname.startsWith("/game/") ||
+    pathname.startsWith("/ruang-untuk-guru/numatik-game/") ||
+    pathname === "/exam-browser" ||
+    pathname.startsWith("/exam-browser/") ||
+    /^\/tka\/(?:try-out-|paket-|soal-asli-|sma-soal-asli-)/.test(pathname);
+  useNoIndex(shouldNoIndex);
   const previousAnimatedPath = useRef(pathname);
   const animateRoute =
     animationsOn &&
@@ -3824,7 +3833,7 @@ const AppInner = () => {
       canonical.rel = "canonical";
       document.head.append(canonical);
     }
-    canonical.href = `https://numatik.app${pathname}`;
+    canonical.href = `https://www.numatik.app${pathname}`;
 
     return () => {
       headingObserver?.disconnect();

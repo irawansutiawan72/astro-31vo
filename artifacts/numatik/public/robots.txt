@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://numatik.app/sitemap.xml
+Sitemap: https://www.numatik.app/sitemap.xml
