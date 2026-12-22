@@ -112,17 +112,17 @@ function toFinalRoute(routePath) {
     routePath.startsWith("/materi/")
   ) return routePath;
   const mappings = [
-    ["/buku-animasi-matematika/sd", "/sd/buku-animasi"],
+    ["/sd/buku-animasi", "/sd/buku-animasi"],
     ["/buku-animasi-matematika", "/smp/buku-animasi"],
-    ["/tugas-latihan-mandiri/sd", "/sd/tugas-latihan-mandiri"],
+    ["/sd/tugas-latihan-mandiri", "/sd/tugas-latihan-mandiri"],
     ["/tugas-latihan-mandiri", "/smp/tugas-latihan-mandiri"],
-    ["/lkpd/sd", "/sd/lkpd"],
+    ["/sd/lkpd", "/sd/lkpd"],
     ["/lkpd", "/smp/lkpd"],
-    ["/bank-soal/sd", "/sd/bank-soal"],
+    ["/sd/bank-soal", "/sd/bank-soal"],
     ["/bank-soal", "/smp/bank-soal"],
-    ["/uji-mandiri/sd", "/sd/uji-mandiri"],
+    ["/sd/uji-mandiri", "/sd/uji-mandiri"],
     ["/uji-mandiri", "/smp/uji-mandiri"],
-    ["/tka/sma-soal-asli-2025", "/sma/tka"],
+    ["/sma/tka", "/sma/tka"],
     ["/tka", "/smp/tka"],
     ["/olimpiade", "/smp/olimpiade"],
     ["/video-pembelajaran", "/smp/video-pembelajaran"],
@@ -132,7 +132,7 @@ function toFinalRoute(routePath) {
     if (routePath === oldPrefix) return newPrefix;
     if (routePath.startsWith(`${oldPrefix}/`)) return `${newPrefix}${routePath.slice(oldPrefix.length)}`;
   }
-  if (routePath === "/ruang-untuk-guru/kokulikuler") return "/sma/kokurikuler";
+  if (routePath === "/sma/kokurikuler") return "/sma/kokurikuler";
   return null;
 }
 
