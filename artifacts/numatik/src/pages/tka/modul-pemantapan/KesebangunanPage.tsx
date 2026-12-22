@@ -385,7 +385,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
 const KesebangunanPage = () => (
   <TKAPemantapanLayout
     title="KESEBANGUNAN DAN KEKONGRUENAN"
-    backPath="/tka/modul-pemantapan"
+    backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
     contohSoal={getTkaContohSoal("kesebangunan")}
     latihanDasar={latihanDasarTkaLama}

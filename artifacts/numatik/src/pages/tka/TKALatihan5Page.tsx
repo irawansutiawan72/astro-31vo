@@ -7,7 +7,7 @@ const TKALatihan5Page = () => (
     packageNumber={9}
     discussionSectionTitle="Tips dan Trik"
     stepsSectionTitle="Step by Step Penyelesaian"
-    backPath="/tka"
+    backPath="/smp/tka"
     questions={paket6VariasiQuestions}
     discussions={paket6VariasiPembahasan}
     imagePrefix=""

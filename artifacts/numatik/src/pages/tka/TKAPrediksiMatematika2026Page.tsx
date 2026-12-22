@@ -49,7 +49,7 @@ export const TKAPrediksiMatematikaPage = ({
   timeLabel,
   discussionSectionTitle = "Konsep & Trik",
   stepsSectionTitle = "Step by Step",
-  backPath = "/tka",
+  backPath = "/smp/tka",
 }: PredictionPageProps) => {
   const navigate = useNavigate();
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number[]>>({});

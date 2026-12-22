@@ -3109,7 +3109,7 @@ const TKAPrediksiMatematika2026Paket5Page = () => {
           <button
             onClick={() => {
               playPopSound();
-              navigate("/tka");
+              navigate("/smp/tka");
             }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
