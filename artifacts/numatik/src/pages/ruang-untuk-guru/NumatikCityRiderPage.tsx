@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   Check,
@@ -82,7 +82,7 @@ const CityMapGraphic = ({ mapX, mapY, collected }: CityMapGraphicProps) => (
 
 const NumatikCityRiderPage = ({
   treasureQuestions,
-  backPath = "/ruang-untuk-guru/numatik-game",
+  backPath: providedBackPath,
 }: {
   treasureQuestions?: QuizQuestion[];
   backPath?: string;
@@ -93,7 +93,16 @@ const NumatikCityRiderPage = ({
   const analogPointerIdRef = useRef<number | null>(null);
   const gasAudioRef = useRef<HTMLAudioElement | null>(null);
   const activeAcceleratorsRef = useRef(new Set<string>());
+  const location = useLocation();
   const navigate = useNavigate();
+  const locationBackPath =
+    typeof location.state === "object" &&
+    location.state !== null &&
+    "backPath" in location.state &&
+    typeof location.state.backPath === "string"
+      ? location.state.backPath
+      : undefined;
+  const backPath = providedBackPath ?? locationBackPath ?? "/ruang-untuk-guru/numatik-game";
   const { soundOn, volume } = useSound();
   const [gameError, setGameError] = useState<string | null>(null);
   const [started, setStarted] = useState(false);
@@ -349,7 +358,7 @@ const NumatikCityRiderPage = ({
       <header className="city-game__topbar">
         <button className="city-game__back" type="button" onClick={() => navigate(backPath)}>
           <ArrowLeft size={17} />
-          <span>NUMATIK GAME</span>
+          <span>Kembali</span>
         </button>
         <div className="city-game__brand">
           <div className="city-game__brand-icon">

@@ -5,13 +5,13 @@ import {
   CheckCircle2,
   Gamepad2,
   GraduationCap,
-  Rocket,
   Sparkles,
   Square,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import MeteorShootingGame, { type QuizQuestion } from "@/components/MeteorShootingGame";
 import seoContent from "@/data/seoContent.json";
 
 const informationLinks = [
@@ -91,38 +91,26 @@ const gameSubgroupDecorations: Record<
   "Game 2D": { icon: Square, mark: "2D", style: "2d" },
 };
 
+const meteorPreviewQuestions: QuizQuestion[] = [
+  {
+    question: "Berapakah hasil dari −7 + 12?",
+    options: ["3", "5", "7"],
+    correctIndex: 1,
+  },
+];
+
 const MathGamePreview = () => (
   <div
     className="seo-game-preview"
-    role="img"
-    aria-label="Ilustrasi bergerak game matematika"
+    role="region"
+    aria-label="Pratinjau Pesawat Tembak Meteor dengan satu soal penjumlahan bilangan bulat."
   >
-    <div className="seo-game-preview__window">
-      <div className="seo-game-preview__topbar" aria-hidden="true">
-        <span className="seo-game-preview__brand">
-          <Gamepad2 />
-          NUMATIK GAME LAB
-        </span>
-        <span className="seo-game-preview__live">
-          <span />
-          PREVIEW
-        </span>
-      </div>
-      <div className="seo-game-preview__board" aria-hidden="true">
-        <span className="seo-game-preview__equation">2x + 3 = 7</span>
-        <span className="seo-game-preview__math seo-game-preview__math--pi">π</span>
-        <span className="seo-game-preview__math seo-game-preview__math--root">√</span>
-        <span className="seo-game-preview__runner">
-          <Rocket />
-        </span>
-        <span className="seo-game-preview__obstacle">?</span>
-        <span className="seo-game-preview__track" />
-      </div>
-      <div className="seo-game-preview__caption">
-        <span>Jawab, lompat, lanjut!</span>
-        <span className="seo-game-preview__points">+5 poin</span>
-      </div>
-    </div>
+    <MeteorShootingGame
+      questions={meteorPreviewQuestions}
+      topicLabel="Bab 1 · Penjumlahan Bilangan Bulat"
+      backPath="/menu"
+      previewMode
+    />
   </div>
 );
 
@@ -218,7 +206,12 @@ const WebMenuInfo = () => {
                           <ul>
                             {subgroup.items.map((item) => (
                               <li key={item.title}>
-                                <Link to={item.href}>{item.title}</Link>
+                                <Link
+                                  to={item.href}
+                                  state={item.title === "Numatik Ride" ? { backPath: "/" } : undefined}
+                                >
+                                  {item.title}
+                                </Link>
                                 <span>{item.description}</span>
                               </li>
                             ))}

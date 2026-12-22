@@ -3772,6 +3772,10 @@ const GamePage = ({
       renderer.setSize(host.clientWidth, host.clientHeight, false);
       renderer.setPixelRatio(getQualityPixelRatio(qualityRef.current));
     };
+    const resizeObserver = typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver(onResize);
+    resizeObserver?.observe(host);
     const onKeyDown = (event: KeyboardEvent) => {
       keys.current[event.code] = true;
       if (event.code === "KeyP" && !event.repeat) {
@@ -3855,6 +3859,7 @@ const GamePage = ({
       if (gamePhaseRef.current === "combat") pauseGame();
     };
     window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     document.addEventListener("pointerlockchange", onLockChange);
@@ -4623,6 +4628,8 @@ const GamePage = ({
     teardown = () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+      resizeObserver?.disconnect();
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("mouseup", onMouseUp);

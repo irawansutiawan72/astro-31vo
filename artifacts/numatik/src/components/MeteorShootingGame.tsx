@@ -21,6 +21,7 @@ interface MeteorShootingGameProps {
   backPath: string;
   backLabel?: string;
   homePath?: string;
+  previewMode?: boolean;
 }
 
 interface MeteorState {
@@ -38,14 +39,21 @@ interface LaserState {
   progress: number;
 }
 
-const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kembali", homePath = "/menu" }: MeteorShootingGameProps) => {
+const MeteorShootingGame = ({
+  questions,
+  topicLabel,
+  backPath,
+  backLabel = "Kembali",
+  homePath = "/menu",
+  previewMode = false,
+}: MeteorShootingGameProps) => {
   const navigate = useNavigate();
   const { playExplosion, playCorrect, playLaser, startBgMusic, stopBgMusic } = useAudio();
   const { soundOn } = useSound();
   const { isDark } = useTheme();
 
 
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(previewMode);
   const [currentQ, setCurrentQ] = useState(0);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -59,7 +67,12 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
   const lockedRef = useRef(false);
   const meteorsRef = useRef<MeteorState[]>([]);
   const shipXRef = useRef(50);
+  const gameContainerRef = useRef<HTMLDivElement>(null);
+  const autoMoveDirectionRef = useRef<-1 | 1>(1);
+  const autoMoveEnabledRef = useRef(previewMode);
+  const autoMoveFrameRef = useRef<number | null>(null);
   const [isLandscape, setIsLandscape] = useState(() => window.innerWidth > window.innerHeight);
+  const pointsPerQuestion = previewMode ? 100 : 20;
 
   useEffect(() => { lockedRef.current = locked; }, [locked]);
   useEffect(() => { meteorsRef.current = meteors; }, [meteors]);
@@ -90,11 +103,63 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
     setLocked(false);
   }, [questions]);
 
+  useEffect(() => {
+    if (previewMode) setupMeteors(0);
+  }, [previewMode, setupMeteors]);
+
+  useEffect(() => {
+    if (
+      !previewMode ||
+      !started ||
+      finished ||
+      locked ||
+      !autoMoveEnabledRef.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+    let previousTime: number | null = null;
+    const moveFrame = (time: number) => {
+      if (!autoMoveEnabledRef.current || lockedRef.current) return;
+      if (previousTime !== null) {
+        const elapsed = Math.min(time - previousTime, 50);
+        let nextX = shipXRef.current + autoMoveDirectionRef.current * (0.65 / 60) * elapsed;
+        if (nextX >= 92) {
+          nextX = 92 - (nextX - 92);
+          autoMoveDirectionRef.current = -1;
+        } else if (nextX <= 8) {
+          nextX = 8 + (8 - nextX);
+          autoMoveDirectionRef.current = 1;
+        }
+        shipXRef.current = nextX;
+        setShipX(nextX);
+      }
+      previousTime = time;
+      autoMoveFrameRef.current = window.requestAnimationFrame(moveFrame);
+    };
+    autoMoveFrameRef.current = window.requestAnimationFrame(moveFrame);
+    return () => {
+      if (autoMoveFrameRef.current !== null) {
+        window.cancelAnimationFrame(autoMoveFrameRef.current);
+        autoMoveFrameRef.current = null;
+      }
+    };
+  }, [previewMode, started, finished, locked]);
+
+  const stopPreviewAutoMove = useCallback(() => {
+    if (!previewMode) return;
+    autoMoveEnabledRef.current = false;
+    if (autoMoveFrameRef.current !== null) {
+      window.cancelAnimationFrame(autoMoveFrameRef.current);
+      autoMoveFrameRef.current = null;
+    }
+  }, [previewMode]);
+
   const handleStart = () => {
     setStarted(true);
     setCurrentQ(0);
     setScore(0);
     setFinished(false);
+    autoMoveDirectionRef.current = 1;
+    autoMoveEnabledRef.current = previewMode;
     startBgMusic();
     setupMeteors(0);
   };
@@ -119,7 +184,7 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
 
           if (meteor.correct) {
             playCorrect();
-            setScore((s) => s + 20);
+            setScore((s) => s + pointsPerQuestion);
             setFeedback({ type: "correct" });
           } else {
             const correctAnswer = questions[currentQ].options[questions[currentQ].correctIndex];
@@ -143,11 +208,12 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
       };
       animRef.current = requestAnimationFrame(step);
     },
-    [currentQ, questions, playLaser, playExplosion, playCorrect, setupMeteors, stopBgMusic]
+    [currentQ, questions, pointsPerQuestion, playLaser, playExplosion, playCorrect, setupMeteors, stopBgMusic]
   );
 
   const fireLaser = useCallback(() => {
     if (lockedRef.current) return;
+    stopPreviewAutoMove();
     const tolerance = 8;
     let target: MeteorState | null = null;
     let bestD = tolerance;
@@ -175,18 +241,26 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
       }
     };
     animRef.current = requestAnimationFrame(step);
-  }, [engageMeteor, playLaser]);
+  }, [engageMeteor, playLaser, stopPreviewAutoMove]);
 
-  const moveShip = useCallback((dir: -1 | 1) => {
+  const moveShip = useCallback((dir: -1 | 1, step = 2.5) => {
     if (lockedRef.current) return;
-    setShipX((x) => Math.max(8, Math.min(92, x + dir * 2.5)));
+    setShipX((x) => Math.max(8, Math.min(92, x + dir * step)));
   }, []);
 
   const startMove = useCallback((dir: -1 | 1) => {
+    if (previewMode) {
+      if (lockedRef.current) return;
+      stopPreviewAutoMove();
+      moveShip(dir, 0.75);
+      if (moveIntervalRef.current) window.clearInterval(moveIntervalRef.current);
+      moveIntervalRef.current = window.setInterval(() => moveShip(dir, 0.75), 16);
+      return;
+    }
     moveShip(dir);
     if (moveIntervalRef.current) window.clearInterval(moveIntervalRef.current);
     moveIntervalRef.current = window.setInterval(() => moveShip(dir), 35);
-  }, [moveShip]);
+  }, [moveShip, previewMode, stopPreviewAutoMove]);
 
   const stopMove = useCallback(() => {
     if (moveIntervalRef.current) {
@@ -199,6 +273,7 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
   useEffect(() => {
     if (!started || finished) return;
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (previewMode && !gameContainerRef.current?.contains(document.activeElement)) return;
       if (e.repeat) return;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
         e.preventDefault();
@@ -223,7 +298,7 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
       window.removeEventListener("keyup", handleKeyUp);
       stopMove();
     };
-  }, [started, finished, startMove, stopMove, fireLaser]);
+  }, [started, finished, previewMode, startMove, stopMove, fireLaser]);
 
   useEffect(() => {
     return () => {
@@ -235,7 +310,7 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
 
   if (!started) {
     return (
-      <div className="fixed inset-0 z-40 overflow-hidden">
+      <div className={`${previewMode ? "relative h-full w-full" : "fixed inset-0 z-40"} overflow-hidden`}>
         <style>{`
           @keyframes msg-floatA { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
           @keyframes msg-floatB { 0%,100%{transform:translateY(-5px)} 50%{transform:translateY(7px)} }
@@ -393,8 +468,8 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
 
   if (finished) {
     const totalQuestions = questions.length;
-    const correctAnswers = score / 20;
-    const maxScore = totalQuestions * 20;
+    const correctAnswers = score / pointsPerQuestion;
+    const maxScore = totalQuestions * pointsPerQuestion;
     const pct = Math.round((score / maxScore) * 100);
 
     const getCategory = () => {
@@ -454,12 +529,15 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
     const category = getCategory();
 
     return (
-      <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+      <div className={`${previewMode ? "relative h-full w-full overflow-y-auto" : "relative min-h-screen overflow-hidden"} flex flex-col items-center justify-center`}>
         <img src={spaceBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/80" />
-        <Starfield />
+        {previewMode ? (
+          <div className="meteor-game-preview-stars absolute inset-0 pointer-events-none z-0" />
+        ) : (
+          <Starfield />
+        )}
 
-        <div
+        {!previewMode && <div
           className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3"
           style={{
             paddingLeft: "max(1rem, env(safe-area-inset-left, 0px))",
@@ -483,7 +561,7 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
             <span className="text-base leading-none">🏠</span>
             <span className="hidden sm:inline">Home</span>
           </button>
-        </div>
+        </div>}
 
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-[10%] left-[8%] animate-float-slow">
@@ -500,61 +578,65 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
           </div>
         </div>
 
-        <div className="relative z-10 text-center animate-slide-up px-4 max-w-lg mx-auto">
-          <h1 className="font-display text-2xl md:text-3xl font-bold text-cyan-400 text-glow-cyan mb-6">MISI SELESAI!</h1>
+        <div className={`relative z-10 text-center animate-slide-up px-4 w-full max-w-lg mx-auto ${previewMode ? "py-2" : ""}`}>
+          <h1 className={`font-display ${previewMode ? "text-xl sm:text-2xl mb-2" : "text-2xl md:text-3xl mb-6"} font-bold text-cyan-400 text-glow-cyan`}>MISI SELESAI!</h1>
 
-          <div className={`bg-card/80 backdrop-blur-md border-2 ${category.borderColor} rounded-2xl p-6 md:p-8 mb-6 ${category.glowColor}`}>
-            <div className="text-5xl md:text-6xl mb-3 animate-bounce">{category.icon}</div>
-            <div className="mb-4">
-              <p className="font-display text-lg text-muted-foreground mb-1">{correctAnswers} / {totalQuestions}</p>
-              <h2 className={`font-display text-2xl md:text-3xl font-black bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
+          <div className={`bg-card/80 backdrop-blur-md border-2 ${category.borderColor} rounded-2xl ${previewMode ? "p-3 sm:p-4 mb-3" : "p-6 md:p-8 mb-6"} ${category.glowColor}`}>
+            <div className={`${previewMode ? "text-3xl sm:text-4xl mb-1" : "text-5xl md:text-6xl mb-3"} animate-bounce`}>{category.icon}</div>
+            <div className={previewMode ? "mb-2" : "mb-4"}>
+              <p className={`font-display ${previewMode ? "text-sm" : "text-lg"} text-muted-foreground mb-1`}>{correctAnswers} / {totalQuestions}</p>
+              <h2 className={`font-display ${previewMode ? "text-xl sm:text-2xl" : "text-2xl md:text-3xl"} font-black bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
                 {category.title}
               </h2>
             </div>
-            <div className="flex justify-center gap-1 mb-4">
+            <div className={`flex justify-center gap-1 ${previewMode ? "mb-2" : "mb-4"}`}>
               {[1, 2, 3, 4, 5].map((s) => (
                 <span
                   key={s}
-                  className={`text-2xl md:text-3xl transition-all duration-500 ${s <= category.stars ? "opacity-100 scale-100" : "opacity-20 scale-75"}`}
+                  className={`${previewMode ? "text-xl sm:text-2xl" : "text-2xl md:text-3xl"} transition-all duration-500 ${s <= category.stars ? "opacity-100 scale-100" : "opacity-20 scale-75"}`}
                 >
                   {s <= category.stars ? "⭐" : "☆"}
                 </span>
               ))}
             </div>
-            <div className="bg-background/50 rounded-xl px-4 py-3 mb-4">
-              <p className="font-display text-3xl md:text-4xl font-black text-accent text-glow-accent">{score}</p>
+            <div className={`bg-background/50 rounded-xl px-4 ${previewMode ? "py-1.5 mb-2" : "py-3 mb-4"}`}>
+              <p className={`font-display ${previewMode ? "text-2xl" : "text-3xl md:text-4xl"} font-black text-accent text-glow-accent`}>{score}</p>
               <p className="text-muted-foreground text-xs font-body">dari {maxScore} poin ({pct}%)</p>
             </div>
-            <div className="h-2 bg-muted rounded-full overflow-hidden mb-4">
+            <div className={`h-2 bg-muted rounded-full overflow-hidden ${previewMode ? "mb-2" : "mb-4"}`}>
               <div
                 className={`h-full bg-gradient-to-r ${category.color} rounded-full transition-all duration-1000`}
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <p className="font-body text-sm text-foreground/90 leading-relaxed italic">
+            <p className={`font-body ${previewMode ? "text-xs" : "text-sm"} text-foreground/90 leading-relaxed italic`}>
               "{category.message}"
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className={`flex flex-col sm:flex-row ${previewMode ? "gap-2" : "gap-3"} justify-center`}>
             <button
               onClick={handleStart}
-              className="font-display text-sm px-8 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold cursor-pointer hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(0,200,255,0.3)]"
+              className={`font-display ${previewMode ? "w-full sm:w-auto text-xs px-5 py-2" : "text-sm px-8 py-3"} rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold cursor-pointer hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(0,200,255,0.3)]`}
             >
               Ulangi Misi
             </button>
-            <button
-              onClick={() => navigate(backPath)}
-              className="font-display text-sm px-8 py-3 rounded-xl bg-card border border-border text-foreground font-bold cursor-pointer hover:bg-muted transition-colors"
-            >
-              Kembali
-            </button>
-            <button
-              onClick={() => navigate("/menu")}
-              className="font-display text-sm px-8 py-3 rounded-xl bg-card border border-border text-foreground font-bold cursor-pointer hover:bg-muted transition-colors"
-            >
-              Menu
-            </button>
+            {!previewMode && (
+              <>
+                <button
+                  onClick={() => navigate(backPath)}
+                  className="font-display text-sm px-8 py-3 rounded-xl bg-card border border-border text-foreground font-bold cursor-pointer hover:bg-muted transition-colors"
+                >
+                  Kembali
+                </button>
+                <button
+                  onClick={() => navigate("/menu")}
+                  className="font-display text-sm px-8 py-3 rounded-xl bg-card border border-border text-foreground font-bold cursor-pointer hover:bg-muted transition-colors"
+                >
+                  Menu
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -564,11 +646,19 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
   const q = questions[currentQ];
 
   return (
-    <div className="relative h-[100dvh] overflow-hidden select-none flex flex-col">
+    <div
+      ref={gameContainerRef}
+      tabIndex={previewMode ? 0 : undefined}
+      className={`${previewMode ? "relative h-full w-full" : "relative h-[100dvh]"} overflow-hidden select-none flex flex-col`}
+    >
       <img src={spaceBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <Starfield />
+      {previewMode ? (
+        <div className="meteor-game-preview-stars absolute inset-0 pointer-events-none z-0" />
+      ) : (
+        <Starfield />
+      )}
 
-      <div
+      {!previewMode && <div
         className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3"
         style={{
           paddingLeft: "max(1rem, env(safe-area-inset-left, 0px))",
@@ -592,9 +682,19 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
           <span className="text-base leading-none">🏠</span>
           <span className="hidden sm:inline">Home</span>
         </button>
-      </div>
+      </div>}
 
       <div className={`relative z-20 shrink-0 flex flex-col items-center px-4 ${isLandscape ? "pt-4" : "pt-8 md:pt-14"} pb-1`}>
+        {previewMode && (
+          <div className="font-display text-[10px] font-black tracking-wide text-orange-300">
+            PESAWAT TEMBAK METEOR
+          </div>
+        )}
+        {previewMode && topicLabel && (
+          <div className="mb-1 rounded-md border border-amber-200/80 bg-black/80 px-3 py-1 font-display text-[11px] font-black leading-tight tracking-wide text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.3)] sm:text-xs">
+            {topicLabel}
+          </div>
+        )}
         <div className="font-display text-xs text-muted-foreground mb-0.5">
           SOAL {currentQ + 1}/{questions.length}
         </div>
@@ -659,7 +759,7 @@ const MeteorShootingGame = ({ questions, topicLabel, backPath, backLabel = "Kemb
           }} />
         )}
 
-        <div className={`absolute ${isLandscape ? "bottom-[2%]" : "bottom-[24%]"} z-20 transition-all duration-500 ease-out`} style={{ left: `${shipX}%`, transform: "translateX(-50%)" }}>
+        <div className={`absolute ${isLandscape ? "bottom-[2%]" : "bottom-[24%]"} z-20 ${previewMode ? "" : "transition-all duration-500 ease-out"}`} style={{ left: `${shipX}%`, transform: "translateX(-50%)" }}>
           <div className="relative flex flex-col items-center">
             <img src={spaceshipImg} alt="spaceship" className={`${isLandscape ? "w-14 h-16" : "w-14 h-16 md:w-20 md:h-24"} drop-shadow-[0_0_20px_rgba(0,200,255,0.5)]`} />
             <div className="absolute -bottom-1 w-4 h-6 md:w-5 md:h-7 animate-flame" style={{ left: "30%", transform: "translateX(-50%)" }}>

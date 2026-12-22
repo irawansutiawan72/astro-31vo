@@ -4683,6 +4683,10 @@ const NumatikWorldPage = ({
       renderer.setSize(width, height);
       setMobile(window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 760);
     };
+    const resizeObserver = typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver(updateSize);
+    resizeObserver?.observe(host);
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) event.preventDefault();
@@ -4721,6 +4725,7 @@ const NumatikWorldPage = ({
     };
     updateSize();
     window.addEventListener("resize", updateSize);
+    window.addEventListener("orientationchange", updateSize);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", onBlur);
@@ -5641,6 +5646,8 @@ const NumatikWorldPage = ({
       });
       debugBasicMaterials.forEach((material) => material.dispose());
       window.removeEventListener("resize", updateSize);
+      window.removeEventListener("orientationchange", updateSize);
+      resizeObserver?.disconnect();
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
@@ -6055,6 +6062,7 @@ const NumatikWorldPage = ({
         @media(max-width:600px){.world-top{align-items:flex-start}.world-brand{gap:7px}.world-title{font-size:clamp(11px,3.2vw,17px)}.world-subtitle{display:none}.world-brand-mark{width:34px;height:34px}.world-back{min-height:36px;padding:7px 9px;font-size:9px}.world-score{min-height:36px;padding:7px 10px;font-size:11px}.world-radar{top:68px;right:10px;width:122px;padding:7px 6px}.world-radar-map{width:104px;height:104px}.world-bottom{bottom:102px;max-width:calc(100vw - 26px);font-size:10px}.world-mobile-controls{width:120px;height:120px;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom))}.world-jump{right:max(14px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:58px;height:58px}}
         @media(orientation:landscape) and (max-height:520px){.world-mobile-controls{width:108px;height:108px;left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom))}.world-mobile-controls:before{inset:22%}.world-stick-knob{width:42px;height:42px}.world-jump{right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:54px;height:54px}.world-bottom{bottom:max(10px,env(safe-area-inset-bottom));padding:8px 11px;font-size:10px}}
         @media(max-width:760px){.world-start-screen{place-items:start center;padding:14px}.world-start-content{margin:auto}.world-start-top{margin-bottom:13px}.world-start-heading{margin-bottom:16px}.world-start-mark{width:47px;height:47px;margin-bottom:9px;border-radius:16px}.world-lobby{grid-template-columns:1fr;gap:11px}.world-lobby-panel{padding:15px;border-radius:20px}.world-lobby-panel h2{font-size:13px}.world-lobby-intro{margin-bottom:12px;font-size:11px}.world-rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding:10px}.world-rule{font-size:10px}.world-start-button{min-height:48px;margin-top:12px}.world-avatar-grid{grid-auto-flow:column;grid-auto-columns:minmax(250px,82vw);grid-template-columns:none;overflow-x:auto;padding:5px 4px 12px;scroll-snap-type:x mandatory;touch-action:pan-x}.world-avatar-card{scroll-snap-align:center;height:100%}.world-avatar-preview{height:142px}.world-avatar-pick{flex:none}}
+        @media(max-width:760px) and (orientation:portrait){.world-start-screen{place-items:start center;padding:12px}.world-start-content{width:100%;min-width:0}.world-start-top{gap:8px;margin-bottom:12px}.world-start-badge{gap:4px;padding:7px 8px;font-size:9px}.world-start-heading{margin-bottom:14px}.world-avatar-grid{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;overflow:visible;padding:0 0 12px;scroll-snap-type:none;touch-action:pan-y}.world-avatar-card{height:100%;padding:8px;scroll-snap-align:none}.world-avatar-preview{height:clamp(100px,18svh,142px)}.world-avatar-title{font-size:clamp(9px,2.8vw,12px)}.world-avatar-description{min-height:32px;font-size:9px}.world-avatar-pick{min-height:40px;margin-top:8px;font-size:9px}}
         @media(max-width:390px){.world-island-grid{gap:7px}.world-island-card{grid-template-columns:34px minmax(0,1fr);gap:7px;min-height:66px;padding:8px}.world-island-emoji{width:34px;height:34px;font-size:21px}.world-island-name{font-size:9px}.world-island-description{font-size:9px}.world-start-badge{font-size:9px;padding:7px 9px}}
         @media(prefers-reduced-motion:reduce){.world-answer:hover{transform:none}.world-radar-treasure{animation:none}}
       `}</style>
