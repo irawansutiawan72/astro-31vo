@@ -58,4 +58,5 @@ export const ROUTE_PREFIX_MIGRATION = [
   ["/numatik-gamez/sd", "/sd/numatik-gamez"],
   ["/numatik-gamez/sma", "/sma/numatik-gamez"],
   ["/tka/sd", "/sd/tka"],
+  ["/ruang-untuk-guru/sd", "/ruang-untuk-guru"],
 ] as const;

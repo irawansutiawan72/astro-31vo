@@ -15,6 +15,15 @@ export const resolveJenjangPath = (path: string, jenjang: JenjangAktif): string 
   if (path.startsWith("/buku-animasi-matematika/sd")) {
     return path.replace("/buku-animasi-matematika/sd", "/sd/buku-animasi");
   }
+  if (path.startsWith("/tka/sd")) {
+    return path.replace("/tka/sd", "/sd/tka");
+  }
+  if (path.startsWith("/numatik-gamez/sd")) {
+    return path.replace("/numatik-gamez/sd", "/sd/numatik-gamez");
+  }
+  if (path.startsWith("/numatik-gamez/sma")) {
+    return path.replace("/numatik-gamez/sma", "/sma/numatik-gamez");
+  }
   if (path.startsWith("/ruang-untuk-guru/sma/buku-animasi")) {
     return path.replace(
       "/ruang-untuk-guru/sma/buku-animasi",
