@@ -19,6 +19,28 @@
 /ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn/* /sma/persiapan-ujian-mandiri-ptn/:splat 301
 /ruang-untuk-guru/sma/persiapan-ujian-mandiri-ptn /sma/persiapan-ujian-mandiri-ptn 301
 
+# Pola lama dengan jenjang di tengah
+/tka/sd/* /sd/tka/:splat 301
+/tka/sd /sd/tka 301
+/numatik-gamez/sd/* /sd/numatik-gamez/:splat 301
+/numatik-gamez/sd /sd/numatik-gamez 301
+/numatik-gamez/sma/* /sma/numatik-gamez/:splat 301
+/numatik-gamez/sma /sma/numatik-gamez 301
+/ruang-untuk-guru/sd/* /ruang-untuk-guru/:splat 301
+/ruang-untuk-guru/sd /ruang-untuk-guru 301
+
+# Pola lama dengan jenjang di tengah
+/numatik-gamez/sd/* /sd/numatik-gamez/:splat 301
+/numatik-gamez/sd /sd/numatik-gamez 301
+/numatik-gamez/sma/* /sma/numatik-gamez/:splat 301
+/numatik-gamez/sma /sma/numatik-gamez 301
+/tka/sd/* /sd/tka/:splat 301
+/tka/sd /sd/tka 301
+/tka/sma-soal-asli-2025/* /sma/tka/:splat 301
+/tka/sma-soal-asli-2025 /sma/tka 301
+/ruang-untuk-guru/sd/* /ruang-untuk-guru/:splat 301
+/ruang-untuk-guru/sd /ruang-untuk-guru 301
+
 /buku-animasi-matematika/sd/* /sd/buku-animasi/:splat 301
 /buku-animasi-matematika/sd /sd/buku-animasi 301
 

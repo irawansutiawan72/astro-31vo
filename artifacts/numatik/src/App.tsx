@@ -4069,6 +4069,25 @@ const AppInner = () => {
                     />
                   }
                 />
+                {/* Fallback lama game SD; satu kali ke /sd/numatik-gamez. */}
+                <Route
+                  path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/numatik-gamez/sd"
+                      newPrefix="/sd/numatik-gamez"
+                    />
+                  }
+                />
+                <Route
+                  path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex/:variant"
+                  element={
+                    <JenjangPrefixRedirect
+                      oldPrefix="/numatik-gamez/sd"
+                      newPrefix="/sd/numatik-gamez"
+                    />
+                  }
+                />
                 {/* Fallback lama SMA: semua ber-Navigate replace ke rute baru, bukan duplikat halaman. */}
                 <Route
                   path="/ruang-untuk-guru/sma"
@@ -4778,6 +4797,7 @@ const AppInner = () => {
                     path="/ruang-untuk-guru/sma/*"
                     element={<LegacySmaPrefixRedirect />}
                   />
+                  {/* Fallback lama: tidak menampilkan konten duplikat. */}
                   <Route
                     path="/ruang-untuk-guru/sd/*"
                     element={<Navigate to="/ruang-untuk-guru" replace />}
@@ -5692,7 +5712,7 @@ const AppInner = () => {
                 />
                 <Route path="/tka"                 element={<LegacyJenjangMenuRedirect base="/tka" />} />
                 <Route
-                  path="/tka/sd/soal-pembahasan-2025-2026"
+                  path="/sd/tka/soal-pembahasan-2025-2026"
                   element={<TKASD2026Page />}
                 />
                 <Route path="/tka/tips" element={<TKATipsPage />} />
@@ -5767,6 +5787,11 @@ const AppInner = () => {
                 <Route
                   path="/tka/sma-soal-asli-2025/paket-2"
                   element={<Navigate to="/sma/tka/paket-2" replace />}
+                />
+                {/* Fallback lama TKA SD. */}
+                <Route
+                  path="/tka/sd/soal-pembahasan-2025-2026"
+                  element={<Navigate to="/sd/tka/soal-pembahasan-2025-2026" replace />}
                 />
                 <Route
                   path="/tka/modul-pemantapan"
@@ -6848,11 +6873,11 @@ const AppInner = () => {
                   element={<LegacyJenjangMenuRedirect base="/numatik-gamez" />}
                 />
                 <Route
-                  path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex"
+                  path="/sd/numatik-gamez/:grade/:chapterIndex/:topicIndex"
                   element={<SDGameTopicPage />}
                 />
                 <Route
-                  path="/numatik-gamez/sd/:grade/:chapterIndex/:topicIndex/:variant"
+                  path="/sd/numatik-gamez/:grade/:chapterIndex/:topicIndex/:variant"
                   element={<SDGameTopicPage />}
                 />
                 <Route

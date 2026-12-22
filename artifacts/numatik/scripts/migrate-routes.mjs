@@ -23,6 +23,15 @@ const PREFIXES = [
   ["/bank-soal/smp", "/smp/bank-soal"],
   ["/tugas-latihan-mandiri/smp", "/smp/tugas-latihan-mandiri"],
   ["/uji-mandiri/smp", "/smp/uji-mandiri"],
+  ["/numatik-gamez/sd", "/sd/numatik-gamez"],
+  ["/numatik-gamez/sma", "/sma/numatik-gamez"],
+  ["/tka/sd", "/sd/tka"],
+  ["/ruang-untuk-guru/sd", "/ruang-untuk-guru"],
+  ["/buku-animasi-matematika/sd", "/sd/buku-animasi"],
+  ["/tugas-latihan-mandiri/sd", "/sd/tugas-latihan-mandiri"],
+  ["/lkpd/sd", "/sd/lkpd"],
+  ["/bank-soal/sd", "/sd/bank-soal"],
+  ["/uji-mandiri/sd", "/sd/uji-mandiri"],
 ];
 
 async function listFiles(directory) {

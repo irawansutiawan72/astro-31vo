@@ -36,7 +36,7 @@ export default function SDGameTopicPage() {
     : gradeData?.chapters;
   const chapter = chapters?.[chapterIndex];
   const topic = chapter?.topics[topicIndex];
-  const topicPath = `/numatik-gamez/sd/${grade}/${chapterIndex}/${topicIndex}`;
+  const topicPath = `/sd/numatik-gamez/${grade}/${chapterIndex}/${topicIndex}`;
 
   const entry = useMemo<SubmaterialEntry | undefined>(() => {
     if (!topic || !chapter) return undefined;
@@ -101,7 +101,7 @@ export default function SDGameTopicPage() {
     <SubmaterialGameVariantsChooser
       entryOverride={entry}
       gameBasePath={topicPath}
-      parentPathOverride="/numatik-gamez"
+      parentPathOverride="/sd/numatik-gamez"
       gradeLabelOverride={`SD · KELAS ${grade}`}
     />
   );
