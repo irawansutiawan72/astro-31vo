@@ -36,6 +36,32 @@ const WEB_MENU_SECTION_LABELS: Record<string, string> = {
   practice: "Latihan dan tes",
   tools: "Alat bantu",
 };
+const MENU_MATH_MARKS: Record<MenuItemConfig["key"], string> = {
+  animatedBook: "π",
+  academic: "√",
+  examBrowser: "∠",
+  gameArena: "×",
+  teacherRoom: "x̄",
+  kokurikuler: "∞",
+  video: "ƒ",
+  formula: "∑",
+  practice: "+",
+  questionBank: "≠",
+  ujiMandiri: "✓",
+  olympiad: "Δ",
+  lkpd: "△",
+  ai: "∫",
+  calculator: "÷",
+  fastCalc: "±",
+  conversion: "↔",
+  settings: "θ",
+  donate: "+",
+  biography: "x",
+  gratitude: "★",
+  reference: "π",
+  about: "∞",
+  kritikSaran: "?",
+};
 
 const formatMenuLabel = (label: string) => {
   if (/[А-ЯЁ]/.test(label) && label === label.toLocaleUpperCase("ru")) {
@@ -398,6 +424,11 @@ const MenuPage = () => {
                     {(section.group === "learn" || section.group === "practice") && (
                       <span className="menu-level-pill">
                         {jenjang.toUpperCase()}
+                      </span>
+                    )}
+                    {!isNativeApp && (
+                      <span className="menu-app-math-mark" aria-hidden="true">
+                        {MENU_MATH_MARKS[item.key]}
                       </span>
                     )}
                     <span className="menu-app-icon">
