@@ -155,20 +155,22 @@
       "stats": { "levels": "levels: SD, SMP, SMA", "languages": "available languages", "menus": "learning menus and tools" },
       "chooseLevel": "Choose a level:",
       "games": {
-        "eyebrow": "Numatik Gamez",
-        "title": "Improve Your Math Skills",
-        "description": "Choose a game, answer its questions, and sharpen your calculation skills as you play.",
+        "eyebrow": "Learn while playing",
+        "title": "Numatik Gamez",
+        "description": "Math games make learning a fun break. Choose a game that matches your interest, answer the questions, and sharpen your calculation skills while playing. Numatik Gamez is organized by level (SD, SMP, and SMA) and by topic, so you can choose a game that matches your grade, chapter, and subject. General games can also be played anytime to practice calculations.",
         "filterLabel": "Filter games by school level",
         "filters": { "all": "All", "sd": "SD", "smp": "SMP", "sma": "SMA" },
         "previous": "Scroll games left",
         "next": "Scroll games right",
         "game2dLabel": "2D game",
+        "game3dTitle": "3D Games",
+        "game2dTitle": "2D Games",
         "gameByTopic": "Games by topic:",
         "topicTitle": { "sd": "Elementary math games", "smp": "Middle school math games", "sma": "High school math games" },
         "topicDescription": { "sd": "Explore games by elementary topics.", "smp": "Explore games by middle school topics.", "sma": "Explore games by high school topics." },
-        "funEyebrow": "Play & learn",
-        "funTitle": "Fun games",
-        "funDescription": "Math games are a fun break from studying. Choose a game you like, follow its instructions, and try the available math challenges.",
+        "funEyebrow": "Learn while playing",
+        "funTitle": "Fun games, sharper understanding",
+        "funDescription": "Math games make learning a fun break. Choose a game that matches your interest, answer the questions, and sharpen your calculation skills while playing. Numatik Gamez is organized by level (SD, SMP, and SMA) and by topic, so you can choose a game that matches your grade, chapter, and subject.",
         "playNow": "Play now",
         "stackLabel": "2D math game previews",
         "all2dTitle": "All 2D games",
@@ -7016,8 +7018,6 @@
     "game_galaksiTempurDesc": "Shoot enemy ships and answer math questions that appear",
     "game_tembakTank": "Tank Shoot!",
     "game_tembakTankDesc": "Your tank vs enemy tanks! Shoot the tank carrying the correct answer, avoid counterattacks!",
-    "game_keretaKoin": "Math Coin Train",
-    "game_keretaKoinDesc": "Switch lanes to collect correct answer coins, build combos, and avoid neon bombs!",
     "game_spaceImpact": "Space Impact Math",
     "game_spaceImpactDesc": "Shoot enemies carrying correct answers! Collect power-ups, face space enemy waves!",
     "game_meteorPantul": "NUMATIK Meteor Bounce",
@@ -7178,7 +7178,7 @@
     "cards": {
       "game": {
         "title": "🎮 QUICK MATH GAMES",
-        "description": "Play Hajar Mol, Galaksi Defender Math, and Bubble Pop."
+        "description": "Play Hajar Mol and Bubble Pop."
       },
       "reference": {
         "title": "⭐ QUICK REFERENCE TABLE",

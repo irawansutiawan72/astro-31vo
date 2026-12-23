@@ -46,6 +46,15 @@ try {
       const items = [];
       for (const root of document.querySelectorAll(".wh-home")) {
         if (!root.getClientRects().length) continue;
+        const themeBackground = getComputedStyle(root).getPropertyValue("--wh-bg").trim().match(/^#([a-f\d]{6})$/i);
+        const backgroundFallback = themeBackground
+          ? [
+              Number.parseInt(themeBackground[1].slice(0, 2), 16),
+              Number.parseInt(themeBackground[1].slice(2, 4), 16),
+              Number.parseInt(themeBackground[1].slice(4, 6), 16),
+              1,
+            ]
+          : [255, 255, 255, 1];
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         let textNode;
         while ((textNode = walker.nextNode())) {
@@ -59,7 +68,7 @@ try {
           for (let current = element; current; current = current.parentElement) {
             chain.unshift(getComputedStyle(current).backgroundColor);
           }
-          let background = [255, 255, 255, 1];
+          let background = [...backgroundFallback];
           for (const value of chain) {
             const match = value.match(/rgba?\(([^)]+)\)/);
             if (!match) continue;

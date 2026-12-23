@@ -319,8 +319,6 @@
     "game_galaksiTempurDesc": "射击敌方飞船并回答出现的数学题",
     "game_tembakTank": "坦克射击！",
     "game_tembakTankDesc": "己方坦克对战敌方坦克！射击带有正确答案的坦克，并躲避反击！",
-    "game_keretaKoin": "数学金币火车",
-    "game_keretaKoinDesc": "切换轨道收集正确答案金币，累积连击并躲避霓虹炸弹！",
     "game_spaceImpact": "太空冲击数学",
     "game_spaceImpactDesc": "射击带有正确答案的敌人！收集强化道具，迎战太空敌军！",
     "game_meteorPantul": "NUMATIK 流星弹跳",
@@ -499,20 +497,22 @@
       "stats": { "levels": "学段：SD、SMP、SMA", "languages": "可选语言", "menus": "学习菜单与工具" },
       "chooseLevel": "选择学段：",
       "games": {
-        "eyebrow": "Numatik Gamez",
-        "title": "提升数学技能",
-        "description": "选择游戏并回答问题，在游玩中锻炼计算能力。",
+        "eyebrow": "边玩边学",
+        "title": "Numatik Gamez",
+        "description": "数学游戏让学习也充满乐趣。选择喜欢的游戏，回答问题，并在游玩中提高计算能力。Numatik Gamez 按学段（SD、SMP、SMA）和学习主题分类，方便你根据班级、章节和正在学习的主题选择游戏。",
         "filterLabel": "按学段筛选游戏",
         "filters": { "all": "全部", "sd": "SD", "smp": "SMP", "sma": "SMA" },
         "previous": "向左滚动游戏",
         "next": "向右滚动游戏",
         "game2dLabel": "2D 游戏",
+        "game3dTitle": "3D 游戏",
+        "game2dTitle": "2D 游戏",
         "gameByTopic": "按主题选择游戏：",
         "topicTitle": { "sd": "小学数学游戏", "smp": "初中数学游戏", "sma": "高中数学游戏" },
         "topicDescription": { "sd": "探索小学主题游戏。", "smp": "探索初中主题游戏。", "sma": "探索高中主题游戏。" },
         "funEyebrow": "边玩边学",
-        "funTitle": "趣味游戏",
-        "funDescription": "数学游戏让学习间歇更有趣。选择喜欢的游戏，阅读说明并尝试数学挑战。",
+        "funTitle": "趣味游戏，理解更敏锐",
+        "funDescription": "数学游戏让学习也充满乐趣。选择喜欢的游戏，回答问题，并在游玩中提高计算能力。Numatik Gamez 按学段（SD、SMP、SMA）和学习主题分类，方便你根据班级、章节和正在学习的主题选择游戏。",
         "playNow": "立即游玩",
         "stackLabel": "2D 数学游戏预览",
         "all2dTitle": "全部 2D 游戏",
@@ -7154,7 +7154,7 @@
     "cards": {
       "game": {
         "title": "🎮 快速计算游戏",
-        "description": "游玩 Hajar Mol、Galaksi Defender Math 和 Bubble Pop。"
+        "description": "游玩 Hajar Mol 和 Bubble Pop。"
       },
       "reference": {
         "title": "⭐ 快速参考表",

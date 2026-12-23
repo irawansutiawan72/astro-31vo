@@ -3,6 +3,7 @@ import type { KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import MeteorShootingGame, { type QuizQuestion } from "@/components/MeteorShootingGame";
+import HomeGameCarousel from "./HomeGameCarousel";
 import HomeLevelShortcuts from "./HomeLevelShortcuts";
 import HomePreview from "./HomePreview";
 import type { HomeGameItem, HomeLevel, HomeLinkItem } from "./homeTypes";
@@ -169,55 +170,105 @@ export const HomeFeaturedMenus = ({ descriptions, isIndonesian }: HomeFeaturedMe
 };
 
 interface HomeFunGamesProps {
-  games: HomeGameItem[];
+  games3d: HomeGameItem[];
+  games2d: HomeGameItem[];
+  isIndonesian: boolean;
 }
 
-export const HomeFunGames = ({ games }: HomeFunGamesProps) => {
+export const HomeFunGames = ({ games3d, games2d, isIndonesian }: HomeFunGamesProps) => {
   const { t } = useTranslation();
   const headingId = useId();
+  const game3dHeadingId = useId();
+  const game2dHeadingId = useId();
   const listHeadingId = useId();
 
   return (
-    <section className="wh-band wh-band--alt" aria-labelledby={headingId}>
+    <section className="wh-band wh-fun-games-band" aria-labelledby={headingId}>
       <div className="wh-container">
-        <div className="wh-feature-row wh-feature-row--alternate wh-fun-games-row">
-          <div className="wh-feature-visual">
-            <div className="wh-game-stack" role="img" aria-label={t("menu.webHome.games.stackLabel")}>
-              {[
-                { title: "Tetris", image: "/home/game-tetris.webp" },
-                { title: "Flappy Rocket", image: "/home/game-flappy-rocket.webp" },
-                { title: "Snake Matematika", image: "/home/game-snake-matematika.webp" },
-                { title: "Tembak Tank", image: "/home/game-tembak-tank.webp" },
-              ].map(({ title, image }, index) => (
-                <div className={`wh-game-stack-card wh-game-stack-card--${index + 1}`} key={title}>
-                  <HomePreview title={title} variant="game" image={image} gameIndex={index} />
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="wh-feature-copy">
-            <p className="wh-eyebrow wh-eyebrow--frame">{t("menu.webHome.games.funEyebrow")}</p>
-            <h2 id={headingId} className="wh-title">{t("menu.webHome.games.funTitle")}</h2>
-            <p className="wh-lead">{t("menu.webHome.games.funDescription")}</p>
-            <div className="wh-actions">
-              <a className="wh-button wh-button--sma" href="/smp/numatik-gamez">{t("menu.webHome.games.playNow")}</a>
-            </div>
-            <HomeLevelShortcuts path="numatik-gamez" label={t("menu.webHome.games.gameByTopic")} />
-          </div>
-        </div>
-        <header className="wh-center wh-game-list-heading">
-          <h2 id={listHeadingId} className="wh-title">{t("menu.webHome.games.all2dTitle")}</h2>
-          <p className="wh-lead">{t("menu.webHome.games.all2dDescription")}</p>
+        <HomeGameCarousel games={games2d} isIndonesian={isIndonesian} />
+
+        <header className="wh-center wh-fun-games-heading">
+          <p className="wh-eyebrow wh-eyebrow--frame">{t("menu.webHome.games.funEyebrow")}</p>
+          <h2 id={headingId} className="wh-title">{t("menu.webHome.games.funTitle")}</h2>
+          <p className="wh-lead">{t("menu.webHome.games.funDescription")}</p>
         </header>
-        <HomeMeteorPreview />
-        <div className="wh-game-link-grid">
-          {games.map((game) => (
-            <a key={game.href ?? game.title} href={game.href}>
-              <strong>{game.title}</strong>
-              <span>{game.description}</span>
-            </a>
-          ))}
-        </div>
+
+        <section className="wh-game-type" aria-labelledby={game3dHeadingId}>
+          <h3 id={game3dHeadingId} className="wh-title wh-game-type-title">{t("menu.webHome.games.game3dTitle")}</h3>
+          <div className="wh-feature-row wh-feature-row--alternate wh-fun-games-row">
+            <div className="wh-feature-visual">
+              <div className="wh-game-stack wh-game-stack--3d" aria-hidden="true">
+                {[1, 2, 3, 4].map((placeholder) => (
+                  <div
+                    className={`wh-game-stack-card wh-game-stack-card--3d-empty wh-game-stack-card--3d-empty-${placeholder}`}
+                    key={`empty-${placeholder}`}
+                  >
+                    <div className="wh-game-stack-empty" />
+                  </div>
+                ))}
+                {games3d.map((game, index) => (
+                  <div className={`wh-game-stack-card wh-game-stack-card--${index + 1}`} key={game.href ?? game.title}>
+                    <div className="wh-preview-bar wh-game-stack-title">
+                      <i />
+                      <i />
+                      <i />
+                      <span>{game.title}</span>
+                    </div>
+                    <div className="wh-game-stack-image-frame">
+                      <HomePreview title={game.title} variant="game" image={game.image} gameIndex={index + 1} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="wh-feature-copy">
+              <div className="wh-game-link-grid wh-game-link-grid--3d">
+                {games3d.map((game) => (
+                  <a key={game.href ?? game.title} href={game.href}>
+                    <strong>{game.title}</strong>
+                    <span>{game.description}</span>
+                    <span className="wh-game-category">{t("menu.webHome.games.game3dTitle")}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="wh-game-type wh-game-type--2d" aria-labelledby={game2dHeadingId}>
+          <h3 id={game2dHeadingId} className="wh-title wh-game-type-title">{t("menu.webHome.games.game2dTitle")}</h3>
+          <HomeMeteorPreview />
+          <div className="wh-feature-row wh-game2d-row">
+            <div className="wh-feature-visual">
+              <div className="wh-game-stack wh-game-stack--2d" role="img" aria-label={t("menu.webHome.games.stackLabel")}>
+                {[
+                  { title: "Galaksi Tempur", gameIndex: 5 },
+                  { title: "Flappy Rocket", image: "/home/game-flappy-rocket.webp", gameIndex: 2 },
+                  { title: "Snake Matematika", image: "/home/game-snake-matematika.webp", gameIndex: 3 },
+                  { title: "Tembak Tank", image: "/home/game-tembak-tank.webp", gameIndex: 6 },
+                ].map(({ title, image, gameIndex }, index) => (
+                  <div className={`wh-game-stack-card wh-game-stack-card--${index + 1}`} key={title}>
+                    <HomePreview title={title} variant="game" image={image} gameIndex={gameIndex} />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="wh-feature-copy wh-game2d-copy">
+              <header className="wh-game-list-heading wh-game-list-heading--side">
+                <h4 id={listHeadingId} className="wh-title">{t("menu.webHome.games.all2dTitle")}</h4>
+                <p className="wh-lead">{t("menu.webHome.games.all2dDescription")}</p>
+              </header>
+              <div className="wh-game-link-grid wh-game-link-grid--2d">
+                {games2d.map((game) => (
+                  <a key={game.href ?? game.title} href={game.href}>
+                    <strong>{game.title}</strong>
+                    <span>{game.description}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   );

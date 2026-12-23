@@ -141,13 +141,6 @@ const games = [
     icon: <Circle className="w-7 h-7 text-purple-400 shrink-0 group-hover:scale-110 transition-transform" />,
   },
   {
-    label: "Kereta Koin Math",
-    emoji: "🚆",
-    path: "/numatik-gamez/umum/kereta-koin-math",
-    desc: "Pindah jalur untuk mengambil koin jawaban benar dan kumpulkan skor!",
-    icon: <Flag className="w-7 h-7 text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />,
-  },
-  {
     label: "Pac-Man Math",
     emoji: "👾",
     path: "/numatik-gamez/umum/pacman-math",

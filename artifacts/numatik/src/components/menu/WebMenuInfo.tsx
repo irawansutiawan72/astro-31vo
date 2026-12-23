@@ -39,7 +39,18 @@ const gameSubgroups = (section: HomeSection | undefined) =>
   section && "subgroups" in section ? section.subgroups : [];
 
 const gameSection = getSection("Game seru");
+const game3dSubgroup = gameSubgroups(gameSection).find((subgroup) => subgroup.title === "Game 3D");
 const game2dSubgroup = gameSubgroups(gameSection).find((subgroup) => subgroup.title === "Game 2D");
+const game3dImages: Record<string, string> = {
+  "Numatik Ride": "/home/game-numatik-ride.png",
+  "Numatik World": "/home/game-numatik-world.png",
+  "Numatik Strike": "/home/game-numatik-strike.png",
+};
+const game3dItems: HomeGameItem[] = (game3dSubgroup?.items ?? []).map((item) => ({
+  ...item,
+  level: "all",
+  image: game3dImages[item.title],
+}));
 const gameItems: HomeGameItem[] = (game2dSubgroup?.items ?? []).map((item) => ({
   ...item,
   level: "all",
@@ -63,9 +74,9 @@ const WebMenuInfo = () => {
   const book = getLocalizedFeature("book", "Buku Animasi");
   const worksheet = getLocalizedFeature("worksheet", "LKPD");
   const practice = getLocalizedFeature("practice", "Tugas-Latihan Mandiri");
-  const exam = getLocalizedFeature("exam", "TKA");
+  const exam = getLocalizedFeature("exam", "Tes Kemampuan Akademik");
   const olympiad = getLocalizedFeature("olympiad", "Olimpiade");
-  const tkaItem = webMenuInfoItem("TKA");
+  const tkaItem = webMenuInfoItem("Tes Kemampuan Akademik");
   const olympiadItem = webMenuInfoItem("Olimpiade");
   const aiItem = webMenuInfoItem("Numatik AI");
   const menuDescriptions: Record<string, string> = {
@@ -99,8 +110,8 @@ const WebMenuInfo = () => {
         title={t("menu.webInfo.title")}
         description={t("menu.webInfo.description")}
       />
-      {isIndonesian && <HomeFunGames games={gameItems} />}
-      <HomeGameCarousel games={gameItems} isIndonesian={isIndonesian} />
+      {isIndonesian && <HomeFunGames games3d={game3dItems} games2d={gameItems} isIndonesian={isIndonesian} />}
+      {!isIndonesian && <HomeGameCarousel games={gameItems} isIndonesian={false} />}
 
       <HomeFeatureRow
         title={book.title}
@@ -129,10 +140,21 @@ const WebMenuInfo = () => {
         path="tugas-latihan-mandiri"
         variant="practice"
         image="/home/preview-tugas-latihan-mandiri.webp"
-        secondary={{ label: t("menu.webHome.features.practice.secondary"), path: "/smp/bank-soal" }}
       />
       <HomeFeatureRow
-        title={exam.title}
+        title={t("menu.webHome.features.practice.secondary")}
+        eyebrow={t("menu.webHome.features.practice.eyebrow")}
+        description={isIndonesian
+          ? "Pilih mata pelajaran, topik, dan tingkat kesulitan untuk berlatih dengan kumpulan soal yang terstruktur."
+          : t("menu.webHome.features.practice.description")}
+        buttonLabel={t("menu.webHome.features.practice.secondary")}
+        path="bank-soal"
+        variant="practice"
+        image="/home/preview-bank-soal.webp"
+        alternate
+      />
+      <HomeFeatureRow
+        title={exam.title === "TKA" ? "Tes Kemampuan Akademik" : exam.title}
         eyebrow={t("menu.webHome.features.exam.eyebrow")}
         description={exam.description}
         buttonLabel={t("menu.webHome.features.exam.button")}

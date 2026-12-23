@@ -1,30 +1,38 @@
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useId, useRef } from "react";
 import type { KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import HomeLevelShortcuts from "./HomeLevelShortcuts";
 import HomePreview from "./HomePreview";
-import type { HomeGameItem, HomeLevel } from "./homeTypes";
+import type { HomeGameItem } from "./homeTypes";
 
 interface HomeGameCarouselProps {
   games: HomeGameItem[];
   isIndonesian: boolean;
 }
 
-const FILTERS: Array<HomeLevel | "all"> = ["all", "sd", "smp", "sma"];
+const HOME_CAROUSEL_GAMES: Array<Omit<HomeGameItem, "level"> & { image: string; category: "3D" | "2D" }> = [
+  { title: "Numatik City Rider", href: "/ruang-untuk-guru/numatik-game/city-ride", description: "Jelajahi kota 3D dengan motor, temukan lima peti, dan jawab tantangan matematika.", image: "numatik-ride", category: "3D" },
+  { title: "Numatik World", href: "/smp/numatik-gamez/umum/numatik-world", description: "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika.", image: "numatik-world", category: "3D" },
+  { title: "Numatik Strike", href: "/smp/numatik-gamez/umum/numatik-strike", description: "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika.", image: "numatik-strike", category: "3D" },
+  { title: "Pesawat Tembak Meteor", href: "/lkpd/bilangan-bulat/pesawat-tembak-meteor", description: "Terbangkan pesawat, tembak meteor, dan jawab soal matematika.", image: "pesawat-tembak-meteor", category: "2D" },
+  { title: "Galaksi Tempur", href: "/smp/numatik-gamez/umum/asteroid-blaster", description: "Tembak pesawat musuh dan jawab pertanyaan matematika.", image: "galaksi-tempur", category: "2D" },
+  { title: "Flappy Rocket", href: "/smp/numatik-gamez/umum/flappy-rocket", description: "Terbangkan roket melewati gerbang neon dan jawab soal bonus.", image: "flappy-rocket", category: "2D" },
+  { title: "Shot Tank", href: "/smp/numatik-gamez/umum/tembak-tank", description: "Arahkan meriam dan hancurkan target dengan jawaban matematika.", image: "shot-tank", category: "2D" },
+  { title: "Space Impact Math", href: "/smp/numatik-gamez/umum/space-impact", description: "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up.", image: "space-impact", category: "2D" },
+  { title: "Turtle Run Math", href: "/smp/numatik-gamez/umum/dino-run", description: "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor.", image: "turtle-run", category: "2D" },
+  { title: "Tetris Numatik", href: "/smp/numatik-gamez/umum/tetris", description: "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level.", image: "tetris", category: "2D" },
+  { title: "Meteor Pantul Numatik", href: "/numatik-gamez/bilangan-bulat/penjumlahan/meteor-pantul", description: "Pantulkan meteor dengan pesawatmu dan hancurkan kristal asteroid.", image: "meteor-pantul", category: "2D" },
+  { title: "Zum Math", href: "/numatik-gamez/umum/zuma-math", description: "Tembak bola warna untuk membuat kluster dan jawab soal matematika.", image: "zum-math", category: "2D" },
+  { title: "Spider Math", href: "/numatik-gamez/umum/pacman-math", description: "Jelajahi labirin, ambil jawaban benar, dan hindari hantu.", image: "spider-math", category: "2D" },
+];
 
-const HomeGameCarousel = ({ games, isIndonesian }: HomeGameCarouselProps) => {
+const HomeGameCarousel = ({ games: _games }: HomeGameCarouselProps) => {
   const { t } = useTranslation();
   const idPrefix = useId().replaceAll(":", "");
-  const [filter, setFilter] = useState<HomeLevel | "all">("all");
   const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    trackRef.current?.scrollTo({ left: 0 });
-  }, [filter]);
 
   const scrollByCards = useCallback((direction: number) => {
     const track = trackRef.current;
-    const card = track?.querySelector<HTMLElement>(".wh-game-card:not([hidden])");
+    const card = track?.querySelector<HTMLElement>(".wh-game-card");
     if (!track || !card) return;
     track.scrollBy({
       left: direction * (card.offsetWidth + 18) * 2,
@@ -39,42 +47,20 @@ const HomeGameCarousel = ({ games, isIndonesian }: HomeGameCarouselProps) => {
     }
   };
 
-  const handleFilterKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
-    event.preventDefault();
-    const nextIndex = event.key === "Home"
-      ? 0
-      : event.key === "End"
-        ? FILTERS.length - 1
-        : (currentIndex + (event.key === "ArrowRight" ? 1 : FILTERS.length - 1)) % FILTERS.length;
-    setFilter(FILTERS[nextIndex]);
-    document.getElementById(`${idPrefix}-filter-${FILTERS[nextIndex]}`)?.focus();
+  const imageSrc = (game: (typeof HOME_CAROUSEL_GAMES)[number]) => {
+    if (game.image === "numatik-ride") return "/home/game-numatik-ride.png";
+    if (game.image === "numatik-world") return "/home/game-numatik-world.png";
+    if (game.image === "numatik-strike") return "/home/game-numatik-strike.png";
+    return `/home/card-${game.image}.png`;
   };
 
   return (
-    <section className="wh-band wh-band--alt" aria-labelledby="wh-game-heading">
+    <section className="wh-band wh-game-carousel-band" aria-labelledby="wh-game-heading">
       <div className="wh-container">
-        <header className="wh-center">
+        <header className="wh-center wh-game-carousel-heading">
           <p className="wh-eyebrow">{t("menu.webHome.games.eyebrow")}</p>
           <h2 id="wh-game-heading" className="wh-title">{t("menu.webHome.games.title")}</h2>
           <p className="wh-lead">{t("menu.webHome.games.description")}</p>
-          <div className="wh-pills" role="tablist" aria-label={t("menu.webHome.games.filterLabel")}>
-            {FILTERS.map((level, index) => (
-              <button
-                key={level}
-                id={`${idPrefix}-filter-${level}`}
-                type="button"
-                role="tab"
-                aria-selected={filter === level}
-                aria-controls={`${idPrefix}-track`}
-                tabIndex={filter === level ? 0 : -1}
-                onClick={() => setFilter(level)}
-                onKeyDown={(event) => handleFilterKeyDown(event, index)}
-              >
-                {t(`menu.webHome.games.filters.${level}`)}
-              </button>
-            ))}
-          </div>
         </header>
         <div className="wh-carousel">
           <button className="wh-carousel-arrow wh-carousel-arrow--previous" type="button" aria-label={t("menu.webHome.games.previous")} onClick={() => scrollByCards(-1)}>
@@ -84,35 +70,22 @@ const HomeGameCarousel = ({ games, isIndonesian }: HomeGameCarouselProps) => {
             ref={trackRef}
             id={`${idPrefix}-track`}
             className="wh-game-track"
-            role="tabpanel"
-            aria-labelledby={`${idPrefix}-filter-${filter}`}
+            role="region"
+            aria-label={t("menu.webHome.games.title")}
             tabIndex={0}
             onKeyDown={handleTrackKeyDown}
           >
-            {isIndonesian && games.map((game, index) => (
+            {HOME_CAROUSEL_GAMES.map((game, index) => (
               <a
                 className="wh-game-card"
                 key={game.href ?? game.title}
                 href={game.href}
-                hidden={filter !== "all" && game.level !== "all" && game.level !== filter}
               >
-                <HomePreview title={game.title} variant="game" image={`/home/game-${GAME_IMAGE_NAMES[index]}.webp`} gameIndex={index} />
+                <HomePreview title={game.title} variant="game" image={imageSrc(game)} gameIndex={index} />
                 <h3>{game.title}</h3>
                 <p>{game.description}</p>
-                <span className="wh-game-category">{t("menu.webHome.games.game2dLabel")}</span>
+                <span className="wh-game-category">{game.category === "3D" ? t("menu.webHome.games.game3dTitle") : t("menu.webHome.games.game2dLabel")}</span>
               </a>
-            ))}
-            {FILTERS.slice(1).map((level) => (
-              <article
-                key={`topic-${level}`}
-                className="wh-game-card wh-game-card--hub"
-                hidden={filter !== "all" && filter !== level}
-              >
-                <div className={`wh-topic-art wh-topic-art--${level}`} aria-hidden="true">{level.toUpperCase()}</div>
-                <h3>{t(`menu.webHome.games.topicTitle.${level}`)}</h3>
-                <p>{t(`menu.webHome.games.topicDescription.${level}`)}</p>
-                <HomeLevelShortcuts path="numatik-gamez" levels={[level]} label={t("menu.webHome.games.gameByTopic")} />
-              </article>
             ))}
           </div>
           <button className="wh-carousel-arrow wh-carousel-arrow--next" type="button" aria-label={t("menu.webHome.games.next")} onClick={() => scrollByCards(1)}>
@@ -123,19 +96,5 @@ const HomeGameCarousel = ({ games, isIndonesian }: HomeGameCarouselProps) => {
     </section>
   );
 };
-
-const GAME_IMAGE_NAMES = [
-  "tetris",
-  "turtle-run-math",
-  "flappy-rocket",
-  "snake-matematika",
-  "meteor-pantul",
-  "galaksi-tempur",
-  "tembak-tank",
-  "space-impact-math",
-  "pacman-math",
-  "pecah-jawaban",
-  "zuma-math",
-];
 
 export default HomeGameCarousel;

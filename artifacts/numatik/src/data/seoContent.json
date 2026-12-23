@@ -18,7 +18,7 @@
       },
       {
         "title": "Game seru",
-        "description": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, ikuti petunjuknya, dan cobalah tantangan matematika yang tersedia.",
+        "description": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, jawab soalnya, dan asah hitunganmu sambil bermain. Numatik Gamez disusun per jenjang (SD, SMP, dan SMA) dan per materi, jadi kamu bisa memilih game yang sesuai dengan kelas, bab, dan topik yang sedang dipelajari. Ada juga game umum yang bisa dimainkan kapan saja untuk melatih hitungan.",
         "subgroups": [
           {
             "title": "Game 3D",
@@ -39,8 +39,6 @@
               { "title": "Galaksi Tempur", "href": "/smp/numatik-gamez/umum/asteroid-blaster", "description": "Tembak pesawat musuh dan jawab pertanyaan matematika." },
               { "title": "Tembak Tank", "href": "/smp/numatik-gamez/umum/tembak-tank", "description": "Arahkan meriam dan hancurkan target dengan jawaban matematika." },
               { "title": "Space Impact Math", "href": "/smp/numatik-gamez/umum/space-impact", "description": "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up." },
-              { "title": "Pac-Man Math", "href": "/numatik-gamez/umum/pacman-math", "description": "Telan pelet jawaban benar dan kuasai labirin." },
-              { "title": "Pecah Jawaban", "href": "/numatik-gamez/umum/pecah-jawaban", "description": "Pantulkan meteor untuk menghancurkan kristal jawaban benar." },
               { "title": "Zum Math", "href": "/numatik-gamez/umum/zuma-math", "description": "Tembak bola warna untuk membuat kluster dan jawab soal matematika." }
             ]
           }
@@ -53,7 +51,7 @@
           { "title": "Buku Animasi", "href": "/smp/buku-animasi", "description": "Baca materi dan amati visualisasi konsep matematika." },
           { "title": "Tugas-Latihan Mandiri", "href": "/smp/tugas-latihan-mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya." },
           { "title": "LKPD", "href": "/smp/lkpd", "description": "Coba lembar kerja matematika interaktif." },
-          { "title": "TKA", "href": "/smp/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
+          { "title": "Tes Kemampuan Akademik", "href": "/smp/tka", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA) yang tersedia." },
           { "title": "Olimpiade", "href": "/smp/olimpiade", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
           { "title": "Numatik AI", "href": "/chat-ai", "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar." },
           { "title": "Kalkulator", "href": "/kalkulator-scientific", "description": "Bantu perhitungan dengan fungsi kalkulator ilmiah." },

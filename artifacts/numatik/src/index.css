@@ -3181,8 +3181,8 @@
   .menu-desktop-layout.is-sidebar-hidden .menu-app-card {
     max-width: none;
     min-width: 0;
-    min-height: clamp(120px, 28vh, 220px);
-    aspect-ratio: auto;
+    min-height: 0;
+    aspect-ratio: 1;
     gap: clamp(8px, 1.2vw, 18px);
     padding: clamp(10px, 1.5vw, 24px);
   }
@@ -3200,8 +3200,9 @@
   }
 
   .menu-desktop-layout.is-sidebar-hidden .menu-app-title {
-    font-size: clamp(13px, 1.8vw, 22px);
+    font-size: clamp(12px, 1.7vw, 24px);
     line-height: 1.25;
+    -webkit-line-clamp: 3;
   }
 
   .menu-desktop-layout.is-sidebar-hidden
@@ -4059,8 +4060,8 @@
   .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-app-card {
     max-width: none;
     min-width: 0;
-    min-height: clamp(120px, 28vh, 220px);
-    aspect-ratio: auto;
+    min-height: 0;
+    aspect-ratio: 1;
     gap: clamp(8px, 1.2vw, 18px);
     padding: clamp(10px, 1.5vw, 24px);
   }
@@ -4078,8 +4079,9 @@
   }
 
   .menu-app-root .menu-desktop-layout.is-sidebar-hidden .menu-app-title {
-    font-size: clamp(13px, 1.8vw, 22px);
+    font-size: clamp(12px, 1.7vw, 24px);
     line-height: 1.25;
+    -webkit-line-clamp: 3;
   }
 
   .menu-app-root

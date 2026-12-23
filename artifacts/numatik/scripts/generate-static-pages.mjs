@@ -67,9 +67,24 @@ function renderStaticInfoFooter() {
 
 function renderHomeAdditions(home) {
   const gameSection = home.sections.find((section) => section.title === "Game seru");
-  const games = gameSection?.subgroups
-    ?.find((subgroup) => subgroup.title === "Game 2D")
+  const game3d = gameSection?.subgroups
+    ?.find((subgroup) => subgroup.title === "Game 3D")
     ?.items ?? [];
+  const carouselGames = [
+    ["Numatik City Rider", "/ruang-untuk-guru/numatik-game/city-ride", "Jelajahi kota 3D dengan motor, temukan lima peti, dan jawab tantangan matematika."],
+    ["Numatik World", "/smp/numatik-gamez/umum/numatik-world", "Jelajahi pulau 3D, lompat, kumpulkan kristal, dan jawab soal matematika."],
+    ["Numatik Strike", "/smp/numatik-gamez/umum/numatik-strike", "Masuki arena 3D, bidik target dengan tepat, dan jawab soal matematika."],
+    ["Pesawat Tembak Meteor", "/lkpd/bilangan-bulat/pesawat-tembak-meteor", "Terbangkan pesawat, tembak meteor, dan jawab soal matematika."],
+    ["Galaksi Tempur", "/smp/numatik-gamez/umum/asteroid-blaster", "Tembak pesawat musuh dan jawab pertanyaan matematika."],
+    ["Flappy Rocket", "/smp/numatik-gamez/umum/flappy-rocket", "Terbangkan roket melewati gerbang neon dan jawab soal bonus."],
+    ["Shot Tank", "/smp/numatik-gamez/umum/tembak-tank", "Arahkan meriam dan hancurkan target dengan jawaban matematika."],
+    ["Space Impact Math", "/smp/numatik-gamez/umum/space-impact", "Tembak pesawat musuh berlabel jawaban benar dan kumpulkan power-up."],
+    ["Turtle Run Math", "/smp/numatik-gamez/umum/dino-run", "Loncat dan tiarap menghindari rintangan, lalu jawab soal untuk bonus skor."],
+    ["Tetris Numatik", "/smp/numatik-gamez/umum/tetris", "Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level."],
+    ["Meteor Pantul Numatik", "/numatik-gamez/bilangan-bulat/penjumlahan/meteor-pantul", "Pantulkan meteor dengan pesawatmu dan hancurkan kristal asteroid."],
+    ["Zum Math", "/numatik-gamez/umum/zuma-math", "Tembak bola warna untuk membuat kluster dan jawab soal matematika."],
+    ["Spider Math", "/numatik-gamez/umum/pacman-math", "Jelajahi labirin, ambil jawaban benar, dan hindari hantu."],
+  ];
   const features = [
     { title: "Buku Animasi", path: "buku-animasi" },
     { title: "LKPD", path: "lkpd" },
@@ -84,8 +99,11 @@ function renderHomeAdditions(home) {
     .map(({ title, path }) => `<section><h3>${escapeHtml(title)}</h3>${gradeShortcuts(path)}</section>`)
     .join("");
   const gameMaterialLinks = gradeShortcuts("numatik-gamez");
-  const gameLinks = games
+  const game3dLinks = game3d
     .map((game) => `<li><a href="${escapeHtml(game.href)}">${escapeHtml(game.title)}</a> — ${escapeHtml(game.description)}</li>`)
+    .join("");
+  const game2dLinks = carouselGames
+    .map(([title, href, description]) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a> — ${escapeHtml(description)}</li>`)
     .join("");
   const featuredMenus = [
     { title: "Olimpiade Matematika", path: "olimpiade", levels: ["sd", "smp", "sma"] },
@@ -97,7 +115,7 @@ function renderHomeAdditions(home) {
     .join("")}</ul></nav></article>`)
     .join("");
 
-  return `<section><p>Main sambil belajar</p><h2>Game seru</h2><p>${escapeHtml(gameSection?.description ?? "")}</p><ul>${gameLinks}</ul></section><section><p>Numatik Gamez</p><h2>Tingkatkan Keterampilan Matematika</h2><p>${escapeHtml(gameSection?.description ?? "")}</p><h3>Game per materi</h3>${gameMaterialLinks}</section><section><h2>Fitur pembelajaran</h2>${featureShortcuts}</section><section><h2>Menu andalan</h2>${featuredMenus}</section>`;
+  return `<section><p>Main sambil belajar</p><h2>Game seru, pemahaman makin tajam</h2><p>Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat dan nikmati tantangan yang membuat pemahamanmu makin tajam.</p><section><h3>Game 3D</h3><ul>${game3dLinks}</ul></section><section><p>Numatik Gamez</p><h2>Numatik Gamez</h2><p>${escapeHtml(gameSection?.description ?? "")}</p><h3>Game 2D</h3><ul>${game2dLinks}</ul></section></section><section><h2>Fitur pembelajaran</h2>${featureShortcuts}</section><section><h2>Menu andalan</h2>${featuredMenus}</section>`;
 }
 
 function renderHome(home, features) {

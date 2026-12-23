@@ -155,20 +155,22 @@
       "stats": { "levels": "学習段階：SD・SMP・SMA", "languages": "対応言語", "menus": "学習メニューとツール" },
       "chooseLevel": "学習段階を選択：",
       "games": {
-        "eyebrow": "Numatik Gamez",
-        "title": "数学のスキルを伸ばそう",
-        "description": "ゲームを選んで問題に答え、遊びながら計算力を鍛えましょう。",
+        "eyebrow": "遊びながら学ぼう",
+        "title": "Numatik Gamez",
+        "description": "数学ゲームは楽しい学習の息抜きです。興味に合うゲームを選び、問題に答えて、遊びながら計算力を磨きましょう。Numatik Gamez は学年（SD、SMP、SMA）と教材別に整理されているので、クラス、章、学習中の単元に合うゲームを選べます。一般ゲームはいつでも遊べます。",
         "filterLabel": "学習段階でゲームを絞り込む",
         "filters": { "all": "すべて", "sd": "SD", "smp": "SMP", "sma": "SMA" },
         "previous": "ゲームを左へスクロール",
         "next": "ゲームを右へスクロール",
         "game2dLabel": "2Dゲーム",
+        "game3dTitle": "3Dゲーム",
+        "game2dTitle": "2Dゲーム",
         "gameByTopic": "単元別ゲーム：",
         "topicTitle": { "sd": "小学校の数学ゲーム", "smp": "中学校の数学ゲーム", "sma": "高校の数学ゲーム" },
         "topicDescription": { "sd": "小学校の単元別ゲームを探しましょう。", "smp": "中学校の単元別ゲームを探しましょう。", "sma": "高校の単元別ゲームを探しましょう。" },
-        "funEyebrow": "遊びながら学ぶ",
-        "funTitle": "楽しいゲーム",
-        "funDescription": "数学ゲームで楽しくひと休み。好きなゲームを選び、説明を読んで数学の課題に挑戦しましょう。",
+        "funEyebrow": "遊びながら学ぼう",
+        "funTitle": "楽しいゲームで理解を深めよう",
+        "funDescription": "数学ゲームは楽しい学習の息抜きです。興味に合うゲームを選び、問題に答えて、遊びながら計算力を磨きましょう。Numatik Gamez は学年（SD、SMP、SMA）と教材別に整理されているので、クラス、章、学習中の単元に合うゲームを選べます。",
         "playNow": "今すぐ遊ぶ",
         "stackLabel": "2D数学ゲームのプレビュー",
         "all2dTitle": "すべての2Dゲーム",
@@ -6980,8 +6982,6 @@
     "game_galaksiTempurDesc": "敵の宇宙船を撃ち、数学の問題に答えよう！",
     "game_tembakTank": "タンクシュート！",
     "game_tembakTankDesc": "あなたのタンク vs 敵タンク！正解を運ぶタンクを撃とう！",
-    "game_keretaKoin": "数学コイントレイン",
-    "game_keretaKoinDesc": "レーンを切り替えて正解コインを集めよう！",
     "game_spaceImpact": "スペースインパクト数学",
     "game_spaceImpactDesc": "正解を運ぶ敵を撃とう！パワーアップを集めよう！",
     "game_meteorPantul": "NUMATIK流星バウンス",
@@ -7142,7 +7142,7 @@
     "cards": {
       "game": {
         "title": "🎮 暗算ゲーム",
-        "description": "Hajar Mol、Galaksi Defender Math、Bubble Pop をプレイできます。"
+        "description": "Hajar Mol と Bubble Pop をプレイできます。"
       },
       "reference": {
         "title": "⭐ クイック参照表",

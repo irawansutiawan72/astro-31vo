@@ -155,20 +155,22 @@
       "stats": { "levels": "jenjang: SD, SMP, SMA", "languages": "bahasa pilihan", "menus": "menu belajar dan alat bantu" },
       "chooseLevel": "Pilih jenjang:",
       "games": {
-        "eyebrow": "Numatik Gamez",
-        "title": "Tingkatkan Keterampilan Matematika",
-        "description": "Pilih permainan, jawab soalnya, dan asah hitunganmu sambil bermain. Semua game ada di Numatik Gamez.",
+        "eyebrow": "Main sambil belajar",
+        "title": "Numatik Gamez",
+        "description": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, jawab soalnya, dan asah hitunganmu sambil bermain. Numatik Gamez disusun per jenjang (SD, SMP, dan SMA) dan per materi, jadi kamu bisa memilih game yang sesuai dengan kelas, bab, dan topik yang sedang dipelajari. Ada juga game umum yang bisa dimainkan kapan saja untuk melatih hitungan.",
         "filterLabel": "Pilih jenjang game",
         "filters": { "all": "Semua", "sd": "SD", "smp": "SMP", "sma": "SMA" },
         "previous": "Geser game ke kiri",
         "next": "Geser game ke kanan",
         "game2dLabel": "Game 2D",
+        "game3dTitle": "Game 3D",
+        "game2dTitle": "Game 2D",
         "gameByTopic": "Game per materi:",
         "topicTitle": { "sd": "Game matematika SD", "smp": "Game matematika SMP", "sma": "Game matematika SMA" },
         "topicDescription": { "sd": "Jelajahi game berdasarkan materi SD.", "smp": "Jelajahi game berdasarkan materi SMP.", "sma": "Jelajahi game berdasarkan materi SMA." },
         "funEyebrow": "Main sambil belajar",
-        "funTitle": "Game seru",
-        "funDescription": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, ikuti petunjuknya, dan cobalah tantangan matematika yang tersedia.",
+        "funTitle": "Game seru, pemahaman makin tajam",
+        "funDescription": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat dan nikmati tantangan yang membuat pemahamanmu makin tajam.",
         "playNow": "Main sekarang",
         "stackLabel": "Pratinjau game matematika 2D",
         "all2dTitle": "Semua game 2D",
@@ -189,7 +191,7 @@
           "olympiad": { "title": "Olimpiade Matematika", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
           "utbk": { "title": "Intensif UTBK-SNBT", "description": "Latihan pengetahuan kuantitatif, penalaran matematika, dan penalaran umum kuantitatif." },
           "independent": { "title": "Persiapan Ujian Mandiri PTN", "description": "Soal dan pembahasan ujian mandiri perguruan tinggi, seperti UTUL UGM dan SIMAK UI." },
-          "tka": { "title": "TKA", "description": "Soal dan pembahasan Tes Kemampuan Akademik untuk tiap jenjang." }
+          "tka": { "title": "Tes Kemampuan Akademik", "description": "Soal dan pembahasan Tes Kemampuan Akademik untuk tiap jenjang." }
         }
       },
       "levels": {
@@ -6970,8 +6972,6 @@
     "game_galaksiTempurDesc": "Tembak pesawat musuh dan jawablah pertanyaan matematika yang muncul",
     "game_tembakTank": "Tembak Tank!",
     "game_tembakTankDesc": "Tankmu vs tank-tank musuh! Tembak tank yang membawa jawaban benar, hindari serangan balik!",
-    "game_keretaKoin": "Kereta Koin Math",
-    "game_keretaKoinDesc": "Pindah jalur untuk mengambil koin jawaban benar, kumpulkan combo, dan hindari bom neon!",
     "game_spaceImpact": "Space Impact Math",
     "game_spaceImpactDesc": "Tembak musuh yang membawa jawaban benar! Kumpulkan power-up, hadapi gelombang musuh luar angkasa!",
     "game_meteorPantul": "Meteor Pantul NUMATIK",
@@ -7132,7 +7132,7 @@
     "cards": {
       "game": {
         "title": "🎮 GAME LATIHAN HITUNG CEPAT",
-        "description": "Mainkan Hajar Mol, Galaksi Defender Math, dan Bubble Pop."
+        "description": "Mainkan Hajar Mol dan Bubble Pop."
       },
       "reference": {
         "title": "⭐ TABEL REFERENSI CEPAT",

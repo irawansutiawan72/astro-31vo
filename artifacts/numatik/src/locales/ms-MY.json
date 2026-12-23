@@ -319,8 +319,6 @@
     "game_galaksiTempurDesc": "Tembak kapal musuh dan jawab soalan matematik yang muncul",
     "game_tembakTank": "Tembak Tank!",
     "game_tembakTankDesc": "Tank anda lawan tank musuh! Tembak tank yang membawa jawapan betul dan elakkan serangan balas!",
-    "game_keretaKoin": "Kereta Syiling Matematik",
-    "game_keretaKoinDesc": "Tukar laluan untuk mengumpul syiling jawapan betul, bina kombo dan elakkan bom neon!",
     "game_spaceImpact": "Impak Angkasa Matematik",
     "game_spaceImpactDesc": "Tembak musuh yang membawa jawapan betul! Kumpul peningkatan kuasa dan hadapi gelombang musuh!",
     "game_meteorPantul": "Pantulan Meteor NUMATIK",
@@ -499,20 +497,22 @@
       "stats": { "levels": "peringkat: SD, SMP, SMA", "languages": "bahasa pilihan", "menus": "menu pembelajaran dan alat" },
       "chooseLevel": "Pilih peringkat:",
       "games": {
-        "eyebrow": "Numatik Gamez",
-        "title": "Tingkatkan Kemahiran Matematik",
-        "description": "Pilih permainan, jawab soalan dan asah kemahiran mengira sambil bermain.",
+        "eyebrow": "Belajar sambil bermain",
+        "title": "Numatik Gamez",
+        "description": "Permainan matematik menjadikan belajar lebih menyeronokkan. Pilih permainan mengikut minat, jawab soalan dan asah pengiraan sambil bermain. Numatik Gamez disusun mengikut peringkat (SD, SMP dan SMA) serta topik, supaya anda boleh memilih permainan mengikut kelas, bab dan tajuk yang dipelajari.",
         "filterLabel": "Tapis permainan mengikut peringkat",
         "filters": { "all": "Semua", "sd": "SD", "smp": "SMP", "sma": "SMA" },
         "previous": "Skrol permainan ke kiri",
         "next": "Skrol permainan ke kanan",
         "game2dLabel": "Permainan 2D",
+        "game3dTitle": "Permainan 3D",
+        "game2dTitle": "Permainan 2D",
         "gameByTopic": "Permainan mengikut topik:",
         "topicTitle": { "sd": "Permainan matematik sekolah rendah", "smp": "Permainan matematik menengah rendah", "sma": "Permainan matematik menengah atas" },
         "topicDescription": { "sd": "Terokai permainan mengikut topik sekolah rendah.", "smp": "Terokai permainan mengikut topik menengah rendah.", "sma": "Terokai permainan mengikut topik menengah atas." },
-        "funEyebrow": "Bermain sambil belajar",
-        "funTitle": "Permainan yang menyeronokkan",
-        "funDescription": "Permainan matematik ialah rehat yang menyeronokkan daripada belajar. Pilih permainan, ikuti arahannya dan cuba cabaran yang tersedia.",
+        "funEyebrow": "Belajar sambil bermain",
+        "funTitle": "Permainan seru, pemahaman makin tajam",
+        "funDescription": "Permainan matematik menjadikan belajar lebih menyeronokkan. Pilih permainan mengikut minat, jawab soalan dan asah pengiraan sambil bermain. Numatik Gamez disusun mengikut peringkat (SD, SMP dan SMA) serta topik, supaya anda boleh memilih permainan mengikut kelas, bab dan tajuk yang dipelajari.",
         "playNow": "Main sekarang",
         "stackLabel": "Pratonton permainan matematik 2D",
         "all2dTitle": "Semua permainan 2D",
@@ -7154,7 +7154,7 @@
     "cards": {
       "game": {
         "title": "🎮 PERMAINAN KIRAAN PANTAS",
-        "description": "Mainkan Hajar Mol, Galaksi Defender Math dan Bubble Pop."
+        "description": "Mainkan Hajar Mol dan Bubble Pop."
       },
       "reference": {
         "title": "⭐ JADUAL RUJUKAN PANTAS",

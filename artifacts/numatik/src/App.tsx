@@ -2171,14 +2171,8 @@ const BrickBreakerPage = lazy(
 const BattleTankPage = lazy(
   () => import("./pages/numatik-gamez/umum/BattleTankPage"),
 );
-const CoinTrainMathPage = lazy(
-  () => import("./pages/numatik-gamez/umum/CoinTrainMathPage"),
-);
 const SpaceImpactPage = lazy(
   () => import("./pages/numatik-gamez/umum/SpaceImpactPage"),
-);
-const GalaxyDefenderPage = lazy(
-  () => import("./pages/numatik-gamez/umum/GalaxyDefenderPage"),
 );
 const ZumaMathPage = lazy(
   () => import("./pages/numatik-gamez/umum/ZumaMathPage"),
@@ -6980,16 +6974,8 @@ const AppInner = () => {
                   element={<BattleTankPage />}
                 />
                 <Route
-                  path="/numatik-gamez/umum/kereta-koin-math"
-                  element={<CoinTrainMathPage />}
-                />
-                <Route
                   path="/numatik-gamez/umum/space-impact"
                   element={<SpaceImpactPage />}
-                />
-                <Route
-                  path="/numatik-gamez/umum/galaxy-defender"
-                  element={<GalaxyDefenderPage />}
                 />
                 <Route
                   path="/numatik-gamez/umum/zuma-math"

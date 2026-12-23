@@ -8,4 +8,5 @@ export interface HomeLinkItem {
 
 export interface HomeGameItem extends HomeLinkItem {
   level: HomeLevel | "all";
+  image?: string;
 }

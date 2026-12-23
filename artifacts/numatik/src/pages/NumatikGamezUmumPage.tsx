@@ -51,12 +51,6 @@ const NumatikGamezUmumPage = () => {
       icon: <Shield className="w-8 h-8 text-accent shrink-0 group-hover:scale-110 transition-transform" />,
     },
     {
-      slug: "keretaKoin",
-      emoji: "🚆",
-      path: "/numatik-gamez/umum/kereta-koin-math",
-      icon: <Sparkles className="w-8 h-8 text-accent shrink-0 group-hover:scale-110 transition-transform" />,
-    },
-    {
       slug: "spaceImpact",
       emoji: "🛩️",
       path: "/numatik-gamez/umum/space-impact",

@@ -1,0 +1,340 @@
+<title>Pratinjau beranda HP v5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Pratinjau kedua desain bagian bawah beranda Numatik: bagian berselang-seling dengan gambar pratinjau di kiri dan teks di kanan, tombol timbul 3D, tab jenjang, tumpukan pratinjau game, dan gambar perangkat HP, tablet, laptop. Terinspirasi tata letak situs matematika anak.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: pita lebar berselang-seling; tiap fitur = pratinjau layar di satu sisi, teks + tombol timbul di sisi lain. Pratinjau digambar dengan CSS, nanti diganti tangkapan layar asli. */
+:root{
+  --bg:#ffffff; --band:#eef4ff; --card:#fff; --fg:#1b2740; --muted:#56657b; --line:#dbe5f5; --title:#1456c7;
+  --blue:#1f6fe5; --blue-d:#1252b3; --coral:#ff6b3d; --coral-d:#c94a22; --teal:#10b393; --teal-d:#0a806a; --gold:#ffbe2e; --gold-d:#c58b00;
+  --soft-blue:#d9e8ff; --soft-coral:#ffe3d8; --soft-teal:#d5f5ec; --soft-gold:#fff1c9;
+  --foot:#14213d; --foot-fg:#e6edfa; --foot-muted:#a9b8d3; --screen:#f6f9ff; --ink:#1b2740;
+  --font-display:Nunito,"Segoe UI",system-ui,sans-serif; --font-body:Inter,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1624; --band:#142038; --card:#17213a; --fg:#e8eefb; --muted:#9db0cc; --line:#27355a; --title:#8dbbff;
+  --soft-blue:#203764; --soft-coral:#4a2a22; --soft-teal:#16413a; --soft-gold:#3d3015; --foot:#0a101d; --screen:#1d2947; --ink:#e8eefb; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1624; --band:#142038; --card:#17213a; --fg:#e8eefb; --muted:#9db0cc; --line:#27355a; --title:#8dbbff;
+  --soft-blue:#203764; --soft-coral:#4a2a22; --soft-teal:#16413a; --soft-gold:#3d3015; --foot:#0a101d; --screen:#1d2947; --ink:#e8eefb; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65;margin:0}
+.in{max-width:1100px;margin:0 auto;min-width:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.note{font-size:13px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:16px 0}
+.ghost{border:2px dashed var(--line);border-radius:18px;padding:20px;text-align:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+.band{padding-block:64px}.band.alt{background:var(--band)}
+.eyebrow{font-family:var(--font-display);font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin:0 0 8px}
+h2{font-family:var(--font-display);font-weight:900;font-size:clamp(27px,4.6vw,40px);line-height:1.15;color:var(--title);margin:0 0 14px;text-wrap:balance}
+h3{font-family:var(--font-display);font-weight:800;font-size:20px;margin:0 0 6px}
+.lead{color:var(--muted);font-size:17px;max-width:60ch;margin:0 0 22px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+/* tombol timbul */
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:16px;border:0;font-family:var(--font-display);font-weight:900;font-size:17px;color:#fff;text-decoration:none;cursor:pointer;
+  background:var(--blue);box-shadow:0 6px 0 var(--blue-d),0 12px 18px rgba(20,60,130,.22);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--blue-d),0 14px 20px rgba(20,60,130,.24)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--blue-d),0 3px 6px rgba(20,60,130,.2)}
+.btn.coral{background:var(--coral);box-shadow:0 6px 0 var(--coral-d),0 12px 18px rgba(160,60,20,.22)}
+.btn.coral:hover{box-shadow:0 8px 0 var(--coral-d),0 14px 20px rgba(160,60,20,.24)}
+.btn.coral:active{box-shadow:0 1px 0 var(--coral-d),0 3px 6px rgba(160,60,20,.2)}
+.btn.teal{background:var(--teal);box-shadow:0 6px 0 var(--teal-d),0 12px 18px rgba(10,110,90,.22)}
+.btn.teal:hover{box-shadow:0 8px 0 var(--teal-d),0 14px 20px rgba(10,110,90,.24)}
+.btn.teal:active{box-shadow:0 1px 0 var(--teal-d),0 3px 6px rgba(10,110,90,.2)}
+.btn.ghosty{background:var(--card);color:var(--title);box-shadow:0 6px 0 var(--line),0 12px 18px rgba(20,60,130,.1)}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--title);outline-offset:4px}
+/* baris berselang-seling */
+.row{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;margin-bottom:72px}
+.row:last-child{margin-bottom:0}
+.row.flip .vis{order:2}
+.row > *{min-width:0}
+@container scr (max-width:800px){.row,.row.flip{grid-template-columns:1fr;gap:28px;margin-bottom:56px}.row.flip .vis{order:0}}
+/* pratinjau layar */
+.win{background:var(--card);border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:10px 10px 0 var(--soft-blue)}
+.win.c2{box-shadow:10px 10px 0 var(--soft-coral)}.win.c4{box-shadow:10px 10px 0 var(--soft-gold)}.win.c3{box-shadow:10px 10px 0 var(--soft-teal)}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:3px solid var(--ink);background:var(--soft-blue)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.35}
+.bar b{margin-left:8px;font-family:var(--font-display);font-size:13px;color:var(--ink)}
+.scr{background:var(--screen);padding:18px;min-height:230px;display:grid;gap:12px}
+.scr svg{width:100%;height:auto;display:block}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;background:var(--soft-gold);color:var(--gold-d)}
+.slider{height:10px;border-radius:99px;background:var(--line);position:relative}
+.slider::after{content:"";position:absolute;left:58%;top:50%;width:22px;height:22px;border-radius:50%;background:var(--coral);transform:translate(-50%,-50%);border:3px solid var(--card)}
+.q{font-family:var(--font-display);font-weight:800;font-size:18px;color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600;color:var(--ink)}
+.opt.ok{border-color:var(--teal);background:var(--soft-teal)}
+.opt span{width:26px;height:26px;border-radius:50%;background:var(--soft-blue);display:grid;place-items:center;font-size:13px;color:var(--ink)}
+.prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.prog u{display:block;height:100%;width:62%;background:var(--teal)}
+.list{display:grid;gap:8px}
+.li{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;color:var(--ink)}
+.li em{font-style:normal;font-size:12px;background:var(--soft-coral);color:var(--coral-d);border-radius:99px;padding:2px 10px}
+/* tab */
+.tabs{display:inline-flex;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:6px;margin-bottom:26px}
+.tab{border:0;background:transparent;font-family:var(--font-display);font-weight:900;font-size:17px;color:var(--muted);padding:10px 26px;border-radius:14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+.panel[hidden]{display:none}
+.lvl{font-family:var(--font-display);font-weight:900;font-size:64px;line-height:1;margin-bottom:6px}
+/* tumpukan game */
+.stack{position:relative;height:340px;max-width:460px;margin:0 auto;width:100%}
+.g{position:absolute;width:62%;aspect-ratio:4/3;border-radius:18px;border:3px solid var(--ink);overflow:hidden;background:var(--card);box-shadow:0 10px 0 rgba(0,0,0,.12);transition:transform .25s}
+.g .gt{background:var(--ink);color:var(--bg);font-family:var(--font-display);font-weight:800;font-size:12px;padding:5px 10px}
+.g .gb{height:calc(100% - 26px);display:grid;place-items:center}
+.g1{left:0;top:30px;transform:rotate(-8deg);z-index:1}.g2{left:19%;top:0;transform:rotate(3deg);z-index:2}.g3{right:0;top:60px;transform:rotate(9deg);z-index:3}.g4{left:12%;bottom:0;transform:rotate(-3deg);z-index:4;width:58%}
+.stack:hover .g1{transform:rotate(-12deg) translateX(-10px)}.stack:hover .g3{transform:rotate(13deg) translateX(10px)}
+.tet{display:grid;grid-template-columns:repeat(6,22px);gap:3px}.tet i{width:22px;height:22px;border-radius:5px;background:transparent}
+.tet .a{background:var(--blue)}.tet .b{background:var(--coral)}.tet .c{background:var(--teal)}.tet .d{background:var(--gold)}
+/* perangkat */
+.devs{position:relative;height:340px;max-width:520px;margin:0 auto;width:100%}
+.laptop{position:absolute;left:0;bottom:12px;width:74%}
+.laptop .lid{border:4px solid var(--ink);border-radius:14px 14px 4px 4px;background:var(--screen);aspect-ratio:16/10;overflow:hidden}
+.laptop .base{height:12px;background:var(--ink);border-radius:0 0 14px 14px;margin:0 -6%}
+.tablet{position:absolute;right:2%;bottom:6px;width:36%;aspect-ratio:3/4;border:4px solid var(--ink);border-radius:16px;background:var(--screen);overflow:hidden;box-shadow:-8px 8px 0 rgba(0,0,0,.08)}
+.phone{position:absolute;right:30%;bottom:0;width:19%;aspect-ratio:9/18;border:4px solid var(--ink);border-radius:18px;background:var(--screen);overflow:hidden;box-shadow:-6px 6px 0 rgba(0,0,0,.1);z-index:2}
+.mini{padding:8px;display:grid;gap:6px;height:100%;align-content:start}
+.mini .h{height:12%;min-height:8px;border-radius:6px;background:var(--blue)}
+.mini .t{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mini .t u{display:block;aspect-ratio:1.3;border-radius:8px}
+.mini .t u:nth-child(1){background:var(--soft-blue)}.mini .t u:nth-child(2){background:var(--soft-coral)}.mini .t u:nth-child(3){background:var(--soft-teal)}.mini .t u:nth-child(4){background:var(--soft-gold)}
+.mini .ln{height:8px;border-radius:99px;background:var(--line)}
+/* statistik & langkah */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:30px}
+.stat{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:16px;text-align:center;box-shadow:0 6px 0 var(--soft-blue)}
+.stat b{display:block;font-family:var(--font-display);font-weight:900;font-size:40px;line-height:1.1;color:var(--blue)}
+.stat span{color:var(--muted);font-size:14px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;position:relative;background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:58px 20px 20px;box-shadow:0 6px 0 var(--soft-teal)}
+.steps li::before{content:counter(s);position:absolute;top:14px;left:18px;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:900}
+.steps strong{display:block;font-family:var(--font-display);font-size:18px}.steps span{color:var(--muted);font-size:15px}
+.foot{background:var(--foot);color:var(--foot-fg);padding-block:44px 32px}
+.foot nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px;margin-bottom:20px}
+.foot a{color:var(--foot-fg);text-underline-offset:4px;min-height:40px;display:inline-flex;align-items:center}
+.foot p{color:var(--foot-muted);margin:0 0 8px;font-size:15px;max-width:70ch}.foot h3{color:var(--foot-fg)}
+.foot .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:18px;padding-top:16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.btn,.g{transition:none}.btn:hover{transform:none}}
+
+.go{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.go small{color:var(--muted);font-weight:600;font-size:14px;margin-right:2px}
+.go a{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:99px;font-family:var(--font-display);font-weight:900;font-size:14px;text-decoration:none;border:2px solid transparent}
+.go a.lv-sd{background:var(--soft-teal);color:var(--teal-d);border-color:var(--teal)}
+.go a.lv-smp{background:var(--soft-blue);color:var(--blue-d);border-color:var(--blue)}
+.go a.lv-sma{background:var(--soft-coral);color:var(--coral-d);border-color:var(--coral)}
+.go a:hover{filter:brightness(.96);transform:translateY(-1px)}
+.go a:focus-visible{outline:3px solid var(--title);outline-offset:3px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .go a.lv-sd{color:#9be8d1}:root:not([data-theme="light"]) .go a.lv-smp{color:#a9cbff}:root:not([data-theme="light"]) .go a.lv-sma{color:#ffc2ad}}
+:root[data-theme="dark"] .go a.lv-sd{color:#9be8d1}:root[data-theme="dark"] .go a.lv-smp{color:#a9cbff}:root[data-theme="dark"] .go a.lv-sma{color:#ffc2ad}
+.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.feat .card{background:var(--card);border:3px solid var(--ink);border-radius:20px;padding:20px;box-shadow:0 6px 0 var(--soft-blue);display:flex;flex-direction:column}
+.feat .card p{margin:0;color:var(--muted);font-size:15px}
+.feat .badge{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:26px;margin-bottom:10px}
+.feat .go{margin-top:auto;padding-top:16px}
+.gl{margin-bottom:72px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:30px}
+.gl a{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.gl a:hover{border-color:var(--title);transform:translateY(-2px)}
+.gl a:focus-visible{outline:3px solid var(--title);outline-offset:3px}
+.gl b{display:block;font-family:var(--font-display);font-weight:800;color:var(--title);font-size:17px}
+.gl span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+.vid{position:relative;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:20px;background:repeating-linear-gradient(45deg,var(--soft-blue),var(--soft-blue) 14px,var(--band) 14px,var(--band) 28px);display:grid;place-items:center;box-shadow:10px 10px 0 var(--soft-teal);overflow:hidden}
+.vid .pl{width:76px;height:76px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 6px 0 var(--coral-d)}
+.vid .pl::after{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.vid p{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 14px;text-align:center}
+.chat{display:grid;gap:8px;margin:14px 0 2px}
+.chat div{max-width:88%;padding:8px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.chat .u{justify-self:end;background:var(--soft-blue);color:var(--ink);border-bottom-right-radius:4px}
+.chat .a{background:var(--card);border:2px solid var(--line);border-bottom-left-radius:4px}
+
+.pills{display:inline-flex;gap:4px;background:var(--line);border-radius:99px;padding:5px;margin-top:6px}
+.pills button{border:0;background:transparent;font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--muted);min-width:52px;min-height:44px;padding:0 18px;border-radius:99px;cursor:pointer}
+.pills button[aria-selected="true"]{background:linear-gradient(135deg,#ff8a3d,#ff5a3d);color:#fff;box-shadow:0 4px 10px rgba(255,90,61,.4)}
+.pills button:focus-visible,.nav:focus-visible{outline:3px solid var(--title);outline-offset:3px}
+.car{position:relative;margin-top:30px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 6px 22px;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:3px solid var(--title);outline-offset:2px;border-radius:12px}
+.gc{flex:0 0 270px;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border-radius:22px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 2px 3px rgba(20,40,90,.1),0 10px 22px rgba(20,40,90,.1);transition:transform .15s}
+.gc:hover{transform:translateY(-4px)}.gc:focus-visible{outline:3px solid var(--title);outline-offset:3px}
+.gc[hidden]{display:none}
+.th{border-radius:14px;overflow:hidden;aspect-ratio:8/5;margin-bottom:14px;background:var(--soft-blue)}
+.th svg{display:block;width:100%;height:100%}
+.hubth{display:grid;place-items:center}.hubth b{font-family:var(--font-display);font-weight:900;font-size:56px;color:#fff}
+.hub-sd{background:linear-gradient(135deg,#10b393,#0a806a)}.hub-smp{background:linear-gradient(135deg,#3b8bff,#1252b3)}.hub-sma{background:linear-gradient(135deg,#ff8a5d,#c94a22)}
+.gc h3{font-size:19px;line-height:1.25;margin:0 0 6px;color:var(--fg)}
+.gc p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{margin-top:auto;align-self:flex-start;background:var(--soft-blue);color:var(--blue-d);font-weight:700;font-size:13px;border-radius:99px;padding:3px 14px}
+.nav{position:absolute;top:42%;z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(20,40,90,.25)}
+.prev{left:-14px}.next{right:-14px}
+@media (max-width:700px){.gc{flex-basis:74%}.prev{left:-6px}.next{right:-6px}.nav{width:44px;height:44px}}
+@container scr (max-width:700px){.gc{flex-basis:74%}.prev{left:-6px}.next{right:-6px}.nav{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.gc{transition:none}}
+body{background:var(--band);padding:24px 0}
+.phoneshell{width:min(100%,402px);margin:0 auto;border:10px solid var(--ink);border-radius:46px;background:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.screen{container-type:inline-size;container-name:scr;background:var(--bg);border-radius:34px;overflow-y:auto;overflow-x:hidden;height:min(82vh,820px);position:relative}
+.notch{position:sticky;top:0;z-index:20;height:26px;background:var(--bg);display:grid;place-items:center}
+.notch::after{content:"";width:90px;height:8px;border-radius:99px;background:var(--ink);opacity:.85}
+.band{padding-block:40px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:10px 6px;border-radius:16px}.stat b{font-size:32px}.stat span{font-size:12px;line-height:1.3;display:block}
+.lvl{font-size:52px}.btn{min-height:50px;padding:0 22px}.gl{margin-bottom:48px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 auto 14px;max-width:402px;padding:0 16px}
+</style><p class="hint">Versi HP potret (lebar 390 px). Geser isi di dalam bingkai.</p><div class="phoneshell"><div class="screen"><div class="notch"></div>
+
+<div class="in">
+<div class="ghost">15 tombol utama — tetap seperti sekarang</div></div>
+
+<!-- Pembuka + statistik -->
+<section class="band"><div class="in center">
+  <p class="eyebrow">Belajar, berlatih, berkembang</p>
+  <h2>Setiap langkah kecil membawamu lebih dekat pada matematika</h2>
+  <p class="lead">NUMATIK menghadirkan pengalaman belajar matematika yang aktif dan terarah. Pahami konsep, coba tantangan, lalu gunakan pembahasan untuk melihat sejauh mana pemahamanmu berkembang.</p>
+  <div class="btns" style="justify-content:center"><a class="btn" href="#">Mulai belajar</a><a class="btn coral" href="#">Coba game seru</a></div>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>jenjang: SD, SMP, SMA</span></div>
+    <div class="stat"><b>6</b><span>bahasa pilihan</span></div>
+    <div class="stat"><b>15</b><span>menu belajar dan alat bantu</span></div>
+  </div>
+</div></section>
+
+<!-- Fitur berselang-seling -->
+<section class="band"><div class="in">
+  <div class="center"><p class="eyebrow">Numatik Gamez</p><h2>Tingkatkan Keterampilan Matematika</h2><p class="lead">Pilih permainan, jawab soalnya, dan asah hitunganmu sambil bermain. Semua game ada di Numatik Gamez.</p>
+  <div class="pills" role="tablist" aria-label="Pilih jenjang game"><button role="tab" aria-selected="true" data-f="all">Semua</button><button role="tab" aria-selected="false" data-f="sd">SD</button><button role="tab" aria-selected="false" data-f="smp">SMP</button><button role="tab" aria-selected="false" data-f="sma">SMA</button></div></div>
+  <div class="car"><button class="nav prev" aria-label="Sebelumnya">‹</button><div class="track" id="track" tabindex="0" aria-label="Daftar game"><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/tetris"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#16224a"/><rect x="72" y="102" width="24" height="24" rx="5" fill="#1f6fe5"/><rect x="96" y="102" width="24" height="24" rx="5" fill="#1f6fe5"/><rect x="120" y="102" width="24" height="24" rx="5" fill="#10b393"/><rect x="144" y="102" width="24" height="24" rx="5" fill="#10b393"/><rect x="72" y="126" width="24" height="24" rx="5" fill="#ff6b3d"/><rect x="96" y="126" width="24" height="24" rx="5" fill="#ffbe2e"/><rect x="120" y="126" width="24" height="24" rx="5" fill="#ffbe2e"/><rect x="144" y="126" width="24" height="24" rx="5" fill="#ff6b3d"/><rect x="168" y="126" width="24" height="24" rx="5" fill="#1f6fe5"/><rect x="96" y="78" width="24" height="24" rx="5" fill="#ff6b3d"/><rect x="96" y="54" width="24" height="24" rx="5" fill="#ff6b3d"/><rect x="120" y="54" width="24" height="24" rx="5" fill="#ff6b3d"/><text x="120" y="30" text-anchor="middle" font-size="18" font-weight="800" style="fill:#fff">12 × 4 = ?</text></svg></div><h3>Tetris</h3><p>Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level.</p><span class="tag">Teka-teki</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/dino-run"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#bfe6ff"/><rect y="112" width="240" height="38" fill="#e9c98b"/><circle cx="200" cy="30" r="16" fill="#ffd45e"/><rect x="42" y="78" width="38" height="30" rx="10" fill="#10b393"/><rect x="66" y="64" width="22" height="20" rx="8" fill="#10b393"/><rect x="48" y="104" width="8" height="12" fill="#0a806a"/><rect x="66" y="104" width="8" height="12" fill="#0a806a"/><rect x="160" y="84" width="12" height="30" rx="5" fill="#2b8a3e"/><rect x="150" y="92" width="10" height="6" rx="3" fill="#2b8a3e"/><circle cx="120" cy="40" r="15" fill="#1f6fe5"/><text x="120" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">3×4</text></svg></div><h3>Lari Matematika</h3><p>Loncat dan tiarap menghindari rintangan, lalu jawab soal.</p><span class="tag">Aksi</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/flappy-rocket"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#2a1b5c"/><rect x="150" y="0" width="30" height="52" rx="6" fill="#18e0c0"/><rect x="150" y="100" width="30" height="50" rx="6" fill="#18e0c0"/><ellipse cx="70" cy="76" rx="24" ry="12" fill="#ff6b3d"/><polygon points="94,76 108,68 108,84" fill="#ffbe2e"/><circle cx="64" cy="73" r="5" fill="#fff"/><circle cx="165" cy="76" r="15" fill="#ffbe2e"/><text x="165" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#2a1b5c" style="fill:#2a1b5c">7</text></svg></div><h3>Flappy Rocket</h3><p>Terbangkan roket melewati gerbang neon dan jawab soal bonus.</p><span class="tag">Aksi</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/snake-math"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#cdeccf"/><path d="M30 118 H110 V70 H176" fill="none" stroke="#2b8a3e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="176" cy="70" r="11" fill="#1b5e2a"/><circle cx="206" cy="36" r="15" fill="#ff6b3d"/><text x="206" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">12</text></svg></div><h3>Snake Matematika</h3><p>Arahkan ular ke jawaban yang benar.</p><span class="tag">Arkade</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/asteroid-blaster"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#0f1b3d"/><circle cx="20" cy="20" r="1.6" fill="#fff"/><circle cx="60" cy="40" r="1.6" fill="#fff"/><circle cx="200" cy="24" r="1.6" fill="#fff"/><circle cx="160" cy="60" r="1.6" fill="#fff"/><circle cx="30" cy="100" r="1.6" fill="#fff"/><circle cx="220" cy="110" r="1.6" fill="#fff"/><polygon points="120,138 104,112 136,112" fill="#10b393"/><rect x="118" y="70" width="4" height="30" rx="2" fill="#ffbe2e"/><circle cx="70" cy="36" r="15" fill="#ff6b3d"/><text x="70" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">8</text><circle cx="120" cy="30" r="15" fill="#1f6fe5"/><text x="120" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">15</text><circle cx="172" cy="40" r="15" fill="#ff6b3d"/><text x="172" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">6</text></svg></div><h3>Galaksi Tempur</h3><p>Tembak pesawat musuh dan jawab pertanyaan matematika.</p><span class="tag">Menembak</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/tembak-tank"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#cfe9ff"/><rect y="116" width="240" height="34" fill="#7bc47f"/><rect x="26" y="98" width="64" height="20" rx="8" fill="#1f6fe5"/><rect x="46" y="86" width="32" height="14" rx="5" fill="#1252b3"/><rect x="74" y="90" width="48" height="6" rx="3" fill="#1b2740" transform="rotate(-18 74 93)"/><circle cx="170" cy="60" r="15" fill="#ff6b3d"/><text x="170" y="65" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">24</text><circle cx="204" cy="98" r="15" fill="#ffbe2e"/><text x="204" y="103" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2740" style="fill:#1b2740">9</text></svg></div><h3>Tembak Tank</h3><p>Arahkan meriam dan hancurkan target dengan jawaban matematika.</p><span class="tag">Menembak</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/kereta-koin-math"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#ffe9bf"/><rect x="60" y="0" width="6" height="150" fill="#b98a4a" opacity=".5"/><rect x="117" y="0" width="6" height="150" fill="#b98a4a" opacity=".5"/><rect x="174" y="0" width="6" height="150" fill="#b98a4a" opacity=".5"/><rect x="92" y="96" width="56" height="40" rx="10" fill="#c94a22"/><rect x="100" y="84" width="40" height="18" rx="6" fill="#ff6b3d"/><circle cx="88" cy="40" r="15" fill="#ffbe2e"/><text x="88" y="45" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2740" style="fill:#1b2740">5</text><circle cx="145" cy="26" r="15" fill="#10b393"/><text x="145" y="31" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">9</text><circle cx="30" cy="64" r="15" fill="#ffbe2e"/><text x="30" y="69" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2740" style="fill:#1b2740">3</text></svg></div><h3>Kereta Koin Math</h3><p>Pindah jalur untuk mengambil koin jawaban benar.</p><span class="tag">Aksi</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/space-impact"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#101a35"/><polygon points="26,75 62,58 62,92" fill="#18e0c0"/><rect x="66" y="73" width="40" height="4" rx="2" fill="#ffbe2e"/><circle cx="170" cy="38" r="20" fill="#ff6b3d"/><text x="170" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">x+2</text><circle cx="196" cy="92" r="18" fill="#1f6fe5"/><text x="196" y="97" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">9</text><circle cx="140" cy="120" r="14" fill="#ff6b3d"/><text x="140" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">4</text></svg></div><h3>Space Impact Math</h3><p>Tembak pesawat musuh berlabel jawaban benar dan kumpulkan poin.</p><span class="tag">Menembak</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/pacman-math"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#14214f"/><rect x="14" y="14" width="212" height="122" rx="14" fill="none" stroke="#3b6fe0" stroke-width="5"/><rect x="60" y="44" width="120" height="8" rx="4" fill="#3b6fe0"/><rect x="60" y="98" width="120" height="8" rx="4" fill="#3b6fe0"/><path d="M60 76 L84 62 A24 24 0 1 0 84 90 Z" fill="#ffd13b"/><circle cx="112" cy="76" r="4" fill="#fff"/><circle cx="136" cy="76" r="4" fill="#fff"/><circle cx="160" cy="76" r="4" fill="#fff"/><circle cx="200" cy="76" r="13" fill="#10b393"/><text x="200" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="fill:#fff">36</text></svg></div><h3>Pac-Man Math</h3><p>Telan pelet jawaban benar dan kuasai labirin.</p><span class="tag">Arkade</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/pecah-jawaban"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#1d1646"/><rect x="30" y="20" width="36" height="20" rx="5" fill="#ff6b3d"/><rect x="30" y="46" width="36" height="20" rx="5" fill="#ffbe2e"/><rect x="72" y="20" width="36" height="20" rx="5" fill="#ff6b3d"/><rect x="72" y="46" width="36" height="20" rx="5" fill="#ffbe2e"/><rect x="114" y="20" width="36" height="20" rx="5" fill="#ff6b3d"/><rect x="114" y="46" width="36" height="20" rx="5" fill="#ffbe2e"/><rect x="156" y="20" width="36" height="20" rx="5" fill="#ff6b3d"/><rect x="156" y="46" width="36" height="20" rx="5" fill="#ffbe2e"/><rect x="198" y="20" width="36" height="20" rx="5" fill="#ff6b3d"/><rect x="198" y="46" width="36" height="20" rx="5" fill="#ffbe2e"/><text x="120" y="38" text-anchor="middle" font-size="13" font-weight="800" style="fill:#fff">7×8=56</text><circle cx="130" cy="102" r="7" fill="#fff"/><rect x="92" y="128" width="62" height="9" rx="4" fill="#18e0c0"/></svg></div><h3>Pecah Jawaban</h3><p>Pantulkan meteor untuk menghancurkan kristal jawaban benar.</p><span class="tag">Arkade</span></a><a class="gc" data-lv="all" href="/smp/numatik-gamez/umum/zuma-math"><div class="th"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#dff3e3"/><path d="M20 24 H210 V120 H60 V64 H150" fill="none" stroke="#b7d9bd" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="24" r="10" fill="#ff6b3d"/><circle cx="72" cy="24" r="10" fill="#1f6fe5"/><circle cx="98" cy="24" r="10" fill="#ffbe2e"/><circle cx="124" cy="24" r="10" fill="#ff6b3d"/><circle cx="150" cy="24" r="10" fill="#10b393"/><circle cx="176" cy="24" r="10" fill="#1f6fe5"/><circle cx="210" cy="50" r="10" fill="#ff6b3d"/><circle cx="210" cy="84" r="10" fill="#ffbe2e"/><circle cx="150" cy="64" r="14" fill="#2b8a3e"/><circle cx="150" cy="64" r="6" fill="#ffd13b"/></svg></div><h3>Zum Math</h3><p>Tembak bola warna untuk membuat kluster dan jawab soal matematika.</p><span class="tag">Teka-teki</span></a><a class="gc" data-lv="sd" href="/sd/numatik-gamez"><div class="th hubth hub-sd"><b>SD</b></div><h3>Game per materi SD</h3><p>Pilih kelas, bab, dan subtopik untuk memainkan game matematika.</p><span class="tag">Per materi</span></a><a class="gc" data-lv="smp" href="/smp/numatik-gamez"><div class="th hubth hub-smp"><b>SMP</b></div><h3>Game per materi SMP</h3><p>Pilih kelas, bab, dan subtopik untuk memainkan game matematika.</p><span class="tag">Per materi</span></a><a class="gc" data-lv="sma" href="/sma/numatik-gamez"><div class="th hubth hub-sma"><b>SMA</b></div><h3>Game per materi SMA</h3><p>Pilih kelas, bab, dan subtopik untuk memainkan game matematika.</p><span class="tag">Per materi</span></a></div><button class="nav next" aria-label="Berikutnya">›</button></div>
+  <div class="center" style="margin-top:26px"><a class="btn coral" href="/smp/numatik-gamez">Lihat semua game</a></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <div class="row">
+    <div class="vis"><div class="win"><div class="bar"><i></i><i></i><i></i><b>Buku Animasi · Teorema Pythagoras</b></div>
+      <div class="scr"><span class="pill">Kelas 8</span>
+        <svg viewBox="0 0 260 130" role="img" aria-label="Contoh animasi segitiga siku-siku"><polygon points="40,110 200,110 40,20" fill="var(--soft-blue)" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/><polyline points="40,92 58,92 58,110" fill="none" stroke="var(--blue)" stroke-width="3"/><text x="18" y="70" fill="var(--ink)" font-weight="800">a</text><text x="116" y="128" fill="var(--ink)" font-weight="800">b</text><text x="128" y="58" fill="var(--ink)" font-weight="800">c</text></svg>
+        <div class="slider"></div><div class="q">a² + b² = c²</div></div></div></div>
+    <div><p class="eyebrow">Pahami konsep</p><h2>Buku Animasi</h2><p class="lead">Baca materi dan amati visualisasi konsep matematika. Jelajahi materi dengan buku animasi yang membantu ide matematika terasa lebih nyata.</p>
+      <div class="btns"><a class="btn" href="#">Buka Buku Animasi</a></div><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/buku-animasi">SD</a><a class="lv-smp" href="/smp/buku-animasi">SMP</a><a class="lv-sma" href="/sma/buku-animasi">SMA</a></div></div>
+  </div>
+
+  <div class="row flip">
+    <div class="vis"><div class="win c4"><div class="bar" style="background:var(--soft-gold)"><i></i><i></i><i></i><b>LKPD · Bangun Datar</b></div>
+      <div class="scr"><div class="q">Lengkapi tabel berikut</div>
+        <div class="list"><div class="li">Persegi: banyak sisi <em style="background:var(--soft-teal);color:var(--teal-d)">4</em></div><div class="li">Segitiga: banyak sudut <em style="background:var(--soft-teal);color:var(--teal-d)">3</em></div><div class="li">Persegi panjang: sisi sejajar <em style="background:var(--soft-coral)">...</em></div></div>
+        <div class="prog"><u style="width:70%;background:var(--gold)"></u></div><span class="pill" style="justify-self:start">Skor sementara 7 dari 10</span></div></div></div>
+    <div><p class="eyebrow">Lembar kerja</p><h2>LKPD</h2><p class="lead">Coba lembar kerja matematika interaktif dan berskor. Isi jawabanmu langsung di layar, lalu lihat hasilnya.</p>
+      <div class="btns"><a class="btn" href="#" style="background:var(--gold);box-shadow:0 6px 0 var(--gold-d),0 12px 18px rgba(160,110,0,.22);color:#3a2800">Buka LKPD</a></div><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/lkpd">SD</a><a class="lv-smp" href="/smp/lkpd">SMP</a><a class="lv-sma" href="/sma/lkpd">SMA</a></div></div>
+  </div>
+
+  <div class="row">
+    <div class="vis"><div class="win c2"><div class="bar" style="background:var(--soft-coral)"><i></i><i></i><i></i><b>Tugas-Latihan Mandiri</b></div>
+      <div class="scr"><div class="prog"><u></u></div><div class="q">Hitung sisi miring bila a = 6 dan b = 8</div>
+        <div class="opt"><span>A</span>8 cm</div><div class="opt ok"><span>B</span>10 cm</div><div class="opt"><span>C</span>12 cm</div></div></div></div>
+    <div><p class="eyebrow">Latihan dengan arah</p><h2>Tugas-Latihan Mandiri</h2><p class="lead">Pilih topik, kerjakan soal, lalu pelajari pembahasannya. Kerjakan soal bertahap, lalu gunakan pembahasan untuk memahami prosesnya.</p>
+      <div class="btns"><a class="btn coral" href="#">Mulai latihan</a><a class="btn ghosty" href="#">Bank Soal</a></div><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/tugas-latihan-mandiri">SD</a><a class="lv-smp" href="/smp/tugas-latihan-mandiri">SMP</a><a class="lv-sma" href="/sma/tugas-latihan-mandiri">SMA</a></div></div>
+  </div>
+
+  <div class="row flip">
+    <div class="vis"><div class="win c3"><div class="bar" style="background:var(--soft-teal)"><i></i><i></i><i></i><b>Tes Kemampuan Akademik</b></div>
+      <div class="scr"><div class="list"><div class="li">Paket 1 · Soal dan pembahasan <em>Baru</em></div><div class="li">Paket 2 · Soal dan pembahasan <em>Baru</em></div><div class="li">Modul pemantapan: Aljabar <em>Modul</em></div><div class="li">Tips mengerjakan TKA <em>Tips</em></div></div></div></div></div>
+    <div><p class="eyebrow">Siap menghadapi ujian</p><h2>Tes Kemampuan Akademik</h2><p class="lead">Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA), lengkap dengan soal dan pembahasan.</p>
+      <div class="btns"><a class="btn teal" href="#">Buka TKA</a></div><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/tka">SD</a><a class="lv-smp" href="/smp/tka">SMP</a><a class="lv-sma" href="/sma/tka">SMA</a></div></div>
+  </div>
+
+  <div class="row">
+    <div class="vis"><div class="win c2"><div class="bar" style="background:var(--soft-coral)"><i></i><i></i><i></i><b>Olimpiade Matematika</b></div>
+      <div class="scr"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">Tingkat lanjut</span><span class="pill" style="background:var(--soft-coral);color:var(--coral-d)">Sisa waktu 12:30</span></div>
+        <div class="q">Berapa jumlah semua bilangan prima antara 20 dan 30?</div>
+        <div class="li">Petunjuk: uji pembagi sampai akar bilangan <em>Lihat</em></div>
+        <div class="opt"><span>A</span>52</div><div class="opt"><span>B</span>60</div></div></div></div>
+    <div><p class="eyebrow">Untuk yang suka tantangan</p><h2>Olimpiade Matematika</h2><p class="lead">Latih penalaran melalui materi dan tantangan olimpiade. Mulai dari soal pemanasan sampai soal yang menguji cara berpikirmu.</p>
+      <div class="btns"><a class="btn coral" href="#">Buka Olimpiade</a></div><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/olimpiade">SD</a><a class="lv-smp" href="/smp/olimpiade">SMP</a><a class="lv-sma" href="/sma/olimpiade">SMA</a></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="center"><p class="eyebrow">Menu andalan</p><h2>Siapkan dirimu untuk tantangan berikutnya</h2><p class="lead">Dari olimpiade sampai ujian masuk perguruan tinggi. Pilih jenjangmu untuk langsung masuk ke menunya.</p></div>
+  <div class="feat">
+    <article class="card"><div class="badge b-coral" style="background:var(--soft-coral);color:var(--coral-d)">★</div><h3>Olimpiade Matematika</h3><p>Latih penalaran melalui materi dan tantangan olimpiade.</p><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/olimpiade">SD</a><a class="lv-smp" href="/smp/olimpiade">SMP</a><a class="lv-sma" href="/sma/olimpiade">SMA</a></div></article>
+    <article class="card"><div class="badge" style="background:var(--soft-blue);color:var(--blue-d)">∑</div><h3>Intensif UTBK-SNBT</h3><p>Latihan pengetahuan kuantitatif, penalaran matematika, dan penalaran umum kuantitatif.</p><div class="go"><small>Pilih jenjang:</small><a class="lv-sma" href="/sma/intensif-utbk-snbt">SMA</a></div></article>
+    <article class="card"><div class="badge" style="background:var(--soft-teal);color:var(--teal-d)">✓</div><h3>Persiapan Ujian Mandiri PTN</h3><p>Soal dan pembahasan ujian mandiri perguruan tinggi, seperti UTUL UGM dan SIMAK UI.</p><div class="go"><small>Pilih jenjang:</small><a class="lv-sma" href="/sma/persiapan-ujian-mandiri-ptn">SMA</a></div></article>
+    <article class="card"><div class="badge" style="background:var(--soft-gold);color:var(--gold-d)">△</div><h3>TKA SD, SMP, dan SMA</h3><p>Soal dan pembahasan Tes Kemampuan Akademik, termasuk TKA SD 2025–2026.</p><div class="go"><small>Pilih jenjang:</small><a class="lv-sd" href="/sd/tka">SD</a><a class="lv-smp" href="/smp/tka">SMP</a><a class="lv-sma" href="/sma/tka">SMA</a></div></article>
+  </div>
+</div></section>
+
+<!-- Pilih jenjang (tab) -->
+<section class="band"><div class="in center">
+  <h2>Pilih jenjangmu</h2>
+  <p class="lead">Mulailah dari materi yang sesuai dengan tingkat belajarmu. Setiap jenjang memiliki topik matematika yang berbeda.</p>
+  <div class="tabs" role="tablist" aria-label="Jenjang">
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-sd" id="t-sd">SD</button>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="p-smp" id="t-smp">SMP</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p-sma" id="t-sma">SMA</button>
+  </div>
+  <div class="panel" id="p-sd" role="tabpanel" aria-labelledby="t-sd" hidden><div class="lvl" style="color:var(--teal)">SD</div><h3>Belajar Matematika SD</h3><p class="lead">Kenali bilangan, operasi hitung, pengukuran, bangun, dan pola dengan latihan bertahap.</p><a class="btn teal" href="#">Belajar SD</a></div>
+  <div class="panel" id="p-smp" role="tabpanel" aria-labelledby="t-smp"><div class="lvl" style="color:var(--blue)">SMP</div><h3>Belajar Matematika SMP</h3><p class="lead">Perkuat bilangan, aljabar, geometri, statistika, peluang, dan topik SMP lainnya.</p><a class="btn" href="#">Belajar SMP</a></div>
+  <div class="panel" id="p-sma" role="tabpanel" aria-labelledby="t-sma" hidden><div class="lvl" style="color:var(--coral)">SMA</div><h3>Belajar Matematika SMA</h3><p class="lead">Pelajari konsep SMA seperti fungsi, persamaan, trigonometri, dan kalkulus.</p><a class="btn coral" href="#">Belajar SMA</a></div>
+</div></section>
+
+<!-- Game bertumpuk + perangkat -->
+<section class="band alt"><div class="in">
+  <div class="row flip">
+    <div class="vis"><div class="stack" aria-label="Pratinjau game 2D">
+      <div class="g g1"><div class="gt">Tetris Matematika</div><div class="gb"><div class="tet"><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i class="b"></i><i class="c"></i><i class="c"></i><i class="d"></i><i class="d"></i><i class="b"></i></div></div></div>
+      <div class="g g2"><div class="gt">Flappy Rocket</div><div class="gb"><svg viewBox="0 0 120 70" width="86%"><rect x="80" y="0" width="14" height="26" rx="3" fill="var(--teal)"/><rect x="80" y="46" width="14" height="24" rx="3" fill="var(--teal)"/><circle cx="34" cy="36" r="10" fill="var(--coral)"/><polygon points="44,36 54,31 54,41" fill="var(--gold)"/></svg></div></div>
+      <div class="g g3"><div class="gt">Snake Math</div><div class="gb"><svg viewBox="0 0 120 70" width="86%"><path d="M14 54 H60 V30 H98" fill="none" stroke="var(--teal)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="98" cy="30" r="6" fill="var(--ink)"/><text x="104" y="60" font-size="14" font-weight="800" fill="var(--coral)">7+5</text></svg></div></div>
+      <div class="g g4"><div class="gt">Tembak Tank</div><div class="gb"><svg viewBox="0 0 120 70" width="86%"><rect x="20" y="40" width="48" height="16" rx="6" fill="var(--blue)"/><rect x="40" y="30" width="26" height="12" rx="4" fill="var(--blue)"/><rect x="62" y="34" width="34" height="5" rx="2" fill="var(--ink)"/><circle cx="104" cy="36" r="5" fill="var(--coral)"/></svg></div></div>
+    </div></div>
+    <div><p class="eyebrow">Tantang dirimu</p><h2>Game seru</h2><p class="lead">Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, ikuti petunjuknya, dan cobalah tantangan matematika yang tersedia.</p>
+      <div class="btns"><a class="btn coral" href="#">Main sekarang</a></div><div class="go"><small>Game per materi:</small><a class="lv-sd" href="/sd/numatik-gamez">SD</a><a class="lv-smp" href="/smp/numatik-gamez">SMP</a><a class="lv-sma" href="/sma/numatik-gamez">SMA</a></div></div>
+  </div>
+  <div class="center" style="margin-top:56px"><h3 style="font-size:26px;color:var(--title)">Semua game 2D</h3><p class="lead" style="margin-bottom:0">Pilih permainan, ikuti petunjuknya, lalu jawab soalnya.</p></div><div class="gl"><a href="/smp/numatik-gamez/umum/tetris"><b>Tetris</b><span>Susun blok warna-warni, kumpulkan skor tertinggi, dan naiki level.</span></a><a href="/smp/numatik-gamez/umum/dino-run"><b>Lari Matematika</b><span>Loncat dan tiarap menghindari rintangan, lalu jawab soal.</span></a><a href="/smp/numatik-gamez/umum/flappy-rocket"><b>Flappy Rocket</b><span>Terbangkan roket melewati gerbang neon dan jawab soal bonus.</span></a><a href="/smp/numatik-gamez/umum/snake-math"><b>Snake Matematika</b><span>Arahkan ular ke jawaban yang benar.</span></a><a href="/smp/numatik-gamez/umum/asteroid-blaster"><b>Galaksi Tempur</b><span>Tembak pesawat musuh dan jawab pertanyaan matematika.</span></a><a href="/smp/numatik-gamez/umum/tembak-tank"><b>Tembak Tank</b><span>Arahkan meriam dan hancurkan target dengan jawaban matematika.</span></a><a href="/smp/numatik-gamez/umum/kereta-koin-math"><b>Kereta Koin Math</b><span>Pindah jalur untuk mengambil koin jawaban benar.</span></a><a href="/smp/numatik-gamez/umum/space-impact"><b>Space Impact Math</b><span>Tembak pesawat musuh berlabel jawaban benar dan kumpulkan poin.</span></a><a href="/smp/numatik-gamez/umum/pacman-math"><b>Pac-Man Math</b><span>Telan pelet jawaban benar dan kuasai labirin.</span></a><a href="/smp/numatik-gamez/umum/pecah-jawaban"><b>Pecah Jawaban</b><span>Pantulkan meteor untuk menghancurkan kristal jawaban benar.</span></a><a href="/smp/numatik-gamez/umum/zuma-math"><b>Zum Math</b><span>Tembak bola warna untuk membuat kluster dan jawab soal matematika.</span></a></div>
+
+  <div class="row">
+    <div class="vis"><div class="devs" aria-label="Tampilan di laptop, tablet, dan HP">
+      <div class="laptop"><div class="lid"><div class="mini"><div class="h"></div><div class="t"><u></u><u></u><u></u><u></u></div><div class="ln"></div><div class="ln" style="width:70%"></div></div></div><div class="base"></div></div>
+      <div class="tablet"><div class="mini"><div class="h"></div><div class="t"><u></u><u></u><u></u><u></u></div><div class="ln"></div></div></div>
+      <div class="phone"><div class="mini"><div class="h"></div><div class="t" style="grid-template-columns:1fr"><u></u><u></u></div></div></div>
+    </div></div>
+    <div><p class="eyebrow">Di mana saja</p><h2>Belajar di HP, tablet, dan laptop</h2><p class="lead">Buka NUMATIK lewat browser di perangkat apa pun. Tampilan menyesuaikan ukuran layar, jadi belajar tetap nyaman di rumah maupun di kelas.</p>
+      <div class="btns"><a class="btn" href="#">Buka sekarang</a></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="row">
+    <div class="vis"><div class="vid" role="img" aria-label="Ruang video cara memakai Numatik AI"><span class="pl"></span><p>Ruang video: cara memakai Numatik AI (akan diunggah)</p></div></div>
+    <div><p class="eyebrow">Teman belajar</p><h2>Numatik Artificial Intelligence</h2><p class="lead">Gunakan asisten untuk bertanya tentang matematika dan belajar. Tanyakan langkah penyelesaian, minta penjelasan ulang, atau coba soal latihan.</p>
+      <div class="chat"><div class="u">Bagaimana cara mencari sisi miring?</div><div class="a">Gunakan a² + b² = c². Jumlahkan kuadrat kedua sisi tegak, lalu ambil akarnya.</div></div>
+      <div class="btns"><a class="btn teal" href="/chat-ai">Tanya Numatik AI</a></div></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <div class="center"><h2>Cara belajar yang disarankan</h2><p class="lead">Belajar matematika akan lebih terarah jika kamu memberi waktu untuk memahami, mencoba, dan memperbaiki jawaban.</p></div>
+  <ol class="steps">
+    <li><strong>Pilih satu topik</strong><span>Mulai dari materi yang sedang dipelajari di kelas atau bagian yang masih sulit.</span></li>
+    <li><strong>Pahami konsepnya</strong><span>Baca penjelasan dan amati contoh sebelum menghafal rumus.</span></li>
+    <li><strong>Kerjakan latihan</strong><span>Coba jawab sendiri lebih dahulu, tulis prosesnya, dan jangan buru-buru.</span></li>
+    <li><strong>Tinjau dan ulangi</strong><span>Bandingkan langkahmu dengan pembahasan, cari letak kekeliruan, lalu ulangi.</span></li>
+  </ol>
+</div></section>
+
+<footer class="foot"><div class="in">
+  <nav aria-label="Informasi NUMATIK"><a href="#">Tentang Aplikasi</a><a href="#">Kontak</a><a href="#">Kebijakan Privasi</a><a href="#">Kritik &amp; Saran</a><a href="#">Biografi</a><a href="#">Sumber Referensi</a></nav>
+  <h3>Tentang NUMATIK</h3><p>Deskripsi footer dan kalimat biografi tetap memakai isi yang sudah ada di situs.</p>
+  <h3 style="margin-top:14px">Kontak</h3><p>Alamat email kontak seperti yang sudah ada.</p>
+  <p class="copy">Hak cipta seperti yang sudah ada.</p>
+</div></footer>
+
+</div></div><script>
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  })});
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('track'),cards=[].slice.call(track.children);
+  var pills=document.querySelectorAll('.pills button');
+  function apply(f){cards.forEach(function(c){var lv=c.getAttribute('data-lv');c.hidden=!(f==='all'||lv==='all'||lv===f)});track.scrollTo({left:0})}
+  pills.forEach(function(b){b.addEventListener('click',function(){pills.forEach(function(x){x.setAttribute('aria-selected',x===b)});apply(b.getAttribute('data-f'))})});
+  function step(d){track.scrollBy({left:d*(cards[0].offsetWidth+18)*2,behavior:'smooth'})}
+  document.querySelector('.prev').addEventListener('click',function(){step(-1)});
+  document.querySelector('.next').addEventListener('click',function(){step(1)});
+  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(.5)}if(e.key==='ArrowLeft'){step(-.5)}});
+  document.querySelectorAll('.tab').length;
+})();
+</script>
