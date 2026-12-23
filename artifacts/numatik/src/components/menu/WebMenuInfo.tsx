@@ -8,8 +8,6 @@ import HomeGameCarousel from "@/components/menu/home/HomeGameCarousel";
 import HomeHero from "@/components/menu/home/HomeHero";
 import {
   HomeFeaturedMenus,
-  HomeFunGames,
-  HomeLevelSection,
   HomeSeoCards,
 } from "@/components/menu/home/HomeSections";
 import type { HomeGameItem, HomeLinkItem } from "@/components/menu/home/homeTypes";
@@ -39,23 +37,11 @@ const gameSubgroups = (section: HomeSection | undefined) =>
   section && "subgroups" in section ? section.subgroups : [];
 
 const gameSection = getSection("Game seru");
-const game3dSubgroup = gameSubgroups(gameSection).find((subgroup) => subgroup.title === "Game 3D");
 const game2dSubgroup = gameSubgroups(gameSection).find((subgroup) => subgroup.title === "Game 2D");
-const game3dImages: Record<string, string> = {
-  "Numatik Ride": "/home/game-numatik-ride.png",
-  "Numatik World": "/home/game-numatik-world.png",
-  "Numatik Strike": "/home/game-numatik-strike.png",
-};
-const game3dItems: HomeGameItem[] = (game3dSubgroup?.items ?? []).map((item) => ({
-  ...item,
-  level: "all",
-  image: game3dImages[item.title],
-}));
 const gameItems: HomeGameItem[] = (game2dSubgroup?.items ?? []).map((item) => ({
   ...item,
   level: "all",
 }));
-const levelItems = getItems(getSection("Pilih jenjangmu"));
 const featureItems = getItems(getSection("Fitur utama"));
 const guideItems = getItems(getSection("Panduan lengkap"));
 const popularItems = getItems(getSection("Panduan populer"));
@@ -110,8 +96,7 @@ const WebMenuInfo = () => {
         title={t("menu.webInfo.title")}
         description={t("menu.webInfo.description")}
       />
-      {isIndonesian && <HomeFunGames games3d={game3dItems} games2d={gameItems} isIndonesian={isIndonesian} />}
-      {!isIndonesian && <HomeGameCarousel games={gameItems} isIndonesian={false} />}
+      <HomeGameCarousel games={gameItems} isIndonesian={isIndonesian} />
 
       <HomeFeatureRow
         title={book.title}
@@ -123,16 +108,6 @@ const WebMenuInfo = () => {
         image="/home/preview-buku-animasi.webp"
       />
       <HomeFeatureRow
-        title={worksheet.title}
-        eyebrow={t("menu.webHome.features.worksheet.eyebrow")}
-        description={worksheet.description}
-        buttonLabel={t("menu.webHome.features.worksheet.button")}
-        path="lkpd"
-        variant="worksheet"
-        image="/home/preview-lkpd.webp"
-        alternate
-      />
-      <HomeFeatureRow
         title={practice.title}
         eyebrow={t("menu.webHome.features.practice.eyebrow")}
         description={practice.description}
@@ -140,18 +115,6 @@ const WebMenuInfo = () => {
         path="tugas-latihan-mandiri"
         variant="practice"
         image="/home/preview-tugas-latihan-mandiri.webp"
-      />
-      <HomeFeatureRow
-        title={t("menu.webHome.features.practice.secondary")}
-        eyebrow={t("menu.webHome.features.practice.eyebrow")}
-        description={isIndonesian
-          ? "Pilih mata pelajaran, topik, dan tingkat kesulitan untuk berlatih dengan kumpulan soal yang terstruktur."
-          : t("menu.webHome.features.practice.description")}
-        buttonLabel={t("menu.webHome.features.practice.secondary")}
-        path="bank-soal"
-        variant="practice"
-        image="/home/preview-bank-soal.webp"
-        alternate
       />
       <HomeFeatureRow
         title={exam.title === "TKA" ? "Tes Kemampuan Akademik" : exam.title}
@@ -174,13 +137,6 @@ const WebMenuInfo = () => {
       />
 
       <HomeFeaturedMenus descriptions={menuDescriptions} isIndonesian={isIndonesian} />
-      {getSection("Pilih jenjangmu") && (
-        <HomeLevelSection
-          items={levelItems}
-          description={getSection("Pilih jenjangmu")?.description ?? ""}
-          isIndonesian={isIndonesian}
-        />
-      )}
       <HomeAiSection description={isIndonesian && aiItem ? aiItem.description : t("menu.webHome.ai.description")} />
       <HomeDevices
         laptopImage="/home/device-laptop.webp"
