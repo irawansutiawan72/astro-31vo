@@ -147,6 +147,101 @@
       },
       "contact": "Kontak"
     },
+    "webHome": {
+      "hero": { "eyebrow": "Belajar, berlatih, berkembang" },
+      "startLearning": "Mulai belajar",
+      "playGames": "Coba game seru",
+      "statsLabel": "Ringkasan NUMATIK",
+      "stats": { "levels": "jenjang: SD, SMP, SMA", "languages": "bahasa pilihan", "menus": "menu belajar dan alat bantu" },
+      "chooseLevel": "Pilih jenjang:",
+      "games": {
+        "eyebrow": "Numatik Gamez",
+        "title": "Tingkatkan Keterampilan Matematika",
+        "description": "Pilih permainan, jawab soalnya, dan asah hitunganmu sambil bermain. Semua game ada di Numatik Gamez.",
+        "filterLabel": "Pilih jenjang game",
+        "filters": { "all": "Semua", "sd": "SD", "smp": "SMP", "sma": "SMA" },
+        "previous": "Geser game ke kiri",
+        "next": "Geser game ke kanan",
+        "game2dLabel": "Game 2D",
+        "gameByTopic": "Game per materi:",
+        "topicTitle": { "sd": "Game matematika SD", "smp": "Game matematika SMP", "sma": "Game matematika SMA" },
+        "topicDescription": { "sd": "Jelajahi game berdasarkan materi SD.", "smp": "Jelajahi game berdasarkan materi SMP.", "sma": "Jelajahi game berdasarkan materi SMA." },
+        "funEyebrow": "Main sambil belajar",
+        "funTitle": "Game seru",
+        "funDescription": "Game matematika jadi selingan belajar yang menyenangkan. Pilih permainan sesuai minat, ikuti petunjuknya, dan cobalah tantangan matematika yang tersedia.",
+        "playNow": "Main sekarang",
+        "stackLabel": "Pratinjau game matematika 2D",
+        "all2dTitle": "Semua game 2D",
+        "all2dDescription": "Pilih permainan, ikuti petunjuknya, lalu jawab soalnya."
+      },
+      "features": {
+        "book": { "eyebrow": "Materi visual", "title": "Buku Animasi", "description": "Baca materi dan amati visualisasi konsep matematika.", "button": "Buka Buku Animasi" },
+        "worksheet": { "eyebrow": "Lembar kerja", "title": "LKPD", "description": "Coba lembar kerja matematika interaktif dan berskor. Isi jawabanmu langsung di layar, lalu lihat hasilnya.", "button": "Buka LKPD" },
+        "practice": { "eyebrow": "Latihan dengan arah", "title": "Tugas-Latihan Mandiri", "description": "Pilih topik, kerjakan soal, lalu pelajari pembahasannya. Kerjakan soal bertahap, lalu gunakan pembahasan untuk memahami prosesnya.", "button": "Mulai latihan", "secondary": "Bank Soal" },
+        "exam": { "eyebrow": "Siap menghadapi ujian", "title": "Tes Kemampuan Akademik", "description": "Temukan menu pembelajaran dan latihan Tes Kemampuan Akademik (TKA), lengkap dengan soal dan pembahasan.", "button": "Buka TKA" },
+        "olympiad": { "eyebrow": "Untuk yang suka tantangan", "title": "Olimpiade Matematika", "description": "Latih penalaran melalui materi dan tantangan olimpiade. Mulai dari soal pemanasan sampai soal yang menguji cara berpikirmu.", "button": "Buka Olimpiade" }
+      },
+      "featured": {
+        "eyebrow": "Pilihan belajar",
+        "title": "Menu andalan",
+        "description": "Dari olimpiade sampai ujian masuk perguruan tinggi. Pilih jenjangmu untuk langsung masuk ke menunya.",
+        "items": {
+          "olympiad": { "title": "Olimpiade Matematika", "description": "Latih penalaran melalui materi dan tantangan olimpiade." },
+          "utbk": { "title": "Intensif UTBK-SNBT", "description": "Latihan pengetahuan kuantitatif, penalaran matematika, dan penalaran umum kuantitatif." },
+          "independent": { "title": "Persiapan Ujian Mandiri PTN", "description": "Soal dan pembahasan ujian mandiri perguruan tinggi, seperti UTUL UGM dan SIMAK UI." },
+          "tka": { "title": "TKA", "description": "Soal dan pembahasan Tes Kemampuan Akademik untuk tiap jenjang." }
+        }
+      },
+      "levels": {
+        "eyebrow": "Jalur belajar",
+        "title": "Pilih jenjangmu",
+        "description": "Mulailah dari materi yang sesuai dengan tingkat belajarmu. Setiap jenjang memiliki topik matematika yang berbeda.",
+        "tabLabel": "Pilih jenjang belajar",
+        "panelTitle": { "sd": "Belajar Matematika SD", "smp": "Belajar Matematika SMP", "sma": "Belajar Matematika SMA" },
+        "panelDescription": {
+          "sd": "Kenali bilangan, operasi hitung, pengukuran, bangun, dan pola dengan latihan bertahap.",
+          "smp": "Perkuat bilangan, aljabar, geometri, statistika, peluang, dan topik SMP lainnya.",
+          "sma": "Pelajari konsep SMA seperti fungsi, persamaan, trigonometri, dan kalkulus."
+        },
+        "button": { "sd": "Belajar SD", "smp": "Belajar SMP", "sma": "Belajar SMA" }
+      },
+      "ai": {
+        "eyebrow": "Teman belajar",
+        "title": "Numatik Artificial Intelligence",
+        "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar. Tanyakan langkah penyelesaian, minta penjelasan ulang, atau coba soal latihan.",
+        "exampleLabel": "Contoh percakapan dengan Numatik AI",
+        "question": "Bagaimana cara mencari sisi miring?",
+        "answer": "Gunakan a² + b² = c². Jumlahkan kuadrat kedua sisi tegak, lalu ambil akarnya.",
+        "ask": "Tanya Numatik AI",
+        "videoTitle": "Video cara memakai Numatik AI",
+        "videoUnsupported": "Browser Anda tidak mendukung video.",
+        "playVideo": "Klik untuk memutar video",
+        "videoPlaceholder": "Ruang video: cara memakai Numatik AI (akan diunggah)"
+      },
+      "devices": {
+        "eyebrow": "Di mana saja",
+        "title": "Belajar di HP, tablet, dan laptop",
+        "description": "Buka NUMATIK lewat browser di perangkat apa pun. Tampilan menyesuaikan ukuran layar, jadi belajar tetap nyaman di rumah maupun di kelas.",
+        "button": "Buka sekarang",
+        "imageLabel": "Tampilan NUMATIK di laptop, tablet, dan HP",
+        "laptopAlt": "Pratinjau NUMATIK di laptop",
+        "tabletAlt": "Pratinjau NUMATIK di tablet",
+        "phoneAlt": "Pratinjau NUMATIK di HP"
+      },
+      "guidesLabel": "Panduan dan langkah belajar",
+      "guides": { "popularTitle": "Panduan populer", "featuresTitle": "Fitur utama", "completeTitle": "Panduan lengkap" },
+      "steps": {
+        "title": "Cara belajar yang disarankan",
+        "description": "Belajar matematika akan lebih terarah jika kamu memberi waktu untuk memahami, mencoba, dan memperbaiki jawaban.",
+        "items": {
+          "topic": { "title": "Pilih satu topik", "description": "Mulai dari materi yang sedang dipelajari di kelas atau bagian yang masih sulit." },
+          "concept": { "title": "Pahami konsepnya", "description": "Baca penjelasan dan amati contoh sebelum menghafal rumus." },
+          "practice": { "title": "Kerjakan latihan", "description": "Coba jawab sendiri lebih dahulu, tulis prosesnya, dan jangan buru-buru." },
+          "review": { "title": "Tinjau dan ulangi", "description": "Bandingkan langkahmu dengan pembahasan, cari letak kekeliruan, lalu ulangi." }
+        }
+      },
+      "footer": { "biographyLink": "Baca biografi" }
+    },
     "announcements": {
       "sidebarSectionShortcuts": "Baru: klik Belajar, Latihan, atau Alat di sidebar untuk langsung menuju bagiannya."
     },

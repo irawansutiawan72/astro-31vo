@@ -491,6 +491,101 @@
       },
       "contact": "Hubungi"
     },
+    "webHome": {
+      "hero": { "eyebrow": "Belajar, berlatih, berkembang" },
+      "startLearning": "Mula belajar",
+      "playGames": "Cuba permainan",
+      "statsLabel": "Ringkasan NUMATIK",
+      "stats": { "levels": "peringkat: SD, SMP, SMA", "languages": "bahasa pilihan", "menus": "menu pembelajaran dan alat" },
+      "chooseLevel": "Pilih peringkat:",
+      "games": {
+        "eyebrow": "Numatik Gamez",
+        "title": "Tingkatkan Kemahiran Matematik",
+        "description": "Pilih permainan, jawab soalan dan asah kemahiran mengira sambil bermain.",
+        "filterLabel": "Tapis permainan mengikut peringkat",
+        "filters": { "all": "Semua", "sd": "SD", "smp": "SMP", "sma": "SMA" },
+        "previous": "Skrol permainan ke kiri",
+        "next": "Skrol permainan ke kanan",
+        "game2dLabel": "Permainan 2D",
+        "gameByTopic": "Permainan mengikut topik:",
+        "topicTitle": { "sd": "Permainan matematik sekolah rendah", "smp": "Permainan matematik menengah rendah", "sma": "Permainan matematik menengah atas" },
+        "topicDescription": { "sd": "Terokai permainan mengikut topik sekolah rendah.", "smp": "Terokai permainan mengikut topik menengah rendah.", "sma": "Terokai permainan mengikut topik menengah atas." },
+        "funEyebrow": "Bermain sambil belajar",
+        "funTitle": "Permainan yang menyeronokkan",
+        "funDescription": "Permainan matematik ialah rehat yang menyeronokkan daripada belajar. Pilih permainan, ikuti arahannya dan cuba cabaran yang tersedia.",
+        "playNow": "Main sekarang",
+        "stackLabel": "Pratonton permainan matematik 2D",
+        "all2dTitle": "Semua permainan 2D",
+        "all2dDescription": "Pilih permainan, ikuti arahan dan jawab soalannya."
+      },
+      "features": {
+        "book": { "eyebrow": "Bahan visual", "title": "Buku Animasi", "description": "Baca bahan dan lihat visualisasi konsep matematik.", "button": "Buka Buku Animasi" },
+        "worksheet": { "eyebrow": "Lembaran kerja", "title": "LKPD", "description": "Cuba lembaran kerja matematik interaktif, masukkan jawapan pada skrin dan semak hasilnya.", "button": "Buka LKPD" },
+        "practice": { "eyebrow": "Latihan berpandu", "title": "Latihan Kendiri", "description": "Pilih topik, jawab soalan dan pelajari penerangan untuk memahami langkahnya.", "button": "Mula berlatih", "secondary": "Bank Soalan" },
+        "exam": { "eyebrow": "Bersedia untuk ujian", "title": "Ujian Keupayaan Akademik", "description": "Terokai menu pembelajaran dan latihan Ujian Keupayaan Akademik (TKA), lengkap dengan soalan dan penerangan.", "button": "Buka TKA" },
+        "olympiad": { "eyebrow": "Untuk pencinta cabaran", "title": "Olimpiad Matematik", "description": "Asah penaakulan melalui bahan dan cabaran olimpiad, daripada soalan asas hingga soalan mencabar.", "button": "Buka Olimpiad" }
+      },
+      "featured": {
+        "eyebrow": "Pilihan pembelajaran",
+        "title": "Menu pilihan",
+        "description": "Daripada olimpiad hingga persediaan ke universiti. Pilih peringkat untuk membuka menu yang sesuai.",
+        "items": {
+          "olympiad": { "title": "Olimpiad Matematik", "description": "Asah penaakulan melalui bahan dan cabaran olimpiad." },
+          "utbk": { "title": "Intensif UTBK-SNBT", "description": "Berlatih pengetahuan kuantitatif, penaakulan matematik dan penaakulan kuantitatif." },
+          "independent": { "title": "Persediaan Ujian Kemasukan Universiti", "description": "Soalan dan penerangan untuk ujian kemasukan universiti." },
+          "tka": { "title": "Ujian Keupayaan Akademik", "description": "Soalan dan penerangan Ujian Keupayaan Akademik bagi setiap peringkat." }
+        }
+      },
+      "levels": {
+        "eyebrow": "Laluan pembelajaran",
+        "title": "Pilih peringkat anda",
+        "description": "Mulakan dengan bahan yang sesuai dengan peringkat anda. Setiap peringkat mempunyai topik matematik yang berbeza.",
+        "tabLabel": "Pilih peringkat pembelajaran",
+        "panelTitle": { "sd": "Matematik Sekolah Rendah", "smp": "Matematik Menengah Rendah", "sma": "Matematik Menengah Atas" },
+        "panelDescription": {
+          "sd": "Kenali nombor, operasi, ukuran, bentuk dan corak melalui latihan berperingkat.",
+          "smp": "Kukuhkan nombor, algebra, geometri, statistik, kebarangkalian dan banyak lagi.",
+          "sma": "Pelajari fungsi, persamaan, trigonometri, kalkulus dan topik sekolah menengah atas."
+        },
+        "button": { "sd": "Belajar peringkat SD", "smp": "Belajar peringkat SMP", "sma": "Belajar peringkat SMA" }
+      },
+      "ai": {
+        "eyebrow": "Teman belajar",
+        "title": "Numatik Artificial Intelligence",
+        "description": "Tanya pembantu tentang matematik dan pembelajaran. Minta langkah penyelesaian, penerangan semula atau soalan latihan.",
+        "exampleLabel": "Contoh perbualan dengan Numatik AI",
+        "question": "Bagaimanakah cara mencari hipotenus?",
+        "answer": "Gunakan a² + b² = c². Jumlahkan kuasa dua kedua-dua sisi tegak, kemudian cari punca kuasanya.",
+        "ask": "Tanya Numatik AI",
+        "videoTitle": "Cara menggunakan Numatik AI",
+        "videoUnsupported": "Pelayar anda tidak menyokong video.",
+        "playVideo": "Klik untuk memainkan video",
+        "videoPlaceholder": "Pratonton video: cara menggunakan Numatik AI (akan datang)"
+      },
+      "devices": {
+        "eyebrow": "Belajar di mana-mana",
+        "title": "Belajar dengan telefon, tablet dan komputer riba",
+        "description": "Buka NUMATIK melalui pelayar pada mana-mana peranti. Paparan menyesuaikan saiz skrin supaya pembelajaran selesa di rumah atau di kelas.",
+        "button": "Buka NUMATIK",
+        "imageLabel": "NUMATIK pada komputer riba, tablet dan telefon",
+        "laptopAlt": "Pratonton NUMATIK pada komputer riba",
+        "tabletAlt": "Pratonton NUMATIK pada tablet",
+        "phoneAlt": "Pratonton NUMATIK pada telefon"
+      },
+      "guidesLabel": "Panduan dan langkah belajar",
+      "guides": { "popularTitle": "Panduan popular", "featuresTitle": "Ciri utama", "completeTitle": "Panduan lengkap" },
+      "steps": {
+        "title": "Cara belajar yang disarankan",
+        "description": "Pembelajaran matematik lebih terarah apabila anda meluangkan masa untuk memahami, mencuba dan membaiki jawapan.",
+        "items": {
+          "topic": { "title": "Pilih satu topik", "description": "Mulakan dengan topik yang dipelajari di kelas atau bahagian yang sukar." },
+          "concept": { "title": "Fahami konsep", "description": "Baca penerangan dan teliti contoh sebelum menghafal rumus." },
+          "practice": { "title": "Buat latihan", "description": "Cuba jawab sendiri dahulu, tulis langkah kerja dan jangan tergesa-gesa." },
+          "review": { "title": "Semak dan ulang", "description": "Bandingkan langkah dengan penerangan, cari kesilapan dan cuba lagi." }
+        }
+      },
+      "footer": { "biographyLink": "Baca biografi" }
+    },
     "announcements": {
       "sidebarSectionShortcuts": "Baharu: pilih Belajar, Latihan atau Alat di menu sisi untuk terus ke bahagian tersebut."
     },

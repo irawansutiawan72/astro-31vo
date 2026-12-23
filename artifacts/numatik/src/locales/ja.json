@@ -147,6 +147,101 @@
       },
       "contact": "お問い合わせ"
     },
+    "webHome": {
+      "hero": { "eyebrow": "学び、練習し、成長しよう" },
+      "startLearning": "学習を始める",
+      "playGames": "楽しいゲームで遊ぶ",
+      "statsLabel": "NUMATIKの概要",
+      "stats": { "levels": "学習段階：SD・SMP・SMA", "languages": "対応言語", "menus": "学習メニューとツール" },
+      "chooseLevel": "学習段階を選択：",
+      "games": {
+        "eyebrow": "Numatik Gamez",
+        "title": "数学のスキルを伸ばそう",
+        "description": "ゲームを選んで問題に答え、遊びながら計算力を鍛えましょう。",
+        "filterLabel": "学習段階でゲームを絞り込む",
+        "filters": { "all": "すべて", "sd": "SD", "smp": "SMP", "sma": "SMA" },
+        "previous": "ゲームを左へスクロール",
+        "next": "ゲームを右へスクロール",
+        "game2dLabel": "2Dゲーム",
+        "gameByTopic": "単元別ゲーム：",
+        "topicTitle": { "sd": "小学校の数学ゲーム", "smp": "中学校の数学ゲーム", "sma": "高校の数学ゲーム" },
+        "topicDescription": { "sd": "小学校の単元別ゲームを探しましょう。", "smp": "中学校の単元別ゲームを探しましょう。", "sma": "高校の単元別ゲームを探しましょう。" },
+        "funEyebrow": "遊びながら学ぶ",
+        "funTitle": "楽しいゲーム",
+        "funDescription": "数学ゲームで楽しくひと休み。好きなゲームを選び、説明を読んで数学の課題に挑戦しましょう。",
+        "playNow": "今すぐ遊ぶ",
+        "stackLabel": "2D数学ゲームのプレビュー",
+        "all2dTitle": "すべての2Dゲーム",
+        "all2dDescription": "ゲームを選び、説明に沿って問題に答えましょう。"
+      },
+      "features": {
+        "book": { "eyebrow": "視覚的な教材", "title": "アニメーション教材", "description": "教材を読み、数学の概念を視覚的に確認しましょう。", "button": "教材を開く" },
+        "worksheet": { "eyebrow": "インタラクティブなワークシート", "title": "LKPD", "description": "画面に答えを入力できる数学ワークシートに取り組み、結果を確認しましょう。", "button": "ワークシートを開く" },
+        "practice": { "eyebrow": "段階的な練習", "title": "自主練習", "description": "単元を選び、問題を解いて、解説から手順を学びましょう。", "button": "練習を始める", "secondary": "問題集" },
+        "exam": { "eyebrow": "試験に備える", "title": "学力テスト", "description": "学力テスト（TKA）の教材と問題、解説を確認しましょう。", "button": "TKAを開く" },
+        "olympiad": { "eyebrow": "難問に挑戦", "title": "数学オリンピック", "description": "基礎問題から難問まで、教材と課題を通して論理的思考を鍛えましょう。", "button": "オリンピックを開く" }
+      },
+      "featured": {
+        "eyebrow": "おすすめの学習",
+        "title": "おすすめメニュー",
+        "description": "オリンピックから大学入試対策まで、学習段階を選んで目的のメニューへ進みましょう。",
+        "items": {
+          "olympiad": { "title": "数学オリンピック", "description": "教材と課題を通して論理的思考を鍛えましょう。" },
+          "utbk": { "title": "UTBK-SNBT集中対策", "description": "数量知識、数学的推論、数量的推論を練習しましょう。" },
+          "independent": { "title": "大学独自入試対策", "description": "大学入試の問題と解説で準備しましょう。" },
+          "tka": { "title": "学力テスト", "description": "各学習段階の学力テスト問題と解説を確認しましょう。" }
+        }
+      },
+      "levels": {
+        "eyebrow": "学習ルート",
+        "title": "学習段階を選ぶ",
+        "description": "今の学習段階に合った教材から始めましょう。段階ごとに異なる数学の単元を学べます。",
+        "tabLabel": "学習段階を選択",
+        "panelTitle": { "sd": "小学校の数学", "smp": "中学校の数学", "sma": "高校の数学" },
+        "panelDescription": {
+          "sd": "数、計算、測定、図形、パターンを段階的に練習しましょう。",
+          "smp": "数、代数、図形、統計、確率などの理解を深めましょう。",
+          "sma": "関数、方程式、三角法、微積分などを学びましょう。"
+        },
+        "button": { "sd": "小学校の学習", "smp": "中学校の学習", "sma": "高校の学習" }
+      },
+      "ai": {
+        "eyebrow": "学習パートナー",
+        "title": "Numatik Artificial Intelligence",
+        "description": "数学や学習についてアシスタントに質問できます。解き方や追加説明、練習問題をリクエストしましょう。",
+        "exampleLabel": "Numatik AIとの会話例",
+        "question": "斜辺はどうやって求めますか？",
+        "answer": "a² + b² = c² を使います。直角をはさむ2辺の平方を足し、平方根を求めます。",
+        "ask": "Numatik AIに質問",
+        "videoTitle": "Numatik AIの使い方",
+        "videoUnsupported": "お使いのブラウザーは動画に対応していません。",
+        "playVideo": "クリックして動画を再生",
+        "videoPlaceholder": "Numatik AIの使い方動画（準備中）"
+      },
+      "devices": {
+        "eyebrow": "どこでも学習",
+        "title": "スマートフォン、タブレット、ノートPCで学習",
+        "description": "どの端末からでもブラウザーでNUMATIKを開けます。画面サイズに合わせて表示が調整され、自宅でも教室でも快適に学べます。",
+        "button": "NUMATIKを開く",
+        "imageLabel": "ノートPC、タブレット、スマートフォンでのNUMATIK",
+        "laptopAlt": "ノートPCでのNUMATIKプレビュー",
+        "tabletAlt": "タブレットでのNUMATIKプレビュー",
+        "phoneAlt": "スマートフォンでのNUMATIKプレビュー"
+      },
+      "guidesLabel": "ガイドと学習手順",
+      "guides": { "popularTitle": "人気のガイド", "featuresTitle": "主な機能", "completeTitle": "ガイド一覧" },
+      "steps": {
+        "title": "おすすめの学習方法",
+        "description": "理解し、試し、答えを見直す時間を取ると、数学をより計画的に学べます。",
+        "items": {
+          "topic": { "title": "単元を一つ選ぶ", "description": "授業で学んでいる単元や苦手なところから始めましょう。" },
+          "concept": { "title": "概念を理解する", "description": "公式を覚える前に説明を読み、例を確認しましょう。" },
+          "practice": { "title": "問題を解く", "description": "まず自分で解き、手順を書きながら落ち着いて進めましょう。" },
+          "review": { "title": "見直して繰り返す", "description": "解説と比べて間違いを見つけ、もう一度挑戦しましょう。" }
+        }
+      },
+      "footer": { "biographyLink": "プロフィールを読む" }
+    },
     "announcements": {
       "sidebarSectionShortcuts": "新機能：サイドバーの「学習」「練習」「ツール」を選ぶと、該当セクションへ移動します。"
     },

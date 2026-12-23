@@ -65,8 +65,44 @@ function renderStaticInfoFooter() {
     .join("")}</ul></nav></footer>`;
 }
 
+function renderHomeAdditions(home) {
+  const gameSection = home.sections.find((section) => section.title === "Game seru");
+  const games = gameSection?.subgroups
+    ?.find((subgroup) => subgroup.title === "Game 2D")
+    ?.items ?? [];
+  const features = [
+    { title: "Buku Animasi", path: "buku-animasi" },
+    { title: "LKPD", path: "lkpd" },
+    { title: "Tugas-Latihan Mandiri", path: "tugas-latihan-mandiri" },
+    { title: "Tes Kemampuan Akademik", path: "tka" },
+    { title: "Olimpiade Matematika", path: "olimpiade" },
+  ];
+  const gradeShortcuts = (path) => `<nav aria-label="Pilih jenjang"><span>Pilih jenjang:</span><ul>${["sd", "smp", "sma"]
+    .map((level) => `<li><a href="/${level}/${path}">${level.toUpperCase()}</a></li>`)
+    .join("")}</ul></nav>`;
+  const featureShortcuts = features
+    .map(({ title, path }) => `<section><h3>${escapeHtml(title)}</h3>${gradeShortcuts(path)}</section>`)
+    .join("");
+  const gameMaterialLinks = gradeShortcuts("numatik-gamez");
+  const gameLinks = games
+    .map((game) => `<li><a href="${escapeHtml(game.href)}">${escapeHtml(game.title)}</a> — ${escapeHtml(game.description)}</li>`)
+    .join("");
+  const featuredMenus = [
+    { title: "Olimpiade Matematika", path: "olimpiade", levels: ["sd", "smp", "sma"] },
+    { title: "Intensif UTBK-SNBT", path: "intensif-utbk-snbt", levels: ["sma"] },
+    { title: "Persiapan Ujian Mandiri PTN", path: "persiapan-ujian-mandiri-ptn", levels: ["sma"] },
+    { title: "Tes Kemampuan Akademik", path: "tka", levels: ["sd", "smp", "sma"] },
+  ].map(({ title, path, levels }) => `<article><h3>${escapeHtml(title)}</h3><nav aria-label="Pilih jenjang"><ul>${levels
+    .map((level) => `<li><a href="/${level}/${path}">${level.toUpperCase()}</a></li>`)
+    .join("")}</ul></nav></article>`)
+    .join("");
+
+  return `<section><p>Main sambil belajar</p><h2>Game seru</h2><p>${escapeHtml(gameSection?.description ?? "")}</p><ul>${gameLinks}</ul></section><section><p>Numatik Gamez</p><h2>Tingkatkan Keterampilan Matematika</h2><p>${escapeHtml(gameSection?.description ?? "")}</p><h3>Game per materi</h3>${gameMaterialLinks}</section><section><h2>Fitur pembelajaran</h2>${featureShortcuts}</section><section><h2>Menu andalan</h2>${featuredMenus}</section>`;
+}
+
 function renderHome(home, features) {
   const sections = home.sections
+    .filter((section) => section.title !== "Game seru")
     .map((section) => {
       if (section.subgroups) {
         const subgroups = section.subgroups
@@ -96,7 +132,7 @@ function renderHome(home, features) {
   const links = home.footer.links
     .map(({ title, href }) => `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`)
     .join("");
-  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><p>${escapeHtml(home.footer.biographySentence)} <a href="/biografi">Biografi</a></p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
+  return `<main class="seo-static-page"><h1>${escapeHtml(home.h1)}</h1><p class="seo-static-lead">${escapeHtml(home.lead)}</p>${renderHomeAdditions(home)}${sections}<section><h2>${escapeHtml(home.footer.title)}</h2><p>${escapeHtml(home.footer.description)}</p><p>${escapeHtml(home.footer.biographySentence)} <a href="/biografi">Biografi</a></p><nav aria-label="Informasi NUMATIK"><ul>${links}</ul></nav><p>Kontak: <a href="mailto:${escapeHtml(home.footer.email)}">${escapeHtml(home.footer.email)}</a></p><p>${escapeHtml(home.footer.copyright)}</p></section></main>`;
 }
 
 function renderHub(hub) {

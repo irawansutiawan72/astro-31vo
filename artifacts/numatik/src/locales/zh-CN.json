@@ -491,6 +491,101 @@
       },
       "contact": "联系方式"
     },
+    "webHome": {
+      "hero": { "eyebrow": "学习、练习、成长" },
+      "startLearning": "开始学习",
+      "playGames": "体验趣味游戏",
+      "statsLabel": "NUMATIK 概览",
+      "stats": { "levels": "学段：SD、SMP、SMA", "languages": "可选语言", "menus": "学习菜单与工具" },
+      "chooseLevel": "选择学段：",
+      "games": {
+        "eyebrow": "Numatik Gamez",
+        "title": "提升数学技能",
+        "description": "选择游戏并回答问题，在游玩中锻炼计算能力。",
+        "filterLabel": "按学段筛选游戏",
+        "filters": { "all": "全部", "sd": "SD", "smp": "SMP", "sma": "SMA" },
+        "previous": "向左滚动游戏",
+        "next": "向右滚动游戏",
+        "game2dLabel": "2D 游戏",
+        "gameByTopic": "按主题选择游戏：",
+        "topicTitle": { "sd": "小学数学游戏", "smp": "初中数学游戏", "sma": "高中数学游戏" },
+        "topicDescription": { "sd": "探索小学主题游戏。", "smp": "探索初中主题游戏。", "sma": "探索高中主题游戏。" },
+        "funEyebrow": "边玩边学",
+        "funTitle": "趣味游戏",
+        "funDescription": "数学游戏让学习间歇更有趣。选择喜欢的游戏，阅读说明并尝试数学挑战。",
+        "playNow": "立即游玩",
+        "stackLabel": "2D 数学游戏预览",
+        "all2dTitle": "全部 2D 游戏",
+        "all2dDescription": "选择游戏，按照说明操作并回答问题。"
+      },
+      "features": {
+        "book": { "eyebrow": "可视化课程", "title": "动画教材", "description": "阅读课程并查看数学概念的可视化讲解。", "button": "打开动画教材" },
+        "worksheet": { "eyebrow": "互动练习册", "title": "LKPD", "description": "尝试互动数学练习册，在屏幕上填写答案并查看结果。", "button": "打开练习册" },
+        "practice": { "eyebrow": "循序练习", "title": "自主练习", "description": "选择主题、完成题目并阅读解析，理解每个步骤。", "button": "开始练习", "secondary": "题库" },
+        "exam": { "eyebrow": "备战考试", "title": "学术能力测试", "description": "查看学术能力测试（TKA）的学习菜单、练习题和解析。", "button": "打开 TKA" },
+        "olympiad": { "eyebrow": "迎接挑战", "title": "数学奥林匹克", "description": "从热身题到挑战题，通过奥林匹克课程培养推理能力。", "button": "打开奥林匹克" }
+      },
+      "featured": {
+        "eyebrow": "精选学习内容",
+        "title": "精选菜单",
+        "description": "从奥林匹克到大学入学备考，选择学段即可进入对应菜单。",
+        "items": {
+          "olympiad": { "title": "数学奥林匹克", "description": "通过奥林匹克课程和挑战培养推理能力。" },
+          "utbk": { "title": "UTBK-SNBT 强化训练", "description": "练习定量知识、数学推理和定量推理。" },
+          "independent": { "title": "大学自主招生备考", "description": "练习大学自主招生考试题目并查看解析。" },
+          "tka": { "title": "学术能力测试", "description": "查看各学段学术能力测试题目和解析。" }
+        }
+      },
+      "levels": {
+        "eyebrow": "学习路径",
+        "title": "选择你的学段",
+        "description": "从适合当前学段的课程开始，每个学段都有不同的数学主题。",
+        "tabLabel": "选择学习学段",
+        "panelTitle": { "sd": "小学数学", "smp": "初中数学", "sma": "高中数学" },
+        "panelDescription": {
+          "sd": "通过循序练习认识数字、运算、测量、图形和规律。",
+          "smp": "巩固数与式、代数、几何、统计、概率等知识。",
+          "sma": "学习函数、方程、三角学、微积分等高中内容。"
+        },
+        "button": { "sd": "学习 SD", "smp": "学习 SMP", "sma": "学习 SMA" }
+      },
+      "ai": {
+        "eyebrow": "学习伙伴",
+        "title": "Numatik Artificial Intelligence",
+        "description": "向助手提问数学和学习问题。可以询问解题步骤、要求再次解释或获取练习题。",
+        "exampleLabel": "与 Numatik AI 的对话示例",
+        "question": "怎样求斜边？",
+        "answer": "使用 a² + b² = c²。将两条直角边的平方相加，再求平方根。",
+        "ask": "询问 Numatik AI",
+        "videoTitle": "Numatik AI 使用方法",
+        "videoUnsupported": "你的浏览器不支持视频。",
+        "playVideo": "点击播放视频",
+        "videoPlaceholder": "Numatik AI 使用方法视频（即将推出）"
+      },
+      "devices": {
+        "eyebrow": "随时随地学习",
+        "title": "用手机、平板和笔记本电脑学习",
+        "description": "在任何设备的浏览器中打开 NUMATIK。页面会适应屏幕尺寸，在家或课堂上都能舒适学习。",
+        "button": "打开 NUMATIK",
+        "imageLabel": "笔记本电脑、平板和手机上的 NUMATIK",
+        "laptopAlt": "笔记本电脑上的 NUMATIK 预览",
+        "tabletAlt": "平板上的 NUMATIK 预览",
+        "phoneAlt": "手机上的 NUMATIK 预览"
+      },
+      "guidesLabel": "指南与学习步骤",
+      "guides": { "popularTitle": "热门指南", "featuresTitle": "主要功能", "completeTitle": "完整指南" },
+      "steps": {
+        "title": "推荐的学习方法",
+        "description": "留出时间理解、尝试和改进答案，让数学学习更有条理。",
+        "items": {
+          "topic": { "title": "选择一个主题", "description": "从课堂正在学习或觉得困难的内容开始。" },
+          "concept": { "title": "理解概念", "description": "先阅读讲解并查看示例，再记忆公式。" },
+          "practice": { "title": "完成练习", "description": "先独立作答，写下步骤，不要急于查看解析。" },
+          "review": { "title": "复习并重做", "description": "对照解析找出错误，再试一次。" }
+        }
+      },
+      "footer": { "biographyLink": "阅读简介" }
+    },
     "announcements": {
       "sidebarSectionShortcuts": "新功能：点击侧边栏中的“学习”“练习”或“工具”可直接跳转到相应部分。"
     },

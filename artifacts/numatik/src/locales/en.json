@@ -147,6 +147,101 @@
       },
       "contact": "Contact"
     },
+    "webHome": {
+      "hero": { "eyebrow": "Learn, practice, grow" },
+      "startLearning": "Start learning",
+      "playGames": "Play fun games",
+      "statsLabel": "NUMATIK at a glance",
+      "stats": { "levels": "levels: SD, SMP, SMA", "languages": "available languages", "menus": "learning menus and tools" },
+      "chooseLevel": "Choose a level:",
+      "games": {
+        "eyebrow": "Numatik Gamez",
+        "title": "Improve Your Math Skills",
+        "description": "Choose a game, answer its questions, and sharpen your calculation skills as you play.",
+        "filterLabel": "Filter games by school level",
+        "filters": { "all": "All", "sd": "SD", "smp": "SMP", "sma": "SMA" },
+        "previous": "Scroll games left",
+        "next": "Scroll games right",
+        "game2dLabel": "2D game",
+        "gameByTopic": "Games by topic:",
+        "topicTitle": { "sd": "Elementary math games", "smp": "Middle school math games", "sma": "High school math games" },
+        "topicDescription": { "sd": "Explore games by elementary topics.", "smp": "Explore games by middle school topics.", "sma": "Explore games by high school topics." },
+        "funEyebrow": "Play & learn",
+        "funTitle": "Fun games",
+        "funDescription": "Math games are a fun break from studying. Choose a game you like, follow its instructions, and try the available math challenges.",
+        "playNow": "Play now",
+        "stackLabel": "2D math game previews",
+        "all2dTitle": "All 2D games",
+        "all2dDescription": "Choose a game, follow the instructions, and answer the questions."
+      },
+      "features": {
+        "book": { "eyebrow": "Visual lessons", "title": "Animated Books", "description": "Read lessons and explore visual explanations of math concepts.", "button": "Open animated books" },
+        "worksheet": { "eyebrow": "Interactive worksheets", "title": "LKPD", "description": "Try interactive math worksheets, enter your answers on screen, and review your results.", "button": "Open worksheets" },
+        "practice": { "eyebrow": "Guided practice", "title": "Independent Practice", "description": "Choose a topic, solve questions, and study the explanations to understand each step.", "button": "Start practicing", "secondary": "Question bank" },
+        "exam": { "eyebrow": "Get ready for exams", "title": "Academic Ability Test", "description": "Explore Academic Ability Test (TKA) learning menus and practice with questions and explanations.", "button": "Open TKA" },
+        "olympiad": { "eyebrow": "For curious problem-solvers", "title": "Math Olympiad", "description": "Build your reasoning with olympiad lessons and challenges, from warm-ups to difficult problems.", "button": "Open olympiad" }
+      },
+      "featured": {
+        "eyebrow": "Featured learning",
+        "title": "Featured menus",
+        "description": "From olympiads to university entrance exams. Choose a school level to open the right menu.",
+        "items": {
+          "olympiad": { "title": "Math Olympiad", "description": "Build reasoning with olympiad lessons and challenges." },
+          "utbk": { "title": "UTBK-SNBT Intensive", "description": "Practice quantitative knowledge, mathematical reasoning, and quantitative reasoning." },
+          "independent": { "title": "Independent University Entrance Prep", "description": "Practice questions and explanations for university entrance exams." },
+          "tka": { "title": "Academic Ability Test", "description": "Academic Ability Test questions and explanations for each school level." }
+        }
+      },
+      "levels": {
+        "eyebrow": "Learning paths",
+        "title": "Choose your level",
+        "description": "Start with lessons that fit your current level. Each level explores different math topics.",
+        "tabLabel": "Choose a learning level",
+        "panelTitle": { "sd": "Elementary Mathematics", "smp": "Middle School Mathematics", "sma": "High School Mathematics" },
+        "panelDescription": {
+          "sd": "Explore numbers, operations, measurement, shapes, and patterns with guided practice.",
+          "smp": "Build skills in numbers, algebra, geometry, statistics, probability, and more.",
+          "sma": "Study functions, equations, trigonometry, calculus, and other high school topics."
+        },
+        "button": { "sd": "Learn at SD level", "smp": "Learn at SMP level", "sma": "Learn at SMA level" }
+      },
+      "ai": {
+        "eyebrow": "Your study companion",
+        "title": "Numatik Artificial Intelligence",
+        "description": "Ask the assistant about mathematics and learning. Request solution steps, a clearer explanation, or a practice problem.",
+        "exampleLabel": "Example conversation with Numatik AI",
+        "question": "How do I find the hypotenuse?",
+        "answer": "Use a² + b² = c². Add the squares of the two shorter sides, then find the square root.",
+        "ask": "Ask Numatik AI",
+        "videoTitle": "How to use Numatik AI",
+        "videoUnsupported": "Your browser does not support video.",
+        "playVideo": "Click to play video",
+        "videoPlaceholder": "Video preview: how to use Numatik AI (coming soon)"
+      },
+      "devices": {
+        "eyebrow": "Learn anywhere",
+        "title": "Learn on your phone, tablet, or laptop",
+        "description": "Open NUMATIK in a browser on any device. The layout adapts to your screen, making it easy to study at home or in class.",
+        "button": "Open NUMATIK",
+        "imageLabel": "NUMATIK on a laptop, tablet, and phone",
+        "laptopAlt": "NUMATIK preview on a laptop",
+        "tabletAlt": "NUMATIK preview on a tablet",
+        "phoneAlt": "NUMATIK preview on a phone"
+      },
+      "guidesLabel": "Guides and study steps",
+      "guides": { "popularTitle": "Popular guides", "featuresTitle": "Key features", "completeTitle": "Complete guides" },
+      "steps": {
+        "title": "A suggested way to learn",
+        "description": "Make math learning more focused by taking time to understand, practice, and improve your answers.",
+        "items": {
+          "topic": { "title": "Choose one topic", "description": "Start with a class topic or something you find challenging." },
+          "concept": { "title": "Understand the concept", "description": "Read the explanation and study examples before memorizing formulas." },
+          "practice": { "title": "Work through practice", "description": "Try solving it yourself first, write down your steps, and take your time." },
+          "review": { "title": "Review and repeat", "description": "Compare your work with the explanation, find mistakes, and try again." }
+        }
+      },
+      "footer": { "biographyLink": "Read the biography" }
+    },
     "announcements": {
       "sidebarSectionShortcuts": "New: select Learn, Practice, or Tools in the sidebar to jump to that section."
     },
