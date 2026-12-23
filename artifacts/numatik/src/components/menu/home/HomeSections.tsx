@@ -1,7 +1,8 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import MeteorShootingGame, { type QuizQuestion } from "@/components/MeteorShootingGame";
 import HomeLevelShortcuts from "./HomeLevelShortcuts";
 import HomePreview from "./HomePreview";
 import type { HomeGameItem, HomeLevel, HomeLinkItem } from "./homeTypes";
@@ -13,6 +14,54 @@ interface HomeLevelSectionProps {
 }
 
 const LEVELS: HomeLevel[] = ["sd", "smp", "sma"];
+const meteorPreviewQuestions: QuizQuestion[] = [
+  {
+    question: "Berapakah hasil dari −7 + 12?",
+    options: ["3", "5", "7"],
+    correctIndex: 1,
+  },
+];
+
+const HomeMeteorPreview = () => {
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [shouldMountGame, setShouldMountGame] = useState(false);
+
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!preview || !("IntersectionObserver" in window)) {
+      setShouldMountGame(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setShouldMountGame(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "160px" });
+    observer.observe(preview);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={previewRef}
+      className="wh-meteor-preview seo-game-preview"
+      role="region"
+      aria-label="Pratinjau Pesawat Tembak Meteor dengan satu soal penjumlahan bilangan bulat."
+    >
+      {shouldMountGame && (
+        <MeteorShootingGame
+          questions={meteorPreviewQuestions}
+          topicLabel="Bab 1 · Penjumlahan Bilangan Bulat"
+          backPath="/menu"
+          previewMode
+        />
+      )}
+    </div>
+  );
+};
 
 export const HomeLevelSection = ({ items, description, isIndonesian }: HomeLevelSectionProps) => {
   const { t } = useTranslation();
@@ -160,6 +209,7 @@ export const HomeFunGames = ({ games }: HomeFunGamesProps) => {
           <h2 id={listHeadingId} className="wh-title">{t("menu.webHome.games.all2dTitle")}</h2>
           <p className="wh-lead">{t("menu.webHome.games.all2dDescription")}</p>
         </header>
+        <HomeMeteorPreview />
         <div className="wh-game-link-grid">
           {games.map((game) => (
             <a key={game.href ?? game.title} href={game.href}>

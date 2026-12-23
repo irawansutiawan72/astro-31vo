@@ -16,13 +16,29 @@
   --wh-sma-on: #0b1220;
   --wh-gold: #ffcb66;
   --wh-gold-on: #0b1220;
+  --wh-primary: var(--wh-title);
+  --wh-primary-on: #0b1220;
+  --wh-meteor-screen: #000510;
+  --wh-meteor-text: #f8fafc;
+  --wh-meteor-muted: #cbd5e1;
+  --wh-meteor-accent: #67e8f9;
+  --wh-meteor-control: #0c4a6e;
+  --wh-meteor-fire: #9a3412;
   --wh-footer-bg: #080f1f;
   --wh-footer-fg: #f1f5f9;
   --wh-footer-muted: #cbd5e1;
+  --wh-radius-card: 0px;
+  --wh-radius-control: 0px;
+  --wh-card-gap: 10px;
+  --wh-font-family: var(--font-body, system-ui, sans-serif);
+  --font-display: var(--wh-font-family);
   --wh-soft-sd: color-mix(in srgb, var(--wh-sd) 15%, var(--wh-card));
   --wh-soft-smp: color-mix(in srgb, var(--wh-smp) 15%, var(--wh-card));
   --wh-soft-sma: color-mix(in srgb, var(--wh-sma) 15%, var(--wh-card));
   --wh-soft-gold: color-mix(in srgb, var(--wh-gold) 18%, var(--wh-card));
+  --wh-soft-primary: color-mix(in srgb, var(--wh-primary) 10%, var(--wh-card));
+  --wh-shadow: 0 8px 24px color-mix(in srgb, var(--wh-ink) 10%, transparent);
+  --wh-shadow-hover: 0 14px 30px color-mix(in srgb, var(--wh-ink) 14%, transparent);
   width: 100%;
   min-width: 0;
   overflow: clip;
@@ -35,7 +51,7 @@
 
 :root[data-theme="light"] .wh-home {
   --wh-bg: #f0f4ff;
-  --wh-band: #e3ebfb;
+  --wh-band: #eaf0fc;
   --wh-card: #ffffff;
   --wh-ink: #1e293b;
   --wh-title: #1e40af;
@@ -51,6 +67,7 @@
   --wh-sma-on: #ffffff;
   --wh-gold: #d49830;
   --wh-gold-on: #1e293b;
+  --wh-primary-on: #ffffff;
   --wh-footer-bg: #14213d;
   --wh-footer-fg: #f8fafc;
   --wh-footer-muted: #cbd5e1;
@@ -58,7 +75,7 @@
 
 :root[data-theme="pastel"] .wh-home {
   --wh-bg: #fbf5ff;
-  --wh-band: #f1e8ff;
+  --wh-band: #f6f0ff;
   --wh-card: #ffffff;
   --wh-ink: #2f2a55;
   --wh-title: #5b45c9;
@@ -73,6 +90,7 @@
   --wh-sma-on: #ffffff;
   --wh-gold: #dca144;
   --wh-gold-on: #2f2a55;
+  --wh-primary-on: #ffffff;
   --wh-sma: #b83c10;
   --wh-footer-bg: #262044;
   --wh-footer-fg: #ffffff;
@@ -81,7 +99,7 @@
 
 :root[data-theme="sunset"] .wh-home {
   --wh-bg: #eaf6ff;
-  --wh-band: #d6ecfb;
+  --wh-band: #e3f1fb;
   --wh-card: #ffffff;
   --wh-ink: #0f3554;
   --wh-title: #0b61a4;
@@ -97,6 +115,7 @@
   --wh-sma-on: #ffffff;
   --wh-gold: #d8a143;
   --wh-gold-on: #0f3554;
+  --wh-primary-on: #ffffff;
   --wh-footer-bg: #11324c;
   --wh-footer-fg: #f0f9ff;
   --wh-footer-muted: #c6deef;
@@ -104,7 +123,7 @@
 
 :root[data-theme="forest"] .wh-home {
   --wh-bg: #f0fdf4;
-  --wh-band: #dcfce7;
+  --wh-band: #e7f8ec;
   --wh-card: #ffffff;
   --wh-ink: #14532d;
   --wh-title: #166534;
@@ -120,6 +139,7 @@
   --wh-sma-on: #ffffff;
   --wh-gold: #efb84c;
   --wh-gold-on: #14532d;
+  --wh-primary-on: #ffffff;
   --wh-footer-bg: #123d2b;
   --wh-footer-fg: #f0fdf4;
   --wh-footer-muted: #c5e3d0;
@@ -127,7 +147,7 @@
 
 :root[data-theme="dark"] .wh-home {
   --wh-bg: #0f172a;
-  --wh-band: #16213f;
+  --wh-band: #131d35;
   --wh-card: #1a2347;
   --wh-ink: #e2e8f0;
   --wh-title: #93c5fd;
@@ -150,7 +170,7 @@
 
 :root[data-theme="ocean"] .wh-home {
   --wh-bg: #031526;
-  --wh-band: #05223a;
+  --wh-band: #041b2e;
   --wh-card: #0b3354;
   --wh-ink: #cfeaff;
   --wh-title: #5de0ff;
@@ -1385,6 +1405,227 @@
   text-underline-offset: 4px;
 }
 
+.wh-home .wh-eyebrow {
+  color: var(--wh-primary);
+}
+
+.wh-home .wh-button {
+  border-radius: var(--wh-radius-control);
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--wh-button-bg, var(--wh-primary)) 70%, #000),
+    0 8px 18px color-mix(in srgb, var(--wh-ink) 10%, transparent);
+}
+
+.wh-home .wh-actions .wh-button:not(.wh-button--quiet) {
+  --wh-button-bg: var(--wh-primary);
+  --wh-button-ink: var(--wh-primary-on);
+}
+
+.wh-home .wh-button:hover {
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--wh-button-bg, var(--wh-primary)) 70%, #000),
+    var(--wh-shadow-hover);
+}
+
+.wh-home .wh-button:active {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--wh-button-bg, var(--wh-primary)) 70%, #000);
+}
+
+.wh-home :is(a, button, [tabindex="0"]):focus-visible {
+  outline-color: var(--wh-primary);
+}
+
+.wh-home :is(
+  .wh-stat,
+  .wh-preview,
+  .wh-featured-card,
+  .wh-game-card,
+  .wh-level-panel,
+  .wh-game-link-grid a,
+  .wh-seo-chip-grid a,
+  .wh-seo-chip-grid article,
+  .wh-step-grid li
+) {
+  border: 1px solid var(--wh-line);
+  border-radius: var(--wh-radius-card);
+  box-shadow: var(--wh-shadow);
+}
+
+.wh-home .wh-preview-image {
+  border: 1px solid var(--wh-line);
+  border-radius: var(--wh-radius-card);
+  box-shadow: var(--wh-shadow);
+}
+
+.wh-home .wh-game-card :is(.wh-preview, .wh-preview-image) {
+  border: 0;
+  border-radius: var(--wh-radius-control);
+  box-shadow: none;
+}
+
+.wh-home :is(
+  .wh-featured-card,
+  .wh-game-card,
+  .wh-level-panel,
+  .wh-game-link-grid a,
+  .wh-seo-chip-grid a,
+  .wh-seo-chip-grid article,
+  .wh-step-grid li
+) {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.wh-home :is(
+  .wh-featured-card,
+  .wh-game-card,
+  .wh-level-panel,
+  .wh-game-link-grid a,
+  .wh-seo-chip-grid a,
+  .wh-seo-chip-grid article,
+  .wh-step-grid li
+):hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--wh-primary) 34%, var(--wh-line));
+  box-shadow: var(--wh-shadow-hover);
+}
+
+.wh-home .wh-preview-bar,
+.wh-home .wh-preview--worksheet .wh-preview-bar,
+.wh-home .wh-preview--practice .wh-preview-bar,
+.wh-home .wh-preview--olympiad .wh-preview-bar,
+.wh-home .wh-preview--exam .wh-preview-bar {
+  background: var(--wh-soft-primary);
+}
+
+.wh-home .wh-featured-icon,
+.wh-home .wh-featured-icon--1,
+.wh-home .wh-featured-icon--2,
+.wh-home .wh-featured-icon--3 {
+  color: var(--wh-primary);
+  background: var(--wh-soft-primary);
+}
+
+.wh-home .wh-pills,
+.wh-home .wh-level-tabs {
+  border: 1px solid var(--wh-line);
+  border-radius: var(--wh-radius-control);
+  background: var(--wh-band);
+}
+
+.wh-home .wh-pills button[aria-selected="true"],
+.wh-home .wh-level-tabs button[aria-selected="true"] {
+  color: var(--wh-primary-on);
+  border-radius: var(--wh-radius-control);
+  background: var(--wh-primary);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--wh-primary) 70%, #000);
+}
+
+.wh-home .wh-level-link {
+  border-radius: var(--wh-radius-control);
+  box-shadow: 0 3px 0 color-mix(in srgb, currentColor 28%, var(--wh-ink));
+}
+
+.wh-home .wh-game-category {
+  color: var(--wh-primary-on);
+  background: var(--wh-primary);
+}
+
+.wh-home .wh-game-stack-card {
+  border: 1px solid var(--wh-line);
+  border-radius: var(--wh-radius-card);
+  box-shadow: var(--wh-shadow);
+}
+
+.wh-home .wh-video-placeholder,
+.wh-home .wh-video-frame {
+  border: 1px solid var(--wh-line);
+  border-radius: var(--wh-radius-card);
+  background-color: var(--wh-soft-primary);
+  box-shadow: var(--wh-shadow);
+}
+
+.wh-home .wh-video-placeholder {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--wh-soft-primary),
+    var(--wh-soft-primary) 14px,
+    var(--wh-band) 14px,
+    var(--wh-band) 28px
+  );
+}
+
+.wh-home .wh-video-play {
+  color: var(--wh-primary-on);
+  background-color: var(--wh-primary);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--wh-primary) 70%, #000);
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview {
+  width: min(100%, 46rem);
+  height: clamp(28rem, 52vw, 36rem);
+  margin: 20px auto 28px;
+  padding: 8px;
+  border: 1px solid var(--wh-line);
+  border-radius: var(--wh-radius-card);
+  background: var(--wh-meteor-screen);
+  box-shadow: var(--wh-shadow);
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview > * {
+  height: 100%;
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview .text-orange-300 {
+  color: var(--wh-meteor-accent) !important;
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview .text-muted-foreground {
+  color: var(--wh-meteor-muted) !important;
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview .text-accent {
+  color: var(--wh-meteor-accent) !important;
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview button.cursor-pointer[aria-label^="Geser pesawat ke"]:not(:disabled) {
+  border-color: var(--wh-meteor-accent) !important;
+  color: var(--wh-meteor-text) !important;
+  background: var(--wh-meteor-control) !important;
+  text-shadow: none !important;
+}
+
+.wh-home .wh-meteor-preview.seo-game-preview button.cursor-pointer[aria-label="Tembak"]:not(:disabled) {
+  border-color: var(--wh-gold) !important;
+  color: var(--wh-meteor-text) !important;
+  background: var(--wh-meteor-fire) !important;
+  background-image: none !important;
+}
+
+.wh-home .wh-device {
+  border-color: var(--wh-line);
+  box-shadow: var(--wh-shadow);
+}
+
+.wh-home .wh-device-base {
+  background: var(--wh-line);
+}
+
+.wh-home .wh-device-placeholder > i {
+  background: var(--wh-primary);
+}
+
+.wh-home .wh-device-placeholder > span b,
+.wh-home .wh-device-placeholder > span b:nth-child(2),
+.wh-home .wh-device-placeholder > span b:nth-child(3),
+.wh-home .wh-device-placeholder > span b:nth-child(4) {
+  background: var(--wh-soft-primary);
+}
+
+.wh-home .wh-step-grid li > span {
+  color: var(--wh-primary-on);
+  background: var(--wh-primary);
+}
+
 @media (max-width: 900px) {
   .wh-featured-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1491,6 +1732,11 @@
   .wh-game-link-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .wh-home .wh-meteor-preview.seo-game-preview {
+    height: 32rem;
+    padding: 5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1500,4 +1746,34 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.wh-home :is(
+  .wh-stat,
+  .wh-preview,
+  .wh-preview-image,
+  .wh-featured-card,
+  .wh-featured-icon,
+  .wh-game-card,
+  .wh-topic-art,
+  .wh-level-panel,
+  .wh-game-link-grid a,
+  .wh-seo-chip-grid a,
+  .wh-seo-chip-grid article,
+  .wh-step-grid li,
+  .wh-game-stack-card,
+  .wh-video-placeholder,
+  .wh-video-frame,
+  .wh-meteor-preview,
+  .wh-device
+) {
+  border-radius: var(--wh-radius-card);
+}
+
+.wh-home .wh-chat-example p {
+  border-radius: 0 !important;
+}
+
+.wh-home :is(.wh-stats, .wh-featured-grid, .wh-step-grid, .wh-game-link-grid, .wh-seo-chip-grid, .wh-game-track) {
+  gap: var(--wh-card-gap);
 }

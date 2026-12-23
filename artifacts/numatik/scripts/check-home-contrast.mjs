@@ -24,8 +24,14 @@ const failures = [];
 const results = [];
 
 try {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded" });
   await page.locator(".wh-home:visible").first().waitFor();
+  const meteorPreview = page.locator(".wh-meteor-preview:visible").first();
+  await meteorPreview.scrollIntoViewIfNeeded();
+  await meteorPreview.getByText("PESAWAT TEMBAK METEOR", { exact: true }).waitFor({ state: "visible" });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
 
   for (const theme of THEMES) {
     await page.evaluate((name) => {
@@ -35,7 +41,7 @@ try {
       if (name !== "dark" && name !== "ocean") html.classList.add("light-mode");
       if (["ocean", "forest", "sunset", "pastel"].includes(name)) html.classList.add(`theme-${name}`);
     }, theme);
-    await page.waitForTimeout(100);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const audit = await page.evaluate(() => {
       const items = [];
       for (const root of document.querySelectorAll(".wh-home")) {
