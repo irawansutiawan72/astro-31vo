@@ -27,8 +27,8 @@
   --wh-footer-bg: #080f1f;
   --wh-footer-fg: #f1f5f9;
   --wh-footer-muted: #cbd5e1;
-  --wh-radius-card: 0px;
-  --wh-radius-control: 0px;
+  --wh-radius-card: 20px;
+  --wh-radius-control: 12px;
   --wh-card-gap: 10px;
   --wh-font-family: var(--font-body, system-ui, sans-serif);
   --font-display: var(--wh-font-family);
@@ -206,11 +206,11 @@
 
 .wh-band {
   padding-block: 64px;
-  background: var(--wh-bg);
+  background: var(--wh-band);
 }
 
 .wh-band--alt {
-  background: var(--wh-band);
+  background: var(--wh-card);
 }
 
 .wh-center {
@@ -1770,8 +1770,18 @@
   border-radius: var(--wh-radius-card);
 }
 
+.wh-home .wh-band {
+  margin: 10px;
+  border-radius: var(--wh-radius-card);
+}
+
+.wh-home .wh-footer {
+  margin: 0 10px 10px;
+  border-radius: var(--wh-radius-card);
+}
+
 .wh-home .wh-chat-example p {
-  border-radius: 0 !important;
+  border-radius: var(--wh-radius-control) !important;
 }
 
 .wh-home :is(.wh-stats, .wh-featured-grid, .wh-step-grid, .wh-game-link-grid, .wh-seo-chip-grid, .wh-game-track) {
