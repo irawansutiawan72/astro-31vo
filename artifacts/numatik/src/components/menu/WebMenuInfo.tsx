@@ -64,7 +64,6 @@ const WebMenuInfo = () => {
   const olympiad = getLocalizedFeature("olympiad", "Olimpiade");
   const tkaItem = webMenuInfoItem("Tes Kemampuan Akademik");
   const olympiadItem = webMenuInfoItem("Olimpiade");
-  const aiItem = webMenuInfoItem("Numatik AI");
   const menuDescriptions: Record<string, string> = {
     olympiad: isIndonesian && olympiadItem ? olympiadItem.description : t("menu.webHome.featured.items.olympiad.description"),
     utbk: isIndonesian
@@ -97,7 +96,7 @@ const WebMenuInfo = () => {
         description={t("menu.webInfo.description")}
       />
       <HomeGameCarousel games={gameItems} isIndonesian={isIndonesian} />
-      <HomeAiSection description={isIndonesian && aiItem ? aiItem.description : t("menu.webHome.ai.description")} />
+      <HomeAiSection description={t("menu.webHome.ai.description")} />
 
       <HomeFeatureRow
         title={book.title}

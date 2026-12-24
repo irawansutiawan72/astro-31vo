@@ -418,6 +418,15 @@
   order: 2;
 }
 
+.wh-ai-row {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 42px;
+}
+
+.wh-ai-heading {
+  margin-bottom: 32px;
+}
+
 .wh-feature-visual,
 .wh-feature-copy {
   min-width: 0;
@@ -2037,6 +2046,12 @@
 .wh-home .wh-band {
   margin: 10px;
   border-radius: var(--wh-radius-card);
+}
+
+.wh-home .wh-ai-band {
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .wh-home .wh-game-carousel-band {

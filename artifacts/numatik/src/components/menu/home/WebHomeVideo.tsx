@@ -5,9 +5,11 @@ interface WebHomeVideoProps {
   youtubeId?: string;
   src?: string;
   poster?: string;
+  autoPlay?: boolean;
+  loop?: boolean;
 }
 
-const WebHomeVideo = ({ youtubeId, src, poster }: WebHomeVideoProps) => {
+const WebHomeVideo = ({ youtubeId, src, poster, autoPlay = false, loop = false }: WebHomeVideoProps) => {
   const { t } = useTranslation();
   const [playing, setPlaying] = useState(false);
 
@@ -25,9 +27,24 @@ const WebHomeVideo = ({ youtubeId, src, poster }: WebHomeVideoProps) => {
     );
   }
 
-  if (playing && src) {
+  if ((playing || autoPlay) && src) {
     return (
-      <video className="wh-video-frame" controls autoPlay preload="none" poster={poster}>
+      <video
+        ref={(video) => {
+          if (!video || !autoPlay) return;
+          void video.play().catch((error: unknown) => {
+            console.error("NUMATIK AI video autoplay failed:", error);
+          });
+        }}
+        className="wh-video-frame"
+        controls
+        autoPlay={playing || autoPlay}
+        loop={loop}
+        muted={autoPlay}
+        playsInline
+        preload={autoPlay ? "metadata" : "none"}
+        poster={poster}
+      >
         <source src={src} type={src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4"} />
         {t("menu.webHome.ai.videoUnsupported")}
       </video>

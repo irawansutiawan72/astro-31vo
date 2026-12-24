@@ -210,7 +210,7 @@
       "ai": {
         "eyebrow": "Teman belajar",
         "title": "Numatik Artificial Intelligence",
-        "description": "Gunakan asisten untuk bertanya tentang matematika dan belajar. Tanyakan langkah penyelesaian, minta penjelasan ulang, atau coba soal latihan.",
+        "description": "Numatik AI adalah asisten belajar yang membantu siswa memahami matematika. Tanyakan langkah penyelesaian soal, minta penjelasan konsep dengan bahasa yang lebih sederhana, atau coba latihan tambahan. Guru juga dapat memakainya untuk mencari contoh soal dan cara menjelaskan materi di kelas.",
         "exampleLabel": "Contoh percakapan dengan Numatik AI",
         "question": "Bagaimana cara mencari sisi miring?",
         "answer": "Gunakan a² + b² = c². Jumlahkan kuadrat kedua sisi tegak, lalu ambil akarnya.",
