@@ -59,13 +59,8 @@ const WebMenuInfo = () => {
   };
   const book = getLocalizedFeature("book", "Buku Animasi");
   const worksheet = getLocalizedFeature("worksheet", "LKPD");
-  const practice = getLocalizedFeature("practice", "Tugas-Latihan Mandiri");
-  const exam = getLocalizedFeature("exam", "Tes Kemampuan Akademik");
-  const olympiad = getLocalizedFeature("olympiad", "Olimpiade");
   const tkaItem = webMenuInfoItem("Tes Kemampuan Akademik");
-  const olympiadItem = webMenuInfoItem("Olimpiade");
   const menuDescriptions: Record<string, string> = {
-    olympiad: isIndonesian && olympiadItem ? olympiadItem.description : t("menu.webHome.featured.items.olympiad.description"),
     utbk: isIndonesian
       ? seoContent.features.find((feature) => feature.route === "/fitur/persiapan-utbk-ptn-sma")?.description ?? ""
       : t("menu.webHome.featured.items.utbk.description"),
@@ -101,47 +96,21 @@ const WebMenuInfo = () => {
       <HomeFeatureRow
         title={book.title}
         eyebrow={t("menu.webHome.features.book.eyebrow")}
-        description={book.description}
+        description={isIndonesian
+          ? "Buku Animasi Matematika di NUMATIK mengubah penjelasan materi menjadi animasi yang bisa diikuti pelan-pelan. Setiap pelajaran dibagi menjadi bagian kecil, sehingga siswa memahami satu ide sebelum lanjut ke berikutnya. Setelah paham, siswa bisa melanjutkan ke latihan, LKPD, atau soal. Cocok untuk belajar mandiri, mengulang materi sebelum ujian, atau bahan tayang di kelas."
+          : book.description}
         buttonLabel={t("menu.webHome.features.book.button")}
         path="buku-animasi"
         variant="book"
         image="/home/preview-buku-animasi.webp"
+        bookSlides={isIndonesian}
+        bookIntro={isIndonesian ? "Buka Buku Animasi versi:" : undefined}
       />
-      <HomeFeatureRow
-        title={exam.title === "TKA" ? "Tes Kemampuan Akademik" : exam.title}
-        eyebrow={t("menu.webHome.features.exam.eyebrow")}
-        description={exam.description}
-        buttonLabel={t("menu.webHome.features.exam.button")}
-        path="tka"
-        variant="exam"
-        image="/home/preview-tka.webp"
-        alternate
-      />
-      <HomeFeatureRow
-        title={olympiad.title}
-        eyebrow={t("menu.webHome.features.olympiad.eyebrow")}
-        description={olympiad.description}
-        buttonLabel={t("menu.webHome.features.olympiad.button")}
-        path="olimpiade"
-        variant="olympiad"
-        image="/home/preview-olimpiade.webp"
-      />
-      <HomeFeatureRow
-        title={practice.title}
-        eyebrow={t("menu.webHome.features.practice.eyebrow")}
-        description={practice.description}
-        buttonLabel={t("menu.webHome.features.practice.button")}
-        path="tugas-latihan-mandiri"
-        variant="practice"
-        image="/home/preview-tugas-latihan-mandiri.webp"
-        alternate
-      />
-
       <HomeFeaturedMenus descriptions={menuDescriptions} isIndonesian={isIndonesian} />
       <HomeDevices
-        laptopImage="/home/device-laptop.webp"
-        tabletImage="/home/device-tablet.webp"
-        phoneImage="/home/device-phone.webp"
+        laptopImage="/home/device-laptop-user.png"
+        tabletImage="/home/device-tablet-user.png"
+        phoneImage="/home/device-phone-user.png"
       />
       <HomeSeoCards
         popular={popularItems}

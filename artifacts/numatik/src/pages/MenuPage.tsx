@@ -25,6 +25,7 @@ import { useResponsiveSidebarVisibility } from "@/hooks/useResponsiveSidebarVisi
 import { hasSeenGuide, markGuideSeen } from "@/lib/guideVisit";
 import { readRecentMenuPaths, recordRecentMenuPath } from "@/lib/menuRecent";
 import { resolveJenjangPath } from "@/lib/resolveJenjangPath";
+import { restoreMenuScrollPosition } from "@/lib/menuScrollPosition";
 import { useJenjang } from "@/hooks/useJenjang";
 import { useSound } from "@/contexts/SoundContext";
 
@@ -126,6 +127,10 @@ const MenuPage = () => {
       : `${location.pathname}${location.search}${location.hash}`;
     navigate(path, { replace: true, state: null });
   }, [isNativeApp, location.hash, location.pathname, location.search, location.state, navigate, t]);
+
+  useEffect(() => {
+    restoreMenuScrollPosition();
+  }, []);
 
   useEffect(() => {
     const updateVisibility = () => setIsPageVisible(!document.hidden);

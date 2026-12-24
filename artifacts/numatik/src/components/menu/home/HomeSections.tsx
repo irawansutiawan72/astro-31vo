@@ -140,14 +140,26 @@ export const HomeFeaturedMenus = ({ descriptions, isIndonesian }: HomeFeaturedMe
   const { t } = useTranslation();
   const headingId = useId();
   const menus = [
+    { key: "tka", path: "tka", levels: LEVELS },
     { key: "olympiad", path: "olimpiade", levels: LEVELS },
     { key: "utbk", path: "intensif-utbk-snbt", levels: ["sma"] as HomeLevel[] },
     { key: "independent", path: "persiapan-ujian-mandiri-ptn", levels: ["sma"] as HomeLevel[] },
-    { key: "tka", path: "tka", levels: LEVELS },
   ];
+  const menuIcons: Record<string, string> = {
+    tka: "△",
+    olympiad: "★",
+    utbk: "∑",
+    independent: "✓",
+  };
+  const menuIconClasses: Record<string, string> = {
+    tka: "3",
+    olympiad: "0",
+    utbk: "1",
+    independent: "2",
+  };
 
   return (
-    <section className="wh-band" aria-labelledby={headingId}>
+    <section className="wh-band wh-featured-band--transparent" aria-labelledby={headingId}>
       <div className="wh-container">
         <header className="wh-center">
           <p className="wh-eyebrow">{t("menu.webHome.featured.eyebrow")}</p>
@@ -155,9 +167,9 @@ export const HomeFeaturedMenus = ({ descriptions, isIndonesian }: HomeFeaturedMe
           <p className="wh-lead">{t("menu.webHome.featured.description")}</p>
         </header>
         <div className="wh-featured-grid">
-          {menus.map(({ key, path, levels }, index) => (
+          {menus.map(({ key, path, levels }) => (
             <article className="wh-featured-card" key={key}>
-              <span className={`wh-featured-icon wh-featured-icon--${index}`} aria-hidden="true">{["★", "∑", "✓", "△"][index]}</span>
+              <span className={`wh-featured-icon wh-featured-icon--${menuIconClasses[key]}`} aria-hidden="true">{menuIcons[key]}</span>
               <h3>{t(`menu.webHome.featured.items.${key}.title`)}</h3>
               <p>{isIndonesian ? descriptions[key] : t(`menu.webHome.featured.items.${key}.description`)}</p>
               <HomeLevelShortcuts path={path} levels={levels} />

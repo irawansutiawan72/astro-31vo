@@ -24,7 +24,7 @@ const HomeDevices = ({ laptopImage, tabletImage, phoneImage }: HomeDevicesProps)
   const headingId = useId();
 
   return (
-    <section className="wh-band wh-band--alt" aria-labelledby={headingId}>
+    <section className="wh-band wh-band--alt wh-devices-band--transparent" aria-labelledby={headingId}>
       <div className="wh-container wh-feature-row wh-devices-row">
         <div className="wh-device-scene" role="group" aria-label={t("menu.webHome.devices.imageLabel")}>
           <div className="wh-device wh-device--laptop">

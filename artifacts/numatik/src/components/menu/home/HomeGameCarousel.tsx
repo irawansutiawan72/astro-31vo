@@ -38,7 +38,7 @@ const HomeGameCarousel = ({ games: _games }: HomeGameCarouselProps) => {
     const card = track?.querySelector<HTMLElement>(".wh-game-card");
     if (!track || !card) return;
     track.scrollBy({
-      left: direction * (card.offsetWidth + 18) * 2,
+      left: direction * (card.offsetWidth + 18),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   }, []);

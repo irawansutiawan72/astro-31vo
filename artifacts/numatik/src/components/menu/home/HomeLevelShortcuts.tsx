@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { saveMenuScrollPosition } from "@/lib/menuScrollPosition";
 import type { HomeLevel } from "./homeTypes";
 
 interface HomeLevelShortcutsProps {
@@ -16,7 +17,12 @@ const HomeLevelShortcuts = ({ path, levels = LEVELS, label }: HomeLevelShortcuts
     <nav className="wh-level-shortcuts" aria-label={label ?? t("menu.webHome.chooseLevel")}>
       <span>{label ?? t("menu.webHome.chooseLevel")}</span>
       {levels.map((level) => (
-        <a key={level} className={`wh-level-link wh-level-link--${level}`} href={`/${level}/${path}`}>
+        <a
+          key={level}
+          className={`wh-level-link wh-level-link--${level}`}
+          href={`/${level}/${path}`}
+          onClick={path === "buku-animasi" ? saveMenuScrollPosition : undefined}
+        >
           {level.toUpperCase()}
         </a>
       ))}
