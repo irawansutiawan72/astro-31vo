@@ -1786,7 +1786,7 @@ const VolumeSVG = ({ lang }: { lang: string }) => {
 ───────────────────────────────────────────────────────────── */
 type V2k = [number, number];
 
-const WaterKubusAnimation = ({ lang }: { lang: string }) => {
+const WaterKubusAnimation = ({ lang, previewMode = false }: { lang: string; previewMode?: boolean }) => {
   const { isDark } = useTheme();
   const [fill, setFill] = useState(0);
 
@@ -1828,7 +1828,11 @@ const WaterKubusAnimation = ({ lang }: { lang: string }) => {
     : (lang==="en" ? `🔵 Filling... ${pct}%` : lang==="ja" ? `🔵 注入中... ${pct}%` : `🔵 Mengisi... ${pct}%`);
 
   return (
-    <svg viewBox="0 55 280 160" className="w-full max-w-[50%] mx-auto mt-0 mb-0 block"
+    <svg
+      viewBox={previewMode ? "0 55 280 160" : "0 0 280 215"}
+      className={previewMode
+        ? "w-full max-w-[50%] mx-auto mt-0 mb-0 block"
+        : "w-full max-w-sm mx-auto my-2"}
       aria-label={lang==="en" ? "Cube filling with water animation" : lang==="ja" ? "立方体に水を注ぐアニメーション" : "Animasi kubus diisi air"}>
       <defs><filter id="wBloomK"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
       <line x1={BkL[0]} y1={BkL[1]} x2={BkTL[0]} y2={BkTL[1]} stroke={isDark?"#334155":"#94a3b8"} strokeWidth="1.2" strokeDasharray="4,3"/>
@@ -1858,7 +1862,7 @@ const WaterKubusAnimation = ({ lang }: { lang: string }) => {
       {!isEmpty && (<rect x={barX} y={barY+barH-filledH} width={barW} height={filledH} fill="#2563eb" fillOpacity={0.88} rx="3"/>)}
       <text x={barX+barW/2} y={barY-5} fill={isDark?"#94a3b8":"#475569"} fontSize="7" fontFamily="monospace" textAnchor="middle">V%</text>
       <text x={barX+barW/2} y={barY+barH+12} fill={isFull?"#4ade80":isEmpty?"#64748b":"#7dd3fc"} fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">{pct}%</text>
-      <text x="118" y="185" fill={isFull?"#4ade80":isEmpty?"#64748b":"#7dd3fc"} fontSize="10" fontFamily="monospace" fontWeight="bold" textAnchor="middle" filter="url(#wBloomK)">{statusText}</text>
+      <text x="118" y={previewMode ? 185 : 198} fill={isFull?"#4ade80":isEmpty?"#64748b":"#7dd3fc"} fontSize="10" fontFamily="monospace" fontWeight="bold" textAnchor="middle" filter="url(#wBloomK)">{statusText}</text>
       <text x="118" y="212" fill={isDark?"#e0e7ff":"#1e1b4b"} fontSize="12" fontFamily="monospace" fontWeight="bold" textAnchor="middle" filter="url(#wBloomK)">V = s³</text>
     </svg>
   );
@@ -2053,6 +2057,13 @@ const KubusPage = ({ previewMode = false }: { previewMode?: boolean }) => {
               ])}
             </ul>
           </div>
+          <blockquote className="border-l-4 border-cyan-500 pl-3 text-cyan-200 text-xs italic">
+            {lang==="en"
+              ? <span>💡 <strong>Cube vs Cuboid:</strong> If all rectangular faces of a cuboid have the same size, it becomes a cube! A cube is a special case of a cuboid.</span>
+              : lang==="ja"
+              ? <span>💡 <strong>立方体と直方体：</strong>直方体のすべての面が同じ大きさの正方形になると立方体になります！立方体は直方体の特別な場合です。</span>
+              : <span>💡 <strong>Kubus vs Balok:</strong> Jika semua sisi persegi panjang sebuah balok berukuran sama, ia menjadi kubus! Kubus adalah kasus khusus dari balok.</span>}
+          </blockquote>
         </div>
       ),
     },
@@ -2321,20 +2332,67 @@ const KubusPage = ({ previewMode = false }: { previewMode?: boolean }) => {
               : <span><strong className="text-blue-300">Volume kubus</strong> menyatakan seberapa besar "isi" atau "ruang" yang ditempati kubus. Bayangkan kubus terdiri dari lapisan-lapisan kecil berbentuk kubus satuan yang disusun rapat:</span>}
           </p>
           <div className={isDark ? "bg-slate-800/60 border border-slate-700 rounded-xl p-3 space-y-1" : "bg-white/90 border border-gray-200 rounded-xl p-3 space-y-1"}>
-            {!previewMode && (
-              <p className="text-cyan-300 text-xs font-semibold font-body text-center">
-                {lang==="en" ? "🌊 Cube filling with water — from empty to full"
-                  : lang==="ja" ? "🌊 立方体に水を注ぐ — 空から満水まで"
-                  : "🌊 Kubus diisi air — dari kosong hingga penuh"}
-              </p>
-            )}
-            <WaterKubusAnimation lang={lang} />
-            <p className={isDark ? "text-white/45 text-[10px] font-body text-center mt-1" : "text-slate-500 text-[10px] font-body text-center mt-1"}>
+            <p className="text-cyan-300 text-xs font-semibold font-body text-center">
+              {lang==="en" ? "🌊 Cube filling with water — from empty to full"
+                : lang==="ja" ? "🌊 立方体に水を注ぐ — 空から満水まで"
+                : "🌊 Kubus diisi air — dari kosong hingga penuh"}
+            </p>
+            <WaterKubusAnimation lang={lang} previewMode={previewMode} />
+            <p className={isDark ? "text-white/45 text-[10px] font-body text-center mt-4" : "text-slate-500 text-[10px] font-body text-center mt-4"}>
               {lang==="en" ? "Percentage shows the ratio of filled volume to total volume"
                 : lang==="ja" ? "パーセントは全体積に対する充填体積の割合を示す"
                 : "Persentase menunjukkan proporsi volume terisi terhadap volume total"}
             </p>
           </div>
+          {!previewMode && <div className="bg-blue-950/60 border border-blue-700/50 rounded-lg p-4 space-y-2">
+            <p className="text-blue-300 font-semibold">
+              {lang==="en" ? "📌 Formula Derivation:" : lang==="ja" ? "📌 公式の導出：" : "📌 Penurunan Rumus:"}
+            </p>
+            <div className="text-xs text-white/70 space-y-1">
+              <p>
+                {lang==="en"
+                  ? <span>• Base area (square) = <InlineMath math="s \times s = s^2" /></span>
+                  : lang==="ja"
+                  ? <span>• 底面積（正方形）= <InlineMath math="s \times s = s^2" /></span>
+                  : <span>• Luas alas persegi = <InlineMath math="s \times s = s^2" /></span>}
+              </p>
+              <p>
+                {lang==="en"
+                  ? <span>• Volume = Base area × height = <InlineMath math="s^2 \times s = s^3" /></span>
+                  : lang==="ja"
+                  ? <span>• 体積 = 底面積 × 高さ = <InlineMath math="s^2 \times s = s^3" /></span>
+                  : <span>• Volume = Luas alas × tinggi = <InlineMath math="s^2 \times s = s^3" /></span>}
+              </p>
+            </div>
+            <div className={isDark ? "bg-slate-800/60 rounded p-3" : "bg-gray-100 rounded p-3"}><BlockMath math="\boxed{V = s^3}" /></div>
+            <p className={isDark ? "text-white/60 text-xs" : "text-slate-600 text-xs"}>
+              {lang==="en"
+                ? <span>Where <InlineMath math="s" /> is the edge length of the cube.</span>
+                : lang==="ja"
+                ? <span><InlineMath math="s" />は立方体の一辺の長さです。</span>
+                : <span>Di mana <InlineMath math="s" /> adalah panjang satu rusuk kubus.</span>}
+            </p>
+          </div>}
+          {!previewMode && <div className={isDark ? "bg-slate-800/60 border border-slate-600/40 rounded-lg p-3 text-xs text-slate-300 space-y-1" : "bg-gray-100 border border-gray-200 rounded-lg p-3 text-xs text-slate-600 space-y-1"}>
+            <p>🎯 <strong className={isDark ? "text-white" : "text-slate-700"}>
+              {lang==="en" ? "Volume units:" : lang==="ja" ? "体積の単位：" : "Satuan volume:"}
+            </strong></p>
+            <p>
+              {lang==="en"
+                ? <span>• If <InlineMath math="s" /> is in cm → Volume in <InlineMath math="\text{cm}^3" /></span>
+                : lang==="ja"
+                ? <span>• <InlineMath math="s" />がcmなら → 体積は<InlineMath math="\text{cm}^3" /></span>
+                : <span>• Jika <InlineMath math="s" /> dalam cm → Volume dalam <InlineMath math="\text{cm}^3" /></span>}
+            </p>
+            <p>
+              {lang==="en"
+                ? <span>• If <InlineMath math="s" /> is in m → Volume in <InlineMath math="\text{m}^3" /></span>
+                : lang==="ja"
+                ? <span>• <InlineMath math="s" />がmなら → 体積は<InlineMath math="\text{m}^3" /></span>
+                : <span>• Jika <InlineMath math="s" /> dalam m → Volume dalam <InlineMath math="\text{m}^3" /></span>}
+            </p>
+            <p><InlineMath math="1 \text{ m}^3 = 1{,}000{,}000 \text{ cm}^3 = 10^6 \text{ cm}^3" /></p>
+          </div>}
         </div>
       ),
     },
@@ -2752,6 +2810,33 @@ const KubusPage = ({ previewMode = false }: { previewMode?: boolean }) => {
                 : <span>Dari kotak pembungkus kado hingga dadu permainan, kubus ada di mana-mana! Pelajari semua tentang <strong className="text-cyan-300">kubus</strong> — mulai dari unsur-unsurnya, jaring-jaring interaktif 3D, hingga cara menghitung <strong className="text-yellow-300">luas permukaan</strong> dan <strong className="text-green-300">volume</strong>-nya.</span>}
             </p>
           </div>
+          <div className={isDark ? "bg-slate-800/50 border border-slate-600/40 rounded-xl p-3" : "bg-gray-100 border border-gray-200 rounded-xl p-3"}>
+            <p className="text-xs text-cyan-300 font-semibold mb-2 text-center">
+              {lang==="en" ? "📦 Examples of Cube-shaped Objects in Daily Life"
+                : lang==="ja" ? "📦 日常生活の立方体形の物の例"
+                : "📦 Contoh Benda Berbentuk Kubus dalam Kehidupan Sehari-hari"}
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795904234/image_1776472007597_1_deodap.png", label:lang==="en"?"Rubik's Cube":lang==="ja"?"ルービックキューブ":"Rubik's Cube" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903298/image_1776472028361_yqamk4.png", label:lang==="en"?"Die":lang==="ja"?"サイコロ":"Dadu" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903297/image_1776472052129_pstpu1.png", label:lang==="en"?"Cube Aquarium":lang==="ja"?"立方体水槽":"Akuarium Kubus" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903297/image_1776472077288_qnlwep.png", label:lang==="en"?"Safe":lang==="ja"?"金庫":"Brankas" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903298/image_1776472112355_mw7udf.png", label:lang==="en"?"Gift Box":lang==="ja"?"プレゼント箱":"Kotak Hadiah" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903297/image_1776472132317_y8dntc.png", label:lang==="en"?"Ice Cube":lang==="ja"?"氷の塊":"Es Batu" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903298/image_1776472148527_d9uv1g.png", label:lang==="en"?"Digital Clock":lang==="ja"?"デジタル時計":"Jam Digital" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903298/image_1776472171497_kpctms.png", label:lang==="en"?"Bluetooth Speaker":lang==="ja"?"Bluetoothスピーカー":"Speaker Bluetooth" },
+                { src:"https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795903297/image_1776472196508_wujsib.png", label:lang==="en"?"Bathtub":lang==="ja"?"浴槽":"Bak Mandi" },
+              ].map(({ src, label }) => (
+                <div key={label} className="flex flex-col items-center gap-1">
+                  <div className={`w-full aspect-square rounded-lg overflow-hidden ${isDark ? "border border-slate-600/50 bg-slate-900/40" : "border border-gray-200 bg-gray-100"}`}>
+                    <img src={src} alt={label} className="w-full h-full object-cover" />
+                  </div>
+                  <span className={`text-[10px] text-center leading-tight ${isDark ? "text-white/65" : "text-slate-600"}`}>{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       ),
     },
@@ -3075,56 +3160,22 @@ const KubusPage = ({ previewMode = false }: { previewMode?: boolean }) => {
         </div>
       ),
     },
-  ].filter((_, index) => index === 12);
+  ];
 
-  const totalSlides = slides.length;
-  const slide = slides[currentSlide];
+  const visibleSlides = previewMode ? slides.filter((_, index) => index === 12) : slides;
+  const totalSlides = visibleSlides.length;
+  const slide = visibleSlides[currentSlide];
   const goNext = () => { playPopSound(); setCurrentSlide(v => Math.min(v + 1, totalSlides - 1)); };
   const goPrev = () => { playPopSound(); setCurrentSlide(v => Math.max(v - 1, 0)); };
 
-  const carousel = (
-    <>
-      {!previewMode && (
-        <div className="flex items-center justify-center gap-1.5 mb-5 flex-wrap">
-          {slides.map((_, i) => (
-            <button key={i} onClick={() => { playPopSound(); setCurrentSlide(i); }}
-              className={`rounded-full transition-all duration-300 cursor-pointer ${
-                i === currentSlide ? "w-6 h-2.5 bg-primary" : "w-2.5 h-2.5 bg-slate-600 hover:bg-slate-400"
-              }`} />
-          ))}
-        </div>
-      )}
-      <div className="bg-card/80 backdrop-blur border border-border rounded-2xl overflow-hidden mb-5">
-        {!previewMode && (
-          <div className={`flex items-center gap-3 px-5 py-4 border-b border-border/50 ${isDark ? "bg-slate-800/40" : "bg-gray-100/80"}`}>
-            <span className="text-2xl">{slide.icon}</span>
-            <div className="flex-1 min-w-0">
-              <p className={`text-[10px] font-body uppercase tracking-widest ${isDark ? "text-white/40" : "text-slate-500"}`}>
-                {t.slideLabel} {currentSlide + 1} / {totalSlides}
-              </p>
-              <h2 className={`font-display text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>{slide.title}</h2>
-            </div>
-          </div>
-        )}
-        <div className="px-5 py-5">{slide.content}</div>
-      </div>
-      {!previewMode && (
-        <div className="flex items-center justify-between gap-3 mb-8">
-          <button onClick={goPrev} disabled={currentSlide === 0}
-            className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold font-body rounded-xl transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${isDark ? "bg-slate-800/60 border border-slate-600 text-white/70 hover:bg-slate-700/60" : "bg-gray-100 border border-gray-300 text-slate-600 hover:bg-gray-200"}`}>
-            {t.prev}
-          </button>
-          <button onClick={goNext} disabled={currentSlide === totalSlides - 1}
-            className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold font-body bg-primary/20 border border-primary/50 text-primary rounded-xl hover:bg-primary/30 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
-            {t.next}
-          </button>
-        </div>
-      )}
-    </>
-  );
-
   if (previewMode) {
-    return <div className="wh-kubus-slide-preview">{carousel}</div>;
+    return (
+      <div className="wh-kubus-slide-preview">
+        <div className="bg-card/80 backdrop-blur border border-border rounded-2xl overflow-hidden">
+          <div className="px-5 py-5">{slide.content}</div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -3137,7 +3188,37 @@ const KubusPage = ({ previewMode = false }: { previewMode?: boolean }) => {
           {lang==="en" ? "CUBE" : lang==="ja" ? "立方体" : "KUBUS"}
         </h1>
         <p className="text-white/50 text-xs text-center mb-6 font-body">{t.subtitle}</p>
-        {carousel}
+        <div className="flex items-center justify-center gap-1.5 mb-5 flex-wrap">
+          {slides.map((_, i) => (
+            <button key={i} onClick={() => { playPopSound(); setCurrentSlide(i); }}
+              className={`rounded-full transition-all duration-300 cursor-pointer ${
+                i === currentSlide ? "w-6 h-2.5 bg-primary" : "w-2.5 h-2.5 bg-slate-600 hover:bg-slate-400"
+              }`} />
+          ))}
+        </div>
+        <div className="bg-card/80 backdrop-blur border border-border rounded-2xl overflow-hidden mb-5">
+          <div className={`flex items-center gap-3 px-5 py-4 border-b border-border/50 ${isDark ? "bg-slate-800/40" : "bg-gray-100/80"}`}>
+            <span className="text-2xl">{slide.icon}</span>
+            <div className="flex-1 min-w-0">
+              <p className={`text-[10px] font-body uppercase tracking-widest ${isDark ? "text-white/40" : "text-slate-500"}`}>
+                {t.slideLabel} {currentSlide + 1} / {totalSlides}
+              </p>
+              <h2 className={`font-display text-sm font-bold ${isDark ? "text-white" : "text-slate-800"}`}>{slide.title}</h2>
+            </div>
+          </div>
+          <div className="px-5 py-5">{slide.content}</div>
+        </div>
+        <div className="flex items-center justify-between gap-3 mb-8">
+          <button onClick={goPrev} disabled={currentSlide === 0}
+            className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold font-body rounded-xl transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed ${isDark ? "bg-slate-800/60 border border-slate-600 text-white/70 hover:bg-slate-700/60" : "bg-gray-100 border border-gray-300 text-slate-600 hover:bg-gray-200"}`}>
+            {t.prev}
+          </button>
+          <span className={`text-xs font-body ${isDark ? "text-white/30" : "text-slate-400"}`}>{currentSlide + 1} / {totalSlides}</span>
+          <button onClick={goNext} disabled={currentSlide === totalSlides - 1}
+            className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold font-body bg-primary/20 border border-primary/50 text-primary rounded-xl hover:bg-primary/30 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
+            {t.next}
+          </button>
+        </div>
         <div className="text-center">
           <button onClick={() => { playPopSound(); navigate("/buku-animasi-matematika/bangun-ruang-sisi-datar"); }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body">
