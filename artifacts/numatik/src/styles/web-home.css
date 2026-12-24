@@ -459,10 +459,12 @@
   overflow-y: hidden;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  pointer-events: none;
   border: 1px solid var(--wh-line);
   border-radius: var(--wh-radius-card);
   background: var(--wh-card);
   box-shadow: var(--wh-shadow);
+  touch-action: pan-x pan-y;
 }
 
 .wh-feature-band--book-slides .wh-kubus-slide-preview::-webkit-scrollbar {
