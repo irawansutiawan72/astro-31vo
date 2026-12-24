@@ -97,6 +97,7 @@ const WebMenuInfo = () => {
         description={t("menu.webInfo.description")}
       />
       <HomeGameCarousel games={gameItems} isIndonesian={isIndonesian} />
+      <HomeAiSection description={isIndonesian && aiItem ? aiItem.description : t("menu.webHome.ai.description")} />
 
       <HomeFeatureRow
         title={book.title}
@@ -106,15 +107,6 @@ const WebMenuInfo = () => {
         path="buku-animasi"
         variant="book"
         image="/home/preview-buku-animasi.webp"
-      />
-      <HomeFeatureRow
-        title={practice.title}
-        eyebrow={t("menu.webHome.features.practice.eyebrow")}
-        description={practice.description}
-        buttonLabel={t("menu.webHome.features.practice.button")}
-        path="tugas-latihan-mandiri"
-        variant="practice"
-        image="/home/preview-tugas-latihan-mandiri.webp"
       />
       <HomeFeatureRow
         title={exam.title === "TKA" ? "Tes Kemampuan Akademik" : exam.title}
@@ -135,9 +127,18 @@ const WebMenuInfo = () => {
         variant="olympiad"
         image="/home/preview-olimpiade.webp"
       />
+      <HomeFeatureRow
+        title={practice.title}
+        eyebrow={t("menu.webHome.features.practice.eyebrow")}
+        description={practice.description}
+        buttonLabel={t("menu.webHome.features.practice.button")}
+        path="tugas-latihan-mandiri"
+        variant="practice"
+        image="/home/preview-tugas-latihan-mandiri.webp"
+        alternate
+      />
 
       <HomeFeaturedMenus descriptions={menuDescriptions} isIndonesian={isIndonesian} />
-      <HomeAiSection description={isIndonesian && aiItem ? aiItem.description : t("menu.webHome.ai.description")} />
       <HomeDevices
         laptopImage="/home/device-laptop.webp"
         tabletImage="/home/device-tablet.webp"

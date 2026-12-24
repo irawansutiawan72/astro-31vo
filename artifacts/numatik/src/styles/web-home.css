@@ -219,12 +219,24 @@
   background: transparent;
 }
 
+.wh-game-carousel-band .wh-container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
 .wh-game-carousel-heading {
   margin-bottom: 8px;
+  padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px));
 }
 
 .wh-center {
   text-align: center;
+}
+
+.wh-center > :is(.wh-title, .wh-lead) {
+  width: 100%;
+  max-width: 1100px;
 }
 
 .wh-eyebrow {
@@ -749,10 +761,19 @@
   min-width: 0;
   gap: 18px;
   overflow-x: auto;
-  padding: 8px 8px 22px;
+  padding: 8px max(18px, env(safe-area-inset-left, 0px)) 22px max(18px, env(safe-area-inset-right, 0px));
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.wh-game-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
 }
 
 .wh-game-track::-webkit-scrollbar {
@@ -883,11 +904,11 @@
 }
 
 .wh-carousel-arrow--previous {
-  left: -12px;
+  left: 12px;
 }
 
 .wh-carousel-arrow--next {
-  right: -12px;
+  right: 12px;
 }
 
 .wh-level-tabs {
@@ -1936,7 +1957,7 @@
   }
 
   .wh-game-card {
-    flex-basis: 74%;
+    flex-basis: 270px;
   }
 
   .wh-carousel-arrow {
@@ -1945,11 +1966,11 @@
   }
 
   .wh-carousel-arrow--previous {
-    left: -5px;
+    left: 12px;
   }
 
   .wh-carousel-arrow--next {
-    right: -5px;
+    right: 12px;
   }
 
   .wh-featured-grid {
@@ -2016,6 +2037,20 @@
 .wh-home .wh-band {
   margin: 10px;
   border-radius: var(--wh-radius-card);
+}
+
+.wh-home .wh-game-carousel-band {
+  width: calc(100% - 64px);
+  margin: 0;
+  margin-inline: 32px;
+  border-radius: 0;
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .wh-home .wh-game-carousel-band {
+    width: calc(100% - 64px);
+    margin-inline: 32px;
+  }
 }
 
 .wh-home .wh-hero,

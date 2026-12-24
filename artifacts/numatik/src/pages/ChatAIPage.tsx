@@ -14,6 +14,7 @@ type Message = {
   text: string;
   imageUrl?: string;
   fileName?: string;
+  isTyping?: boolean;
 };
 
 const formatText = (text: string) => {
@@ -29,6 +30,44 @@ const formatText = (text: string) => {
       </span>
     );
   });
+};
+
+const TypingText = ({ text, onComplete }: { text: string; onComplete: () => void }) => {
+  const [visibleLength, setVisibleLength] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleLength(text.length);
+      onComplete();
+      return;
+    }
+
+    let cancelled = false;
+    let nextLength = 0;
+    const timer = window.setInterval(() => {
+      if (cancelled) return;
+      nextLength = Math.min(text.length, nextLength + 1);
+      setVisibleLength(nextLength);
+      if (nextLength >= text.length) {
+        window.clearInterval(timer);
+        onComplete();
+      }
+    }, 16);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [text, onComplete]);
+
+  return (
+    <>
+      {formatText(text.slice(0, visibleLength))}
+      {visibleLength < text.length && (
+        <span aria-hidden="true" className="inline-block w-[2px] h-[1em] ml-0.5 align-text-bottom bg-current animate-pulse" />
+      )}
+    </>
+  );
 };
 
 const ChatAIPage = () => {
@@ -159,13 +198,14 @@ const ChatAIPage = () => {
       if (!res.ok) throw new Error(`AI chat error: ${res.status}`);
       const data = await res.json();
       const responseText = data.text ?? t("chatAI.noResponse");
-      setMessages((prev) => [...prev, { role: "model", text: responseText }]);
+      setMessages((prev) => [...prev, { role: "model", text: responseText, isTyping: true }]);
     } catch {
       setMessages((prev) => [
         ...prev,
         {
           role: "model",
           text: t("chatAI.errorMsg"),
+          isTyping: true,
         },
       ]);
     } finally {
@@ -373,9 +413,24 @@ const ChatAIPage = () => {
                   ? isLight
                     ? "bg-white/85 border border-sky-200/60 text-sky-900 rounded-tl-sm shadow-[0_4px_20px_rgba(14,165,233,0.12)]"
                     : "bg-[#0d1627]/95 border border-cyan-500/15 text-white/90 rounded-tl-sm shadow-[0_4px_20px_rgba(6,182,212,0.08)]"
-                  : "bg-gradient-to-br from-violet-600 to-blue-600 border border-violet-400/30 text-white rounded-tr-sm shadow-[0_4px_20px_rgba(139,92,246,0.25)]"
+                  : isLight
+                    ? "bg-white/90 border border-sky-200/70 text-sky-900 rounded-tr-sm shadow-[0_4px_20px_rgba(14,165,233,0.12)]"
+                    : "bg-gradient-to-br from-violet-600 to-blue-600 border border-violet-400/30 text-white rounded-tr-sm shadow-[0_4px_20px_rgba(139,92,246,0.25)]"
               }`}>
-                <div className="whitespace-pre-wrap break-words">{formatText(msg.text)}</div>
+                <div className="whitespace-pre-wrap break-words">
+                  {msg.isTyping
+                    ? (
+                      <TypingText
+                        text={msg.text}
+                        onComplete={() => {
+                          setMessages((prev) => prev.map((message, messageIndex) =>
+                            messageIndex === i ? { ...message, isTyping: false } : message,
+                          ));
+                        }}
+                      />
+                    )
+                    : formatText(msg.text)}
+                </div>
               </div>
             </div>
           </motion.div>

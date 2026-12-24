@@ -1,5 +1,5 @@
 import { useCallback, useId, useRef } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import HomePreview from "./HomePreview";
 import type { HomeGameItem } from "./homeTypes";
@@ -29,6 +29,9 @@ const HomeGameCarousel = ({ games: _games }: HomeGameCarouselProps) => {
   const { t } = useTranslation();
   const idPrefix = useId().replaceAll(":", "");
   const trackRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef({ pointerId: -1, startX: 0, startScrollLeft: 0, moved: false });
+  const suppressClickRef = useRef(false);
+  const suppressClickTimerRef = useRef<number | undefined>(undefined);
 
   const scrollByCards = useCallback((direction: number) => {
     const track = trackRef.current;
@@ -44,6 +47,46 @@ const HomeGameCarousel = ({ games: _games }: HomeGameCarouselProps) => {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       scrollByCards(event.key === "ArrowRight" ? 1 : -1);
+    }
+  };
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    const track = event.currentTarget;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: track.scrollLeft,
+      moved: false,
+    };
+    track.setPointerCapture(event.pointerId);
+    track.classList.add("is-dragging");
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== event.pointerId) return;
+    const distance = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) > 4) drag.moved = true;
+    if (!drag.moved) return;
+    event.preventDefault();
+    event.currentTarget.scrollLeft = drag.startScrollLeft - distance;
+  };
+
+  const finishPointerDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== event.pointerId) return;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    event.currentTarget.classList.remove("is-dragging");
+    dragRef.current.pointerId = -1;
+    if (drag.moved) {
+      suppressClickRef.current = true;
+      window.clearTimeout(suppressClickTimerRef.current);
+      suppressClickTimerRef.current = window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 300);
     }
   };
 
@@ -74,6 +117,17 @@ const HomeGameCarousel = ({ games: _games }: HomeGameCarouselProps) => {
             aria-label={t("menu.webHome.games.title")}
             tabIndex={0}
             onKeyDown={handleTrackKeyDown}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishPointerDrag}
+            onPointerCancel={finishPointerDrag}
+            onClickCapture={(event) => {
+              if (!suppressClickRef.current) return;
+              event.preventDefault();
+              event.stopPropagation();
+              suppressClickRef.current = false;
+            }}
+            onDragStart={(event) => event.preventDefault()}
           >
             {HOME_CAROUSEL_GAMES.map((game, index) => (
               <a

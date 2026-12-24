@@ -13,7 +13,7 @@ const HomeAiSection = ({ description }: HomeAiSectionProps) => {
 
   return (
     <section className="wh-band" aria-labelledby={headingId}>
-      <div className="wh-container wh-feature-row wh-ai-row">
+      <div className="wh-container wh-feature-row wh-feature-row--alternate wh-ai-row">
         <div className="wh-feature-visual">
           <WebHomeVideo poster="/home/numatik-ai-video-poster.webp" />
         </div>
