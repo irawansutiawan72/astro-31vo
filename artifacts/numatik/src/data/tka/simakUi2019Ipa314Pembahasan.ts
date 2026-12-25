@@ -70,6 +70,20 @@ export const simakUi2019Ipa314Discussions: Record<
                                           ? "Energi kinetik maksimum elektron foto sama dengan selisih energi foton dan fungsi kerja logam. Kecepatan elektron diperoleh dari lintasan melingkar akibat gaya magnet."
                                           : number === 35
                                             ? "Frekuensi osilasi ditentukan oleh massa beban dan konstanta efektif seluruh rangkaian pegas. Pertambahan panjang saat tarikan awal menentukan konstanta efektifnya."
+                                            : number === 36
+                                              ? "Pada ketinggian orbit yang sama, kelajuan satelit geostasioner sama dan tidak bergantung pada massa. Tanpa gaya gravitasi, keduanya mempertahankan gerak lurus beraturan."
+                                              : number === 37
+                                                ? "Untuk benda silinder yang terapung, gaya apung sama dengan berat benda; volume air yang dipindahkan adalah luas alas dikali tinggi bagian yang terendam."
+                                                : number === 38
+                                                  ? "Saat bola-bola menempel pada gasing, momentum sudut terhadap sumbu rotasi tetap. Momen inersia akhir mencakup rotasi setiap bola terhadap pusatnya dan kontribusi posisi pusat bola terhadap sumbu gasing."
+                                                  : number === 39
+                                                    ? "Untuk hambatan pemanas tetap, daya listrik sebanding dengan kuadrat tegangan. Karena energi kalor yang dibutuhkan sama, waktu pemanasan berbanding terbalik dengan dayanya."
+                                                    : number === 40
+                                                      ? "Dalam mesin kalor, kalor yang diserap terbagi menjadi kerja yang dihasilkan dan kalor yang dilepas ke reservoir dingin. Siklus Carnot memiliki dua proses isotermis dan dua proses adiabatis."
+                                                      : number === 41
+                                                        ? "Teorema usaha-energi menghubungkan kerja resultan dengan perubahan energi kinetik. Penurunan energi kinetik berarti kerja resultan negatif."
+                                                        : number === 42
+                                                          ? "Untuk rongga dalam konduktor pada kesetimbangan elektrostatis, medan listrik di dalam rongga nol dan tidak ada muatan pada permukaan bagian dalam; kelebihan muatan berada pada permukaan luar."
             : `Soal ${subject} ini diuji dari konsep inti yang tercantum pada naskah dan hubungan antarbesaran yang relevan.`,
         trick:
           number === 1
@@ -124,6 +138,20 @@ export const simakUi2019Ipa314Discussions: Record<
                                           ? "Samakan gaya Lorentz dengan gaya sentripetal untuk mendapatkan kecepatan elektron, lalu masukkan ke persamaan efek fotolistrik."
                                           : number === 35
                                             ? "Gunakan pertambahan panjang total rangkaian untuk memperoleh $k_{\\mathrm{ef}}$; simpangan awal beban hanya mengatur amplitudo."
+                                            : number === 36
+                                              ? "Bandingkan kelajuan orbitnya—jangan samakan massa yang lebih besar dengan jarak tempuh yang lebih jauh."
+                                              : number === 37
+                                                ? "Gunakan massa jenis air $\\rho_0$ pada gaya apung; $\\rho$ adalah massa jenis benda dan tidak menentukan tinggi terendam jika massanya sudah diketahui."
+                                                : number === 38
+                                                  ? "Jangan perlakukan bola sebagai titik massa saja; tambahkan momen inersia bola pejal pada pusat massanya dengan teorema sumbu sejajar."
+                                                  : number === 39
+                                                    ? "Tegangan menjadi setengah, bukan daya. Untuk hambatan tetap, daya menjadi seperempat sehingga waktu pemanasan menjadi empat kali."
+                                                    : number === 40
+                                                      ? "Pisahkan kebenaran pernyataan dan alasan dari hubungan sebab-akibatnya; alasan yang benar belum tentu menjadi penjelasan langsung bagi pernyataan."
+                                                      : number === 41
+                                                        ? "Bandingkan energi kinetik awal dan akhir, lalu gunakan $W_{\\mathrm{net}}=K_2-K_1$ untuk menentukan tanda kerja."
+                                                        : number === 42
+                                                          ? "Periksa kedua klausa alasan dengan sifat pelindung elektrostatis konduktor dan distribusi muatannya; keduanya mendukung pernyataan bahwa orang di dalam rongga tidak tersetrum."
             : "Catat diketahui dan ditanyakan, ubah satuan bila perlu, pilih rumus yang paling langsung, lalu uji hasil dengan pilihan jawaban.",
         steps:
           number === 1
@@ -316,6 +344,56 @@ export const simakUi2019Ipa314Discussions: Record<
                                                   "Frekuensi biasa $f=\\frac{\\omega}{2\\pi}=\\frac{1}{2\\pi}\\sqrt{\\frac{4000}{0{,}03}}\\approx58{,}1\\,\\mathrm{Hz}$.",
                                                   "Dibulatkan ke pilihan terdekat, frekuensinya $60\\,\\mathrm{Hz}$, yaitu pilihan C. Tarikan tambahan $6\\,\\mathrm{cm}$ menentukan amplitudo, bukan frekuensi getaran.",
                                                 ]
+                                              : number === 36
+                                                ? [
+                                                    "Untuk satelit yang mengorbit pada jari-jari $r$ yang sama, gravitasi menyediakan gaya sentripetal: $\\frac{GMm}{r^2}=\\frac{mv^2}{r}$.",
+                                                    "Massa satelit tercoret, sehingga $v=\\sqrt{\\frac{GM}{r}}$ tidak bergantung pada massa. Karena kedua satelit berada pada ketinggian yang sama, $v_A=v_B$.",
+                                                    "Ketika gravitasi menghilang, gaya resultan menjadi nol. Menurut Hukum I Newton, masing-masing satelit bergerak lurus dengan kelajuan orbitnya yang tetap.",
+                                                    "Dalam waktu yang sama, keduanya menempuh jarak $s=vt$ yang sama. Jadi jawabannya C, keduanya sama.",
+                                                  ]
+                                                : number === 37
+                                                  ? [
+                                                      "Benda memiliki massa jenis $\\rho$ lebih kecil daripada air, sehingga terapung. Pada keadaan setimbang, gaya apung sama dengan berat benda.",
+                                                      "Jika tinggi bagian yang terendam adalah $h$, volume air yang dipindahkan adalah $V=Ah$. Gaya apungnya $F_A=\\rho_0gAh$.",
+                                                      "Setarakan dengan berat benda: $\\rho_0gAh=mg$. Setelah menyederhanakan $g$, diperoleh $h=\\frac{m}{\\rho_0A}$.",
+                                                      "Rumus tersebut sesuai dengan pilihan E. Massa jenis benda $\\rho$ tidak muncul karena massa $m$ sudah diberikan.",
+                                                    ]
+                                                  : number === 38
+                                                    ? [
+                                                        "Sebelum bola-bola menempel, momentum sudut gasing terhadap sumbu rotasinya adalah $L_i=I_i\\omega_i=(10)(10)=100\\,\\mathrm{kg\\,m^2/s}$.",
+                                                        "Kedua bola pejal identik memiliki massa $M=5{,}0\\,\\mathrm{kg}$, jari-jari $a=0{,}20\\,\\mathrm{m}$, dan pusat masing-masing berjarak $d=0{,}50\\,\\mathrm{m}$ dari sumbu gasing, seperti ditunjukkan pada gambar.",
+                                                        "Momen inersia satu bola terhadap sumbu gasing diperoleh dari teorema sumbu sejajar: $I_{1}=I_{\\mathrm{pusat}}+Md^2=\\frac25Ma^2+Md^2=\\frac25(5)(0{,}20)^2+5(0{,}50)^2=1{,}33\\,\\mathrm{kg\\,m^2}$.",
+                                                        "Momen inersia total setelah kedua bola menempel adalah $I_f=10+2(1{,}33)=12{,}66\\,\\mathrm{kg\\,m^2}$. Tidak ada torsi eksternal terhadap sumbu, sehingga $I_i\\omega_i=I_f\\omega_f$.",
+                                                        "Maka $\\omega_f=\\frac{100}{12{,}66}\\approx7{,}9\\,\\mathrm{rad/s}$. Jadi jawabannya B.",
+                                                      ]
+                                                    : number === 39
+                                                      ? [
+                                                          "Spesifikasi pemanas pada $220\\,\\mathrm{V}$ adalah $P_1=1000\\,\\mathrm{W}$. Untuk hambatan tetap, $P=\\frac{V^2}{R}$, sehingga daya berubah menurut kuadrat tegangan.",
+                                                          "Ketika tegangan diturunkan menjadi $V_2=110\\,\\mathrm{V}=\\frac12V_1$, daya barunya $P_2=P_1\\left(\\frac{V_2}{V_1}\\right)^2=1000\\left(\\frac{110}{220}\\right)^2=250\\,\\mathrm{W}$.",
+                                                          "Kalor yang diperlukan untuk memanaskan air sampai mendidih dianggap sama pada kedua kondisi. Karena $Q=Pt$, maka $P_1t_1=P_2t_2$.",
+                                                          "Dengan $t_1=15$ menit, diperoleh $t_2=\\frac{P_1}{P_2}t_1=\\frac{1000}{250}(15)=60$ menit.",
+                                                          "Jadi waktu yang diperlukan adalah $60$ menit, yaitu pilihan D. Tanda pada pilihan B di gambar tidak sesuai dengan perhitungan untuk hambatan pemanas tetap.",
+                                                        ]
+                                                      : number === 40
+                                                        ? [
+                                                            "Pernyataan benar. Pada mesin kalor, hukum pertama termodinamika memberi $Q_H=W+Q_C$, dengan $Q_H$ kalor yang diserap, $W$ kerja yang dihasilkan, dan $Q_C$ kalor yang dilepas ke reservoir bersuhu lebih rendah. Karena $Q_C>0$, tidak semua kalor yang masuk menjadi kerja.",
+                                                            "Alasan juga benar. Siklus Carnot terdiri atas dua proses isotermis dan dua proses adiabatis.",
+                                                            "Namun, alasan hanya menyebutkan jenis proses dalam siklus Carnot. Pernyataan tersebut dijelaskan oleh adanya kalor yang dilepas ke reservoir dingin dan batas konversi kalor menjadi kerja, bukan semata-mata oleh jumlah proses isotermis dan adiabatis.",
+                                                            "Jadi pernyataan dan alasan benar, tetapi tidak menunjukkan hubungan sebab-akibat. Sesuai Petunjuk B, jawabannya B.",
+                                                          ]
+                                                        : number === 41
+                                                          ? [
+                                                              "Pernyataan benar: mobil mengalami perlambatan dan kecepatannya turun dari $v_1$ menjadi $v_2$.",
+                                                              "Alasan benar: karena $v_1>v_2$, energi kinetik awal $K_1=\\frac12mv_1^2$ lebih besar daripada energi kinetik akhir $K_2=\\frac12mv_2^2$.",
+                                                              "Menurut teorema usaha-energi, kerja resultan $W_{\\mathrm{net}}=\\Delta K=K_2-K_1$. Karena $K_2<K_1$, maka $W_{\\mathrm{net}}<0$.",
+                                                              "Alasan secara langsung menjelaskan tanda negatif kerja pada pernyataan. Jadi keduanya benar dan berhubungan sebab-akibat; sesuai Petunjuk B, jawabannya A.",
+                                                            ]
+                                                          : number === 42
+                                                            ? [
+                                                                "Pernyataan benar. Pada kesetimbangan elektrostatis, medan listrik di dalam rongga konduktor bernilai nol, sehingga orang di dalamnya tidak mengalami medan listrik yang dapat menyebabkan tersetrum saat menyentuh dinding bagian dalam.",
+                                                                "Alasan benar. Medan listrik di dalam rongga nol dan tidak ada muatan pada permukaan bagian dalam bola; kelebihan muatan konduktor berada di permukaan luarnya.",
+                                                                "Alasan menjelaskan pernyataan: rongga terlindung secara elektrostatis dan tidak ada muatan di permukaan dalam yang menimbulkan beda potensial pada orang tersebut. Jadi pernyataan dan alasan benar serta berhubungan sebab-akibat; sesuai Petunjuk B jawabannya A.",
+                                                              ]
             : subject === "Matematika IPA"
             ? [
                 "Identifikasi jenis permasalahan dan tuliskan model matematikanya.",
