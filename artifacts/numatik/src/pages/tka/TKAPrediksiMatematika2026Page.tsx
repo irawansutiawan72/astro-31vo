@@ -143,13 +143,19 @@ export const TKAPrediksiMatematikaPage = ({
         </>
       );
     }
-    return question.answers
-      .map((answer, index) =>
-        `Pernyataan ${index + 1}: ${answer
-      ? question.trueFalseLabels?.true ?? "Benar"
-      : question.trueFalseLabels?.false ?? "Salah"}`,
+    const statementResults = question.answers
+      .map(
+        (answer, index) =>
+          `Pernyataan ${index + 1}: ${
+            answer
+              ? question.trueFalseLabels?.true ?? "Benar"
+              : question.trueFalseLabels?.false ?? "Salah"
+          }`,
       )
       .join(" · ");
+    return question.answerOption === undefined
+      ? statementResults
+      : `${String.fromCharCode(65 + question.answerOption)}. ${statementResults}`;
   };
 
   const choiceClass = (

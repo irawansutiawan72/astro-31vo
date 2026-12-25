@@ -98,6 +98,15 @@ const fractionalExponentExplanation: Record<Language, string> = {
   ru: "Свойства степеней показывают, что возведение значения со степенью 1/n в степень n возвращает исходное значение. Извлечение корня — обратная операция возведению в степень, поэтому степень 1/n обозначает корень n-й степени. Значит, степень m/n означает сначала извлечь корень n-й степени, затем возвести результат в степень m. Подкоренное выражение для корня чётной степени должно быть неотрицательным.",
 };
 
+const fractionalRootDefinition: Record<Language, string> = {
+  id: "Bentuk akar merupakan cara menuliskan pangkat pecahan: pangkat 1/n berarti akar ke-n, sedangkan pangkat m/n berarti akar ke-n dari a^m. Untuk n genap, a harus nonnegatif.",
+  en: "A radical is a way to write a fractional exponent: exponent 1/n means the nth root, while m/n means the nth root of a^m. For even n, a must be nonnegative.",
+  "ms-MY": "Bentuk punca ialah cara menulis kuasa pecahan: kuasa 1/n bermaksud punca ke-n, manakala m/n bermaksud punca ke-n bagi a^m. Jika n genap, a mestilah bukan negatif.",
+  ja: "根号は分数指数を表す書き方です。指数 1/n は n 乗根、指数 m/n は a^m の n 乗根を表します。n が偶数のとき、a は 0 以上でなければなりません。",
+  "zh-CN": "根式是分数指数的一种写法：指数 1/n 表示 n 次方根，指数 m/n 表示 a^m 的 n 次方根。n 为偶数时，a 必须非负。",
+  ru: "Радикал — это способ записать дробную степень: степень 1/n означает корень n-й степени, а m/n — корень n-й степени из a^m. При чётном n число a должно быть неотрицательным.",
+};
+
 const variableExampleLabels: Record<Language, string> = {
   id: "Contoh dengan variabel",
   en: "Variable example",
@@ -214,6 +223,8 @@ const SmaBentukAkarPage = () => {
 
           <Section id="meaning" title={t.meaning} icon={<Target className="h-5 w-5" />} color="green" open={expanded.includes("meaning")} onToggle={toggle}>
             <div className="rounded-xl border border-green-400/25 bg-green-500/10 p-4">
+              <p className="text-sm leading-relaxed text-white/80">{fractionalRootDefinition[language]}</p>
+              <BlockMath math="a^{\frac{1}{n}}=\sqrt[n]{a},\quad a^{\frac{m}{n}}=\sqrt[n]{a^m}=\left(\sqrt[n]{a}\right)^m" />
               <p className="text-sm leading-relaxed text-white/80">
                 Bentuk akar adalah akar dari suatu bilangan yang tidak dapat disederhanakan menjadi bilangan rasional. Secara umum:
               </p>
