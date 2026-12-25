@@ -496,7 +496,9 @@ export const TKAPrediksiMatematikaPage = ({
                             <img
                               src={question.optionImages[index]}
                               alt={`${String.fromCharCode(65 + index)}. ${option}`}
-                              className="mx-auto max-h-14 max-w-full object-contain"
+                              className={`mx-auto ${
+                                question.number === 49 ? "max-h-48" : "max-h-14"
+                              } max-w-full object-contain`}
                             />
                           ) : (
                             question.kind === "single" && question.optionMath?.[index] ? (

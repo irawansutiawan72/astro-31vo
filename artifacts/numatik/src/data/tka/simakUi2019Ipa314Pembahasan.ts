@@ -84,6 +84,38 @@ export const simakUi2019Ipa314Discussions: Record<
                                                         ? "Teorema usaha-energi menghubungkan kerja resultan dengan perubahan energi kinetik. Penurunan energi kinetik berarti kerja resultan negatif."
                                                         : number === 42
                                                           ? "Untuk rongga dalam konduktor pada kesetimbangan elektrostatis, medan listrik di dalam rongga nol dan tidak ada muatan pada permukaan bagian dalam; kelebihan muatan berada pada permukaan luar."
+                                                          : number === 43
+                                                            ? "Kisi difraksi memisahkan panjang gelombang berdasarkan sudut difraksinya; jarak celah kisi dapat dihitung dari banyak celah per satuan panjang."
+                                                            : number === 44
+                                                              ? "Rekoil senapan dan penembak mengikuti interaksi gaya serta kekekalan momentum; energi kimia tembakan tidak membuat energi kinetik sistem kekal."
+                                                              : number === 45
+                                                                ? "Ballast pada lampu tabung membantu penyalaan dengan lonjakan tegangan induksi dan membatasi arus selama lampu beroperasi."
+                                                                : number === 46
+                                                                  ? "Hukum Hess menentukan entalpi reaksi dari selisih jumlah entalpi pembentukan produk dan reaktan."
+                                                                  : number === 47
+                                                                    ? "Hukum Faraday menghubungkan jumlah logam yang diendapkan dengan jumlah elektron, lalu stoikiometri elektrode menentukan gas anoda."
+                                                                    : number === 48
+                                                                      ? "Laju reaksi diperoleh dari hukum laju setelah konsentrasi reaktan dihitung pada saat yang diminta dengan memperhitungkan perbandingan stoikiometri."
+                                                                      : number === 49
+                                                                        ? "Dacron adalah poliester yang unit ulangnya tersusun dari gugus tereftalat dan etilena glikol."
+                                                                        : number === 50
+                                                                          ? "Ion $\\mathrm{Na^+}$, $\\mathrm{Mg^{2+}}$, dan $\\mathrm{Al^{3+}}$ isoelektronik; jari-jari dalam deret ini mengecil saat muatan inti meningkat."
+                                                                          : number === 51
+                                                                            ? "Kepolaran molekul ditentukan oleh resultan momen dipol ikatan dan bentuk molekulnya."
+                                                                            : number === 52
+                                                                              ? "Reaksi pengendapan $\\mathrm{Ag_2CrO_4}$ menggunakan dua mol $\\mathrm{AgNO_3}$ untuk setiap satu mol $\\mathrm{Na_2CrO_4}$."
+                                                                              : number === 53
+                                                                                ? "Komposisi dolomit memberi dua atom karbon untuk setiap satu unit rumus $\\mathrm{CaMg(CO_3)_2}$."
+                                                                                : number === 54
+                                                                                  ? "Tekanan campuran gas ideal diperoleh dari jumlah mol seluruh gas dan hukum gas ideal."
+                                                                                  : number === 55
+                                                                                    ? "Penambahan basa kuat pada penyangga mengubah sebagian asam lemah menjadi basa konjugatnya."
+                                                                                    : number === 56
+                                                                                      ? "Netralisasi sebagian asam format menghasilkan larutan penyangga; saat mol asam dan basa konjugat sama, pH sama dengan $pK_a$."
+                                                                                      : number === 57
+                                                                                        ? "Keasaman asam karboksilat dipengaruhi oleh kekuatan efek induksi penarik elektron halogen dan jarak halogen dari gugus $\\mathrm{-COOH}$."
+                                                                                        : number === 58
+                                                                                          ? "Notasi sel menetapkan oksidasi di kiri dan reduksi di kanan; reaksi sel spontan jika $E^\\circ_{\\mathrm{sel}}>0$."
             : `Soal ${subject} ini diuji dari konsep inti yang tercantum pada naskah dan hubungan antarbesaran yang relevan.`,
         trick:
           number === 1
@@ -152,6 +184,38 @@ export const simakUi2019Ipa314Discussions: Record<
                                                         ? "Bandingkan energi kinetik awal dan akhir, lalu gunakan $W_{\\mathrm{net}}=K_2-K_1$ untuk menentukan tanda kerja."
                                                         : number === 42
                                                           ? "Periksa kedua klausa alasan dengan sifat pelindung elektrostatis konduktor dan distribusi muatannya; keduanya mendukung pernyataan bahwa orang di dalam rongga tidak tersetrum."
+                                                          : number === 43
+                                                            ? "Hitung jarak celah dengan membagi satu sentimeter oleh 500, lalu gunakan persamaan kisi dan bedakan dispersi dari polarisasi."
+                                                            : number === 44
+                                                              ? "Gunakan hukum kekekalan momentum untuk sistem senapan-peluru dan bedakan kekekalan momentum dari kekekalan energi kinetik."
+                                                              : number === 45
+                                                                ? "Ballast membatasi arus; jangan menyimpulkan besarnya rugi daya total hanya dari angka daya nominal lampu."
+                                                                : number === 46
+                                                                  ? "Ubah reaksi pembentukan $\\mathrm{ZnO}$ menjadi satu mol terlebih dahulu, lalu gunakan $\\Delta H^\\circ_{\\mathrm{reaksi}}=\\sum\\Delta H_f^\\circ(\\mathrm{produk})-\\sum\\Delta H_f^\\circ(\\mathrm{reaktan})$."
+                                                                  : number === 47
+                                                                    ? "Mulai dari mol Cu yang mengendap, gunakan $2$ mol elektron per mol Cu dan $4$ mol elektron per mol $\\mathrm{O_2}$."
+                                                                    : number === 48
+                                                                      ? "Perhatikan bahwa konsumsi $\\mathrm{O_2}$ adalah setengah konsumsi $\\mathrm{N_2}$ menurut koefisien reaksi $2:1$."
+                                                                      : number === 49
+                                                                        ? "Putuskan ikatan ester pada unit ulang untuk menemukan pasangan asam dikarboksilat dan diol yang membentuknya."
+                                                                        : number === 50
+                                                                          ? "Pastikan ketiga ion memiliki jumlah elektron yang sama, lalu urutkan berdasarkan nomor atom."
+                                                                          : number === 51
+                                                                            ? "Molekul tetrahedral simetris memiliki resultan dipol nol; bandingkan momen dipol untuk senyawa $\\mathrm{CH_3X}$."
+                                                                            : number === 52
+                                                                              ? "Tentukan pereaksi pembatas menggunakan rasio $1:2$, kemudian bagi mol sisa dengan volume campuran total."
+                                                                              : number === 53
+                                                                                ? "Hitung massa molar dolomit dan fraksi massa karbonnya sebelum mencari massa sampel."
+                                                                                : number === 54
+                                                                                  ? "Ubah setiap massa menjadi mol terlebih dahulu; jangan menjumlahkan massa untuk menentukan tekanan parsial."
+                                                                                  : number === 55
+                                                                                    ? "Mol $\\mathrm{OH^-}$ mengurangi mol asam dan menambah mol basa konjugat dalam jumlah yang sama."
+                                                                                    : number === 56
+                                                                                      ? "Periksa mol asam tersisa dan basa konjugat sesudah netralisasi; gunakan persamaan Henderson–Hasselbalch."
+                                                                                      : number === 57
+                                                                                        ? "Bandingkan senyawa 1–3 berdasarkan jenis halogen, lalu bandingkan letak halogen pada senyawa 4 dengan gugus karboksil."
+                                                                                        : number === 58
+                                                                                          ? "Hitung $E^\\circ_{\\mathrm{sel}}=E^\\circ_{\\mathrm{red,kanan}}-E^\\circ_{\\mathrm{red,kiri}}$ untuk setiap notasi; tanda positif berarti spontan."
             : "Catat diketahui dan ditanyakan, ubah satuan bila perlu, pilih rumus yang paling langsung, lalu uji hasil dengan pilihan jawaban.",
         steps:
           number === 1
@@ -394,6 +458,114 @@ export const simakUi2019Ipa314Discussions: Record<
                                                                 "Alasan benar. Medan listrik di dalam rongga nol dan tidak ada muatan pada permukaan bagian dalam bola; kelebihan muatan konduktor berada di permukaan luarnya.",
                                                                 "Alasan menjelaskan pernyataan: rongga terlindung secara elektrostatis dan tidak ada muatan di permukaan dalam yang menimbulkan beda potensial pada orang tersebut. Jadi pernyataan dan alasan benar serta berhubungan sebab-akibat; sesuai Petunjuk B jawabannya A.",
                                                               ]
+                                                            : number === 43
+                                                              ? [
+                                                                  "Jarak antarcelah kisi dihitung dari $d=\\frac{1\\,\\mathrm{cm}}{500}=\\frac{10^{-2}\\,\\mathrm{m}}{500}=2\\times10^{-5}\\,\\mathrm{m}$, sehingga pernyataan (1) benar.",
+                                                                  "Persamaan kisi difraksi adalah $d\\sin\\theta=n\\lambda$. Untuk orde $n$ dan jarak celah $d$ tertentu, sudut difraksi $\\theta$ bergantung pada panjang gelombang $\\lambda$; pernyataan (2) benar.",
+                                                                  "Kisi mendispersikan warna karena panjang gelombang berbeda mengalami sudut difraksi berbeda, jadi (3) benar. Kisi tidak berfungsi mempolarisasikan gelombang, sehingga (4) salah.",
+                                                                  "Yang benar adalah (1), (2), dan (3). Sesuai Petunjuk C, jawabannya A.",
+                                                                ]
+                                                              : number === 44
+                                                                ? [
+                                                                    "Saat peluru ditembakkan, interaksi gaya antara senapan dan penembak berlangsung dalam selang waktu singkat dan menimbulkan impuls; pernyataan (1) dan (3) benar.",
+                                                                    "Untuk sistem senapan-peluru, momentum total sebelum dan sesudah tembakan tetap jika impuls gaya eksternal diabaikan. Peluru memperoleh momentum ke depan dan senapan memperoleh momentum ke belakang, sehingga (2) benar.",
+                                                                    "Energi kinetik sistem tidak kekal karena energi kimia dari propelan berubah menjadi energi kinetik, panas, bunyi, dan bentuk energi lain. Jadi (4) salah.",
+                                                                    "Pernyataan yang benar adalah (1), (2), dan (3). Sesuai Petunjuk C, jawabannya A.",
+                                                                  ]
+                                                                : number === 45
+                                                                  ? [
+                                                                      "Ballast berperan saat penyalaan: perubahan arus pada induktor menghasilkan lonjakan tegangan yang membantu memulai pelucutan gas dalam tabung. Jadi (1) benar.",
+                                                                      "Angka $10\\,\\mathrm{W}$ pada diagram adalah daya nominal lampu. Tanpa spesifikasi rugi daya ballast, tidak dapat dinyatakan sebagai sifat umum bahwa ballast membuat pemakaian daya selalu lebih besar dari $10\\,\\mathrm{W}$; pernyataan (2) tidak dipilih.",
+                                                                      "Saat tabung menyala, ballast membatasi arus agar lampu beroperasi dengan stabil. Jadi (3) benar, sedangkan (4) salah karena mengalirkan arus bukan fungsi utama ballast.",
+                                                                      "Yang benar adalah (1) dan (3). Sesuai Petunjuk C, jawabannya B.",
+                                                                    ]
+                                                                  : number === 46
+                                                                    ? [
+                                                                        "Setarakan reaksi pembakaran: $\\mathrm{ZnS(s)+\\frac32O_2(g)\\rightarrow ZnO(s)+SO_2(g)}$.",
+                                                                        "Dari reaksi $\\mathrm{2Zn(s)+O_2(g)\\rightarrow2ZnO(s)}$, entalpi pembentukan satu mol $\\mathrm{ZnO}$ adalah $-696{,}0/2=-348{,}0\\,\\mathrm{kJ/mol}$.",
+                                                                        "Gunakan data entalpi pembentukan: $\\Delta H^\\circ=[\\Delta H_f^\\circ(\\mathrm{ZnO})+\\Delta H_f^\\circ(\\mathrm{SO_2})]-\\Delta H_f^\\circ(\\mathrm{ZnS})$.",
+                                                                        "Maka $\\Delta H^\\circ=[-348{,}0+(-296{,}1)]-(-202{,}9)=-441{,}2\\,\\mathrm{kJ/mol}$. Jawabannya C.",
+                                                                      ]
+                                                                    : number === 47
+                                                                      ? [
+                                                                          "Mol Cu yang mengendap di katoda adalah $n_{\\mathrm{Cu}}=\\frac{3{,}175\\,\\mathrm{g}}{63{,}5\\,\\mathrm{g/mol}}=0{,}050\\,\\mathrm{mol}$.",
+                                                                          "Reaksi katoda $\\mathrm{Cu^{2+}+2e^-\\rightarrow Cu}$ menunjukkan bahwa jumlah elektron yang mengalir adalah $n_{e^-}=2(0{,}050)=0{,}100\\,\\mathrm{mol}$.",
+                                                                          "Pada anoda platina, air teroksidasi: $\\mathrm{2H_2O\\rightarrow O_2+4H^++4e^-}$. Jadi $n_{\\mathrm{O_2}}=0{,}100/4=0{,}025\\,\\mathrm{mol}$.",
+                                                                          "Pada STP, $V=nV_m=0{,}025(22{,}4)=0{,}56\\,\\mathrm{L}$. Jawabannya D.",
+                                                                        ]
+                                                                      : number === 48
+                                                                        ? [
+                                                                            "Konsentrasi awal dalam volume $0{,}250\\,\\mathrm{L}$ adalah $[\\mathrm{N_2}]_0=0{,}020/0{,}250=0{,}080\\,\\mathrm{M}$ dan $[\\mathrm{O_2}]_0=0{,}015/0{,}250=0{,}060\\,\\mathrm{M}$.",
+                                                                            "Sebanyak $25\\%$ dari $20\\,\\mathrm{mmol}$ $\\mathrm{N_2}$ bereaksi, yaitu $5\\,\\mathrm{mmol}$. Dari rasio $2\\mathrm{N_2}:1\\mathrm{O_2}$, $2{,}5\\,\\mathrm{mmol}$ $\\mathrm{O_2}$ ikut bereaksi.",
+                                                                            "Sisa reaktan adalah $15\\,\\mathrm{mmol}$ $\\mathrm{N_2}$ dan $12{,}5\\,\\mathrm{mmol}$ $\\mathrm{O_2}$, sehingga konsentrasi akhirnya masing-masing $0{,}060\\,\\mathrm{M}$ dan $0{,}050\\,\\mathrm{M}$.",
+                                                                            "Hukum laju $v=k[\\mathrm{N_2}][\\mathrm{O_2}]$ memberi $v=0{,}75(0{,}060)(0{,}050)=2{,}25\\times10^{-3}\\,\\mathrm{M/s}$. Jawabannya B.",
+                                                                          ]
+                                                                        : number === 49
+                                                                          ? [
+                                                                              "Struktur unit ulang Dacron menunjukkan segmen aromatik tereftalat, $-\\mathrm{CO-C_6H_4-CO}-$, yang terhubung melalui ikatan ester dengan segmen $-\\mathrm{O-CH_2-CH_2-O}-$.",
+                                                                              "Pemutusan ikatan ester pada batas unit ulang menghasilkan asam tereftalat $\\mathrm{HOOC-C_6H_4-COOH}$ dan etana-1,2-diol $\\mathrm{HO-CH_2-CH_2-OH}$.",
+                                                                              "Kedua monomer tersebut membentuk poliester melalui reaksi kondensasi. Dari gambar opsi, pasangan ini adalah pilihan C.",
+                                                                            ]
+                                                                          : number === 50
+                                                                            ? [
+                                                                                "Jumlah elektron tiap ion: $\\mathrm{Na^+}$ memiliki $11-1=10$, $\\mathrm{Mg^{2+}}$ memiliki $12-2=10$, dan $\\mathrm{Al^{3+}}$ memiliki $13-3=10$ elektron.",
+                                                                                "Ketiganya isoelektronik. Semakin besar muatan inti, semakin kuat elektron ditarik ke inti dan semakin kecil jari-jari ion.",
+                                                                                "Urutan jari-jari adalah $\\mathrm{Na^+>Mg^{2+}>Al^{3+}}$, yaitu pilihan A.",
+                                                                              ]
+                                                                            : number === 51
+                                                                              ? [
+                                                                                  "Molekul $\\mathrm{CF_4}$ dan $\\mathrm{CCl_4}$ berbentuk tetrahedral simetris; momen dipol ikatannya saling meniadakan sehingga keduanya nonpolar.",
+                                                                                  "Pada $\\mathrm{CH_3F}$, $\\mathrm{CH_3Br}$, dan $\\mathrm{CH_3I}$ bentuk molekulnya tidak simetris sehingga memiliki momen dipol bersih.",
+                                                                                  "Dari senyawa yang diberikan, momen dipol terbesar adalah milik $\\mathrm{CH_3F}$. Jadi jawabannya A.",
+                                                                                ]
+                                                                              : number === 52
+                                                                                ? [
+                                                                                    "Setarakan reaksi: $\\mathrm{Na_2CrO_4+2AgNO_3\\rightarrow Ag_2CrO_4(s)+2NaNO_3}$.",
+                                                                                    "Mol awal $\\mathrm{Na_2CrO_4}=0{,}300(0{,}05)=0{,}015\\,\\mathrm{mol}$; mol awal $\\mathrm{AgNO_3}=0{,}200(0{,}10)=0{,}020\\,\\mathrm{mol}$.",
+                                                                                    "Untuk menghabiskan seluruh kromat dibutuhkan $0{,}030\\,\\mathrm{mol}$ $\\mathrm{AgNO_3}$, tetapi hanya tersedia $0{,}020\\,\\mathrm{mol}$. Maka $\\mathrm{AgNO_3}$ pereaksi pembatas dan $0{,}010\\,\\mathrm{mol}$ $\\mathrm{Na_2CrO_4}$ bereaksi.",
+                                                                                    "Sisa $\\mathrm{Na_2CrO_4}=0{,}015-0{,}010=0{,}005\\,\\mathrm{mol}$. Volume akhir $0{,}300+0{,}200=0{,}500\\,\\mathrm{L}$, sehingga konsentrasi sisa $0{,}005/0{,}500=0{,}010\\,\\mathrm{M}$. Jawabannya A.",
+                                                                                  ]
+                                                                                : number === 53
+                                                                                  ? [
+                                                                                      "Massa molar $\\mathrm{CaMg(CO_3)_2}=40+24+2(12+3\\cdot16)=184\\,\\mathrm{g/mol}$.",
+                                                                                      "Dalam satu mol dolomit terdapat dua mol atom karbon, bermassa $2(12)=24\\,\\mathrm{g}$. Fraksi massa karbon adalah $24/184$.",
+                                                                                      "Jika karbonnya bermassa $48\\,\\mathrm{mg}$, maka massa dolomit $=48\\left(\\frac{184}{24}\\right)=368\\,\\mathrm{mg}$. Jawabannya E.",
+                                                                                    ]
+                                                                                  : number === 54
+                                                                                    ? [
+                                                                                        "Mol Ar $=20/40=0{,}50\\,\\mathrm{mol}$; massa molar asetilena $\\mathrm{C_2H_2}=2(12)+2(1)=26\\,\\mathrm{g/mol}$ sehingga molnya $13/26=0{,}50\\,\\mathrm{mol}$.",
+                                                                                        "Mol He $=1/4=0{,}25\\,\\mathrm{mol}$. Jadi jumlah mol total $n=0{,}50+0{,}50+0{,}25=1{,}25\\,\\mathrm{mol}$.",
+                                                                                        "Gunakan hukum gas ideal untuk campuran: $P_{\\mathrm{total}}V=nRT$. Maka $P_{\\mathrm{total}}=\\frac{1{,}25RT}{0{,}75}=\\frac53RT$.",
+                                                                                        "Tekanan total adalah $\\frac53RT$, yaitu pilihan D.",
+                                                                                      ]
+                                                                                    : number === 55
+                                                                                      ? [
+                                                                                          "Mol awal asam $\\mathrm{HC_3H_5O_2}=45(0{,}2)=9\\,\\mathrm{mmol}$, sedangkan mol basa konjugat $\\mathrm{C_3H_5O_2^-}=55(0{,}10)=5{,}5\\,\\mathrm{mmol}$.",
+                                                                                          "Mol $\\mathrm{NaOH}=40\\,\\mathrm{mg}/40\\,\\mathrm{mg/mmol}=1\\,\\mathrm{mmol}$. Reaksi netralisasi menghabiskan $1\\,\\mathrm{mmol}$ asam dan membentuk $1\\,\\mathrm{mmol}$ basa konjugat.",
+                                                                                          "Sesudah reaksi, mol asam $=8\\,\\mathrm{mmol}$ dan mol basa konjugat $=6{,}5\\,\\mathrm{mmol}$. Rasio yang diminta adalah $8/6{,}5=16/13$.",
+                                                                                          "Jadi jawabannya D.",
+                                                                                        ]
+                                                                                      : number === 56
+                                                                                        ? [
+                                                                                            "Mol awal $\\mathrm{HCOOH}=0{,}020(0{,}200)=0{,}004\\,\\mathrm{mol}$ dan mol $\\mathrm{NaOH}=0{,}010(0{,}200)=0{,}002\\,\\mathrm{mol}$.",
+                                                                                            "Reaksi netralisasi menyisakan $0{,}002\\,\\mathrm{mol}$ $\\mathrm{HCOOH}$ dan membentuk $0{,}002\\,\\mathrm{mol}$ $\\mathrm{HCOO^-}$.",
+                                                                                            "Dengan persamaan Henderson–Hasselbalch, $\\mathrm{pH}=pK_a+\\log\\frac{[\\mathrm{HCOO^-}]}{[\\mathrm{HCOOH}]}=pK_a$ karena kedua konsentrasi sama.",
+                                                                                            "Maka $\\mathrm{pH}=-\\log(1{,}8\\times10^{-4})=4-\\log1{,}8$, yaitu pilihan E.",
+                                                                                          ]
+                                                                                        : number === 57
+                                                                                          ? [
+                                                                                              "Senyawa 1–3 memiliki halogen pada karbon beta. Efek induksi penarik elektron mengikuti kekuatan $\\mathrm{F>Cl>Br}$, sehingga urutan keasamannya $\\mathrm{FCH_2CH_2COOH>ClCH_2CH_2COOH>BrCH_2CH_2COOH}$.",
+                                                                                              "Karena senyawa 1 bukan yang paling rendah keasamannya, pernyataan (1) salah. Senyawa 2 lebih asam daripada 3, jadi (2) benar; senyawa 3 tidak lebih asam daripada 1, jadi (3) salah.",
+                                                                                              "Pada senyawa 4, atom F terikat pada karbon alfa, lebih dekat ke gugus $\\mathrm{-COOH}$ daripada pada senyawa 1–3. Efek induksinya paling kuat, sehingga pernyataan (4) benar.",
+                                                                                              "Pernyataan yang benar adalah (2) dan (4). Sesuai Petunjuk C, jawabannya C.",
+                                                                                            ]
+                                                                                          : number === 58
+                                                                                            ? [
+                                                                                                "Gunakan $E^\\circ_{\\mathrm{sel}}=E^\\circ_{\\mathrm{red,kanan}}-E^\\circ_{\\mathrm{red,kiri}}$; notasi sel menempatkan anoda di kiri dan katoda di kanan.",
+                                                                                                "Untuk (1), $E^\\circ_{\\mathrm{sel}}=0{,}337-(-2{,}906)=+3{,}243\\,\\mathrm{V}$, jadi spontan. Untuk (2), $E^\\circ_{\\mathrm{sel}}=-0{,}403-(+0{,}337)=-0{,}740\\,\\mathrm{V}$, jadi tidak spontan.",
+                                                                                                "Untuk (3), $E^\\circ_{\\mathrm{sel}}=-0{,}403-(-2{,}906)=+2{,}503\\,\\mathrm{V}$, jadi spontan. Untuk (4), $E^\\circ_{\\mathrm{sel}}=+0{,}337-(-0{,}277)=+0{,}614\\,\\mathrm{V}$, juga spontan.",
+                                                                                                "Jadi (1), (3), dan (4) benar. Kombinasi ini tidak tersedia pada Petunjuk C, sehingga tidak ada opsi yang tepat tanpa memperbaiki soal atau petunjuk.",
+                                                                                              ]
             : subject === "Matematika IPA"
             ? [
                 "Identifikasi jenis permasalahan dan tuliskan model matematikanya.",
