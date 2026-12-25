@@ -89,6 +89,24 @@ const translations: Record<Language, {
   },
 };
 
+const fractionalExponentExplanation: Record<Language, string> = {
+  id: "Aturan pangkat menunjukkan bahwa menaikkan nilai berpangkat 1/n dengan pangkat n mengembalikan nilai semula. Karena akar adalah operasi kebalikannya, pangkat 1/n menyatakan akar ke-n. Jadi, pangkat m/n berarti mengambil akar ke-n lalu memangkatkannya dengan m. Untuk akar berindeks genap, radikannya harus nonnegatif.",
+  en: "The laws of exponents show that raising a value with exponent 1/n to the nth power returns the original value. Since a root is the inverse operation, exponent 1/n represents the nth root. Thus, exponent m/n means taking the nth root and then raising it to m. For an even-indexed root, the radicand must be nonnegative.",
+  "ms-MY": "Hukum indeks menunjukkan bahawa menaikkan nilai berkuasa 1/n kepada kuasa n mengembalikan nilai asal. Oleh sebab punca ialah operasi songsang, kuasa 1/n mewakili punca ke-n. Maka, kuasa m/n bermaksud mengambil punca ke-n kemudian menaikkannya kepada kuasa m. Bagi punca berindeks genap, radikannya mestilah bukan negatif.",
+  ja: "累乗の法則では、指数 1/n の値を n 乗すると元の値に戻ります。根号は累乗の逆演算なので、指数 1/n は n 乗根を表します。したがって、指数 m/n は n 乗根を取ってから m 乗することを表します。偶数乗根では、根号の中身は 0 以上でなければなりません。",
+  "zh-CN": "幂的运算法则表明，将一个数的 1/n 次幂再取 n 次幂会得到原数。开方是乘方的逆运算，因此 1/n 次幂表示 n 次方根。由此，m/n 次幂表示先开 n 次方根，再取 m 次方。偶数次根的被开方数必须非负。",
+  ru: "Свойства степеней показывают, что возведение значения со степенью 1/n в степень n возвращает исходное значение. Извлечение корня — обратная операция возведению в степень, поэтому степень 1/n обозначает корень n-й степени. Значит, степень m/n означает сначала извлечь корень n-й степени, затем возвести результат в степень m. Подкоренное выражение для корня чётной степени должно быть неотрицательным.",
+};
+
+const variableExampleLabels: Record<Language, string> = {
+  id: "Contoh dengan variabel",
+  en: "Variable example",
+  "ms-MY": "Contoh dengan pemboleh ubah",
+  ja: "文字を含む例",
+  "zh-CN": "含变量的例子",
+  ru: "Пример с переменными",
+};
+
 const allSections: SectionId[] = ["intro", "meaning", "fractional", "simplify", "operations", "rationalize", "nested"];
 
 const Section = ({
@@ -140,6 +158,21 @@ const Example = ({
     <div className={`mb-3 text-xs font-bold uppercase tracking-wider text-${color}-400`}>Contoh {number}</div>
     <div className="rounded-lg bg-slate-900/60 p-3 text-sm text-white">{question}</div>
     <div className="mt-3 space-y-2 text-sm leading-relaxed text-white/80">{children}</div>
+  </div>
+);
+
+const VariableExample = ({
+  language,
+  color,
+  children,
+}: {
+  language: Language;
+  color: string;
+  children: ReactNode;
+}) => (
+  <div className={`rounded-xl border border-${color}-400/25 bg-${color}-500/5 p-4`}>
+    <div className={`mb-3 text-xs font-bold uppercase tracking-wider text-${color}-400`}>{variableExampleLabels[language]}</div>
+    <div className="space-y-2 text-sm leading-relaxed text-white/80">{children}</div>
   </div>
 );
 
@@ -203,18 +236,24 @@ const SmaBentukAkarPage = () => {
               <p><strong>{t.step}:</strong> cek apakah radicand merupakan bilangan kuadrat sempurna.</p>
               <p><InlineMath math="\sqrt{16}=4" /> dan <InlineMath math="\sqrt{36}=6" /> bukan bentuk akar, sedangkan <InlineMath math="\sqrt{20}" /> dan <InlineMath math="\sqrt{50}" /> merupakan bentuk akar.</p>
             </Example>
+            <VariableExample language={language} color="green">
+              <BlockMath math="\sqrt{x^2}=|x|,\quad x=2\Longrightarrow \sqrt{x^2+1}=\sqrt{5}" />
+            </VariableExample>
           </Section>
 
           <Section id="fractional" title={t.fractional} icon={<Target className="h-5 w-5" />} color="purple" open={expanded.includes("fractional")} onToggle={toggle}>
-            <p className="text-sm leading-relaxed text-white/80">Bentuk akar dan pangkat pecahan adalah dua cara berbeda untuk menulis konsep yang sama.</p>
+            <p className="text-sm leading-relaxed text-white/80">{fractionalExponentExplanation[language]}</p>
             <div className="rounded-xl border border-purple-400/25 bg-purple-500/10 p-4 text-center">
-              <BlockMath math="a^{\frac{1}{n}}=\sqrt[n]{a}" />
+              <BlockMath math="\left(a^{\frac{1}{n}}\right)^n=a\quad\Longrightarrow\quad a^{\frac{1}{n}}=\sqrt[n]{a}" />
               <BlockMath math="a^{\frac{m}{n}}=\sqrt[n]{a^m}=\left(\sqrt[n]{a}\right)^m" />
             </div>
             <Example number={2} color="purple" question={<>Hitung <InlineMath math="8^{\frac{2}{3}}" />.</>}>
               <p><strong>{t.step} 1:</strong> ubah ke bentuk akar: <InlineMath math="8^{\frac{2}{3}}=\sqrt[3]{8^2}" />.</p>
               <p><strong>{t.result}:</strong> <InlineMath math="\sqrt[3]{64}=4" />.</p>
             </Example>
+            <VariableExample language={language} color="purple">
+              <BlockMath math="x>0,\quad x^{\frac{5}{2}}=\sqrt{x^5}=\left(\sqrt{x}\right)^5=x^2\sqrt{x}" />
+            </VariableExample>
           </Section>
 
           <Section id="simplify" title={t.simplify} icon={<Target className="h-5 w-5" />} color="cyan" open={expanded.includes("simplify")} onToggle={toggle}>
@@ -227,6 +266,9 @@ const SmaBentukAkarPage = () => {
               <p><strong>{t.step} 1:</strong> <InlineMath math="48=16\cdot3" />.</p>
               <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{48}=\sqrt{16\cdot3}=4\sqrt{3}" />.</p>
             </Example>
+            <VariableExample language={language} color="cyan">
+              <BlockMath math="x,y\ge0,\quad \sqrt{72x^4y^3}=\sqrt{36x^4y^2\cdot2y}=6x^2y\sqrt{2y}" />
+            </VariableExample>
           </Section>
 
           <Section id="operations" title={t.operations} icon={<Calculator className="h-5 w-5" />} color="orange" open={expanded.includes("operations")} onToggle={toggle}>
@@ -250,6 +292,9 @@ const SmaBentukAkarPage = () => {
               <p><InlineMath math="\sqrt{12}=2\sqrt{3}" />, <InlineMath math="\sqrt{27}=3\sqrt{3}" />, dan <InlineMath math="\sqrt{48}=4\sqrt{3}" />.</p>
               <p><strong>{t.result}:</strong> <InlineMath math="2\sqrt{3}+3\sqrt{3}-4\sqrt{3}=\sqrt{3}" />.</p>
             </Example>
+            <VariableExample language={language} color="orange">
+              <BlockMath math="x\ge0,\quad 2x\sqrt{3}+5x\sqrt{3}-\sqrt{12x^2}=7x\sqrt{3}-2x\sqrt{3}=5x\sqrt{3}" />
+            </VariableExample>
           </Section>
 
           <Section id="rationalize" title={t.rationalize} icon={<Target className="h-5 w-5" />} color="pink" open={expanded.includes("rationalize")} onToggle={toggle}>
@@ -268,6 +313,9 @@ const SmaBentukAkarPage = () => {
               <p>Kalikan pembilang dan penyebut dengan konjugat <InlineMath math="\sqrt{6}+\sqrt{2}" />.</p>
               <p><strong>{t.result}:</strong> <InlineMath math="2\sqrt{6}+2\sqrt{2}" />.</p>
             </Example>
+            <VariableExample language={language} color="pink">
+              <BlockMath math="x,y\ge0,\ x\ne y,\quad \frac{3}{\sqrt{x}+\sqrt{y}}=\frac{3(\sqrt{x}-\sqrt{y})}{x-y}" />
+            </VariableExample>
           </Section>
 
           <Section id="nested" title={t.nested} icon={<Target className="h-5 w-5" />} color="violet" open={expanded.includes("nested")} onToggle={toggle}>
@@ -280,6 +328,9 @@ const SmaBentukAkarPage = () => {
               <p>Cari <InlineMath math="a+b=5" /> dan <InlineMath math="ab=6" />, yaitu <InlineMath math="a=3,b=2" />.</p>
               <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{5+2\sqrt{6}}=\sqrt{3}+\sqrt{2}" />.</p>
             </Example>
+            <VariableExample language={language} color="violet">
+              <BlockMath math="x,y\ge0,\quad \sqrt{x^2+y^2+2\sqrt{x^2y^2}}=x+y" />
+            </VariableExample>
           </Section>
         </div>
 
