@@ -363,7 +363,6 @@ const SmaGrafikFungsiTrigonometriPage = () => (
       <header className="relative mb-5 overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-gradient-to-br from-[#153b60] via-[#17254a] to-[#39244a] p-5 shadow-2xl shadow-indigo-950/40 sm:p-8 md:p-10">
         <div className="pointer-events-none absolute -right-8 -top-10 h-44 w-44 rounded-full border-[22px] border-cyan-200/10" />
         <div className="relative">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-100/25 bg-cyan-100/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-100"><BookOpen className="h-3.5 w-3.5" /> Ruang untuk Guru · SMA</div>
           <p className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200/80">Trigonometri · Buku Animasi</p>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-black leading-[1.08] text-white sm:text-4xl md:text-5xl">Grafik fungsi trigonometri</h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-cyan-50/75 sm:text-base">Dari gelombang yang berulang sampai kurva tangen yang melonjak: baca pola, lalu ubah bentuknya dengan percaya diri.</p>

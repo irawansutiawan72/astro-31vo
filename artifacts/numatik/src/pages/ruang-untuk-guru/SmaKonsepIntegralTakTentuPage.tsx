@@ -8,7 +8,6 @@ import type { Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 
 const id = {
-  badge: "Ruang untuk Guru · SMA",
   title: "Konsep Integral Tak Tentu dan Sifat-Sifatnya",
   subtitle: "Yuk, pahami antiturunan, keluarga fungsi, dan aturan integral, lalu gunakan konsepnya untuk menyelesaikan soal.",
   openingTitle: "Yuk, hubungkan integral dengan turunan!",
@@ -122,7 +121,6 @@ const id = {
 type T = typeof id;
 
 const en: T = {
-  badge: "Teacher Resources · High School",
   title: "Indefinite Integrals: Concepts and Properties",
   subtitle: "Let's explore antiderivatives, families of functions, and integral rules, then use them to solve problems.",
   openingTitle: "Let's connect integrals and derivatives!",
@@ -234,7 +232,6 @@ const en: T = {
 };
 
 const msMY: T = {
-  badge: "Ruang Guru · Sekolah Menengah Atas",
   title: "Konsep Kamiran Tak Tentu dan Sifat-sifatnya",
   subtitle: "Jom kenali antiterbitan, keluarga fungsi dan peraturan kamiran, kemudian gunakan konsep ini untuk menyelesaikan soalan.",
   openingTitle: "Jom hubungkan kamiran dengan terbitan!",
@@ -346,7 +343,6 @@ const msMY: T = {
 };
 
 const ja: T = {
-  badge: "教師向け · 高校",
   title: "不定積分の概念と性質",
   subtitle: "原始関数や関数族、積分の公式を学び、問題を解く力につなげましょう。",
   openingTitle: "さあ、積分と微分をつなげよう！",
@@ -458,7 +454,6 @@ const ja: T = {
 };
 
 const zhCN: T = {
-  badge: "教师空间 · 高中",
   title: "不定积分的概念与性质",
   subtitle: "一起认识原函数、函数族和积分法则，再运用这些概念解决问题。",
   openingTitle: "一起来联系积分与导数！",
@@ -570,7 +565,6 @@ const zhCN: T = {
 };
 
 const ru: T = {
-  badge: "Для учителей · Старшая школа",
   title: "Понятие и свойства неопределённого интеграла",
   subtitle: "Давайте разберём первообразные, семейства функций и правила интегрирования, а затем применим эти понятия при решении задач.",
   openingTitle: "Давайте свяжем интеграл и производную!",
@@ -721,9 +715,6 @@ const SmaKonsepIntegralTakTentuPage = () => {
       <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi" />
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
         <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100">
-            <Sparkles className="h-4 w-4 text-amber-200" aria-hidden="true" /> {t.badge}
-          </div>
           <h1 className="font-display text-3xl font-black leading-tight text-cyan-100 md:text-5xl">{t.title}</h1>
           <p className="mx-auto mt-4 max-w-3xl font-body text-sm leading-relaxed text-white/70 md:text-base">{t.subtitle}</p>
           <div className="mx-auto mt-6 flex max-w-2xl items-start gap-3 rounded-2xl border border-amber-200/20 bg-amber-300/[.07] p-4 text-left">

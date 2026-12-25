@@ -7,10 +7,16 @@ let masterGain: GainNode | null = null;
 
 const ctx = () => {
   if (!audioCtx) {
+    if (typeof window === "undefined" || !("AudioContext" in window)) {
+      throw new Error("Web Audio API is not available");
+    }
     audioCtx = new AudioContext();
     masterGain = audioCtx.createGain();
     masterGain.gain.value = _currentVolume;
     masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === "suspended") {
+    void audioCtx.resume().catch(() => {});
   }
   return audioCtx;
 };
@@ -234,6 +240,11 @@ const SFX_MAP: Record<string, () => void> = {
 
 export const triggerVibration = (pattern: number | number[] = 30) => {
   try {
+    if (
+      typeof navigator === "undefined" ||
+      !navigator.userActivation?.hasBeenActive ||
+      typeof navigator.vibrate !== "function"
+    ) return;
     const saved = localStorage.getItem("numatik-vibration");
     const enabled = saved === null ? true : saved === "true";
     if (enabled && navigator.vibrate) navigator.vibrate(pattern);

@@ -4792,6 +4792,87 @@ html.animations-off *::after {
   text-align: center;
 }
 
+.sma-learning-design .sma-permanent-toggle-control {
+  display: none !important;
+}
+
+/* Bright themes: every SMA animated-book header gets a pale textbook surface.
+   This intentionally overrides page-specific dark gradients, hex backgrounds,
+   and inline header styles so no submaterial is left with an unreadable header. */
+:is(
+    [data-theme="light"],
+    [data-theme="pastel"],
+    [data-theme="forest"],
+    [data-theme="sunset"]
+  )
+  .sma-learning-design
+  header {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(248, 250, 252, 0.98),
+      rgba(236, 254, 255, 0.96) 58%,
+      rgba(245, 243, 255, 0.98)
+    ) !important;
+  border-color: rgba(100, 116, 139, 0.28) !important;
+  color: #172033 !important;
+  box-shadow:
+    0 14px 34px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+:is(
+    [data-theme="light"],
+    [data-theme="pastel"],
+    [data-theme="forest"],
+    [data-theme="sunset"]
+  )
+  .sma-learning-design
+  header
+  :is(h1, h2, h3, p) {
+  color: #172033 !important;
+  text-shadow: none !important;
+}
+
+:is(
+    [data-theme="light"],
+    [data-theme="pastel"],
+    [data-theme="forest"],
+    [data-theme="sunset"]
+  )
+  .sma-learning-design
+  header
+  :is([class*="text-cyan-"], [class*="text-sky-"], [class*="text-blue-"]) {
+  color: #0369a1 !important;
+}
+
+/* Pages that use a direct title instead of a semantic header keep the same
+   pale textbook-title treatment in bright themes. */
+:is(
+    [data-theme="light"],
+    [data-theme="pastel"],
+    [data-theme="forest"],
+    [data-theme="sunset"]
+  )
+  .sma-learning-design
+  main
+  > h1 {
+  width: 100%;
+  border: 1px solid rgba(100, 116, 139, 0.28) !important;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(248, 250, 252, 0.98),
+      rgba(236, 254, 255, 0.96) 58%,
+      rgba(245, 243, 255, 0.98)
+    ) !important;
+  padding: 1.25rem 1rem;
+  color: #0369a1 !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+  text-shadow: none !important;
+}
+
 :is([data-theme="light"], [data-theme="pastel"])
   .animation-submaterial-route
   [class*="bg-slate-9"],
@@ -14048,4 +14129,68 @@ html.light-mode
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* SMA animated-book submaterials: consistent shell inspired by
+   KONSEP DAN SIFAT-SIFAT EKSPONEN. Page content and animations stay intact. */
+.sma-book-animation-route {
+  min-height: 100vh;
+  color: #f8fafc;
+  background: #070b23;
+}
+
+.sma-book-animation-route main {
+  max-width: 48rem !important;
+  padding-bottom: 3.5rem !important;
+  padding-top: 2.5rem !important;
+}
+
+.sma-book-animation-route main > header {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 1.25rem;
+  background: rgba(2, 8, 23, 0.72);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow:
+    0 18px 40px rgba(8, 47, 73, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+.sma-book-animation-route main > header h1 {
+  margin-inline: auto;
+  margin-bottom: 0.5rem;
+  max-width: 44rem;
+  color: #67e8f9;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 800;
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .sma-book-animation-route main > header h1 {
+    font-size: 1.5rem;
+  }
+
+  .sma-book-animation-route main > header {
+    padding: 2.5rem;
+  }
+}
+
+.sma-book-animation-route main > header p {
+  color: rgba(226, 232, 240, 0.62);
+  text-align: center;
+}
+
+.sma-book-animation-route main > section,
+.sma-book-animation-route main > article {
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 1.25rem;
+  background: rgba(2, 8, 23, 0.68);
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.08);
 }

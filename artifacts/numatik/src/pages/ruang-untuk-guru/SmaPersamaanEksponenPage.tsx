@@ -222,11 +222,6 @@ const SmaPersamaanEksponenPage = () => {
     setExpanded((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   };
 
-  const toggleAll = () => {
-    playPopSound();
-    setExpanded((current) => current.length === allSections.length ? [] : allSections);
-  };
-
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
       <Starfield />
@@ -242,7 +237,6 @@ const SmaPersamaanEksponenPage = () => {
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100">
                 <BookOpen className="h-4 w-4" /> Buku Animasi Matematika · SMA
               </div>
-              <p className="mb-2 font-body text-xs font-bold uppercase tracking-[0.22em] text-cyan-200/70">Eksponen dan Logaritma · Ruang untuk Guru</p>
               <h1 className="font-display text-3xl font-black leading-tight text-white md:text-5xl">
                 Persamaan <span className="text-cyan-300 text-glow-cyan">Eksponen</span>
               </h1>
@@ -264,11 +258,8 @@ const SmaPersamaanEksponenPage = () => {
           </div>
         </header>
 
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center gap-3">
           <div className="flex items-center gap-2 font-body text-xs text-white/50"><Sparkles className="h-4 w-4 text-yellow-300" /> Materi visual · warna · animasi · contoh bertahap</div>
-          <button type="button" onClick={toggleAll} className="rounded-full border border-white/15 bg-white/5 px-3 py-2 font-body text-xs text-white/70 transition hover:border-cyan-300/50 hover:text-cyan-100">
-            {expanded.length === allSections.length ? "Tutup semua" : "Buka semua"}
-          </button>
         </div>
 
         <div className="space-y-4">

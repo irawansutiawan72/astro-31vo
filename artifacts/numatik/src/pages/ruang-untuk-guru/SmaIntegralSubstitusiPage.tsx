@@ -9,7 +9,6 @@ import type { Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 
 const id = {
-  badge: "Ruang untuk Guru · SMA",
   title: "Teknik Pengintegralan: Integral Substitusi",
   subtitle: "Yuk, sederhanakan integral dengan mengganti bentuk yang rumit menjadi variabel baru!",
   greeting: "Mari pelajari cara substitusi membantu menyederhanakan integral.",
@@ -152,7 +151,6 @@ const id = {
 type T = typeof id;
 
 const en: T = {
-  badge: "Teacher Resources · High School",
   title: "Integration Techniques: u-Substitution",
   subtitle: "Let's turn a complicated expression into a new variable and make the integral easier!",
   greeting: "Let's see how substitution can simplify integrals.",
@@ -293,7 +291,6 @@ const en: T = {
 };
 
 const msMY: T = {
-  badge: "Ruang Guru · Sekolah Menengah Atas",
   title: "Teknik Pengamiran: Kamiran Penggantian",
   subtitle: "Jom gantikan bentuk yang rumit dengan pemboleh ubah baharu supaya kamiran lebih mudah!",
   greeting: "Mari lihat bagaimana penggantian dapat memudahkan kamiran.",
@@ -434,7 +431,6 @@ const msMY: T = {
 };
 
 const ja: T = {
-  badge: "教師向け · 高校",
   title: "積分の工夫：置換積分",
   subtitle: "複雑な式を新しい変数に置き換えて、積分をすっきり解きましょう！",
   greeting: "置換積分で積分を簡単にする方法を見ていきましょう。",
@@ -575,7 +571,6 @@ const ja: T = {
 };
 
 const zhCN: T = {
-  badge: "教师空间 · 高中",
   title: "积分技巧：换元积分",
   subtitle: "把复杂的表达式换成新变量，让积分计算变简单！",
   greeting: "一起来看看如何用换元法简化积分。",
@@ -716,7 +711,6 @@ const zhCN: T = {
 };
 
 const ru: T = {
-  badge: "Для учителей · Старшая школа",
   title: "Методы интегрирования: замена переменной",
   subtitle: "Заменим сложное выражение новой переменной и упростим интеграл!",
   greeting: "Посмотрим, как замена переменной упрощает интегралы.",
@@ -1027,9 +1021,6 @@ const SmaIntegralSubstitusiPage = () => {
       <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi" />
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
         <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100">
-            <Sparkles className="h-4 w-4 text-amber-200" aria-hidden="true" /> {t.badge}
-          </div>
           <h1 className="font-display text-3xl font-black leading-tight text-cyan-100 md:text-5xl">{t.title}</h1>
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/70 md:text-base">{t.subtitle}</p>
           <p className="mx-auto mt-5 max-w-3xl rounded-2xl border border-amber-200/20 bg-amber-300/[.07] p-4 font-display text-base font-semibold leading-relaxed text-amber-50 md:text-lg">{t.greeting}</p>

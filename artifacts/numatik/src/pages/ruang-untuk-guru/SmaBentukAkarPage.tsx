@@ -160,28 +160,15 @@ const SmaBentukAkarPage = () => {
       <main className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-20 pt-12">
         <header className="mb-8 rounded-[2rem] border border-cyan-300/25 bg-gradient-to-br from-cyan-950/90 via-indigo-950/80 to-fuchsia-950/70 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
           <BookOpen className="mx-auto mb-4 h-10 w-10 text-cyan-300" />
-          <div className="mb-3 inline-flex rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100">
-            Ruang untuk Guru · SMA
-          </div>
           <h1 className="font-display text-2xl font-black leading-tight text-cyan-100 md:text-4xl">{t.title}</h1>
           <p className="mt-3 font-body text-sm text-white/65 md:text-base">{t.subtitle}</p>
         </header>
 
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center gap-3">
           <div className="flex items-center gap-2 text-xs text-white/55">
             <Lightbulb className="h-4 w-4 text-yellow-300" />
             Materi visual · contoh bertahap · siap dipakai mengajar
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              playPopSound();
-              setExpanded((current) => current.length === allSections.length ? [] : allSections);
-            }}
-            className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/70 hover:border-cyan-300/50 hover:text-cyan-100"
-          >
-            {expanded.length === allSections.length ? "Tutup semua" : "Buka semua"}
-          </button>
         </div>
 
         <div className="space-y-4">

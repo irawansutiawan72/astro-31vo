@@ -10,10 +10,16 @@ const getAudioCtx = () => {
 
 let _soundEnabled = true;
 export const setSoundEnabled = (val: boolean) => { _soundEnabled = val; };
+export const getSoundEnabled = () => _soundEnabled;
 
 // Button click sound — plays whichever effect the user has selected
 export const playPopSound = () => {
   if (!_soundEnabled) return;
+  if (
+    typeof navigator !== "undefined" &&
+    navigator.userActivation &&
+    !navigator.userActivation.hasBeenActive
+  ) return;
   playSfxById(getCurrentSfxId());
 };
 

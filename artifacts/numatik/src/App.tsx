@@ -3924,6 +3924,9 @@ const AppInner = () => {
               pathname.startsWith("/buku-animasi-matematika/")
                 ? "book-animation-route"
                 : "",
+              pathname.startsWith("/sma/buku-animasi")
+                ? "sma-book-animation-route"
+                : "",
               /^\/buku-animasi-matematika\/kelas-[789](?:\/.*)?$/.test(pathname)
                 ? "animation-submaterial-route"
                 : "",

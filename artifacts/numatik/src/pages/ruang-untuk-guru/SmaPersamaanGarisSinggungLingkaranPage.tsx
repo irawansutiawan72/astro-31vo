@@ -148,7 +148,6 @@ const SmaPersamaanGarisSinggungLingkaranPage = () => (
         <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full border border-cyan-100/10" />
         <div className="relative max-w-4xl">
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-cyan-200/25 bg-cyan-200/[.08] px-3 py-1.5 font-body text-[10px] font-black uppercase tracking-[.2em] text-cyan-100">Ruang untuk Guru · SMA</span>
             <span className="rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 font-body text-[10px] font-bold uppercase tracking-[.16em] text-slate-300">Buku Animasi Matematika · Persamaan Lingkaran</span>
           </div>
           <div className="mb-3 flex items-center gap-2 text-amber-200"><Sparkles className="h-4 w-4" aria-hidden="true" /><p className="font-body text-xs font-bold uppercase tracking-[.24em]">Saat lingkaran dan garis bertemu di satu titik!</p></div>

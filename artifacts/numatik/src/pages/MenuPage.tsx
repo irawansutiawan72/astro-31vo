@@ -191,7 +191,10 @@ const MenuPage = () => {
     if (updatedPaths) setRecentPaths(updatedPaths);
     if (soundOn) {
       playPopSound();
-      if ("vibrate" in navigator) navigator.vibrate(10);
+      if (
+        navigator.userActivation?.hasBeenActive &&
+        typeof navigator.vibrate === "function"
+      ) navigator.vibrate(10);
     }
   };
 

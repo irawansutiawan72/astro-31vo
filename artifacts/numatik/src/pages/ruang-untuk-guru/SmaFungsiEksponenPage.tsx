@@ -249,10 +249,6 @@ const SmaFungsiEksponenPage = () => {
     setExpanded((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   };
 
-  const toggleAll = () => {
-    setExpanded((current) => current.length === allSections.length ? [] : allSections);
-  };
-
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-hidden gradient-space text-white">
       <Starfield />
@@ -306,14 +302,11 @@ const SmaFungsiEksponenPage = () => {
           </div>
         </header>
 
-        <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center gap-3">
           <div className="flex items-center gap-2 font-body text-xs text-white/50">
             <Sparkles className="h-4 w-4 text-yellow-300" />
             Materi visual · siap dipakai mengajar
           </div>
-          <button type="button" onClick={toggleAll} className="rounded-full border border-white/15 bg-white/5 px-3 py-2 font-body text-xs text-white/70 transition hover:border-cyan-300/50 hover:text-cyan-100">
-            {expanded.length === allSections.length ? "Tutup semua" : "Buka semua"}
-          </button>
         </div>
 
         <div className="space-y-4">

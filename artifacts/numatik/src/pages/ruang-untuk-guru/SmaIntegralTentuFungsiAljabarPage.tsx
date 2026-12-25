@@ -10,7 +10,6 @@ import type { Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 
 const id = {
-  badge: "Ruang untuk Guru · SMA",
   title: "Integral Tertentu Fungsi Aljabar",
   subtitle: "Yuk, hubungkan antiturunan dengan batas integral untuk menghitung nilai integral secara tepat!",
   greeting: "Hai, Sobat Numatik! Integral tertentu membantu kita menghitung akumulasi suatu fungsi pada selang yang dipilih—bekal penting untuk memahami luas bertanda dan perubahan total.",
@@ -96,7 +95,6 @@ const id = {
 type T = typeof id;
 
 const en: T = {
-  badge: "Teacher Resources · High School",
   title: "Definite Integrals of Algebraic Functions",
   subtitle: "Let's connect antiderivatives to integral bounds and evaluate definite integrals precisely!",
   greeting: "Hi, Numatik friends! Definite integrals measure an accumulation over a chosen interval—a useful idea for understanding signed area and total change.",
@@ -180,7 +178,6 @@ const en: T = {
 };
 
 const msMY: T = {
-  badge: "Sumber Guru · Sekolah Menengah Atas",
   title: "Kamiran Tentu Fungsi Algebra",
   subtitle: "Jom hubungkan antiterbitan dengan had kamiran untuk menghitung nilai kamiran tentu dengan tepat!",
   greeting: "Hai, Sahabat Numatik! Kamiran tentu membantu kita mengukur pengumpulan pada selang yang dipilih—idea penting untuk memahami luas bertanda dan perubahan jumlah.",
@@ -264,7 +261,6 @@ const msMY: T = {
 };
 
 const ja: T = {
-  badge: "教師向け · 高校",
   title: "代数関数の定積分",
   subtitle: "原始関数と積分区間を結び付け、定積分の値を正確に求めましょう！",
   greeting: "こんにちは、Numatikの仲間たち！定積分は選んだ区間での累積を表します。符号付き面積や全体の変化を理解するための大切な考え方です。",
@@ -348,7 +344,6 @@ const ja: T = {
 };
 
 const zhCN: T = {
-  badge: "教师资源 · 高中",
   title: "代数函数的定积分",
   subtitle: "把原函数与积分上下限联系起来，准确计算定积分！",
   greeting: "嗨，Numatik伙伴们！定积分能计算函数在选定区间上的累积量，是理解带符号面积和总变化的重要基础。",
@@ -432,7 +427,6 @@ const zhCN: T = {
 };
 
 const ru: T = {
-  badge: "Материалы для учителя · старшая школа",
   title: "Определённый интеграл алгебраических функций",
   subtitle: "Свяжем первообразную с пределами интегрирования и научимся точно вычислять определённые интегралы!",
   greeting: "Привет, друзья Numatik! Определённый интеграл измеряет накопление функции на выбранном промежутке — это важно для понимания знаковой площади и общего изменения.",
@@ -610,7 +604,6 @@ const SmaIntegralTentuFungsiAljabarPage = () => {
       <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi" />
       <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
         <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100"><Sparkles className="h-4 w-4 text-amber-200" aria-hidden="true" />{t.badge}</div>
           <h1 className="font-display text-3xl font-black leading-tight text-cyan-100 md:text-5xl">{t.title}</h1>
           <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/70 md:text-base">{t.subtitle}</p>
           <p className="mx-auto mt-5 max-w-3xl rounded-2xl border border-amber-200/20 bg-amber-300/[.07] p-4 font-display text-base font-semibold leading-relaxed text-amber-50 md:text-lg">{t.greeting}</p>

@@ -10,7 +10,6 @@ import type { Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 
 const id = {
-  badge:"Ruang untuk Guru · SMA", title:"Penerapan Integral: Luas Daerah",
   subtitle:"Yuk, gunakan integral untuk menghitung luas di bawah kurva, terhadap sumbu-Y, dan antara dua kurva!",
   greeting:"Hai, Sobat Numatik! Dengan integral, kita dapat mengubah bentuk daerah yang melengkung menjadi jumlah luas yang dapat dihitung dengan pasti.",
   introTitle:"10.4 Penerapan luas daerah yang dibatasi oleh dua kurva atau bidang datar",
@@ -122,7 +121,6 @@ const id = {
 type T = typeof id;
 
 const en: T = { ...id,
-  badge:"Teacher Resources · High School", title:"Applications of Integrals: Area",
   subtitle:"Let's use integrals to find area below curves, relative to the y-axis, and between two curves!",
   greeting:"Hi, Numatik friends! With integrals, we can turn a curved region into an area that can be calculated precisely.",
   introTitle:"10.4 Applying integrals to areas bounded by two curves or plane regions",
@@ -226,7 +224,6 @@ const en: T = { ...id,
 };
 
 const msMY: T = { ...en,
-  badge:"Sumber Guru · Sekolah Menengah Atas", title:"Aplikasi Kamiran: Luas Daerah",
   subtitle:"Jom gunakan kamiran untuk mencari luas di bawah lengkung, terhadap paksi-y dan antara dua lengkung!",
   greeting:"Hai, Sahabat Numatik! Dengan kamiran, kawasan melengkung dapat diubah menjadi luas yang boleh dihitung dengan tepat.",
   introTitle:"10.4 Penerapan kamiran untuk luas kawasan yang dibatasi dua lengkung",
@@ -245,7 +242,6 @@ const msMY: T = { ...en,
 };
 
 const ja: T = { ...en,
-  badge:"教師向け · 高校", title:"積分の応用：面積",
   subtitle:"積分を使って曲線の下の面積、y軸に関する面積、2曲線の間の面積を求めましょう！",
   greeting:"こんにちは、Numatikの仲間たち！積分を使えば、曲線で囲まれた図形の面積を正確に求められます。",
   introTitle:"10.4 2つの曲線または平面図形で囲まれた面積への応用",
@@ -264,7 +260,6 @@ const ja: T = { ...en,
 };
 
 const zhCN: T = { ...en,
-  badge:"教师资源 · 高中", title:"积分的应用：面积",
   subtitle:"用积分求曲线下方的面积、关于y轴的面积以及两条曲线之间的面积！",
   greeting:"嗨，Numatik伙伴们！使用积分可以把弯曲区域准确地转换为可计算的面积。",
   introTitle:"10.4 两条曲线或平面图形所围区域面积的应用",
@@ -283,7 +278,6 @@ const zhCN: T = { ...en,
 };
 
 const ru: T = { ...en,
-  badge:"Материалы для учителя · старшая школа", title:"Применение интеграла: площадь",
   subtitle:"Найдём площади под кривой, относительно оси y и между двумя кривыми с помощью интеграла!",
   greeting:"Привет, друзья Numatik! Интеграл помогает точно вычислить площадь криволинейной области.",
   introTitle:"10.4 Применение интеграла к площади областей, ограниченных двумя кривыми",
@@ -452,7 +446,6 @@ const SmaPenerapanIntegralLuasDaerahPage = () => {
     <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi"/>
     <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
       <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100"><Sparkles className="h-4 w-4 text-amber-200"/>{t.badge}</div>
         <h1 className="font-display text-3xl font-black leading-tight text-cyan-100 md:text-5xl">{t.title}</h1>
         <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/70 md:text-base">{t.subtitle}</p>
         <p className="mx-auto mt-5 max-w-3xl rounded-2xl border border-amber-200/20 bg-amber-300/[.07] p-4 font-display text-base font-semibold text-amber-50 md:text-lg">{t.greeting}</p>

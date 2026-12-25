@@ -19,6 +19,7 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { t } = useTranslation();
+  const pathnameParts = pathname.split("/").filter(Boolean);
   const isAnimatedBookSubtopic =
     /^\/(?:buku-animasi-matematika|sd\/buku-animasi|smp\/buku-animasi|sma\/buku-animasi)\/[^/]+(?:\/[^/]+)?/.test(pathname);
   const resolvedPrevPath = pathname.startsWith("/tka/modul-pemantapan/")
@@ -29,7 +30,9 @@ const PageNavigation = ({ prevPath, nextPath, hidden = false }: PageNavigationPr
         : pathname.startsWith("/smp/buku-animasi")
           ? "/smp/buku-animasi"
           : pathname.startsWith("/sma/buku-animasi")
-            ? "/sma/buku-animasi"
+            ? pathnameParts.length >= 4
+              ? `/sma/buku-animasi/${pathnameParts[2]}`
+              : "/sma/buku-animasi"
             : "/buku-animasi-matematika"
       : prevPath;
   const resolvedNextPath = isAnimatedBookSubtopic ? undefined : nextPath;

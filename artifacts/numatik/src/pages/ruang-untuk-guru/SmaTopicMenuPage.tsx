@@ -1,10 +1,15 @@
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Navigate, useNavigate, useParams, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, BookOpen, ClipboardList, GraduationCap } from "lucide-react";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { getSmaTopicsForMode, type SmaLearningMode } from "@/data/smaTopics";
+import {
+  restoreSubmaterialScrollPosition,
+  saveSubmaterialScrollPosition,
+} from "@/lib/submaterialScrollPosition";
 
 const BASE_PATH = "/sma";
 
@@ -40,6 +45,7 @@ const modeConfig: Record<SmaLearningMode, {
 
 const SmaTopicMenuPage = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { t } = useTranslation();
   const { mode: modeParam, topicSlug } = useParams<{ mode: string; topicSlug?: string }>();
   const mode =
@@ -106,8 +112,17 @@ const SmaTopicMenuPage = () => {
 
   const handleClick = (path: string) => {
     playPopSound();
+    if (pathname.startsWith("/sma/buku-animasi/") && path.startsWith(pathname + "/")) {
+      saveSubmaterialScrollPosition(pathname);
+    }
     navigate(path);
   };
+
+  useLayoutEffect(() => {
+    if (mode === "buku-animasi" && selectedTopic) {
+      restoreSubmaterialScrollPosition(pathname);
+    }
+  }, [mode, pathname, selectedTopic]);
 
   return (
     <div className={`relative min-h-screen flex flex-col items-center overflow-hidden gradient-space ${lightThemeRouteClass}`}>

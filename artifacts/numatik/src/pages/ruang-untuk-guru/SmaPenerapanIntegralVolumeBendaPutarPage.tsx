@@ -10,7 +10,6 @@ import type { Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 
 const id = {
-  badge:"Ruang untuk Guru · SMA",
   title:"Penerapan Integral: Volume Benda Putar",
   subtitle:"Gunakan integral untuk menghitung volume bangun yang terbentuk saat suatu daerah diputar satu putaran penuh.",
   greeting:"Hai, Sobat Numatik! Konsep ini membantu kita menghitung volume bentuk melengkung seperti kerucut dan bola, bahkan ketika rumus geometri biasa tidak langsung tersedia.",
@@ -137,7 +136,6 @@ const id = {
 type T = typeof id;
 
 const en: T = {
-  badge:"Teacher's Corner · Senior High",
   title:"Applications of Integration: Volumes of Revolution",
   subtitle:"Use integration to find the volume formed when a region makes one complete turn.",
   greeting:"Hello, Numatik friends! This idea helps us calculate curved solids such as cones and spheres, even when a familiar geometry formula is not immediately available.",
@@ -263,7 +261,6 @@ const en: T = {
 };
 
 const msMY: T = {
-  badge:"Ruang Guru · Sekolah Menengah Atas",
   title:"Aplikasi Kamiran: Isi Padu Pepejal Putaran",
   subtitle:"Gunakan kamiran untuk mencari isi padu yang terbentuk apabila suatu rantau diputarkan satu pusingan penuh.",
   greeting:"Hai, Sobat Numatik! Konsep ini membantu kita mengira isi padu bentuk melengkung seperti kon dan sfera, walaupun rumus geometri biasa tidak terus dapat digunakan.",
@@ -389,7 +386,6 @@ const msMY: T = {
 };
 
 const ja: T = {
-  badge:"高校数学",
   title:"積分の応用：回転体の体積",
   subtitle:"領域を一回転させてできる立体の体積を、積分で求めましょう。",
   greeting:"こんにちは、Numatikの皆さん！この考え方を使うと、円すいや球のような曲面をもつ立体の体積も求められます。",
@@ -515,7 +511,6 @@ const ja: T = {
 };
 
 const zhCN: T = {
-  badge:"高中数学",
   title:"积分应用：旋转体的体积",
   subtitle:"利用积分求一个平面区域旋转一周后形成的立体体积。",
   greeting:"你好，Numatik的同学们！这个方法能帮助我们计算圆锥、球体等曲面立体的体积，即使常见几何公式不便直接使用也可以。",
@@ -641,7 +636,6 @@ const zhCN: T = {
 };
 
 const ru: T = {
-  badge:"Математика · старшая школа",
   title:"Применение интегралов: объём тела вращения",
   subtitle:"Найдём интегралом объём тела, полученного полным оборотом плоской области.",
   greeting:"Здравствуйте, друзья Numatik! Этот способ помогает вычислять объёмы тел с криволинейной поверхностью, например конуса и шара.",
@@ -1176,7 +1170,6 @@ const SmaPenerapanIntegralVolumeBendaPutarPage = () => {
     <PageNavigation prevPath="/sma/buku-animasi/integral-fungsi" />
     <main className="relative z-10 mx-auto w-full max-w-5xl space-y-5 px-4 pb-20 pt-16">
       <header className="rounded-[2rem] border border-cyan-200/30 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 text-center shadow-2xl shadow-cyan-950/30 md:p-10">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[.18em] text-cyan-100"><Sparkles className="h-4 w-4 text-amber-200" aria-hidden="true" />{t.badge}</div>
         <h1 className="font-display text-3xl font-black leading-tight text-cyan-100 md:text-5xl">{t.title}</h1>
         <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-white/70 md:text-base">{t.subtitle}</p>
         <p className="mx-auto mt-5 max-w-3xl rounded-2xl border border-amber-200/20 bg-amber-300/[.07] p-4 font-display text-base font-semibold text-amber-50 md:text-lg">{t.greeting}</p>

@@ -240,10 +240,6 @@ const SmaPersamaanEksponenLatihanPage = () => {
           <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
           <div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full bg-fuchsia-300/15 blur-3xl" />
           <div className="relative">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-fuchsia-200/35 bg-fuchsia-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-fuchsia-100">
-              <ClipboardList className="h-4 w-4" />
-              Ruang untuk Guru · SMA
-            </div>
             <h1 className="font-display text-3xl font-black leading-tight text-fuchsia-100 drop-shadow-[0_0_18px_rgba(232,121,249,0.35)] md:text-5xl">
               PERSAMAAN EKSPONEN
             </h1>

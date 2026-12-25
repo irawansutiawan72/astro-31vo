@@ -281,9 +281,6 @@ const SmaPerbandinganTrigonometriSegitigaPage = () => {
           <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-400/20 blur-3xl" />
           <div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full bg-cyan-300/15 blur-3xl" />
           <div className="relative">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-100">
-              <BookOpen className="h-4 w-4" /> Ruang untuk Guru · SMA
-            </div>
             <h1 className="font-display text-2xl font-black leading-tight text-cyan-100 drop-shadow-[0_0_18px_rgba(34,211,238,0.35)] sm:text-3xl md:text-5xl">
               PERBANDINGAN TRIGONOMETRI PADA SEGITIGA SIKU-SIKU
             </h1>
