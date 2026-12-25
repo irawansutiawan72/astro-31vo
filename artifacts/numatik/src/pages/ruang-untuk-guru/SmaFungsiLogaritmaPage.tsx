@@ -1,11 +1,17 @@
 import { useState, type ReactNode } from "react";
-import { Activity, ArrowRight, BookOpen, Lightbulb, RotateCcw, Sparkles, Volume2 } from "lucide-react";
+import { BookOpen, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
 import { BlockMath, InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import PageNavigation from "@/components/PageNavigation";
 import Starfield from "@/components/Starfield";
 
 type Tone = "cyan" | "amber" | "emerald" | "violet" | "rose";
+type LogBaseCaseId = "growth" | "decay";
+
+const logBaseCases = [
+  { id: "growth", title: "a > 1", description: "Kurva naik", initial: 2 },
+  { id: "decay", title: "0 < a < 1", description: "Kurva turun", initial: 0.5 },
+] as const;
 
 const toneCard: Record<Tone, string> = {
   cyan: "border-cyan-300/25 bg-cyan-300/[.07]",
@@ -75,117 +81,170 @@ const SectionHeading = ({ number, title, summary }: { number: string; title: str
   </div>
 );
 
-const RelationLab = () => {
-  const [base, setBase] = useState(2);
-  const [exponent, setExponent] = useState(3);
-  const result = base ** exponent;
-  const logValue = Math.log(result) / Math.log(base);
-
-  return (
-    <section className="overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-[linear-gradient(145deg,rgba(12,46,67,.82),rgba(8,19,38,.98))]" aria-labelledby="relation-lab-title">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
-        <div>
-          <p className="font-body text-[10px] font-black uppercase tracking-[.18em] text-cyan-100/70">Mesin eksponen-logaritma</p>
-          <h3 id="relation-lab-title" className="font-display text-lg font-extrabold text-white">Gerakkan pangkat, lihat kedua bahasa angka!</h3>
-        </div>
-        <button type="button" onClick={() => { setBase(2); setExponent(3); }} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.05] px-3 py-2 font-body text-xs font-bold text-slate-100 hover:bg-white/[.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200">
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Mulai ulang
-        </button>
-      </header>
-      <div className="grid gap-4 p-4 lg:grid-cols-[1fr_280px]">
-        <div className="grid items-center gap-3 rounded-2xl border border-white/10 bg-[#071326]/75 p-4 sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
-          <div className="rounded-2xl border border-cyan-200/20 bg-cyan-300/[.08] p-4 text-center">
-            <p className="mb-2 font-body text-[10px] font-black uppercase text-cyan-200">Eksponen</p>
-            <InlineMath math={`${base}^{${exponent}=${result}`} />
-          </div>
-          <ArrowRight className="mx-auto h-5 w-5 text-amber-300" aria-hidden="true" />
-          <div className="rounded-2xl border border-amber-200/20 bg-amber-300/[.08] p-4 text-center">
-            <p className="mb-2 font-body text-[10px] font-black uppercase text-amber-200">Tukar posisi</p>
-            <InlineMath math={`\\log_${base}(${result})=${logValue}`} />
-          </div>
-          <ArrowRight className="mx-auto h-5 w-5 text-amber-300" aria-hidden="true" />
-          <div className="rounded-2xl border border-violet-200/20 bg-violet-300/[.08] p-4 text-center">
-            <p className="mb-2 font-body text-[10px] font-black uppercase text-violet-200">Pertanyaannya</p>
-            <p className="font-body text-sm text-violet-50">{exponent} adalah pangkat yang dicari.</p>
-          </div>
-        </div>
-        <aside className="space-y-3 rounded-2xl border border-white/10 bg-black/10 p-4">
-          <label className="block rounded-xl border border-white/10 bg-white/[.035] p-3">
-            <span className="flex justify-between font-body text-xs text-slate-200"><span>Basis <InlineMath math="b" /></span><strong className="text-cyan-100">{base}</strong></span>
-            <input type="range" min="2" max="10" step="1" value={base} onChange={(event) => setBase(Number(event.target.value))} aria-label="Basis eksponen" className="mt-3 h-2 w-full accent-cyan-300" />
-          </label>
-          <label className="block rounded-xl border border-white/10 bg-white/[.035] p-3">
-            <span className="flex justify-between font-body text-xs text-slate-200"><span>Pangkat <InlineMath math="n" /></span><strong className="text-amber-100">{exponent}</strong></span>
-            <input type="range" min="-2" max="6" step="1" value={exponent} onChange={(event) => setExponent(Number(event.target.value))} aria-label="Pangkat eksponen" className="mt-3 h-2 w-full accent-amber-300" />
-          </label>
-          <Formula math={`b^n=m\\Longleftrightarrow \\log_b m=n`} />
-        </aside>
-      </div>
-    </section>
-  );
-};
-
 const GraphLab = () => {
   const [base, setBase] = useState(2);
+  const [baseCaseId, setBaseCaseId] = useState<LogBaseCaseId>("growth");
   const [h, setH] = useState(0);
   const [k, setK] = useState(0);
-  const origin = { x: 210, y: 260 };
-  const scaleX = 38;
-  const scaleY = 38;
-  const domainMinimum = h + 0.08;
-  const points: string[] = [];
-  for (let x = domainMinimum; x <= h + 8.2; x += 0.12) {
-    const y = Math.log(x - h) / Math.log(base) + k;
-    if (y >= -5.8 && y <= 5.8) {
-      points.push(`${origin.x + (x - h) * scaleX},${origin.y - y * scaleY}`);
-    }
-  }
-  const reset = () => { setBase(2); setH(0); setK(0); };
+  const xMin = -8;
+  const xMax = 8;
+  const yMin = -10;
+  const yMax = 10;
+  const plotLeft = 68;
+  const plotTop = 24;
+  const plotWidth = 474;
+  const plotHeight = 288;
+  const plotBottom = plotTop + plotHeight;
+  const toSvgX = (x: number) => plotLeft + ((x - xMin) / (xMax - xMin)) * plotWidth;
+  const toSvgY = (y: number) => plotTop + ((yMax - y) / (yMax - yMin)) * plotHeight;
+  const points = Array.from({ length: 241 }, (_, index) => {
+    const exponent = -6 + (12 * index) / 240;
+    const x = h + Math.pow(base, exponent);
+    const y = exponent + k;
+    return x >= xMin && x <= xMax && y >= yMin && y <= yMax
+      ? `${toSvgX(x).toFixed(1)},${toSvgY(y).toFixed(1)}`
+      : null;
+  }).filter((point): point is string => point !== null);
+  const baseMath = baseCaseId === "decay" ? `\\frac{1}{${Math.round(1 / base)}}` : String(base);
+  const baseText = baseCaseId === "decay" ? `1/${Math.round(1 / base)}` : String(base);
+  const argument = h > 0 ? `x-${h}` : h < 0 ? `x+${Math.abs(h)}` : "x";
+  const verticalExpression = k > 0 ? `+${k}` : k < 0 ? String(k) : "";
+  const reset = () => { setBase(2); setBaseCaseId("growth"); setH(0); setK(0); };
 
   return (
     <section className="overflow-hidden rounded-[2rem] border border-violet-200/20 bg-[linear-gradient(145deg,rgba(47,28,69,.82),rgba(8,19,38,.98))]" aria-labelledby="graph-lab-title">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
         <div>
           <p className="font-body text-[10px] font-black uppercase tracking-[.18em] text-violet-100/70">Lab grafik logaritma</p>
-          <h3 id="graph-lab-title" className="font-display text-lg font-extrabold text-white">Geser bentuknya, temukan asimtotnya!</h3>
+          <h3 id="graph-lab-title" className="font-display text-lg font-extrabold text-white">Geser basis dan perubahannya, amati asimtot tegak!</h3>
         </div>
         <button type="button" onClick={reset} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.05] px-3 py-2 font-body text-xs font-bold text-slate-100 hover:bg-white/[.1] focus:outline-none focus-visible:ring-2"><RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Atur ulang</button>
       </header>
-      <div className="grid gap-4 p-3 sm:p-5 lg:grid-cols-[1.2fr_.8fr]">
-        <svg viewBox="0 0 420 350" role="img" aria-label="Grafik fungsi logaritma interaktif beserta asimtot tegak" className="w-full rounded-2xl border border-white/10 bg-[#071326]">
-          <defs>
-            <pattern id="log-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#94a3b8" strokeOpacity=".13" /></pattern>
-          </defs>
-          <rect width="420" height="350" fill="url(#log-grid)" />
-          <line x1="0" y1={origin.y} x2="420" y2={origin.y} stroke="#cbd5e1" strokeOpacity=".6" />
-          <line x1={origin.x} y1="10" x2={origin.x} y2="340" stroke="#cbd5e1" strokeOpacity=".45" />
-          <line x1={origin.x + h * scaleX} y1="10" x2={origin.x + h * scaleX} y2="340" stroke="#fb7185" strokeWidth="3" strokeDasharray="7 5" />
-          {points.length > 1 && <polyline points={points.join(" ")} fill="none" stroke={base > 1 ? "#22d3ee" : "#fbbf24"} strokeWidth="4" strokeLinecap="round" />}
-          <circle cx={origin.x + (h + 1) * scaleX} cy={origin.y - k * scaleY} r="6" fill="#fb7185" />
-          <text x={origin.x + h * scaleX + 8} y="28" fill="#fda4af" fontSize="11" fontWeight="700">x = {h}</text>
-          <text x="400" y={origin.y - 7} fill="#cbd5e1" fontSize="10">x</text>
-          <text x={origin.x + 8} y="18" fill="#cbd5e1" fontSize="10">y</text>
-        </svg>
-        <aside className="space-y-3 rounded-2xl border border-white/10 bg-black/10 p-4">
-          <label className="block rounded-xl border border-white/10 bg-white/[.035] p-3">
-            <span className="flex justify-between font-body text-xs text-slate-200"><span>Basis <InlineMath math="b" /></span><strong className="text-cyan-100">{base}</strong></span>
-            <input type="range" min="2" max="10" step="1" value={base} onChange={(event) => setBase(Number(event.target.value))} aria-label="Basis grafik logaritma" className="mt-3 h-2 w-full accent-cyan-300" />
-          </label>
-          <label className="block rounded-xl border border-white/10 bg-white/[.035] p-3">
-            <span className="flex justify-between font-body text-xs text-slate-200"><span>Pergeseran mendatar <InlineMath math="h" /></span><strong className="text-violet-100">{h}</strong></span>
-            <input type="range" min="-3" max="3" step="1" value={h} onChange={(event) => setH(Number(event.target.value))} aria-label="Pergeseran mendatar" className="mt-3 h-2 w-full accent-violet-300" />
-          </label>
-          <label className="block rounded-xl border border-white/10 bg-white/[.035] p-3">
-            <span className="flex justify-between font-body text-xs text-slate-200"><span>Pergeseran tegak <InlineMath math="k" /></span><strong className="text-amber-100">{k}</strong></span>
-            <input type="range" min="-3" max="3" step="1" value={k} onChange={(event) => setK(Number(event.target.value))} aria-label="Pergeseran tegak" className="mt-3 h-2 w-full accent-amber-300" />
-          </label>
-          <Formula math={`y=\\log_{${base}}(x-${h})${k >= 0 ? `+${k}` : k}`} />
-          <div className="rounded-xl border border-violet-100/15 bg-violet-200/[.06] p-3 font-body text-xs leading-relaxed text-slate-200">
-            <p>Daerah asal: <strong className="text-cyan-100"><InlineMath math={`x>${h}`} /></strong></p>
-            <p className="mt-1">Daerah hasil: <strong className="text-violet-100"><InlineMath math="y\\in\\mathbb R" /></strong></p>
-            <p className="mt-1">Asimtot tegak: <strong className="text-rose-200"><InlineMath math={`x=${h}`} /></strong></p>
+      <div className="p-3 sm:p-5">
+        <div className="function-logarithm-lab-frame">
+          <svg viewBox="0 0 560 360" role="img" aria-label={`Grafik fungsi logaritma basis ${baseText}, asimtot x = ${h}`} className="h-auto max-h-[34vh] w-full rounded-2xl border border-slate-300 bg-white">
+            <defs>
+              <linearGradient id="logCurveGradient" x1="0" x2="1">
+                <stop offset="0%" stopColor="#7c3aed" />
+                <stop offset="100%" stopColor="#0891b2" />
+              </linearGradient>
+              <clipPath id="logPlotClip">
+                <rect x={plotLeft} y={plotTop} width={plotWidth} height={plotHeight} />
+              </clipPath>
+            </defs>
+            <rect width="560" height="360" fill="#fff" />
+            {Array.from({ length: 17 }, (_, index) => {
+              const value = yMin + (index / 16) * (yMax - yMin);
+              const y = toSvgY(value);
+              return (
+                <g key={`y-${index}`}>
+                  <line x1={plotLeft} x2={plotLeft + plotWidth} y1={y} y2={y} stroke="#cbd5e1" strokeOpacity=".8" />
+                  {index % 4 === 0 && <text x={plotLeft - 8} y={y + 4} textAnchor="end" fill="#475569" fontSize="10">{value}</text>}
+                </g>
+              );
+            })}
+            {Array.from({ length: 17 }, (_, index) => {
+              const tick = xMin + index;
+              const x = toSvgX(tick);
+              return (
+                <g key={`x-${tick}`}>
+                  <line x1={x} x2={x} y1={plotTop} y2={plotBottom} stroke="#cbd5e1" strokeOpacity=".65" />
+                  <text x={x} y={plotBottom + 18} textAnchor="middle" fill="#475569" fontSize="10">{tick}</text>
+                </g>
+              );
+            })}
+            <line x1={plotLeft} x2={plotLeft + plotWidth} y1={toSvgY(0)} y2={toSvgY(0)} stroke="#334155" strokeOpacity=".9" />
+            <line x1={toSvgX(0)} x2={toSvgX(0)} y1={plotTop} y2={plotBottom} stroke="#334155" strokeOpacity=".75" />
+            <line x1={toSvgX(h)} x2={toSvgX(h)} y1={plotTop} y2={plotBottom} stroke="#e11d48" strokeWidth="2" strokeDasharray="6 5" />
+            <g clipPath="url(#logPlotClip)">
+              {points.length > 1 && <polyline points={points.join(" ")} fill="none" stroke="url(#logCurveGradient)" strokeWidth="4" strokeLinecap="round" />}
+              <circle cx={toSvgX(h + 1)} cy={toSvgY(k)} r="5" fill="#e11d48" />
+            </g>
+            <text x={toSvgX(h) + 7} y={plotTop + 14} fill="#be123c" fontSize="10" fontWeight="700">x = {h}</text>
+            <text x="548" y={plotBottom + 38} textAnchor="end" fill="#334155" fontSize="11">x</text>
+            <text x="30" y={plotTop + 4} fill="#334155" fontSize="11">y</text>
+          </svg>
+          <div className="function-logarithm-lab-scroll" role="region" aria-label="Kontrol laboratorium grafik logaritma" tabIndex={0}>
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-violet-200/15 bg-violet-200/[.04] p-4">
+                <Formula math={`f(x)=\\log_{${baseMath}}(${argument})${verticalExpression}`} label="Rumus umum dan transformasi" />
+                <p className="mt-3 font-body text-sm leading-relaxed text-slate-200">
+                  Grafik logaritma adalah invers dari grafik eksponen. Untuk <InlineMath math="a>1" />, kurva naik dan makin landai saat basis membesar; untuk <InlineMath math="0<a<1" />, kurva turun. Titik acuan <InlineMath math="(h+1,k)" /> dan asimtot <InlineMath math={`x=${h}`} />.
+                </p>
+
+                <fieldset className="mt-5">
+                  <legend className="mb-2 font-display text-sm font-bold text-white">Pilih kasus basis a</legend>
+                  <div className="grid grid-cols-2 gap-2">
+                    {logBaseCases.map((baseCase) => (
+                      <button
+                        key={baseCase.id}
+                        type="button"
+                        aria-pressed={baseCase.id === baseCaseId}
+                        onClick={() => {
+                          setBaseCaseId(baseCase.id);
+                          setBase(baseCase.initial);
+                        }}
+                        className={`rounded-xl border p-3 text-left transition ${baseCase.id === baseCaseId ? "border-violet-300/60 bg-violet-300/15" : "border-white/10 bg-white/[.03] hover:bg-white/[.08]"}`}
+                      >
+                        <span className="block font-display font-bold text-white">{baseCase.title}</span>
+                        <span className="mt-1 block text-xs text-slate-300">{baseCase.description}</span>
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <label htmlFor="log-basis-range" className="mt-5 block font-display text-sm font-bold text-white">
+                  Basis a <span className="text-xl text-violet-200"><InlineMath math={baseMath} /></span>
+                </label>
+                <input
+                  id="log-basis-range"
+                  type="range"
+                  min="2"
+                  max="10"
+                  step="1"
+                  value={baseCaseId === "decay" ? Math.round(1 / base) : base}
+                  onChange={(event) => {
+                    const value = Number(event.currentTarget.value);
+                    setBase(baseCaseId === "decay" ? 1 / value : value);
+                  }}
+                  aria-label="Basis grafik logaritma"
+                  className="mt-3 h-2 w-full accent-violet-300"
+                />
+                <div className="mt-2 flex justify-between text-xs text-slate-300">
+                  <span>{baseCaseId === "decay" ? "1/2" : "2"}</span>
+                  <span>{baseCaseId === "decay" ? "penyebut n" : "bilangan bulat"}</span>
+                  <span>{baseCaseId === "decay" ? "1/10" : "10"}</span>
+                </div>
+
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <label className="block font-display text-sm font-bold text-white">
+                    Geser kiri / kanan (h): <span className="text-violet-200">{h > 0 ? `+${h}` : h}</span>
+                    <input type="range" min="-4" max="4" step="1" value={h} onChange={(event) => setH(Number(event.currentTarget.value))} aria-label="Pergeseran mendatar h" className="mt-3 h-2 w-full accent-violet-300" />
+                    <span className="flex justify-between text-xs font-normal text-slate-300"><span>−4 kiri</span><span>0</span><span>+4 kanan</span></span>
+                  </label>
+                  <label className="block font-display text-sm font-bold text-white">
+                    Geser atas / bawah (k): <span className="text-amber-200">{k > 0 ? `+${k}` : k}</span>
+                    <input type="range" min="-5" max="5" step="1" value={k} onChange={(event) => setK(Number(event.currentTarget.value))} aria-label="Pergeseran tegak k" className="mt-3 h-2 w-full accent-amber-300" />
+                    <span className="flex justify-between text-xs font-normal text-slate-300"><span>−5 bawah</span><span>0</span><span>+5 atas</span></span>
+                  </label>
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  ["Titik acuan", "(h+1,k)", "Saat x=h+1, nilai fungsi adalah k."],
+                  ["Asimtot tegak", "x=h", "Grafik mendekati garis x=h."],
+                  ["Domain", "(h,\\infty)", "Argumen logaritma harus positif."],
+                ].map(([title, formula, description]) => (
+                  <div key={title} className="rounded-xl border border-white/10 bg-white/[.04] p-3">
+                    <p className="text-xs font-bold text-white/55">{title}</p>
+                    <p className="my-2 font-display text-xl font-black text-violet-100"><InlineMath math={formula} /></p>
+                    <p className="text-xs leading-relaxed text-slate-300">{description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
   );
@@ -237,16 +296,20 @@ const ModelLab = () => {
   );
 };
 
-const SmaFungsiLogaritmaPage = () => (
-  <div className="relative min-h-[100dvh] overflow-hidden bg-[#080f1e] text-slate-100">
+const SmaFungsiLogaritmaPage = ({
+  prevPath = "/sma/buku-animasi/fungsi-dan-pemodelannya",
+}: {
+  prevPath?: string;
+}) => (
+  <div className="sma-function-logarithm-page relative min-h-screen overflow-x-clip gradient-space text-white">
     <Starfield />
     <style>{`
       @keyframes log-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
       .log-enter { animation: log-enter .55s cubic-bezier(.2,.7,.2,1) both; }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     `}</style>
-    <PageNavigation prevPath="/sma/buku-animasi/fungsi-dan-pemodelannya" />
-    <main className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-7 sm:pt-12 lg:px-10">
+    <PageNavigation prevPath={prevPath} />
+    <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 pt-12 md:px-6">
       <header className="log-enter relative mb-10 overflow-hidden rounded-[2rem] border border-cyan-100/15 bg-[linear-gradient(125deg,rgba(12,72,84,.95),rgba(17,24,48,.97)_58%,rgba(74,38,88,.94))] px-5 py-7 shadow-2xl shadow-black/25 sm:px-9 sm:py-10">
         <div className="relative">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-100/20 bg-cyan-200/[.08] px-3 py-1.5 font-body text-[10px] font-black uppercase tracking-[.18em] text-cyan-100">
@@ -254,7 +317,7 @@ const SmaFungsiLogaritmaPage = () => (
           </span>
           <h1 className="max-w-3xl font-display text-3xl font-black tracking-tight text-white sm:text-5xl">Fungsi Logaritma</h1>
           <p className="mt-4 max-w-3xl font-body text-sm leading-relaxed text-slate-200 sm:text-base">
-            Saat angka melesat sangat besar atau sangat kecil, logaritma datang untuk menyederhanakannya. Mari kita baca hubungan eksponen, mencetak grafik, dan menemukan kegunaan logaritma dalam kehidupan nyata.
+            Saat angka melesat sangat besar atau sangat kecil, logaritma datang untuk menyederhanakannya. Mari kita baca hubungan eksponen, amati grafik, dan temukan kegunaan logaritma dalam kehidupan nyata.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {["hubungan eksponen", "sifat logaritma", "grafik & asimtot", "empat model nyata"].map((item) => <span key={item} className="rounded-full border border-white/10 bg-white/[.05] px-3 py-1 font-body text-[11px] font-bold text-slate-100">{item}</span>)}
@@ -264,8 +327,6 @@ const SmaFungsiLogaritmaPage = () => (
       </header>
 
       <div className="log-enter space-y-12" style={{ animationDelay: ".08s" }}>
-        <RelationLab />
-
         <section>
           <SectionHeading number="01" title="Logaritma dan eksponen saling membalik" summary="Eksponen menjawab hasil pemangkatan, sedangkan logaritma mencari pangkat atau eksponen yang membuat hasil itu terjadi." />
           <Formula math={`b^x=m\\quad\\Longleftrightarrow\\quad \\log_b m=x`} label="Aturan pasangan terbalik" />

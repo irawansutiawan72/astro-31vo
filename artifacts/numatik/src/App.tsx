@@ -5022,6 +5022,10 @@ const AppInner = () => {
                     element={<SmaFungsiEksponenPage />}
                   />
                   <Route
+                    path="/sma/buku-animasi/eksponen-dan-logaritma/fungsi-logaritma"
+                    element={<SmaFungsiLogaritmaPage prevPath="/sma/buku-animasi/eksponen-dan-logaritma" />}
+                  />
+                  <Route
                     path="/sma/buku-animasi/eksponen-dan-logaritma/persamaan-eksponen"
                     element={<SmaPersamaanEksponenPage />}
                   />
