@@ -48,6 +48,28 @@ export const simakUi2019Ipa314Discussions: Record<
                     ? "Identitas jumlah dan selisih sudut dapat digunakan untuk menguji kesetaraan pernyataan trigonometri."
                     : number === 15
                       ? "Turunan pertama menentukan kemonotonan dan titik ekstrem, sedangkan turunan kedua menentukan kecekungan."
+                    : number === 25
+                      ? "Pada soal pernyataan-sebab, periksa kebenaran pernyataan dan alasan secara terpisah, lalu tentukan apakah alasan menjadi penyebab pernyataan."
+                      : number === 26
+                        ? "Penguraian hemoglobin melibatkan makrofag di beberapa organ; heme dan besi juga menempuh jalur metabolisme yang berbeda."
+                        : number === 27
+                          ? "Tahap dua sel pada serbuk sari ditentukan oleh pembelahan mikrospora, sedangkan stilus mendukung pertumbuhan tabung polen."
+                          : number === 28
+                            ? "Pada supresi dominan, alel inhibitor dominan menutupi ekspresi gen pembentuk pigmen; fenotipe berwarna muncul pada genotipe $C\\_ii$."
+                            : number === 29
+                              ? "Ciri adaptif Gymnospermae mencakup reproduksi melalui strobilus dan biji serta dominasi fase sporofit."
+                              : number === 30
+                                ? "Penampang melintang batang menunjukkan berkas pembuluh serta jaringan penyusunnya yang dapat dikenali dari posisi pada gambar."
+                                : number === 31
+                                  ? "Gaya magnet pada muatan positif yang bergerak dalam medan magnet masuk bidang mengarah menjauhi pusat. Batas kecepatan diperoleh dari persamaan gaya sentripetal saat tegangan tali mencapai nilai maksimum."
+                                  : number === 32
+                                    ? "Pembiasan pada batas air dan udara menyebabkan ikan tampak lebih dekat ke permukaan daripada kedalaman sebenarnya. Untuk pengamatan hampir tegak lurus permukaan, indeks bias air menghubungkan kedalaman sebenarnya dan kedalaman tampak."
+                                      : number === 33
+                                        ? "Kekekalan jumlah mol gas pada dua tabung identik mengaitkan jumlah tekanan akhir dengan rasio suhu mutlak. Tekanan masing-masing tabung kemudian ditentukan dari jumlah dan selisih tekanannya."
+                                        : number === 34
+                                          ? "Energi kinetik maksimum elektron foto sama dengan selisih energi foton dan fungsi kerja logam. Kecepatan elektron diperoleh dari lintasan melingkar akibat gaya magnet."
+                                          : number === 35
+                                            ? "Frekuensi osilasi ditentukan oleh massa beban dan konstanta efektif seluruh rangkaian pegas. Pertambahan panjang saat tarikan awal menentukan konstanta efektifnya."
             : `Soal ${subject} ini diuji dari konsep inti yang tercantum pada naskah dan hubungan antarbesaran yang relevan.`,
         trick:
           number === 1
@@ -80,6 +102,28 @@ export const simakUi2019Ipa314Discussions: Record<
                     ? "Ubah $a$ menjadi $\\sin5^\\circ$ dan $\\sqrt{1-a^2}$ menjadi $\\cos5^\\circ$."
                     : number === 15
                       ? "Faktorkan $f'(x)$ untuk menemukan perubahan tanda di dalam interval."
+                    : number === 25
+                      ? "Jangan anggap dua fakta yang benar otomatis memiliki hubungan sebab-akibat."
+                      : number === 26
+                        ? "Bedakan pemecahan heme menjadi pigmen empedu dari pelepasan besi untuk didaur ulang."
+                        : number === 27
+                          ? "Pisahkan alasan serbuk sari memiliki dua sel dari fungsi stilus setelah penyerbukan."
+                          : number === 28
+                            ? "Cocokkan genotipe ayam berwarna $C\\_ii$ dan rasio $13:3$ dengan pola interaksi gen."
+                            : number === 29
+                              ? "Bedakan struktur reproduksi Gymnospermae dari stamen tumbuhan berbunga; polen Gymnospermae umumnya tersebar oleh angin."
+                              : number === 30
+                                ? "Gunakan posisi berkas dan jaringan pada penampang untuk mengecek setiap label satu per satu."
+                                : number === 31
+                                  ? "Tentukan arah gaya Lorentz terlebih dahulu, lalu tulis persamaan radial dengan tegangan sebagai gaya menuju pusat."
+                                  : number === 32
+                                      ? "Untuk pengamat di udara yang melihat benda di dalam air, kedalaman sebenarnya lebih besar daripada kedalaman tampak: $d_s=\\frac{n_{\\text{air laut}}}{n_{\\text{udara}}}d_t$, dengan $\\frac{n_{\\text{air laut}}}{n_{\\text{udara}}}=1{,}33$."
+                                      : number === 33
+                                        ? "Ubah suhu ke kelvin, gunakan konservasi mol untuk memperoleh $P_A+P_B$, lalu gabungkan dengan informasi selisih tekanan."
+                                        : number === 34
+                                          ? "Samakan gaya Lorentz dengan gaya sentripetal untuk mendapatkan kecepatan elektron, lalu masukkan ke persamaan efek fotolistrik."
+                                          : number === 35
+                                            ? "Gunakan pertambahan panjang total rangkaian untuk memperoleh $k_{\\mathrm{ef}}$; simpangan awal beban hanya mengatur amplitudo."
             : "Catat diketahui dan ditanyakan, ubah satuan bila perlu, pilih rumus yang paling langsung, lalu uji hasil dengan pilihan jawaban.",
         steps:
           number === 1
@@ -191,6 +235,87 @@ export const simakUi2019Ipa314Discussions: Record<
                               "Turunan kedua $f''(x)=6x+24=6(x+4)\\ge0$ pada $[-4,-1]$, sehingga grafik cekung atas pada bagian dalam interval. Pernyataan $(3)$ salah.",
                               "Turunan berubah dari negatif ke positif saat $x=-3$, sehingga $f$ minimum di $x=-3$. Pernyataan $(4)$ benar; jawabannya C.",
                             ]
+                        : number === 25
+                          ? [
+                              "Pernyataan benar: genom eukariotik mengandung banyak salinan sekuens DNA repetitif.",
+                              "Alasan benar secara umum: wilayah gen pengode umumnya unik dan hadir satu salinan per genom haploid.",
+                              "Alasan tersebut tidak menyebabkan banyaknya sekuens repetitif; karakteristik sekuens pengode unik dan DNA repetitif menjelaskan dua hal berbeda.",
+                              "Pernyataan dan alasan benar, tetapi tidak menunjukkan sebab-akibat. Sesuai Petunjuk B, jawabannya B.",
+                            ]
+                          : number === 26
+                            ? [
+                                "Pernyataan salah: makrofag di limpa merupakan lokasi utama penguraian eritrosit tua; penguraian juga dapat berlangsung di hati dan sumsum tulang, jadi tidak hanya di hati.",
+                                "Alasan salah: besi bukan bahan pembentuk biliverdin. Heme diubah menjadi biliverdin, sedangkan besi dilepaskan untuk disimpan atau didaur ulang.",
+                                "Besi tidak disalurkan ke kantung empedu; pigmen hasil pemecahan heme diproses lebih lanjut dan dikeluarkan melalui empedu.",
+                                "Pernyataan dan alasan keduanya salah. Sesuai Petunjuk B, jawabannya E.",
+                              ]
+                            : number === 27
+                              ? [
+                                  "Pernyataan benar: serbuk sari pada tahap dua sel terdiri atas sel vegetatif (sel tabung) dan sel generatif.",
+                                  "Alasan benar: jaringan stilus mendukung pertumbuhan tabung polen dengan menyediakan lingkungan dan nutrisi.",
+                                  "Namun, dukungan stilus bukan penyebab serbuk sari memiliki dua sel. Dua sel terbentuk ketika mikrospora membelah menjadi sel vegetatif dan sel generatif.",
+                                  "Pernyataan dan alasan benar, tetapi tidak menunjukkan sebab-akibat. Sesuai Petunjuk B, jawabannya B.",
+                                ]
+                              : number === 28
+                                ? [
+                                    "Pada persilangan $CcIi\\times CcIi$, lokus $C$ menghasilkan pigmen jika ada alel dominan $C$. Alel dominan $I$ bertindak sebagai inhibitor dan menutupi warna.",
+                                    "Fenotipe berwarna hanya muncul pada genotipe $C\\_ii$. Peluangnya adalah $P(C\\_)=\\frac34$ dan $P(ii)=\\frac14$, sehingga peluang berwarna $\\frac34\\times\\frac14=\\frac3{16}$.",
+                                    "Sisanya, $\\frac{13}{16}$, berfenotipe putih. Rasio putih:berwarna menjadi $13:3$, yang menunjukkan supresi dominan, bukan interaksi gen dominan umum, epistasis resesif, atau epistasis dominan.",
+                                    "Jadi hanya pernyataan $(4)$ benar. Sesuai Petunjuk C, jawabannya D.",
+                                  ]
+                                : number === 29
+                                  ? [
+                                      "Pernyataan $(1)$ salah: Gymnospermae tidak memiliki stamen. Polen dihasilkan dalam mikrosporangium pada strobilus jantan dan umumnya terbawa angin.",
+                                      "Pernyataan $(2)$ benar: bakal biji berada pada struktur sporofil strobilus dan setelah pembuahan berkembang menjadi biji.",
+                                      "Pernyataan $(3)$ salah sebagai ciri umum Gymnospermae; penyerbukannya umumnya anemofili (dibantu angin), bukan dibantu serangga.",
+                                      "Pernyataan $(4)$ benar: sporofit adalah generasi dominan dan berlangsung lebih lama daripada gametofit.",
+                                      "Jadi pernyataan yang benar adalah $(2)$ dan $(4)$. Sesuai Petunjuk C, pilih opsi C.",
+                                    ]
+                                  : number === 30
+                                    ? [
+                                        "Pernyataan $(1)$ benar: label $B$ menunjukkan berkas pembuluh pada penampang batang.",
+                                        "Pernyataan $(2)$ salah: label $C$ bukan empulur.",
+                                        "Pernyataan $(3)$ benar: label $D$ menunjukkan floem.",
+                                        "Pernyataan $(4)$ salah: label $A$ bukan sklerenkim.",
+                                        "Jadi hanya pernyataan $(1)$ dan $(3)$ yang benar. Sesuai Petunjuk C, jawabannya B.",
+                                      ]
+                                    : number === 31
+                                      ? [
+                                          "Kecepatan muatan positif mengarah ke atas, sedangkan medan magnet masuk bidang gambar. Dari aturan tangan kanan, gaya Lorentz $\\vec F_B=Q\\vec V\\times\\vec B$ mengarah ke kiri, menjauhi pusat lingkaran. Tegangan tali mengarah ke pusat.",
+                                          "Dengan arah menuju pusat sebagai positif, resultan gaya radial adalah $T-QVB=\\frac{mV^2}{R}$. Pada batas tali tepat sebelum putus, tegangan mencapai maksimum $T$.",
+                                          "Susun sebagai persamaan kuadrat: $mV^2+QBRV-TR=0$. Akar positifnya adalah $V=\\frac{-BQR+\\sqrt{(BQR)^2+4mTR}}{2m}$.",
+                                          "Faktorkan $(BQR)^2$ dari akar: $V_{\\max}=\\frac{BQR}{2m}\\left(\\sqrt{1+\\frac{4mT}{(BQ)^2R}}-1\\right)$. Jadi jawaban yang benar adalah B.",
+                                        ]
+                                      : number === 32
+                                        ? [
+                                            "Diketahui kedalaman tampak ikan $d_t=3\\,\\mathrm{m}$ dan indeks bias air laut relatif terhadap udara $n=1{,}33$.",
+                                            "Untuk benda di dalam air yang dilihat dari udara hampir tegak lurus permukaan, berlaku $n=\\frac{d_s}{d_t}$, dengan $d_s$ kedalaman sebenarnya.",
+                                            "Maka $d_s=nd_t=1{,}33\\times3\\,\\mathrm{m}=3{,}99\\,\\mathrm{m}$.",
+                                            "Dibulatkan menjadi $4{,}00\\,\\mathrm{m}$, sehingga jawabannya pilihan C.",
+                                          ]
+                                        : number === 33
+                                          ? [
+                                              "Misalkan volume setiap tabung adalah $V$. Suhu awal $T_i=27+273=300\\,\\mathrm{K}$ dan suhu akhir $T_f=147+273=420\\,\\mathrm{K}$.",
+                                              "Jumlah mol gas mula-mula adalah $n_i=\\frac{P_iV}{RT_i}$, dengan $P_i=1\\,\\mathrm{atm}$. Pada keadaan akhir, jumlah mol total di kedua tabung adalah $n_f=\\frac{P_AV}{RT_f}+\\frac{P_BV}{RT_f}$.",
+                                              "Dari kekekalan mol, $n_i=n_f$, sehingga $P_A+P_B=P_i\\frac{T_f}{T_i}=1\\times\\frac{420}{300}=1{,}40\\,\\mathrm{atm}$.",
+                                              "Diketahui selisih tekanan akhir $P_A-P_B=1{,}10\\,\\mathrm{atm}$. Maka $P_B=\\frac{(P_A+P_B)-(P_A-P_B)}{2}=\\frac{1{,}40-1{,}10}{2}=0{,}15\\,\\mathrm{atm}$, yaitu pilihan D.",
+                                              "Catatan: agar tekanan kedua tabung berbeda pada keadaan akhir, tabung tidak boleh tetap terhubung terbuka saat tekanan akhir diukur; sambungan terbuka akan menyamakan tekanan.",
+                                            ]
+                                          : number === 34
+                                            ? [
+                                                "Gaya magnet pada elektron menyediakan gaya sentripetal. Dengan menggunakan besar muatan elektron $e$, diperoleh $evB=\\frac{mv^2}{R}$.",
+                                                "Untuk $v\\ne0$, sederhanakan persamaan tersebut menjadi $v=\\frac{eBR}{m}$.",
+                                                "Persamaan efek fotolistrik adalah $hf=hf_0+K_{\\max}$, sehingga $f-f_0=\\frac{K_{\\max}}{h}=\\frac{mv^2}{2h}$.",
+                                                "Substitusikan $v=\\frac{eBR}{m}$: $f-f_0=\\frac{m}{2h}\\left(\\frac{eBR}{m}\\right)^2=\\frac{e^2B^2R^2}{2hm}$.",
+                                                "Hasil ini sesuai dengan pilihan E.",
+                                              ]
+                                            : number === 35
+                                              ? [
+                                                  "Konstanta efektif rangkaian pegas diperoleh dari gaya tarik dan pertambahan panjang total: $k_{\\mathrm{ef}}=\\frac{F}{\\Delta x}=\\frac{200\\,\\mathrm{N}}{0{,}05\\,\\mathrm{m}}=4000\\,\\mathrm{N/m}$.",
+                                                  "Frekuensi sudut getaran beban adalah $\\omega=\\sqrt{\\frac{k_{\\mathrm{ef}}}{m}}=\\sqrt{\\frac{4000}{0{,}03}}\\approx365{,}1\\,\\mathrm{rad/s}$.",
+                                                  "Frekuensi biasa $f=\\frac{\\omega}{2\\pi}=\\frac{1}{2\\pi}\\sqrt{\\frac{4000}{0{,}03}}\\approx58{,}1\\,\\mathrm{Hz}$.",
+                                                  "Dibulatkan ke pilihan terdekat, frekuensinya $60\\,\\mathrm{Hz}$, yaitu pilihan C. Tarikan tambahan $6\\,\\mathrm{cm}$ menentukan amplitudo, bukan frekuensi getaran.",
+                                                ]
             : subject === "Matematika IPA"
             ? [
                 "Identifikasi jenis permasalahan dan tuliskan model matematikanya.",
