@@ -1,7 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import {
-  ArrowRight,
   BookOpen,
   Calculator,
   CheckCircle2,
@@ -9,13 +7,11 @@ import {
   Lightbulb,
   Rocket,
   Target,
-  WandSparkles,
 } from "lucide-react";
 import { BlockMath, InlineMath as KaTeXInlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
-import { playPopSound } from "@/hooks/useAudio";
 
 type Tone = "cyan" | "emerald" | "amber" | "violet" | "rose" | "blue" | "orange";
 
@@ -101,62 +97,6 @@ const ContentSection = ({
   </section>
 );
 
-const EquationBridge = () => {
-  const [step, setStep] = useState(0);
-  const steps = [
-    { title: "Mulai dari soal", left: "4^x", right: "64", note: "Kita mencari nilai $x$ yang membuat kedua ruas sama." },
-    { title: "Ubah ke basis 2", left: "(2^2)^x", right: "2^6", note: "Karena $4=2^2$ dan $64=2^6$, kedua ruas punya basis yang sama." },
-    { title: "Samakan pangkat", left: "2^{2x}", right: "2^6", note: "Jika basis sama dan positif, eksponennya boleh disamakan." },
-    { title: "Temukan jawaban", left: "2x=6", right: "x=3", note: "Bagi kedua ruas dengan $2$. Selesai!" },
-  ];
-  const current = steps[step];
-
-  return (
-    <div className="overflow-hidden rounded-2xl border-2 border-cyan-300/30 bg-gradient-to-br from-cyan-500/10 via-slate-950/40 to-violet-500/10 p-4">
-      <div className="flex items-start gap-3">
-        <div className="rounded-xl bg-cyan-300/15 p-2 text-cyan-200"><WandSparkles className="h-5 w-5" /></div>
-        <div>
-          <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-cyan-200/70">Animasi langkah demi langkah</p>
-          <h3 className="font-display text-lg font-bold text-white">Jembatan penyamaan basis</h3>
-        </div>
-      </div>
-      <div className="my-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
-        <motion.div key={`left-${step}`} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-2 py-4 font-display text-xl font-black text-cyan-100 md:text-3xl">
-          <InlineMath math={current.left} />
-        </motion.div>
-        <ArrowRight className="h-5 w-5 text-yellow-200" />
-        <motion.div key={`right-${step}`} initial={{ y: -12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="rounded-xl border border-violet-300/30 bg-violet-300/10 px-2 py-4 font-display text-xl font-black text-violet-100 md:text-3xl">
-          <InlineMath math={current.right} />
-        </motion.div>
-      </div>
-      <div className="rounded-xl bg-slate-950/45 p-3 text-center">
-        <p className="font-display text-sm font-bold text-yellow-100">{current.title}</p>
-        <p className="mt-1 font-body text-xs leading-relaxed text-white/65">{current.note}</p>
-      </div>
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <div className="flex gap-1.5">
-          {steps.map((item, index) => (
-            <button
-              type="button"
-              key={item.title}
-              onClick={() => setStep(index)}
-              aria-label={`Langkah ${index + 1}`}
-              className={`h-2 rounded-full transition-all ${index === step ? "w-8 bg-cyan-300" : "w-3 bg-white/20"}`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => { playPopSound(); setStep((value) => (value + 1) % steps.length); }}
-          className="rounded-xl bg-cyan-300/15 px-3 py-2 font-body text-xs font-bold text-cyan-100 transition hover:bg-cyan-300/25"
-        >
-          {step === steps.length - 1 ? "Ulangi animasi" : "Langkah berikutnya"}
-        </button>
-      </div>
-    </div>
-  );
-};
-
 const SmaPersamaanEksponenPage = () => {
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
@@ -202,31 +142,22 @@ const SmaPersamaanEksponenPage = () => {
                   Basis <InlineMath math="a" /> boleh berupa pecahan, selama <InlineMath math="a>0" /> dan <InlineMath math="a\ne1" />. Jika ruas kanan dapat ditulis sebagai pangkat dari basis yang sama, maka bentuk umum ini berubah menjadi persamaan dengan basis sama:
                 </p>
                 <Formula tone="violet">{"a^{f(x)}=b\\quad\\text{dan}\\quad b=a^p\\quad\\Longrightarrow\\quad a^{f(x)}=a^p\\quad\\Longrightarrow\\quad f(x)=p"}</Formula>
-                <p className="font-body text-xs leading-relaxed text-violet-50/75">
-                  Contoh: <InlineMath math={"\\left(\\frac{1}{2}\\right)^{f(x)}=\\frac{1}{8}=\\left(\\frac{1}{2}\\right)^3"} />, sehingga <strong className="text-violet-100"><InlineMath math="f(x)=3" /></strong>. Aturan penyamaan pangkat tetap berlaku untuk basis pecahan karena fungsi eksponen tetap satu-satu.
-                </p>
+                <div className="mt-4 rounded-xl border border-violet-200/20 bg-slate-950/20 p-4 text-lg md:text-xl">
+                  <p className="font-display text-base font-bold text-violet-100 md:text-lg">Contoh basis pecahan</p>
+                  <BlockMath math={"\\left(\\frac{1}{2}\\right)^{f(x)}=\\frac{1}{8}"} />
+                  <p className="font-body text-sm leading-relaxed text-violet-50/85 md:text-base">Ubah ruas kanan menjadi pangkat dengan basis yang sama:</p>
+                  <BlockMath math={"\\frac{1}{8}=\\left(\\frac{1}{2}\\right)^3"} />
+                  <p className="font-body text-sm leading-relaxed text-violet-50/85 md:text-base">Karena basisnya sama, samakan pangkat:</p>
+                  <BlockMath math={"f(x)=3"} />
+                  <p className="font-body text-sm leading-relaxed text-violet-50/75 md:text-base">
+                    Aturan penyamaan pangkat tetap berlaku untuk basis pecahan karena fungsi eksponen tetap satu-satu.
+                  </p>
+                </div>
               </div>
               <blockquote className="rounded-xl border-l-4 border-yellow-300 bg-yellow-300/10 px-4 py-3 font-body text-sm leading-relaxed text-yellow-50">
                 <strong>Tips:</strong> jangan buru-buru memakai logaritma. Cek dulu apakah kedua ruas bisa ditulis dengan <strong>basis yang sama</strong>.
               </blockquote>
             </ColorCard>
-            <div className="space-y-4">
-              <ExampleCard number={1} difficulty="Mudah" question={<>Tentukan penyelesaian dari <InlineMath math="2^x=16" />.</>}>
-                <p>Ubah <InlineMath math="16" /> menjadi pangkat berbasis <InlineMath math="2" />:</p>
-                <BlockMath math="2^x=16=2^4" />
-                <p>Basis sama, maka pangkatnya sama: <InlineMath math="x=4" />.</p>
-              </ExampleCard>
-              <ExampleCard number={2} difficulty="Sedang" question={<>Tentukan penyelesaian dari <InlineMath math="3^{x+1}=81" />.</>}>
-                <p>Karena <InlineMath math="81=3^4" />, persamaan menjadi:</p>
-                <BlockMath math={"3^{x+1}=3^4\\Rightarrow x+1=4\\Rightarrow x=3"} />
-                <p>Jadi, himpunan penyelesaiannya adalah <InlineMath math="\{3\}" />.</p>
-              </ExampleCard>
-              <ExampleCard number={3} difficulty="Sulit" question={<>Tentukan penyelesaian dari <InlineMath math="4^{x-1}=8" />.</>}>
-                <p>Ubah kedua bilangan ke basis <InlineMath math="2" />:</p>
-                <BlockMath math={"(2^2)^{x-1}=2^3\\Rightarrow2^{2x-2}=2^3"} />
-                <p>Samakan pangkat: <InlineMath math="2x-2=3" />, sehingga <InlineMath math="x=\frac{5}{2}" />.</p>
-              </ExampleCard>
-            </div>
           </ContentSection>
 
           <ContentSection title="Strategi 1 · basis sudah sama" eyebrow="Sub-bab 2 · langsung samakan pangkat" icon={<CheckCircle2 className="h-5 w-5" />} tone="emerald">
@@ -237,46 +168,108 @@ const SmaPersamaanEksponenPage = () => {
               </p>
               <Formula tone="emerald">a^m=a^n\qquad\Longrightarrow\qquad m=n</Formula>
               <p className="font-body text-sm text-white/70"><strong className="text-emerald-100">Urutan kerja:</strong> hilangkan basis yang sama → selesaikan persamaan biasa → cek jawaban.</p>
+              <p className="mt-2 rounded-xl border border-emerald-200/20 bg-emerald-300/5 p-3 font-body text-sm leading-relaxed text-emerald-50/85">
+                <strong className="text-emerald-100">Aturan pindah ruas:</strong> tanda <InlineMath math="+" /> berubah menjadi <InlineMath math="-" />, tanda <InlineMath math="-" /> berubah menjadi <InlineMath math="+" />, faktor kali <InlineMath math="\times" /> berpindah menjadi pembagi yang ditulis sebagai pecahan, dan pembagi berpindah menjadi kali <InlineMath math="\times" />.
+              </p>
             </ColorCard>
             <ColorCard tone="blue">
               <p className="font-display text-base font-bold text-blue-100">Pola penting yang perlu dibedakan</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-blue-50/85">
-                Bedakan enam situasi berikut sebelum menyamakan bagian-bagian persamaan. Jangan langsung menyamakan pangkat hanya karena bentuknya tampak sama.
+                Bedakan tujuh situasi berikut sebelum menyamakan bagian-bagian persamaan. Jangan langsung menyamakan pangkat hanya karena bentuknya tampak sama.
               </p>
               <div className="mt-4 space-y-3">
                 <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
-                  <p className="font-display text-sm font-bold text-blue-100">1. Basis sama, pangkat dapat berupa fungsi</p>
+                  <p className="font-display text-sm font-bold text-blue-100">1. Basis sama, satu pangkat berupa konstanta</p>
+                  <Formula tone="blue">{"a^{f(x)}=a^b\\quad(a>0,\\ a\\ne1)\\quad\\Longrightarrow\\quad f(x)=b"}</Formula>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Samakan pangkat fungsi dengan pangkat konstanta, lalu selesaikan persamaan yang diperoleh.
+                  </p>
+                  <div className="mt-3 rounded-xl border border-blue-300/15 bg-blue-300/5 p-3">
+                    <p className="text-xs font-bold text-blue-100">Contoh lengkap</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Tentukan <InlineMath math="x" /> jika <InlineMath math="3^{2x+1}=3^7" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Samakan pangkat karena basisnya sama.</p>
+                    <BlockMath math={"2x+1=7"} />
+                    <p className="text-sm text-white/75">2. Pindahkan <InlineMath math="+1" /> ke kanan menjadi <InlineMath math="-1" />.</p>
+                    <BlockMath math={"2x=7-1"} />
+                    <BlockMath math={"2x=6"} />
+                    <p className="text-sm text-white/75">3. Pindahkan faktor kali 2 ke kanan menjadi bagi 2.</p>
+                    <BlockMath math={"x=\\frac{6}{2}"} />
+                    <BlockMath math={"x=3"} />
+                    <p className="text-sm font-bold text-blue-100">Jadi, x = 3.</p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-blue-100">Contoh dengan basis pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Tentukan <InlineMath math="x" /> jika <InlineMath math="\left(\frac{1}{2}\right)^{2x+1}=\left(\frac{1}{2}\right)^3" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Samakan pangkat.</p>
+                    <BlockMath math={"2x+1=3"} />
+                    <p className="text-sm text-white/75">2. Pindahkan <InlineMath math="+1" /> ke kanan menjadi <InlineMath math="-1" />.</p>
+                    <BlockMath math={"2x=3-1"} />
+                    <BlockMath math={"2x=2"} />
+                    <p className="text-sm text-white/75">3. Pindahkan faktor kali 2 ke kanan menjadi bagi 2.</p>
+                    <BlockMath math={"x=\\frac{2}{2}"} />
+                    <BlockMath math={"x=1"} />
+                    <p className="text-sm font-bold text-blue-100">Jadi, x = 1.</p>
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-blue-100">2. Basis sama, pangkat dapat berupa fungsi</p>
                   <Formula tone="blue">{"a^{f(x)}=a^{g(x)}\\quad(a>0,\\ a\\ne1)\\quad\\Longrightarrow\\quad f(x)=g(x)"}</Formula>
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     Samakan fungsi pangkatnya. Ini aturan paling dasar karena grafik fungsi eksponen <InlineMath math="a^x" /> merupakan fungsi satu-satu.
                   </p>
                   <div className="mt-3 rounded-xl border border-blue-300/15 bg-blue-300/5 p-3">
                     <p className="text-xs font-bold text-blue-100">Contoh lengkap</p>
-                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                      <InlineMath math="2^{x+3}=2^{3x-1}" />.
-                      Karena basis sama, <InlineMath math="x+3=3x-1" />, sehingga <InlineMath math="4=2x" /> dan <strong className="text-blue-100">x = 2</strong>.
-                    </p>
+                    <p className="mt-1 font-body text-sm text-white/80">Tentukan <InlineMath math="x" /> jika <InlineMath math="2^{x+3}=2^{3x-1}" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Samakan pangkat.</p>
+                    <BlockMath math={"x+3=3x-1"} />
+                    <p className="text-sm text-white/75">2. Pindahkan <InlineMath math="+3" /> ke kanan menjadi <InlineMath math="-3" />, <InlineMath math="-1" /> ke kiri menjadi <InlineMath math="+1" />, dan <InlineMath math="+x" /> ke kanan menjadi <InlineMath math="-x" />.</p>
+                    <BlockMath math={"1+3=3x-x"} />
+                    <p className="text-sm text-white/75">3. Sederhanakan, lalu pindahkan faktor kali 2 yang mengalikan x ke sisi lain sebagai pembagi.</p>
+                    <BlockMath math={"4=2x"} />
+                    <BlockMath math={"x=\\frac{4}{2}"} />
+                    <BlockMath math={"x=2"} />
+                    <p className="text-sm font-bold text-blue-100">Jadi, x = 2.</p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-blue-100">Contoh dengan eksponen pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Tentukan <InlineMath math="x" /> jika <InlineMath math="\left(\frac{1}{3}\right)^{x+\frac{1}{2}}=\left(\frac{1}{3}\right)^{2x-\frac{1}{4}}" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Samakan pangkat.</p>
+                    <BlockMath math={"x+\\frac{1}{2}=2x-\\frac{1}{4}"} />
+                    <p className="text-sm text-white/75">2. Pindahkan <InlineMath math="+\frac{1}{2}" /> ke kanan menjadi <InlineMath math="-\frac{1}{2}" />, <InlineMath math="-\frac{1}{4}" /> ke kiri menjadi <InlineMath math="+\frac{1}{4}" />, dan <InlineMath math="+x" /> ke kanan menjadi <InlineMath math="-x" />.</p>
+                    <BlockMath math={"\\frac{1}{4}+\\frac{1}{2}=2x-x"} />
+                    <p className="text-sm text-white/75">3. Sederhanakan kedua ruas.</p>
+                    <BlockMath math={"\\frac{3}{4}=x"} />
+                    <p className="text-sm font-bold text-blue-100">Jadi, x = 3/4.</p>
                   </div>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
-                  <p className="font-display text-sm font-bold text-blue-100">2. Pangkat sama, basis berbeda</p>
+                  <p className="font-display text-sm font-bold text-blue-100">3. Pangkat sama, basis berbeda</p>
                   <Formula tone="blue">{"a^{f(x)}=b^{f(x)}\\quad(a,b>0,\\ a\\ne b)\\quad\\Longrightarrow\\quad f(x)=0"}</Formula>
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     Jika basisnya berbeda dan pangkatnya sama, satu-satunya hasil yang pasti bernilai sama adalah kedua ruas bernilai <InlineMath math="1" />. Oleh sebab itu, nilai pangkat harus nol.
                   </p>
                   <div className="mt-3 rounded-xl border border-amber-300/15 bg-amber-300/5 p-3">
                     <p className="text-xs font-bold text-amber-100">Contoh lengkap</p>
-                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                      <InlineMath math="5^{x-2}=7^{x-2}" />.
-                      Basis 5 dan 7 berbeda, sedangkan pangkatnya sama, sehingga <InlineMath math="x-2=0" /> dan <strong className="text-amber-100">x = 2</strong>.
-                    </p>
-                    <p className="mt-2 font-body text-xs text-amber-50/75">Cek: <InlineMath math="5^0=7^0=1" />.</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="5^{x-2}=7^{x-2}" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Basisnya berbeda, jadi kedua ruas sama saat pangkat bersama bernilai nol.</p>
+                    <BlockMath math={"x-2=0"} />
+                    <p className="text-sm text-white/75">2. Pindahkan <InlineMath math="-2" /> ke kanan menjadi <InlineMath math="+2" />.</p>
+                    <BlockMath math={"x=0+2"} />
+                    <BlockMath math={"x=2"} />
+                    <p className="text-sm font-bold text-amber-100">Cek nilai kedua ruas:</p>
+                    <BlockMath math="5^0=1" />
+                    <BlockMath math="7^0=1" />
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-amber-100">Contoh dengan basis pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="\left(\frac{1}{2}\right)^{x-\frac{3}{2}}=\left(\frac{1}{4}\right)^{x-\frac{3}{2}}" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Basis <InlineMath math="\frac{1}{2}" /> dan <InlineMath math="\frac{1}{4}" /> berbeda, sehingga pangkat bersama harus nol.</p>
+                    <BlockMath math={"x-\\frac{3}{2}=0"} />
+                    <p className="text-sm text-white/75">2. Pindahkan <InlineMath math="-\frac{3}{2}" /> ke kanan menjadi <InlineMath math="+\frac{3}{2}" />.</p>
+                    <BlockMath math={"x=0+\\frac{3}{2}"} />
+                    <BlockMath math={"x=\\frac{3}{2}"} />
+                    <p className="text-sm font-bold text-amber-100">Jadi, x = 3/2.</p>
                   </div>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
-                  <p className="font-display text-sm font-bold text-blue-100">3. Pangkat fungsi sama, sedangkan basis berupa fungsi</p>
+                  <p className="font-display text-sm font-bold text-blue-100">4. Pangkat fungsi sama, sedangkan basis berupa fungsi</p>
                   <Formula tone="blue">{"f(x)^{h(x)}=g(x)^{h(x)}"}</Formula>
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     Bentuk ini tidak boleh diselesaikan hanya dengan <InlineMath math="f(x)=g(x)" />. Periksa semua cara agar kedua ruas dapat bernilai sama:
@@ -288,17 +281,48 @@ const SmaPersamaanEksponenPage = () => {
                   </ol>
                   <div className="mt-3 rounded-xl border border-violet-300/15 bg-violet-300/5 p-3">
                     <p className="text-xs font-bold text-violet-100">Contoh lengkap</p>
-                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                      <InlineMath math="(x+1)^2=(x-1)^2" />.
-                      Pangkatnya sama dan bernilai <InlineMath math="2" />. Pilihan pertama: basis sama, <InlineMath math="x+1=x-1" />, tidak ada penyelesaian.
-                      Pilihan kedua: basis berlawanan tanda, <InlineMath math="x+1=-(x-1)" />, sehingga <InlineMath math="2x=0" /> dan <strong className="text-violet-100">x = 0</strong>.
-                    </p>
-                    <p className="mt-2 font-body text-xs text-violet-50/75">Cek: <InlineMath math="(0+1)^2=(0-1)^2=1" />.</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="(x+1)^2=(x-1)^2" /> dengan membandingkan basisnya.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Jika basis sama, maka:</p>
+                    <BlockMath math={"x+1=x-1"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="+x" /> dari kanan ke kiri menjadi <InlineMath math="-x" />:</p>
+                    <BlockMath math={"x+1-x=-1"} />
+                    <BlockMath math={"1=-1"} />
+                    <p className="text-sm text-white/75">Ini tidak mungkin, jadi tidak ada solusi dari kasus ini.</p>
+                    <p className="mt-2 text-sm text-white/75">2. Jika basis berlawanan tanda, maka:</p>
+                    <BlockMath math={"x+1=-(x-1)"} />
+                    <BlockMath math={"x+1=-x+1"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-x" /> ke kiri menjadi <InlineMath math="+x" />, dan <InlineMath math="+1" /> ke kanan menjadi <InlineMath math="-1" />:</p>
+                    <BlockMath math={"x+x=1-1"} />
+                    <BlockMath math={"2x=0"} />
+                    <p className="text-sm text-white/75">Pindahkan faktor kali 2 ke kanan menjadi bagi 2:</p>
+                    <BlockMath math={"x=\\frac{0}{2}"} />
+                    <BlockMath math={"x=0"} />
+                    <p className="text-sm font-bold text-violet-100">Cek nilai kedua ruas:</p>
+                    <BlockMath math="(0+1)^2=1" />
+                    <BlockMath math="(0-1)^2=1" />
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-violet-100">Contoh dengan bilangan pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="\left(x+\frac{1}{2}\right)^2=\left(x-\frac{1}{2}\right)^2" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Jika basis sama, samakan basisnya:</p>
+                    <BlockMath math={"x+\\frac{1}{2}=x-\\frac{1}{2}"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="+x" /> dari kanan ke kiri menjadi <InlineMath math="-x" />:</p>
+                    <BlockMath math={"x+\\frac{1}{2}-x=-\\frac{1}{2}"} />
+                    <BlockMath math={"\\frac{1}{2}=-\\frac{1}{2}"} />
+                    <p className="text-sm text-white/75">Ini tidak mungkin, jadi periksa kasus basis berlawanan tanda.</p>
+                    <p className="text-sm text-white/75">2. Untuk basis berlawanan tanda, samakan basis kiri dengan negatif basis kanan.</p>
+                    <BlockMath math={"x+\\frac{1}{2}=-\\left(x-\\frac{1}{2}\\right)"} />
+                    <BlockMath math={"x+\\frac{1}{2}=-x+\\frac{1}{2}"} />
+                    <p className="text-sm text-white/75">3. Pindahkan <InlineMath math="-x" /> ke kiri menjadi <InlineMath math="+x" />, dan <InlineMath math="+\frac{1}{2}" /> ke kanan menjadi <InlineMath math="-\frac{1}{2}" />.</p>
+                    <BlockMath math={"x+x=\\frac{1}{2}-\\frac{1}{2}"} />
+                    <BlockMath math={"2x=0"} />
+                    <p className="text-sm text-white/75">Pindahkan faktor kali 2 ke kanan menjadi bagi 2.</p>
+                    <BlockMath math={"x=\\frac{0}{2}"} />
+                    <BlockMath math={"x=0"} />
+                    <p className="text-sm font-bold text-violet-100">Jadi, x = 0.</p>
                   </div>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
-                  <p className="font-display text-sm font-bold text-violet-100">4. Basis berupa fungsi, pangkat berbeda</p>
+                  <p className="font-display text-sm font-bold text-violet-100">5. Basis berupa fungsi, pangkat berbeda</p>
                   <Formula tone="violet">{"h(x)^{f(x)}=h(x)^{g(x)}"}</Formula>
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     Periksa setiap kasus khusus basis. Tidak semua basis dapat disederhanakan langsung menjadi <InlineMath math="f(x)=g(x)" />.
@@ -323,65 +347,188 @@ const SmaPersamaanEksponenPage = () => {
                   </div>
                   <div className="mt-3 rounded-xl border border-cyan-300/15 bg-cyan-300/5 p-3">
                     <p className="text-xs font-bold text-cyan-100">Contoh lengkap untuk kasus basis biasa</p>
-                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                      <InlineMath math="(x-1)^{x+1}=(x-1)^{2x}" />.
-                      Untuk <InlineMath math="x-1>0" /> dan <InlineMath math="x-1\ne1" />, yaitu <InlineMath math="x>1" /> dan <InlineMath math="x\ne2" />, samakan pangkat:
-                      <InlineMath math="x+1=2x" />, sehingga <InlineMath math="x=1" />. Tetapi <InlineMath math="x=1" /> tidak memenuhi syarat <InlineMath math="x>1" />.
-                      Untuk <InlineMath math="x=2" />, basisnya bernilai 1 dan persamaan tetap memenuhi. Untuk <InlineMath math="x=1" />, basisnya 0 dengan pangkat 2 dan 2; memenuhi.
-                    </p>
-                    <p className="mt-2 font-body text-xs text-cyan-50/75"><strong>Hasil:</strong> <InlineMath math="\{1,2\}" /> setelah semua kasus diperiksa.</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="(x-1)^2=(x-1)^4" /> dengan menulis kedua sisi sebagai pangkat dari basis yang sama.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Jika basisnya 0, selesaikan:</p>
+                    <BlockMath math={"x-1=0"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                    <BlockMath math={"x=0+1"} />
+                    <BlockMath math={"x=1"} />
+                    <p className="text-sm text-white/75">Kedua pangkat positif, jadi persamaan terdefinisi dan benar.</p>
+                    <p className="text-sm text-white/75">2. Jika basisnya 1 atau −1, kedua pangkat genap memberi hasil 1.</p>
+                    <p className="text-sm text-white/75">Untuk basis 1, pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                    <BlockMath math={"x-1=1"} />
+                    <BlockMath math={"x=1+1"} />
+                    <BlockMath math={"x=2"} />
+                    <p className="text-sm text-white/75">Untuk basis −1, pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                    <BlockMath math={"x-1=-1"} />
+                    <BlockMath math={"x=-1+1"} />
+                    <BlockMath math={"x=0"} />
+                    <p className="text-sm text-white/75">3. Untuk kasus lain, samakan pangkat: <InlineMath math="2=4" />, yang tidak mungkin.</p>
+                    <p className="text-sm font-bold text-cyan-100">Hasil: <InlineMath math="\{0,1,2\}" />.</p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-cyan-100">Contoh dengan pangkat pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="\left(x-\frac{1}{2}\right)^{\frac{1}{2}}=\left(x-\frac{1}{2}\right)^{\frac{3}{2}}" /> pada bilangan real.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Agar pangkat pecahan terdefinisi pada bilangan real, basis harus tidak negatif:</p>
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-\frac{1}{2}" /> ke kanan menjadi <InlineMath math="+\frac{1}{2}" />:</p>
+                    <BlockMath math={"x\\ge0+\\frac{1}{2}"} />
+                    <BlockMath math={"x\\ge\\frac{1}{2}"} />
+                    <p className="text-sm text-white/75">2. Jika basis 0, selesaikan persamaan berikut:</p>
+                    <BlockMath math={"x-\\frac{1}{2}=0"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-\frac{1}{2}" /> ke kanan menjadi <InlineMath math="+\frac{1}{2}" />:</p>
+                    <BlockMath math={"x=0+\\frac{1}{2}"} />
+                    <BlockMath math={"x=\\frac{1}{2}"} />
+                    <p className="text-sm text-white/75">Kedua ruas pada persamaan awal bernilai 0.</p>
+                    <p className="text-sm text-white/75">3. Jika basis positif, tulis pangkat <InlineMath math="\frac{3}{2}" /> sebagai <InlineMath math="\frac{1}{2}+1" />, lalu sederhanakan faktor basis yang sama:</p>
+                    <BlockMath math={"\\left(x-\\frac{1}{2}\\right)^{\\frac{1}{2}}=\\left(x-\\frac{1}{2}\\right)^{\\frac{1}{2}}\\left(x-\\frac{1}{2}\\right)"} />
+                    <BlockMath math={"1=x-\\frac{1}{2}"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-\frac{1}{2}" /> ke kiri menjadi <InlineMath math="+\frac{1}{2}" />:</p>
+                    <BlockMath math={"x=1+\\frac{1}{2}"} />
+                    <BlockMath math={"x=\\frac{3}{2}"} />
+                    <p className="text-sm font-bold text-cyan-100">Hasil: <InlineMath math="\left\{\frac{1}{2},\frac{3}{2}\right\}" />.</p>
                   </div>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
-                  <p className="font-display text-sm font-bold text-amber-100">5. Bentuk kuadrat dalam eksponen</p>
+                  <p className="font-display text-sm font-bold text-amber-100">6. Bentuk kuadrat dalam eksponen</p>
                   <Formula tone="amber">{"p(a^{f(x)})^2+q a^{f(x)}+r=0\\quad\\xrightarrow{y=a^{f(x)}}\\quad py^2+qy+r=0"}</Formula>
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     Gunakan substitusi jika pangkat variabel muncul sebanyak dua tingkat. Akar yang diperoleh hanya boleh dipakai jika <InlineMath math="y>0" />, karena nilai <InlineMath math="a^{f(x)}" /> selalu positif.
                   </p>
                   <div className="mt-3 rounded-xl border border-amber-300/15 bg-amber-300/5 p-3">
                     <p className="text-xs font-bold text-amber-100">Contoh lengkap</p>
-                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                      <InlineMath math="9^x-4\cdot3^x+3=0" />. Misalkan <InlineMath math="y=3^x" />, maka <InlineMath math="9^x=(3^x)^2=y^2" />.
-                      Persamaan kuadratnya <InlineMath math="y^2-4y+3=0=(y-1)(y-3)" />.
-                      Jadi <InlineMath math="y=1" /> atau <InlineMath math="y=3" />. Kembalikan ke pangkat: <InlineMath math="3^x=1=3^0" /> atau <InlineMath math="3^x=3^1" />.
-                      Maka <strong className="text-amber-100">x = 0 atau x = 1</strong>.
-                    </p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="9^x-4\cdot3^x+3=0" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Misalkan <InlineMath math="y=3^x" />. Maka:</p>
+                    <BlockMath math="9^x=(3^x)^2" />
+                    <BlockMath math="(3^x)^2=y^2" />
+                    <BlockMath math={"y^2-4y+3=0"} />
+                    <p className="text-sm text-white/75">2. Faktorkan ruas kiri.</p>
+                    <BlockMath math={"(y-1)(y-3)=0"} />
+                    <p className="text-sm text-white/75">3. Samakan faktor pertama dengan nol.</p>
+                    <BlockMath math="y-1=0" />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />.</p>
+                    <BlockMath math="y=0+1" />
+                    <BlockMath math="y=1" />
+                    <p className="text-sm text-white/75">Samakan faktor kedua dengan nol.</p>
+                    <BlockMath math="y-3=0" />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-3" /> ke kanan menjadi <InlineMath math="+3" />.</p>
+                    <BlockMath math="y=0+3" />
+                    <BlockMath math="y=3" />
+                    <p className="text-sm text-white/75">4. Kembalikan ke <InlineMath math="y=3^x" />. Untuk <InlineMath math="y=1" />, tulis 1 sebagai pangkat 3:</p>
+                    <BlockMath math="3^x=3^0" />
+                    <BlockMath math="x=0" />
+                    <p className="text-sm text-white/75">Untuk <InlineMath math="y=3" />:</p>
+                    <BlockMath math="3^x=3^1" />
+                    <BlockMath math="x=1" />
+                    <p className="text-sm font-bold text-amber-100">Jadi, x = 0 atau x = 1.</p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-amber-100">Contoh dengan koefisien pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="\left(\frac{1}{2}\right)^{2x}-\frac{5}{4}\left(\frac{1}{2}\right)^x+\frac{1}{4}=0" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Misalkan <InlineMath math="y=\left(\frac{1}{2}\right)^x" />. Maka persamaannya menjadi:</p>
+                    <BlockMath math={"y^2-\\frac{5}{4}y+\\frac{1}{4}=0"} />
+                    <p className="text-sm text-white/75">2. Kalikan kedua ruas dengan 4 agar semua koefisien menjadi bilangan bulat:</p>
+                    <BlockMath math={"4\\left(y^2-\\frac{5}{4}y+\\frac{1}{4}\\right)=4\\cdot0"} />
+                    <BlockMath math={"4y^2-5y+1=4\\cdot0"} />
+                    <BlockMath math={"4y^2-5y+1=0"} />
+                    <p className="text-sm text-white/75">3. Faktorkan persamaan berkoefisien bulat:</p>
+                    <BlockMath math={"(y-1)(4y-1)=0"} />
+                    <p className="text-sm text-white/75">4. Samakan faktor pertama dengan nol:</p>
+                    <BlockMath math="y-1=0" />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                    <BlockMath math="y=0+1" />
+                    <BlockMath math="y=1" />
+                    <p className="text-sm text-white/75">Samakan faktor kedua dengan nol:</p>
+                    <BlockMath math="4y-1=0" />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                    <BlockMath math="4y=0+1" />
+                    <BlockMath math="4y=1" />
+                    <p className="text-sm text-white/75">Pindahkan faktor kali 4 menjadi pembagi:</p>
+                    <BlockMath math="y=\frac{1}{4}" />
+                    <p className="text-sm text-white/75">5. Kembalikan <InlineMath math="y=(\frac{1}{2})^x" />. Untuk <InlineMath math="y=\frac{1}{4}" />:</p>
+                    <BlockMath math={"\\left(\\frac{1}{2}\\right)^x=\\left(\\frac{1}{2}\\right)^2"} />
+                    <BlockMath math={"x=2"} />
+                    <p className="text-sm text-white/75">Untuk <InlineMath math="y=1" />:</p>
+                    <BlockMath math={"\\left(\\frac{1}{2}\\right)^x=\\left(\\frac{1}{2}\\right)^0"} />
+                    <BlockMath math={"x=0"} />
+                    <p className="text-sm font-bold text-amber-100">Hasil: <InlineMath math="\{0,2\}" />.</p>
                   </div>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
-                  <p className="font-display text-sm font-bold text-emerald-100">6. Basis dapat diubah ke basis prima yang sama</p>
-                  <Formula tone="emerald">{"4^x=32\\quad\\Longrightarrow\\quad(2^2)^x=2^5\\quad\\Longrightarrow\\quad2x=5"}</Formula>
+                  <p className="font-display text-sm font-bold text-emerald-100">7. Basis dapat diubah ke basis prima yang sama</p>
+                  <Formula tone="emerald">{"4=2^2\\qquad32=2^5"}</Formula>
                   <p className="font-body text-sm leading-relaxed text-white/75">
                     Bila basis terlihat berbeda, periksa apakah keduanya berasal dari basis prima yang sama. Gunakan sifat <InlineMath math="(a^m)^n=a^{mn}" /> dan <InlineMath math="a^m\cdot a^n=a^{m+n}" />.
                   </p>
                   <div className="mt-3 rounded-xl border border-emerald-300/15 bg-emerald-300/5 p-3">
                     <p className="text-xs font-bold text-emerald-100">Contoh lengkap</p>
-                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                      Selesaikan <InlineMath math="27^{x-1}=9^{x+1}" />.
-                      Ubah ke basis 3: <InlineMath math="3^{3x-3}=3^{2x+2}" />.
-                      Samakan pangkat: <InlineMath math="3x-3=2x+2" />, sehingga <strong className="text-emerald-100">x = 5</strong>.
-                    </p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="27^{x-1}=9^{x+1}" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Ubah kedua basis menjadi pangkat 3.</p>
+                    <BlockMath math={"(3^3)^{x-1}=(3^2)^{x+1}"} />
+                    <p className="text-sm text-white/75">2. Kalikan pangkat-pangkat di setiap ruas.</p>
+                    <BlockMath math={"3^{3x-3}=3^{2x+2}"} />
+                    <p className="text-sm text-white/75">3. Samakan pangkat, lalu pindahkan <InlineMath math="+2x" /> ke kiri menjadi <InlineMath math="-2x" /> dan <InlineMath math="-3" /> ke kanan menjadi <InlineMath math="+3" />.</p>
+                    <BlockMath math={"3x-2x=2+3"} />
+                    <p className="text-sm text-white/75">4. Sederhanakan kedua ruas.</p>
+                    <BlockMath math={"x=5"} />
+                    <p className="text-sm font-bold text-emerald-100">Jadi, x = 5.</p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs font-bold text-emerald-100">Contoh dengan basis pecahan</p>
+                    <p className="mt-1 font-body text-sm text-white/80">Selesaikan <InlineMath math="\left(\frac{1}{4}\right)^{x-1}=\left(\frac{1}{8}\right)^{2x+1}" />.</p>
+                    <p className="mt-2 text-sm text-white/75">1. Tulis kedua basis sebagai pangkat 2.</p>
+                    <BlockMath math={"(2^{-2})^{x-1}=(2^{-3})^{2x+1}"} />
+                    <p className="text-sm text-white/75">2. Kalikan pangkat di setiap ruas.</p>
+                    <BlockMath math={"2^{-2x+2}=2^{-6x-3}"} />
+                    <p className="text-sm text-white/75">3. Samakan pangkat.</p>
+                    <BlockMath math={"-2x+2=-6x-3"} />
+                    <p className="text-sm text-white/75">Pindahkan <InlineMath math="-6x" /> ke kiri menjadi <InlineMath math="+6x" />.</p>
+                    <BlockMath math={"4x+2=-3"} />
+                    <p className="text-sm text-white/75">4. Pindahkan <InlineMath math="+2" /> ke kanan menjadi <InlineMath math="-2" />.</p>
+                    <BlockMath math={"4x=-3-2"} />
+                    <BlockMath math={"4x=-5"} />
+                    <p className="text-sm text-white/75">Pindahkan faktor kali 4 ke kanan menjadi bagi 4.</p>
+                    <BlockMath math={"x=\\frac{-5}{4}"} />
+                    <BlockMath math={"x=-\\frac{5}{4}"} />
+                    <p className="text-sm font-bold text-emerald-100">Jadi, x = −5/4.</p>
                   </div>
                 </article>
               </div>
             </ColorCard>
             <div className="space-y-4">
               <ExampleCard number={1} difficulty="Mudah" question={<>Tentukan <InlineMath math="x" /> dari <InlineMath math="5^{2x-1}=5^7" />.</>}>
+                <p>Karena basisnya sama, samakan pangkat:</p>
                 <BlockMath math="2x-1=7" />
-                <p>Tambahkan <InlineMath math="1" /> pada kedua ruas: <InlineMath math="2x=8" />.</p>
-                <p>Bagi dengan <InlineMath math="2" />: <strong className="text-emerald-100"><InlineMath math="x=4" /></strong>.</p>
+                <p>Pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                <BlockMath math="2x=7+1" />
+                <BlockMath math="2x=8" />
+                <p>Pindahkan faktor kali 2 ke kanan menjadi bagi 2:</p>
+                <BlockMath math="x=\frac{8}{2}" />
+                <BlockMath math="x=4" />
+                <p>Jadi, <strong className="text-emerald-100"><InlineMath math="x=4" /></strong>.</p>
               </ExampleCard>
               <ExampleCard number={2} difficulty="Sedang" question={<>Tentukan penyelesaian <InlineMath math="2^{x+1}=8^{x-1}" />.</>}>
-                <p>Ubah <InlineMath math="8" /> menjadi <InlineMath math="2^3" />:</p>
-                <BlockMath math={"2^{x+1}=(2^3)^{x-1}=2^{3x-3}"} />
-                <p>Samakan pangkat: <InlineMath math="x+1=3x-3" />. Jadi <InlineMath math="4=2x" /> dan <strong className="text-blue-100"><InlineMath math="x=2" /></strong>.</p>
+                <p>Ubah 8 menjadi <InlineMath math="2^3" />, lalu kalikan pangkat:</p>
+                <BlockMath math={"2^{x+1}=2^{3(x-1)}"} />
+                <BlockMath math={"2^{x+1}=2^{3x-3}"} />
+                <p>Samakan pangkat:</p>
+                <BlockMath math="x+1=3x-3" />
+                <p>Pindahkan <InlineMath math="+1" /> ke kanan menjadi <InlineMath math="-1" />, <InlineMath math="-3" /> ke kiri menjadi <InlineMath math="+3" />, dan <InlineMath math="+x" /> ke kanan menjadi <InlineMath math="-x" />:</p>
+                <BlockMath math="3+1=3x-x" />
+                <p>Sederhanakan, lalu pindahkan faktor kali 2 yang mengalikan x ke sisi lain sebagai pembagi:</p>
+                <BlockMath math="4=2x" />
+                <BlockMath math="x=\frac{4}{2}" />
+                <BlockMath math="x=2" />
+                <p>Jadi, <strong className="text-blue-100"><InlineMath math="x=2" /></strong>.</p>
               </ExampleCard>
               <ExampleCard number={3} difficulty="Sulit" question={<>Tentukan penyelesaian <InlineMath math="9^{x-1}=27^{2x-3}" />.</>}>
-                <p>Pilih basis <InlineMath math="3" /> karena <InlineMath math="9=3^2" /> dan <InlineMath math="27=3^3" />:</p>
-                <BlockMath math={"3^{2x-2}=3^{6x-9}\\Rightarrow2x-2=6x-9"} />
-                <p>Diperoleh <InlineMath math="7=4x" />, sehingga <strong className="text-rose-100"><InlineMath math="x=\frac{7}{4}" /></strong>.</p>
+                <p>Tulis 9 dan 27 sebagai pangkat 3, lalu kalikan pangkat:</p>
+                <BlockMath math={"(3^2)^{x-1}=(3^3)^{2x-3}"} />
+                <BlockMath math={"3^{2x-2}=3^{6x-9}"} />
+                <p>Samakan pangkat:</p>
+                <BlockMath math="2x-2=6x-9" />
+                <p>Pindahkan <InlineMath math="-2" /> ke kanan menjadi <InlineMath math="+2" />, dan <InlineMath math="+6x" /> ke kiri menjadi <InlineMath math="-6x" />:</p>
+                <BlockMath math="2x-6x=-9+2" />
+                <p>Sederhanakan, lalu pindahkan faktor kali −4 ke kanan menjadi bagi −4:</p>
+                <BlockMath math="-4x=-7" />
+                <BlockMath math="x=\frac{-7}{-4}" />
+                <BlockMath math="x=\frac{7}{4}" />
+                <p>Jadi, <strong className="text-rose-100"><InlineMath math="x=\frac{7}{4}" /></strong>.</p>
               </ExampleCard>
             </div>
           </ContentSection>
@@ -394,33 +541,16 @@ const SmaPersamaanEksponenPage = () => {
               </p>
               <Formula tone="violet">{"(a^m)^n=a^{mn}\\qquad\\text{dan}\\qquad a^m\\cdot a^n=a^{m+n}"}</Formula>
             </ColorCard>
-            <EquationBridge />
-            <div className="space-y-4">
-              <ExampleCard number={1} difficulty="Mudah" question={<>Tentukan <InlineMath math="x" /> dari <InlineMath math="4^x=32" />.</>}>
-                <p>Tulis semua bilangan sebagai pangkat <InlineMath math="2" />:</p>
-                <BlockMath math={"2^{2x}=2^5\\Rightarrow2x=5\\Rightarrow x=\\frac52"} />
-                <p>Jadi, <InlineMath math="x=\frac52" />.</p>
-              </ExampleCard>
-              <ExampleCard number={2} difficulty="Sedang" question={<>Selesaikan <InlineMath math="27^{x-1}=9^{x+1}" />.</>}>
-                <p>Gunakan basis <InlineMath math="3" />:</p>
-                <BlockMath math={"3^{3x-3}=3^{2x+2}"} />
-                <p>Samakan eksponen: <InlineMath math="3x-3=2x+2" />, maka <strong className="text-amber-100"><InlineMath math="x=5" /></strong>.</p>
-              </ExampleCard>
-              <ExampleCard number={3} difficulty="Sulit" question={<>Tentukan <InlineMath math="x" /> dari <InlineMath math="16^{x+1}=8^{2x-1}" />.</>}>
-                <p>Ubah ke basis <InlineMath math="2" />:</p>
-                <BlockMath math={"2^{4x+4}=2^{6x-3}\\Rightarrow4x+4=6x-3"} />
-                <p>Berarti <InlineMath math="7=2x" />, sehingga <strong className="text-rose-100"><InlineMath math="x=\frac72" /></strong>. Cek cepat: kedua ruas sama-sama bernilai <InlineMath math="2^{18}" />.</p>
-              </ExampleCard>
-            </div>
           </ContentSection>
 
           <ContentSection title="Strategi 3 · substitusi untuk bentuk kuadrat" eyebrow="Sub-bab 4 · jadikan pangkat sebagai variabel baru" icon={<Calculator className="h-5 w-5" />} tone="amber">
             <ColorCard tone="amber">
               <p className="font-display text-base font-bold text-amber-100">Ringkasan intisari</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-amber-50/85">
-                Jika muncul <InlineMath math="a^{2x}" /> dan <InlineMath math="a^x" /> sekaligus, gunakan substitusi <InlineMath math="y=a^x" />. Dengan begitu, <InlineMath math="a^{2x}=(a^x)^2=y^2" /> dan persamaan eksponen berubah menjadi persamaan kuadrat.
+                Jika muncul <InlineMath math="a^{2x}" /> dan <InlineMath math="a^x" /> sekaligus, gunakan substitusi <InlineMath math="y=a^x" />. Dengan begitu, bentuk pangkat ganda dapat ditulis sebagai kuadrat dari variabel substitusi, sehingga persamaan eksponen berubah menjadi persamaan kuadrat.
               </p>
-              <Formula tone="amber">{"y=a^x\\quad\\Longrightarrow\\quad a^{2x}=y^2"}</Formula>
+              <Formula tone="amber">{"y=a^x"}</Formula>
+              <Formula tone="amber">{"a^{2x}=y^2"}</Formula>
               <Formula tone="amber">{"p\\left(a^{f(x)}\\right)^2+q\\,a^{f(x)}+r=0\\quad\\xrightarrow{\\,y=a^{f(x)}\\,}\\quad py^2+qy+r=0"}</Formula>
               <p className="font-body text-sm leading-relaxed text-amber-50/80">
                 Setelah persamaan kuadrat dalam <InlineMath math="y" /> selesai, kembalikan ke <InlineMath math="y=a^{f(x)}" />. Karena <InlineMath math="a^{f(x)}>0" />, hanya akar <InlineMath math="y>0" /> yang boleh dipakai.
@@ -431,21 +561,74 @@ const SmaPersamaanEksponenPage = () => {
             </ColorCard>
             <div className="space-y-4">
               <ExampleCard number={1} difficulty="Mudah" question={<>Selesaikan <InlineMath math="2^{2x}-5\cdot2^x+6=0" />.</>}>
-                <p>Misalkan <InlineMath math="y=2^x" />, sehingga <InlineMath math="2^{2x}=y^2" />:</p>
-                <BlockMath math={"y^2-5y+6=0\\Rightarrow(y-2)(y-3)=0"} />
-                <p><InlineMath math="y=2" /> memberi <InlineMath math="2^x=2" /> sehingga <InlineMath math="x=1" />. Nilai <InlineMath math="y=3" /> memberi <InlineMath math="x=\log_2 3" />.</p>
+                <p>Misalkan <InlineMath math="y=2^x" />, sehingga <InlineMath math="2^{2x}=y^2" />. Substitusikan:</p>
+                <BlockMath math="y^2-5y+6=0" />
+                <p>Faktorkan:</p>
+                <BlockMath math="(y-2)(y-3)=0" />
+                <p>Dari faktor pertama, samakan dengan nol:</p>
+                <BlockMath math="y-2=0" />
+                <p>Pindahkan <InlineMath math="-2" /> ke kanan menjadi <InlineMath math="+2" />:</p>
+                <BlockMath math="y=0+2" />
+                <BlockMath math="y=2" />
+                <p>Dari faktor kedua, samakan dengan nol:</p>
+                <BlockMath math="y-3=0" />
+                <p>Pindahkan <InlineMath math="-3" /> ke kanan menjadi <InlineMath math="+3" />:</p>
+                <BlockMath math="y=0+3" />
+                <BlockMath math="y=3" />
+                <p>Kembalikan <InlineMath math="y=2^x" />. Untuk <InlineMath math="y=2" />:</p>
+                <BlockMath math="2^x=2^1" />
+                <BlockMath math="x=1" />
+                <p>Untuk <InlineMath math="y=3" />, gunakan definisi logaritma:</p>
+                <BlockMath math="2^x=3" />
+                <BlockMath math="x=\log_2 3" />
                 <p className="text-emerald-100"><strong>Jawaban:</strong> <InlineMath math="x=1" /> atau <InlineMath math="x=\log_2 3" />.</p>
               </ExampleCard>
               <ExampleCard number={2} difficulty="Sedang" question={<>Selesaikan <InlineMath math="3^{2x}-10\cdot3^x+9=0" />.</>}>
-                <p>Ambil <InlineMath math="y=3^x>0" />:</p>
-                <BlockMath math={"y^2-10y+9=0\\Rightarrow(y-1)(y-9)=0"} />
-                <p>Jika <InlineMath math="y=1" />, maka <InlineMath math="3^x=1=3^0" /> sehingga <InlineMath math="x=0" />.</p>
-                <p>Jika <InlineMath math="y=9=3^2" />, maka <InlineMath math="x=2" />. Jadi <strong className="text-blue-100"><InlineMath math="x=0" /> atau <InlineMath math="x=2" /></strong>.</p>
+                <p>Misalkan <InlineMath math="y=3^x" />. Maka persamaan menjadi:</p>
+                <BlockMath math="y^2-10y+9=0" />
+                <p>Faktorkan:</p>
+                <BlockMath math="(y-1)(y-9)=0" />
+                <p>Dari faktor pertama, samakan dengan nol:</p>
+                <BlockMath math="y-1=0" />
+                <p>Pindahkan <InlineMath math="-1" /> ke kanan menjadi <InlineMath math="+1" />:</p>
+                <BlockMath math="y=0+1" />
+                <BlockMath math="y=1" />
+                <p>Dari faktor kedua, samakan dengan nol:</p>
+                <BlockMath math="y-9=0" />
+                <p>Pindahkan <InlineMath math="-9" /> ke kanan menjadi <InlineMath math="+9" />:</p>
+                <BlockMath math="y=0+9" />
+                <BlockMath math="y=9" />
+                <p>Kembalikan substitusi. Jika <InlineMath math="y=1" />:</p>
+                <BlockMath math="3^x=3^0" />
+                <BlockMath math="x=0" />
+                <p>Jika <InlineMath math="y=9" />:</p>
+                <BlockMath math="3^x=3^2" />
+                <BlockMath math="x=2" />
+                <p>Jadi, <strong className="text-blue-100"><InlineMath math="x=0" /> atau <InlineMath math="x=2" /></strong>.</p>
               </ExampleCard>
               <ExampleCard number={3} difficulty="Sulit" question={<>Tentukan penyelesaian <InlineMath math="4^x-6\cdot2^x+8=0" />.</>}>
-                <p>Karena <InlineMath math="4^x=(2^2)^x=(2^x)^2" />, misalkan <InlineMath math="y=2^x>0" />:</p>
-                <BlockMath math={"y^2-6y+8=0\\Rightarrow(y-2)(y-4)=0"} />
-                <p><InlineMath math="y=2" /> menghasilkan <InlineMath math="x=1" />; <InlineMath math="y=4=2^2" /> menghasilkan <InlineMath math="x=2" />.</p>
+                <p>Ubah basis ke 2, lalu gunakan substitusi <InlineMath math="y=2^x" />:</p>
+                <BlockMath math="4^x=(2^2)^x" />
+                <BlockMath math="(2^2)^x=(2^x)^2" />
+                <BlockMath math="y^2-6y+8=0" />
+                <p>Faktorkan:</p>
+                <BlockMath math="(y-2)(y-4)=0" />
+                <p>Dari faktor pertama, samakan dengan nol:</p>
+                <BlockMath math="y-2=0" />
+                <p>Pindahkan <InlineMath math="-2" /> ke kanan menjadi <InlineMath math="+2" />:</p>
+                <BlockMath math="y=0+2" />
+                <BlockMath math="y=2" />
+                <p>Dari faktor kedua, samakan dengan nol:</p>
+                <BlockMath math="y-4=0" />
+                <p>Pindahkan <InlineMath math="-4" /> ke kanan menjadi <InlineMath math="+4" />:</p>
+                <BlockMath math="y=0+4" />
+                <BlockMath math="y=4" />
+                <p>Kembalikan substitusi. Jika <InlineMath math="y=2" />:</p>
+                <BlockMath math="2^x=2^1" />
+                <BlockMath math="x=1" />
+                <p>Jika <InlineMath math="y=4" />:</p>
+                <BlockMath math="2^x=2^2" />
+                <BlockMath math="x=2" />
                 <p className="text-rose-100"><strong>Himpunan penyelesaian:</strong> <InlineMath math="\{1,2\}" />.</p>
               </ExampleCard>
             </div>
@@ -462,19 +645,46 @@ const SmaPersamaanEksponenPage = () => {
             </ColorCard>
             <div className="space-y-4">
               <ExampleCard number={1} difficulty="Mudah" question={<>Sebuah koloni berisi 200 bakteri dan berlipat dua setiap 3 jam. Kapan jumlahnya menjadi 1.600 bakteri?</>}>
-                <p>Modelnya <InlineMath math="N(t)=200\cdot2^{t/3}" />. Masukkan target:</p>
-                <BlockMath math={"200\\cdot2^{t/3}=1.600\\Rightarrow2^{t/3}=8=2^3"} />
-                <p>Samakan pangkat: <InlineMath math="\frac{t}{3}=3" />, jadi <strong className="text-cyan-100"><InlineMath math="t=9" /> jam</strong>.</p>
+                <p>Model pertumbuhannya <InlineMath math="N(t)=200\cdot2^{t/3}" />. Masukkan target 1.600:</p>
+                <BlockMath math="200\cdot2^{t/3}=1.600" />
+                <p>Pindahkan faktor kali 200 ke kanan menjadi bagi 200:</p>
+                <BlockMath math="2^{t/3}=\frac{1\,600}{200}" />
+                <BlockMath math="2^{t/3}=8" />
+                <p>Tulis 8 sebagai pangkat 2:</p>
+                <BlockMath math="2^{t/3}=2^3" />
+                <p>Samakan pangkat:</p>
+                <BlockMath math="\frac{t}{3}=3" />
+                <p>Pindahkan pembagi 3 ke kanan menjadi kali 3:</p>
+                <BlockMath math="t=3\times3" />
+                <BlockMath math="t=9" />
+                <p>Jadi, jumlah bakteri mencapai 1.600 setelah <strong className="text-cyan-100">9 jam</strong>.</p>
               </ExampleCard>
               <ExampleCard number={2} difficulty="Sedang" question={<>Tabungan Rp1.500.000,00 tumbuh 10% per tahun. Setelah berapa tahun nilainya mencapai Rp2.196.150,00?</>}>
-                <p>Faktor pertumbuhan 10% adalah <InlineMath math="1+0{,}10=1{,}1" />:</p>
-                <BlockMath math={"1.500.000(1{,}1)^t=2.196.150\\Rightarrow1{,}1^t=1{,}1^4"} />
-                <p>Karena basis sama, <InlineMath math="t=4" />. Jadi tabungan mencapai target setelah <strong className="text-emerald-100">4 tahun</strong>.</p>
+                <p>Faktor pertumbuhan per tahun adalah <InlineMath math="1+0{,}10=1{,}1" />. Tulis model lalu masukkan target:</p>
+                <BlockMath math="1.500.000(1{,}1)^t=2.196.150" />
+                <p>Pindahkan faktor kali 1.500.000 ke kanan menjadi bagi 1.500.000:</p>
+                <BlockMath math="(1{,}1)^t=\frac{2\,196\,150}{1\,500\,000}" />
+                <BlockMath math="(1{,}1)^t=1{,}4641" />
+                <p>Kenali 1,4641 sebagai pangkat 4 dari 1,1:</p>
+                <BlockMath math="(1{,}1)^t=(1{,}1)^4" />
+                <p>Samakan pangkat karena basisnya sama:</p>
+                <BlockMath math="t=4" />
+                <p>Jadi, tabungan mencapai target setelah <strong className="text-emerald-100">4 tahun</strong>.</p>
               </ExampleCard>
               <ExampleCard number={3} difficulty="Sulit" question={<>Suatu zat bermassa 80 mg memiliki waktu paruh 6 jam. Berapa lama hingga massanya tersisa 10 mg?</>}>
-                <p>Model peluruhan: <InlineMath math="m(t)=80\left(\frac12\right)^{t/6}" />. Masukkan massa akhir:</p>
-                <BlockMath math={"80\\left(\\frac12\\right)^{t/6}=10\\Rightarrow\\left(\\frac12\\right)^{t/6}=\\frac18=\\left(\\frac12\\right)^3"} />
-                <p>Samakan pangkat: <InlineMath math="\frac{t}{6}=3" />, maka <strong className="text-violet-100"><InlineMath math="t=18" /> jam</strong>.</p>
+                <p>Model peluruhannya <InlineMath math="m(t)=80\left(\frac12\right)^{t/6}" />. Masukkan target 10 mg:</p>
+                <BlockMath math="80\left(\frac12\right)^{t/6}=10" />
+                <p>Pindahkan faktor kali 80 ke kanan menjadi bagi 80:</p>
+                <BlockMath math="\left(\frac12\right)^{t/6}=\frac{10}{80}" />
+                <BlockMath math="\left(\frac12\right)^{t/6}=\frac18" />
+                <p>Tulis <InlineMath math="\frac18" /> sebagai pangkat dari <InlineMath math="\frac12" />:</p>
+                <BlockMath math="\left(\frac12\right)^{t/6}=\left(\frac12\right)^3" />
+                <p>Samakan pangkat:</p>
+                <BlockMath math="\frac{t}{6}=3" />
+                <p>Pindahkan pembagi 6 ke kanan menjadi kali 6:</p>
+                <BlockMath math="t=3\times6" />
+                <BlockMath math="t=18" />
+                <p>Jadi, massanya tersisa 10 mg setelah <strong className="text-violet-100">18 jam</strong>.</p>
               </ExampleCard>
             </div>
           </ContentSection>
@@ -487,18 +697,19 @@ const SmaPersamaanEksponenPage = () => {
                 </thead>
                 <tbody className="text-white/75">
                   {[
-                    ["Basis sama", "$a^m=a^n$", "Samakan eksponen"],
-                    ["Bentuk fungsi eksponen", "$a^{f(x)}=a^{g(x)}$", "Samakan $f(x)$ dan $g(x)$"],
-                    ["Pangkat sama, basis berbeda", "$a^{f(x)}=b^{f(x)}$", "Jika $a\\ne b$, maka $f(x)=0$"],
-                    ["Pangkat fungsi sama", "$f(x)^{h(x)}=g(x)^{h(x)}$", "Periksa basis sama, pangkat nol, atau lawan tanda"],
-                    ["Basis berupa fungsi", "$h(x)^{f(x)}=h(x)^{g(x)}$", "Periksa $h(x)=1$, $0$, atau $-1$"],
-                    ["Basis berbeda", "$4=2^2$, $8=2^3$", "Ubah ke basis yang sama"],
-                    ["Bentuk kuadrat", "$p(a^{f(x)})^2+q a^{f(x)}+r=0$", "Substitusi $y=a^{f(x)}$"],
-                    ["Soal cerita", "$N(t)=N_0r^{t/p}$", "Periksa satuan waktu"],
+                    ["Basis sama", "a^m=a^n", "Samakan eksponen"],
+                    ["Pangkat fungsi sama dengan konstanta", "a^{f(x)}=a^b", "Samakan f(x) dengan b"],
+                    ["Bentuk fungsi eksponen", "a^{f(x)}=a^{g(x)}", "Samakan f(x) dan g(x)"],
+                    ["Pangkat sama, basis berbeda", "a^{f(x)}=b^{f(x)}", "Jika a dan b berbeda, maka f(x) = 0"],
+                    ["Pangkat fungsi sama", "f(x)^{h(x)}=g(x)^{h(x)}", "Periksa basis sama, pangkat nol, atau lawan tanda"],
+                    ["Basis berupa fungsi", "h(x)^{f(x)}=h(x)^{g(x)}", "Periksa basis bernilai 1, 0, atau -1"],
+                    ["Basis berbeda", "4=2^2\\quad 8=2^3", "Ubah ke basis yang sama"],
+                    ["Bentuk kuadrat", "p(a^{f(x)})^2+q a^{f(x)}+r=0", "Gunakan substitusi yang sesuai"],
+                    ["Soal cerita", "N(t)=N_0r^{t/p}", "Periksa satuan waktu"],
                   ].map(([situation, step, note], index) => (
                     <tr key={situation} className={`border-t border-white/5 ${index % 2 === 0 ? "bg-white/[0.025]" : ""}`}>
                       <td className="px-4 py-3 font-semibold text-white">{situation}</td>
-                      <td className="px-4 py-3 text-cyan-100"><InlineMath math={step.slice(1, -1)} /></td>
+                      <td className="px-4 py-3 text-cyan-100"><InlineMath math={step} /></td>
                       <td className="px-4 py-3">{note}</td>
                     </tr>
                   ))}

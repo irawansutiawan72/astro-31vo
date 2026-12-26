@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -9,7 +9,6 @@ import {
   Lightbulb,
   Rocket,
   Scale,
-  Sparkles,
   Target,
   TriangleAlert,
 } from "lucide-react";
@@ -121,98 +120,47 @@ const Accordion = ({
   </section>
 );
 
-const InequalityMascot = () => (
-  <svg viewBox="0 0 380 245" role="img" aria-label="Maskot roket dan simbol pertidaksamaan eksponen" className="h-auto w-full">
-    <defs>
-      <linearGradient id="ineqRocketBody" x1="0" x2="1">
-        <stop offset="0%" stopColor="#67e8f9" />
-        <stop offset="100%" stopColor="#c4b5fd" />
-      </linearGradient>
-      <linearGradient id="ineqFlame" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0%" stopColor="#fde68a" />
-        <stop offset="100%" stopColor="#fb7185" />
-      </linearGradient>
-      <filter id="ineqGlow"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-    </defs>
-    <circle cx="308" cy="53" r="30" fill="#fef08a" fillOpacity=".12" />
-    <circle cx="308" cy="53" r="12" fill="#fde68a" fillOpacity=".8" />
-    <path d="M18 182 C83 125 126 213 183 153 S286 108 357 140" fill="none" stroke="#22d3ee" strokeOpacity=".2" strokeWidth="16" />
-    <path d="M18 182 C83 125 126 213 183 153 S286 108 357 140" fill="none" stroke="#67e8f9" strokeDasharray="4 8" strokeWidth="2" />
-    <g transform="translate(118 47) rotate(-18 72 72)" filter="url(#ineqGlow)">
-      <path d="M72 7 C106 23 120 56 113 101 L72 131 L31 101 C24 56 38 23 72 7Z" fill="url(#ineqRocketBody)" stroke="#e0f2fe" strokeWidth="3" />
-      <path d="M31 87 L8 103 L31 113Z M113 87 L136 103 L113 113Z" fill="#f9a8d4" stroke="#fce7f3" strokeWidth="2" />
-      <path d="M58 126 Q72 171 86 126 Q72 143 58 126Z" fill="url(#ineqFlame)" />
-      <circle cx="72" cy="63" r="19" fill="#07152d" stroke="#fef3c7" strokeWidth="3" />
-      <circle cx="66" cy="59" r="3.5" fill="#f8fafc" />
-      <circle cx="78" cy="59" r="3.5" fill="#f8fafc" />
-      <path d="M64 70 Q72 78 80 70" fill="none" stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" />
-      <text x="72" y="36" textAnchor="middle" fill="#082f49" fontSize="13" fontWeight="800">aˣ</text>
-    </g>
-    <g fill="#fde68a"><circle cx="54" cy="56" r="3" /><circle cx="83" cy="28" r="2" /><circle cx="351" cy="82" r="3" /><circle cx="265" cy="23" r="2" /></g>
-    <text x="28" y="218" fill="#bae6fd" fontSize="13" fontWeight="700">perhatikan arah tanda!</text>
-  </svg>
-);
-
-const ExponentialGraph = ({ base }: { base: number }) => {
-  const points = useMemo(() => {
-    const xMin = -3;
-    const xMax = 3;
-    const yMax = 9;
-    const plotLeft = 48;
-    const plotTop = 18;
-    const plotWidth = 456;
-    const plotHeight = 202;
-    return Array.from({ length: 61 }, (_, index) => {
-      const x = xMin + ((xMax - xMin) * index) / 60;
-      const y = Math.pow(base, x);
-      const px = plotLeft + ((x - xMin) / (xMax - xMin)) * plotWidth;
-      const py = plotTop + plotHeight - (Math.min(y, yMax) / yMax) * plotHeight;
-      return `${px.toFixed(1)},${py.toFixed(1)}`;
-    }).join(" ");
-  }, [base]);
-
-  return (
-    <div className="rounded-2xl border border-cyan-300/20 bg-slate-950/40 p-3">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.16em] text-cyan-100/70">Visualisasi arah fungsi</p>
-        <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-xs text-white/75">
-          {base > 1 ? "naik" : "turun"} · basis {base === 0.5 ? "\\frac{1}{2}" : base}
-        </span>
-      </div>
-      <svg viewBox="0 0 540 255" role="img" aria-label={`Grafik fungsi eksponen dengan basis ${base}`} className="h-auto w-full">
-        <path d="M48 220 H512 M276 18 V220" stroke="#94a3b8" strokeOpacity=".55" />
-        {[0, 1, 2, 3].map((value) => {
-          const y = 18 + 202 - (value / 9) * 202;
-          return <g key={value}><path d={`M48 ${y} H504`} stroke="#64748b" strokeOpacity=".14" strokeDasharray="4 6" /><text x="34" y={y + 4} textAnchor="end" fill="#94a3b8" fontSize="10">{value}</text></g>;
-        })}
-        <polyline points={points} fill="none" stroke={base > 1 ? "#67e8f9" : "#f9a8d4"} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="276" cy="197.6" r="5" fill="#fde68a" stroke="#fff7ed" strokeWidth="2" />
-        <text x="285" y="193" fill="#fde68a" fontSize="11" fontWeight="700"> (0, 1)</text>
-        <text x="507" y="239" fill="#cbd5e1" fontSize="11">x</text>
-        <text x="283" y="25" fill="#cbd5e1" fontSize="11">y</text>
-      </svg>
-      <p className="mt-1 text-center font-body text-xs leading-relaxed text-white/55">
-        Saat basis lebih besar dari <InlineMath math="1" />, grafik naik. Saat basis berada di antara <InlineMath math="0" /> dan <InlineMath math="1" />, grafik turun.
-      </p>
-    </div>
-  );
-};
-
 const SignChart = () => (
   <div className="overflow-x-auto rounded-2xl border border-amber-300/25 bg-slate-950/35 p-4">
     <p className="mb-3 font-body text-xs font-black uppercase tracking-[0.18em] text-amber-100/75">Pola tanda kuadrat</p>
-    <div className="min-w-[560px] font-mono text-sm text-white/80">
-      <div className="grid grid-cols-[90px_1fr] gap-3 border-b border-white/10 pb-2">
-        <span>y</span><span className="flex justify-between"><span>−∞</span><span>y₁</span><span>y₂</span><span>+∞</span></span>
-      </div>
-      <div className="grid grid-cols-[90px_1fr] gap-3 border-b border-white/10 py-2">
-        <span>py²+qy+r</span>
-        <span className="flex justify-between text-rose-200"><span>+</span><span>0</span><span>−</span><span>0</span><span>+</span></span>
-      </div>
-      <div className="grid grid-cols-[90px_1fr] gap-3 pt-2 text-xs text-white/60">
-        <span>jika p &gt; 0</span><span className="flex justify-between"><span>di luar akar</span><span>di antara akar</span><span>di luar akar</span></span>
-      </div>
-    </div>
+    <table className="w-full min-w-[680px] table-fixed text-center font-body text-sm text-white/80">
+      <thead className="bg-slate-950/45 text-amber-100">
+        <tr>
+          <th className="w-40 px-3 py-3 text-left">Wilayah</th>
+          <th className="px-3 py-3"><InlineMath math="y<y_1" /></th>
+          <th className="px-3 py-3"><InlineMath math="y=y_1" /></th>
+          <th className="px-3 py-3"><InlineMath math="y_1<y<y_2" /></th>
+          <th className="px-3 py-3"><InlineMath math="y=y_2" /></th>
+          <th className="px-3 py-3"><InlineMath math="y>y_2" /></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr className="border-t border-white/10">
+          <th className="px-3 py-3 text-left font-semibold">Tanda jika <InlineMath math="p>0" /></th>
+          <td className="px-3 py-3 text-emerald-200">+</td>
+          <td className="px-3 py-3">0</td>
+          <td className="px-3 py-3 text-rose-200">−</td>
+          <td className="px-3 py-3">0</td>
+          <td className="px-3 py-3 text-emerald-200">+</td>
+        </tr>
+        <tr className="border-t border-white/10">
+          <th className="px-3 py-3 text-left font-semibold">Tanda jika <InlineMath math="p<0" /></th>
+          <td className="px-3 py-3 text-rose-200">−</td>
+          <td className="px-3 py-3">0</td>
+          <td className="px-3 py-3 text-emerald-200">+</td>
+          <td className="px-3 py-3">0</td>
+          <td className="px-3 py-3 text-rose-200">−</td>
+        </tr>
+        <tr className="border-t border-white/10 text-xs text-white/60">
+          <th className="px-3 py-3 text-left font-semibold">Posisi akar</th>
+          <td className="px-3 py-3">di luar akar</td>
+          <td className="px-3 py-3">akar</td>
+          <td className="px-3 py-3">di antara akar</td>
+          <td className="px-3 py-3">akar</td>
+          <td className="px-3 py-3">di luar akar</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 );
 
@@ -288,7 +236,6 @@ const CurveComparisonIllustration = () => {
 const SmaPertidaksamaanEksponenPage = () => {
   const allSections = ["direction", "quadratic", "summary"];
   const [expanded, setExpanded] = useState(allSections);
-  const [base, setBase] = useState(2);
 
   const toggle = (id: string) => {
     playPopSound();
@@ -305,7 +252,7 @@ const SmaPertidaksamaanEksponenPage = () => {
         <header className="relative mb-8 overflow-hidden rounded-[2rem] border border-cyan-200/25 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-fuchsia-600/20 p-6 shadow-2xl shadow-cyan-950/30 md:p-10">
           <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-400/20 blur-3xl" />
           <div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full bg-cyan-300/15 blur-3xl" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_.9fr]">
+          <div className="relative">
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100">
                 <BookOpen className="h-4 w-4" /> Buku Animasi Matematika · SMA
@@ -316,24 +263,9 @@ const SmaPertidaksamaanEksponenPage = () => {
               <p className="mt-4 max-w-2xl font-body text-sm leading-7 text-white/75 md:text-base">
                 Ikuti arah grafiknya, jaga tanda pertidaksamaannya, lalu ubah bentuk kuadrat menjadi lebih bersahabat dengan substitusi.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2 font-body text-xs text-white/70">
-                {["Konsep inti", "Grafik interaktif", "6 contoh bertahap", "Siap mengajar"].map((label) => (
-                  <span key={label} className="rounded-full border border-white/15 bg-white/10 px-3 py-2">{label}</span>
-                ))}
-              </div>
-            </div>
-            <div className="relative mx-auto w-full max-w-sm">
-              <InequalityMascot />
-              <div className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/60 px-4 py-2 font-display text-sm font-bold text-cyan-100 backdrop-blur">
-                <InlineMath math="a^{f(x)}\gtreqless a^{g(x)}" />
-              </div>
             </div>
           </div>
         </header>
-
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex items-center gap-2 font-body text-xs text-white/50"><Sparkles className="h-4 w-4 text-yellow-300" /> Materi visual · warna · animasi · contoh bertahap</div>
-        </div>
 
         <div className="space-y-4">
           <Accordion id="direction" title="Bentuk I · ikuti arah basisnya" eyebrow="Sub-bab 1 · aturan utama pertidaksamaan" icon={<Scale className="h-5 w-5" />} tone="cyan" open={expanded.includes("direction")} onToggle={toggle}>
@@ -353,32 +285,23 @@ const SmaPertidaksamaanEksponenPage = () => {
               </blockquote>
             </ColorCard>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => { playPopSound(); setBase(2); }} className={`rounded-xl px-3 py-2 font-body text-xs font-bold transition ${base > 1 ? "bg-cyan-300/25 text-cyan-100" : "bg-white/10 text-white/60"}`}>Basis 2 · naik</button>
-                  <button type="button" onClick={() => { playPopSound(); setBase(0.5); }} className={`rounded-xl px-3 py-2 font-body text-xs font-bold transition ${base < 1 ? "bg-pink-300/25 text-pink-100" : "bg-white/10 text-white/60"}`}>Basis ½ · turun</button>
-                </div>
-                <ExponentialGraph base={base} />
+            <ColorCard tone="blue">
+              <p className="font-display text-base font-bold text-blue-100">Tabel keputusan cepat</p>
+              <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
+                <table className="w-full min-w-[380px] text-left font-body text-xs">
+                  <thead className="bg-slate-950/45 text-blue-100"><tr><th className="px-3 py-3">Syarat basis</th><th className="px-3 py-3">Jika ruas kiri &gt; kanan</th><th className="px-3 py-3">Arah</th></tr></thead>
+                  <tbody className="text-white/75">
+                    <tr className="border-t border-white/10"><td className="px-3 py-3"><InlineMath math="a>1" /></td><td className="px-3 py-3"><InlineMath math="a^{f(x)}>a^{g(x)}" /></td><td className="px-3 py-3 font-bold text-emerald-200"><InlineMath math="f(x)>g(x)" /></td></tr>
+                    <tr className="border-t border-white/10"><td className="px-3 py-3"><InlineMath math="0<a<1" /></td><td className="px-3 py-3"><InlineMath math="a^{f(x)}>a^{g(x)}" /></td><td className="px-3 py-3 font-bold text-rose-200"><InlineMath math="f(x)<g(x)" /></td></tr>
+                  </tbody>
+                </table>
               </div>
-              <ColorCard tone="blue">
-                <p className="font-display text-base font-bold text-blue-100">Tabel keputusan cepat</p>
-                <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
-                  <table className="w-full min-w-[380px] text-left font-body text-xs">
-                    <thead className="bg-slate-950/45 text-blue-100"><tr><th className="px-3 py-3">Syarat basis</th><th className="px-3 py-3">Jika ruas kiri &gt; kanan</th><th className="px-3 py-3">Arah</th></tr></thead>
-                    <tbody className="text-white/75">
-                      <tr className="border-t border-white/10"><td className="px-3 py-3"><InlineMath math="a>1" /></td><td className="px-3 py-3"><InlineMath math="a^{f(x)}>a^{g(x)}" /></td><td className="px-3 py-3 font-bold text-emerald-200"><InlineMath math="f(x)>g(x)" /></td></tr>
-                      <tr className="border-t border-white/10"><td className="px-3 py-3"><InlineMath math="0<a<1" /></td><td className="px-3 py-3"><InlineMath math="a^{f(x)}>a^{g(x)}" /></td><td className="px-3 py-3 font-bold text-rose-200"><InlineMath math="f(x)<g(x)" /></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">Untuk tanda <InlineMath math="<,\ \le,\ \ge" />, alurnya sama. Hanya simbol akhirnya yang mengikuti aturan basis.</p>
-              </ColorCard>
-            </div>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">Untuk tanda <InlineMath math="<,\ \le,\ \ge" />, alurnya sama. Hanya simbol akhirnya yang mengikuti aturan basis.</p>
+            </ColorCard>
 
             <CurveComparisonIllustration />
 
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number={1} difficulty="Mudah" tone="emerald" question={<>Tentukan penyelesaian dari <InlineMath math="2^{x+1}>8" />.</>}>
                 <p>Karena <InlineMath math="2>1" />, tanda tidak berubah. Ubah <InlineMath math="8=2^3" />:</p>
                 <Formula tone="emerald">{"2^{x+1}>2^3\\Rightarrow x+1>3\\Rightarrow x>2"}</Formula>
@@ -404,7 +327,7 @@ const SmaPertidaksamaanEksponenPage = () => {
                 Saat bentuk <InlineMath math="a^{2f(x)}" /> dan <InlineMath math="a^{f(x)}" /> muncul bersama, jadikan pangkat itu variabel baru. Misalkan <InlineMath math="y=a^{f(x)}" /> sehingga <InlineMath math="a^{2f(x)}=y^2" />. Ingat: karena <InlineMath math="a^{f(x)}>0" />, nilai <InlineMath math="y" /> wajib positif.
               </p>
               <Formula tone="amber">{"p\\left(a^{f(x)}\\right)^2+q\\,a^{f(x)}+r\\gtreqless0\\quad\\xrightarrow{\\ y=a^{f(x)}>0\\ }\\quad py^2+qy+r\\gtreqless0"}</Formula>
-              <div className="grid gap-3 desktop:grid-cols-3 phone-land:grid-cols-2">
+              <div className="space-y-3">
                 <div className="rounded-xl border border-white/10 bg-slate-950/25 p-3 text-sm text-white/75"><strong className="text-amber-100">1. Substitusi:</strong> tetapkan <InlineMath math="y=a^{f(x)}" />.</div>
                 <div className="rounded-xl border border-white/10 bg-slate-950/25 p-3 text-sm text-white/75"><strong className="text-amber-100">2. Cari interval y:</strong> gunakan faktorisasi atau rumus kuadrat.</div>
                 <div className="rounded-xl border border-white/10 bg-slate-950/25 p-3 text-sm text-white/75"><strong className="text-amber-100">3. Kembali ke x:</strong> terjemahkan <InlineMath math="y" /> dengan syarat <InlineMath math="y>0" />.</div>
@@ -414,16 +337,16 @@ const SmaPertidaksamaanEksponenPage = () => {
               </blockquote>
             </ColorCard>
             <SignChart />
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number={1} difficulty="Mudah" tone="emerald" question={<>Selesaikan <InlineMath math="3^{2x}-10\cdot3^x+9\le0" />.</>}>
                 <p>Misalkan <InlineMath math="y=3^x>0" />. Maka:</p>
                 <Formula tone="emerald">{"y^2-10y+9\\le0\\Rightarrow(y-1)(y-9)\\le0\\Rightarrow1\\le y\\le9"}</Formula>
                 <p>Kembalikan ke basis <InlineMath math="3" />: <InlineMath math="3^0\le3^x\le3^2" />, sehingga <strong className="text-emerald-100"><InlineMath math="0\le x\le2" /></strong>.</p>
               </ExampleCard>
-              <ExampleCard number={2} difficulty="Sedang" tone="blue" question={<>Tentukan penyelesaian <InlineMath math="2^{2x}-5\cdot2^x+6>0" />.</>}>
+              <ExampleCard number={2} difficulty="Sedang" tone="blue" question={<>Tentukan penyelesaian <InlineMath math="2^{2x}-6\cdot2^x+8>0" />.</>}>
                 <p>Ambil <InlineMath math="y=2^x>0" />:</p>
-                <Formula tone="blue">{"y^2-5y+6>0\\Rightarrow(y-2)(y-3)>0\\Rightarrow y<2\\text{ atau }y>3"}</Formula>
-                <p>Karena <InlineMath math="2^x<2^1" /> atau <InlineMath math="2^x>3" />, diperoleh <strong className="text-blue-100"><InlineMath math="x<1" /> atau <InlineMath math="x>\log_2 3" /></strong>.</p>
+                <Formula tone="blue">{"y^2-6y+8>0\\Rightarrow(y-2)(y-4)>0\\Rightarrow y<2\\text{ atau }y>4"}</Formula>
+                <p>Karena <InlineMath math="2^x<2^1" /> atau <InlineMath math="2^x>2^2" />, diperoleh <strong className="text-blue-100"><InlineMath math="x<1" /> atau <InlineMath math="x>2" /></strong>.</p>
               </ExampleCard>
               <ExampleCard number={3} difficulty="Sulit" tone="rose" question={<>Selesaikan <InlineMath math="4^x-5\cdot2^x+4\ge0" />.</>}>
                 <p>Ubah <InlineMath math="4^x=(2^x)^2" />, lalu misalkan <InlineMath math="y=2^x>0" />:</p>
@@ -453,7 +376,7 @@ const SmaPertidaksamaanEksponenPage = () => {
                 </tbody>
               </table>
             </div>
-            <div className="grid gap-3 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-3">
               <ColorCard tone="rose"><p className="font-bold text-rose-100">Jangan lupa membalik tanda</p><p className="mt-2 text-sm leading-relaxed text-white/70">Khusus untuk <InlineMath math="0<a<1" />, arah perbandingan eksponen berubah.</p></ColorCard>
               <ColorCard tone="amber"><p className="font-bold text-amber-100">Jangan menerima semua akar</p><p className="mt-2 text-sm leading-relaxed text-white/70">Substitusi <InlineMath math="y=a^{f(x)}" /> hanya menerima <InlineMath math="y>0" />.</p></ColorCard>
               <ColorCard tone="emerald"><p className="font-bold text-emerald-100">Selalu cek interval</p><p className="mt-2 text-sm leading-relaxed text-white/70">Untuk pertidaksamaan kuadrat, uji tanda di setiap interval akar sebelum menulis jawaban.</p></ColorCard>

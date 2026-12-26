@@ -4771,6 +4771,24 @@ html.animations-off *::after {
   color: #fff !important;
 }
 
+html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .sma-exponent-logarithm-route,
+html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .sma-exponent-logarithm-route * {
+  color: #0f172a !important;
+}
+
+html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .sma-exponent-logarithm-route [class*="bg-"]:not([class*="blur-"]):not(.pointer-events-none) {
+  background-color: #fff !important;
+  background-image: none !important;
+}
+
+html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .sma-exponent-logarithm-route [class*="border-"] {
+  border-color: #cbd5e1 !important;
+}
+
 .sma-learning-design > div {
   min-height: 100vh;
   color: var(--text-primary);

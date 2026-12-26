@@ -9,7 +9,6 @@ import {
   ListChecks,
   Puzzle,
   Rocket,
-  Sparkles,
   Target,
   TriangleAlert,
 } from "lucide-react";
@@ -130,42 +129,6 @@ const Accordion = ({
   </section>
 );
 
-const LogarithmMascot = () => (
-  <svg viewBox="0 0 390 250" role="img" aria-label="Maskot roket logaritma dengan papan syarat" className="h-auto w-full">
-    <defs>
-      <linearGradient id="equationRocket" x1="0" x2="1">
-        <stop offset="0%" stopColor="#67e8f9" />
-        <stop offset="100%" stopColor="#a78bfa" />
-      </linearGradient>
-      <linearGradient id="equationFlame" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0%" stopColor="#fde68a" />
-        <stop offset="100%" stopColor="#fb7185" />
-      </linearGradient>
-      <filter id="equationGlow"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-    </defs>
-    <circle cx="312" cy="48" r="30" fill="#fef08a" fillOpacity=".12" />
-    <circle cx="312" cy="48" r="12" fill="#fde68a" fillOpacity=".8" />
-    <path d="M18 188 C83 132 128 215 188 158 S291 111 366 143" fill="none" stroke="#22d3ee" strokeOpacity=".2" strokeWidth="16" />
-    <path d="M18 188 C83 132 128 215 188 158 S291 111 366 143" fill="none" stroke="#67e8f9" strokeDasharray="4 8" strokeWidth="2" />
-    <g transform="translate(118 49) rotate(-18 72 72)" filter="url(#equationGlow)">
-      <path d="M72 7 C106 23 120 56 113 101 L72 131 L31 101 C24 56 38 23 72 7Z" fill="url(#equationRocket)" stroke="#e0f2fe" strokeWidth="3" />
-      <path d="M31 87 L8 103 L31 113Z M113 87 L136 103 L113 113Z" fill="#f9a8d4" stroke="#fce7f3" strokeWidth="2" />
-      <path d="M58 126 Q72 171 86 126 Q72 143 58 126Z" fill="url(#equationFlame)" />
-      <circle cx="72" cy="63" r="19" fill="#07152d" stroke="#fef3c7" strokeWidth="3" />
-      <circle cx="66" cy="59" r="3.5" fill="#f8fafc" /><circle cx="78" cy="59" r="3.5" fill="#f8fafc" />
-      <path d="M64 70 Q72 78 80 70" fill="none" stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" />
-      <text x="72" y="36" textAnchor="middle" fill="#082f49" fontSize="11" fontWeight="800">logₐx</text>
-    </g>
-    <g transform="translate(245 124) rotate(5)">
-      <rect width="122" height="60" rx="11" fill="#101936" stroke="#fde68a" strokeOpacity=".8" strokeWidth="2" />
-      <text x="61" y="25" textAnchor="middle" fill="#fde68a" fontSize="11" fontWeight="800">a &gt; 0, a ≠ 1</text>
-      <text x="61" y="45" textAnchor="middle" fill="#bae6fd" fontSize="11" fontWeight="700">f(x) &gt; 0</text>
-    </g>
-    <g fill="#fde68a"><circle cx="54" cy="58" r="3" /><circle cx="84" cy="29" r="2" /><circle cx="352" cy="82" r="3" /><circle cx="270" cy="22" r="2" /></g>
-    <text x="28" y="227" fill="#bae6fd" fontSize="13" fontWeight="700">cek syarat sebelum mencari x!</text>
-  </svg>
-);
-
 const EquationAnimation = () => {
   const steps = [
     { title: "Baca bentuknya", left: "\\log_2(3x-1)", right: "3", note: "Cari nilai x yang membuat logaritma bernilai 3." },
@@ -231,7 +194,7 @@ const SmaPersamaanLogaritmaPage = () => {
         <header className="relative mb-8 overflow-hidden rounded-[2rem] border border-cyan-200/25 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-violet-600/20 p-6 shadow-2xl shadow-cyan-950/30 md:p-10">
           <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-400/20 blur-3xl" />
           <div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full bg-cyan-300/15 blur-3xl" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_.9fr]">
+          <div className="relative">
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100">
                 <BookOpen className="h-4 w-4" /> Buku Animasi Matematika · SMA
@@ -242,24 +205,9 @@ const SmaPersamaanLogaritmaPage = () => {
               <p className="mt-4 max-w-2xl font-body text-sm leading-7 text-white/75 md:text-base">
                 Pelajari cara menemukan nilai <InlineMath math="x" /> dengan membaca syarat, menyamakan bentuk logaritma, dan menguji semua calon jawaban.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2 font-body text-xs text-white/70">
-                {["Konsep inti", "Animasi alur", "15 contoh bertahap", "Siap mengajar"].map((label) => (
-                  <span key={label} className="rounded-full border border-white/15 bg-white/10 px-3 py-2">{label}</span>
-                ))}
-              </div>
-            </div>
-            <div className="relative mx-auto w-full max-w-sm">
-              <LogarithmMascot />
-              <div className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/60 px-4 py-2 font-display text-sm font-bold text-cyan-100 backdrop-blur">
-                <InlineMath math="\log_a f(x)=\log_b g(x)" />
-              </div>
             </div>
           </div>
         </header>
-
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex items-center gap-2 font-body text-xs text-white/50"><Sparkles className="h-4 w-4 text-yellow-300" /> Materi visual · warna · animasi · contoh bertahap</div>
-        </div>
 
         <div className="space-y-4">
           <Accordion id="meaning" title="Mengenal persamaan logaritma" eyebrow="Sub-bab 1 · definisi dan syarat" icon={<Target className="h-5 w-5" />} tone="cyan" open={isOpen("meaning")} onToggle={toggle}>

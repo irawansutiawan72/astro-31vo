@@ -7,7 +7,6 @@ import {
   ChevronUp,
   Lightbulb,
   Scale,
-  Sparkles,
   Target,
   TriangleAlert,
 } from "lucide-react";
@@ -119,37 +118,6 @@ const Accordion = ({
     </button>
     {open && <div className="space-y-4 px-5 pb-6">{children}</div>}
   </section>
-);
-
-const LogarithmMascot = () => (
-  <svg viewBox="0 0 380 245" role="img" aria-label="Maskot roket dan simbol pertidaksamaan logaritma" className="h-auto w-full">
-    <defs>
-      <linearGradient id="logRocketBody" x1="0" x2="1">
-        <stop offset="0%" stopColor="#67e8f9" />
-        <stop offset="100%" stopColor="#c4b5fd" />
-      </linearGradient>
-      <linearGradient id="logFlame" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0%" stopColor="#fde68a" />
-        <stop offset="100%" stopColor="#fb7185" />
-      </linearGradient>
-      <filter id="logGlow"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-    </defs>
-    <circle cx="308" cy="53" r="30" fill="#fef08a" fillOpacity=".12" />
-    <circle cx="308" cy="53" r="12" fill="#fde68a" fillOpacity=".8" />
-    <path d="M18 182 C83 125 126 213 183 153 S286 108 357 140" fill="none" stroke="#22d3ee" strokeOpacity=".2" strokeWidth="16" />
-    <path d="M18 182 C83 125 126 213 183 153 S286 108 357 140" fill="none" stroke="#67e8f9" strokeDasharray="4 8" strokeWidth="2" />
-    <g transform="translate(118 47) rotate(-18 72 72)" filter="url(#logGlow)">
-      <path d="M72 7 C106 23 120 56 113 101 L72 131 L31 101 C24 56 38 23 72 7Z" fill="url(#logRocketBody)" stroke="#e0f2fe" strokeWidth="3" />
-      <path d="M31 87 L8 103 L31 113Z M113 87 L136 103 L113 113Z" fill="#f9a8d4" stroke="#fce7f3" strokeWidth="2" />
-      <path d="M58 126 Q72 171 86 126 Q72 143 58 126Z" fill="url(#logFlame)" />
-      <circle cx="72" cy="63" r="19" fill="#07152d" stroke="#fef3c7" strokeWidth="3" />
-      <circle cx="66" cy="59" r="3.5" fill="#f8fafc" /><circle cx="78" cy="59" r="3.5" fill="#f8fafc" />
-      <path d="M64 70 Q72 78 80 70" fill="none" stroke="#f8fafc" strokeWidth="3" strokeLinecap="round" />
-      <text x="72" y="36" textAnchor="middle" fill="#082f49" fontSize="11" fontWeight="800">logₐx</text>
-    </g>
-    <g fill="#fde68a"><circle cx="54" cy="56" r="3" /><circle cx="83" cy="28" r="2" /><circle cx="351" cy="82" r="3" /><circle cx="265" cy="23" r="2" /></g>
-    <text x="28" y="218" fill="#bae6fd" fontSize="13" fontWeight="700">cek basis dan domainnya!</text>
-  </svg>
 );
 
 const LogarithmGraph = ({ base }: { base: number }) => {
@@ -268,23 +236,14 @@ const SmaPertidaksamaanLogaritmaPage = () => {
       <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-20 pt-16">
         <header className="relative mb-8 overflow-hidden rounded-[2rem] border border-cyan-200/25 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-fuchsia-600/20 p-6 shadow-2xl shadow-cyan-950/30 md:p-10">
           <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-fuchsia-400/20 blur-3xl" /><div className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full bg-cyan-300/15 blur-3xl" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_.9fr]">
+          <div className="relative">
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-200/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100"><BookOpen className="h-4 w-4" /> Buku Animasi Matematika · SMA</div>
               <h1 className="font-display text-3xl font-black leading-tight text-white md:text-5xl">Pertidaksamaan <span className="text-cyan-300 text-glow-cyan">Logaritma</span></h1>
               <p className="mt-4 max-w-2xl font-body text-sm leading-7 text-white/75 md:text-base">Baca arah grafiknya, periksa domain, lalu ubah bentuk kuadrat dengan substitusi agar langkah penyelesaiannya lebih teratur.</p>
-              <div className="mt-6 flex flex-wrap gap-2 font-body text-xs text-white/70">{["Konsep inti", "Grafik interaktif", "6 contoh bertahap", "Siap mengajar"].map((label) => <span key={label} className="rounded-full border border-white/15 bg-white/10 px-3 py-2">{label}</span>)}</div>
-            </div>
-            <div className="relative mx-auto w-full max-w-sm">
-              <LogarithmMascot />
-              <div className="absolute bottom-1 left-1/2 -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/60 px-4 py-2 font-display text-sm font-bold text-cyan-100 backdrop-blur"><InlineMath math="\log_a f(x)\gtreqless\log_a g(x)" /></div>
             </div>
           </div>
         </header>
-
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex items-center gap-2 font-body text-xs text-white/50"><Sparkles className="h-4 w-4 text-yellow-300" /> Materi visual · warna · animasi · contoh bertahap</div>
-        </div>
 
         <div className="space-y-4">
           <Accordion id="direction" title="Bentuk I · ikuti arah basisnya" eyebrow="Sub-bab 1 · aturan utama pertidaksamaan" icon={<Scale className="h-5 w-5" />} tone="cyan" open={expanded.includes("direction")} onToggle={toggle}>
