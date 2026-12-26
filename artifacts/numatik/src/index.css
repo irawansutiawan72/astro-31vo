@@ -14257,7 +14257,7 @@ html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [dat
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  height: 75vh;
+  height: max(100vh, 780px);
   min-height: 0;
 }
 

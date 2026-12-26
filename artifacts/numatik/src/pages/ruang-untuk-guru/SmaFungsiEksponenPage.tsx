@@ -6,21 +6,425 @@ import {
   BarChart3,
   BookOpen,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   CircleDot,
   Lightbulb,
   Sparkles,
   Target,
   TrendingDown,
+  RotateCcw,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { BlockMath, InlineMath as KaTeXInlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
-import { playPopSound } from "@/hooks/useAudio";
+import { pickLang } from "@/lib/pickLang";
+import { useLanguage } from "@/contexts/LanguageContext";
+import type { Language } from "@/contexts/LanguageContext";
 
 type Tone = "cyan" | "emerald" | "amber" | "violet" | "rose" | "blue";
+
+const graphTranslations: Record<Language, {
+  graphAriaLabel: string;
+  growthCurve: string;
+  decayCurve: string;
+  scaleNote: string;
+  magnifierTitle: string;
+  zoomIn: string;
+  zoomOut: string;
+  zoomReset: string;
+  zoomLevel: string;
+  graphQuestion: string;
+  graphQuestionDetails: string;
+  asymptoteAnswer: string;
+  referencePointAnswer: string;
+  secondPointAnswer: string;
+  graphAnswer: string;
+  exampleLabel: string;
+  workedSolution: string;
+  examplesTitle: string;
+  examplesEyebrow: string;
+  exampleOneTitle: string;
+  exampleOneQuestion: string;
+  exampleOneStepOne: string;
+  exampleOneStepTwo: string;
+  exampleOneStepThree: string;
+  exampleTwoTitle: string;
+  exampleTwoQuestion: string;
+  exampleTwoStepOne: string;
+  exampleTwoStepTwo: string;
+  exampleTwoStepThree: string;
+  exampleThreeTitle: string;
+  exampleThreeQuestion: string;
+  exampleThreeStepOne: string;
+  exampleThreeStepTwo: string;
+  exampleThreeStepThree: string;
+  exampleFourTitle: string;
+  summaryTitle: string;
+  summaryDefinition: string;
+  summaryConditions: string;
+  summaryBehavior: string;
+  summaryIncrease: string;
+  summaryDecrease: string;
+  summaryModels: string;
+  summaryShift: string;
+  tipsTitle: string;
+  tipVariable: string;
+  tipRates: string;
+  tipHorizontal: string;
+  tipBase: string;
+  tipVerify: string;
+  goodDeedsAriaLabel: string;
+  goodDeedsScenario: string;
+  goodDeedsGrowth: string;
+  weekFormat: string;
+  peopleLabel: string;
+  goodDeedsInterpretation: string;
+}> = {
+  id: {
+    graphAriaLabel: "Grafik fungsi eksponen",
+    growthCurve: "kurva naik",
+    decayCurve: "kurva turun",
+    scaleNote: "Skala y tetap −30 sampai 30 agar sumbu x tidak bergeser.",
+    magnifierTitle: "Kaca pembesar grafik dan grid",
+    zoomIn: "Perbesar grafik",
+    zoomOut: "Perkecil grafik",
+    zoomReset: "Atur ulang perbesaran",
+    zoomLevel: "Perbesaran",
+    graphQuestion: "Tentukan bentuk fungsi eksponennya, nilai basisnya, serta besar dan arah pergeseran horizontal dan vertikal.",
+    graphQuestionDetails: "Gunakan skala dan kurva pada grafik sebagai petunjuk.",
+    asymptoteAnswer: "Asimtot horizontal menunjukkan pergeseran vertikal:",
+    referencePointAnswer: "Titik acuan berada satu satuan di atas asimtot, sehingga pergeseran horizontalnya:",
+    secondPointAnswer: "Titik berikutnya menunjukkan bahwa selisih terhadap asimtot sama dengan basis:",
+    graphAnswer: "Jadi, fungsi ini bergeser 1 satuan ke kanan dan 2 satuan ke atas:",
+    exampleLabel: "Contoh",
+    workedSolution: "Penyelesaian",
+    examplesTitle: "Contoh dan pembahasan",
+    examplesEyebrow: "Bagian 5 · amati setiap langkah",
+    exampleOneTitle: "Menentukan basis dan faktor awal",
+    exampleOneQuestion: "Kurva y=b·aˣ melalui titik (0,5) dan (3,40). Tentukan b, a, dan persamaan fungsi.",
+    exampleOneStepOne: "Substitusikan titik (0,5):",
+    exampleOneStepTwo: "Substitusikan titik (3,40), lalu tentukan nilai a:",
+    exampleOneStepThree: "Karena basis eksponen positif, ambil akar pangkat tiga yang positif:",
+    exampleTwoTitle: "Peluruhan dengan waktu paruh",
+    exampleTwoQuestion: "Aktivitas Iodium-131 mula-mula 16 mCi dan waktu paruhnya 8 hari. Berapa aktivitas setelah 32 hari?",
+    exampleTwoStepOne: "Hitung banyaknya waktu paruh yang berlalu:",
+    exampleTwoStepTwo: "Masukkan banyak waktu paruh ke model peluruhan:",
+    exampleTwoStepThree: "Sederhanakan hasilnya:",
+    exampleThreeTitle: "Memahami asimtot horizontal",
+    exampleThreeQuestion: "Mengapa grafik y=2ˣ tidak pernah memotong garis y=0?",
+    exampleThreeStepOne: "Untuk setiap x real, nilai perpangkatan ini selalu positif:",
+    exampleThreeStepTwo: "Jadi, persamaan 2ˣ=0 tidak memiliki penyelesaian:",
+    exampleThreeStepThree: "Saat x menuju negatif tak hingga, nilainya mendekati nol tanpa pernah mencapainya:",
+    exampleFourTitle: "Menentukan fungsi dari grafik",
+    summaryTitle: "Rangkuman materi",
+    summaryDefinition: "Fungsi eksponen menempatkan variabel pada pangkat:",
+    summaryConditions: "Syarat fungsi dasar:",
+    summaryBehavior: "Untuk kurva dasar f(x)=aˣ, basis menentukan arah:",
+    summaryIncrease: "naik",
+    summaryDecrease: "turun",
+    summaryModels: "Pertumbuhan dan peluruhan dengan persentase tetap:",
+    summaryShift: "Pergeseran horizontal dan vertikal mengikuti bentuk umum ini:",
+    tipsTitle: "Tips dan trik",
+    tipVariable: "Pastikan variabel berada di pangkat, bukan di basis.",
+    tipRates: "Ubah persen menjadi desimal sebelum menentukan faktor pertumbuhan atau peluruhan:",
+    tipHorizontal: "Tanda di dalam pangkat berlawanan dengan arah geser: x−h ke kanan, x+h ke kiri.",
+    tipBase: "Jika x bertambah satu, bandingkan jarak dua nilai y dari asimtot; rasionya adalah basis:",
+    tipVerify: "Periksa asimtot, titik acuan, dan beberapa titik lain untuk memastikan persamaan cocok dengan grafik.",
+    goodDeedsAriaLabel: "Ilustrasi jumlah orang yang berlipat ganda setiap minggu",
+    goodDeedsScenario: "Rantai dimulai dari 1 orang pada minggu ke-0. Setiap orang mengajak 2 orang baru untuk minggu berikutnya.",
+    goodDeedsGrowth: "Jumlah orang pada generasi berikutnya menjadi dua kali lipat",
+    weekFormat: "Minggu {n}",
+    peopleLabel: "orang",
+    goodDeedsInterpretation: "N(n) menyatakan jumlah orang pada generasi ke-n; basis 2 adalah faktor pengalinya.",
+  },
+  en: {
+    graphAriaLabel: "Graph of an exponential function",
+    growthCurve: "increasing curve",
+    decayCurve: "decreasing curve",
+    scaleNote: "The y scale stays from −30 to 30 so the x-axis does not shift.",
+    magnifierTitle: "Graph and grid magnifier",
+    zoomIn: "Magnify graph",
+    zoomOut: "Reduce magnification",
+    zoomReset: "Reset magnification",
+    zoomLevel: "Magnification",
+    graphQuestion: "Find the exponential function, its base, and the magnitude and direction of its horizontal and vertical shifts.",
+    graphQuestionDetails: "Use the graph's scale and curve as clues.",
+    asymptoteAnswer: "The horizontal asymptote gives the vertical shift:",
+    referencePointAnswer: "The reference point is one unit above the asymptote, so the horizontal shift is:",
+    secondPointAnswer: "At the next point, the difference from the asymptote gives the base:",
+    graphAnswer: "Therefore, the function is shifted 1 unit right and 2 units up:",
+    exampleLabel: "Example",
+    workedSolution: "Solution",
+    examplesTitle: "Worked examples",
+    examplesEyebrow: "Part 5 · follow each step",
+    exampleOneTitle: "Finding the base and initial factor",
+    exampleOneQuestion: "The curve y=b·aˣ passes through (0,5) and (3,40). Find b, a, and the function.",
+    exampleOneStepOne: "Substitute the point (0,5):",
+    exampleOneStepTwo: "Substitute (3,40), then solve for a:",
+    exampleOneStepThree: "An exponential base is positive, so take the positive cube root:",
+    exampleTwoTitle: "Decay with a half-life",
+    exampleTwoQuestion: "Iodine-131 has an initial activity of 16 mCi and a half-life of 8 days. What is its activity after 32 days?",
+    exampleTwoStepOne: "Find how many half-lives have elapsed:",
+    exampleTwoStepTwo: "Substitute the number of half-lives into the decay model:",
+    exampleTwoStepThree: "Simplify the result:",
+    exampleThreeTitle: "Understanding the horizontal asymptote",
+    exampleThreeQuestion: "Why does the graph y=2ˣ never cross the line y=0?",
+    exampleThreeStepOne: "For every real x, this exponential value is positive:",
+    exampleThreeStepTwo: "Therefore, the equation 2ˣ=0 has no solution:",
+    exampleThreeStepThree: "As x approaches negative infinity, the value approaches zero without reaching it:",
+    exampleFourTitle: "Finding a function from its graph",
+    summaryTitle: "Summary",
+    summaryDefinition: "An exponential function has its variable in the exponent:",
+    summaryConditions: "Conditions for the basic function:",
+    summaryBehavior: "For the basic curve f(x)=aˣ, the base determines its direction:",
+    summaryIncrease: "increasing",
+    summaryDecrease: "decreasing",
+    summaryModels: "Growth and decay at a constant percentage rate:",
+    summaryShift: "Horizontal and vertical shifts follow this general form:",
+    tipsTitle: "Tips and tricks",
+    tipVariable: "Check that the variable is in the exponent, not the base.",
+    tipRates: "Convert percentages to decimals before choosing the growth or decay factor:",
+    tipHorizontal: "The sign inside the exponent points opposite the shift: x−h moves right, x+h moves left.",
+    tipBase: "When x increases by one, compare two y-values' distances from the asymptote; their ratio is the base:",
+    tipVerify: "Check the asymptote, reference point, and a few other points to verify the equation matches the graph.",
+    goodDeedsAriaLabel: "Illustration of the number of people doubling each week",
+    goodDeedsScenario: "The chain starts with one person in week 0. Each person invites two new people for the following week.",
+    goodDeedsGrowth: "The number of people in each new generation doubles",
+    weekFormat: "Week {n}",
+    peopleLabel: "people",
+    goodDeedsInterpretation: "N(n) is the number of people in generation n; the base 2 is its multiplying factor.",
+  },
+  "ms-MY": {
+    graphAriaLabel: "Graf fungsi eksponen",
+    growthCurve: "lengkung menaik",
+    decayCurve: "lengkung menurun",
+    scaleNote: "Skala y kekal dari −30 hingga 30 supaya paksi x tidak beralih.",
+    magnifierTitle: "Kanta pembesar graf dan grid",
+    zoomIn: "Besarkan graf",
+    zoomOut: "Kecilkan pembesaran",
+    zoomReset: "Tetapkan semula pembesaran",
+    zoomLevel: "Pembesaran",
+    graphQuestion: "Tentukan fungsi eksponen, nilai tapaknya, serta magnitud dan arah anjakan mengufuk dan menegak.",
+    graphQuestionDetails: "Gunakan skala dan lengkung pada graf sebagai petunjuk.",
+    asymptoteAnswer: "Asimptot mengufuk menunjukkan anjakan menegak:",
+    referencePointAnswer: "Titik rujukan terletak satu unit di atas asimptot, maka anjakan mengufuk ialah:",
+    secondPointAnswer: "Titik seterusnya menunjukkan bahawa beza daripada asimptot memberikan tapak:",
+    graphAnswer: "Maka fungsi ini dianjak 1 unit ke kanan dan 2 unit ke atas:",
+    exampleLabel: "Contoh",
+    workedSolution: "Penyelesaian",
+    examplesTitle: "Contoh dan huraian",
+    examplesEyebrow: "Bahagian 5 · ikuti setiap langkah",
+    exampleOneTitle: "Menentukan tapak dan faktor awal",
+    exampleOneQuestion: "Graf y=b·aˣ melalui titik (0,5) dan (3,40). Tentukan b, a dan fungsinya.",
+    exampleOneStepOne: "Gantikan titik (0,5):",
+    exampleOneStepTwo: "Gantikan (3,40), kemudian cari nilai a:",
+    exampleOneStepThree: "Tapak eksponen mestilah positif, jadi ambil punca kuasa tiga positif:",
+    exampleTwoTitle: "Pereputan dengan separuh hayat",
+    exampleTwoQuestion: "Aktiviti Iodin-131 pada mulanya 16 mCi dan separuh hayatnya 8 hari. Berapakah aktivitinya selepas 32 hari?",
+    exampleTwoStepOne: "Cari bilangan separuh hayat yang telah berlalu:",
+    exampleTwoStepTwo: "Gantikan bilangan separuh hayat ke dalam model pereputan:",
+    exampleTwoStepThree: "Permudahkan hasilnya:",
+    exampleThreeTitle: "Memahami asimptot mengufuk",
+    exampleThreeQuestion: "Mengapakah graf y=2ˣ tidak pernah memotong garis y=0?",
+    exampleThreeStepOne: "Bagi setiap x nyata, nilai eksponen ini sentiasa positif:",
+    exampleThreeStepTwo: "Oleh itu, persamaan 2ˣ=0 tidak mempunyai penyelesaian:",
+    exampleThreeStepThree: "Apabila x menghampiri negatif infiniti, nilainya menghampiri sifar tetapi tidak mencapainya:",
+    exampleFourTitle: "Menentukan fungsi daripada graf",
+    summaryTitle: "Ringkasan",
+    summaryDefinition: "Fungsi eksponen meletakkan pemboleh ubah pada kuasa:",
+    summaryConditions: "Syarat bagi fungsi asas:",
+    summaryBehavior: "Bagi lengkung asas f(x)=aˣ, tapak menentukan arahnya:",
+    summaryIncrease: "menaik",
+    summaryDecrease: "menurun",
+    summaryModels: "Pertumbuhan dan pereputan pada kadar peratusan tetap:",
+    summaryShift: "Anjakan mengufuk dan menegak mengikut bentuk umum ini:",
+    tipsTitle: "Petua dan helah",
+    tipVariable: "Pastikan pemboleh ubah berada pada kuasa, bukannya pada tapak.",
+    tipRates: "Tukarkan peratus kepada perpuluhan sebelum memilih faktor pertumbuhan atau pereputan:",
+    tipHorizontal: "Tanda dalam kuasa bertentangan dengan arah anjakan: x−h ke kanan, x+h ke kiri.",
+    tipBase: "Apabila x bertambah satu, bandingkan jarak dua nilai y daripada asimptot; nisbahnya ialah tapak:",
+    tipVerify: "Semak asimptot, titik rujukan dan beberapa titik lain untuk memastikan persamaan sepadan dengan graf.",
+    goodDeedsAriaLabel: "Ilustrasi bilangan orang yang berganda setiap minggu",
+    goodDeedsScenario: "Rantaian bermula dengan seorang pada minggu ke-0. Setiap orang mengajak dua orang baharu untuk minggu seterusnya.",
+    goodDeedsGrowth: "Bilangan orang dalam setiap generasi baharu berganda",
+    weekFormat: "Minggu {n}",
+    peopleLabel: "orang",
+    goodDeedsInterpretation: "N(n) ialah bilangan orang dalam generasi ke-n; tapak 2 ialah faktor gandanya.",
+  },
+  ja: {
+    graphAriaLabel: "指数関数のグラフ",
+    growthCurve: "増加する曲線",
+    decayCurve: "減少する曲線",
+    scaleNote: "x軸が動かないよう、y軸の目盛りは−30から30に固定しています。",
+    magnifierTitle: "グラフとグリッドの拡大",
+    zoomIn: "グラフを拡大",
+    zoomOut: "拡大率を下げる",
+    zoomReset: "拡大率をリセット",
+    zoomLevel: "拡大率",
+    graphQuestion: "指数関数の式、底、左右および上下の平行移動の大きさと向きを求めましょう。",
+    graphQuestionDetails: "グラフの目盛りと曲線を手がかりにしましょう。",
+    asymptoteAnswer: "水平漸近線から上下の移動量が分かります：",
+    referencePointAnswer: "基準点は漸近線より1だけ上にあるため、左右の移動量は次のとおりです：",
+    secondPointAnswer: "次の点から、漸近線との差が底になることが分かります：",
+    graphAnswer: "したがって、右に1、上に2だけ移動した関数です：",
+    exampleLabel: "例",
+    workedSolution: "解答",
+    examplesTitle: "例題と解説",
+    examplesEyebrow: "第5部 · 手順を追って確認",
+    exampleOneTitle: "底と初期係数を求める",
+    exampleOneQuestion: "曲線 y=b·aˣ は点 (0,5)、(3,40) を通ります。b、a、および関数の式を求めましょう。",
+    exampleOneStepOne: "点 (0,5) を代入します：",
+    exampleOneStepTwo: "点 (3,40) を代入して a を求めます：",
+    exampleOneStepThree: "指数関数の底は正なので、正の3乗根を取ります：",
+    exampleTwoTitle: "半減期による減衰",
+    exampleTwoQuestion: "ヨウ素131の初期放射能は16 mCi、半減期は8日です。32日後の放射能を求めましょう。",
+    exampleTwoStepOne: "経過した半減期の回数を求めます：",
+    exampleTwoStepTwo: "半減期の回数を減衰モデルに代入します：",
+    exampleTwoStepThree: "計算を簡単にします：",
+    exampleThreeTitle: "水平漸近線を理解する",
+    exampleThreeQuestion: "グラフ y=2ˣ が直線 y=0 と交わらないのはなぜですか。",
+    exampleThreeStepOne: "すべての実数 x に対して、この指数の値は常に正です：",
+    exampleThreeStepTwo: "したがって、方程式 2ˣ=0 に解はありません：",
+    exampleThreeStepThree: "x が負の無限大に近づくと値は0に近づきますが、0にはなりません：",
+    exampleFourTitle: "グラフから関数を求める",
+    summaryTitle: "学習のまとめ",
+    summaryDefinition: "指数関数では、変数が指数にあります：",
+    summaryConditions: "基本関数の条件：",
+    summaryBehavior: "基本曲線 f(x)=aˣ の増減は底で決まります：",
+    summaryIncrease: "増加",
+    summaryDecrease: "減少",
+    summaryModels: "一定の割合で増加・減少するモデル：",
+    summaryShift: "左右・上下の平行移動は次の一般形で表せます：",
+    tipsTitle: "考え方のコツ",
+    tipVariable: "変数が底ではなく指数にあることを確認しましょう。",
+    tipRates: "百分率を小数に直してから、増加・減少の倍率を決めましょう：",
+    tipHorizontal: "指数内の符号と移動方向は逆です。x−hは右、x+hは左に移動します。",
+    tipBase: "xが1増えるとき、漸近線からのyの距離を比べると、その比が底になります。",
+    tipVerify: "漸近線、基準点、ほかの点も確認し、式がグラフに合うか確かめましょう。",
+    goodDeedsAriaLabel: "毎週人数が倍になる様子の図",
+    goodDeedsScenario: "第0週の1人から始めます。それぞれの人が次の週に新しい2人を誘います。",
+    goodDeedsGrowth: "世代ごとの人数は2倍になります",
+    weekFormat: "第{n}週",
+    peopleLabel: "人",
+    goodDeedsInterpretation: "N(n)は第n世代の人数を表し、底の2はその倍率です。",
+  },
+  "zh-CN": {
+    graphAriaLabel: "指数函数图像",
+    growthCurve: "递增曲线",
+    decayCurve: "递减曲线",
+    scaleNote: "y轴范围固定为−30至30，使x轴保持不变。",
+    magnifierTitle: "放大图像和网格",
+    zoomIn: "放大图像",
+    zoomOut: "缩小倍率",
+    zoomReset: "重置倍率",
+    zoomLevel: "放大倍率",
+    graphQuestion: "求出指数函数的表达式、底数，以及水平和竖直平移的大小与方向。",
+    graphQuestionDetails: "请根据图像的刻度和曲线作答。",
+    asymptoteAnswer: "水平渐近线表示竖直平移量为：",
+    referencePointAnswer: "参考点比渐近线高1，因此水平平移量为：",
+    secondPointAnswer: "由下一个点可知，图像与渐近线的差值就是底数：",
+    graphAnswer: "因此，图像向右平移1个单位、向上平移2个单位：",
+    exampleLabel: "例题",
+    workedSolution: "解答",
+    examplesTitle: "例题与解析",
+    examplesEyebrow: "第5部分 · 一步步分析",
+    exampleOneTitle: "求底数和初始系数",
+    exampleOneQuestion: "曲线 y=b·aˣ 经过点 (0,5) 和 (3,40)。求 b、a 及函数表达式。",
+    exampleOneStepOne: "代入点 (0,5)：",
+    exampleOneStepTwo: "代入点 (3,40)，再求 a：",
+    exampleOneStepThree: "指数函数的底数为正，因此取正的立方根：",
+    exampleTwoTitle: "利用半衰期计算衰减",
+    exampleTwoQuestion: "碘-131的初始活度为16 mCi，半衰期为8天。32天后活度是多少？",
+    exampleTwoStepOne: "计算经过了几个半衰期：",
+    exampleTwoStepTwo: "将半衰期数量代入衰减模型：",
+    exampleTwoStepThree: "化简结果：",
+    exampleThreeTitle: "理解水平渐近线",
+    exampleThreeQuestion: "为什么图像 y=2ˣ 不会与直线 y=0 相交？",
+    exampleThreeStepOne: "对于任意实数 x，这个指数值始终为正：",
+    exampleThreeStepTwo: "因此，方程 2ˣ=0 没有解：",
+    exampleThreeStepThree: "当 x 趋向负无穷时，函数值趋近于0，但不会达到0：",
+    exampleFourTitle: "由图像求函数表达式",
+    summaryTitle: "知识总结",
+    summaryDefinition: "指数函数的变量位于指数位置：",
+    summaryConditions: "基本函数的条件：",
+    summaryBehavior: "对于基本图像 f(x)=aˣ，底数决定变化方向：",
+    summaryIncrease: "递增",
+    summaryDecrease: "递减",
+    summaryModels: "固定百分比变化的增长与衰减模型：",
+    summaryShift: "水平和竖直平移可用下面的一般形式表示：",
+    tipsTitle: "解题技巧",
+    tipVariable: "确认变量在指数位置，而不是底数位置。",
+    tipRates: "先将百分数化为小数，再选择增长或衰减的倍率：",
+    tipHorizontal: "指数内的符号与平移方向相反：x−h向右，x+h向左。",
+    tipBase: "当x增加1时，比较两个函数值到渐近线的距离；它们的比值就是底数。",
+    tipVerify: "检查渐近线、参考点和其他点，确认函数表达式与图像一致。",
+    goodDeedsAriaLabel: "每周人数翻倍的示意图",
+    goodDeedsScenario: "链条从第0周的1个人开始。每个人都会邀请2位新人加入下一周。",
+    goodDeedsGrowth: "每一代的人数都会翻一倍",
+    weekFormat: "第{n}周",
+    peopleLabel: "人",
+    goodDeedsInterpretation: "N(n)表示第n代的人数；底数2表示每代的倍数。",
+  },
+  ru: {
+    graphAriaLabel: "График показательной функции",
+    growthCurve: "возрастающая кривая",
+    decayCurve: "убывающая кривая",
+    scaleNote: "Шкала y остаётся от −30 до 30, поэтому ось x не смещается.",
+    magnifierTitle: "Увеличение графика и сетки",
+    zoomIn: "Увеличить график",
+    zoomOut: "Уменьшить масштаб",
+    zoomReset: "Сбросить увеличение",
+    zoomLevel: "Масштаб",
+    graphQuestion: "Найдите формулу показательной функции, её основание, а также величину и направление горизонтального и вертикального сдвигов.",
+    graphQuestionDetails: "Используйте шкалу и кривую на графике как подсказки.",
+    asymptoteAnswer: "Горизонтальная асимптота задаёт вертикальный сдвиг:",
+    referencePointAnswer: "Опорная точка на 1 выше асимптоты, поэтому горизонтальный сдвиг равен:",
+    secondPointAnswer: "Следующая точка показывает, что разность с асимптотой равна основанию:",
+    graphAnswer: "Итак, график сдвинут на 1 вправо и на 2 вверх:",
+    exampleLabel: "Пример",
+    workedSolution: "Решение",
+    examplesTitle: "Примеры с решениями",
+    examplesEyebrow: "Часть 5 · разбор по шагам",
+    exampleOneTitle: "Находим основание и начальный множитель",
+    exampleOneQuestion: "График y=b·aˣ проходит через точки (0,5) и (3,40). Найдите b, a и формулу функции.",
+    exampleOneStepOne: "Подставим точку (0,5):",
+    exampleOneStepTwo: "Подставим (3,40) и найдём a:",
+    exampleOneStepThree: "Основание показательной функции положительно, поэтому берём положительный кубический корень:",
+    exampleTwoTitle: "Распад с периодом полураспада",
+    exampleTwoQuestion: "Начальная активность йода-131 равна 16 mCi, период полураспада — 8 дней. Какова активность через 32 дня?",
+    exampleTwoStepOne: "Найдём число прошедших периодов полураспада:",
+    exampleTwoStepTwo: "Подставим число периодов в модель распада:",
+    exampleTwoStepThree: "Упростим результат:",
+    exampleThreeTitle: "Понимаем горизонтальную асимптоту",
+    exampleThreeQuestion: "Почему график y=2ˣ никогда не пересекает прямую y=0?",
+    exampleThreeStepOne: "Для любого действительного x значение этой степени положительно:",
+    exampleThreeStepTwo: "Значит, уравнение 2ˣ=0 не имеет решений:",
+    exampleThreeStepThree: "При стремлении x к минус бесконечности значение приближается к нулю, но не достигает его:",
+    exampleFourTitle: "Находим функцию по графику",
+    summaryTitle: "Краткий итог",
+    summaryDefinition: "В показательной функции переменная находится в показателе степени:",
+    summaryConditions: "Условия для базовой функции:",
+    summaryBehavior: "Для базового графика f(x)=aˣ основание определяет направление:",
+    summaryIncrease: "возрастает",
+    summaryDecrease: "убывает",
+    summaryModels: "Модели роста и распада с постоянным процентом:",
+    summaryShift: "Горизонтальный и вертикальный сдвиги задаются общей формой:",
+    tipsTitle: "Полезные приёмы",
+    tipVariable: "Убедитесь, что переменная стоит в показателе, а не является основанием.",
+    tipRates: "Переведите проценты в десятичную дробь, затем выберите множитель роста или распада:",
+    tipHorizontal: "Знак в показателе противоположен направлению сдвига: x−h — вправо, x+h — влево.",
+    tipBase: "Если x увеличивается на 1, сравните расстояния значений y до асимптоты; их отношение равно основанию:",
+    tipVerify: "Проверьте асимптоту, опорную точку и другие точки, чтобы убедиться, что формула соответствует графику.",
+    goodDeedsAriaLabel: "Иллюстрация удвоения числа людей каждую неделю",
+    goodDeedsScenario: "В начале, на неделе 0, есть один человек. Каждый приглашает двух новых участников на следующую неделю.",
+    goodDeedsGrowth: "Число людей в каждом следующем поколении удваивается",
+    weekFormat: "Неделя {n}",
+    peopleLabel: "чел.",
+    goodDeedsInterpretation: "N(n) — число людей в поколении n; основание 2 задаёт множитель роста.",
+  },
+};
 
 const baseCases = [
   { id: "growth", title: "a > 1", description: "Pertumbuhan", initial: 2, min: 2, max: 10 },
@@ -30,9 +434,6 @@ type BaseCaseId = (typeof baseCases)[number]["id"];
 
 const formatBaseMath = (base: number) =>
   base < 1 ? `\\frac{1}{${Math.round(1 / base)}}` : String(base);
-
-const formatBaseText = (base: number) =>
-  base < 1 ? `1/${Math.round(1 / base)}` : String(base);
 
 const toneClasses: Record<Tone, string> = {
   cyan: "border-cyan-300/35 bg-cyan-400/10",
@@ -94,40 +495,6 @@ const Accordion = ({
   </section>
 );
 
-const ChainIllustration = () => (
-  <div className="overflow-hidden rounded-2xl border border-cyan-300/20 bg-slate-950/40 p-4">
-    <svg viewBox="0 0 720 260" role="img" aria-label="Ilustrasi pertumbuhan rantai perbuatan baik" className="block h-auto w-full">
-      <defs>
-        <linearGradient id="chainLine" x1="0" x2="1">
-          <stop offset="0%" stopColor="#22d3ee" />
-          <stop offset="100%" stopColor="#facc15" />
-        </linearGradient>
-        <filter id="chainGlow">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      <g>
-        <path d="M72 188 C120 179 165 158 215 150 S310 119 358 115 S456 85 501 78 S603 48 644 42" fill="none" stroke="#22d3ee" strokeOpacity=".22" strokeWidth="20" />
-        <path d="M72 188 C120 179 165 158 215 150 S310 119 358 115 S456 85 501 78 S603 48 644 42" fill="none" stroke="url(#chainLine)" strokeWidth="5" strokeDasharray="8 8" />
-        {[
-          { x: 72, y: 188, label: "1", week: "Minggu 0", color: "#67e8f9" },
-          { x: 215, y: 150, label: "2", week: "Minggu 1", color: "#a7f3d0" },
-          { x: 358, y: 115, label: "4", week: "Minggu 2", color: "#fde68a" },
-          { x: 501, y: 78, label: "8", week: "Minggu 3", color: "#fdba74" },
-          { x: 644, y: 42, label: "2ⁿ", week: "Minggu n", color: "#f9a8d4" },
-        ].map((node) => (
-          <g key={node.week} filter="url(#chainGlow)">
-            <circle className="function-exponent-chain-node" cx={node.x} cy={node.y} r="32" fill="#07152d" stroke={node.color} strokeWidth="4" />
-            <text className="function-exponent-chain-value" x={node.x} y={node.y + 10} textAnchor="middle" fill={node.color} fontSize="30" fontWeight="800">{node.label}</text>
-            <text className="function-exponent-chain-week" x={node.x} y={node.y + 61} textAnchor="middle" fill="#e2e8f0" fontSize="20" fontWeight="600">{node.week}</text>
-          </g>
-        ))}
-      </g>
-    </svg>
-  </div>
-);
-
 const BounceIllustration = () => (
   <div className="overflow-hidden rounded-2xl border border-amber-300/20 bg-gradient-to-b from-indigo-950/70 to-slate-950/60 p-4">
     <svg viewBox="0 0 540 250" role="img" aria-label="Ilustrasi tinggi pantulan bola yang menyusut" className="block h-auto w-full">
@@ -158,27 +525,50 @@ const BounceIllustration = () => (
   </div>
 );
 
+type GraphCopy = (typeof graphTranslations)["id"];
+
 const ExponentialGraph = ({
   base,
   horizontalShift,
   verticalShift,
+  idPrefix,
+  copy,
+  enableMagnifier = false,
+  showEquation = true,
+  showScaleNote = true,
+  large = false,
+  showReferenceAnnotations = true,
+  xDomain,
+  yDomain,
 }: {
   base: number;
   horizontalShift: number;
   verticalShift: number;
+  idPrefix: string;
+  copy: GraphCopy;
+  enableMagnifier?: boolean;
+  showEquation?: boolean;
+  showScaleNote?: boolean;
+  large?: boolean;
+  showReferenceAnnotations?: boolean;
+  xDomain?: [number, number];
+  yDomain?: [number, number];
 }) => {
+  const [magnification, setMagnification] = useState(1);
   const exponentMin = -4;
   const exponentMax = 4;
-  const xMin = -8;
-  const xMax = 8;
+  const [xMin, xMax] = xDomain ?? [-8, 8];
+  const [yMin, yMax] = yDomain ?? [-30, 30];
   const plotLeft = 68;
   const plotTop = 24;
   const plotWidth = 474;
   const plotHeight = 288;
   const plotBottom = plotTop + plotHeight;
   const exponents = Array.from({ length: 161 }, (_, index) => exponentMin + ((exponentMax - exponentMin) * index) / 160);
-  const yMin = -30;
-  const yMax = 30;
+  const xTicks = Array.from(
+    { length: Math.floor(xMax) - Math.ceil(xMin) + 1 },
+    (_, index) => Math.ceil(xMin) + index,
+  );
   const toSvgX = (x: number) => plotLeft + ((x - xMin) / (xMax - xMin)) * plotWidth;
   const toSvgY = (y: number) => plotTop + ((yMax - y) / (yMax - yMin)) * plotHeight;
   const points = exponents
@@ -187,20 +577,40 @@ const ExponentialGraph = ({
   const exponentExpression =
     horizontalShift > 0 ? `x-${horizontalShift}` : horizontalShift < 0 ? `x+${Math.abs(horizontalShift)}` : "x";
   const verticalExpression = verticalShift > 0 ? `+${verticalShift}` : verticalShift < 0 ? `-${Math.abs(verticalShift)}` : "";
-  const baseText = formatBaseText(base);
+  const viewBoxWidth = 560 / magnification;
+  const viewBoxHeight = 360 / magnification;
+  const viewBoxX = (560 - viewBoxWidth) / 2;
+  const viewBoxY = (360 - viewBoxHeight) / 2;
+  const gradientId = `${idPrefix}-curve-gradient`;
+  const clipId = `${idPrefix}-plot-clip`;
   const formatTick = (value: number) =>
     Number.isInteger(value) ? String(value) : Number(value.toPrecision(2)).toString();
 
   return (
     <div className="function-exponent-graph-panel rounded-2xl border border-cyan-300/20 bg-slate-950/50 p-3 shadow-lg">
-      <svg viewBox="0 0 560 360" role="img" aria-label={`Grafik fungsi y = ${baseText} pangkat x - ${horizontalShift} + ${verticalShift}`} className="h-auto max-h-[34vh] w-full">
+      {enableMagnifier && (
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+          <span className="font-body text-xs font-semibold text-white/80">{copy.magnifierTitle}</span>
+          <button type="button" aria-label={copy.zoomOut} title={copy.zoomOut} disabled={magnification <= 1} onClick={() => setMagnification((value) => Math.max(1, value - 0.5))} className="rounded-lg border border-white/15 bg-white/10 p-2 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">
+            <ZoomOut className="h-4 w-4" />
+          </button>
+          <input type="range" min="1" max="4" step="0.5" value={magnification} aria-label={copy.magnifierTitle} onChange={(event) => setMagnification(Number(event.currentTarget.value))} className="w-28 accent-cyan-400" />
+          <span className="min-w-16 text-center text-xs text-white/70">{copy.zoomLevel} {magnification.toFixed(1)}×</span>
+          <button type="button" aria-label={copy.zoomIn} title={copy.zoomIn} disabled={magnification >= 4} onClick={() => setMagnification((value) => Math.min(4, value + 0.5))} className="rounded-lg border border-white/15 bg-white/10 p-2 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">
+            <ZoomIn className="h-4 w-4" />
+          </button>
+          <button type="button" aria-label={copy.zoomReset} title={copy.zoomReset} disabled={magnification === 1} onClick={() => setMagnification(1)} className="rounded-lg border border-white/15 bg-white/10 p-2 text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40">
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+      <svg viewBox={`${viewBoxX} ${viewBoxY} ${viewBoxWidth} ${viewBoxHeight}`} role="img" aria-label={copy.graphAriaLabel} className={`h-auto w-full ${large ? "max-h-[55vh]" : "max-h-[34vh]"}`}>
         <defs>
-          <linearGradient id="curveGradient" x1="0" x2="1">
+          <linearGradient id={gradientId} x1="0" x2="1">
             <stop offset="0%" stopColor="#67e8f9" />
             <stop offset="100%" stopColor="#facc15" />
           </linearGradient>
-          <filter id="curveGlow"><feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-          <clipPath id="plotAreaClip">
+          <clipPath id={clipId}>
             <rect x={plotLeft} y={plotTop} width={plotWidth} height={plotHeight} />
           </clipPath>
         </defs>
@@ -215,68 +625,119 @@ const ExponentialGraph = ({
             </g>
           );
         })}
-        {Array.from({ length: 17 }, (_, index) => {
-          const tick = xMin + index;
+        {xTicks.map((tick) => {
           const x = toSvgX(tick);
           return (
             <g key={tick}>
               <line x1={x} x2={x} y1={plotTop} y2={plotBottom} stroke="#94a3b8" strokeOpacity=".14" />
-              <text x={x} y={plotBottom + 18} textAnchor="middle" fill="#94a3b8" fontSize="10">{tick}</text>
+              <text x={x} y={plotBottom + 18} textAnchor="middle" fill="#94a3b8" fontSize="10">{formatTick(tick)}</text>
             </g>
           );
         })}
         <line x1={plotLeft} x2={plotLeft + plotWidth} y1={toSvgY(0)} y2={toSvgY(0)} stroke="#cbd5e1" strokeOpacity=".65" />
         <line x1={toSvgX(0)} x2={toSvgX(0)} y1={plotTop} y2={plotBottom} stroke="#cbd5e1" strokeOpacity=".55" />
         <line x1={plotLeft} x2={plotLeft + plotWidth} y1={toSvgY(verticalShift)} y2={toSvgY(verticalShift)} stroke="#facc15" strokeOpacity=".55" strokeDasharray="5 5" />
-        <g clipPath="url(#plotAreaClip)">
-          <polyline points={points} fill="none" stroke="url(#curveGradient)" strokeWidth="4" strokeLinecap="round" filter="url(#curveGlow)" />
-          <circle cx={toSvgX(horizontalShift)} cy={toSvgY(1 + verticalShift)} r="5" fill="#fef08a" />
-          <text x={toSvgX(horizontalShift) + 8} y={toSvgY(1 + verticalShift) - 7} fill="#fef08a" fontSize="11">(h, 1 + k)</text>
+        <g clipPath={`url(#${clipId})`}>
+          <polyline points={points} fill="none" stroke={`url(#${gradientId})`} strokeWidth={large ? "4" : "3"} strokeLinecap="round" />
+          {showReferenceAnnotations && (
+            <>
+              <circle cx={toSvgX(horizontalShift)} cy={toSvgY(1 + verticalShift)} r="5" fill="#fef08a" />
+              <text x={toSvgX(horizontalShift) + 8} y={toSvgY(1 + verticalShift) - 7} fill="#fef08a" fontSize="11">
+                (h, 1 + k)
+              </text>
+            </>
+          )}
         </g>
         <text x="548" y={plotBottom + 38} textAnchor="end" fill="#cbd5e1" fontSize="11">x</text>
         <text x="30" y={plotTop + 4} fill="#cbd5e1" fontSize="11">y</text>
-        <text x={plotLeft + plotWidth - 4} y={toSvgY(verticalShift) - 6} textAnchor="end" fill="#facc15" fontSize="10">y = k</text>
+        {showReferenceAnnotations && (
+          <text x={plotLeft + plotWidth - 4} y={toSvgY(verticalShift) - 6} textAnchor="end" fill="#facc15" fontSize="10">
+            y = k
+          </text>
+        )}
       </svg>
-      <div className="mt-2 rounded-xl px-3 py-2 text-center font-display text-sm font-bold">
-        <InlineMath math={`f(x) = (${formatBaseMath(base)})^{${exponentExpression}}${verticalExpression}`} /> · {base > 1 ? "kurva naik" : "kurva turun"}
-      </div>
-      <p className="text-center text-[10px] text-slate-400">Skala y tetap −30 sampai 30 agar sumbu x tidak bergeser.</p>
+      {showEquation && (
+        <div className="mt-2 rounded-xl px-3 py-2 text-center font-display text-sm font-bold">
+          <InlineMath math={`f(x) = (${formatBaseMath(base)})^{${exponentExpression}}${verticalExpression}`} /> · {base > 1 ? copy.growthCurve : copy.decayCurve}
+        </div>
+      )}
+      {showScaleNote && <p className="text-center text-[10px] text-slate-400">{copy.scaleNote}</p>}
     </div>
   );
 };
 
-const ChallengeCard = ({
-  number,
-  tone,
-  question,
-  answer,
-}: {
-  number: string;
-  tone: Tone;
-  question: ReactNode;
-  answer: ReactNode;
-}) => {
-  const [showAnswer, setShowAnswer] = useState(false);
+const GoodDeedsIllustration = ({ copy }: { copy: GraphCopy }) => {
+  const milestones = [
+    { week: 0, count: 1, x: 58, y: 198, radius: 18 },
+    { week: 1, count: 2, x: 169, y: 177, radius: 21 },
+    { week: 2, count: 4, x: 280, y: 143, radius: 24 },
+    { week: 3, count: 8, x: 390, y: 99, radius: 28 },
+    { week: 4, count: 16, x: 500, y: 48, radius: 32 },
+  ];
+
   return (
-    <div className={`function-exponent-color-surface function-exponent-tone-${tone} rounded-2xl border p-4 ${toneClasses[tone]}`}>
-      <div className="mb-3 flex items-center gap-2">
-        <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-white">Tantangan {number}</span>
-      </div>
-      <div className="min-h-16 rounded-xl bg-slate-950/45 p-3 font-body text-sm leading-relaxed text-white">{question}</div>
-      <button
-        type="button"
-        onClick={() => { playPopSound(); setShowAnswer((value) => !value); }}
-        className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 font-body text-xs font-bold text-white transition hover:border-white/35 hover:bg-white/15"
+    <div className="my-4 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950/70 via-cyan-950/45 to-indigo-950/60 p-3 sm:p-5">
+      <p className="mb-1 text-center font-display text-sm font-bold text-cyan-100">{copy.goodDeedsGrowth}</p>
+      <svg
+        viewBox="0 0 560 270"
+        role="img"
+        aria-label={`${copy.goodDeedsAriaLabel}: ${milestones.map(({ week, count }) => `${copy.weekFormat.replace("{n}", String(week))}: ${count} ${copy.peopleLabel}`).join(", ")}`}
+        className="block h-auto w-full"
       >
-        {showAnswer ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-        {showAnswer ? "Sembunyikan pembahasan" : "Lihat pembahasan"}
-      </button>
-      {showAnswer && <div className="mt-3 border-l-2 border-white/25 pl-3 font-body text-sm leading-relaxed text-white/80">{answer}</div>}
+        <defs>
+          <linearGradient id="good-deeds-growth" x1="0" x2="1">
+            <stop offset="0%" stopColor="#22d3ee" />
+            <stop offset="100%" stopColor="#a3e635" />
+          </linearGradient>
+        </defs>
+        <path d="M58 198 C112 193 137 183 169 177 C211 168 246 151 280 143 C320 133 353 111 390 99 C431 85 470 58 500 48" fill="none" stroke="#22d3ee" strokeOpacity=".16" strokeWidth="18" strokeLinecap="round" />
+        <path d="M58 198 C112 193 137 183 169 177 C211 168 246 151 280 143 C320 133 353 111 390 99 C431 85 470 58 500 48" fill="none" stroke="url(#good-deeds-growth)" strokeWidth="4" strokeLinecap="round" />
+        {milestones.map(({ week, count, x, y, radius }) => (
+          <g key={week}>
+            <circle cx={x} cy={y} r={radius + 8} fill="#22d3ee" fillOpacity=".12" />
+            <circle className="function-exponent-chain-node" cx={x} cy={y} r={radius} fill="#0f172a" stroke="url(#good-deeds-growth)" strokeWidth="3" />
+            <text className="function-exponent-chain-value" x={x} y={y + 6} textAnchor="middle" fill="#f8fafc" fontSize="18" fontWeight="800">{count}</text>
+            <text className="function-exponent-chain-week" x={x} y="250" textAnchor="middle" fill="#cbd5e1" fontSize="11">
+              {copy.weekFormat.replace("{n}", String(week))}
+            </text>
+          </g>
+        ))}
+      </svg>
     </div>
   );
 };
+
+const WorkedExample = ({
+  number,
+  label,
+  title,
+  question,
+  solutionLabel,
+  children,
+}: {
+  number: number;
+  label: string;
+  title: string;
+  question: ReactNode;
+  solutionLabel: string;
+  children: ReactNode;
+}) => (
+  <article className="border-b border-white/10 pb-6 last:border-b-0">
+    <h3 className="font-display text-base font-bold text-cyan-100">
+      <span className="mr-2 text-sm font-black text-cyan-300">{label} {number} ·</span>
+      {title}
+    </h3>
+    <div className="mt-3 font-body text-sm leading-relaxed text-white/85">{question}</div>
+    <div className="mt-4">
+      <p className="font-display text-sm font-bold text-white/70">{solutionLabel}</p>
+      {children}
+    </div>
+  </article>
+);
 
 const SmaFungsiEksponenPage = () => {
+  const { language } = useLanguage();
+  const copy = pickLang(graphTranslations, language);
   const [base, setBase] = useState(2);
   const [baseCaseId, setBaseCaseId] = useState<BaseCaseId>("growth");
   const [horizontalShift, setHorizontalShift] = useState(0);
@@ -289,59 +750,28 @@ const SmaFungsiEksponenPage = () => {
       <PageNavigation prevPath="/sma/buku-animasi/eksponen-dan-logaritma" />
 
       <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 pt-12 md:px-6">
-        <header className="relative mb-8 overflow-hidden rounded-[2rem] border border-cyan-300/25 bg-gradient-to-br from-cyan-950/90 via-indigo-950/80 to-fuchsia-950/70 p-6 shadow-[0_0_60px_rgba(34,211,238,0.14)] md:p-10">
-          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-fuchsia-500/15 blur-3xl" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1.15fr_.85fr]">
+        <header className="relative mb-5 overflow-hidden rounded-3xl border border-cyan-300/25 bg-gradient-to-br from-cyan-950/90 via-indigo-950/80 to-fuchsia-950/70 p-4 shadow-[0_0_60px_rgba(34,211,238,0.14)] md:p-5">
+          <div className="absolute -right-20 -top-24 h-48 w-48 rounded-full bg-cyan-400/20 blur-3xl" />
+          <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-fuchsia-500/15 blur-3xl" />
+          <div className="relative grid items-center gap-4 md:grid-cols-[1.15fr_.85fr]">
             <div>
-              <div className="function-exponent-color-surface function-exponent-tone-cyan mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-300/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-cyan-100">
-                <BookOpen className="h-4 w-4" />
+              <div className="function-exponent-color-surface function-exponent-tone-cyan mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-cyan-300/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-100">
+                <BookOpen className="h-3.5 w-3.5" />
                 Buku Animasi Matematika SMA
               </div>
-              <p className="mb-2 font-body text-xs font-bold uppercase tracking-[0.22em] text-cyan-200/70">Bab · Fungsi dan Pemodelan</p>
-              <h1 className="font-display text-3xl font-black leading-tight text-white md:text-5xl">
+              <p className="mb-1 font-body text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-200/70">Bab · Fungsi dan Pemodelan</p>
+              <h1 className="font-display text-2xl font-black leading-tight text-white md:text-4xl">
                 Fungsi <span className="text-cyan-300 text-glow-cyan">Eksponen</span>
               </h1>
-              <p className="mt-4 max-w-2xl font-body text-sm leading-7 text-white/75 md:text-base">
+              <p className="mt-2 max-w-2xl font-body text-sm leading-6 text-white/75">
                 Membaca perubahan yang berlipat ganda: dari rantai perbuatan baik, pantulan bola, bunga majemuk, hingga peluruhan radioaktif.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2 font-body text-xs text-white/70">
-                {["Konsep inti", "Visualisasi kurva", "Contoh kontekstual", "Latihan reflektif"].map((label) => (
-                  <span key={label} className="function-exponent-color-surface function-exponent-tone-blue rounded-full border border-white/15 bg-white/10 px-3 py-2">{label}</span>
-                ))}
-              </div>
             </div>
             <div className="relative mx-auto w-full max-w-sm">
-              <svg viewBox="0 0 330 220" role="img" aria-label="Ilustrasi kurva fungsi eksponen yang tumbuh" className="w-full">
-                <defs>
-                  <linearGradient id="heroCurve" x1="0" x2="1">
-                    <stop offset="0%" stopColor="#67e8f9" />
-                    <stop offset="100%" stopColor="#f9a8d4" />
-                  </linearGradient>
-                  <filter id="heroGlow"><feGaussianBlur stdDeviation="6" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-                </defs>
-                <path d="M25 190 H305 M45 205 V25" stroke="#e0f2fe" strokeOpacity=".3" />
-                <path d="M48 183 C92 179 122 171 149 151 C180 128 203 98 220 67 C235 40 254 25 298 14" fill="none" stroke="#67e8f9" strokeOpacity=".15" strokeWidth="20" />
-                <path d="M48 183 C92 179 122 171 149 151 C180 128 203 98 220 67 C235 40 254 25 298 14" fill="none" stroke="url(#heroCurve)" strokeWidth="5" filter="url(#heroGlow)" />
-                <circle cx="149" cy="151" r="6" fill="#fde68a" />
-                <circle cx="220" cy="67" r="6" fill="#f9a8d4" />
-                <text x="164" y="147" fill="#fef3c7" fontSize="12">berlipat</text>
-                <text x="270" y="207" fill="#bae6fd" fontSize="12">waktu</text>
-                <text x="24" y="29" fill="#bae6fd" fontSize="12">nilai</text>
-              </svg>
-              <div className="function-exponent-color-surface function-exponent-tone-cyan absolute bottom-1 left-1/2 -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/50 px-4 py-2 font-display text-sm font-bold text-cyan-100 backdrop-blur">
-                <InlineMath math="f(x)=b\cdot a^x" />
-              </div>
+              <ExponentialGraph base={2} horizontalShift={0} verticalShift={0} idPrefix="hero" copy={copy} showEquation={false} showScaleNote={false} />
             </div>
           </div>
         </header>
-
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex items-center gap-2 font-body text-xs text-white/50">
-            <Sparkles className="h-4 w-4 text-yellow-300" />
-            Materi visual · siap dipakai mengajar
-          </div>
-        </div>
 
         <div className="space-y-4">
           <Accordion title="Saat perubahan kecil menjadi besar" eyebrow="Fenomena pembuka · amati polanya" icon={<Sparkles className="h-5 w-5" />} tone="amber">
@@ -359,10 +789,12 @@ const SmaFungsiEksponenPage = () => {
                   <CircleDot className="h-5 w-5 text-cyan-200" />
                   <h2 className="font-display text-base font-bold text-cyan-100">Fenomena A · rantai perbuatan baik</h2>
                 </div>
-                <p className="font-body text-sm leading-relaxed text-white/75">Anda mengajak 2 orang melakukan kebaikan. Minggu berikutnya, masing-masing mengajak 2 orang baru.</p>
-                <ChainIllustration />
-                <Formula tone="cyan">N(n)=2^n</Formula>
-                <p className="font-body text-xs leading-relaxed text-white/60">Basis tetap <InlineMath math="2" />, sedangkan waktu <InlineMath math="n" /> menjadi pangkat. Pada minggu ke-<InlineMath math="n" />, ada <InlineMath math="2^n" /> perbuatan baik.</p>
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.goodDeedsScenario}</p>
+                <GoodDeedsIllustration copy={copy} />
+                <div className="text-center text-cyan-100">
+                  <BlockMath math="N(n)=2^n" />
+                  <p className="font-body text-xs leading-relaxed text-white/60">{copy.goodDeedsInterpretation}</p>
+                </div>
               </div>
               <div className="rounded-2xl border border-amber-300/20 bg-amber-400/5 p-4">
                 <div className="mb-3 flex items-center gap-2">
@@ -418,16 +850,20 @@ const SmaFungsiEksponenPage = () => {
 
           <Accordion title="Laboratorium grafik: ubah basisnya!" eyebrow="Bagian 2 · visualisasi interaktif" icon={<BarChart3 className="h-5 w-5" />} tone="blue" allowOverflowContent>
             <div className="function-exponent-lab-frame">
-              <ExponentialGraph base={base} horizontalShift={horizontalShift} verticalShift={verticalShift} />
+              <ExponentialGraph base={base} horizontalShift={horizontalShift} verticalShift={verticalShift} idPrefix="lab" copy={copy} enableMagnifier />
               <div className="function-exponent-lab-scroll" role="region" aria-label="Kontrol laboratorium grafik" tabIndex={0}>
                 <div className="space-y-4">
                   <div className="rounded-2xl border border-blue-300/20 bg-blue-400/5 p-4">
-                    <ColorCard tone="blue" className="shadow-none">
-                      <h3 className="font-display text-sm font-bold">Rumus umum dan pergeseran grafik</h3>
-                      <div className="my-3 text-center text-lg"><InlineMath math="f(x)=a^{x-h}+k" /></div>
-                      <div className="grid gap-2 font-body text-sm sm:grid-cols-2">
-                        <p><strong>h &gt; 0</strong>: geser ke kanan; <strong>h &lt; 0</strong>: geser ke kiri.</p>
-                        <p><strong>k &gt; 0</strong>: geser ke atas; <strong>k &lt; 0</strong>: geser ke bawah.</p>
+                    <ColorCard tone="blue" className="!px-6 !pb-9 !pt-6 shadow-none sm:!px-8 sm:!pb-10 sm:!pt-8">
+                      <div className="space-y-6">
+                        <h3 className="font-display text-sm font-bold">Rumus umum dan pergeseran grafik</h3>
+                        <div className="rounded-xl bg-slate-950/25 py-5 text-center text-lg sm:py-7">
+                          <InlineMath math="f(x)=a^{x-h}+k" />
+                        </div>
+                        <div className="grid gap-4 font-body text-sm leading-7 sm:grid-cols-2 sm:gap-6">
+                          <p><strong>h &gt; 0</strong>: geser ke kanan; <strong>h &lt; 0</strong>: geser ke kiri.</p>
+                          <p><strong>k &gt; 0</strong>: geser ke atas; <strong>k &lt; 0</strong>: geser ke bawah.</p>
+                        </div>
                       </div>
                     </ColorCard>
 
@@ -541,25 +977,91 @@ const SmaFungsiEksponenPage = () => {
             </div>
           </Accordion>
 
-          <Accordion title="Ruang uji pemahaman" eyebrow="Bagian 5 · coba jelaskan dengan kata-katamu" icon={<CheckCircle2 className="h-5 w-5" />} tone="rose">
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
-              <ChallengeCard number="1" tone="cyan" question={<><p>Diketahui kurva <InlineMath math="y=b\cdot a^x" /> melalui titik <InlineMath math="(0,5)" /> dan <InlineMath math="(3,40)" />. Tentukan <InlineMath math="b" />, <InlineMath math="a" />, dan persamaannya.</p></>} answer={<><p>Dari <InlineMath math="x=0" />, diperoleh <InlineMath math="b=5" />. Lalu <InlineMath math="40=5a^3" />, sehingga <InlineMath math="a^3=8" /> dan <InlineMath math="a=2" />.</p><Formula>y=5\cdot2^x</Formula></>} />
-              <ChallengeCard number="2" tone="violet" question={<p>Aktivitas Iodium-131 adalah 16 mCi. Waktu paruhnya 8 hari. Berapa sisa aktivitas setelah 32 hari?</p>} answer={<><p>Empat waktu paruh berlalu: <InlineMath math="n=\frac{32}{8}=4" />.</p><Formula>{"m=16\\left(\\frac12\\right)^4=1\\text{ mCi}"}</Formula></>} />
-              <ChallengeCard number="3" tone="amber" question={<p>Mengapa kurva <InlineMath math="y=2^x" /> tidak pernah memotong garis <InlineMath math="y=0" />? Jelaskan berdasarkan definisi pemangkatan.</p>} answer={<p>Untuk setiap bilangan real <InlineMath math="x" />, <InlineMath math="2^x" /> selalu positif. Nilainya dapat mendekati nol ketika <InlineMath math="x" /> semakin negatif, tetapi tidak pernah sama dengan nol.</p>} />
+          <Accordion title={copy.examplesTitle} eyebrow={copy.examplesEyebrow} icon={<BookOpen className="h-5 w-5" />} tone="rose">
+            <div className="space-y-7">
+              <WorkedExample number={1} label={copy.exampleLabel} title={copy.exampleFourTitle} question={(
+                <>
+                  <p>{copy.graphQuestion}</p>
+                  <div className="my-2"><BlockMath math="f(x)=a^{x-h}+k" /></div>
+                  <p>{copy.graphQuestionDetails}</p>
+                  <ExponentialGraph
+                    base={2}
+                    horizontalShift={1}
+                    verticalShift={2}
+                    idPrefix="challenge"
+                    copy={copy}
+                    showEquation={false}
+                    showScaleNote={false}
+                    large
+                    showReferenceAnnotations={false}
+                    xDomain={[-2, 6]}
+                    yDomain={[-2, 14]}
+                  />
+                </>
+              )} solutionLabel={copy.workedSolution}>
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.asymptoteAnswer}</p>
+                <BlockMath math="y=2\Longrightarrow k=2" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.referencePointAnswer}</p>
+                <BlockMath math="h=1" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.secondPointAnswer}</p>
+                <BlockMath math="4=a^{2-1}+2\Longrightarrow a=2" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.graphAnswer}</p>
+                <BlockMath math="f(x)=2^{x-1}+2" />
+              </WorkedExample>
+              <WorkedExample number={2} label={copy.exampleLabel} title={copy.exampleOneTitle} question={<p>{copy.exampleOneQuestion}</p>} solutionLabel={copy.workedSolution}>
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleOneStepOne}</p>
+                <BlockMath math="5=b\cdot a^0=b\Longrightarrow b=5" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleOneStepTwo}</p>
+                <BlockMath math="40=5a^3\Longrightarrow a^3=8" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleOneStepThree}</p>
+                <BlockMath math="a=\sqrt[3]{8}=2" />
+                <BlockMath math="y=5\cdot2^x" />
+              </WorkedExample>
+              <WorkedExample number={3} label={copy.exampleLabel} title={copy.exampleTwoTitle} question={<p>{copy.exampleTwoQuestion}</p>} solutionLabel={copy.workedSolution}>
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleTwoStepOne}</p>
+                <BlockMath math="n=\frac{32}{8}=4" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleTwoStepTwo}</p>
+                <BlockMath math="m=16\left(\frac12\right)^4" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleTwoStepThree}</p>
+                <BlockMath math="m=16\cdot\frac{1}{16}=1\,\mathrm{mCi}" />
+              </WorkedExample>
+              <WorkedExample number={4} label={copy.exampleLabel} title={copy.exampleThreeTitle} question={<p>{copy.exampleThreeQuestion}</p>} solutionLabel={copy.workedSolution}>
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleThreeStepOne}</p>
+                <BlockMath math="2^x>0,\quad x\in\mathbb{R}" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleThreeStepTwo}</p>
+                <BlockMath math="2^x\ne0" />
+                <p className="font-body text-sm leading-relaxed text-white/75">{copy.exampleThreeStepThree}</p>
+                <BlockMath math="\lim_{x\to-\infty}2^x=0" />
+              </WorkedExample>
             </div>
-            <ColorCard tone="rose">
-              <div className="flex gap-3">
-                <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-rose-200" />
-                <p className="font-body text-sm leading-relaxed text-rose-50/85"><strong className="text-rose-100">Pesan untuk guru:</strong> minta siswa menyebutkan faktor pengali sebelum menulis rumus. Jika faktornya lebih dari 1, pikirkan pertumbuhan; jika di antara 0 dan 1, pikirkan peluruhan.</p>
-              </div>
-            </ColorCard>
           </Accordion>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-3 text-center font-body text-xs text-white/45">
-          <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">Fungsi kontinu: a &gt; 0, a ≠ 1</span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">Basis negatif: x − h bilangan bulat</span>
-          <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">h menggeser mendatar · k menggeser vertikal</span>
+        <div className="mt-12 grid gap-10 border-t border-white/10 pt-8 lg:grid-cols-2">
+          <section aria-labelledby="exponential-summary-heading">
+            <h2 id="exponential-summary-heading" className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-cyan-100">
+              <BookOpen className="h-5 w-5" />{copy.summaryTitle}
+            </h2>
+            <ul className="space-y-4 font-body text-sm leading-relaxed text-white/75">
+              <li>{copy.summaryDefinition} <InlineMath math="f(x)=b\cdot a^x" /></li>
+              <li>{copy.summaryConditions} <InlineMath math="a>0,\ a\ne1,\ b\ne0" /></li>
+              <li>{copy.summaryBehavior} <InlineMath math="a>1" />: {copy.summaryIncrease}; <InlineMath math="0<a<1" />: {copy.summaryDecrease}.</li>
+              <li>{copy.summaryModels} <InlineMath math="y=b(1+r)^t" />; <InlineMath math="y=b(1-r)^t" />.</li>
+              <li>{copy.summaryShift} <InlineMath math="f(x)=a^{x-h}+k,\quad y=k,\quad(h,1+k)" />.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="exponential-tips-heading">
+            <h2 id="exponential-tips-heading" className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-amber-100">
+              <Lightbulb className="h-5 w-5" />{copy.tipsTitle}
+            </h2>
+            <ul className="space-y-4 font-body text-sm leading-relaxed text-white/75">
+              <li>{copy.tipVariable}</li>
+              <li>{copy.tipRates} <InlineMath math="1+r" /> / <InlineMath math="1-r" />.</li>
+              <li>{copy.tipHorizontal}</li>
+              <li>{copy.tipBase} <InlineMath math="\frac{y_2-k}{y_1-k}" />.</li>
+              <li>{copy.tipVerify}</li>
+            </ul>
+          </section>
         </div>
       </main>
     </div>

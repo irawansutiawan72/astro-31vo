@@ -1,15 +1,12 @@
 import { pickLang } from "@/lib/pickLang";
-import { useState, type ReactNode } from "react";
-import { BookOpen, Calculator, ChevronDown, ChevronUp, Lightbulb, Target } from "lucide-react";
+import type { ReactNode } from "react";
+import { BookOpen, Calculator, Lightbulb, Target } from "lucide-react";
 import { BlockMath, InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
-import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { Language } from "@/contexts/LanguageContext";
-
-type SectionId = "intro" | "meaning" | "fractional" | "simplify" | "operations" | "rationalize" | "nested";
 
 const translations: Record<Language, {
   title: string;
@@ -23,7 +20,6 @@ const translations: Record<Language, {
   operations: string;
   rationalize: string;
   nested: string;
-  summary: string;
   examples: string;
   step: string;
   result: string;
@@ -42,7 +38,6 @@ const translations: Record<Language, {
     operations: "📘 Operasi pada Bentuk Akar",
     rationalize: "📘 Merasionalkan Penyebut",
     nested: "📘 Menyederhanakan Bentuk Akar Bertingkat",
-    summary: "🎯 Ringkasan Intisari",
     examples: "📝 Contoh Soal",
     step: "Langkah",
     result: "Hasil",
@@ -61,7 +56,6 @@ const translations: Record<Language, {
     operations: "📘 Operations with Radicals",
     rationalize: "📘 Rationalising the Denominator",
     nested: "📘 Simplifying Nested Radicals",
-    summary: "🎯 Key Summary",
     examples: "📝 Worked Examples",
     step: "Step",
     result: "Result",
@@ -80,7 +74,6 @@ const translations: Record<Language, {
     operations: "📘 根号の演算",
     rationalize: "📘 分母の有理化",
     nested: "📘 二重根号の簡略化",
-    summary: "🎯 要点まとめ",
     examples: "📝 例題",
     step: "ステップ",
     result: "結果",
@@ -116,39 +109,296 @@ const variableExampleLabels: Record<Language, string> = {
   ru: "Пример с переменными",
 };
 
-const allSections: SectionId[] = ["intro", "meaning", "fractional", "simplify", "operations", "rationalize", "nested"];
+const additionalMathTranslations = {
+  id: {
+    exampleLabel: "Contoh",
+    rationalizePrompt: "Rasionalkan penyebut",
+    simplifyPrompt: "Sederhanakan",
+    andWord: "dan",
+    thenWord: "sehingga",
+    rationalizeDifferenceNote:
+      "Jika penyebut berupa pengurangan, kalikan dengan konjugat berupa penjumlahan. Penyebutnya menjadi selisih kuadrat.",
+    multiplyByConjugate: "Kalikan pembilang dan penyebut dengan konjugatnya",
+    nestedDerivationTitle: "Asal-usul rumus akar bertingkat",
+    nestedDerivationIntro:
+      "Rumus ini diperoleh dengan mengkuadratkan jumlah dan selisih dua akar. Perhatikan perhitungannya berikut:",
+    nestedNoTwoNote:
+      "Jika tidak ada angka 2 di depan akar dalam, samakan 2√ab dengan koefisien akar tersebut, lalu kuadratkan kedua sisi untuk mencari ab.",
+  },
+  en: {
+    exampleLabel: "Example",
+    rationalizePrompt: "Rationalise the denominator",
+    simplifyPrompt: "Simplify",
+    andWord: "and",
+    thenWord: "so",
+    rationalizeDifferenceNote:
+      "If the denominator is a difference, multiply by its sum conjugate. The denominator becomes a difference of squares.",
+    multiplyByConjugate: "Multiply the numerator and denominator by the conjugate",
+    nestedDerivationTitle: "Where the nested-radical formula comes from",
+    nestedDerivationIntro:
+      "The formulas come from squaring the sum and difference of two radicals. Follow the expansion below:",
+    nestedNoTwoNote:
+      "If there is no 2 before the inner radical, match 2√ab with its radical coefficient, then square both sides to find ab.",
+  },
+  "ms-MY": {
+    exampleLabel: "Contoh",
+    rationalizePrompt: "Rasionalkan penyebut",
+    simplifyPrompt: "Permudahkan",
+    andWord: "dan",
+    thenWord: "maka",
+    rationalizeDifferenceNote:
+      "Jika penyebut ialah beza, darab dengan konjugat berbentuk tambah. Penyebut akan menjadi beza kuasa dua.",
+    multiplyByConjugate: "Darabkan pengangka dan penyebut dengan konjugatnya",
+    nestedDerivationTitle: "Asal-usul rumus punca kuasa bersarang",
+    nestedDerivationIntro:
+      "Rumus ini diperoleh dengan mengkuasa duakan jumlah dan beza dua punca kuasa. Ikuti pengiraan berikut:",
+    nestedNoTwoNote:
+      "Jika tiada angka 2 di hadapan punca kuasa dalam, samakan 2√ab dengan pekali punca kuasa itu, kemudian kuasa duakan kedua-dua belah untuk mencari ab.",
+  },
+  ja: {
+    exampleLabel: "例題",
+    rationalizePrompt: "分母を有理化せよ",
+    simplifyPrompt: "簡単にせよ",
+    andWord: "と",
+    thenWord: "したがって",
+    rationalizeDifferenceNote:
+      "分母が差の場合は、和の共役を掛けます。分母は平方差になります。",
+    multiplyByConjugate: "分子と分母に共役を掛けます",
+    nestedDerivationTitle: "二重根号の公式の導き方",
+    nestedDerivationIntro:
+      "この公式は、2つの根号の和と差をそれぞれ2乗して導きます。次の展開を見てみましょう：",
+    nestedNoTwoNote:
+      "内側の根号の前に 2 がない場合は、2√ab をその根号の係数と一致させ、両辺を2乗して ab を求めます。",
+  },
+  "zh-CN": {
+    exampleLabel: "例题",
+    rationalizePrompt: "有理化分母",
+    simplifyPrompt: "化简",
+    andWord: "和",
+    thenWord: "因此",
+    rationalizeDifferenceNote:
+      "如果分母是两个根式之差，就乘以对应的和共轭式。分母会变成平方差。",
+    multiplyByConjugate: "分子和分母同时乘以共轭式",
+    nestedDerivationTitle: "套根式公式的推导",
+    nestedDerivationIntro:
+      "这些公式来自对两个根式的和与差分别平方。请看下面的展开过程：",
+    nestedNoTwoNote:
+      "如果内层根号前没有系数 2，就令 2√ab 等于该根号项的系数，再将两边平方求 ab。",
+  },
+  ru: {
+    exampleLabel: "Пример",
+    rationalizePrompt: "Рационализируйте знаменатель",
+    simplifyPrompt: "Упростите",
+    andWord: "и",
+    thenWord: "поэтому",
+    rationalizeDifferenceNote:
+      "Если знаменатель является разностью, умножьте на сопряжённую сумму. Знаменатель станет разностью квадратов.",
+    multiplyByConjugate: "Умножьте числитель и знаменатель на сопряжённое выражение",
+    nestedDerivationTitle: "Вывод формулы для вложенного корня",
+    nestedDerivationIntro:
+      "Формулы выводятся возведением в квадрат суммы и разности двух корней. Рассмотрим раскрытие скобок:",
+    nestedNoTwoNote:
+      "Если перед внутренним корнем нет коэффициента 2, приравняйте 2√ab коэффициенту корня и возведите обе части в квадрат, чтобы найти ab.",
+  },
+} satisfies Record<Language, {
+  exampleLabel: string;
+  rationalizePrompt: string;
+  simplifyPrompt: string;
+  andWord: string;
+  thenWord: string;
+  rationalizeDifferenceNote: string;
+  multiplyByConjugate: string;
+  nestedDerivationTitle: string;
+  nestedDerivationIntro: string;
+  nestedNoTwoNote: string;
+}>;
+
+const rationalizationTranslations: Record<Language, {
+  intro: string;
+  singleTitle: string;
+  singleExplanation: string;
+  binomialTitle: string;
+  binomialExplanation: string;
+}> = {
+  id: {
+    intro: "Tujuannya adalah membuat penyebut rasional tanpa mengubah nilai pecahan. Kalikan pembilang dan penyebut dengan faktor yang sama.",
+    singleTitle: "Penyebut tunggal",
+    singleExplanation: "Kalikan dengan √b/√b, yang nilainya 1. Nilai pecahan tetap, sedangkan penyebut menjadi (√b)² = b.",
+    binomialTitle: "Penyebut binomial",
+    binomialExplanation: "Kalikan dengan bentuk sekawan, yaitu bentuk yang tandanya dibalik. Hasil kali jumlah dan selisih menghilangkan suku tengah, sehingga penyebut menjadi selisih kuadrat.",
+  },
+  en: {
+    intro: "The goal is to make the denominator rational without changing the fraction's value. Multiply the numerator and denominator by the same factor.",
+    singleTitle: "Single-term denominator",
+    singleExplanation: "Multiply by √b/√b, which equals 1. The fraction's value stays the same, while the denominator becomes (√b)² = b.",
+    binomialTitle: "Binomial denominator",
+    binomialExplanation: "Multiply by the conjugate, which reverses the sign between the terms. The product cancels the middle terms, leaving a difference of squares in the denominator.",
+  },
+  "ms-MY": {
+    intro: "Tujuannya adalah menjadikan penyebut rasional tanpa mengubah nilai pecahan. Darabkan pengangka dan penyebut dengan faktor yang sama.",
+    singleTitle: "Penyebut tunggal",
+    singleExplanation: "Darab dengan √b/√b, yang nilainya 1. Nilai pecahan kekal, manakala penyebut menjadi (√b)² = b.",
+    binomialTitle: "Penyebut binomial",
+    binomialExplanation: "Darab dengan bentuk sekawan yang menukar tanda antara sebutan. Hasil darab ini menghapuskan sebutan tengah, lalu penyebut menjadi beza kuasa dua.",
+  },
+  ja: {
+    intro: "分数の値を変えずに分母を有理数にするのが目的です。同じ因数を分子と分母に掛けます。",
+    singleTitle: "単項式の分母",
+    singleExplanation: "√b/√b（値は1）を掛けます。分数の値は変わらず、分母は (√b)² = b になります。",
+    binomialTitle: "二項式の分母",
+    binomialExplanation: "符号を反対にした共役を掛けます。積では中間項が消え、分母は平方差になります。",
+  },
+  "zh-CN": {
+    intro: "目标是在不改变分数值的前提下使分母有理化。将分子和分母同时乘以同一个因式。",
+    singleTitle: "单项式分母",
+    singleExplanation: "乘以 √b/√b（其值为1）。分数值不变，分母变为 (√b)² = b。",
+    binomialTitle: "二项式分母",
+    binomialExplanation: "乘以符号相反的共轭式。相乘后中间项抵消，分母化为平方差。",
+  },
+  ru: {
+    intro: "Цель — сделать знаменатель рациональным, не меняя значение дроби. Для этого умножьте числитель и знаменатель на один и тот же множитель.",
+    singleTitle: "Одночленный знаменатель",
+    singleExplanation: "Умножьте на √b/√b, равное 1. Значение дроби не изменится, а знаменатель станет (√b)² = b.",
+    binomialTitle: "Двухчленный знаменатель",
+    binomialExplanation: "Умножьте на сопряжённое выражение с противоположным знаком. Средние члены сократятся, и знаменатель станет разностью квадратов.",
+  },
+};
+
+const pageClosingTranslations: Record<Language, {
+  summaryTitle: string;
+  summaryItems: string[];
+  tipsTitle: string;
+  tipsItems: string[];
+}> = {
+  id: {
+    summaryTitle: "Rangkuman materi",
+    summaryItems: [
+      "Bentuk akar menyatakan akar suatu bilangan dan dapat ditulis sebagai pangkat pecahan. Untuk akar berindeks genap, bilangan di dalam akar harus tidak negatif.",
+      "Sederhanakan akar dengan memfaktorkan bilangan kuadrat sempurna. Penjumlahan dan pengurangan hanya dapat dilakukan pada bentuk akar sejenis.",
+      "Gunakan sifat perkalian dan pembagian akar untuk mengolah koefisien serta bilangan di dalam akar.",
+      "Rasionalkan penyebut tunggal dengan mengalikan akar yang sama; untuk penyebut binomial, gunakan bentuk sekawan dan selisih kuadrat.",
+      "Untuk akar bertingkat, cocokkan jumlah dan hasil kali dua bilangan dengan identitas kuadrat jumlah atau selisih, lalu periksa tanda dan nilainya.",
+    ],
+    tipsTitle: "Tips dan trik",
+    tipsItems: [
+      "Sebelum mengoperasikan bentuk akar, sederhanakan setiap akar terlebih dahulu.",
+      "Gabungkan suku akar hanya jika bilangan di dalam akarnya sama, seperti menggabungkan suku sejenis.",
+      "Saat memakai sekawan, balik tanda di antara suku dan kalikan seluruh pembilang serta penyebut.",
+      "Periksa hasil rasionalisasi dengan mengalikan kembali penyebutnya; untuk binomial, gunakan (p+q)(p−q)=p²−q².",
+      "Pada akar bertingkat, cari pasangan yang jumlah dan hasil kalinya sesuai, kemudian pastikan hasil akar memenuhi syarat tanda.",
+    ],
+  },
+  en: {
+    summaryTitle: "Topic summary",
+    summaryItems: [
+      "A radical represents a root and can be written as a fractional exponent. For an even-indexed root, the radicand must be nonnegative.",
+      "Simplify radicals by factoring out perfect squares. Add or subtract only like radicals.",
+      "Use the product and quotient rules for radicals to work with coefficients and radicands.",
+      "Rationalise a single-term denominator by multiplying by the same radical; for a binomial, use its conjugate and the difference-of-squares identity.",
+      "For nested radicals, match the sum and product of two numbers to a squared-sum or squared-difference identity, then check signs and values.",
+    ],
+    tipsTitle: "Tips and tricks",
+    tipsItems: [
+      "Simplify each radical before carrying out operations.",
+      "Combine radical terms only when their radicands match, just as with like terms.",
+      "When using a conjugate, reverse the sign between the terms and multiply the entire numerator and denominator.",
+      "Check rationalisation by multiplying the denominator back out; for a binomial, use (p+q)(p−q)=p²−q².",
+      "For a nested radical, find a pair with the required sum and product, then verify the signs satisfy the root conditions.",
+    ],
+  },
+  "ms-MY": {
+    summaryTitle: "Ringkasan topik",
+    summaryItems: [
+      "Bentuk punca mewakili punca kuasa dan boleh ditulis sebagai kuasa pecahan. Bagi punca berindeks genap, nilai di dalam punca mestilah bukan negatif.",
+      "Permudahkan punca dengan memfaktorkan kuasa dua sempurna. Tambah atau tolak hanya punca sejenis.",
+      "Gunakan hukum darab dan bahagi punca kuasa untuk mengolah pekali serta nilai di dalam punca.",
+      "Rasionalkan penyebut tunggal dengan mendarabkan punca yang sama; bagi penyebut binomial, gunakan bentuk sekawan dan beza kuasa dua.",
+      "Bagi punca kuasa bersarang, padankan jumlah dan hasil darab dua nombor dengan identiti kuasa dua jumlah atau beza, kemudian semak tanda dan nilainya.",
+    ],
+    tipsTitle: "Petua dan trik",
+    tipsItems: [
+      "Permudahkan setiap punca sebelum melakukan operasi.",
+      "Gabungkan sebutan punca hanya apabila nilai di dalam puncanya sama, seperti sebutan sejenis.",
+      "Apabila menggunakan bentuk sekawan, tukar tanda antara sebutan dan darabkan seluruh pengangka serta penyebut.",
+      "Semak hasil rasionalisasi dengan mendarabkan penyebut semula; bagi binomial, gunakan (p+q)(p−q)=p²−q².",
+      "Bagi punca bersarang, cari pasangan dengan jumlah dan hasil darab yang sesuai, kemudian pastikan tandanya memenuhi syarat punca.",
+    ],
+  },
+  ja: {
+    summaryTitle: "学習内容のまとめ",
+    summaryItems: [
+      "根号は数の根を表し、分数指数でも表せます。偶数乗根では、根号の中身は0以上です。",
+      "平方数を因数として取り出すと根号を簡単にできます。加減できるのは同じ根号を持つ項だけです。",
+      "根号の積と商の性質を使って、係数と根号の中身を計算します。",
+      "単項式の分母には同じ根号を掛け、二項式の分母には共役を掛けて平方差にします。",
+      "二重根号では、2数の和と積を平方の和・差の公式に合わせ、符号と値を確認します。",
+    ],
+    tipsTitle: "学習のコツ",
+    tipsItems: [
+      "計算を始める前に、それぞれの根号を簡単にしましょう。",
+      "根号の中身が同じ項だけを、同類項のようにまとめます。",
+      "共役を使うときは項の間の符号を反対にし、分子と分母全体に掛けます。",
+      "分母を展開して有理化を確認します。二項式には (p+q)(p−q)=p²−q² を使います。",
+      "二重根号では和と積が合う数の組を探し、根号の符号条件も確認します。",
+    ],
+  },
+  "zh-CN": {
+    summaryTitle: "内容总结",
+    summaryItems: [
+      "根式表示一个数的方根，也可以写成分数指数。偶数次根号内的数必须非负。",
+      "通过提出完全平方因数来化简根式。只有被开方数相同的根式项才能相加或相减。",
+      "使用根式乘法和除法性质计算系数及被开方数。",
+      "单项式分母乘以相同根式；二项式分母乘以共轭式，利用平方差有理化。",
+      "化简套根式时，将两个数的和与积对应到和、差的平方公式，并检查符号和数值。",
+    ],
+    tipsTitle: "技巧与提示",
+    tipsItems: [
+      "进行运算前，先分别化简每个根式。",
+      "只有被开方数相同的根式项才能合并，类似于合并同类项。",
+      "使用共轭式时，改变两项之间的符号，并将整个分子和分母同时相乘。",
+      "展开分母以检查有理化结果；二项式可用 (p+q)(p−q)=p²−q²。",
+      "套根式要寻找和与积都符合条件的一对数，并检查根号的符号条件。",
+    ],
+  },
+  ru: {
+    summaryTitle: "Краткое содержание",
+    summaryItems: [
+      "Корень можно записать как дробную степень. Подкоренное выражение для корня чётной степени должно быть неотрицательным.",
+      "Упрощайте корни, вынося полные квадраты. Складывать и вычитать можно только подобные радикалы.",
+      "Используйте свойства произведения и частного корней для вычисления коэффициентов и подкоренных выражений.",
+      "Для одночленного знаменателя умножайте на тот же корень; для двучленного используйте сопряжённое выражение и разность квадратов.",
+      "Во вложенном корне сопоставьте сумму и произведение двух чисел с формулой квадрата суммы или разности и проверьте знаки и значения.",
+    ],
+    tipsTitle: "Полезные советы",
+    tipsItems: [
+      "Перед вычислениями сначала упростите каждый корень.",
+      "Объединяйте только радикалы с одинаковыми подкоренными выражениями.",
+      "При умножении на сопряжённое меняйте знак между слагаемыми и умножайте весь числитель и знаменатель.",
+      "Проверьте результат, раскрыв знаменатель; для двучлена используйте (p+q)(p−q)=p²−q².",
+      "Для вложенного корня подберите числа с нужными суммой и произведением и проверьте условия для знаков.",
+    ],
+  },
+};
 
 const Section = ({
-  id,
   title,
   icon,
   color,
-  open,
-  onToggle,
   children,
 }: {
-  id: SectionId;
   title: string;
   icon: ReactNode;
   color: string;
-  open: boolean;
-  onToggle: (id: SectionId) => void;
   children: ReactNode;
 }) => (
   <section className={`overflow-hidden rounded-2xl border border-${color}-400/30 bg-card/80 backdrop-blur`}>
-    <button
-      type="button"
-      onClick={() => onToggle(id)}
-      aria-expanded={open}
-      className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-white/5"
-    >
+    <div className="flex w-full items-center gap-3 px-5 py-4 text-left">
       <span className="flex items-center gap-3">
         <span className={`text-${color}-400`}>{icon}</span>
         <span className="font-body text-sm font-semibold text-white md:text-base">{title}</span>
       </span>
-      {open ? <ChevronUp className="h-5 w-5 text-primary" /> : <ChevronDown className="h-5 w-5 text-primary" />}
-    </button>
-    {open && <div className="space-y-4 px-5 pb-5">{children}</div>}
+    </div>
+    <div className="space-y-4 px-5 pb-5">{children}</div>
   </section>
 );
 
@@ -157,14 +407,16 @@ const Example = ({
   color,
   question,
   children,
+  label = "Contoh",
 }: {
   number: number;
   color: string;
   question: ReactNode;
   children: ReactNode;
+  label?: string;
 }) => (
   <div className={`rounded-xl border border-${color}-400/25 bg-${color}-500/5 p-4`}>
-    <div className={`mb-3 text-xs font-bold uppercase tracking-wider text-${color}-400`}>Contoh {number}</div>
+    <div className={`mb-3 text-xs font-bold uppercase tracking-wider text-${color}-400`}>{label} {number}</div>
     <div className="rounded-lg bg-slate-900/60 p-3 text-sm text-white">{question}</div>
     <div className="mt-3 space-y-2 text-sm leading-relaxed text-white/80">{children}</div>
   </div>
@@ -188,12 +440,9 @@ const VariableExample = ({
 const SmaBentukAkarPage = () => {
   const { language } = useLanguage();
   const t = pickLang(translations, language);
-  const [expanded, setExpanded] = useState<SectionId[]>(allSections);
-
-  const toggle = (id: SectionId) => {
-    playPopSound();
-    setExpanded((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
+  const additional = pickLang(additionalMathTranslations, language);
+  const rationalization = rationalizationTranslations[language];
+  const pageClosing = pageClosingTranslations[language];
 
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden gradient-space text-white">
@@ -214,14 +463,14 @@ const SmaBentukAkarPage = () => {
         </div>
 
         <div className="space-y-4">
-          <Section id="intro" title={t.intro} icon={<Lightbulb className="h-5 w-5" />} color="yellow" open={expanded.includes("intro")} onToggle={toggle}>
+          <Section title={t.intro} icon={<Lightbulb className="h-5 w-5" />} color="yellow">
             <p className="font-body text-sm leading-relaxed text-white/80">{t.introBody}</p>
             <div className="rounded-xl border border-yellow-400/30 bg-yellow-500/10 p-4 text-sm leading-relaxed text-yellow-100">
               <strong>{t.tip}:</strong> {t.note}
             </div>
           </Section>
 
-          <Section id="meaning" title={t.meaning} icon={<Target className="h-5 w-5" />} color="green" open={expanded.includes("meaning")} onToggle={toggle}>
+          <Section title={t.meaning} icon={<Target className="h-5 w-5" />} color="green">
             <div className="rounded-xl border border-green-400/25 bg-green-500/10 p-4">
               <p className="text-sm leading-relaxed text-white/80">{fractionalRootDefinition[language]}</p>
               <BlockMath math="a^{\frac{1}{n}}=\sqrt[n]{a},\quad a^{\frac{m}{n}}=\sqrt[n]{a^m}=\left(\sqrt[n]{a}\right)^m" />
@@ -252,7 +501,7 @@ const SmaBentukAkarPage = () => {
             </VariableExample>
           </Section>
 
-          <Section id="fractional" title={t.fractional} icon={<Target className="h-5 w-5" />} color="purple" open={expanded.includes("fractional")} onToggle={toggle}>
+          <Section title={t.fractional} icon={<Target className="h-5 w-5" />} color="purple">
             <p className="text-sm leading-relaxed text-white/80">{fractionalExponentExplanation[language]}</p>
             <div className="rounded-xl border border-purple-400/25 bg-purple-500/10 p-4 text-center">
               <BlockMath math="\left(a^{\frac{1}{n}}\right)^n=a\quad\Longrightarrow\quad a^{\frac{1}{n}}=\sqrt[n]{a}" />
@@ -267,7 +516,7 @@ const SmaBentukAkarPage = () => {
             </VariableExample>
           </Section>
 
-          <Section id="simplify" title={t.simplify} icon={<Target className="h-5 w-5" />} color="cyan" open={expanded.includes("simplify")} onToggle={toggle}>
+          <Section title={t.simplify} icon={<Target className="h-5 w-5" />} color="cyan">
             <p className="text-sm leading-relaxed text-white/80">Faktorkan radicand, keluarkan faktor yang merupakan kuadrat sempurna, lalu tulis bentuk paling sederhana.</p>
             <div className="rounded-xl border border-cyan-400/25 bg-cyan-500/10 p-4">
               <BlockMath math="\sqrt{a\cdot b}=\sqrt{a}\cdot\sqrt{b}" />
@@ -282,7 +531,7 @@ const SmaBentukAkarPage = () => {
             </VariableExample>
           </Section>
 
-          <Section id="operations" title={t.operations} icon={<Calculator className="h-5 w-5" />} color="orange" open={expanded.includes("operations")} onToggle={toggle}>
+          <Section title={t.operations} icon={<Calculator className="h-5 w-5" />} color="orange">
             <div className="grid gap-3 desktop:grid-cols-3 phone-land:grid-cols-2">
               <div className="rounded-xl bg-slate-900/60 p-4 text-sm">
                 <p className="mb-2 font-semibold text-orange-300">Penjumlahan/Pengurangan</p>
@@ -308,36 +557,91 @@ const SmaBentukAkarPage = () => {
             </VariableExample>
           </Section>
 
-          <Section id="rationalize" title={t.rationalize} icon={<Target className="h-5 w-5" />} color="pink" open={expanded.includes("rationalize")} onToggle={toggle}>
-            <p className="text-sm leading-relaxed text-white/80">Merasionalkan penyebut adalah menghilangkan bentuk akar dari penyebut pecahan.</p>
-            <div className="grid gap-3 md:grid-cols-2">
+          <Section title={t.rationalize} icon={<Target className="h-5 w-5" />} color="pink">
+            <p className="text-sm leading-relaxed text-white/80">{rationalization.intro}</p>
+            <div className="space-y-3">
               <div className="rounded-xl bg-slate-900/60 p-4">
-                <p className="mb-2 text-sm font-semibold text-pink-300">Penyebut tunggal</p>
-                <BlockMath math="\frac{a}{\sqrt{b}}=\frac{a\sqrt{b}}{b}" />
+                <p className="mb-2 text-sm font-semibold text-pink-300">{rationalization.singleTitle}</p>
+                <p className="mb-2 text-sm leading-relaxed text-white/65">{rationalization.singleExplanation}</p>
+                <BlockMath math="\frac{a}{\sqrt{b}}=\frac{a}{\sqrt{b}}\cdot\frac{\sqrt{b}}{\sqrt{b}}" />
+                <BlockMath math="=\frac{a\sqrt{b}}{(\sqrt{b})(\sqrt{b})}" />
+                <BlockMath math="=\frac{a\sqrt{b}}{(\sqrt{b})^2}=\frac{a\sqrt{b}}{b},\quad b>0" />
               </div>
               <div className="rounded-xl bg-slate-900/60 p-4">
-                <p className="mb-2 text-sm font-semibold text-pink-300">Penyebut binomial</p>
-                <BlockMath math="\frac{c}{\sqrt{a}+\sqrt{b}}=\frac{c(\sqrt{a}-\sqrt{b})}{a-b}" />
+                <p className="mb-2 text-sm font-semibold text-pink-300">{rationalization.binomialTitle}</p>
+                <p className="mb-2 text-sm leading-relaxed text-white/65">{rationalization.binomialExplanation}</p>
+                <BlockMath math="\frac{c}{\sqrt{a}+\sqrt{b}}=\frac{c}{\sqrt{a}+\sqrt{b}}\cdot\frac{\sqrt{a}-\sqrt{b}}{\sqrt{a}-\sqrt{b}}" />
+                <BlockMath math="=\frac{c(\sqrt{a}-\sqrt{b})}{(\sqrt{a})^2-(\sqrt{b})^2}=\frac{c(\sqrt{a}-\sqrt{b})}{a-b},\quad a,b\ge0,\ a\ne b" />
+                <BlockMath math="\frac{c}{\sqrt{a}-\sqrt{b}}=\frac{c}{\sqrt{a}-\sqrt{b}}\cdot\frac{\sqrt{a}+\sqrt{b}}{\sqrt{a}+\sqrt{b}}" />
+                <BlockMath math="=\frac{c(\sqrt{a}+\sqrt{b})}{(\sqrt{a})^2-(\sqrt{b})^2}=\frac{c(\sqrt{a}+\sqrt{b})}{a-b},\quad a,b\ge0,\ a\ne b" />
+                <p className="text-sm leading-relaxed text-white/65">{additional.rationalizeDifferenceNote}</p>
               </div>
             </div>
-            <Example number={5} color="pink" question={<>Rasionalkan penyebut <InlineMath math="\dfrac{8}{\sqrt{6}-\sqrt{2}}" />.</>}>
-              <p>Kalikan pembilang dan penyebut dengan konjugat <InlineMath math="\sqrt{6}+\sqrt{2}" />.</p>
+            <Example number={5} color="pink" label={additional.exampleLabel} question={<>{additional.rationalizePrompt} <InlineMath math="\dfrac{8}{\sqrt{6}-\sqrt{2}}" />.</>}>
+              <p>{additional.multiplyByConjugate} <InlineMath math="\sqrt{6}+\sqrt{2}" />.</p>
+              <BlockMath math="\frac{8}{\sqrt{6}-\sqrt{2}}=\frac{8}{\sqrt{6}-\sqrt{2}}\cdot\frac{\sqrt{6}+\sqrt{2}}{\sqrt{6}+\sqrt{2}}" />
+              <BlockMath math="=\frac{8(\sqrt{6}+\sqrt{2})}{(\sqrt{6})^2-(\sqrt{2})^2}=\frac{8(\sqrt{6}+\sqrt{2})}{6-2}" />
+              <BlockMath math="=\frac{8(\sqrt{6}+\sqrt{2})}{4}=2(\sqrt{6}+\sqrt{2})=2\sqrt{6}+2\sqrt{2}" />
               <p><strong>{t.result}:</strong> <InlineMath math="2\sqrt{6}+2\sqrt{2}" />.</p>
             </Example>
+            <Example number={6} color="pink" label={additional.exampleLabel} question={<>{additional.rationalizePrompt} <InlineMath math="\dfrac{5}{3+\sqrt{5}}" />.</>}>
+              <p>{additional.multiplyByConjugate} <InlineMath math="3-\sqrt{5}" />.</p>
+              <BlockMath math="\frac{5}{3+\sqrt{5}}=\frac{5}{3+\sqrt{5}}\cdot\frac{3-\sqrt{5}}{3-\sqrt{5}}" />
+              <BlockMath math="=\frac{5(3-\sqrt{5})}{3^2-(\sqrt{5})^2}=\frac{5(3-\sqrt{5})}{9-5}" />
+              <BlockMath math="=\frac{5(3-\sqrt{5})}{4}=\frac{15-5\sqrt{5}}{4}" />
+              <p><strong>{t.result}:</strong> <InlineMath math="\dfrac{15-5\sqrt{5}}{4}" />.</p>
+            </Example>
             <VariableExample language={language} color="pink">
-              <BlockMath math="x,y\ge0,\ x\ne y,\quad \frac{3}{\sqrt{x}+\sqrt{y}}=\frac{3(\sqrt{x}-\sqrt{y})}{x-y}" />
+              <p>{additional.multiplyByConjugate} <InlineMath math="\sqrt{x}-\sqrt{y}" />.</p>
+              <BlockMath math="x,y\ge0,\ x\ne y,\quad \frac{3}{\sqrt{x}+\sqrt{y}}=\frac{3}{\sqrt{x}+\sqrt{y}}\cdot\frac{\sqrt{x}-\sqrt{y}}{\sqrt{x}-\sqrt{y}}" />
+              <BlockMath math="=\frac{3(\sqrt{x}-\sqrt{y})}{(\sqrt{x}+\sqrt{y})(\sqrt{x}-\sqrt{y})}" />
+              <BlockMath math="=\frac{3(\sqrt{x}-\sqrt{y})}{(\sqrt{x})^2-(\sqrt{y})^2}" />
+              <BlockMath math="=\frac{3(\sqrt{x}-\sqrt{y})}{x-y}" />
             </VariableExample>
           </Section>
 
-          <Section id="nested" title={t.nested} icon={<Target className="h-5 w-5" />} color="violet" open={expanded.includes("nested")} onToggle={toggle}>
+          <Section title={t.nested} icon={<Target className="h-5 w-5" />} color="violet">
             <p className="text-sm leading-relaxed text-white/80">Akar bertingkat memiliki bentuk akar di dalam akar. Gunakan hubungan jumlah dan hasil kali untuk menemukan dua bilangan yang sesuai.</p>
             <div className="rounded-xl border border-violet-400/25 bg-violet-500/10 p-4">
               <BlockMath math="\sqrt{a+b+2\sqrt{ab}}=\sqrt{a}+\sqrt{b}" />
-              <BlockMath math="\sqrt{a+b-2\sqrt{ab}}=\sqrt{a}-\sqrt{b},\quad a>b" />
+              <BlockMath math="\sqrt{a+b-2\sqrt{ab}}=\sqrt{a}-\sqrt{b},\quad a\ge b\ge0" />
             </div>
-            <Example number={6} color="violet" question={<>Sederhanakan <InlineMath math="\sqrt{5+2\sqrt{6}}" />.</>}>
+            <div className="rounded-xl border border-violet-400/25 bg-violet-500/10 p-4">
+              <p className="mb-2 text-sm font-semibold text-violet-200">{additional.nestedDerivationTitle}</p>
+              <p className="mb-3 text-sm leading-relaxed text-white/80">{additional.nestedDerivationIntro}</p>
+              <BlockMath math="(\sqrt{a}+\sqrt{b})^2=(\sqrt{a})^2+2\sqrt{a}\sqrt{b}+(\sqrt{b})^2" />
+              <BlockMath math="=a+2\sqrt{ab}+b" />
+              <BlockMath math="=a+b+2\sqrt{ab}" />
+              <BlockMath math="(\sqrt{a}-\sqrt{b})^2=(\sqrt{a})^2-2\sqrt{a}\sqrt{b}+(\sqrt{b})^2" />
+              <BlockMath math="=a-2\sqrt{ab}+b" />
+              <BlockMath math="=a+b-2\sqrt{ab},\quad a\ge b\ge0" />
+            </div>
+            <Example number={7} color="violet" question={<>Sederhanakan <InlineMath math="\sqrt{5+2\sqrt{6}}" />.</>}>
               <p>Cari <InlineMath math="a+b=5" /> dan <InlineMath math="ab=6" />, yaitu <InlineMath math="a=3,b=2" />.</p>
               <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{5+2\sqrt{6}}=\sqrt{3}+\sqrt{2}" />.</p>
+            </Example>
+            <Example number={8} color="violet" label={additional.exampleLabel} question={<>{additional.simplifyPrompt} <InlineMath math="\sqrt{7-2\sqrt{12}}" />.</>}>
+              <p><InlineMath math="a+b=7,\quad ab=12" />, {additional.thenWord} <InlineMath math="a=4,\ b=3" />.</p>
+              <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{7-2\sqrt{12}}=\sqrt{4}-\sqrt{3}=2-\sqrt{3}" />.</p>
+            </Example>
+            <Example number={9} color="violet" label={additional.exampleLabel} question={<>{additional.simplifyPrompt} <InlineMath math="\sqrt{13+4\sqrt{10}}" />.</>}>
+              <p><InlineMath math="a+b=13,\quad ab=40" />, {additional.thenWord} <InlineMath math="a=5,\ b=8" />.</p>
+              <p><InlineMath math="2\sqrt{ab}=2\sqrt{40}=4\sqrt{10}" />.</p>
+              <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{13+4\sqrt{10}}=\sqrt{5}+\sqrt{8}=\sqrt{5}+2\sqrt{2}" />.</p>
+            </Example>
+            <Example number={10} color="violet" label={additional.exampleLabel} question={<>{additional.simplifyPrompt} <InlineMath math="\sqrt{16-6\sqrt{7}}" />.</>}>
+              <p><InlineMath math="a+b=16,\quad ab=63" />, {additional.thenWord} <InlineMath math="a=9,\ b=7" /> {additional.andWord} <InlineMath math="a>b" />.</p>
+              <p><InlineMath math="2\sqrt{ab}=2\sqrt{63}=6\sqrt{7}" />.</p>
+              <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{16-6\sqrt{7}}=\sqrt{9}-\sqrt{7}=3-\sqrt{7}" />.</p>
+            </Example>
+            <div className="rounded-xl border border-violet-400/25 bg-violet-500/10 p-4">
+              <p className="mb-2 text-sm leading-relaxed text-white/80">{additional.nestedNoTwoNote}</p>
+              <BlockMath math="\sqrt{m+k\sqrt{n}}=\sqrt{a}+\sqrt{b},\quad a+b=m,\quad 2\sqrt{ab}=k\sqrt{n}\Longrightarrow ab=\frac{k^2n}{4},\quad m,n,k\ge0" />
+            </div>
+            <Example number={11} color="violet" label={additional.exampleLabel} question={<>{additional.simplifyPrompt} <InlineMath math="\sqrt{7+\sqrt{24}}" />.</>}>
+              <BlockMath math="\sqrt{24}=2\sqrt{6},\quad a+b=7,\quad 2\sqrt{ab}=2\sqrt{6}" />
+              <BlockMath math="ab=6,\quad u^2-7u+6=(u-1)(u-6)=0\Longrightarrow a=1,\ b=6" />
+              <p><strong>{t.result}:</strong> <InlineMath math="\sqrt{7+\sqrt{24}}=\sqrt{1}+\sqrt{6}=1+\sqrt{6}" />.</p>
             </Example>
             <VariableExample language={language} color="violet">
               <BlockMath math="x,y\ge0,\quad \sqrt{x^2+y^2+2\sqrt{x^2y^2}}=x+y" />
@@ -345,11 +649,19 @@ const SmaBentukAkarPage = () => {
           </Section>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-cyan-300/20 bg-cyan-500/10 p-5 text-center">
-          <p className="font-display text-sm font-bold text-cyan-200">{t.summary}</p>
-          <p className="mt-2 text-sm leading-relaxed text-white/70">
-            Bentuk akar dapat diubah ke pangkat pecahan, disederhanakan dengan faktorisasi, dioperasikan setelah menjadi suku sejenis, dan dirasionalkan dengan faktor sekawan.
-          </p>
+        <div className="mt-8 space-y-4">
+          <section className="rounded-2xl border border-cyan-300/20 bg-cyan-500/10 p-5">
+            <h2 className="font-display text-sm font-bold text-cyan-200">{pageClosing.summaryTitle}</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/75">
+              {pageClosing.summaryItems.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+          <section className="rounded-2xl border border-yellow-300/20 bg-yellow-500/10 p-5">
+            <h2 className="font-display text-sm font-bold text-yellow-200">{pageClosing.tipsTitle}</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/75">
+              {pageClosing.tipsItems.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
         </div>
       </main>
     </div>
