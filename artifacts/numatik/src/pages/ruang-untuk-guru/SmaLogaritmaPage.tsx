@@ -1,11 +1,9 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Lightbulb,
   Link2,
   Sparkles,
@@ -15,7 +13,6 @@ import { BlockMath, InlineMath as KaTeXInlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
-import { playPopSound } from "@/hooks/useAudio";
 
 type Tone = "cyan" | "emerald" | "amber" | "violet" | "rose" | "blue" | "fuchsia";
 
@@ -82,32 +79,21 @@ const ExampleCard = ({
   </div>
 );
 
-const Accordion = ({
-  id,
+const LessonSection = ({
   title,
   eyebrow,
   icon,
   tone,
-  open,
-  onToggle,
   children,
 }: {
-  id: string;
   title: string;
   eyebrow?: string;
   icon: ReactNode;
   tone: Tone;
-  open: boolean;
-  onToggle: (id: string) => void;
   children: ReactNode;
 }) => (
   <section className={`overflow-hidden rounded-3xl border shadow-xl shadow-black/15 ${toneClasses[tone]}`}>
-    <button
-      type="button"
-      onClick={() => onToggle(id)}
-      aria-expanded={open}
-      className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-white/[0.04]"
-    >
+    <div className="flex items-center gap-4 px-5 py-5 text-left">
       <span className="flex min-w-0 items-center gap-3">
         <span className="shrink-0 rounded-xl bg-white/10 p-2 text-white">{icon}</span>
         <span>
@@ -115,23 +101,12 @@ const Accordion = ({
           <span className="font-display text-base font-bold text-white md:text-lg">{title}</span>
         </span>
       </span>
-      {open ? <ChevronUp className="h-5 w-5 shrink-0 text-white/70" /> : <ChevronDown className="h-5 w-5 shrink-0 text-white/70" />}
-    </button>
-    {open && <div className="space-y-4 px-5 pb-6">{children}</div>}
+    </div>
+    <div className="space-y-4 px-5 pb-6">{children}</div>
   </section>
 );
 
 const SmaLogaritmaPage = () => {
-  const allSections = ["opening", "definition", "basic", "addition", "subtraction", "power", "power-base", "base", "chain", "cancel", "summary"];
-  const [expanded, setExpanded] = useState(allSections);
-
-  const toggle = (id: string) => {
-    playPopSound();
-    setExpanded((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
-  };
-
-  const isOpen = (id: string) => expanded.includes(id);
-
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
       <Starfield />
@@ -153,7 +128,7 @@ const SmaLogaritmaPage = () => {
                 <div>
                   <p className="font-display text-base font-bold text-yellow-100">Pernahkah kamu bertanya?</p>
                   <p className="mt-1 font-body text-sm leading-relaxed text-yellow-50/80">
-                    “2 dipangkatkan berapa supaya hasilnya 32?” Itulah logaritma! Yuk, kuasai konsep dan 7 sifat saktinya langkah demi langkah.
+                    “2 dipangkatkan berapa supaya hasilnya 32?” Itulah logaritma! Yuk, kuasai konsep dan 8 sifat pentingnya langkah demi langkah.
                   </p>
                 </div>
               </div>
@@ -161,15 +136,8 @@ const SmaLogaritmaPage = () => {
           </div>
         </header>
 
-        <div className="mb-5 flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs font-body text-white/50">
-            <Sparkles className="h-4 w-4 text-yellow-300" />
-            Materi visual · contoh bertahap · siap dipakai mengajar
-          </div>
-        </div>
-
         <div className="space-y-4">
-          <Accordion id="opening" title="Logaritma adalah kebalikan perpangkatan" eyebrow="Mulai dari pertanyaan sederhana" icon={<Lightbulb className="h-5 w-5" />} tone="amber" open={isOpen("opening")} onToggle={toggle}>
+          <LessonSection title="Logaritma adalah kebalikan perpangkatan" eyebrow="Mulai dari pertanyaan sederhana" icon={<Lightbulb className="h-5 w-5" />} tone="amber">
             <ColorCard tone="amber">
               <p className="font-body text-sm leading-relaxed text-amber-50/85">
                 Perpangkatan menjawab pertanyaan <strong className="text-yellow-200">“hasilnya berapa?”</strong>. Logaritma membalik pertanyaan itu menjadi <strong className="text-yellow-200">“pangkatnya berapa?”</strong>.
@@ -192,28 +160,62 @@ const SmaLogaritmaPage = () => {
                 Jika basis tidak ditulis, artinya basis 10. Jadi <InlineMath math="\log 100 = \log_{10}100 = 2" />.
               </p>
             </ColorCard>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="definition" title="Pengertian dan contoh dasar" eyebrow="Bagian 1 · Fondasi konsep" icon={<Target className="h-5 w-5" />} tone="cyan" open={isOpen("definition")} onToggle={toggle}>
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
-              <ExampleCard number="1" tone="cyan" question={<><InlineMath math="5^2=25" /> dapat diubah menjadi bentuk logaritma.</>}>
-                <Formula>{"\\log_5 25=2"}</Formula>
-                <p>Basisnya 5, numerusnya 25, dan pangkat yang dicari adalah 2.</p>
-              </ExampleCard>
-              <ExampleCard number="2" tone="violet" question={<>Pangkat negatif juga dapat ditulis sebagai logaritma.</>}>
-                <Formula>{"6^{-2}=\\frac{1}{36}\\Longleftrightarrow\\log_6\\frac{1}{36}=-2"}</Formula>
-                <p>Numerus boleh pecahan selama tetap positif. Hasil logaritma boleh negatif.</p>
-              </ExampleCard>
-              <ExampleCard number="3" tone="emerald" question={<>Tentukan <InlineMath math="\log_3 81" />.</>}>
-                <p>Tanyakan: “3 dipangkatkan berapa menjadi 81?” Karena <InlineMath math="3^4=81" />, maka:</p>
-                <Formula>{"\\log_3 81=4"}</Formula>
-              </ExampleCard>
+          <LessonSection title="Pengertian dan contoh dasar" eyebrow="Bagian 1 · Fondasi konsep" icon={<Target className="h-5 w-5" />} tone="cyan">
+            <div className="space-y-5 font-body text-sm leading-relaxed text-white/80">
+              <div>
+                <h3 className="font-display text-base font-bold text-cyan-100">Mengubah bentuk pangkat menjadi logaritma</h3>
+                <p className="mt-1">Gunakan hubungan <InlineMath math="a^c=b\Longleftrightarrow\log_a b=c" />: basis tetap, hasil pangkat menjadi numerus, dan pangkat menjadi hasil logaritma.</p>
+              </div>
+              <div className="border-b border-white/10 pb-4">
+                <p className="font-bold text-emerald-100">Contoh 1 · Mudah</p>
+                <p>Ubah <InlineMath math="2^3=8" /> ke bentuk logaritma.</p>
+                <Formula>{"\\log_2 8=3"}</Formula>
+                <p>Basisnya 2, hasil perpangkatannya 8 menjadi numerus, dan pangkat 3 menjadi nilai logaritma.</p>
+              </div>
+              <div className="border-b border-white/10 pb-4">
+                <p className="font-bold text-yellow-100">Contoh 2 · Sedang</p>
+                <p>Ubah <InlineMath math="3^{-2}=\frac{1}{9}" /> ke bentuk logaritma.</p>
+                <Formula>{"\\log_3\\frac{1}{9}=-2"}</Formula>
+                <p>Pangkat negatif tetap menjadi hasil logaritma negatif, sedangkan numerusnya adalah <InlineMath math="\frac{1}{9}" /> yang bernilai positif.</p>
+              </div>
+              <div className="border-b border-white/10 pb-4">
+                <p className="font-bold text-rose-100">Contoh 3 · Sulit</p>
+                <p>Ubah <InlineMath math="\left(\frac{1}{4}\right)^{\frac{3}{2}}=\frac{1}{8}" /> ke bentuk logaritma.</p>
+                <Formula>{"\\left(\\frac{1}{4}\\right)^{\\frac{3}{2}}=\\left(\\sqrt{\\frac{1}{4}}\\right)^3=\\left(\\frac{1}{2}\\right)^3=\\frac{1}{8}"}</Formula>
+                <Formula>{"{}^{\\frac{1}{4}}\\log \\frac{1}{8}=\\frac{3}{2}"}</Formula>
+                <p>Basis <InlineMath math="\frac{1}{4}" /> dan numerus <InlineMath math="\frac{1}{8}" /> sama-sama positif; pangkat <InlineMath math="\frac{3}{2}" /> menjadi hasil logaritma.</p>
+              </div>
+
+              <div className="pt-2">
+                <h3 className="font-display text-base font-bold text-violet-100">Mengubah bentuk logaritma menjadi pangkat</h3>
+                <p className="mt-1">Gunakan hubungan yang sama dari arah sebaliknya: <InlineMath math="\log_a b=c\Longleftrightarrow a^c=b" />.</p>
+              </div>
+              <div className="border-b border-white/10 pb-4">
+                <p className="font-bold text-emerald-100">Contoh 1 · Mudah</p>
+                <p>Ubah <InlineMath math="\log_2 16=4" /> ke bentuk pangkat.</p>
+                <Formula>{"2^4=16"}</Formula>
+                <p>Basis 2 dipangkatkan dengan hasil logaritma 4, sehingga diperoleh numerus 16.</p>
+              </div>
+              <div className="border-b border-white/10 pb-4">
+                <p className="font-bold text-yellow-100">Contoh 2 · Sedang</p>
+                <p>Ubah <InlineMath math="\log_5\frac{1}{125}=-3" /> ke bentuk pangkat.</p>
+                <Formula>{"5^{-3}=\\frac{1}{125}"}</Formula>
+                <p>Hasil logaritma −3 menjadi pangkat; pangkat negatif menghasilkan kebalikan, yaitu <InlineMath math="\frac{1}{5^3}=\frac{1}{125}" />.</p>
+              </div>
+              <div>
+                <p className="font-bold text-rose-100">Contoh 3 · Sulit</p>
+                <p>Ubah <InlineMath math="{}^{\frac{1}{9}}\log \frac{1}{27}=\frac{3}{2}" /> ke bentuk pangkat.</p>
+                <Formula>{"\\left(\\frac{1}{9}\\right)^{\\frac{3}{2}}=\\left(\\sqrt{\\frac{1}{9}}\\right)^3=\\left(\\frac{1}{3}\\right)^3=\\frac{1}{27}"}</Formula>
+                <p>Basis <InlineMath math="\frac{1}{9}" /> dipangkatkan <InlineMath math="\frac{3}{2}" /> dan hasilnya harus sama dengan numerus <InlineMath math="\frac{1}{27}" />.</p>
+              </div>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="basic" title="Tiga sifat dasar yang wajib diingat" eyebrow="Sebelum masuk ke 7 sifat" icon={<CheckCircle2 className="h-5 w-5" />} tone="emerald" open={isOpen("basic")} onToggle={toggle}>
+          <LessonSection title="Tiga sifat dasar yang wajib diingat" eyebrow="Sebelum masuk ke 8 sifat" icon={<CheckCircle2 className="h-5 w-5" />} tone="emerald">
             <ColorCard tone="emerald">
-              <div className="grid gap-3 desktop:grid-cols-3 phone-land:grid-cols-2">
+              <div className="space-y-3">
                 {[
                   ["Sifat dasar 1", "\\log_a a^n=n", "Pangkat turun menjadi hasil."],
                   ["Sifat dasar 2", "\\log_a a=1", "Karena a^1=a."],
@@ -231,17 +233,17 @@ const SmaLogaritmaPage = () => {
               <Formula>{"0+1+2=3"}</Formula>
               <p><InlineMath math="\log_9 1=0" />, <InlineMath math="\log_9 9=1" />, dan <InlineMath math="81=9^2" /> sehingga <InlineMath math="\log_9 81=2" />.</p>
             </ExampleCard>
-          </Accordion>
+          </LessonSection>
 
           <div className="relative py-3">
             <div className="absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-fuchsia-300/30 to-transparent" />
-            <p className="relative mx-auto w-fit bg-[#070b23] px-4 font-display text-sm font-bold uppercase tracking-[0.22em] text-fuchsia-200">Tujuh sifat sakti logaritma</p>
+            <p className="relative mx-auto w-fit bg-[#070b23] px-4 font-display text-sm font-bold uppercase tracking-[0.22em] text-fuchsia-200">Delapan sifat logaritma</p>
           </div>
 
-          <Accordion id="addition" title="Sifat 1 · Penjumlahan" eyebrow="Log ditambah · numerus dikali" icon={<span className="font-display text-lg font-black">+</span>} tone="blue" open={isOpen("addition")} onToggle={toggle}>
+          <LessonSection title="Sifat 1 · Penjumlahan" eyebrow="Log ditambah · numerus dikali" icon={<span className="font-display text-lg font-black">+</span>} tone="blue">
             <Formula>{"\\log_a b+\\log_a c=\\log_a(b\\times c)"}</Formula>
             <p className="font-body text-sm text-white/70">Syarat penting: basisnya harus sama.</p>
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number="1" tone="blue" question={<><InlineMath math="\log_2 4+\log_2 8" /></>}>
                 <Formula>{"\\log_2(4\\times8)=\\log_2 32=5"}</Formula>
                 <p>Gabungkan numerus, lalu cari pangkat 2 yang menghasilkan 32.</p>
@@ -255,11 +257,11 @@ const SmaLogaritmaPage = () => {
                 <p>Karena <InlineMath math="6\times1{,}5=9" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="subtraction" title="Sifat 2 · Pengurangan" eyebrow="Log dikurang · numerus dibagi" icon={<span className="font-display text-lg font-black">−</span>} tone="rose" open={isOpen("subtraction")} onToggle={toggle}>
+          <LessonSection title="Sifat 2 · Pengurangan" eyebrow="Log dikurang · numerus dibagi" icon={<span className="font-display text-lg font-black">−</span>} tone="rose">
             <Formula>{"\\log_a b-\\log_a c=\\log_a\\left(\\frac{b}{c}\\right)"}</Formula>
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number="1" tone="rose" question={<><InlineMath math="\log_7 217-\log_7 31" /></>}>
                 <Formula>{"\\log_7\\frac{217}{31}=\\log_7 7=1"}</Formula>
                 <p><InlineMath math="217\div31=7" />, lalu gunakan sifat dasar <InlineMath math="\log_7 7=1" />.</p>
@@ -273,11 +275,11 @@ const SmaLogaritmaPage = () => {
                 <p><InlineMath math="48\div3=16" /> dan <InlineMath math="2^4=16" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="power" title="Sifat 3 · Pangkat numerus" eyebrow="Pangkat turun menjadi pengali" icon={<span className="font-display text-lg font-black">×</span>} tone="violet" open={isOpen("power")} onToggle={toggle}>
+          <LessonSection title="Sifat 3 · Pangkat numerus" eyebrow="Pangkat turun menjadi pengali" icon={<span className="font-display text-lg font-black">×</span>} tone="violet">
             <Formula>{"\\log_a b^n=n\\times\\log_a b"}</Formula>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number="1" tone="violet" question={<><InlineMath math="\log_3 9^4" /></>}>
                 <Formula>{"4\\times\\log_3 9=4\\times2=8"}</Formula>
                 <p>Turunkan pangkat 4 menjadi pengali.</p>
@@ -287,12 +289,12 @@ const SmaLogaritmaPage = () => {
                 <p>Pengali dinaikkan menjadi pangkat, pengurangan menjadi pembagian, dan penjumlahan menjadi perkalian.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="power-base" title="Sifat 4 · Pangkat basis dan numerus" eyebrow="Pangkat pada basis dan numerus menjadi perbandingan" icon={<span className="font-display text-lg font-black">÷</span>} tone="fuchsia" open={isOpen("power-base")} onToggle={toggle}>
-            <Formula>{"\\log_{a^m}b^n=\\frac{n}{m}\\log_a b"}</Formula>
+          <LessonSection title="Sifat 4 · Pangkat basis dan numerus" eyebrow="Pangkat pada basis dan numerus menjadi perbandingan" icon={<span className="font-display text-lg font-black">÷</span>} tone="fuchsia">
+            <Formula>{"\\log_{a^m}b^n=\\dfrac{n}{m}\\log_a b"}</Formula>
             <p className="font-body text-sm text-white/70">Pangkat pada numerus menjadi pembilang, sedangkan pangkat pada basis menjadi penyebut.</p>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number="1" tone="fuchsia" question={<><InlineMath math="\log_{2^3}4^2" /></>}>
                 <Formula>{"\\frac{2}{3}\\log_2 4=\\frac{2}{3}\\times2=\\frac{4}{3}"}</Formula>
                 <p>Gunakan <InlineMath math="n=2" /> sebagai pembilang dan <InlineMath math="m=3" /> sebagai penyebut.</p>
@@ -302,33 +304,55 @@ const SmaLogaritmaPage = () => {
                 <p>Ubah <InlineMath math="8=2^3" /> dan <InlineMath math="9=3^2" />, lalu terapkan sifat ini.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="base" title="Sifat 5 · Ganti basis" eyebrow="Pindah ke basis baru yang lebih nyaman" icon={<ArrowRight className="h-5 w-5" />} tone="amber" open={isOpen("base")} onToggle={toggle}>
-            <Formula>{"\\log_a b=\\frac{\\log_p b}{\\log_p a}=\\frac{1}{\\log_b a}"}</Formula>
-            <Formula>{"\\log_a b\\times\\log_b c=\\log_a c"}</Formula>
-            <p className="font-body text-sm text-white/70">Pilih basis baru <InlineMath math="p" /> yang membuat perhitungan lebih mudah.</p>
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
-              <ExampleCard number="1" tone="amber" question={<><InlineMath math="\log_4 32" /></>}>
-                <Formula>{"\\frac{\\log_2 32}{\\log_2 4}=\\frac{5}{2}"}</Formula>
-                <p>Pindah ke basis 2 karena <InlineMath math="32=2^5" /> dan <InlineMath math="4=2^2" />.</p>
+          <LessonSection title="Sifat 5 · Rumus perubahan basis" eyebrow="Basis log dapat diganti dengan basis lain" icon={<ArrowRight className="h-5 w-5" />} tone="amber">
+            <Formula>{"\\log_a b=\\frac{\\log b}{\\log a}=\\frac{\\log_p b}{\\log_p a}"}</Formula>
+            <p className="font-body text-sm leading-relaxed text-white/70">
+              Log tanpa subskrip berarti logaritma basis 10. Untuk logaritma <InlineMath math="\log_a b" />, syarat umumnya adalah <InlineMath math="a>0" />, <InlineMath math="a\ne1" />, dan <InlineMath math="b>0" />. Basis baru <InlineMath math="p" /> juga harus memenuhi <InlineMath math="p>0" /> dan <InlineMath math="p\ne1" />.
+            </p>
+            <div className="space-y-4">
+              <ExampleCard number="1" tone="amber" question={<>Hitung <InlineMath math="\log_8 4" /> dengan basis baru 2.</>}>
+                <Formula>{"\\log_8 4=\\frac{\\log_2 4}{\\log_2 8}=\\frac{2}{3}"}</Formula>
+                <p>Basis awal 8 lebih besar dari numerus 4. Basis baru 2 memudahkan perhitungan karena <InlineMath math="4=2^2" /> dan <InlineMath math="8=2^3" />.</p>
               </ExampleCard>
-              <ExampleCard number="2" tone="amber" question={<>Jika <InlineMath math="\log_2 3=a" />, tentukan <InlineMath math="\log_8 3" />.</>}>
-                <Formula>{"\\log_8 3=\\frac{\\log 3}{\\log 8}=\\frac{\\log 3}{3\\log 2}=\\frac{a}{3}"}</Formula>
+              <ExampleCard number="2" tone="amber" question={<>Hitung <InlineMath math="\log_{25} 5" /> dengan basis baru 5.</>}>
+                <Formula>{"\\log_{25}5=\\frac{\\log_5 5}{\\log_5 25}=\\frac{1}{2}"}</Formula>
+                <p>Basis awal 25 lebih besar dari numerus 5. Pada basis 5, pembilangnya 1 karena <InlineMath math="5^1=5" />, dan penyebutnya 2 karena <InlineMath math="5^2=25" />.</p>
               </ExampleCard>
-              <ExampleCard number="3" tone="amber" question={<>Jika <InlineMath math="\log_2 3=a" />, tentukan <InlineMath math="\log_3 2" />.</>}>
-                <Formula>{"\\log_3 2=\\frac{1}{\\log_2 3}=\\frac{1}{a}"}</Formula>
-                <p>Membalik basis dan numerus membalik pecahannya.</p>
+              <ExampleCard number="3" tone="amber" question={<>Jika <InlineMath math="\log_2 3=m" />, tentukan <InlineMath math="\log_6 12" />.</>}>
+                <p>Ubah basis logaritma menjadi 2, lalu faktorkan 12 dan 6 agar setiap logaritma hasilnya dapat diuraikan menjadi penjumlahan:</p>
+                <Formula>{"\\begin{aligned}\\log_6 12&=\\frac{\\log_2 12}{\\log_2 6}\\\\&=\\frac{\\log_2(3\\cdot4)}{\\log_2(3\\cdot2)}\\\\&=\\frac{\\log_2 3+\\log_2 4}{\\log_2 3+\\log_2 2}\\\\&=\\frac{m+2}{m+1}\\end{aligned}"}</Formula>
+                <p>Operasi tambah muncul dari sifat <InlineMath math="\log_a(xy)=\log_a x+\log_a y" />. Kemudian gunakan <InlineMath math="\log_2 3=m" />, <InlineMath math="\log_2 4=2" />, dan <InlineMath math="\log_2 2=1" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="chain" title="Sifat 6 · Rantai logaritma" eyebrow="Satu bentuk yang saling menyederhanakan" icon={<Link2 className="h-5 w-5" />} tone="cyan" open={isOpen("chain")} onToggle={toggle}>
+          <LessonSection title="Sifat 6 · Sifat kebalikan logaritma" eyebrow="Tukar basis dan numerus untuk mempermudah" icon={<ArrowRight className="h-5 w-5" />} tone="amber">
+            <Formula>{"\\log_a b=\\frac{1}{\\log_b a}"}</Formula>
+            <p className="font-body text-sm text-white/70">Jika basis awal lebih besar dan perhitungannya sulit, tukar posisi basis dan numerus. Nilai logaritma yang baru menjadi penyebut.</p>
+            <div className="space-y-4">
+              <ExampleCard number="1" tone="amber" question={<>Hitung <InlineMath math="\log_8 2" />.</>}>
+                <Formula>{"\\log_8 2=\\frac{1}{\\log_2 8}=\\frac{1}{3}"}</Formula>
+                <p>Basis 8 lebih besar dari numerus 2. Setelah ditukar, <InlineMath math="\log_2 8=3" /> mudah dihitung.</p>
+              </ExampleCard>
+              <ExampleCard number="2" tone="amber" question={<>Hitung <InlineMath math="\log_{27} 3" />.</>}>
+                <Formula>{"\\log_{27}3=\\frac{1}{\\log_3 27}=\\frac{1}{3}"}</Formula>
+                <p>Basis 27 lebih besar dari numerus 3. Dengan membaliknya, kita cukup mencari <InlineMath math="\log_3 27=3" />.</p>
+              </ExampleCard>
+              <ExampleCard number="3" tone="amber" question={<>Hitung <InlineMath math="\log_{125} 25" />.</>}>
+                <Formula>{"\\log_{125}25=\\frac{1}{\\log_{25}125}=\\frac{1}{\\frac{3}{2}}=\\frac{2}{3}"}</Formula>
+                <p>Basis 125 lebih besar dari numerus 25. Setelah dibalik, <InlineMath math="\log_{25}125=\log_{5^2}5^3=\frac{3}{2}" />, sehingga kebalikannya adalah <InlineMath math="\frac{2}{3}" />.</p>
+              </ExampleCard>
+            </div>
+          </LessonSection>
+
+          <LessonSection title="Sifat 7 · Rantai logaritma" eyebrow="Satu bentuk yang saling menyederhanakan" icon={<Link2 className="h-5 w-5" />} tone="cyan">
             <ColorCard tone="cyan">
               <Formula>{"\\log_a b\\times\\log_b c=\\log_a c"}</Formula>
               <p className="font-body text-sm text-cyan-50/75">Logaritma dengan basis dan numerus yang berurutan dapat dirangkai hingga menyisakan basis pertama dan numerus terakhir.</p>
             </ColorCard>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number="1" tone="cyan" question={<><InlineMath math="\log_2 5\times\log_5 64" /></>}>
                 <Formula>{"\\log_2 64=\\log_2 2^6=6"}</Formula>
               </ExampleCard>
@@ -337,11 +361,11 @@ const SmaLogaritmaPage = () => {
                 <p>Angka 3 dan 4 di tengah saling habis secara bertahap.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="cancel" title="Sifat 7 · Pangkat dan log saling menghapus" eyebrow="Basis sama · kembali ke numerus" icon={<Sparkles className="h-5 w-5" />} tone="emerald" open={isOpen("cancel")} onToggle={toggle}>
+          <LessonSection title="Sifat 8 · Pangkat dan log saling menghapus" eyebrow="Basis sama · kembali ke numerus" icon={<Sparkles className="h-5 w-5" />} tone="emerald">
             <Formula>{"a^{\\log_a b}=b"}</Formula>
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-4">
               <ExampleCard number="1" tone="emerald" question={<><InlineMath math="2^{\log_2 5}" /></>}>
                 <Formula>{"=5"}</Formula>
               </ExampleCard>
@@ -351,12 +375,12 @@ const SmaLogaritmaPage = () => {
               </ExampleCard>
               <ExampleCard number="3" tone="emerald" question={<><InlineMath math="4^{\log_2 3}" />.</>}>
                 <Formula>{"(2^2)^{\\log_2 3}=2^{2\\log_2 3}=2^{\\log_2 9}=9"}</Formula>
-                <p>Samakan basis menjadi 2, masukkan pengali 2 ke pangkat, lalu gunakan sifat 7.</p>
+                <p>Samakan basis menjadi 2, masukkan pengali 2 ke pangkat, lalu gunakan sifat 8.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </LessonSection>
 
-          <Accordion id="summary" title="Rangkuman dan jebakan umum" eyebrow="Simpan sebagai peta konsep" icon={<BookOpen className="h-5 w-5" />} tone="rose" open={isOpen("summary")} onToggle={toggle}>
+          <LessonSection title="Rangkuman dan jebakan umum" eyebrow="Simpan sebagai peta konsep" icon={<BookOpen className="h-5 w-5" />} tone="rose">
             <div className="overflow-x-auto rounded-2xl border border-white/10">
               <table className="w-full min-w-[680px] text-left font-body text-sm">
                 <thead className="bg-slate-950/60 text-cyan-100">
@@ -369,9 +393,10 @@ const SmaLogaritmaPage = () => {
                     ["2 · Pengurangan", "\\log_a b-\\log_a c=\\log_a\\left(\\frac{b}{c}\\right)"],
                     ["3 · Pangkat numerus", "\\log_a b^n=n\\log_a b"],
                     ["4 · Pangkat basis dan numerus", "\\log_{a^m}b^n=\\frac{n}{m}\\log_a b"],
-                    ["5 · Ganti basis", "\\log_a b=\\frac{\\log_p b}{\\log_p a}=\\frac{1}{\\log_b a};\\quad\\log_a b\\cdot\\log_b c=\\log_a c"],
-                    ["6 · Rantai logaritma", "\\log_a b\\cdot\\log_b c=\\log_a c"],
-                    ["7 · Saling menghapus", "a^{\\log_a b}=b"],
+                    ["5 · Rumus perubahan basis", "\\log_a b=\\frac{\\log b}{\\log a}=\\frac{\\log_p b}{\\log_p a}"],
+                    ["6 · Sifat kebalikan logaritma", "\\log_a b=\\frac{1}{\\log_b a}"],
+                    ["7 · Rantai logaritma", "\\log_a b\\cdot\\log_b c=\\log_a c"],
+                    ["8 · Saling menghapus", "a^{\\log_a b}=b"],
                   ].map(([name, formula], index) => (
                     <tr key={name} className={`border-t border-white/5 ${index % 2 === 0 ? "bg-white/[0.025]" : ""}`}>
                       <td className="px-4 py-3 font-semibold text-white">{name}</td>
@@ -394,7 +419,7 @@ const SmaLogaritmaPage = () => {
                 <strong className="text-emerald-100">Pesan untuk siswa:</strong> saat melihat logaritma, ubah pertanyaan menjadi “basis dipangkatkan berapa?”. Cek basis, numerus, dan syaratnya sebelum memilih sifat.
               </p>
             </ColorCard>
-          </Accordion>
+          </LessonSection>
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3 text-center font-body text-xs text-white/45">
