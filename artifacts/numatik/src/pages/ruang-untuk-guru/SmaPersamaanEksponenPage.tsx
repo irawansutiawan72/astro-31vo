@@ -241,41 +241,130 @@ const SmaPersamaanEksponenPage = () => {
             <ColorCard tone="blue">
               <p className="font-display text-base font-bold text-blue-100">Pola penting yang perlu dibedakan</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-blue-50/85">
-                Gunakan aturan berikut setelah memastikan syarat basis dan domainnya. Jangan langsung menyamakan pangkat jika basisnya belum memenuhi syarat.
+                Bedakan enam situasi berikut sebelum menyamakan bagian-bagian persamaan. Jangan langsung menyamakan pangkat hanya karena bentuknya tampak sama.
               </p>
-              <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <div className="rounded-xl border border-white/10 bg-slate-950/25 p-3">
-                  <p className="font-body text-xs font-black uppercase tracking-[0.16em] text-blue-100/70">Basis sama</p>
-                  <Formula tone="blue">{"a^{f(x)}=a^{g(x)}\\quad\\Longrightarrow\\quad f(x)=g(x)\\qquad(a>0,\\ a\\ne1)"}</Formula>
-                  <p className="font-body text-xs leading-relaxed text-white/65">Kedua pangkat disamakan karena fungsi <InlineMath math="a^x" /> bersifat satu-satu.</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-slate-950/25 p-3">
-                  <p className="font-body text-xs font-black uppercase tracking-[0.16em] text-blue-100/70">Pangkat sama</p>
-                  <Formula tone="blue">{"a^{f(x)}=b^{f(x)}\\quad\\Longrightarrow\\quad f(x)=0\\qquad(a,b>0,\\ a\\ne b)"}</Formula>
-                  <p className="font-body text-xs leading-relaxed text-white/65">Syarat <InlineMath math="a\ne b" /> penting. Saat <InlineMath math="f(x)=0" />, kedua ruas sama-sama bernilai <InlineMath math="1" />.</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-slate-950/25 p-3">
-                  <p className="font-body text-xs font-black uppercase tracking-[0.16em] text-blue-100/70">Pangkat fungsi sama</p>
+              <div className="mt-4 space-y-3">
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-blue-100">1. Basis sama, pangkat dapat berupa fungsi</p>
+                  <Formula tone="blue">{"a^{f(x)}=a^{g(x)}\\quad(a>0,\\ a\\ne1)\\quad\\Longrightarrow\\quad f(x)=g(x)"}</Formula>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Samakan fungsi pangkatnya. Ini aturan paling dasar karena grafik fungsi eksponen <InlineMath math="a^x" /> merupakan fungsi satu-satu.
+                  </p>
+                  <div className="mt-3 rounded-xl border border-blue-300/15 bg-blue-300/5 p-3">
+                    <p className="text-xs font-bold text-blue-100">Contoh lengkap</p>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
+                      <InlineMath math="2^{x+3}=2^{3x-1}" />.
+                      Karena basis sama, <InlineMath math="x+3=3x-1" />, sehingga <InlineMath math="4=2x" /> dan <strong className="text-blue-100">x = 2</strong>.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-blue-100">2. Pangkat sama, basis berbeda</p>
+                  <Formula tone="blue">{"a^{f(x)}=b^{f(x)}\\quad(a,b>0,\\ a\\ne b)\\quad\\Longrightarrow\\quad f(x)=0"}</Formula>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Jika basisnya berbeda dan pangkatnya sama, satu-satunya hasil yang pasti bernilai sama adalah kedua ruas bernilai <InlineMath math="1" />. Oleh sebab itu, nilai pangkat harus nol.
+                  </p>
+                  <div className="mt-3 rounded-xl border border-amber-300/15 bg-amber-300/5 p-3">
+                    <p className="text-xs font-bold text-amber-100">Contoh lengkap</p>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
+                      <InlineMath math="5^{x-2}=7^{x-2}" />.
+                      Basis 5 dan 7 berbeda, sedangkan pangkatnya sama, sehingga <InlineMath math="x-2=0" /> dan <strong className="text-amber-100">x = 2</strong>.
+                    </p>
+                    <p className="mt-2 font-body text-xs text-amber-50/75">Cek: <InlineMath math="5^0=7^0=1" />.</p>
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-blue-100">3. Pangkat fungsi sama, sedangkan basis berupa fungsi</p>
                   <Formula tone="blue">{"f(x)^{h(x)}=g(x)^{h(x)}"}</Formula>
-                  <p className="font-body text-xs leading-relaxed text-white/65">Periksa tiga kemungkinan berikut sebelum menarik kesimpulan tentang basisnya.</p>
-                  <ol className="mt-2 space-y-2 font-body text-xs leading-relaxed text-white/75">
-                    <li><strong className="text-blue-100">1. Basis sama:</strong> <InlineMath math="f(x)=g(x)" />.</li>
-                    <li><strong className="text-blue-100">2. Pangkat nol:</strong> <InlineMath math="h(x)=0" />, dengan <InlineMath math="f(x)\ne0" /> dan <InlineMath math="g(x)\ne0" /> agar tidak muncul bentuk <InlineMath math="0^0" />.</li>
-                    <li><strong className="text-blue-100">3. Berlawanan tanda:</strong> <InlineMath math="f(x)=-g(x)" />, dengan <InlineMath math="h(x)\in2\mathbb{Z}" /> atau pangkat berupa bilangan bulat genap.</li>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Bentuk ini tidak boleh diselesaikan hanya dengan <InlineMath math="f(x)=g(x)" />. Periksa semua cara agar kedua ruas dapat bernilai sama:
+                  </p>
+                  <ol className="mt-3 space-y-2 font-body text-sm leading-relaxed text-white/80">
+                    <li><strong className="text-blue-100">a. Basis sama:</strong> selesaikan <InlineMath math="f(x)=g(x)" />.</li>
+                    <li><strong className="text-blue-100">b. Pangkat nol:</strong> selesaikan <InlineMath math="h(x)=0" />, tetapi pastikan <InlineMath math="f(x)\ne0" /> dan <InlineMath math="g(x)\ne0" /> agar tidak ada bentuk <InlineMath math="0^0" />.</li>
+                    <li><strong className="text-blue-100">c. Basis berlawanan tanda:</strong> satu basis dapat menjadi negatif dari basis lain, misalnya <InlineMath math="f(x)=-g(x)" />, dan pangkatnya harus bilangan bulat genap agar hasilnya sama.</li>
                   </ol>
-                </div>
-              </div>
-              <div className="mt-3 rounded-xl border border-violet-300/25 bg-violet-400/10 p-3">
-                <p className="font-body text-xs font-black uppercase tracking-[0.16em] text-violet-100/75">Basis berupa fungsi</p>
-                <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
-                  Untuk <InlineMath math="h(x)^{f(x)}=h(x)^{g(x)}" />, periksa kemungkinan berikut sesuai domain:
-                </p>
-                <ul className="mt-2 grid gap-2 font-body text-sm leading-relaxed text-white/75 md:grid-cols-2">
-                  <li><strong className="text-violet-100">a)</strong> <InlineMath math="f(x)=g(x)" /> jika basis memenuhi <InlineMath math="h(x)>0" /> dan <InlineMath math="h(x)\ne1" />.</li>
-                  <li><strong className="text-violet-100">b)</strong> <InlineMath math="h(x)=1" />, karena <InlineMath math="1^{f(x)}=1^{g(x)}=1" />.</li>
-                  <li><strong className="text-violet-100">c)</strong> <InlineMath math="h(x)=0" /> jika <InlineMath math="f(x)>0" /> dan <InlineMath math="g(x)>0" />.</li>
-                  <li><strong className="text-violet-100">d)</strong> <InlineMath math="h(x)=-1" /> jika <InlineMath math="f(x)" /> dan <InlineMath math="g(x)" /> keduanya ganjil atau keduanya genap.</li>
-                </ul>
+                  <div className="mt-3 rounded-xl border border-violet-300/15 bg-violet-300/5 p-3">
+                    <p className="text-xs font-bold text-violet-100">Contoh lengkap</p>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
+                      <InlineMath math="(x+1)^2=(x-1)^2" />.
+                      Pangkatnya sama dan bernilai <InlineMath math="2" />. Pilihan pertama: basis sama, <InlineMath math="x+1=x-1" />, tidak ada penyelesaian.
+                      Pilihan kedua: basis berlawanan tanda, <InlineMath math="x+1=-(x-1)" />, sehingga <InlineMath math="2x=0" /> dan <strong className="text-violet-100">x = 0</strong>.
+                    </p>
+                    <p className="mt-2 font-body text-xs text-violet-50/75">Cek: <InlineMath math="(0+1)^2=(0-1)^2=1" />.</p>
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-violet-100">4. Basis berupa fungsi, pangkat berbeda</p>
+                  <Formula tone="violet">{"h(x)^{f(x)}=h(x)^{g(x)}"}</Formula>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Periksa setiap kasus khusus basis. Tidak semua basis dapat disederhanakan langsung menjadi <InlineMath math="f(x)=g(x)" />.
+                  </p>
+                  <div className="mt-3 grid gap-2 md:grid-cols-2">
+                    <div className="rounded-xl border border-violet-300/15 p-3 font-body text-sm text-white/80">
+                      <strong className="text-violet-100">a. Basis biasa</strong><br />
+                      Jika <InlineMath math="h(x)>0" /> dan <InlineMath math="h(x)\ne1" />, maka <InlineMath math="f(x)=g(x)" />.
+                    </div>
+                    <div className="rounded-xl border border-violet-300/15 p-3 font-body text-sm text-white/80">
+                      <strong className="text-violet-100">b. Basis satu</strong><br />
+                      Jika <InlineMath math="h(x)=1" />, maka kedua ruas selalu bernilai 1, sehingga setiap pangkat yang terdefinisi memenuhi.
+                    </div>
+                    <div className="rounded-xl border border-violet-300/15 p-3 font-body text-sm text-white/80">
+                      <strong className="text-violet-100">c. Basis nol</strong><br />
+                      Jika <InlineMath math="h(x)=0" />, keduanya terdefinisi dan bernilai 0 hanya jika <InlineMath math="f(x)>0" /> dan <InlineMath math="g(x)>0" />.
+                    </div>
+                    <div className="rounded-xl border border-violet-300/15 p-3 font-body text-sm text-white/80">
+                      <strong className="text-violet-100">d. Basis negatif satu</strong><br />
+                      Jika <InlineMath math="h(x)=-1" />, kedua pangkat harus sama-sama bernilai genap atau sama-sama bernilai ganjil.
+                    </div>
+                  </div>
+                  <div className="mt-3 rounded-xl border border-cyan-300/15 bg-cyan-300/5 p-3">
+                    <p className="text-xs font-bold text-cyan-100">Contoh lengkap untuk kasus basis biasa</p>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
+                      <InlineMath math="(x-1)^{x+1}=(x-1)^{2x}" />.
+                      Untuk <InlineMath math="x-1>0" /> dan <InlineMath math="x-1\ne1" />, yaitu <InlineMath math="x>1" /> dan <InlineMath math="x\ne2" />, samakan pangkat:
+                      <InlineMath math="x+1=2x" />, sehingga <InlineMath math="x=1" />. Tetapi <InlineMath math="x=1" /> tidak memenuhi syarat <InlineMath math="x>1" />.
+                      Untuk <InlineMath math="x=2" />, basisnya bernilai 1 dan persamaan tetap memenuhi. Untuk <InlineMath math="x=1" />, basisnya 0 dengan pangkat 2 dan 2; memenuhi.
+                    </p>
+                    <p className="mt-2 font-body text-xs text-cyan-50/75"><strong>Hasil:</strong> <InlineMath math="\{1,2\}" /> setelah semua kasus diperiksa.</p>
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-amber-100">5. Bentuk kuadrat dalam eksponen</p>
+                  <Formula tone="amber">{"p(a^{f(x)})^2+q a^{f(x)}+r=0\\quad\\xrightarrow{y=a^{f(x)}}\\quad py^2+qy+r=0"}</Formula>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Gunakan substitusi jika pangkat variabel muncul sebanyak dua tingkat. Akar yang diperoleh hanya boleh dipakai jika <InlineMath math="y>0" />, karena nilai <InlineMath math="a^{f(x)}" /> selalu positif.
+                  </p>
+                  <div className="mt-3 rounded-xl border border-amber-300/15 bg-amber-300/5 p-3">
+                    <p className="text-xs font-bold text-amber-100">Contoh lengkap</p>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
+                      <InlineMath math="9^x-4\cdot3^x+3=0" />. Misalkan <InlineMath math="y=3^x" />, maka <InlineMath math="9^x=(3^x)^2=y^2" />.
+                      Persamaan kuadratnya <InlineMath math="y^2-4y+3=0=(y-1)(y-3)" />.
+                      Jadi <InlineMath math="y=1" /> atau <InlineMath math="y=3" />. Kembalikan ke pangkat: <InlineMath math="3^x=1=3^0" /> atau <InlineMath math="3^x=3^1" />.
+                      Maka <strong className="text-amber-100">x = 0 atau x = 1</strong>.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-white/10 bg-slate-950/25 p-4">
+                  <p className="font-display text-sm font-bold text-emerald-100">6. Basis dapat diubah ke basis prima yang sama</p>
+                  <Formula tone="emerald">{"4^x=32\\quad\\Longrightarrow\\quad(2^2)^x=2^5\\quad\\Longrightarrow\\quad2x=5"}</Formula>
+                  <p className="font-body text-sm leading-relaxed text-white/75">
+                    Bila basis terlihat berbeda, periksa apakah keduanya berasal dari basis prima yang sama. Gunakan sifat <InlineMath math="(a^m)^n=a^{mn}" /> dan <InlineMath math="a^m\cdot a^n=a^{m+n}" />.
+                  </p>
+                  <div className="mt-3 rounded-xl border border-emerald-300/15 bg-emerald-300/5 p-3">
+                    <p className="text-xs font-bold text-emerald-100">Contoh lengkap</p>
+                    <p className="mt-1 font-body text-sm leading-relaxed text-white/80">
+                      Selesaikan <InlineMath math="27^{x-1}=9^{x+1}" />.
+                      Ubah ke basis 3: <InlineMath math="3^{3x-3}=3^{2x+2}" />.
+                      Samakan pangkat: <InlineMath math="3x-3=2x+2" />, sehingga <strong className="text-emerald-100">x = 5</strong>.
+                    </p>
+                  </div>
+                </article>
               </div>
             </ColorCard>
             <div className="space-y-4">
