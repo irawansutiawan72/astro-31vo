@@ -55,6 +55,7 @@ export interface LatihanSoal {
 interface Props {
   title: string;
   backPath?: string;
+  showGradeInHeader?: boolean;
   materiSections: MateriSection[];
   latihanDasar: LatihanSoal[];
   contohSoal?: LatihanSoal[];
@@ -292,7 +293,7 @@ const TYPE_BADGE: Record<string, { label: string; color: string; bg: string; bor
   },
 };
 
-const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", materiSections, latihanDasar, contohSoal, soalSvgMap, optionSvgMap, gambarMap, showImageSourceLinks = true, imageScale = "default", imageScaleExceptQuestionNo, diagramBeforeStatements = false, showImmediateAnswerFeedback = false, showPembahasanTips = false }: Props) => {
+const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGradeInHeader = true, materiSections, latihanDasar, contohSoal, soalSvgMap, optionSvgMap, gambarMap, showImageSourceLinks = true, imageScale = "default", imageScaleExceptQuestionNo, diagramBeforeStatements = false, showImmediateAnswerFeedback = false, showPembahasanTips = false }: Props) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isLightTheme = theme !== "dark" && theme !== "ocean";
@@ -430,7 +431,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", materi
                 <span className="font-body text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: isLightTheme ? "#fff" : "rgba(167,139,250,0.7)" }}>MODUL PEMANTAPAN TKA MATEMATIKA</span>
               </div>
               <h1 className="font-display text-xl md:text-2xl font-bold mb-1 leading-tight" style={{ color: "#ffffff", textShadow: isLightTheme ? "0 1px 4px rgba(0,0,0,0.3)" : "0 0 40px rgba(167,139,250,0.5)" }}>{title}</h1>
-              <p className="font-body text-[11px] mb-4" style={{ color: isLightTheme ? "rgba(255,255,255,0.95)" : "rgba(167,139,250,0.5)" }}>Matematika Kelas 7 SMP/MTs · TA 2026–2027</p>
+              <p className="font-body text-[11px] mb-4" style={{ color: isLightTheme ? "rgba(255,255,255,0.95)" : "rgba(167,139,250,0.5)" }}>Matematika {showGradeInHeader ? "Kelas 7 " : ""}SMP/MTs · TA 2026–2027</p>
               <div className="flex gap-2 flex-wrap justify-center mb-3">
                 {[{ label: "📘 Ringkasan Materi" }, ...(contohSoal?.length ? [{ label: "📚 Contoh Soal" }] : []), { label: "✏️ Latihan Soal" }].map((item) => <span key={item.label} className="text-[10px] font-body px-3 py-1.5 rounded-lg border font-bold" style={{ background: "rgba(255,255,255,0.18)", borderColor: "rgba(255,255,255,0.35)", color: "#fff" }}>{item.label}</span>)}
               </div>
@@ -1505,7 +1506,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", materi
             className="group flex items-center gap-2 font-body text-sm text-white/30 hover:text-violet-300 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-            ← Kembali ke Modul Pemantapan
+            Kembali ke Modul Pemantapan
           </button>
         </div>
       </div>

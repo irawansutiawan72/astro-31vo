@@ -1,9 +1,100 @@
+import { useEffect, useRef, useState } from "react";
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import { InlineMath, BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 
 /* ── Hardcoded ID strings (no i18n needed for TKA page) ── */
+
+type CrossLine = { x1: number; y1: number; x2: number; y2: number };
+type CrossMultiplicationLines = { width: number; height: number; ad: CrossLine; cb: CrossLine };
+
+const CrossMultiplicationDiagram = () => {
+  const diagramRef = useRef<HTMLDivElement>(null);
+  const aRef = useRef<HTMLDivElement>(null);
+  const bRef = useRef<HTMLDivElement>(null);
+  const cRef = useRef<HTMLDivElement>(null);
+  const dRef = useRef<HTMLDivElement>(null);
+  const [lines, setLines] = useState<CrossMultiplicationLines | null>(null);
+
+  useEffect(() => {
+    const updateLines = () => {
+      const diagram = diagramRef.current;
+      const a = aRef.current?.getBoundingClientRect();
+      const b = bRef.current?.getBoundingClientRect();
+      const c = cRef.current?.getBoundingClientRect();
+      const d = dRef.current?.getBoundingClientRect();
+      if (!diagram || !a || !b || !c || !d) return;
+
+      const bounds = diagram.getBoundingClientRect();
+      setLines({
+        width: bounds.width,
+        height: bounds.height,
+        ad: {
+          x1: a.right - bounds.left,
+          y1: a.top - bounds.top + a.height * 0.15,
+          x2: d.left - bounds.left,
+          y2: d.bottom - bounds.top - d.height * 0.15,
+        },
+        cb: {
+          x1: c.right - bounds.left,
+          y1: c.bottom - bounds.top - c.height * 0.15,
+          x2: b.left - bounds.left,
+          y2: b.top - bounds.top + b.height * 0.15,
+        },
+      });
+    };
+
+    updateLines();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateLines);
+      [diagramRef.current, aRef.current, bRef.current, cRef.current, dRef.current]
+        .forEach((element) => {
+          if (element) observer.observe(element);
+        });
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener("resize", updateLines);
+    return () => window.removeEventListener("resize", updateLines);
+  }, []);
+
+  return (
+    <div ref={diagramRef} className="relative grid w-full max-w-sm grid-cols-2 grid-rows-2" style={{ height: 140 }}>
+      {lines && (
+        <svg
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+          viewBox={`0 0 ${lines.width} ${lines.height}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <line {...lines.ad} stroke="#fb923c" strokeWidth="2" strokeDasharray="6 6" strokeLinecap="round" />
+          <line {...lines.cb} stroke="#ef4444" strokeWidth="2" strokeDasharray="6 6" strokeLinecap="round" />
+        </svg>
+      )}
+      <div className="relative z-10 ml-[20%] flex flex-col items-center justify-center justify-self-start">
+        <div ref={aRef} className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
+          <span className="font-body font-bold text-white text-base"><InlineMath math="a" /></span>
+        </div>
+      </div>
+      <div className="relative z-10 mr-[20%] flex flex-col items-center justify-center justify-self-end">
+        <div ref={bRef} className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
+          <span className="font-body font-bold text-white text-base"><InlineMath math="b" /></span>
+        </div>
+      </div>
+      <div className="relative z-10 ml-[20%] flex flex-col items-center justify-center justify-self-start">
+        <div ref={cRef} className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
+          <span className="font-body font-bold text-white text-base"><InlineMath math="c" /></span>
+        </div>
+      </div>
+      <div className="relative z-10 mr-[20%] flex flex-col items-center justify-center justify-self-end">
+        <div ref={dRef} className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
+          <span className="font-body font-bold text-white text-base"><InlineMath math="d" /></span>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const SenilaiRingkasan = (
   <div className="mt-5 space-y-4">
@@ -42,41 +133,7 @@ const SenilaiRingkasan = (
           </div>
           <div className="bg-slate-900/60 rounded-lg p-5 flex flex-col items-center gap-4">
             <p className="font-body text-xs text-white/50">Kali silang (cross multiplication):</p>
-            <div className="relative w-full max-w-sm" style={{ height: 140 }}>
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 140" preserveAspectRatio="none">
-                <line x1="75" y1="35" x2="225" y2="105" stroke="#facc15" strokeWidth="2.5" strokeDasharray="6 3" />
-                <line x1="225" y1="35" x2="75" y2="105" stroke="#fb923c" strokeWidth="2.5" strokeDasharray="6 3" />
-                <circle cx="150" cy="70" r="5" fill="#ffffff" fillOpacity="0.15" stroke="#ffffff" strokeOpacity="0.4" strokeWidth="1.5" />
-              </svg>
-              <div className="absolute flex flex-col items-center gap-1" style={{ left: '10%', top: 8 }}>
-                <div className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
-                  <span className="font-body font-bold text-white text-base"><InlineMath math="a" /></span>
-                </div>
-                <span className="font-body text-[10px] text-green-300 font-semibold">V₁ · A</span>
-              </div>
-              <div className="absolute flex flex-col items-center gap-1" style={{ right: '10%', top: 8 }}>
-                <div className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
-                  <span className="font-body font-bold text-white text-base"><InlineMath math="b" /></span>
-                </div>
-                <span className="font-body text-[10px] text-green-300 font-semibold">V₂ · A</span>
-              </div>
-              <div className="absolute flex flex-col items-center gap-1" style={{ left: '10%', bottom: 8 }}>
-                <span className="font-body text-[10px] text-blue-300 font-semibold">V₁ · B</span>
-                <div className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
-                  <span className="font-body font-bold text-white text-base"><InlineMath math="c" /></span>
-                </div>
-              </div>
-              <div className="absolute flex flex-col items-center gap-1" style={{ right: '10%', bottom: 8 }}>
-                <span className="font-body text-[10px] text-blue-300 font-semibold">V₂ · B</span>
-                <div className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
-                  <span className="font-body font-bold text-white text-base"><InlineMath math="d" /></span>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-4 text-[10px] font-body">
-                <span className="flex items-center gap-1"><span className="inline-block w-5 border-t-2 border-dashed border-yellow-400"></span><span className="text-yellow-300">a × d</span></span>
-                <span className="flex items-center gap-1"><span className="inline-block w-5 border-t-2 border-dashed border-orange-400"></span><span className="text-orange-300">c × b</span></span>
-            </div>
+            <CrossMultiplicationDiagram />
             <div className="w-full border-t border-white/10 pt-3 text-center">
               <BlockMath math="ad = cb" />
             </div>
@@ -255,7 +312,7 @@ const BertingkatRingkasan = (
     <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
       <div className="flex items-center gap-3 px-5 py-4">
         <svg className="w-5 h-5 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        <span className="font-body font-semibold text-white">Langkah-Langkah Penyelesaian</span>
+        <span className="font-body font-semibold text-white">Langkah-Langkah Penyelesaian pada Perbandingan Bertingkat</span>
       </div>
       <div className="px-5 pb-5 space-y-4">
         <p className="font-body text-sm text-white/80 leading-relaxed">
@@ -290,24 +347,24 @@ const BertingkatRingkasan = (
 const materiSections: MateriSection[] = [
   {
     heading: "A. Pengertian Perbandingan",
-    content: `Perbandingan adalah suatu cara untuk membandingkan dua besaran yang sejenis, baik secara nilai maupun jumlah.\n\nContoh:\nJika tinggi Ani adalah 150 cm dan tinggi Daryl 165 cm, maka perbandingan tinggi Ani dan Daryl adalah:\n$150 : 165 = 10 : 11$ (dibagi 15)\n\nUntuk menyederhanakan perbandingan, bagi kedua suku dengan FPB (Faktor Persekutuan Besar) dari kedua bilangan tersebut.`,
+    content: `Perbandingan adalah suatu cara untuk membandingkan dua besaran yang sejenis, baik secara nilai maupun jumlah.\n\nContoh:\nJika tinggi Malayeka adalah 150 cm dan tinggi Daryl 165 cm, maka perbandingan tinggi Malayeka dan Daryl adalah:\n$150 : 165 = 10 : 11$ (dibagi 15)\n\nUntuk menyederhanakan perbandingan, bagi kedua suku dengan FPB (Faktor Persekutuan Besar) dari kedua bilangan tersebut.`,
   },
   {
-    heading: "B. Jenis-Jenis Perbandingan",
-    content: ``,
-    jsxAfter: SenilaiRingkasan,
-  },
-  {
-    heading: "C. Proporsi dan Perbandingan Bertingkat",
+    heading: "B. Perbandingan Bertingkat",
     content: ``,
     jsxAfter: BertingkatRingkasan,
   },
   {
-    heading: "C. Skala",
+    heading: "C. Jenis-Jenis Perbandingan",
+    content: ``,
+    jsxAfter: SenilaiRingkasan,
+  },
+  {
+    heading: "D. Skala",
     content: `Skala (S) merupakan perbandingan antara jarak/ukuran pada peta atau denah (Jp) dengan jarak/ukuran sebenarnya (Js).\n\n$S = \\frac{J_p}{J_s}$`,
   },
   {
-    heading: "D. Menentukan Luas sebenarnya dan Luas pada peta",
+    heading: "E. Menentukan Luas sebenarnya dan Luas pada peta",
     content: `Jika skala pada peta adalah $\\frac{1}{k}$ maka:\n\n- Mencari luas sebenarnya (Ls)\n$L_s = \\text{Luas Peta} \\times k^2$\n\n- Mencari Luas Peta (Lp)\n$L_p = \\frac{\\text{Luas Sebenarnya}}{k^2}$`,
   },
 ];

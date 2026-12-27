@@ -1,6 +1,47 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 
+const GarisBilanganRasional = () => (
+  <svg
+    viewBox="0 0 600 145"
+    className="my-4 w-full"
+    role="img"
+    aria-labelledby="garis-rasional-title garis-rasional-desc"
+  >
+    <title id="garis-rasional-title">Garis bilangan rasional</title>
+    <desc id="garis-rasional-desc">
+      Titik berurutan dari kiri ke kanan: negatif satu, negatif satu per dua,
+      nol, satu per tiga, satu per dua, dan satu.
+    </desc>
+    <rect x="2" y="2" width="596" height="141" rx="14" fill="#ffffff" stroke="#cbd5e1" />
+    <line x1="45" y1="66" x2="555" y2="66" stroke="#334155" strokeWidth="3" />
+    <path d="M45 66l12-7v14zM555 66l-12-7v14z" fill="#334155" />
+    {[
+      { x: 100, label: "−1", color: "#e11d48" },
+      { x: 200, label: "−1/2", color: "#e11d48" },
+      { x: 300, label: "0", color: "#475569" },
+      { x: 366, label: "1/3", color: "#0284c7" },
+      { x: 400, label: "1/2", color: "#0284c7" },
+      { x: 500, label: "1", color: "#0284c7" },
+    ].map(({ x, label, color }) => (
+      <g key={label}>
+        <line x1={x} y1="55" x2={x} y2="77" stroke="#64748b" strokeWidth="2" />
+        <circle cx={x} cy="66" r="6" fill={color} stroke="white" strokeWidth="2" />
+        <text
+          x={x}
+          y="101"
+          textAnchor="middle"
+          fontSize="14"
+          fontWeight="700"
+          fill={color}
+        >
+          {label}
+        </text>
+      </g>
+    ))}
+  </svg>
+);
+
 const materiSections: MateriSection[] = [
   {
     heading: "A. Pengertian Bilangan Rasional",
@@ -8,7 +49,7 @@ const materiSections: MateriSection[] = [
   },
   {
     heading: "B. Operasi Pecahan",
-    content: `1. Penjumlahan/Pengurangan:\n$\\dfrac{a}{b} \\pm \\dfrac{c}{d} = \\dfrac{ad \\pm bc}{bd}$\n(samakan penyebut terlebih dahulu)\n\n2. Perkalian:\n$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{ac}{bd}$\n\n3. Pembagian:\n$\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c} = \\dfrac{ad}{bc}$`,
+    content: `1. Penjumlahan/Pengurangan:\n$\\dfrac{a}{b} \\pm \\dfrac{c}{d} = \\dfrac{ad \\pm bc}{bd}$\n(samakan penyebut terlebih dahulu dengan KPK penyebut)\n\n2. Perkalian:\n$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{ac}{bd}$\n(atas kali atas, bawah kali bawah)\n\n3. Pembagian:\n$\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c} = \\dfrac{ad}{bc}$\n(dikali kebalikan pecahan yang kanan)`,
   },
   {
     heading: "C. Bentuk Pecahan",
@@ -16,11 +57,12 @@ const materiSections: MateriSection[] = [
   },
   {
     heading: "D. Membandingkan Bilangan Rasional",
-    content: `Untuk membandingkan $\\dfrac{a}{b}$ dan $\\dfrac{c}{d}$, samakan penyebutnya terlebih dahulu.\n\nAlternatif: kalikan silang:\n$\\dfrac{a}{b} < \\dfrac{c}{d}$ jika $ad < bc$ (untuk $b, d > 0$)\n\nContoh: Urutkan $0{,}6;\\; 55\\%;\\; \\frac{2}{3}$ dari terkecil ke terbesar.\nUbah ke desimal: $0{,}600 > 0{,}550$ dan $\\frac{2}{3} \\approx 0{,}667$\nUrutan: $55\\% < 0{,}6 < \\frac{2}{3}$`,
+    content: `[SUBHEADING:Untuk membandingkan atau mengurutkan pecahan, ubah ke penyebut sama (gunakan KPK penyebut) atau ke bentuk desimal.]\n\nAlternatif: kalikan silang:\n$\\dfrac{a}{b} < \\dfrac{c}{d}$ jika $ad < bc$ (untuk $b, d > 0$)\n\nContoh: Urutkan $0{,}6;\\; 55\\%;\\; \\frac{2}{3}$ dari terkecil ke terbesar.\nUbah ke desimal: $0{,}600 > 0{,}550$ dan $\\frac{2}{3} \\approx 0{,}667$\nUrutan: $55\\% < 0{,}6 < \\frac{2}{3}$`,
   },
   {
     heading: "E. Bilangan Rasional pada Garis Bilangan",
     content: `Setiap bilangan rasional dapat diletakkan pada garis bilangan. Semakin ke kanan, semakin besar nilainya.\n\nUrutan bilangan rasional:\n$... < -1 < -\\dfrac{1}{2} < 0 < \\dfrac{1}{3} < \\dfrac{1}{2} < 1 < ...$`,
+    jsxAfter: <GarisBilanganRasional />,
   },
   {
     heading: "F. Menentukan Penyelesaian yang Berkaitan dengan Bilangan Rasional",
@@ -771,6 +813,7 @@ const latihanDasarTampil = latihanDasar
 const BilanganRasionalPage = () => (
   <TKAPemantapanLayout
     title="BILANGAN RASIONAL"
+    showGradeInHeader={false}
     materiSections={materiSections}
     contohSoal={contohSoal}
     latihanDasar={latihanDasarTampil}

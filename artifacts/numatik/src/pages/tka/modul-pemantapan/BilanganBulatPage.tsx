@@ -5,7 +5,7 @@ import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { InlineMath, BlockMath } from "react-katex";
 import { useTheme } from "@/contexts/ThemeContext";
-import { BookMarked } from "lucide-react";
+import { ArrowLeft, BookMarked } from "lucide-react";
 import "katex/dist/katex.min.css";
 
 const renderWithLatex = (text: string) => {
@@ -571,7 +571,7 @@ const BilanganBulatPage = () => {
               </h1>
               <p className="font-body text-[11px] mb-4"
                 style={{ color: isDark ? "rgba(167,139,250,0.5)" : "rgba(255,255,255,0.95)" }}>
-                Matematika Kelas 7 SMP/MTs · TA 2026–2027
+                Matematika SMP/MTs · TA 2026–2027
               </p>
 
               {/* ── Stats: 3 colored boxes ── */}
@@ -745,23 +745,23 @@ const BilanganBulatPage = () => {
                     </p>
                     <div className="space-y-2">
                       {[
-                        { num: 1, sym: "( )", title: "Tanda Kurung", desc: "Kerjakan yang di dalam kurung dulu", color: "#fbbf24", numBg: "rgba(251,191,36,0.22)", numBorder: "rgba(251,191,36,0.5)", symBg: "rgba(251,191,36,0.13)", cardBg: "rgba(251,191,36,0.07)", cardBorder: "rgba(251,191,36,0.22)" },
-                        { num: 2, sym: "xⁿ √", title: "Pangkat / Akar", desc: "Operasi pangkat atau akar", color: "#22d3ee", numBg: "rgba(34,211,238,0.22)", numBorder: "rgba(34,211,238,0.5)", symBg: "rgba(34,211,238,0.13)", cardBg: "rgba(34,211,238,0.07)", cardBorder: "rgba(34,211,238,0.22)" },
-                        { num: 3, sym: "× ÷", title: "Kali / Bagi", desc: "Kerjakan dari kiri ke kanan", color: "#4ade80", numBg: "rgba(74,222,128,0.22)", numBorder: "rgba(74,222,128,0.5)", symBg: "rgba(74,222,128,0.13)", cardBg: "rgba(74,222,128,0.07)", cardBorder: "rgba(74,222,128,0.22)" },
-                        { num: 4, sym: "+ −", title: "Tambah / Kurang", desc: "Kerjakan dari kiri ke kanan", color: "#f472b6", numBg: "rgba(244,114,182,0.22)", numBorder: "rgba(244,114,182,0.5)", symBg: "rgba(244,114,182,0.13)", cardBg: "rgba(244,114,182,0.07)", cardBorder: "rgba(244,114,182,0.22)" },
+                        { num: 1, sym: "( )", title: "Tanda Kurung", desc: "Kerjakan yang di dalam kurung dulu", color: "#fbbf24", lightColor: "#92400e", numBg: "rgba(251,191,36,0.22)", numBorder: "rgba(251,191,36,0.5)", symBg: "rgba(251,191,36,0.13)", cardBg: "rgba(251,191,36,0.07)", cardBorder: "rgba(251,191,36,0.22)" },
+                        { num: 2, sym: "xⁿ √", title: "Pangkat / Akar", desc: "Operasi pangkat atau akar", color: "#22d3ee", lightColor: "#155e75", numBg: "rgba(34,211,238,0.22)", numBorder: "rgba(34,211,238,0.5)", symBg: "rgba(34,211,238,0.13)", cardBg: "rgba(34,211,238,0.07)", cardBorder: "rgba(34,211,238,0.22)" },
+                        { num: 3, sym: "× ÷", title: "Kali / Bagi", desc: "Kerjakan dari kiri ke kanan", color: "#4ade80", lightColor: "#166534", numBg: "rgba(74,222,128,0.22)", numBorder: "rgba(74,222,128,0.5)", symBg: "rgba(74,222,128,0.13)", cardBg: "rgba(74,222,128,0.07)", cardBorder: "rgba(74,222,128,0.22)" },
+                        { num: 4, sym: "+ −", title: "Tambah / Kurang", desc: "Kerjakan dari kiri ke kanan", color: "#f472b6", lightColor: "#9d174d", numBg: "rgba(244,114,182,0.22)", numBorder: "rgba(244,114,182,0.5)", symBg: "rgba(244,114,182,0.13)", cardBg: "rgba(244,114,182,0.07)", cardBorder: "rgba(244,114,182,0.22)" },
                       ].map(step => (
                         <div key={step.num} className="flex items-center gap-3 rounded-xl px-4 py-3 border"
                           style={{ background: step.cardBg, borderColor: step.cardBorder }}>
                           <div className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-display border"
-                            style={{ background: step.numBg, borderColor: step.numBorder, color: step.color }}>
+                            style={{ background: step.numBg, borderColor: step.numBorder, color: isDark ? step.color : step.lightColor }}>
                             {step.num}
                           </div>
                           <div className="flex-shrink-0 w-14 h-9 rounded-lg flex items-center justify-center text-sm font-bold font-display border"
-                            style={{ background: step.symBg, borderColor: step.numBorder, color: step.color }}>
+                            style={{ background: step.symBg, borderColor: step.numBorder, color: isDark ? step.color : step.lightColor }}>
                             {step.sym}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="font-display text-sm font-bold leading-tight" style={{ color: step.color }}>
+                            <div className="font-display text-sm font-bold leading-tight" style={{ color: isDark ? step.color : step.lightColor }}>
                               {step.title}
                             </div>
                             <div className="font-body text-xs mt-0.5" style={{ color: isDark ? "rgba(255,255,255,0.55)" : "#6b7280" }}>
@@ -1949,16 +1949,17 @@ const BilanganBulatPage = () => {
         {/* ── Footer ── */}
         <div className={`mt-8 border rounded-xl p-4 text-center ${isDark ? "bg-blue-900/20 border-blue-500/30" : "bg-blue-50 border-blue-300"}`}>
           <p className={`text-xs font-body ${isDark ? "text-white/50" : "text-gray-500"}`}>
-            Modul Pemantapan TKA · Kelas 7 SMP · Bilangan Bulat · TA 2026–2027
+            Modul Pemantapan TKA · SMP · Bilangan Bulat · TA 2026–2027
           </p>
         </div>
 
         <div className="mt-6 text-center">
           <button
             onClick={() => { playPopSound(); navigate(-1); }}
-            className={`text-sm hover:text-blue-400 transition-colors cursor-pointer font-body ${isDark ? "text-muted-foreground" : "text-gray-500"}`}
+            className={`inline-flex items-center gap-1 text-sm hover:text-blue-400 transition-colors cursor-pointer font-body ${isDark ? "text-muted-foreground" : "text-gray-500"}`}
           >
-            �� Kembali ke Modul Pemantapan
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            Kembali ke Modul Pemantapan
           </button>
         </div>
 
