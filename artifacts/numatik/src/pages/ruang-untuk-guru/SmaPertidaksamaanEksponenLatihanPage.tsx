@@ -28,6 +28,8 @@ const id = {
     q6: "Carilah batas nilai [[x]] yang memenuhi pertidaksamaan berikut.",
     q7: "Penyelesaian yang benar untuk pertidaksamaan berikut adalah ....",
     q8: "Tantangan: samakan dahulu basisnya, kemudian tentukan penyelesaiannya.",
+    q9: "Grafik fungsi [[y=2^{2-x}]] berada di atas grafik fungsi [[y=\\left(\\frac{1}{2}\\right)^{2-x}]] apabila ....",
+    q10: "Grafik fungsi [[y=2^x]] berada di atas grafik fungsi [[y=3^x]] apabila ....",
   },
 };
 
@@ -52,6 +54,8 @@ const en: T = {
     q6: "Find the bounds on [[x]] that satisfy the following inequality.",
     q7: "The correct solution to the following inequality is ....",
     q8: "Challenge: first rewrite using the same base, then find the solution.",
+    q9: "The graph of [[y=2^{2-x}]] lies above the graph of [[y=\\left(\\frac{1}{2}\\right)^{2-x}]] when ....",
+    q10: "The graph of [[y=2^x]] lies above the graph of [[y=3^x]] when ....",
   },
 };
 
@@ -74,6 +78,8 @@ const msMY: T = {
     q6: "Cari batas nilai [[x]] yang memenuhi ketaksamaan berikut.",
     q7: "Penyelesaian yang betul bagi ketaksamaan berikut ialah ....",
     q8: "Cabaran: samakan asas terlebih dahulu, kemudian tentukan penyelesaiannya.",
+    q9: "Graf fungsi [[y=2^{2-x}]] berada di atas graf fungsi [[y=\\left(\\frac{1}{2}\\right)^{2-x}]] apabila ....",
+    q10: "Graf fungsi [[y=2^x]] berada di atas graf fungsi [[y=3^x]] apabila ....",
   },
 };
 
@@ -96,6 +102,8 @@ const ja: T = {
     q6: "次の不等式を満たす [[x]] の範囲を求めなさい。",
     q7: "次の不等式の正しい解は ....",
     q8: "挑戦問題：まず底をそろえてから、解を求めなさい。",
+    q9: "関数 [[y=2^{2-x}]] のグラフが関数 [[y=\\left(\\frac{1}{2}\\right)^{2-x}]] のグラフより上にあるのは…のときです。",
+    q10: "関数 [[y=2^x]] のグラフが関数 [[y=3^x]] のグラフより上にあるのは…のときです。",
   },
 };
 
@@ -118,6 +126,8 @@ const zhCN: T = {
     q6: "求满足下列不等式的 [[x]] 的范围。",
     q7: "下列不等式的正确解是....",
     q8: "挑战：先统一底数，再求解。",
+    q9: "函数 [[y=2^{2-x}]] 的图像位于函数 [[y=\\left(\\frac{1}{2}\\right)^{2-x}]] 的图像上方，当....",
+    q10: "函数 [[y=2^x]] 的图像位于函数 [[y=3^x]] 的图像上方，当....",
   },
 };
 
@@ -140,6 +150,8 @@ const ru: T = {
     q6: "Найдите границы значений [[x]], удовлетворяющих неравенству.",
     q7: "Правильное решение следующего неравенства — ....",
     q8: "Задача со звёздочкой: сначала приведите степени к одному основанию, затем решите.",
+    q9: "График функции [[y=2^{2-x}]] расположен выше графика функции [[y=\\left(\\frac{1}{2}\\right)^{2-x}]] при ....",
+    q10: "График функции [[y=2^x]] расположен выше графика функции [[y=3^x]] при ....",
   },
 };
 
@@ -157,7 +169,7 @@ type OptionPart = { math: string } | { word: "or" };
 type Question = {
   number: number;
   prompt: PromptKey;
-  formula: string;
+  formula?: string;
   options: OptionPart[][];
 };
 
@@ -265,6 +277,28 @@ const questions: Question[] = [
       [m(String.raw`2<x<3`)],
     ],
   },
+  {
+    number: 9,
+    prompt: "q9",
+    options: [
+      [m(String.raw`x>2`)],
+      [m(String.raw`x>1`)],
+      [m(String.raw`x>0`)],
+      [m(String.raw`x<1`)],
+      [m(String.raw`x<2`)],
+    ],
+  },
+  {
+    number: 10,
+    prompt: "q10",
+    options: [
+      [m(String.raw`x>1`)],
+      [m(String.raw`x>0`)],
+      [m(String.raw`0<x<1`)],
+      [m(String.raw`x<0`)],
+      [m(String.raw`2<x<3`)],
+    ],
+  },
 ];
 
 const optionLabels = ["A", "B", "C", "D", "E"];
@@ -341,9 +375,11 @@ const SmaPertidaksamaanEksponenLatihanPage = () => {
                     <p className="font-body text-sm leading-7 sm:text-base">
                       {renderPrompt(t.prompts[question.prompt])}
                     </p>
-                    <div className="my-3 overflow-x-auto text-center text-lg">
-                      <InlineMath math={question.formula} />
-                    </div>
+                    {question.formula && (
+                      <div className="my-3 overflow-x-auto text-center text-lg">
+                        <InlineMath math={question.formula} />
+                      </div>
+                    )}
                     <div className="grid gap-2 sm:grid-cols-2">
                       {question.options.map((option, optionIndex) => {
                         const isChosen = chosen === optionIndex;

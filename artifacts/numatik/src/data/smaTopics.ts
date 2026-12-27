@@ -365,6 +365,10 @@ const SMA_PRACTICE_SUBTOPICS_WITH_CONTENT = new Set([
   "eksponen-dan-logaritma/fungsi-eksponen",
   "eksponen-dan-logaritma/persamaan-eksponen",
   "eksponen-dan-logaritma/pertidaksamaan-eksponen",
+  "eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma",
+  "eksponen-dan-logaritma/fungsi-logaritma",
+  "eksponen-dan-logaritma/persamaan-logaritma",
+  "eksponen-dan-logaritma/pertidaksamaan-logaritma",
 ]);
 
 export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] => {

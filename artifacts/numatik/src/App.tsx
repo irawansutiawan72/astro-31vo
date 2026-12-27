@@ -993,6 +993,19 @@ const SmaPertidaksamaanEksponenLatihanPage = lazy(
   () =>
     import("./pages/ruang-untuk-guru/SmaPertidaksamaanEksponenLatihanPage"),
 );
+const SmaLogaritmaLatihanPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaLogaritmaLatihanPage"),
+);
+const SmaFungsiLogaritmaLatihanPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaFungsiLogaritmaLatihanPage"),
+);
+const SmaPersamaanLogaritmaLatihanPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaPersamaanLogaritmaLatihanPage"),
+);
+const SmaPertidaksamaanLogaritmaLatihanPage = lazy(
+  () =>
+    import("./pages/ruang-untuk-guru/SmaPertidaksamaanLogaritmaLatihanPage"),
+);
 const SmaPersamaanEksponenLatihanPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaPersamaanEksponenLatihanPage"),
 );
@@ -4990,8 +5003,24 @@ const AppInner = () => {
                     element={<SmaPertidaksamaanEksponenLatihanPage />}
                   />
                   <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma"
+                    element={<SmaLogaritmaLatihanPage />}
+                  />
+                  <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/fungsi-logaritma"
+                    element={<SmaFungsiLogaritmaLatihanPage />}
+                  />
+                  <Route
                     path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"
                     element={<SmaPersamaanEksponenLatihanPage />}
+                  />
+                  <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-logaritma"
+                    element={<SmaPersamaanLogaritmaLatihanPage />}
+                  />
+                  <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/pertidaksamaan-logaritma"
+                    element={<SmaPertidaksamaanLogaritmaLatihanPage />}
                   />
                   <Route
                     path="/sma/buku-animasi/eksponen-dan-logaritma/konsep-dan-sifat-sifat-logaritma"
