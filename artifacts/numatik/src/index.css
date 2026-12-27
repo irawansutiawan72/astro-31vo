@@ -4747,8 +4747,8 @@ html.animations-off *::after {
   --olympiad-fk-svg-ink: #92400e;
 }
 
-/* Buku Animasi Matematik submateri: keep the light themes readable without
-   changing the space theme (data-theme="dark"). */
+/* Use white content surfaces on light, pastel, forest, and sunset themes.
+   Keep the space (dark) and blue ocean themes unchanged. */
 :is([data-theme="light"], [data-theme="pastel"]) .animation-submaterial-route,
 [data-theme="forest"] .animation-submaterial-route,
 [data-theme="sunset"] .animation-submaterial-route {
@@ -14357,5 +14357,20 @@ html.light-mode .sma-function-logarithm-page .log-formula-panel {
 
 html.light-mode .sma-function-logarithm-page thead tr {
   background-color: #e0e7ff !important;
+  color: #0f172a !important;
+}
+
+/* Keep the lesson backdrop distinct from white reading surfaces in light themes.
+   This must follow the global near-black utility normalization above. */
+html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .animation-submaterial-route.sma-exponent-logarithm-route {
+  background: var(--bg-primary) !important;
+}
+
+html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [data-theme="sunset"])
+  .animation-submaterial-route.sma-exponent-logarithm-route
+  [class*="bg-"]:not([class*="blur-"]):not(.pointer-events-none) {
+  background-color: #fff !important;
+  background-image: none !important;
   color: #0f172a !important;
 }

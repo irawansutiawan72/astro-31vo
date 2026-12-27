@@ -47,7 +47,7 @@ const toTeacherLogNotation = (math: string) =>
 const InlineMath = ({ math }: { math: string }) => <KaTeXInlineMath math={toTeacherLogNotation(math)} />;
 
 const Formula = ({ children, tone = "cyan" }: { children: string; tone?: Tone }) => (
-  <div className={`my-3 overflow-x-auto py-2 text-center ${toneAccent[tone]}`}>
+  <div className={`my-3 overflow-x-auto rounded-lg bg-slate-950/35 px-4 py-2 text-center ${toneAccent[tone]}`}>
     <BlockMath math={toTeacherLogNotation(children)} />
   </div>
 );
@@ -61,7 +61,7 @@ const ColorCard = ({
   children: ReactNode;
   className?: string;
 }) => (
-  <div className={`space-y-3 border-l-2 pl-4 ${toneBorder[tone]} ${className}`}>
+  <div className={`space-y-3 rounded-xl border border-white/10 border-l-2 bg-slate-950/40 p-4 pl-4 ${toneBorder[tone]} ${className}`}>
     {children}
   </div>
 );
@@ -79,7 +79,7 @@ const ExampleCard = ({
   question: ReactNode;
   children: ReactNode;
 }) => (
-  <article className="space-y-3 border-b border-white/15 pb-5 last:border-b-0 last:pb-0">
+  <article className="space-y-3 rounded-xl border border-white/10 bg-slate-950/40 p-4">
     <h3 className={`font-display text-base font-bold ${toneAccent[tone]}`}>
       Contoh {number} · {difficulty}
     </h3>
@@ -118,7 +118,7 @@ const Accordion = ({
       type="button"
       onClick={() => onToggle(id)}
       aria-expanded={open}
-      className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-cyan-200"
+      className="flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/35 px-4 py-4 text-left transition-colors hover:text-cyan-200"
     >
       <span className="flex min-w-0 items-center gap-3">
         <span className={`shrink-0 ${toneAccent[tone]}`}>{icon}</span>
@@ -144,7 +144,7 @@ const EquationAnimation = () => {
   const current = steps[step];
 
   return (
-    <div className="space-y-4 py-2">
+    <div className="space-y-4 rounded-xl border border-white/10 bg-slate-950/40 p-4">
       <div className="flex items-start gap-3">
         <div className="text-cyan-200"><Rocket className="h-5 w-5" /></div>
         <div>
@@ -195,7 +195,7 @@ const SmaPersamaanLogaritmaPage = () => {
       <PageNavigation prevPath="/sma/buku-animasi/eksponen-dan-logaritma" />
 
       <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-20 pt-16">
-        <header className="mb-8 border-b border-cyan-300/25 pb-6">
+        <header className="mb-8 rounded-2xl border border-white/10 bg-slate-950/35 p-5 md:p-7">
           <div className="mb-3 inline-flex items-center gap-2 font-body text-xs font-bold uppercase tracking-[0.18em] text-cyan-100">
             <BookOpen className="h-4 w-4" /> Buku Animasi Matematika · SMA
           </div>
@@ -396,23 +396,23 @@ const SmaPersamaanLogaritmaPage = () => {
 
           <Accordion id="summary" title="Peta konsep dan jebakan umum" eyebrow="Penutup · bekal mengajar" icon={<BookOpen className="h-5 w-5" />} tone="cyan" open={isOpen("summary")} onToggle={toggle}>
             <div className="space-y-4 font-body text-sm leading-relaxed">
-              <article>
+              <article className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
                 <h3 className="font-display font-bold text-cyan-100">Logaritma sama dengan konstanta</h3>
                 <p>Ubah ke bentuk eksponen: <InlineMath math="\log_a f(x)=p\Longrightarrow f(x)=a^p" />. Setelah menyelesaikan persamaan, periksa agar numerus tetap positif.</p>
               </article>
-              <article>
+              <article className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
                 <h3 className="font-display font-bold text-cyan-100">Basis sama</h3>
                 <p>Samakan numerus: <InlineMath math="\log_a f(x)=\log_a g(x)\Longrightarrow f(x)=g(x)" />. Kedua numerus harus positif.</p>
               </article>
-              <article>
+              <article className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
                 <h3 className="font-display font-bold text-cyan-100">Numerus sama, basis berbeda</h3>
                 <p>Gunakan <InlineMath math="\log_a f(x)=\log_b f(x)\Longrightarrow f(x)=1" /> apabila basis valid dan berbeda.</p>
               </article>
-              <article>
+              <article className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
                 <h3 className="font-display font-bold text-cyan-100">Numerus sama, basis berupa fungsi</h3>
                 <p>Periksa <InlineMath math="N(x)=1" /> atau, jika <InlineMath math="N(x)\ne1" />, samakan basis-basis fungsionalnya. Setelah itu, uji domain setiap calon.</p>
               </article>
-              <article>
+              <article className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
                 <h3 className="font-display font-bold text-cyan-100">Persamaan kuadrat dalam logaritma</h3>
                 <p>Substitusikan <InlineMath math="p=\log_a x" /> untuk menyelesaikan persamaan kuadrat, lalu kembalikan setiap nilai <InlineMath math="p" /> ke <InlineMath math="x" />.</p>
               </article>
@@ -430,13 +430,13 @@ const SmaPersamaanLogaritmaPage = () => {
                 <Formula tone="rose">{"\\log_a(uv)=\\log_a u+\\log_a v"}</Formula>
               </ExampleCard>
             </div>
-            <blockquote className="border-l-2 border-cyan-300 pl-4 font-body text-sm leading-relaxed text-cyan-50">
+            <blockquote className="rounded-xl border-l-2 border-cyan-300 bg-slate-950/35 p-4 font-body text-sm leading-relaxed text-cyan-50">
               <strong>Pesan untuk guru:</strong> biasakan siswa menuliskan tiga kata kerja saat menyelesaikan soal: <strong>tulis syarat</strong>, <strong>ubah bentuk</strong>, dan <strong>uji kembali</strong>. Dengan begitu, mereka memahami alasan setiap langkah, bukan hanya menyalin hasil akhir.
             </blockquote>
           </Accordion>
         </div>
 
-        <ul className="mt-8 space-y-2 border-t border-white/15 pt-4 text-center font-body text-sm text-white/60">
+        <ul className="mt-8 space-y-2 rounded-xl border border-white/10 bg-slate-950/35 p-4 text-center font-body text-sm text-white/60">
           <li><InlineMath math="a>0,\ a\ne1" /></li>
           <li>Numerus harus positif</li>
           <li>Uji semua calon akar</li>
