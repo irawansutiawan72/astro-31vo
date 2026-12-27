@@ -14328,3 +14328,34 @@ html:is([data-theme="light"], [data-theme="pastel"], [data-theme="forest"], [dat
   border-radius: 9999px;
   background-clip: padding-box;
 }
+
+html.light-mode .sma-function-logarithm-page .bg-amber-950 {
+  background-color: #fef3c7 !important;
+}
+
+html.light-mode .sma-function-logarithm-page .bg-emerald-950 {
+  background-color: #d1fae5 !important;
+}
+
+html.light-mode .sma-function-logarithm-page .bg-rose-950 {
+  background-color: #ffe4e6 !important;
+}
+
+html.light-mode .sma-function-logarithm-page .bg-slate-950 {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .sma-function-logarithm-page .bg-gradient-to-br {
+  background-image: linear-gradient(135deg, #e0f2fe, #f8fafc 55%, #ede9fe) !important;
+}
+
+html.light-mode .sma-function-logarithm-page .log-formula-panel {
+  border-color: #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html.light-mode .sma-function-logarithm-page thead tr {
+  background-color: #e0e7ff !important;
+  color: #0f172a !important;
+}

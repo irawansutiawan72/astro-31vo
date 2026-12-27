@@ -426,6 +426,114 @@ const graphTranslations: Record<Language, {
   },
 };
 
+const exponentGraphSectionId = {
+  title: "Tabel, Grafik, dan Sifat Fungsi Eksponen",
+  eyebrow: "Nilai dan bentuk grafik",
+  growthTable: "Nilai fungsi eksponen dengan basis 2",
+  decayTable: "Nilai fungsi eksponen dengan basis 1/2",
+  xHeader: "x",
+  pointHeader: "Titik (x, y)",
+  growthGraphAria: "Grafik fungsi y sama dengan dua pangkat x beserta titik-titik tabel dan asimtot mendatar y sama dengan nol",
+  decayGraphAria: "Grafik fungsi y sama dengan satu per dua pangkat x beserta titik-titik tabel dan asimtot mendatar y sama dengan nol",
+  propertiesTitle: "Sifat-sifat grafik fungsi eksponen",
+  domain: "Domain kedua fungsi adalah semua bilangan real.",
+  range: "Range kedua fungsi adalah bilangan real positif.",
+  intercept: "Kedua grafik melalui titik (0, 1) dan tidak memotong sumbu-X.",
+  asymptote: "Kedua grafik memiliki asimtot mendatar y = 0.",
+  growth: "Jika basis lebih dari 1, grafik naik dari kiri ke kanan.",
+  decay: "Jika basis di antara 0 dan 1, grafik turun dari kiri ke kanan.",
+};
+type ExponentGraphSectionCopy = typeof exponentGraphSectionId;
+
+const exponentGraphSectionTranslations = {
+  id: exponentGraphSectionId,
+  en: {
+    title: "Exponential Function Tables, Graphs, and Properties",
+    eyebrow: "Values and graph shapes",
+    growthTable: "Values of the exponential function with base 2",
+    decayTable: "Values of the exponential function with base 1/2",
+    xHeader: "x",
+    pointHeader: "Point (x, y)",
+    growthGraphAria: "Graph of y equals two to the power of x, with table points and horizontal asymptote y equals zero",
+    decayGraphAria: "Graph of y equals one half to the power of x, with table points and horizontal asymptote y equals zero",
+    propertiesTitle: "Properties of exponential function graphs",
+    domain: "The domain of both functions is the set of all real numbers.",
+    range: "The range of both functions is the set of positive real numbers.",
+    intercept: "Both graphs pass through (0, 1) and do not cross the x-axis.",
+    asymptote: "Both graphs have the horizontal asymptote y = 0.",
+    growth: "When the base is greater than 1, the graph increases from left to right.",
+    decay: "When the base is between 0 and 1, the graph decreases from left to right.",
+  },
+  "ms-MY": {
+    title: "Jadual, Graf dan Sifat Fungsi Eksponen",
+    eyebrow: "Nilai dan bentuk graf",
+    growthTable: "Nilai fungsi eksponen dengan tapak 2",
+    decayTable: "Nilai fungsi eksponen dengan tapak 1/2",
+    xHeader: "x",
+    pointHeader: "Titik (x, y)",
+    growthGraphAria: "Graf y bersamaan dua kuasa x dengan titik jadual dan asimptot mengufuk y bersamaan sifar",
+    decayGraphAria: "Graf y bersamaan satu per dua kuasa x dengan titik jadual dan asimptot mengufuk y bersamaan sifar",
+    propertiesTitle: "Sifat graf fungsi eksponen",
+    domain: "Domain kedua-dua fungsi ialah semua nombor nyata.",
+    range: "Julat kedua-dua fungsi ialah nombor nyata positif.",
+    intercept: "Kedua-dua graf melalui titik (0, 1) dan tidak memotong paksi-x.",
+    asymptote: "Kedua-dua graf mempunyai asimptot mengufuk y = 0.",
+    growth: "Jika tapak lebih besar daripada 1, graf menaik dari kiri ke kanan.",
+    decay: "Jika tapak antara 0 dengan 1, graf menurun dari kiri ke kanan.",
+  },
+  ja: {
+    title: "指数関数の表・グラフ・性質",
+    eyebrow: "値とグラフの形",
+    growthTable: "底が2の指数関数の値",
+    decayTable: "底が1/2の指数関数の値",
+    xHeader: "x",
+    pointHeader: "点 (x, y)",
+    growthGraphAria: "yが2のx乗である関数のグラフ、表の点、および水平漸近線y=0",
+    decayGraphAria: "yが2分の1のx乗である関数のグラフ、表の点、および水平漸近線y=0",
+    propertiesTitle: "指数関数のグラフの性質",
+    domain: "どちらの関数の定義域もすべての実数です。",
+    range: "どちらの関数の値域も正の実数です。",
+    intercept: "どちらのグラフも点 (0, 1) を通り、x軸とは交わりません。",
+    asymptote: "どちらのグラフも水平漸近線 y = 0 をもちます。",
+    growth: "底が1より大きいと、グラフは左から右へ増加します。",
+    decay: "底が0より大きく1より小さいと、グラフは左から右へ減少します。",
+  },
+  "zh-CN": {
+    title: "指数函数的数值表、图像与性质",
+    eyebrow: "函数值与图像形状",
+    growthTable: "底数为2的指数函数的函数值",
+    decayTable: "底数为1/2的指数函数的函数值",
+    xHeader: "x",
+    pointHeader: "点 (x, y)",
+    growthGraphAria: "y等于2的x次方的图像、表格中的点及水平渐近线y等于0",
+    decayGraphAria: "y等于二分之一的x次方的图像、表格中的点及水平渐近线y等于0",
+    propertiesTitle: "指数函数图像的性质",
+    domain: "两个函数的定义域都是全体实数。",
+    range: "两个函数的值域都是正实数。",
+    intercept: "两个图像都经过点 (0, 1)，且不与x轴相交。",
+    asymptote: "两个图像的水平渐近线都是 y = 0。",
+    growth: "底数大于1时，图像从左向右递增。",
+    decay: "底数在0和1之间时，图像从左向右递减。",
+  },
+  ru: {
+    title: "Таблицы, графики и свойства показательных функций",
+    eyebrow: "Значения и форма графика",
+    growthTable: "Значения показательной функции с основанием 2",
+    decayTable: "Значения показательной функции с основанием 1/2",
+    xHeader: "x",
+    pointHeader: "Точка (x, y)",
+    growthGraphAria: "График функции y равно двум в степени x, точки из таблицы и горизонтальная асимптота y равна нулю",
+    decayGraphAria: "График функции y равно одной второй в степени x, точки из таблицы и горизонтальная асимптота y равна нулю",
+    propertiesTitle: "Свойства графиков показательных функций",
+    domain: "Область определения обеих функций — все действительные числа.",
+    range: "Область значений обеих функций — положительные действительные числа.",
+    intercept: "Оба графика проходят через точку (0, 1) и не пересекают ось x.",
+    asymptote: "Горизонтальная асимптота обоих графиков — y = 0.",
+    growth: "Если основание больше 1, график возрастает слева направо.",
+    decay: "Если основание находится между 0 и 1, график убывает слева направо.",
+  },
+} satisfies Record<Language, ExponentGraphSectionCopy>;
+
 const baseCases = [
   { id: "growth", title: "a > 1", description: "Pertumbuhan", initial: 2, min: 2, max: 10 },
   { id: "decay", title: "0 < a < 1", description: "Peluruhan", initial: 0.5, min: 2, max: 10 },
@@ -666,6 +774,108 @@ const ExponentialGraph = ({
   );
 };
 
+type ExponentialTableKind = "growth" | "decay";
+
+const ExponentialTableGraph = ({
+  kind,
+  copy,
+}: {
+  kind: ExponentialTableKind;
+  copy: ExponentGraphSectionCopy;
+}) => {
+  const isGrowth = kind === "growth";
+  const rows: [string, string, string, number, number][] = isGrowth
+    ? [
+        ["−2", "\\frac{1}{4}", "\\left(-2,\\frac{1}{4}\\right)", -2, 1 / 4],
+        ["−1", "\\frac{1}{2}", "\\left(-1,\\frac{1}{2}\\right)", -1, 1 / 2],
+        ["0", "1", "(0,1)", 0, 1],
+        ["1", "2", "(1,2)", 1, 2],
+        ["2", "4", "(2,4)", 2, 4],
+      ]
+    : [
+        ["−2", "4", "(-2,4)", -2, 4],
+        ["−1", "2", "(-1,2)", -1, 2],
+        ["0", "1", "(0,1)", 0, 1],
+        ["1", "\\frac{1}{2}", "\\left(1,\\frac{1}{2}\\right)", 1, 1 / 2],
+        ["2", "\\frac{1}{4}", "\\left(2,\\frac{1}{4}\\right)", 2, 1 / 4],
+      ];
+  const plot = { left: 56, top: 16, width: 420, height: 220 };
+  const xBounds = { min: -2.5, max: 2.5 };
+  const yBounds = { min: -0.5, max: 4.5 };
+  const toSvgX = (x: number) => plot.left + ((x - xBounds.min) / (xBounds.max - xBounds.min)) * plot.width;
+  const toSvgY = (y: number) => plot.top + ((yBounds.max - y) / (yBounds.max - yBounds.min)) * plot.height;
+  const base = isGrowth ? 2 : 1 / 2;
+  const points = Array.from({ length: 241 }, (_, index) => {
+    const x = xBounds.min + ((xBounds.max - xBounds.min) * index) / 240;
+    return `${toSvgX(x).toFixed(1)},${toSvgY(base ** x).toFixed(1)}`;
+  }).join(" ");
+  const clipId = `exponential-table-${kind}-clip`;
+  const stroke = isGrowth ? "#7c3aed" : "#d97706";
+  const graphAriaLabel = isGrowth ? copy.growthGraphAria : copy.decayGraphAria;
+  const tableCaption = isGrowth ? copy.growthTable : copy.decayTable;
+  const formula = isGrowth ? "2^x" : "\\left(\\frac{1}{2}\\right)^x";
+
+  return (
+    <ColorCard tone={isGrowth ? "cyan" : "amber"}>
+      <div className="space-y-3">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[360px] border-collapse text-center font-body text-sm">
+            <caption className="mb-2 text-left font-bold text-cyan-100">{tableCaption}</caption>
+            <thead className="bg-white/10 text-cyan-100">
+              <tr>
+                <th className="border border-white/15 px-3 py-2">{copy.xHeader}</th>
+                <th className="border border-white/15 px-3 py-2"><InlineMath math={`y=${formula}`} /></th>
+                <th className="border border-white/15 px-3 py-2">{copy.pointHeader}</th>
+              </tr>
+            </thead>
+            <tbody className="bg-slate-950/50 text-white">
+              {rows.map(([x, y, point]) => (
+                <tr key={x}>
+                  <td className="border border-white/10 px-3 py-2">{x}</td>
+                  <td className="border border-white/10 px-3 py-2"><InlineMath math={y} /></td>
+                  <td className="border border-white/10 px-3 py-2"><InlineMath math={point} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure className="space-y-2">
+          <figcaption className="text-center font-display text-sm font-bold text-white"><InlineMath math={`y=${formula}`} /></figcaption>
+          <svg viewBox="0 0 510 280" role="img" aria-label={graphAriaLabel} className="h-auto w-full rounded-xl bg-white">
+            <defs>
+              <clipPath id={clipId}>
+                <rect x={plot.left} y={plot.top} width={plot.width} height={plot.height} />
+              </clipPath>
+            </defs>
+            <rect width="510" height="280" rx="12" fill="#fff" />
+            {[0, 1, 2, 3, 4].map((value) => (
+              <g key={`y-${value}`}>
+                <line x1={plot.left} x2={plot.left + plot.width} y1={toSvgY(value)} y2={toSvgY(value)} stroke="#dbe4ee" />
+                <text x={plot.left - 10} y={toSvgY(value) + 4} textAnchor="end" fill="#334155" fontSize="11">{value}</text>
+              </g>
+            ))}
+            {[-2, -1, 0, 1, 2].map((value) => (
+              <g key={`x-${value}`}>
+                <line x1={toSvgX(value)} x2={toSvgX(value)} y1={plot.top} y2={plot.top + plot.height} stroke="#e2e8f0" />
+                <text x={toSvgX(value)} y={plot.top + plot.height + 18} textAnchor="middle" fill="#334155" fontSize="11">{value}</text>
+              </g>
+            ))}
+            <line x1={plot.left} x2={plot.left + plot.width} y1={toSvgY(0)} y2={toSvgY(0)} stroke="#be123c" strokeWidth="1.5" strokeDasharray="6 4" />
+            <line x1={toSvgX(0)} x2={toSvgX(0)} y1={plot.top} y2={plot.top + plot.height} stroke="#334155" strokeWidth="1.5" />
+            <g clipPath={`url(#${clipId})`}>
+              <polyline points={points} fill="none" stroke={stroke} strokeWidth="3" strokeLinejoin="round" />
+              {rows.map(([, , , x, y]) => <circle key={`${x}-${y}`} cx={toSvgX(x)} cy={toSvgY(y)} r="4" fill={stroke} stroke="#fff" strokeWidth="1.5" />)}
+            </g>
+            <text x={plot.left + plot.width - 4} y={toSvgY(0) - 6} textAnchor="end" fill="#be123c" fontSize="10">y = 0</text>
+            <text x={plot.left + plot.width - 2} y={plot.top + plot.height + 38} textAnchor="end" fill="#334155" fontSize="12">x</text>
+            <text x={plot.left - 30} y={plot.top + 6} fill="#334155" fontSize="12">y</text>
+          </svg>
+        </figure>
+      </div>
+    </ColorCard>
+  );
+};
+
 const GoodDeedsIllustration = ({ copy }: { copy: GraphCopy }) => {
   const milestones = [
     { week: 0, count: 1, x: 58, y: 198, radius: 18 },
@@ -738,6 +948,7 @@ const WorkedExample = ({
 const SmaFungsiEksponenPage = () => {
   const { language } = useLanguage();
   const copy = pickLang(graphTranslations, language);
+  const exponentGraphCopy = pickLang(exponentGraphSectionTranslations, language);
   const [base, setBase] = useState(2);
   const [baseCaseId, setBaseCaseId] = useState<BaseCaseId>("growth");
   const [horizontalShift, setHorizontalShift] = useState(0);
@@ -843,6 +1054,26 @@ const SmaFungsiEksponenPage = () => {
                   <li><CheckCircle2 className="mr-2 inline h-4 w-4 text-rose-200" /><InlineMath math="a>0" /> agar pangkat pecahan tetap real.</li>
                   <li><CheckCircle2 className="mr-2 inline h-4 w-4 text-rose-200" /><InlineMath math="a\ne1" /> agar fungsi tidak konstan.</li>
                   <li><CheckCircle2 className="mr-2 inline h-4 w-4 text-rose-200" /><InlineMath math="b\ne0" /> agar nilai awal tidak selalu nol.</li>
+                </ul>
+              </ColorCard>
+            </div>
+          </Accordion>
+
+          <Accordion title={exponentGraphCopy.title} eyebrow={exponentGraphCopy.eyebrow} icon={<BarChart3 className="h-5 w-5" />} tone="blue">
+            <div className="space-y-4">
+              <div className="grid gap-4 lg:grid-cols-2">
+                <ExponentialTableGraph kind="growth" copy={exponentGraphCopy} />
+                <ExponentialTableGraph kind="decay" copy={exponentGraphCopy} />
+              </div>
+              <ColorCard tone="violet">
+                <h3 className="mb-2 font-display text-base font-extrabold text-violet-100">{exponentGraphCopy.propertiesTitle}</h3>
+                <ul className="list-disc space-y-2 pl-5 font-body text-sm leading-relaxed text-white/85">
+                  <li>{exponentGraphCopy.domain}</li>
+                  <li>{exponentGraphCopy.range}</li>
+                  <li>{exponentGraphCopy.intercept}</li>
+                  <li>{exponentGraphCopy.asymptote}</li>
+                  <li>{exponentGraphCopy.growth}</li>
+                  <li>{exponentGraphCopy.decay}</li>
                 </ul>
               </ColorCard>
             </div>
