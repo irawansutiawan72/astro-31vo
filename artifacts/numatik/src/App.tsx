@@ -986,6 +986,13 @@ const SmaEksponenLogaritmaLatihanPage = lazy(
 const SmaFungsiEksponenLatihanPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaFungsiEksponenLatihanPage"),
 );
+const SmaBentukAkarLatihanPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaBentukAkarLatihanPage"),
+);
+const SmaPertidaksamaanEksponenLatihanPage = lazy(
+  () =>
+    import("./pages/ruang-untuk-guru/SmaPertidaksamaanEksponenLatihanPage"),
+);
 const SmaPersamaanEksponenLatihanPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaPersamaanEksponenLatihanPage"),
 );
@@ -4973,6 +4980,14 @@ const AppInner = () => {
                   <Route
                     path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/fungsi-eksponen"
                     element={<SmaFungsiEksponenLatihanPage />}
+                  />
+                  <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/bentuk-akar-dan-merasionalkan-penyebut"
+                    element={<SmaBentukAkarLatihanPage />}
+                  />
+                  <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/pertidaksamaan-eksponen"
+                    element={<SmaPertidaksamaanEksponenLatihanPage />}
                   />
                   <Route
                     path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"

@@ -361,8 +361,10 @@ const GEOMETRI_RUANG_SUBTOPICS: SmaSubtopic[] = [
 
 const SMA_PRACTICE_SUBTOPICS_WITH_CONTENT = new Set([
   "eksponen-dan-logaritma/sifat-sifat-eksponen",
+  "eksponen-dan-logaritma/bentuk-akar-dan-merasionalkan-penyebut",
   "eksponen-dan-logaritma/fungsi-eksponen",
   "eksponen-dan-logaritma/persamaan-eksponen",
+  "eksponen-dan-logaritma/pertidaksamaan-eksponen",
 ]);
 
 export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] => {
