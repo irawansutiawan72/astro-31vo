@@ -983,6 +983,9 @@ const SmaPenerapanIntegralVolumeBendaPutarPage = lazy(
 const SmaEksponenLogaritmaLatihanPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaEksponenLogaritmaLatihanPage"),
 );
+const SmaFungsiEksponenLatihanPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaFungsiEksponenLatihanPage"),
+);
 const SmaPersamaanEksponenLatihanPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaPersamaanEksponenLatihanPage"),
 );
@@ -4966,6 +4969,10 @@ const AppInner = () => {
                   <Route
                     path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/sifat-sifat-eksponen"
                     element={<SmaEksponenLogaritmaLatihanPage />}
+                  />
+                  <Route
+                    path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/fungsi-eksponen"
+                    element={<SmaFungsiEksponenLatihanPage />}
                   />
                   <Route
                     path="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma/persamaan-eksponen"

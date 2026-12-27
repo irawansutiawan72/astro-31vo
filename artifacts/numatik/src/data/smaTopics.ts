@@ -361,6 +361,7 @@ const GEOMETRI_RUANG_SUBTOPICS: SmaSubtopic[] = [
 
 const SMA_PRACTICE_SUBTOPICS_WITH_CONTENT = new Set([
   "eksponen-dan-logaritma/sifat-sifat-eksponen",
+  "eksponen-dan-logaritma/fungsi-eksponen",
   "eksponen-dan-logaritma/persamaan-eksponen",
 ]);
 
