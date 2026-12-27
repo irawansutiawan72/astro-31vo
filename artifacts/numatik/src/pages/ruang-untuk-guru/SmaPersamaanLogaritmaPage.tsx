@@ -1,10 +1,7 @@
-import { useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { type ReactNode } from "react";
 import {
   BookOpen,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Lightbulb,
   ListChecks,
   Puzzle,
@@ -16,7 +13,6 @@ import { BlockMath, InlineMath as KaTeXInlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
-import { playPopSound } from "@/hooks/useAudio";
 
 type Tone = "cyan" | "emerald" | "amber" | "violet" | "rose" | "blue";
 
@@ -94,100 +90,32 @@ const ExampleCard = ({
   </article>
 );
 
-const Accordion = ({
-  id,
+const ContentSection = ({
   title,
   eyebrow,
   icon,
   tone,
-  open,
-  onToggle,
   children,
 }: {
-  id: string;
   title: string;
   eyebrow: string;
   icon: ReactNode;
   tone: Tone;
-  open: boolean;
-  onToggle: (id: string) => void;
   children: ReactNode;
 }) => (
-  <section className="border-b border-white/15 pb-4 last:border-b-0">
-    <button
-      type="button"
-      onClick={() => onToggle(id)}
-      aria-expanded={open}
-      className="flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/35 px-4 py-4 text-left transition-colors hover:text-cyan-200"
-    >
-      <span className="flex min-w-0 items-center gap-3">
-        <span className={`shrink-0 ${toneAccent[tone]}`}>{icon}</span>
-        <span>
-          <span className="mb-1 block text-[10px] font-black uppercase tracking-[0.2em] text-white/45">{eyebrow}</span>
-          <span className={`font-display text-base font-bold md:text-lg ${toneAccent[tone]}`}>{title}</span>
-        </span>
-      </span>
-      {open ? <ChevronUp className="h-5 w-5 shrink-0 text-white/70" /> : <ChevronDown className="h-5 w-5 shrink-0 text-white/70" />}
-    </button>
-    {open && <div className="space-y-6 pb-6">{children}</div>}
+  <section className="space-y-4 border-b border-white/15 pb-6 last:border-b-0">
+    <div className="flex w-full items-center gap-4 rounded-xl border border-white/10 bg-slate-950/35 px-4 py-4">
+      <span className={`shrink-0 ${toneAccent[tone]}`}>{icon}</span>
+      <div>
+        <span className="mb-1 block text-[10px] font-black uppercase tracking-[0.2em] text-white/45">{eyebrow}</span>
+        <h2 className={`font-display text-base font-bold md:text-lg ${toneAccent[tone]}`}>{title}</h2>
+      </div>
+    </div>
+    <div className="space-y-6">{children}</div>
   </section>
 );
 
-const EquationAnimation = () => {
-  const steps = [
-    { title: "Baca bentuknya", left: "\\log_2(3x-1)", right: "3", note: "Cari nilai x yang membuat logaritma bernilai 3." },
-    { title: "Ubah 3 menjadi logaritma", left: "\\log_2(3x-1)", right: "\\log_2 2^3", note: "Nilai 3 adalah pangkat dari 2 pada ruas kanan." },
-    { title: "Samakan numerus", left: "3x-1", right: "8", note: "Basis sama, maka numerusnya sama." },
-    { title: "Selesaikan", left: "3x-1=8", right: "x=3", note: "Uji kembali: numerusnya 8, jadi valid." },
-  ];
-  const [step, setStep] = useState(0);
-  const current = steps[step];
-
-  return (
-    <div className="space-y-4 rounded-xl border border-white/10 bg-slate-950/40 p-4">
-      <div className="flex items-start gap-3">
-        <div className="text-cyan-200"><Rocket className="h-5 w-5" /></div>
-        <div>
-          <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-cyan-200/70">Animasi langkah demi langkah</p>
-          <h3 className="font-display text-lg font-bold text-white">Jembatan dari logaritma ke persamaan biasa</h3>
-        </div>
-      </div>
-      <div className="space-y-2 py-2 text-center">
-        <motion.div key={`left-${step}`} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-display text-xl font-black text-cyan-100 md:text-3xl">
-          <InlineMath math={current.left} />
-        </motion.div>
-        <span className="block font-display text-xl font-black text-yellow-200">=</span>
-        <motion.div key={`right-${step}`} initial={{ y: -12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-display text-xl font-black text-violet-100 md:text-3xl">
-          <InlineMath math={current.right} />
-        </motion.div>
-      </div>
-      <div className="text-center">
-        <p className="font-display text-sm font-bold text-yellow-100">{current.title}</p>
-        <p className="mt-1 font-body text-xs leading-relaxed text-white/65">{current.note}</p>
-      </div>
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <div className="flex gap-1.5">
-          {steps.map((item, index) => (
-            <button type="button" key={item.title} onClick={() => setStep(index)} aria-label={`Langkah ${index + 1}`} className={`h-2 rounded-full transition-all ${index === step ? "w-8 bg-cyan-300" : "w-3 bg-white/20"}`} />
-          ))}
-        </div>
-        <button type="button" onClick={() => { playPopSound(); setStep((value) => (value + 1) % steps.length); }} className="rounded-xl bg-cyan-300/15 px-3 py-2 font-body text-xs font-bold text-cyan-100 transition hover:bg-cyan-300/25">
-          {step === steps.length - 1 ? "Ulangi animasi" : "Langkah berikutnya"}
-        </button>
-      </div>
-    </div>
-  );
-};
-
 const SmaPersamaanLogaritmaPage = () => {
-  const allSections = ["meaning", "constant", "same-base", "different-base", "functional-base", "quadratic", "summary"];
-  const [expanded, setExpanded] = useState(allSections);
-  const toggle = (id: string) => {
-    playPopSound();
-    setExpanded((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
-  const isOpen = (id: string) => expanded.includes(id);
-
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
       <Starfield />
@@ -208,7 +136,7 @@ const SmaPersamaanLogaritmaPage = () => {
         </header>
 
         <div className="space-y-4">
-          <Accordion id="meaning" title="Mengenal persamaan logaritma" eyebrow="Sub-bab 1 · definisi dan syarat" icon={<Target className="h-5 w-5" />} tone="cyan" open={isOpen("meaning")} onToggle={toggle}>
+          <ContentSection title="Mengenal persamaan logaritma" eyebrow="Sub-bab 1 · definisi dan syarat" icon={<Target className="h-5 w-5" />} tone="cyan">
             <ColorCard tone="cyan">
               <div className="flex gap-3">
                 <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-yellow-200" />
@@ -247,15 +175,14 @@ const SmaPersamaanLogaritmaPage = () => {
                 <p className="text-violet-100"><strong>HP:</strong> <InlineMath math="\{-10,1\}" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="constant" title="Bentuk I · logaritma sama dengan konstanta" eyebrow="Sub-bab 2 · ubah ke bentuk eksponen" icon={<Rocket className="h-5 w-5" />} tone="emerald" open={isOpen("constant")} onToggle={toggle}>
+          <ContentSection title="Bentuk I · logaritma sama dengan konstanta" eyebrow="Sub-bab 2 · ubah ke bentuk eksponen" icon={<Rocket className="h-5 w-5" />} tone="emerald">
             <ColorCard tone="emerald">
               <p className="font-display text-base font-bold text-emerald-100">Ringkasan intisari</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-emerald-50/85">Jika satu logaritma disamakan dengan bilangan biasa, ubah bilangan itu menjadi pangkat dari basisnya. Cara ini membuat persoalan kembali menjadi persamaan aljabar.</p>
               <Formula tone="emerald">{"\\log_a f(x)=p\\quad\\Longleftrightarrow\\quad f(x)=a^p"}</Formula>
             </ColorCard>
-            <EquationAnimation />
             <div className="space-y-5">
               <ExampleCard number={1} difficulty="Mudah" tone="emerald" question={<>Tentukan <InlineMath math="x" /> dari <InlineMath math="\log_2(3x-1)=3" />.</>}>
                 <p>Gunakan hubungan logaritma dan eksponen:</p>
@@ -268,16 +195,16 @@ const SmaPersamaanLogaritmaPage = () => {
                 <p>Peroleh <InlineMath math="x^2-7x+6=0" />, sehingga <InlineMath math="x=1" /> atau <InlineMath math="x=6" />. Hanya <InlineMath math="x=6" /> yang memenuhi <InlineMath math="x>5" />.</p>
                 <p className="text-blue-100"><strong>HP:</strong> <InlineMath math="\{6\}" />.</p>
               </ExampleCard>
-              <ExampleCard number={3} difficulty="Sulit" tone="rose" question={<>Tentukan HP dari <InlineMath math="\log_3((x-1)(x+2))=\log_3 12" />.</>}>
+              <ExampleCard number={3} difficulty="Sulit" tone="rose" question={<>Tentukan HP dari <InlineMath math="\log_3((x-1)(x+2))=\log_3 4" />.</>}>
                 <p>Karena basis sama, samakan numerus. Syaratnya <InlineMath math="(x-1)(x+2)>0" />.</p>
-                <Formula tone="rose">{"(x-1)(x+2)=12\\Longrightarrow x^2+x-14=0\\Longrightarrow x=\\frac{-1\\pm\\sqrt{57}}2"}</Formula>
-                <p>Kedua akar membuat numerus bernilai <InlineMath math="12>0" />, sehingga keduanya sah.</p>
-                <p className="text-rose-100"><strong>HP:</strong> <InlineMath math="\left\{\frac{-1-\sqrt{57}}2,\frac{-1+\sqrt{57}}2\right\}" />.</p>
+                <Formula tone="rose">{"(x-1)(x+2)=4\\Longrightarrow x^2+x-6=0\\Longrightarrow(x+3)(x-2)=0"}</Formula>
+                <p>Diperoleh <InlineMath math="x=-3" /> atau <InlineMath math="x=2" />. Keduanya membuat numerus bernilai <InlineMath math="4>0" />, sehingga sah.</p>
+                <p className="text-rose-100"><strong>HP:</strong> <InlineMath math="\{-3,2\}" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="same-base" title="Bentuk II · basis sama, numerus berbeda" eyebrow="Sub-bab 3 · samakan isi logaritma" icon={<CheckCircle2 className="h-5 w-5" />} tone="blue" open={isOpen("same-base")} onToggle={toggle}>
+          <ContentSection title="Bentuk II · basis sama, numerus berbeda" eyebrow="Sub-bab 3 · samakan isi logaritma" icon={<CheckCircle2 className="h-5 w-5" />} tone="blue">
             <ColorCard tone="blue">
               <p className="font-display text-base font-bold text-blue-100">Ringkasan intisari</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-blue-50/85">Untuk basis yang sama dan memenuhi <InlineMath math="a>0,\ a\ne1" />, dua logaritma bernilai sama jika numerusnya sama. Namun, syarat positif pada kedua numerus tetap harus diperiksa.</p>
@@ -296,16 +223,16 @@ const SmaPersamaanLogaritmaPage = () => {
                 <Formula tone="blue">{"2x+1=9-x\\Longrightarrow3x=8\\Longrightarrow x=\\frac83"}</Formula>
                 <p>Cek domain: <InlineMath math="2(\frac83)+1>0" /> dan <InlineMath math="9-\frac83>0" />. Jadi <strong className="text-blue-100"><InlineMath math="HP=\{\frac83\}" /></strong>.</p>
               </ExampleCard>
-              <ExampleCard number={3} difficulty="Sulit" tone="violet" question={<>Tentukan HP dari <InlineMath math="\log_2(x^2-4x+3)=\log_2(2x-1)" />.</>}>
+              <ExampleCard number={3} difficulty="Sulit" tone="violet" question={<>Tentukan HP dari <InlineMath math="\log_2(x^2-4x+7)=\log_2(2x-1)" />.</>}>
                 <p>Samakan numerus lalu selesaikan kuadrat:</p>
-                <Formula tone="violet">{"x^2-4x+3=2x-1\\Longrightarrow x^2-6x+4=0\\Longrightarrow x=3\\pm\\sqrt5"}</Formula>
-                <p>Syarat <InlineMath math="2x-1>0" /> mengharuskan <InlineMath math="x>\frac12" />. Kedua akar memenuhi syarat dan membuat numerus positif.</p>
-                <p className="text-violet-100"><strong>HP:</strong> <InlineMath math="\{3-\sqrt5,3+\sqrt5\}" />.</p>
+                <Formula tone="violet">{"x^2-4x+7=2x-1\\Longrightarrow x^2-6x+8=0\\Longrightarrow(x-2)(x-4)=0"}</Formula>
+                <p>Diperoleh <InlineMath math="x=2" /> atau <InlineMath math="x=4" />. Keduanya memenuhi syarat <InlineMath math="2x-1>0" /> dan menghasilkan numerus positif.</p>
+                <p className="text-violet-100"><strong>HP:</strong> <InlineMath math="\{2,4\}" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="different-base" title="Bentuk III · numerus sama, basis berbeda" eyebrow="Sub-bab 4 · cari numerus yang tepat" icon={<Puzzle className="h-5 w-5" />} tone="amber" open={isOpen("different-base")} onToggle={toggle}>
+          <ContentSection title="Bentuk III · numerus sama, basis berbeda" eyebrow="Sub-bab 4 · cari numerus yang tepat" icon={<Puzzle className="h-5 w-5" />} tone="amber">
             <ColorCard tone="amber">
               <p className="font-display text-base font-bold text-amber-100">Ringkasan intisari</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-amber-50/85">Jika numerus yang sama dilogaritmakan dengan dua basis berbeda, nilainya sama hanya ketika numerus tersebut adalah <InlineMath math="1" />. Ini berasal dari fakta <InlineMath math="\log_a1=0" /> untuk semua basis yang valid.</p>
@@ -330,9 +257,9 @@ const SmaPersamaanLogaritmaPage = () => {
                 <p className="text-rose-100"><strong>HP:</strong> <InlineMath math="\{2\}" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="functional-base" title="Bentuk IV · numerus sama, basis berbentuk fungsi" eyebrow="Sub-bab 5 · periksa numerus dan samakan basis" icon={<Puzzle className="h-5 w-5" />} tone="amber" open={isOpen("functional-base")} onToggle={toggle}>
+          <ContentSection title="Bentuk IV · numerus sama, basis berbentuk fungsi" eyebrow="Sub-bab 5 · periksa numerus dan samakan basis" icon={<Puzzle className="h-5 w-5" />} tone="amber">
             <ColorCard tone="amber">
               <p className="font-display text-base font-bold text-amber-100">Dua kemungkinan yang harus diperiksa</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-amber-50/85">
@@ -355,17 +282,17 @@ const SmaPersamaanLogaritmaPage = () => {
                 <Formula tone="blue">{"x+3=2x\\Longrightarrow x=3"}</Formula>
                 <p>Nilai <InlineMath math="x=3" /> juga memenuhi domain. Jadi <strong className="text-blue-100"><InlineMath math="HP=\{1,2,3\}" /></strong>.</p>
               </ExampleCard>
-              <ExampleCard number={3} difficulty="Sulit" tone="violet" question={<>Tentukan HP dari <InlineMath math="\log_{x+2}(x^2-4x+5)=\log_{x^2+1}(x^2-4x+5)" />.</>}>
+              <ExampleCard number={3} difficulty="Sulit" tone="violet" question={<>Tentukan HP dari <InlineMath math="\log_{x+2}(x^2-4x+5)=\log_{x^2+2}(x^2-4x+5)" />.</>}>
                 <p>Numerus dapat ditulis <InlineMath math="(x-2)^2+1" />, sehingga selalu positif. Untuk kasus numerus sama dengan <InlineMath math="1" />:</p>
                 <Formula tone="violet">{"(x-2)^2+1=1\\Longrightarrow x=2"}</Formula>
                 <p>Untuk kasus numerus tidak sama dengan <InlineMath math="1" />, samakan kedua basis:</p>
-                <Formula tone="violet">{"x+2=x^2+1\\Longrightarrow x^2-x-1=0\\Longrightarrow x=\\frac{1\\pm\\sqrt5}{2}"}</Formula>
-                <p>Ketiga calon memenuhi syarat numerus dan basis. Jadi <strong className="text-violet-100"><InlineMath math="HP=\left\{2,\frac{1-\sqrt5}{2},\frac{1+\sqrt5}{2}\right\}" /></strong>.</p>
+                <Formula tone="violet">{"x+2=x^2+2\\Longrightarrow x^2-x=0\\Longrightarrow x=0\\text{ atau }x=1"}</Formula>
+                <p>Ketiga nilai <InlineMath math="x=0,1,2" /> memenuhi syarat numerus dan basis. Jadi <strong className="text-violet-100"><InlineMath math="HP=\{0,1,2\}" /></strong>.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="quadratic" title="Bentuk V · persamaan kuadrat dalam logaritma" eyebrow="Sub-bab 6 · substitusi variabel baru" icon={<ListChecks className="h-5 w-5" />} tone="violet" open={isOpen("quadratic")} onToggle={toggle}>
+          <ContentSection title="Bentuk V · persamaan kuadrat dalam logaritma" eyebrow="Sub-bab 6 · substitusi variabel baru" icon={<ListChecks className="h-5 w-5" />} tone="violet">
             <ColorCard tone="violet">
               <p className="font-display text-base font-bold text-violet-100">Ringkasan intisari</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-violet-50/85">Jika <InlineMath math="(\log_a x)^2" /> dan <InlineMath math="\log_a x" /> muncul bersama, jadikan <InlineMath math="p=\log_a x" />. Selesaikan persamaan kuadrat dalam <InlineMath math="p" />, lalu kembalikan setiap nilai <InlineMath math="p" /> ke bentuk <InlineMath math="x" />.</p>
@@ -385,16 +312,16 @@ const SmaPersamaanLogaritmaPage = () => {
                 <p>Balikkan satu per satu: <InlineMath math="\log_5x=1\Rightarrow x=5" /> dan <InlineMath math="\log_5x=5\Rightarrow x=5^5=3125" />.</p>
                 <p className="text-blue-100"><strong>HP:</strong> <InlineMath math="\{5,3125\}" />.</p>
               </ExampleCard>
-              <ExampleCard number={3} difficulty="Sulit" tone="rose" question={<>Tentukan HP dari <InlineMath math="2(\log_2x)^2-3\log_2x-2=0" />.</>}>
+              <ExampleCard number={3} difficulty="Sulit" tone="rose" question={<>Tentukan HP dari <InlineMath math="(\log_2x)^2-5\log_2x+6=0" />.</>}>
                 <p>Misalkan <InlineMath math="p=\log_2x" />:</p>
-                <Formula tone="rose">{"2p^2-3p-2=0\\Longrightarrow(2p+1)(p-2)=0\\Longrightarrow p=-\\frac12\\text{ atau }p=2"}</Formula>
-                <p>Untuk <InlineMath math="p=-\frac12" />, diperoleh <InlineMath math="x=2^{-1/2}=\frac1{\sqrt2}" />. Untuk <InlineMath math="p=2" />, diperoleh <InlineMath math="x=4" />.</p>
-                <p className="text-rose-100"><strong>HP:</strong> <InlineMath math="\left\{\frac1{\sqrt2},4\right\}" />.</p>
+                <Formula tone="rose">{"p^2-5p+6=0\\Longrightarrow(p-2)(p-3)=0\\Longrightarrow p=2\\text{ atau }p=3"}</Formula>
+                <p>Jika <InlineMath math="p=2" />, maka <InlineMath math="x=2^2=4" />. Jika <InlineMath math="p=3" />, maka <InlineMath math="x=2^3=8" />.</p>
+                <p className="text-rose-100"><strong>HP:</strong> <InlineMath math="\{4,8\}" />.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="summary" title="Peta konsep dan jebakan umum" eyebrow="Penutup · bekal mengajar" icon={<BookOpen className="h-5 w-5" />} tone="cyan" open={isOpen("summary")} onToggle={toggle}>
+          <ContentSection title="Peta konsep dan jebakan umum" eyebrow="Penutup · bekal mengajar" icon={<BookOpen className="h-5 w-5" />} tone="cyan">
             <div className="space-y-4 font-body text-sm leading-relaxed">
               <article className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
                 <h3 className="font-display font-bold text-cyan-100">Logaritma sama dengan konstanta</h3>
@@ -433,7 +360,7 @@ const SmaPersamaanLogaritmaPage = () => {
             <blockquote className="rounded-xl border-l-2 border-cyan-300 bg-slate-950/35 p-4 font-body text-sm leading-relaxed text-cyan-50">
               <strong>Pesan untuk guru:</strong> biasakan siswa menuliskan tiga kata kerja saat menyelesaikan soal: <strong>tulis syarat</strong>, <strong>ubah bentuk</strong>, dan <strong>uji kembali</strong>. Dengan begitu, mereka memahami alasan setiap langkah, bukan hanya menyalin hasil akhir.
             </blockquote>
-          </Accordion>
+          </ContentSection>
         </div>
 
         <ul className="mt-8 space-y-2 rounded-xl border border-white/10 bg-slate-950/35 p-4 text-center font-body text-sm text-white/60">

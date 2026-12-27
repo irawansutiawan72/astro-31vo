@@ -1,10 +1,8 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   BarChart3,
   BookOpen,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Lightbulb,
   Scale,
   Target,
@@ -18,13 +16,22 @@ import { playPopSound } from "@/hooks/useAudio";
 
 type Tone = "cyan" | "emerald" | "amber" | "violet" | "rose" | "blue";
 
-const toneClasses: Record<Tone, string> = {
-  cyan: "border-cyan-300/35 bg-cyan-400/10",
-  emerald: "border-emerald-300/35 bg-emerald-400/10",
-  amber: "border-amber-300/35 bg-amber-400/10",
-  violet: "border-violet-300/35 bg-violet-400/10",
-  rose: "border-rose-300/35 bg-rose-400/10",
-  blue: "border-blue-300/35 bg-blue-400/10",
+const toneAccent: Record<Tone, string> = {
+  cyan: "text-cyan-200",
+  emerald: "text-emerald-200",
+  amber: "text-amber-200",
+  violet: "text-violet-200",
+  rose: "text-rose-200",
+  blue: "text-blue-200",
+};
+
+const toneBorder: Record<Tone, string> = {
+  cyan: "border-cyan-300/50",
+  emerald: "border-emerald-300/50",
+  amber: "border-amber-300/50",
+  violet: "border-violet-300/50",
+  rose: "border-rose-300/50",
+  blue: "border-blue-300/50",
 };
 
 const toTeacherLogNotation = (math: string) =>
@@ -36,7 +43,7 @@ const toTeacherLogNotation = (math: string) =>
 const InlineMath = ({ math }: { math: string }) => <KaTeXInlineMath math={toTeacherLogNotation(math)} />;
 
 const Formula = ({ children, tone = "cyan" }: { children: string; tone?: Tone }) => (
-  <div className={`my-3 overflow-x-auto rounded-xl border px-4 py-3 text-center text-cyan-100 ${toneClasses[tone]}`}>
+  <div className={`my-3 overflow-x-auto rounded-lg bg-slate-950/35 px-4 py-2 text-center ${toneAccent[tone]}`}>
     <BlockMath math={toTeacherLogNotation(children)} />
   </div>
 );
@@ -44,13 +51,11 @@ const Formula = ({ children, tone = "cyan" }: { children: string; tone?: Tone })
 const ColorCard = ({
   tone = "cyan",
   children,
-  className = "",
 }: {
   tone?: Tone;
   children: ReactNode;
-  className?: string;
 }) => (
-  <div className={`rounded-2xl border p-4 shadow-lg shadow-black/10 ${toneClasses[tone]} ${className}`}>
+  <div className={`space-y-3 rounded-xl border border-white/10 border-l-2 bg-slate-950/40 p-4 pl-4 ${toneBorder[tone]}`}>
     {children}
   </div>
 );
@@ -68,116 +73,68 @@ const ExampleCard = ({
   question: ReactNode;
   children: ReactNode;
 }) => (
-  <div className={`rounded-2xl border p-4 ${toneClasses[tone]}`}>
-    <div className="mb-3 flex flex-wrap items-center gap-2">
-      <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-white">Contoh {number}</span>
-      <span className="rounded-full border border-white/15 bg-slate-950/25 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/65">{difficulty}</span>
+  <article className="space-y-3 rounded-xl border border-white/10 bg-slate-950/40 p-4">
+    <h3 className={`font-display text-base font-bold ${toneAccent[tone]}`}>Contoh {number} · {difficulty}</h3>
+    <div className="font-body text-sm leading-relaxed text-white">
+      <p className="mb-1 text-xs font-bold text-white/65">Soal</p>
+      {question}
     </div>
-    <div className="rounded-xl bg-slate-950/50 p-3 font-body text-sm leading-relaxed text-white">{question}</div>
-    <div className="mt-3 border-l-2 border-white/25 pl-3 font-body text-sm leading-relaxed text-white/80">
-      <p className="mb-2 text-[10px] font-black uppercase tracking-[0.18em] text-white/45">Pembahasan detail</p>
+    <div className="space-y-2 font-body text-sm leading-relaxed text-white/80">
+      <p className="text-xs font-bold text-white/65">Pembahasan detail</p>
       {children}
     </div>
-  </div>
+  </article>
 );
 
-const Accordion = ({
-  id,
+const ContentSection = ({
   title,
   eyebrow,
   icon,
   tone,
-  open,
-  onToggle,
   children,
 }: {
-  id: string;
   title: string;
   eyebrow: string;
   icon: ReactNode;
   tone: Tone;
-  open: boolean;
-  onToggle: (id: string) => void;
   children: ReactNode;
 }) => (
-  <section className={`overflow-hidden rounded-3xl border shadow-xl shadow-black/15 ${toneClasses[tone]}`}>
-    <button
-      type="button"
-      onClick={() => onToggle(id)}
-      aria-expanded={open}
-      className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-white/[0.04]"
-    >
-      <span className="flex min-w-0 items-center gap-3">
-        <span className="shrink-0 rounded-xl bg-white/10 p-2 text-white">{icon}</span>
-        <span>
-          <span className="mb-1 block text-[10px] font-black uppercase tracking-[0.2em] text-white/45">{eyebrow}</span>
-          <span className="font-display text-base font-bold text-white md:text-lg">{title}</span>
-        </span>
-      </span>
-      {open ? <ChevronUp className="h-5 w-5 shrink-0 text-white/70" /> : <ChevronDown className="h-5 w-5 shrink-0 text-white/70" />}
-    </button>
-    {open && <div className="space-y-4 px-5 pb-6">{children}</div>}
+  <section className="space-y-5 border-b border-white/15 pb-6 last:border-b-0">
+    <header className={`flex items-start gap-3 rounded-xl border border-white/10 border-l-4 bg-slate-950/35 px-4 py-4 ${toneBorder[tone]}`}>
+      <span className={`mt-0.5 shrink-0 ${toneAccent[tone]}`}>{icon}</span>
+      <div>
+        <span className="mb-1 block text-[10px] font-black uppercase tracking-[0.2em] text-white/45">{eyebrow}</span>
+        <h2 className={`font-display text-lg font-bold md:text-xl ${toneAccent[tone]}`}>{title}</h2>
+      </div>
+    </header>
+    <div className="space-y-6">{children}</div>
   </section>
 );
-
-const LogarithmGraph = ({ base }: { base: number }) => {
-  const points = useMemo(() => {
-    const xMin = 0.25;
-    const xMax = 8;
-    const yMin = -3;
-    const yMax = 3;
-    const left = 58;
-    const top = 20;
-    const width = 438;
-    const height = 200;
-    return Array.from({ length: 90 }, (_, index) => {
-      const x = xMin + ((xMax - xMin) * index) / 89;
-      const y = Math.log(x) / Math.log(base);
-      const px = left + ((x - xMin) / (xMax - xMin)) * width;
-      const py = top + height - ((Math.max(yMin, Math.min(yMax, y)) - yMin) / (yMax - yMin)) * height;
-      return `${px.toFixed(1)},${py.toFixed(1)}`;
-    }).join(" ");
-  }, [base]);
-
-  return (
-    <div className="rounded-2xl border border-cyan-300/20 bg-slate-950/40 p-3">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-body text-xs font-bold uppercase tracking-[0.16em] text-cyan-100/70">Visualisasi arah fungsi</p>
-        <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-xs text-white/75">{base > 1 ? "naik" : "turun"} · basis {base === 0.5 ? "½" : base}</span>
-      </div>
-      <svg viewBox="0 0 540 255" role="img" aria-label={`Grafik fungsi logaritma dengan basis ${base}`} className="h-auto w-full">
-        <path d="M58 220 H506 M58 20 V220" stroke="#94a3b8" strokeOpacity=".55" />
-        <path d="M58 120 H496" stroke="#64748b" strokeOpacity=".16" strokeDasharray="4 6" />
-        <path d="M114 20 V220" stroke="#64748b" strokeOpacity=".16" strokeDasharray="4 6" />
-        <polyline points={points} fill="none" stroke={base > 1 ? "#67e8f9" : "#f9a8d4"} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="114" cy="120" r="5" fill="#fde68a" stroke="#fff7ed" strokeWidth="2" />
-        <text x="124" y="113" fill="#fde68a" fontSize="11" fontWeight="700">(1, 0)</text>
-        <text x="498" y="239" fill="#cbd5e1" fontSize="11">x</text><text x="66" y="26" fill="#cbd5e1" fontSize="11">y</text>
-      </svg>
-      <p className="mt-1 text-center font-body text-xs leading-relaxed text-white/55">
-        Untuk <InlineMath math="a>1" />, grafik logaritma naik. Untuk <InlineMath math="0<a<1" />, grafiknya turun. Domainnya selalu <InlineMath math="x>0" />.
-      </p>
-    </div>
-  );
-};
 
 const CurveComparisonIllustration = () => {
   const [position, setPosition] = useState<"above" | "below">("above");
   const fIsAbove = position === "above";
-  const fY = fIsAbove ? 96 : 190;
-  const gY = fIsAbove ? 190 : 96;
+  const highY = 88;
+  const lowY = 160;
+  const fY = fIsAbove ? highY : lowY;
+  const gY = fIsAbove ? lowY : highY;
+  const highCurve = "M48 174 C120 151 190 132 266 112 C302 101 330 88 352 88 C404 88 448 75 488 65";
+  const lowCurve = "M48 82 C120 102 190 121 266 140 C302 150 330 160 352 160 C404 160 448 178 488 190";
+  const fCurve = fIsAbove ? highCurve : lowCurve;
+  const gCurve = fIsAbove ? lowCurve : highCurve;
+  const highLabelY = 74;
+  const lowLabelY = 197;
 
   return (
     <ColorCard tone="violet">
-      <div className="flex flex-col gap-4 md:flex-row md:items-start">
-        <div className="min-w-0 flex-1">
+      <div className="space-y-4">
+        <div>
           <div className="flex items-start gap-3">
             <Target className="mt-0.5 h-5 w-5 shrink-0 text-violet-200" />
             <div>
-              <p className="font-display text-base font-bold text-violet-100">Membandingkan isi logaritma</p>
+              <p className="font-display text-base font-bold text-violet-100">Membandingkan dua kurva logaritma</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-violet-50/85">
-                Pada <strong>x yang sama</strong>, kurva yang lebih tinggi memiliki nilai <InlineMath math="y" /> lebih besar.
-                Untuk logaritma, pastikan juga kedua isi logaritma positif sebelum membandingkan.
+                Untuk nilai <InlineMath math="x" /> yang sama, jika kurva <InlineMath math="f(x)" /> berada di atas kurva <InlineMath math="g(x)" />, maka <InlineMath math="f(x)>g(x)" />. Jika kurva <InlineMath math="f(x)" /> berada di bawah kurva <InlineMath math="g(x)" />, maka <InlineMath math="f(x)<g(x)" />. Pastikan kedua numerus logaritma positif sebelum membandingkan.
               </p>
             </div>
           </div>
@@ -186,29 +143,31 @@ const CurveComparisonIllustration = () => {
             <button type="button" onClick={() => { playPopSound(); setPosition("below"); }} className={`rounded-xl px-3 py-2 font-body text-xs font-bold transition ${!fIsAbove ? "bg-rose-300/25 text-rose-100" : "bg-white/10 text-white/60"}`}>f(x) di bawah g(x)</button>
           </div>
         </div>
-        <div className="w-full shrink-0 md:max-w-[390px]">
-          <svg viewBox="0 0 520 265" role="img" aria-label={fIsAbove ? "Kurva f berada di atas kurva g" : "Kurva f berada di bawah kurva g"} className="h-auto w-full rounded-2xl border border-white/10 bg-slate-950/45">
+        <div className="w-full">
+          <svg viewBox="0 0 520 265" role="img" aria-label={fIsAbove ? "Kurva f berada di atas kurva g" : "Kurva f berada di bawah kurva g"} className="h-auto w-full">
             <path d="M48 220 H488 M94 22 V220" stroke="#94a3b8" strokeOpacity=".6" />
             <path d="M94 42 V220 M180 42 V220 M266 42 V220 M352 42 V220 M438 42 V220" stroke="#64748b" strokeOpacity=".12" strokeDasharray="4 6" />
-            <path d="M48 171 C125 126 182 132 239 164 S355 203 488 74" fill="none" stroke="#a78bfa" strokeWidth="4" strokeLinecap="round" />
-            <path d="M48 84 C126 124 183 115 239 80 S356 72 488 164" fill="none" stroke="#67e8f9" strokeWidth="4" strokeLinecap="round" />
-            <text x="465" y="69" fill="#67e8f9" fontSize="13" fontWeight="800">f</text><text x="465" y="180" fill="#c4b5fd" fontSize="13" fontWeight="800">g</text>
+            <path d={fCurve} fill="none" stroke="#67e8f9" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={gCurve} fill="none" stroke="#a78bfa" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="465" y={fIsAbove ? highLabelY : lowLabelY} fill="#67e8f9" fontSize="13" fontWeight="800">f</text>
+            <text x="465" y={fIsAbove ? lowLabelY : highLabelY} fill="#c4b5fd" fontSize="13" fontWeight="800">g</text>
             <line x1="352" y1={fY} x2="352" y2={gY} stroke={fIsAbove ? "#86efac" : "#fda4af"} strokeWidth="3" strokeDasharray="6 5" />
             <circle cx="352" cy={fY} r="6" fill="#67e8f9" stroke="#ecfeff" strokeWidth="2" /><circle cx="352" cy={gY} r="6" fill="#a78bfa" stroke="#f5f3ff" strokeWidth="2" />
-            <text x="363" y={fY - 9} fill="#bae6fd" fontSize="12" fontWeight="700">f(x)</text><text x="363" y={gY + 17} fill="#ddd6fe" fontSize="12" fontWeight="700">g(x)</text>
+            <text x="363" y={fY - 9} fill="#bae6fd" fontSize="12" fontWeight="700">f(x)</text>
+            <text x="363" y={gY + 17} fill="#ddd6fe" fontSize="12" fontWeight="700">g(x)</text>
             <text x="358" y="237" fill="#cbd5e1" fontSize="11">x yang sama</text>
           </svg>
         </div>
       </div>
-      <div className={`mt-4 rounded-xl border px-4 py-3 font-body text-sm leading-relaxed ${fIsAbove ? "border-emerald-300/25 bg-emerald-300/10 text-emerald-50" : "border-rose-300/25 bg-rose-300/10 text-rose-50"}`}>
-        {fIsAbove ? <><strong>Kurva f lebih tinggi.</strong> Pada nilai <InlineMath math="x" /> yang sama, <InlineMath math="f(x)>g(x)" />.</> : <><strong>Kurva f lebih rendah.</strong> Pada nilai <InlineMath math="x" /> yang sama, <InlineMath math="f(x)<g(x)" />.</>}
-      </div>
+      <p className={`mt-4 border-l-2 pl-4 font-body text-sm leading-relaxed ${fIsAbove ? "border-emerald-300 text-emerald-50" : "border-rose-300 text-rose-50"}`}>
+        {fIsAbove ? <><strong>Saat ini kurva f(x) berada di atas kurva g(x).</strong> Jadi <InlineMath math="f(x)>g(x)" />.</> : <><strong>Saat ini kurva f(x) berada di bawah kurva g(x).</strong> Jadi <InlineMath math="f(x)<g(x)" />.</>}
+      </p>
     </ColorCard>
   );
 };
 
 const SignChart = () => (
-  <div className="overflow-x-auto rounded-2xl border border-amber-300/25 bg-slate-950/35 p-4">
+  <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-950/35 p-4">
     <p className="mb-3 font-body text-xs font-black uppercase tracking-[0.18em] text-amber-100/75">Pola tanda kuadrat</p>
     <div className="min-w-[560px] font-mono text-sm text-white/80">
       <div className="grid grid-cols-[90px_1fr] gap-3 border-b border-white/10 pb-2"><span>y</span><span className="flex justify-between"><span>−∞</span><span>y₁</span><span>y₂</span><span>+∞</span></span></div>
@@ -219,15 +178,6 @@ const SignChart = () => (
 );
 
 const SmaPertidaksamaanLogaritmaPage = () => {
-  const allSections = ["direction", "quadratic", "summary"];
-  const [expanded, setExpanded] = useState(allSections);
-  const [base, setBase] = useState(2);
-
-  const toggle = (id: string) => {
-    playPopSound();
-    setExpanded((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
-
   return (
     <div className="animation-submaterial-route sma-exponent-logarithm-route relative min-h-screen overflow-x-hidden bg-[#070b23] text-white">
       <Starfield />
@@ -246,24 +196,17 @@ const SmaPertidaksamaanLogaritmaPage = () => {
         </header>
 
         <div className="space-y-4">
-          <Accordion id="direction" title="Bentuk I · ikuti arah basisnya" eyebrow="Sub-bab 1 · aturan utama pertidaksamaan" icon={<Scale className="h-5 w-5" />} tone="cyan" open={expanded.includes("direction")} onToggle={toggle}>
+          <ContentSection title="Bentuk I · ikuti arah basisnya" eyebrow="Sub-bab 1 · aturan utama pertidaksamaan" icon={<Scale className="h-5 w-5" />} tone="cyan">
             <ColorCard tone="cyan">
               <div className="flex gap-3"><Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-yellow-200" /><div><p className="font-display text-base font-bold text-cyan-100">Ringkasan intisari</p><p className="mt-1 font-body text-sm leading-relaxed text-cyan-50/85">Fungsi logaritma dengan basis lebih besar dari <InlineMath math="1" /> bergerak naik. Jika basis berada di antara <InlineMath math="0" /> dan <InlineMath math="1" />, grafiknya bergerak turun. Selain itu, setiap isi logaritma wajib positif.</p></div></div>
               <Formula tone="cyan">{"\\begin{aligned} a>1 &:&& \\log_a f(x)>\\log_a g(x)\\Longleftrightarrow f(x)>g(x) \\\\ 0<a<1 &:&& \\log_a f(x)>\\log_a g(x)\\Longleftrightarrow f(x)<g(x) \\end{aligned}"}</Formula>
-              <blockquote className="rounded-xl border-l-4 border-yellow-300 bg-yellow-300/10 px-4 py-3 font-body text-sm leading-relaxed text-yellow-50"><strong>Tips:</strong> tulis dua syarat sebelum mulai: <InlineMath math="a>0,\ a\ne1" /> dan semua isi logaritma harus lebih besar dari <InlineMath math="0" />.</blockquote>
+              <blockquote className="border-l-2 border-yellow-300 pl-4 font-body text-sm leading-relaxed text-yellow-50"><strong>Tips:</strong> tulis dua syarat sebelum mulai: <InlineMath math="a>0,\ a\ne1" /> dan semua isi logaritma harus lebih besar dari <InlineMath math="0" />.</blockquote>
             </ColorCard>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => { playPopSound(); setBase(2); }} className={`rounded-xl px-3 py-2 font-body text-xs font-bold transition ${base > 1 ? "bg-cyan-300/25 text-cyan-100" : "bg-white/10 text-white/60"}`}>Basis 2 · naik</button>
-                  <button type="button" onClick={() => { playPopSound(); setBase(0.5); }} className={`rounded-xl px-3 py-2 font-body text-xs font-bold transition ${base < 1 ? "bg-pink-300/25 text-pink-100" : "bg-white/10 text-white/60"}`}>Basis ½ · turun</button>
-                </div>
-                <LogarithmGraph base={base} />
-              </div>
+            <div className="space-y-5">
               <ColorCard tone="blue">
                 <p className="font-display text-base font-bold text-blue-100">Tabel keputusan cepat</p>
-                <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
+                <div className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/35 p-2">
                   <table className="w-full min-w-[420px] text-left font-body text-xs"><thead className="bg-slate-950/45 text-blue-100"><tr><th className="px-3 py-3">Syarat basis</th><th className="px-3 py-3">Jika kiri &gt; kanan</th><th className="px-3 py-3">Arah isi logaritma</th></tr></thead>
                     <tbody className="text-white/75"><tr className="border-t border-white/10"><td className="px-3 py-3"><InlineMath math="a>1" /></td><td className="px-3 py-3"><InlineMath math="\log_a f>\log_a g" /></td><td className="px-3 py-3 font-bold text-emerald-200"><InlineMath math="f>g" /></td></tr><tr className="border-t border-white/10"><td className="px-3 py-3"><InlineMath math="0<a<1" /></td><td className="px-3 py-3"><InlineMath math="\log_a f>\log_a g" /></td><td className="px-3 py-3 font-bold text-rose-200"><InlineMath math="f<g" /></td></tr></tbody>
                   </table>
@@ -272,9 +215,7 @@ const SmaPertidaksamaanLogaritmaPage = () => {
               </ColorCard>
             </div>
 
-            <CurveComparisonIllustration />
-
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-5">
               <ExampleCard number={1} difficulty="Mudah" tone="emerald" question={<>Tentukan penyelesaian <InlineMath math="\log_2 x>3" />.</>}>
                 <p>Karena <InlineMath math="2>1" />, tanda tetap. Ubah ke bentuk eksponen:</p>
                 <Formula tone="emerald">{"x>2^3\\Rightarrow x>8"}</Formula>
@@ -291,18 +232,22 @@ const SmaPertidaksamaanLogaritmaPage = () => {
                 <p>Gabungkan dengan domain: <strong className="text-violet-100"><InlineMath math="\frac32<x<4" /></strong>.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="quadratic" title="Bentuk II · ubah menjadi pertidaksamaan kuadrat" eyebrow="Sub-bab 2 · substitusi dan garis bilangan" icon={<BarChart3 className="h-5 w-5" />} tone="amber" open={expanded.includes("quadratic")} onToggle={toggle}>
+          <ContentSection title="Bentuk II · ubah menjadi pertidaksamaan kuadrat" eyebrow="Sub-bab 2 · substitusi dan garis bilangan" icon={<BarChart3 className="h-5 w-5" />} tone="amber">
             <ColorCard tone="amber">
               <p className="font-display text-base font-bold text-amber-100">Ringkasan intisari</p>
               <p className="mt-1 font-body text-sm leading-relaxed text-amber-50/85">Jika <InlineMath math="(\log_a x)^2" /> dan <InlineMath math="\log_a x" /> muncul bersama, misalkan <InlineMath math="y=\log_a x" />. Selesaikan pertidaksamaan kuadrat dalam <InlineMath math="y" />, lalu kembalikan ke <InlineMath math="x" />. Domain awal tetap <InlineMath math="x>0" />.</p>
               <Formula tone="amber">{"p(\\log_a x)^2+q\\log_a x+r\\gtreqless0\\quad\\xrightarrow{\\ y=\\log_a x\\ }\\quad py^2+qy+r\\gtreqless0"}</Formula>
-              <div className="grid gap-3 desktop:grid-cols-3 phone-land:grid-cols-2"><div className="rounded-xl border border-white/10 bg-slate-950/25 p-3 text-sm text-white/75"><strong className="text-amber-100">1. Domain:</strong> pastikan <InlineMath math="x>0" />.</div><div className="rounded-xl border border-white/10 bg-slate-950/25 p-3 text-sm text-white/75"><strong className="text-amber-100">2. Substitusi:</strong> tetapkan <InlineMath math="y=\log_a x" />.</div><div className="rounded-xl border border-white/10 bg-slate-950/25 p-3 text-sm text-white/75"><strong className="text-amber-100">3. Kembali ke x:</strong> perhatikan apakah basis naik atau turun.</div></div>
-              <blockquote className="mt-4 rounded-xl border-l-4 border-rose-300 bg-rose-300/10 px-4 py-3 font-body text-sm leading-relaxed text-rose-50"><TriangleAlert className="mr-2 inline h-4 w-4 align-text-bottom" /> <strong>Catatan penting:</strong> saat menerjemahkan kembali dari <InlineMath math="y" /> ke <InlineMath math="x" />, basis <InlineMath math="a>1" /> mempertahankan arah, sedangkan <InlineMath math="0<a<1" /> membalik arah.</blockquote>
+              <ol className="space-y-2 font-body text-sm leading-relaxed text-white/75">
+                <li><strong className="text-amber-100">1. Domain:</strong> pastikan <InlineMath math="x>0" />.</li>
+                <li><strong className="text-amber-100">2. Substitusi:</strong> tetapkan <InlineMath math="y=\log_a x" />.</li>
+                <li><strong className="text-amber-100">3. Kembali ke x:</strong> perhatikan apakah basis naik atau turun.</li>
+              </ol>
+              <blockquote className="mt-4 border-l-2 border-rose-300 pl-4 font-body text-sm leading-relaxed text-rose-50"><TriangleAlert className="mr-2 inline h-4 w-4 align-text-bottom" /> <strong>Catatan penting:</strong> saat menerjemahkan kembali dari <InlineMath math="y" /> ke <InlineMath math="x" />, basis <InlineMath math="a>1" /> mempertahankan arah, sedangkan <InlineMath math="0<a<1" /> membalik arah.</blockquote>
             </ColorCard>
             <SignChart />
-            <div className="grid gap-4 desktop:grid-cols-3 phone-land:grid-cols-2">
+            <div className="space-y-5">
               <ExampleCard number={1} difficulty="Mudah" tone="emerald" question={<>Selesaikan <InlineMath math="(\log_2x)^2-3\log_2x+2\le0" />.</>}>
                 <p>Misalkan <InlineMath math="y=\log_2x" />:</p>
                 <Formula tone="emerald">{"y^2-3y+2\\le0\\Rightarrow(y-1)(y-2)\\le0\\Rightarrow1\\le y\\le2"}</Formula>
@@ -319,13 +264,19 @@ const SmaPertidaksamaanLogaritmaPage = () => {
                 <p>Basis pecahan membalik arah: <InlineMath math="y\le1\Rightarrow x\ge\frac12" /> dan <InlineMath math="y\ge2\Rightarrow0<x\le\frac14" />. Jadi <strong className="text-rose-100"><InlineMath math="0<x\le\frac14" /> atau <InlineMath math="x\ge\frac12" /></strong>.</p>
               </ExampleCard>
             </div>
-          </Accordion>
+          </ContentSection>
 
-          <Accordion id="summary" title="Peta konsep dan jebakan umum" eyebrow="Penutup · bekal mengajar" icon={<BookOpen className="h-5 w-5" />} tone="violet" open={expanded.includes("summary")} onToggle={toggle}>
-            <div className="overflow-x-auto rounded-2xl border border-white/10"><table className="w-full min-w-[720px] text-left font-body text-sm"><thead className="bg-slate-950/60 text-cyan-100"><tr><th className="px-4 py-3">Situasi</th><th className="px-4 py-3">Langkah utama</th><th className="px-4 py-3">Pengingat</th></tr></thead><tbody className="text-white/75">{[["Basis naik", "$a>1$", "Tanda tetap"],["Basis turun", "$0<a<1$", "Tanda berbalik"],["Isi logaritma", "$f(x)>0$", "Syarat domain"],["Bentuk kuadrat", "$y=\\log_a x$", "Kembali ke x dengan arah basis"]].map(([situation, step, note], index) => <tr key={situation} className={`border-t border-white/5 ${index % 2 === 0 ? "bg-white/[0.025]" : ""}`}><td className="px-4 py-3 font-semibold text-white">{situation}</td><td className="px-4 py-3 text-cyan-100"><InlineMath math={step.slice(1, -1)} /></td><td className="px-4 py-3">{note}</td></tr>)}</tbody></table></div>
-            <div className="grid gap-3 desktop:grid-cols-3 phone-land:grid-cols-2"><ColorCard tone="rose"><p className="font-bold text-rose-100">Jangan lupa domain</p><p className="mt-2 text-sm leading-relaxed text-white/70">Isi setiap logaritma harus positif, bukan sekadar hasil akhir yang terlihat benar.</p></ColorCard><ColorCard tone="amber"><p className="font-bold text-amber-100">Cek arah basis</p><p className="mt-2 text-sm leading-relaxed text-white/70">Basis di antara <InlineMath math="0" /> dan <InlineMath math="1" /> membuat tanda perbandingan berbalik.</p></ColorCard><ColorCard tone="emerald"><p className="font-bold text-emerald-100">Uji kembali</p><p className="mt-2 text-sm leading-relaxed text-white/70">Masukkan titik uji dari interval jawaban ke bentuk logaritma semula.</p></ColorCard></div>
-            <blockquote className="rounded-2xl border border-cyan-300/25 bg-cyan-300/10 p-4 font-body text-sm leading-relaxed text-cyan-50"><strong>Pesan untuk guru:</strong> biasakan siswa menulis “domain dahulu, arah basis kemudian”. Urutan ini membuat kesalahan tanda dan nilai yang tidak boleh masuk menjadi lebih mudah terlihat.</blockquote>
-          </Accordion>
+          <CurveComparisonIllustration />
+
+          <ContentSection title="Peta konsep dan jebakan umum" eyebrow="Penutup · bekal mengajar" icon={<BookOpen className="h-5 w-5" />} tone="violet">
+            <div className="overflow-x-auto rounded-xl border border-white/10 bg-slate-950/40 p-2"><table className="w-full min-w-[720px] text-left font-body text-sm"><thead className="bg-slate-950/60 text-cyan-100"><tr><th className="px-4 py-3">Situasi</th><th className="px-4 py-3">Langkah utama</th><th className="px-4 py-3">Pengingat</th></tr></thead><tbody className="text-white/75">{[["Basis naik", "$a>1$", "Tanda tetap"],["Basis turun", "$0<a<1$", "Tanda berbalik"],["Isi logaritma", "$f(x)>0$", "Syarat domain"],["Bentuk kuadrat", "$y=\\log_a x$", "Kembali ke x dengan arah basis"]].map(([situation, step, note], index) => <tr key={situation} className={`border-t border-white/5 ${index % 2 === 0 ? "bg-white/[0.025]" : ""}`}><td className="px-4 py-3 font-semibold text-white">{situation}</td><td className="px-4 py-3 text-cyan-100"><InlineMath math={step.slice(1, -1)} /></td><td className="px-4 py-3">{note}</td></tr>)}</tbody></table></div>
+            <div className="space-y-4">
+              <ColorCard tone="rose"><p className="font-bold text-rose-100">Jangan lupa domain</p><p className="mt-2 text-sm leading-relaxed text-white/70">Isi setiap logaritma harus positif, bukan sekadar hasil akhir yang terlihat benar.</p></ColorCard>
+              <ColorCard tone="amber"><p className="font-bold text-amber-100">Cek arah basis</p><p className="mt-2 text-sm leading-relaxed text-white/70">Basis di antara <InlineMath math="0" /> dan <InlineMath math="1" /> membuat tanda perbandingan berbalik.</p></ColorCard>
+              <ColorCard tone="emerald"><p className="font-bold text-emerald-100">Uji kembali</p><p className="mt-2 text-sm leading-relaxed text-white/70">Masukkan titik uji dari interval jawaban ke bentuk logaritma semula.</p></ColorCard>
+            </div>
+            <blockquote className="rounded-xl border border-white/10 border-l-2 border-cyan-300 bg-slate-950/35 p-4 font-body text-sm leading-relaxed text-cyan-50"><strong>Pesan untuk guru:</strong> biasakan siswa menulis “domain dahulu, arah basis kemudian”. Urutan ini membuat kesalahan tanda dan nilai yang tidak boleh masuk menjadi lebih mudah terlihat.</blockquote>
+          </ContentSection>
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3 text-center font-body text-xs text-white/45"><span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">Cek domain</span><span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">Cek basis</span><span className="rounded-full border border-white/10 bg-white/5 px-4 py-2">Uji kembali</span></div>
