@@ -297,7 +297,8 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isLightTheme = theme !== "dark" && theme !== "ocean";
-  const [activeTab, setActiveTab] = useState<"materi" | "contoh" | "dasar">("dasar");
+  const useCoolFormulaTheme = title.toLowerCase().includes("bilangan berpangkat") && isLightTheme;
+  const [activeTab, setActiveTab] = useState<"materi" | "contoh" | "dasar">("materi");
   /* PG & PGK: stores selected letter (A/B/C/D) per soal.no */
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   /* PGK modern: stores selected statement indices per soal.no */
@@ -607,22 +608,29 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                           return (
                             <div key={i} className="my-4 relative">
                               <div className="absolute inset-0 rounded-xl blur-sm opacity-20"
-                                style={{ background: "linear-gradient(135deg, #f59e0b, #d97706)" }} />
+                                style={{
+                                  background: useCoolFormulaTheme
+                                    ? "linear-gradient(135deg, #38bdf8, #6366f1)"
+                                    : "linear-gradient(135deg, #f59e0b, #d97706)",
+                                }} />
                               <div className="relative px-5 py-4 rounded-xl text-center border"
                                 style={{
-                                  background: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(217,119,6,0.06))",
-                                  borderColor: "rgba(245,158,11,0.35)",
+                                  background: useCoolFormulaTheme
+                                    ? "linear-gradient(135deg, rgba(224,242,254,0.92), rgba(238,242,255,0.88))"
+                                    : "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(217,119,6,0.06))",
+                                  borderColor: useCoolFormulaTheme ? "rgba(59,130,246,0.35)" : "rgba(245,158,11,0.35)",
                                 }}>
                                 <div className="flex items-center justify-center gap-1.5 mb-2">
                                   <div className="h-px flex-1 max-w-[40px]"
-                                    style={{ background: "rgba(245,158,11,0.4)" }} />
+                                    style={{ background: useCoolFormulaTheme ? "rgba(59,130,246,0.4)" : "rgba(245,158,11,0.4)" }} />
                                   <span className="text-[9px] font-bold tracking-widest uppercase"
-                                    style={{ color: isLightTheme ? "#111827" : "#fbbf24" }}>⭐ Rumus Penting</span>
+                                    style={{ color: useCoolFormulaTheme ? "#1d4ed8" : isLightTheme ? "#111827" : "#fbbf24" }}>⭐ Rumus Penting</span>
                                   <div className="h-px flex-1 max-w-[40px]"
-                                    style={{ background: "rgba(245,158,11,0.4)" }} />
+                                    style={{ background: useCoolFormulaTheme ? "rgba(59,130,246,0.4)" : "rgba(245,158,11,0.4)" }} />
                                 </div>
                                 <span
-                                  className={`text-base font-bold ${isLightTheme ? "text-gray-900" : "text-white"}`}
+                                  className={`inline-block rounded-lg px-3 py-1 text-base font-bold ${isLightTheme ? "text-gray-900" : "text-white"}`}
+                                  style={useCoolFormulaTheme ? { backgroundColor: "rgba(219,234,254,0.95)" } : undefined}
                                 >
                                   {contentRenderer(trimmed)}
                                 </span>

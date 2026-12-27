@@ -111,6 +111,21 @@ const SenilaiRingkasan = (
         <p className="font-body text-sm text-white/80 leading-relaxed">
           Pada perbandingan senilai, rasio antara dua besaran selalu konstan (tetap). Sehingga ketika salah satu berubah, yang lain berubah secara proporsional.
         </p>
+        <div className="overflow-x-auto">
+          <table className="w-full font-body text-sm border-collapse">
+            <thead>
+              <tr className="bg-green-500/20">
+                <th className="px-3 py-2 text-green-300 text-left border border-green-500/30">Besaran A (naik ↑)</th>
+                <th className="px-3 py-2 text-green-300 text-left border border-green-500/30">Besaran B (naik ↑)</th>
+              </tr>
+            </thead>
+            <tbody className="text-white/70">
+              <tr className="border border-green-500/20"><td className="px-3 py-2">Jumlah barang dibeli</td><td className="px-3 py-2">Total harga</td></tr>
+              <tr className="border border-green-500/20 bg-slate-800/30"><td className="px-3 py-2">Lama bekerja (jam)</td><td className="px-3 py-2">Jumlah produk yang dibuat</td></tr>
+              <tr className="border border-green-500/20"><td className="px-3 py-2">Jumlah bahan bakar</td><td className="px-3 py-2">Jarak yang ditempuh</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-4">
           <p className="font-body text-sm font-semibold text-green-300">Rumus Perbandingan Senilai:</p>
           <div className="overflow-x-auto">
@@ -144,21 +159,6 @@ const SenilaiRingkasan = (
             Di mana <InlineMath math="a" /> dan <InlineMath math="b" /> adalah dua besaran yang bergerak searah (senilai).
           </p>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full font-body text-sm border-collapse">
-            <thead>
-              <tr className="bg-green-500/20">
-                <th className="px-3 py-2 text-green-300 text-left border border-green-500/30">Besaran A (naik ↑)</th>
-                <th className="px-3 py-2 text-green-300 text-left border border-green-500/30">Besaran B (naik ↑)</th>
-              </tr>
-            </thead>
-            <tbody className="text-white/70">
-              <tr className="border border-green-500/20"><td className="px-3 py-2">Jumlah barang dibeli</td><td className="px-3 py-2">Total harga</td></tr>
-              <tr className="border border-green-500/20 bg-slate-800/30"><td className="px-3 py-2">Lama bekerja (jam)</td><td className="px-3 py-2">Jumlah produk yang dibuat</td></tr>
-              <tr className="border border-green-500/20"><td className="px-3 py-2">Jumlah bahan bakar</td><td className="px-3 py-2">Jarak yang ditempuh</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </div>
 
@@ -172,6 +172,21 @@ const SenilaiRingkasan = (
         <p className="font-body text-sm text-white/80 leading-relaxed">
           Pada perbandingan berbalik nilai, hasil kali kedua besaran selalu konstan. Artinya, saat satu naik dua kali lipat, yang lain turun menjadi setengahnya.
         </p>
+        <div className="overflow-x-auto">
+          <table className="w-full font-body text-sm border-collapse">
+            <thead>
+              <tr className="bg-red-500/20">
+                <th className="px-3 py-2 text-red-300 text-left border border-red-500/30">Besaran A (naik ↑)</th>
+                <th className="px-3 py-2 text-red-300 text-left border border-red-500/30">Besaran B (turun ↓)</th>
+              </tr>
+            </thead>
+            <tbody className="text-white/70">
+              <tr className="border border-red-500/20"><td className="px-3 py-2">Jumlah pekerja</td><td className="px-3 py-2">Waktu penyelesaian proyek</td></tr>
+              <tr className="border border-red-500/20 bg-slate-800/30"><td className="px-3 py-2">Kecepatan kendaraan</td><td className="px-3 py-2">Waktu tempuh perjalanan</td></tr>
+              <tr className="border border-red-500/20"><td className="px-3 py-2">Jumlah hewan ternak</td><td className="px-3 py-2">Durasi persediaan pakan</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 space-y-4">
           <p className="font-body text-sm font-semibold text-red-300">Rumus Perbandingan Berbalik Nilai:</p>
           <div className="overflow-x-auto">
@@ -202,7 +217,6 @@ const SenilaiRingkasan = (
                   <span className="font-body font-bold text-white text-base"><InlineMath math="a" /></span>
                 </div>
                 <div className="flex-1 border-t-4 border-dashed border-yellow-400 relative flex items-center justify-center">
-                  <span className="absolute font-body text-[9px] text-yellow-300 -top-3">sejajar</span>
                 </div>
                 <div className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center flex-1 shadow-lg shadow-green-900/30">
                   <span className="font-body font-bold text-white text-base"><InlineMath math="b" /></span>
@@ -213,7 +227,6 @@ const SenilaiRingkasan = (
                   <span className="font-body font-bold text-white text-base"><InlineMath math="c" /></span>
                 </div>
                 <div className="flex-1 border-t-4 border-dashed border-yellow-400 relative flex items-center justify-center">
-                  <span className="absolute font-body text-[9px] text-yellow-300 -top-3">sejajar</span>
                 </div>
                 <div className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center flex-1 shadow-lg shadow-blue-900/30">
                   <span className="font-body font-bold text-white text-base"><InlineMath math="d" /></span>
@@ -227,21 +240,6 @@ const SenilaiRingkasan = (
           <p className="font-body text-xs text-white/60">
             Besaran A dikalikan sejajar, Besaran B dikalikan sejajar — hasilnya selalu sama (konstan).
           </p>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full font-body text-sm border-collapse">
-            <thead>
-              <tr className="bg-red-500/20">
-                <th className="px-3 py-2 text-red-300 text-left border border-red-500/30">Besaran A (naik ↑)</th>
-                <th className="px-3 py-2 text-red-300 text-left border border-red-500/30">Besaran B (turun ↓)</th>
-              </tr>
-            </thead>
-            <tbody className="text-white/70">
-              <tr className="border border-red-500/20"><td className="px-3 py-2">Jumlah pekerja</td><td className="px-3 py-2">Waktu penyelesaian proyek</td></tr>
-              <tr className="border border-red-500/20 bg-slate-800/30"><td className="px-3 py-2">Kecepatan kendaraan</td><td className="px-3 py-2">Waktu tempuh perjalanan</td></tr>
-              <tr className="border border-red-500/20"><td className="px-3 py-2">Jumlah hewan ternak</td><td className="px-3 py-2">Durasi persediaan pakan</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </div>
@@ -294,9 +292,12 @@ const BertingkatRingkasan = (
       <div className="min-w-0 px-3 pb-5 space-y-3 sm:px-5">
         <div className="min-w-0 bg-green-500/10 border border-green-500/30 rounded-lg p-3 space-y-3 sm:p-4">
       <div className="min-w-0 bg-slate-900/50 rounded p-2 sm:p-3">
-        <div className="min-w-0 overflow-x-auto text-[11px] sm:text-sm">
-          <BlockMath math="\begin{gathered}\text{Nilai}_x = \\ \frac{\text{rasio}_x}{\text{jumlah/selisih rasio}} \\ \times \\ \text{jumlah/selisih yang diketahui}\end{gathered}" />
+        <div className="min-w-0 text-sm">
+          <BlockMath math="\text{Nilai}_x = \frac{r_x}{R} \times N_R" />
             </div>
+        <p className="text-center font-body text-[11px] leading-relaxed text-white/70">
+          <InlineMath math="r_x" /> = angka rasio bagian yang dicari; <InlineMath math="R" /> = jumlah atau selisih rasio; <InlineMath math="N_R" /> = jumlah atau selisih yang diketahui.
+        </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-body text-xs text-white/70">
             <div className="bg-slate-800/50 rounded p-2">

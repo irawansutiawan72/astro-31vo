@@ -12847,6 +12847,11 @@ html.light-mode .pola-geometri-materi-route .katex {
   height: auto;
 }
 
+.tka-pemantapan .katex svg {
+  max-width: none;
+  height: inherit;
+}
+
 .tka-pemantapan table {
   max-width: 100%;
 }
