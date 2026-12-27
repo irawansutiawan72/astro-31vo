@@ -60,7 +60,7 @@ const CrossMultiplicationDiagram = () => {
   }, []);
 
   return (
-    <div ref={diagramRef} className="relative grid min-w-0 w-full max-w-sm grid-cols-2 grid-rows-2" style={{ height: 140 }}>
+    <div ref={diagramRef} className="relative min-w-0 w-full max-w-sm" style={{ height: 140 }}>
       {lines && (
         <svg
           className="pointer-events-none absolute inset-0 z-0 h-full w-full"
@@ -72,24 +72,26 @@ const CrossMultiplicationDiagram = () => {
           <line {...lines.cb} stroke="#ef4444" strokeWidth="2" strokeDasharray="6 6" strokeLinecap="round" />
         </svg>
       )}
-      <div className="relative z-10 ml-[20%] flex flex-col items-center justify-center justify-self-start">
-        <div ref={aRef} className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
-          <span className="font-body font-bold text-white text-base"><InlineMath math="a" /></span>
+      <div className="grid h-full grid-cols-2 grid-rows-2">
+        <div className="relative z-10 ml-[20%] flex flex-col items-center justify-center justify-self-start">
+          <div ref={aRef} className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
+            <span className="font-body font-bold text-white text-base"><InlineMath math="a" /></span>
+          </div>
         </div>
-      </div>
-      <div className="relative z-10 mr-[20%] flex flex-col items-center justify-center justify-self-end">
-        <div ref={bRef} className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
-          <span className="font-body font-bold text-white text-base"><InlineMath math="b" /></span>
+        <div className="relative z-10 mr-[20%] flex flex-col items-center justify-center justify-self-end">
+          <div ref={bRef} className="bg-green-600/40 border-2 border-green-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-green-900/30">
+            <span className="font-body font-bold text-white text-base"><InlineMath math="b" /></span>
+          </div>
         </div>
-      </div>
-      <div className="relative z-10 ml-[20%] flex flex-col items-center justify-center justify-self-start">
-        <div ref={cRef} className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
-          <span className="font-body font-bold text-white text-base"><InlineMath math="c" /></span>
+        <div className="relative z-10 ml-[20%] flex flex-col items-center justify-center justify-self-start">
+          <div ref={cRef} className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
+            <span className="font-body font-bold text-white text-base"><InlineMath math="c" /></span>
+          </div>
         </div>
-      </div>
-      <div className="relative z-10 mr-[20%] flex flex-col items-center justify-center justify-self-end">
-        <div ref={dRef} className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
-          <span className="font-body font-bold text-white text-base"><InlineMath math="d" /></span>
+        <div className="relative z-10 mr-[20%] flex flex-col items-center justify-center justify-self-end">
+          <div ref={dRef} className="bg-blue-600/40 border-2 border-blue-400/70 rounded-lg px-5 py-3 text-center shadow-lg shadow-blue-900/30">
+            <span className="font-body font-bold text-white text-base"><InlineMath math="d" /></span>
+          </div>
         </div>
       </div>
     </div>
@@ -289,11 +291,11 @@ const BertingkatRingkasan = (
         <svg className="w-5 h-5 text-green-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
         <span className="font-body font-semibold text-white">Rumus Proporsi yang Dicari</span>
       </div>
-      <div className="px-5 pb-5 space-y-3">
-        <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
-          <div className="bg-slate-900/50 rounded p-2 sm:p-3">
-            <div className="overflow-x-auto text-xs sm:text-sm">
-              <BlockMath math="\begin{gathered}\text{Nilai}_x = \\ \frac{\text{rasio}_x}{\text{jumlah/selisih rasio}} \\ \times \text{jumlah/selisih yang diketahui}\end{gathered}" />
+      <div className="min-w-0 px-3 pb-5 space-y-3 sm:px-5">
+        <div className="min-w-0 bg-green-500/10 border border-green-500/30 rounded-lg p-3 space-y-3 sm:p-4">
+      <div className="min-w-0 bg-slate-900/50 rounded p-2 sm:p-3">
+        <div className="min-w-0 overflow-x-auto text-[11px] sm:text-sm">
+          <BlockMath math="\begin{gathered}\text{Nilai}_x = \\ \frac{\text{rasio}_x}{\text{jumlah/selisih rasio}} \\ \times \\ \text{jumlah/selisih yang diketahui}\end{gathered}" />
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-body text-xs text-white/70">
