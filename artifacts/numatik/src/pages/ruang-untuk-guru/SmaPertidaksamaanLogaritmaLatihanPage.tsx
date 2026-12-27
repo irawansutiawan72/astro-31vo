@@ -24,15 +24,15 @@ const id = {
   selectedCount: (selected: number, total: number) =>
     `${selected} dari ${total} dipilih`,
   prompts: [
-    "Perhatikan pertidaksamaan [[\\log_3(2x+3)<2]]. Himpunan nilai [[x]] yang memenuhinya adalah …",
+    "Perhatikan pertidaksamaan [[{}^{3}\\log(2x+3)<2]]. Himpunan nilai [[x]] yang memenuhinya adalah …",
     "Apabila diketahui [[\\log(5x+20)>2]], maka nilai [[x]] haruslah …",
-    "Tentukan penyelesaian yang tepat untuk pertidaksamaan [[\\log_{\\frac{1}{2}}(3x+4)<-3]].",
+    "Tentukan penyelesaian yang tepat untuk pertidaksamaan [[{}^{\\frac{1}{2}}\\log(3x+4)<-3]].",
     "Agar [[\\log(x+8)<\\log(3x-4)]] bernilai benar, maka [[x]] harus memenuhi …",
-    "Cermati pertidaksamaan [[\\log_2(x^2)>\\log_2(6x-9)]]. Pertidaksamaan tersebut dipenuhi oleh …",
-    "Diberikan [[\\log_5(x^2+2x-3)\\leq\\log_5(4x+5)]]. Pertidaksamaan ini berlaku untuk …",
-    "Berapakah batas nilai [[x]] yang memenuhi [[(\\log_{3} x)^2-4\\cdot\\log_{3} x+3<0]]?",
-    "Pertidaksamaan [[\\log_{3} x-6\\cdot\\log_{x} 3-1<0]] akan bernilai benar apabila …",
-    "Carilah himpunan penyelesaian dari [[1+\\frac{3}{\\log_{2} x}-\\frac{6}{\\log_{2} x-2}<0]].",
+    "Cermati pertidaksamaan [[{}^{2}\\log(x^2)>{}^{2}\\log(6x-9)]]. Pertidaksamaan tersebut dipenuhi oleh …",
+    "Diberikan [[{}^{5}\\log(x^2+2x-3)\\leq{}^{5}\\log(4x+5)]]. Pertidaksamaan ini berlaku untuk …",
+    "Berapakah batas nilai [[x]] yang memenuhi [[({}^{3}\\log x)^2-4\\cdot{}^{3}\\log x+3<0]]?",
+    "Pertidaksamaan [[{}^{3}\\log x-6\\cdot{}^{x}\\log 3-1<0]] akan bernilai benar apabila …",
+    "Carilah himpunan penyelesaian dari [[1+\\frac{3}{{}^{2}\\log x}-\\frac{6}{{}^{2}\\log x-2}<0]].",
   ],
 };
 
@@ -53,15 +53,15 @@ const en: T = {
   chooseOption: (label) => `Option ${label}`,
   selectedCount: (selected, total) => `${selected} of ${total} selected`,
   prompts: [
-    "Consider the inequality [[\\log_3(2x+3)<2]]. The set of values of [[x]] satisfying it is …",
+    "Consider the inequality [[{}^{3}\\log(2x+3)<2]]. The set of values of [[x]] satisfying it is …",
     "If [[\\log(5x+20)>2]], then [[x]] must be …",
-    "Find the solution to the inequality [[\\log_{\\frac{1}{2}}(3x+4)<-3]].",
+    "Find the solution to the inequality [[{}^{\\frac{1}{2}}\\log(3x+4)<-3]].",
     "For [[\\log(x+8)<\\log(3x-4)]] to be true, [[x]] must satisfy …",
-    "Consider the inequality [[\\log_2(x^2)>\\log_2(6x-9)]]. It is satisfied by …",
-    "Given [[\\log_5(x^2+2x-3)\\leq\\log_5(4x+5)]], the inequality holds for …",
-    "What bounds on [[x]] satisfy [[(\\log_{3} x)^2-4\\cdot\\log_{3} x+3<0]]?",
-    "The inequality [[\\log_{3} x-6\\cdot\\log_{x} 3-1<0]] is true when …",
-    "Find the solution set of [[1+\\frac{3}{\\log_{2} x}-\\frac{6}{\\log_{2} x-2}<0]].",
+    "Consider the inequality [[{}^{2}\\log(x^2)>{}^{2}\\log(6x-9)]]. It is satisfied by …",
+    "Given [[{}^{5}\\log(x^2+2x-3)\\leq{}^{5}\\log(4x+5)]], the inequality holds for …",
+    "What bounds on [[x]] satisfy [[({}^{3}\\log x)^2-4\\cdot{}^{3}\\log x+3<0]]?",
+    "The inequality [[{}^{3}\\log x-6\\cdot{}^{x}\\log 3-1<0]] is true when …",
+    "Find the solution set of [[1+\\frac{3}{{}^{2}\\log x}-\\frac{6}{{}^{2}\\log x-2}<0]].",
   ],
 };
 
@@ -80,15 +80,15 @@ const msMY: T = {
   chooseOption: (label) => `Pilihan ${label}`,
   selectedCount: (selected, total) => `${selected} daripada ${total} dipilih`,
   prompts: [
-    "Perhatikan ketaksamaan [[\\log_3(2x+3)<2]]. Set nilai [[x]] yang memenuhinya ialah …",
+    "Perhatikan ketaksamaan [[{}^{3}\\log(2x+3)<2]]. Set nilai [[x]] yang memenuhinya ialah …",
     "Jika diketahui [[\\log(5x+20)>2]], maka nilai [[x]] mestilah …",
-    "Tentukan penyelesaian yang tepat bagi ketaksamaan [[\\log_{\\frac{1}{2}}(3x+4)<-3]].",
+    "Tentukan penyelesaian yang tepat bagi ketaksamaan [[{}^{\\frac{1}{2}}\\log(3x+4)<-3]].",
     "Agar [[\\log(x+8)<\\log(3x-4)]] benar, [[x]] mestilah memenuhi …",
-    "Teliti ketaksamaan [[\\log_2(x^2)>\\log_2(6x-9)]]. Ketaksamaan itu dipenuhi oleh …",
-    "Diberi [[\\log_5(x^2+2x-3)\\leq\\log_5(4x+5)]]. Ketaksamaan ini berlaku untuk …",
-    "Berapakah julat nilai [[x]] yang memenuhi [[(\\log_{3} x)^2-4\\cdot\\log_{3} x+3<0]]?",
-    "Ketaksamaan [[\\log_{3} x-6\\cdot\\log_{x} 3-1<0]] benar apabila …",
-    "Cari set penyelesaian bagi [[1+\\frac{3}{\\log_{2} x}-\\frac{6}{\\log_{2} x-2}<0]].",
+    "Teliti ketaksamaan [[{}^{2}\\log(x^2)>{}^{2}\\log(6x-9)]]. Ketaksamaan itu dipenuhi oleh …",
+    "Diberi [[{}^{5}\\log(x^2+2x-3)\\leq{}^{5}\\log(4x+5)]]. Ketaksamaan ini berlaku untuk …",
+    "Berapakah julat nilai [[x]] yang memenuhi [[({}^{3}\\log x)^2-4\\cdot{}^{3}\\log x+3<0]]?",
+    "Ketaksamaan [[{}^{3}\\log x-6\\cdot{}^{x}\\log 3-1<0]] benar apabila …",
+    "Cari set penyelesaian bagi [[1+\\frac{3}{{}^{2}\\log x}-\\frac{6}{{}^{2}\\log x-2}<0]].",
   ],
 };
 
@@ -107,15 +107,15 @@ const ja: T = {
   chooseOption: (label) => `選択肢${label}`,
   selectedCount: (selected, total) => `${total}問中${selected}問を選択`,
   prompts: [
-    "不等式 [[\\log_3(2x+3)<2]] を考えます。これを満たす [[x]] の範囲は …",
+    "不等式 [[{}^{3}\\log(2x+3)<2]] を考えます。これを満たす [[x]] の範囲は …",
     "[[\\log(5x+20)>2]] のとき、[[x]] は …",
-    "不等式 [[\\log_{\\frac{1}{2}}(3x+4)<-3]] の解を求めなさい。",
+    "不等式 [[{}^{\\frac{1}{2}}\\log(3x+4)<-3]] の解を求めなさい。",
     "[[\\log(x+8)<\\log(3x-4)]] が成り立つための [[x]] の条件は …",
-    "不等式 [[\\log_2(x^2)>\\log_2(6x-9)]] を考えます。これを満たすのは …",
-    "[[\\log_5(x^2+2x-3)\\leq\\log_5(4x+5)]] が成り立つ [[x]] の範囲は …",
-    "[[(\\log_{3} x)^2-4\\cdot\\log_{3} x+3<0]] を満たす [[x]] の範囲はどれですか。",
-    "不等式 [[\\log_{3} x-6\\cdot\\log_{x} 3-1<0]] が成り立つのは …",
-    "[[1+\\frac{3}{\\log_{2} x}-\\frac{6}{\\log_{2} x-2}<0]] の解集合を求めなさい。",
+    "不等式 [[{}^{2}\\log(x^2)>{}^{2}\\log(6x-9)]] を考えます。これを満たすのは …",
+    "[[{}^{5}\\log(x^2+2x-3)\\leq{}^{5}\\log(4x+5)]] が成り立つ [[x]] の範囲は …",
+    "[[({}^{3}\\log x)^2-4\\cdot{}^{3}\\log x+3<0]] を満たす [[x]] の範囲はどれですか。",
+    "不等式 [[{}^{3}\\log x-6\\cdot{}^{x}\\log 3-1<0]] が成り立つのは …",
+    "[[1+\\frac{3}{{}^{2}\\log x}-\\frac{6}{{}^{2}\\log x-2}<0]] の解集合を求めなさい。",
   ],
 };
 
@@ -134,15 +134,15 @@ const zhCN: T = {
   chooseOption: (label) => `选项${label}`,
   selectedCount: (selected, total) => `已选择${selected}/${total}题`,
   prompts: [
-    "考虑不等式 [[\\log_3(2x+3)<2]]。满足它的 [[x]] 的取值集合是 …",
+    "考虑不等式 [[{}^{3}\\log(2x+3)<2]]。满足它的 [[x]] 的取值集合是 …",
     "若已知 [[\\log(5x+20)>2]]，则 [[x]] 必须 …",
-    "求不等式 [[\\log_{\\frac{1}{2}}(3x+4)<-3]] 的解。",
+    "求不等式 [[{}^{\\frac{1}{2}}\\log(3x+4)<-3]] 的解。",
     "要使 [[\\log(x+8)<\\log(3x-4)]] 成立，[[x]] 必须满足 …",
-    "考虑不等式 [[\\log_2(x^2)>\\log_2(6x-9)]]。满足该不等式的是 …",
-    "已知 [[\\log_5(x^2+2x-3)\\leq\\log_5(4x+5)]]，该不等式对 … 成立。",
-    "满足 [[(\\log_{3} x)^2-4\\cdot\\log_{3} x+3<0]] 的 [[x]] 范围是什么？",
-    "不等式 [[\\log_{3} x-6\\cdot\\log_{x} 3-1<0]] 在 … 时成立。",
-    "求 [[1+\\frac{3}{\\log_{2} x}-\\frac{6}{\\log_{2} x-2}<0]] 的解集。",
+    "考虑不等式 [[{}^{2}\\log(x^2)>{}^{2}\\log(6x-9)]]。满足该不等式的是 …",
+    "已知 [[{}^{5}\\log(x^2+2x-3)\\leq{}^{5}\\log(4x+5)]]，该不等式对 … 成立。",
+    "满足 [[({}^{3}\\log x)^2-4\\cdot{}^{3}\\log x+3<0]] 的 [[x]] 范围是什么？",
+    "不等式 [[{}^{3}\\log x-6\\cdot{}^{x}\\log 3-1<0]] 在 … 时成立。",
+    "求 [[1+\\frac{3}{{}^{2}\\log x}-\\frac{6}{{}^{2}\\log x-2}<0]] 的解集。",
   ],
 };
 
@@ -161,15 +161,15 @@ const ru: T = {
   chooseOption: (label) => `Вариант ${label}`,
   selectedCount: (selected, total) => `Выбрано ${selected} из ${total}`,
   prompts: [
-    "Рассмотрите неравенство [[\\log_3(2x+3)<2]]. Множество значений [[x]], удовлетворяющих ему, равно …",
+    "Рассмотрите неравенство [[{}^{3}\\log(2x+3)<2]]. Множество значений [[x]], удовлетворяющих ему, равно …",
     "Если [[\\log(5x+20)>2]], то [[x]] должно быть …",
-    "Найдите решение неравенства [[\\log_{\\frac{1}{2}}(3x+4)<-3]].",
+    "Найдите решение неравенства [[{}^{\\frac{1}{2}}\\log(3x+4)<-3]].",
     "Чтобы [[\\log(x+8)<\\log(3x-4)]] было верным, [[x]] должно удовлетворять …",
-    "Рассмотрите неравенство [[\\log_2(x^2)>\\log_2(6x-9)]]. Оно выполняется при …",
-    "Дано [[\\log_5(x^2+2x-3)\\leq\\log_5(4x+5)]]. Неравенство выполняется для …",
-    "Какой промежуток значений [[x]] удовлетворяет [[(\\log_{3} x)^2-4\\cdot\\log_{3} x+3<0]]?",
-    "Неравенство [[\\log_{3} x-6\\cdot\\log_{x} 3-1<0]] верно, когда …",
-    "Найдите множество решений [[1+\\frac{3}{\\log_{2} x}-\\frac{6}{\\log_{2} x-2}<0]].",
+    "Рассмотрите неравенство [[{}^{2}\\log(x^2)>{}^{2}\\log(6x-9)]]. Оно выполняется при …",
+    "Дано [[{}^{5}\\log(x^2+2x-3)\\leq{}^{5}\\log(4x+5)]]. Неравенство выполняется для …",
+    "Какой промежуток значений [[x]] удовлетворяет [[({}^{3}\\log x)^2-4\\cdot{}^{3}\\log x+3<0]]?",
+    "Неравенство [[{}^{3}\\log x-6\\cdot{}^{x}\\log 3-1<0]] верно, когда …",
+    "Найдите множество решений [[1+\\frac{3}{{}^{2}\\log x}-\\frac{6}{{}^{2}\\log x-2}<0]].",
   ],
 };
 
@@ -283,6 +283,21 @@ const SmaPertidaksamaanLogaritmaLatihanPage = () => {
       ),
     );
 
+  const renderOption = (option: string) =>
+    option.split(/(\[\[or\]\]|\[\[allReal\]\]|\[\[[\s\S]*?\]\])/g).map((part, index) =>
+      part === "[[or]]" ? (
+        <Fragment key={index}> {t.or} </Fragment>
+      ) : part === "[[allReal]]" ? (
+        <Fragment key={index}>{t.allReal}</Fragment>
+      ) : part.startsWith("[[") && part.endsWith("]]") ? (
+        <InlineMath key={index} math={part.slice(2, -2)} />
+      ) : part.trim() ? (
+        <InlineMath key={index} math={part.trim()} />
+      ) : (
+        <Fragment key={index}>{part}</Fragment>
+      ),
+    );
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
       <PageNavigation prevPath="/sma/tugas-latihan-mandiri/eksponen-dan-logaritma" />
@@ -356,7 +371,7 @@ const SmaPertidaksamaanLogaritmaLatihanPage = () => {
                               {label}.
                             </span>
                             <span className="min-w-0 overflow-x-auto">
-                              {renderParts(option)}
+                              {renderOption(option)}
                             </span>
                           </button>
                         );
