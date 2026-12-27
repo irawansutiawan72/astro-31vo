@@ -60,7 +60,7 @@ const CrossMultiplicationDiagram = () => {
   }, []);
 
   return (
-    <div ref={diagramRef} className="relative grid w-full max-w-sm grid-cols-2 grid-rows-2" style={{ height: 140 }}>
+    <div ref={diagramRef} className="relative grid min-w-0 w-full max-w-sm grid-cols-2 grid-rows-2" style={{ height: 140 }}>
       {lines && (
         <svg
           className="pointer-events-none absolute inset-0 z-0 h-full w-full"
@@ -291,10 +291,12 @@ const BertingkatRingkasan = (
       </div>
       <div className="px-5 pb-5 space-y-3">
         <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
-          <div className="bg-slate-900/50 rounded p-3">
-            <BlockMath math="\text{Nilai}_x = \frac{\text{rasio}_x}{\text{jumlah/selisih rasio}} \times \text{jumlah/selisih yang diketahui}" />
+          <div className="bg-slate-900/50 rounded p-2 sm:p-3">
+            <div className="overflow-x-auto text-xs sm:text-sm">
+              <BlockMath math="\begin{gathered}\text{Nilai}_x = \\ \frac{\text{rasio}_x}{\text{jumlah/selisih rasio}} \\ \times \text{jumlah/selisih yang diketahui}\end{gathered}" />
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 font-body text-xs text-white/70">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-body text-xs text-white/70">
             <div className="bg-slate-800/50 rounded p-2">
               <p className="text-green-300 font-semibold mb-1">Jika diketahui JUMLAH:</p>
               <p>Gunakan jumlah seluruh angka rasio sebagai pembagi.</p>
