@@ -253,6 +253,12 @@ const SmaPersamaanLogaritmaLatihanPage = () => {
     setSelected({});
   };
 
+  const renderMath = (formula: string) =>
+    formula.replace(
+      /\\log_([A-Za-z0-9])/g,
+      (_match, base: string) => `{}^{${base}}\\log `,
+    );
+
   const renderParts = (content: string) =>
     content.split(/(\[\[or\]\]|\[\[[\s\S]*?\]\])/g).map((part, index) =>
       part === "[[or]]" ? (
@@ -262,8 +268,21 @@ const SmaPersamaanLogaritmaLatihanPage = () => {
           key={index}
           className="inline-block max-w-full overflow-x-auto align-middle"
         >
-          <InlineMath math={part.slice(2, -2)} />
+          <InlineMath math={renderMath(part.slice(2, -2))} />
         </span>
+      ) : (
+        <Fragment key={index}>{part}</Fragment>
+      ),
+    );
+
+  const renderOption = (option: string) =>
+    option.split(/(\[\[or\]\]|\[\[[\s\S]*?\]\])/g).map((part, index) =>
+      part === "[[or]]" ? (
+        <Fragment key={index}> {t.or} </Fragment>
+      ) : part.startsWith("[[") && part.endsWith("]]") ? (
+        <InlineMath key={index} math={renderMath(part.slice(2, -2))} />
+      ) : part.trim() ? (
+        <InlineMath key={index} math={renderMath(part.trim())} />
       ) : (
         <Fragment key={index}>{part}</Fragment>
       ),
@@ -339,7 +358,7 @@ const SmaPersamaanLogaritmaLatihanPage = () => {
                               {label}.
                             </span>
                             <span className="min-w-0 overflow-x-auto">
-                              {renderParts(option)}
+                              {renderOption(option)}
                             </span>
                           </button>
                         );

@@ -252,10 +252,17 @@ const SmaFungsiLogaritmaLatihanPage = () => {
     setSelected({});
   };
 
+  const renderMath = (formula: string) =>
+    formula.replace(
+      /\\log_(\{\\frac\{1\}\{\d+\}\}|[A-Za-z0-9])/g,
+      (_match, base: string) =>
+        `{}^{${base.startsWith("{") ? base.slice(1, -1) : base}}\\log `,
+    );
+
   const renderPrompt = (prompt: string) =>
     prompt.split(/(\[\[[\s\S]*?\]\])/g).map((part, index) =>
       part.startsWith("[[") && part.endsWith("]]") ? (
-        <InlineMath key={index} math={part.slice(2, -2)} />
+        <InlineMath key={index} math={renderMath(part.slice(2, -2))} />
       ) : (
         <Fragment key={index}>{part}</Fragment>
       ),
@@ -346,7 +353,7 @@ const SmaFungsiLogaritmaLatihanPage = () => {
                                   {label}.
                                 </span>
                                 <span className="min-w-0 overflow-x-auto">
-                                  <InlineMath math={option.math} />
+                                  <InlineMath math={renderMath(option.math)} />
                                 </span>
                               </>
                             )}
