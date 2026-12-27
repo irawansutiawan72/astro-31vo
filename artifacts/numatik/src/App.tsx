@@ -942,6 +942,12 @@ const SmaPeluangFrekuensiHarapanKomplemenPage = lazy(
 const SmaPeluangKejadianMajemukPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaPeluangKejadianMajemukPage"),
 );
+const SmaNotasiSigmaPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaNotasiSigmaPage"),
+);
+const SmaInduksiMatematikaPage = lazy(
+  () => import("./pages/ruang-untuk-guru/SmaInduksiMatematikaPage"),
+);
 const SmaEksponenLogaritmaPage = lazy(
   () => import("./pages/ruang-untuk-guru/SmaEksponenLogaritmaPage"),
 );
@@ -5252,6 +5258,14 @@ const AppInner = () => {
                   <Route
                     path="/sma/buku-animasi/peluang/komplemen-suatu-kejadian"
                     element={<SmaPeluangFrekuensiHarapanKomplemenPage />}
+                  />
+                  <Route
+                    path="/sma/buku-animasi/notasi-sigma-dan-induksi-matematika/notasi-sigma"
+                    element={<SmaNotasiSigmaPage />}
+                  />
+                  <Route
+                    path="/sma/buku-animasi/notasi-sigma-dan-induksi-matematika/induksi-matematika"
+                    element={<SmaInduksiMatematikaPage />}
                   />
                   <Route
                     path="/sma/buku-animasi/lingkaran/definisi-dan-bentuk-umum-persamaan-lingkaran"

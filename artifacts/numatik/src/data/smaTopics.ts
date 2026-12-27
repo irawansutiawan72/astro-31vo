@@ -120,6 +120,14 @@ export const SMA_TOPICS: SmaTopic[] = [
     ],
   },
   {
+    title: "Notasi Sigma dan Induksi Matematika",
+    slug: "notasi-sigma-dan-induksi-matematika",
+    subtopics: [
+      { title: "Notasi Sigma", slug: "notasi-sigma" },
+      { title: "Induksi Matematika", slug: "induksi-matematika" },
+    ],
+  },
+  {
     title: "Komposisi Fungsi dan Fungsi Invers",
     slug: "komposisi-fungsi-dan-fungsi-invers",
     subtopics: [
@@ -375,6 +383,11 @@ export const getSmaTopicsForMode = (mode: SmaLearningMode): SmaTopic[] => {
   );
 
   return topics
+    .filter(
+      (topic) =>
+        mode === "buku-animasi" ||
+        topic.slug !== "notasi-sigma-dan-induksi-matematika",
+    )
     .map((topic) => ({
       ...topic,
       subtopics: topic.subtopics.filter((subtopic) =>
