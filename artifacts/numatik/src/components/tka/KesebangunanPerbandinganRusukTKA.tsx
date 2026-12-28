@@ -803,22 +803,8 @@ const PerbandinganRusukSikuSikuPage = () => {
           {/* c: GARIS TINGGI */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header id="konsep3" icon={<Target className="w-5 h-5" />} color="#22c55e" label={t.altitudeFormula} />
-            {true && (
-              <div className="px-5 pb-5 space-y-4">
-                <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
-                  <p className="font-body text-sm font-semibold text-green-300">{t.takeaway}</p>
-                  <p className="font-body text-sm text-white/80">{t.noticeAltitude}</p>
-                  <div className="bg-slate-900/60 rounded-lg p-4 space-y-2">
-                    <p className="font-body text-sm text-white/70"><InlineMath math="\frac{BD}{AD} = \frac{AD}{BD} = \frac{BD}{AC}" /></p>
-                    <BlockMath math="\boxed{AD^2 = BD \times DC}" />
-                    <p className="font-body text-xs text-white/60 text-center">{t.altitudeSquare}</p>
-                  </div>
-                </div>
-
-                <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
-                  <DiagramGarisTinggi t={t} />
-                </div>
-              </div>
+            {false && (
+              <div />
             )}
           </div>
 
@@ -836,26 +822,10 @@ const PerbandinganRusukSikuSikuPage = () => {
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header id="konsep4" icon={<Target className="w-5 h-5" />} color="#f97316" label={t.sideRelation} />
             {true && (
-              <div className="px-5 pb-5 space-y-4">
-                <div className="bg-orange-500/10 border border-orange-500/30 rounded-lg p-4 space-y-3">
-                  <p className="font-body text-sm font-semibold text-orange-300">{t.takeaway}</p>
-                  <p className="font-body text-sm text-white/80">{t.areaIntro}</p>
-                  <div className="bg-slate-900/60 rounded-lg p-4 space-y-2">
-                    <p className="font-body text-sm text-white/70">{t.areaWay1}</p>
-                    <BlockMath math="L = \frac{AB \times AC}{2}" />
-                    <p className="font-body text-sm text-white/70">{t.areaWay2}</p>
-                    <BlockMath math="L = \frac{BC \times AD}{2}" />
-                    <p className="font-body text-sm text-white/70">{t.equalAreas}</p>
-                    <BlockMath math="\boxed{AB \times AC = BC \times AD}" />
-                    <p className="font-body text-xs text-white/60 text-center">{t.areaRelation}</p>
-                  </div>
-                </div>
-
+              <div className="px-5 pb-5">
                 <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
                   <DiagramHubunganRusuk t={t} />
                 </div>
-
-
               </div>
             )}
           </div>

@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Lightbulb, Calculator, Target } from "lucide-react";
-import { playPopSound } from "@/hooks/useAudio";
+import { BookOpen, Lightbulb, Calculator, Target } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
@@ -964,49 +962,27 @@ const DiagramSyaratRAR = () => (
 const KekongruenBangunDatarPage = () => {
   const { language } = useLanguage();
   const t = pickLang(translations, language);
-  const [expandedSections, setExpandedSections] = useState<string[]>([
-    "intro", "konsep1", "konsep2", "bangunLain", "contoh1",
-  ]);
-  const toggleSection = (s: string) => {
-    playPopSound();
-    setExpandedSections(prev =>
-      prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]
-    );
-  };
-
   const Header = ({
-    id, icon, color, label,
+    icon, color, label,
   }: {
-    id: string; icon: React.ReactNode; color: string; label: string;
+    id?: string; icon: React.ReactNode; color: string; label: string;
   }) => (
-    <button
-      onClick={() => toggleSection(id)}
-      className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer"
-    >
+    <div className="w-full flex items-center px-5 py-4 text-left">
       <div className="flex items-center gap-3">
         <span style={{ color }}>{icon}</span>
         <span className="font-body font-semibold text-white">{label}</span>
       </div>
-      {true
-        ? <ChevronUp className="w-5 h-5 text-primary" />
-        : <ChevronDown className="w-5 h-5 text-primary" />}
-    </button>
+    </div>
   );
 
   return (
     <div className="relative flex flex-col items-center kesebangunan-kekongruenan-route">
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
         <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
-        <h1 className="font-display text-xl md:text-2xl font-bold text-primary text-glow-cyan mb-2 text-center">
-          {t.pageTitle}
-        </h1>
-        <p className="text-white/50 text-xs text-center mb-6 font-body">
-          {t.pageSub}
-        </p>
-
         <div className="flex flex-col gap-4 animate-slide-up">
 
           {/* ── INTRO ── */}
+          {false && (
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header id="intro" icon={<Lightbulb className="w-5 h-5" />} color="#facc15" label={t.sec_intro} />
             {true && (
@@ -1031,6 +1007,7 @@ const KekongruenBangunDatarPage = () => {
               </div>
             )}
           </div>
+          )}
 
           {/* ── SIFAT SEGITIGA ── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
@@ -1053,20 +1030,6 @@ const KekongruenBangunDatarPage = () => {
                     </div>
                   </div>
                 </div>
-                <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
-                  <p className="font-body text-xs font-semibold text-slate-300 mb-3">{t.k1_diag_label}</p>
-                  <figure aria-label={t.fig1}>
-                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} angleMarks={["○","×","y"]} />
-                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig1}</figcaption>
-                  </figure>
-                </div>
-                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
-                  <p className="font-body text-sm text-yellow-200">
-                    <strong>⚠️ {t.k1_warn}</strong>{" "}
-                    <InlineMath math="\triangle ABC \cong \triangle PQR" /> {t.k1_warn2}{" "}
-                    <InlineMath math="AB = PQ" /> {t.k1_warn3} <InlineMath math="AB = PR" />{t.k1_warn3b}
-                  </p>
-                </div>
               </div>
             )}
           </div>
@@ -1086,10 +1049,6 @@ const KekongruenBangunDatarPage = () => {
                 {/* SSS / RRR */}
                 <div className="bg-slate-800/60 border border-green-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-green-300">{t.k2_rrr}</p>
-                  <figure aria-label={t.fig2}>
-                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} />
-                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig2}</figcaption>
-                  </figure>
                   <p className="font-body text-sm text-white/80">{t.k2_rrr_p}</p>
                   <div className="bg-slate-900/50 rounded p-3">
                     <BlockMath math="AB=PQ,\; BC=QR,\; CA=RP \Rightarrow \triangle ABC \cong \triangle PQR" />
@@ -1099,10 +1058,6 @@ const KekongruenBangunDatarPage = () => {
                 {/* SAS / RAR */}
                 <div className="bg-slate-800/60 border border-purple-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-purple-300">{t.k2_rar}</p>
-                  <figure aria-label={t.fig3}>
-                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} angleMarks={["○"]} hideTicks={[2]} />
-                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig3}</figcaption>
-                  </figure>
                   <p className="font-body text-sm text-white/80">
                     {t.k2_rar_p} <strong>{t.k2_rar_pb}</strong> {t.k2_rar_pc}
                   </p>
@@ -1177,6 +1132,7 @@ const KekongruenBangunDatarPage = () => {
                 </div>
 
                 {/* SEDANG */}
+                {false && (
                 <div className="border-l-4 border-yellow-500 pl-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">{t.badge_sedang}</span>
@@ -1228,8 +1184,10 @@ const KekongruenBangunDatarPage = () => {
                     </div>
                   </div>
                 </div>
+                )}
 
                 {/* SEDANG 2 */}
+                {false && (
                 <div className="border-l-4 border-orange-500 pl-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="bg-orange-500/20 text-orange-400 text-xs font-bold px-2 py-1 rounded">{t.badge_sedang}</span>
@@ -1282,12 +1240,14 @@ const KekongruenBangunDatarPage = () => {
                     </div>
                   </div>
                 </div>
+                )}
 
               </div>
             )}
           </div>
 
           {/* ── RANGKUMAN, TIPS & TRIK, KESIMPULAN ── */}
+          {false && (
           <div className="space-y-4">
 
             {/* Rangkuman */}
@@ -1364,6 +1324,7 @@ const KekongruenBangunDatarPage = () => {
             </div>
 
           </div>
+          )}
 
         </div>
 
