@@ -1,8 +1,11 @@
 import { Capacitor } from "@capacitor/core";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { lazy, Suspense } from "react";
 import "./index.css";
 import "./i18n";
+import PageLoader from "./components/PageLoader";
+
+const App = lazy(() => import("./App.tsx"));
 
 if (Capacitor.isNativePlatform()) {
   document.documentElement.lang = "en";
@@ -13,4 +16,8 @@ if (Capacitor.isNativePlatform()) {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <Suspense fallback={<PageLoader />}>
+    <App />
+  </Suspense>,
+);

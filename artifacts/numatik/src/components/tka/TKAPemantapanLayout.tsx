@@ -303,6 +303,21 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
       || title.toLowerCase().includes("dua variabel")
       || title.toLowerCase().includes("aljabar")
       || title.toLowerCase().includes("relasi dan fungsi")
+      || title.toLowerCase().includes("pola bilangan")
+      || title.toLowerCase().includes("aritmetika sosial")
+      || title.toLowerCase().includes("himpunan")
+      || title.toLowerCase().includes("persamaan garis")
+      || title.toLowerCase().includes("garis dan sudut")
+      || title.toLowerCase().includes("pythagoras")
+      || title.toLowerCase().includes("segitiga dan segiempat")
+      || title.toLowerCase().includes("lingkaran")
+      || title.toLowerCase().includes("koordinat kartesius")
+      || title.toLowerCase().includes("kesebangunan")
+      || title.toLowerCase().includes("transformasi geometri")
+      || title.toLowerCase().includes("bangun ruang sisi datar")
+      || title.toLowerCase().includes("bangun ruang sisi lengkung")
+      || title.toLowerCase().includes("statistika")
+      || title.toLowerCase().includes("peluang")
     );
   const [activeTab, setActiveTab] = useState<"materi" | "contoh" | "dasar">("materi");
   /* PG & PGK: stores selected letter (A/B/C/D) per soal.no */
