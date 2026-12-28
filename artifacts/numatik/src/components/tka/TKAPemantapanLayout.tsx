@@ -297,7 +297,12 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isLightTheme = theme !== "dark" && theme !== "ocean";
-  const useCoolFormulaTheme = title.toLowerCase().includes("bilangan berpangkat") && isLightTheme;
+  const useCoolFormulaTheme =
+    isLightTheme &&
+    (
+      title.toLowerCase().includes("bilangan berpangkat")
+      || title.toLowerCase().includes("dua variabel")
+    );
   const [activeTab, setActiveTab] = useState<"materi" | "contoh" | "dasar">("materi");
   /* PG & PGK: stores selected letter (A/B/C/D) per soal.no */
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});

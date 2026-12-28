@@ -875,6 +875,27 @@
   --font-display: "Orbitron", "Noto Sans JP", "Noto Sans SC", sans-serif;
   --font-body: "Exo 2", "Noto Sans JP", "Noto Sans SC", sans-serif;
 
+  --rule-panel-bg: linear-gradient(135deg, rgba(244,63,94,0.12), rgba(15,12,41,0.95));
+  --rule-panel-border: rgba(244,63,94,0.40);
+  --rule-header-bg: rgba(244,63,94,0.15);
+  --rule-header-border: rgba(244,63,94,0.20);
+  --rule-header-text: #fda4af;
+  --rule-body-text: rgba(255,255,255,0.80);
+  --rule-muted-text: rgba(255,255,255,0.50);
+  --rule-accent-text: #fda4af;
+  --rule-highlight-text: #fde047;
+  --rule-sky-text: #7dd3fc;
+  --rule-table-border: rgba(255,255,255,0.10);
+  --rule-table-header-bg: rgba(255,255,255,0.06);
+  --rule-table-even-bg: rgba(255,255,255,0.02);
+  --rule-arrow-bg: rgba(234,179,8,0.18);
+  --rule-arrow-border: rgba(234,179,8,0.35);
+  --rule-example-bg: rgba(16,185,129,0.07);
+  --rule-example-border: rgba(16,185,129,0.30);
+  --rule-example-header-border: rgba(16,185,129,0.20);
+  --rule-example-title: #34d399;
+  --rule-example-inner-bg: rgba(15,23,42,0.60);
+
   /* ── Numatik semantic tokens — dark/space default ── */
   --bg-primary: #0a0a1a;
   --bg-secondary: #12122a;
@@ -930,6 +951,26 @@
 
 /* Light themes */
 :is([data-theme="light"], [data-theme="pastel"]) {
+  --rule-panel-bg: linear-gradient(135deg, #fff1f2, #ffffff);
+  --rule-panel-border: rgba(225,29,72,0.32);
+  --rule-header-bg: #ffe4e6;
+  --rule-header-border: rgba(225,29,72,0.20);
+  --rule-header-text: #9f1239;
+  --rule-body-text: #334155;
+  --rule-muted-text: #64748b;
+  --rule-accent-text: #be123c;
+  --rule-highlight-text: #a16207;
+  --rule-sky-text: #0369a1;
+  --rule-table-border: rgba(148,163,184,0.55);
+  --rule-table-header-bg: #fff7ed;
+  --rule-table-even-bg: #fffafa;
+  --rule-arrow-bg: #fef3c7;
+  --rule-arrow-border: rgba(180,83,9,0.35);
+  --rule-example-bg: #ecfdf5;
+  --rule-example-border: rgba(5,150,105,0.35);
+  --rule-example-header-border: rgba(5,150,105,0.25);
+  --rule-example-title: #047857;
+  --rule-example-inner-bg: #f8fafc;
   --bg-primary: #f0f4ff;
   --bg-secondary: #e8ecf8;
   --bg-card: #ffffff;
@@ -964,6 +1005,26 @@
 }
 
 [data-theme="forest"] {
+  --rule-panel-bg: linear-gradient(135deg, #fff1f2, #f8fff9);
+  --rule-panel-border: rgba(225,29,72,0.32);
+  --rule-header-bg: #ffe4e6;
+  --rule-header-border: rgba(225,29,72,0.20);
+  --rule-header-text: #9f1239;
+  --rule-body-text: #334155;
+  --rule-muted-text: #64748b;
+  --rule-accent-text: #be123c;
+  --rule-highlight-text: #a16207;
+  --rule-sky-text: #0369a1;
+  --rule-table-border: rgba(148,163,184,0.55);
+  --rule-table-header-bg: #fff7ed;
+  --rule-table-even-bg: #fffafa;
+  --rule-arrow-bg: #fef3c7;
+  --rule-arrow-border: rgba(180,83,9,0.35);
+  --rule-example-bg: #ecfdf5;
+  --rule-example-border: rgba(5,150,105,0.35);
+  --rule-example-header-border: rgba(5,150,105,0.25);
+  --rule-example-title: #047857;
+  --rule-example-inner-bg: #f8fafc;
   --bg-primary: #f0fdf4;
   --bg-secondary: #dcfce7;
   --bg-card: #ffffff;
@@ -1044,6 +1105,26 @@
 }
 
 [data-theme="sunset"] {
+  --rule-panel-bg: linear-gradient(135deg, #fff1f2, #f0f9ff);
+  --rule-panel-border: rgba(225,29,72,0.32);
+  --rule-header-bg: #ffe4e6;
+  --rule-header-border: rgba(225,29,72,0.20);
+  --rule-header-text: #9f1239;
+  --rule-body-text: #334155;
+  --rule-muted-text: #64748b;
+  --rule-accent-text: #be123c;
+  --rule-highlight-text: #a16207;
+  --rule-sky-text: #0369a1;
+  --rule-table-border: rgba(148,163,184,0.55);
+  --rule-table-header-bg: #fff7ed;
+  --rule-table-even-bg: #fffafa;
+  --rule-arrow-bg: #fef3c7;
+  --rule-arrow-border: rgba(180,83,9,0.35);
+  --rule-example-bg: #ecfdf5;
+  --rule-example-border: rgba(5,150,105,0.35);
+  --rule-example-header-border: rgba(5,150,105,0.25);
+  --rule-example-title: #047857;
+  --rule-example-inner-bg: #f8fafc;
   --bg-primary: #bae6fd;
   --bg-secondary: #e0f2fe;
   --bg-card: #f0f9ff;

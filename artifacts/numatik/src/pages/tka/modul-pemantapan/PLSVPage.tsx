@@ -11,30 +11,33 @@ const materiSections: MateriSection[] = [
     jsxAfter: (
       <div className="mt-4 space-y-4">
         {/* ── Aturan Pembalikan Tanda ── */}
-        <div className="rounded-xl overflow-hidden border border-rose-500/40"
-          style={{ background: "linear-gradient(135deg, rgba(244,63,94,0.12), rgba(15,12,41,0.95))" }}>
-          <div className="px-4 py-3 flex items-center gap-2 border-b border-rose-500/20"
-            style={{ background: "rgba(244,63,94,0.15)" }}>
+        <div className="rounded-xl overflow-hidden border"
+          style={{ background: "var(--rule-panel-bg)", borderColor: "var(--rule-panel-border)" }}>
+          <div className="px-4 py-3 flex items-center gap-2 border-b"
+            style={{ background: "var(--rule-header-bg)", borderColor: "var(--rule-header-border)" }}>
             <span className="text-base">⚠️</span>
-            <span className="font-display text-xs font-bold text-rose-300 tracking-wide uppercase">
+            <span className="font-display text-xs font-bold tracking-wide uppercase"
+              style={{ color: "var(--rule-header-text)" }}>
               Aturan Penting — Pembalikan Tanda Pertidaksamaan
             </span>
           </div>
           <div className="px-4 py-3">
-            <p className="font-body text-sm text-white/80 leading-relaxed mb-3">
-              Jika kedua ruas pertidaksamaan <strong className="text-rose-300">dikalikan</strong> atau{" "}
-              <strong className="text-rose-300">dibagi</strong> dengan bilangan{" "}
-              <strong className="text-rose-300">NEGATIF</strong>, maka tanda pertidaksamaan harus{" "}
-              <strong className="text-yellow-300">DIBALIK</strong>.
+            <p className="font-body text-sm leading-relaxed mb-3"
+              style={{ color: "var(--rule-body-text)" }}>
+              Jika kedua ruas pertidaksamaan <strong style={{ color: "var(--rule-accent-text)" }}>dikalikan</strong> atau{" "}
+              <strong style={{ color: "var(--rule-accent-text)" }}>dibagi</strong> dengan bilangan{" "}
+              <strong style={{ color: "var(--rule-accent-text)" }}>NEGATIF</strong>, maka tanda pertidaksamaan harus{" "}
+              <strong style={{ color: "var(--rule-highlight-text)" }}>DIBALIK</strong>.
             </p>
 
             {/* Symbol flip table */}
-            <div className="rounded-xl overflow-hidden border border-white/10 mb-3">
-              <div className="grid grid-cols-3 border-b border-white/10 text-center"
-                style={{ background: "rgba(255,255,255,0.06)" }}>
-                <div className="py-2 text-[10px] font-bold font-display text-white/50 uppercase tracking-widest">Tanda Asal</div>
-                <div className="py-2 text-[10px] font-bold font-display text-yellow-400/70 uppercase tracking-widest border-x border-white/10">Perubahan</div>
-                <div className="py-2 text-[10px] font-bold font-display text-white/50 uppercase tracking-widest">Tanda Baru</div>
+            <div className="rounded-xl overflow-hidden border mb-3"
+              style={{ borderColor: "var(--rule-table-border)" }}>
+              <div className="grid grid-cols-3 border-b text-center"
+                style={{ background: "var(--rule-table-header-bg)", borderColor: "var(--rule-table-border)" }}>
+                <div className="py-2 text-[10px] font-bold font-display uppercase tracking-widest" style={{ color: "var(--rule-muted-text)" }}>Tanda Asal</div>
+                <div className="py-2 text-[10px] font-bold font-display uppercase tracking-widest border-x" style={{ color: "var(--rule-highlight-text)", borderColor: "var(--rule-table-border)" }}>Perubahan</div>
+                <div className="py-2 text-[10px] font-bold font-display uppercase tracking-widest" style={{ color: "var(--rule-muted-text)" }}>Tanda Baru</div>
               </div>
               {[
                 { from: "<", arrow: "→", to: ">" },
@@ -42,18 +45,18 @@ const materiSections: MateriSection[] = [
                 { from: "\\leq", arrow: "→", to: "\\geq" },
                 { from: "\\geq", arrow: "→", to: "\\leq" },
               ].map((row, i) => (
-                <div key={i} className={`grid grid-cols-3 text-center items-center ${i < 3 ? "border-b border-white/8" : ""}`}
-                  style={{ background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent" }}>
-                  <div className="py-3 text-lg font-bold text-sky-300">
+                <div key={i} className={`grid grid-cols-3 text-center items-center ${i < 3 ? "border-b" : ""}`}
+                  style={{ background: i % 2 === 0 ? "var(--rule-table-even-bg)" : "transparent", borderColor: "var(--rule-table-border)" }}>
+                  <div className="py-3 text-lg font-bold" style={{ color: "var(--rule-sky-text)" }}>
                     <InlineMath math={row.from} />
                   </div>
-                  <div className="py-3 border-x border-white/10">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold text-yellow-300"
-                      style={{ background: "rgba(234,179,8,0.18)", border: "1px solid rgba(234,179,8,0.35)" }}>
+                  <div className="py-3 border-x" style={{ borderColor: "var(--rule-table-border)" }}>
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold"
+                      style={{ color: "var(--rule-highlight-text)", background: "var(--rule-arrow-bg)", border: "1px solid var(--rule-arrow-border)" }}>
                       ×(−)
                     </span>
                   </div>
-                  <div className="py-3 text-lg font-bold text-rose-300">
+                  <div className="py-3 text-lg font-bold" style={{ color: "var(--rule-accent-text)" }}>
                     <InlineMath math={row.to} />
                   </div>
                 </div>
@@ -61,23 +64,26 @@ const materiSections: MateriSection[] = [
             </div>
 
             {/* Example */}
-            <div className="rounded-xl border border-emerald-500/30 overflow-hidden"
-              style={{ background: "rgba(16,185,129,0.07)" }}>
-              <div className="px-4 py-2 border-b border-emerald-500/20 flex items-center gap-2">
-                <span className="text-xs font-bold font-display text-emerald-400">📌 Contoh Penerapan</span>
+            <div className="rounded-xl border overflow-hidden"
+              style={{ background: "var(--rule-example-bg)", borderColor: "var(--rule-example-border)" }}>
+              <div className="px-4 py-2 border-b flex items-center gap-2"
+                style={{ borderColor: "var(--rule-example-header-border)" }}>
+                <span className="text-xs font-bold font-display" style={{ color: "var(--rule-example-title)" }}>📌 Contoh Penerapan</span>
               </div>
-              <div className="px-4 py-3 space-y-2 font-body text-sm text-white/80">
+              <div className="px-4 py-3 space-y-2 font-body text-sm"
+                style={{ color: "var(--rule-body-text)" }}>
                 <p>Selesaikan: <InlineMath math="-2x \geq 24" /></p>
-                <div className="bg-slate-900/60 rounded-lg p-3 text-center space-y-1">
+                <div className="rounded-lg p-3 text-center space-y-1"
+                  style={{ background: "var(--rule-example-inner-bg)" }}>
                   <BlockMath math="-2x \geq 24" />
-                  <p className="text-xs text-yellow-300/80 font-body">
+                  <p className="text-xs font-body" style={{ color: "var(--rule-highlight-text)" }}>
                     ÷ (−2) kedua ruas → tanda <InlineMath math="\geq" /> berubah menjadi <InlineMath math="\leq" />
                   </p>
                   <BlockMath math="x \leq -12" />
                 </div>
-                <p className="text-xs text-white/50">
-                  Jika dibagi <strong className="text-rose-300">+2</strong> (positif): tanda tetap.{" "}
-                  Jika dibagi <strong className="text-rose-300">−2</strong> (negatif): tanda <strong className="text-yellow-300">dibalik</strong>.
+                <p className="text-xs" style={{ color: "var(--rule-muted-text)" }}>
+                  Jika dibagi <strong style={{ color: "var(--rule-accent-text)" }}>+2</strong> (positif): tanda tetap.{" "}
+                  Jika dibagi <strong style={{ color: "var(--rule-accent-text)" }}>−2</strong> (negatif): tanda <strong style={{ color: "var(--rule-highlight-text)" }}>dibalik</strong>.
                 </p>
               </div>
             </div>

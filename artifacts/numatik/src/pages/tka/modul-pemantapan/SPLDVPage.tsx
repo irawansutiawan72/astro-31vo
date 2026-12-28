@@ -1,5 +1,84 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
+import { useTheme } from "@/contexts/ThemeContext";
+import { InlineMath } from "react-katex";
+
+const EliminationTable = () => {
+  const { isDark } = useTheme();
+
+  return (
+    <div
+      className="my-3 w-full max-w-lg rounded-xl border p-4"
+      style={{
+        background: isDark ? "rgba(15,23,42,0.45)" : "#f8fafc",
+        borderColor: isDark ? "rgba(148,163,184,0.22)" : "rgba(148,163,184,0.55)",
+      }}
+    >
+      <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-3">
+        <div className="text-right text-base font-bold" style={{ color: isDark ? "#ffffff" : "#1e293b" }}>
+          <InlineMath math="2x+6y=4" />
+        </div>
+        <div
+          className="rounded-lg border px-2 py-1 text-center text-sm font-bold"
+          style={{
+            background: isDark ? "rgba(245,158,11,0.14)" : "#e0f2fe",
+            borderColor: isDark ? "rgba(251,191,36,0.28)" : "rgba(56,189,248,0.45)",
+            color: isDark ? "#fde68a" : "#0369a1",
+          }}
+        >
+          <InlineMath math="\times 2" />
+        </div>
+
+        <div className="text-right text-base font-bold" style={{ color: isDark ? "#ffffff" : "#1e293b" }}>
+          <InlineMath math="2x+y=9" />
+        </div>
+        <div
+          className="rounded-lg border px-2 py-1 text-center text-sm font-bold"
+          style={{
+            background: isDark ? "rgba(245,158,11,0.14)" : "#e0f2fe",
+            borderColor: isDark ? "rgba(251,191,36,0.28)" : "rgba(56,189,248,0.45)",
+            color: isDark ? "#fde68a" : "#0369a1",
+          }}
+        >
+          <InlineMath math="\times 1" />
+        </div>
+      </div>
+
+      <div
+        className="my-3 ml-auto h-px w-[calc(100%-4.75rem)]"
+        style={{ background: isDark ? "rgba(148,163,184,0.55)" : "#94a3b8" }}
+      />
+
+      <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-3">
+        <div className="text-right text-base font-bold" style={{ color: isDark ? "#ffffff" : "#1e293b" }}>
+          <InlineMath math="5y=-5" />
+        </div>
+        <div className="text-center text-sm font-bold" style={{ color: isDark ? "#a5b4fc" : "#4f46e5" }}>
+          -
+        </div>
+      </div>
+
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-3">
+        <div className="text-right text-base font-bold" style={{ color: isDark ? "#ffffff" : "#1e293b" }}>
+          <InlineMath math="y=-1" />
+        </div>
+        <div />
+      </div>
+
+      <div className="mt-4 space-y-2 text-sm leading-relaxed" style={{ color: isDark ? "rgba(255,255,255,0.78)" : "#475569" }}>
+        <p>
+          Untuk mendapatkan nilai x, substitusikan <strong><InlineMath math="y=-1" /></strong> ke salah satu persamaan.
+        </p>
+        <p>
+          <InlineMath math="x+3y=2" /> {" → "} <InlineMath math="x+3(-1)=2" /> {" → "} <InlineMath math="x=5" />
+        </p>
+        <p className="font-bold" style={{ color: isDark ? "#fde68a" : "#0369a1" }}>
+          Penyelesaian SPLDV adalah <InlineMath math="x=5" /> dan <InlineMath math="y=-1" />, atau <InlineMath math="(5,-1)" />.
+        </p>
+      </div>
+    </div>
+  );
+};
 
 const contohSoal: LatihanSoal[] = [
   // ── Soal 1 — PG ─────────────────────────────────────────────────────────────
@@ -75,10 +154,22 @@ const materiSections: MateriSection[] = [
   { heading: "A. Persamaan Linear Dua Variabel (PLDV)", content: `Bentuk umum PLDV: $ax + by = c$ dengan $a, b \\neq 0$, variabel x dan y.` },
   { heading: "B. Sistem Persamaan Linear Dua Variabel (SPLDV)", content: `$a_1x + b_1y = c_1$\n$a_2x + b_2y = c_2$` },
   { heading: "C. Penyelesaian SPLDV", content: `Penyelesaian SPLDV digunakan untuk menentukan nilai (x, y) yang memenuhi kedua persamaan melalui metode sebagai berikut:\na. Metode Grafik\nb. Metode Substitusi\nc. Metode Eliminasi\nd. Metode Campuran` },
-  { heading: "D. Penyelesaian Soal Menggunakan Metode Campuran", content: `$x + 3y = 2$ (persamaan 1)\n$2x + y = 9$ (persamaan 2)\n\nLangkah berikutnya adalah menyamakan koefisien salah satu variabel untuk dihilangkan (dieliminasi), bisa koefisien x atau koefisien y. Pada kasus ini kita coba pilih untuk menyamakan koefisien x yaitu dengan cara $\\times 2$ pada persamaan 1 agar sama-sama 2x seperti pada uraian berikut:\n\n$x + 3y = 2 \\quad \\times 2 \\quad \\Rightarrow \\quad 2x + 6y = 4$\n$2x + y = 9 \\quad \\times 1 \\quad \\Rightarrow \\quad 2x + y = 9$\n$\\hspace{5.5cm} 5y = -5$\n$\\hspace{5.5cm} y = -1$\n\nUntuk mendapatkan nilai variabel x kita substitusikan nilai y yang sudah diketahui ke salah satu persamaan, baik persamaan 1 ataupun persamaan 2.\n\nKita coba substitusikan $y = -1$ ke persamaan 1 yaitu $x + 3y = 2$\n$x + 3(-1) = 2$\n$x - 3 = 2$\n$x = 2 + 3$\n$x = 5$\n\nJadi, penyelesaian SPLDV di atas adalah $x = 5$ dan $y = -1$ atau $(5, -1)$` },
-  { heading: "E. SPLDV Memiliki Penyelesaian Tak Hingga", content: `Pada kasus SPLDV dimana memiliki penyelesaian tak hingga adalah ketika sistem persamaan yang ada membentuk PLDV.\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n$x + y = 5$\n$2x + 2y = 10$\n\nKedua persamaan tersebut sebenarnya adalah persamaan yang sama (persamaan kedua adalah 2 kali persamaan pertama), sehingga memiliki tak hingga penyelesaian.` },
-  { heading: "F. SPLDV Tidak Memiliki Himpunan Penyelesaian", content: `Pada kasus SPLDV dimana kedua persamaan memiliki persamaan yang sama namun dengan hasil yang berbeda (tidak konsisten).\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n$x + y = 5$\n$x + y = -3$\n\nKedua persamaan tersebut tidak konsisten karena sisi kiri sama tetapi sisi kanan berbeda, sehingga tidak memiliki penyelesaian.` },
+  {
+    heading: "D. Penyelesaian Soal Menggunakan Metode Campuran",
+    content: `$x + 3y = 2$ (persamaan 1)\n$2x + y = 9$ (persamaan 2)\n\nLangkah berikutnya adalah menyamakan koefisien salah satu variabel untuk dihilangkan (dieliminasi). Pada kasus ini, koefisien x disamakan dengan mengalikan persamaan 1 dengan 2 dan persamaan 2 dengan 1.`,
+    jsxAfter: <EliminationTable />,
+  },
+  { heading: "E. SPLDV Memiliki Penyelesaian Tak Hingga", content: `Pada kasus SPLDV dimana memiliki penyelesaian tak hingga adalah ketika sistem persamaan yang ada membentuk PLDV.\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n[BLOCKMATH:x+y=5 \\\\ 2x+2y=10]\nKedua persamaan tersebut sebenarnya adalah persamaan yang sama (persamaan kedua adalah 2 kali persamaan pertama), sehingga memiliki tak hingga penyelesaian.` },
+  { heading: "F. SPLDV Tidak Memiliki Himpunan Penyelesaian", content: `Pada kasus SPLDV dimana kedua persamaan memiliki persamaan yang sama namun dengan hasil yang berbeda (tidak konsisten).\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n[BLOCKMATH:x+y=5 \\\\ x+y=-3]\nKedua persamaan tersebut tidak konsisten karena sisi kiri sama tetapi sisi kanan berbeda, sehingga tidak memiliki penyelesaian.` },
   { heading: "G. SPLDV Memiliki 1 Himpunan Penyelesaian", content: `Pada kasus SPLDV dimana kedua persamaan tidak membentuk PLDV dan tidak terdapat 2 persamaan yang sama dengan menghasilkan nilai yang berbeda.\n\nIni adalah kasus yang paling umum dijumpai dalam soal-soal SPLDV.` },
+  {
+    heading: "H. Membuat Model SPLDV",
+    content: `Model SPLDV mengubah informasi dalam soal menjadi dua persamaan linear dengan dua variabel.\n\n[SUBHEADING:Trik menyusun model]\n1. Tentukan dua besaran yang belum diketahui dan beri nama variabel, misalnya x dan y. Tuliskan arti serta satuannya.\n2. Ubah setiap informasi atau kondisi berbeda dalam soal menjadi satu persamaan.\n3. Perhatikan kata kunci: jumlah berarti dijumlahkan, selisih berarti dikurangkan, “kali lipat” berarti dikalikan, dan harga total berarti banyak barang dikali harga satuan.\n4. Cek kembali: setiap persamaan harus sesuai dengan informasi soal dan urutan variabelnya harus konsisten.\n\n[SUBHEADING:Contoh]\nDua roti dan tiga susu berharga Rp27.000,00. Tiga roti dan dua susu berharga Rp28.000,00.\nMisalkan x = harga satu roti dan y = harga satu susu, dalam rupiah.\n[BLOCKMATH:2x+3y&=27.000 \\\\ 3x+2y&=28.000]\nPersamaan pertama mewakili pembelian pertama, sedangkan persamaan kedua mewakili pembelian kedua.`,
+  },
+  {
+    heading: "I. Menyelesaikan Soal Cerita SPLDV",
+    content: `Soal cerita SPLDV diselesaikan dengan membuat model, mencari nilai kedua variabel, lalu menjelaskan arti jawabannya sesuai konteks.\n\n[SUBHEADING:Contoh soal]\nHarga dua tiket dewasa dan tiga tiket anak-anak adalah Rp75.000,00. Harga tiga tiket dewasa dan dua tiket anak-anak adalah Rp90.000,00. Tentukan harga satu tiket dewasa dan satu tiket anak-anak.\n\n[SUBHEADING:Langkah penyelesaian]\n1. Misalkan x = harga tiket dewasa dan y = harga tiket anak-anak, dalam rupiah.\n2. Susun model dari kedua informasi:\n[BLOCKMATH:2x+3y&=75.000 \\\\ 3x+2y&=90.000]\n3. Kalikan persamaan pertama dengan 3 dan persamaan kedua dengan 2, lalu kurangkan untuk menghilangkan x:\n[BLOCKMATH:6x+9y&=225.000 \\\\ 6x+4y&=180.000 \\\\ 5y&=45.000 \\\\ y&=9.000]\n4. Substitusikan y = 9.000 ke persamaan pertama:\n[BLOCKMATH:2x+3(9.000)&=75.000 \\\\ 2x&=48.000 \\\\ x&=24.000]\n5. Tulis jawaban dengan satuan dan cek ke model. Jadi, harga tiket dewasa Rp24.000,00 dan tiket anak-anak Rp9.000,00. Cek: 2(24.000) + 3(9.000) = 75.000 dan 3(24.000) + 2(9.000) = 90.000.`,
+  },
 ];
 
 const latihanDasar: LatihanSoal[] = [
