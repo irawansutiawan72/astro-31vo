@@ -1,5 +1,6 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { LatihanSoal, MateriSection } from "@/components/tka/TKAPemantapanLayout";
+import PolaBilanganPengertianContent from "@/components/tka/PolaBilanganPengertianContent";
 import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import { polaBilanganDasarPembahasan } from "@/data/pembahasan/polaBilanganDasar";
 import {
@@ -213,7 +214,13 @@ const toPembahasanText = (soalNo: number) => {
   ].join("\n\n");
 };
 
-const materiSections: MateriSection[] = polaBilanganMateriSections;
+const materiSections: MateriSection[] = [
+  {
+    heading: "A. PENGERTIAN POLA, BARISAN BILANGAN DAN POLA-POLA KHUSUS",
+    jsx: <PolaBilanganPengertianContent />,
+  },
+  ...polaBilanganMateriSections,
+];
 
 const tambahanSoal = latihanDasarPolaBilanganTka.filter((soal) => soal.no <= 26 && ![6, 12, 18].includes(soal.no));
 

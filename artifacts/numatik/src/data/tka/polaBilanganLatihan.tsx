@@ -9,13 +9,16 @@ export interface TkaPolaBilanganSoal {
 
 export const polaBilanganMateriSections: MateriSection[] = [
   {
-    heading: "A. Barisan",
-    content:
-      "Barisan adalah daftar urutan bilangan dari kiri ke kanan yang mempunyai pola tertentu. Setiap bilangan dalam barisan merupakan suku dalam barisan.",
-  },
-  {
     heading: "B. Barisan Aritmatika",
     content: `Barisan aritmatika adalah barisan dengan selisih antara dua suku yang berurutan selalu tetap. Selisih tersebut dinamakan beda dan dilambangkan dengan "b"
+
+Setiap suku diperoleh dengan menambahkan beda tetap $b$ pada suku sebelumnya.
+
+[BLOCKMATH:U_1 \\underset{+b}{\\longrightarrow} U_2 \\underset{+b}{\\longrightarrow} U_3 \\cdots \\underset{+b}{\\longrightarrow} U_n]
+
+Contoh: Barisan $4, 7, 10, 13, \\ldots$ memiliki beda tetap $+3$.
+
+[BLOCKMATH:4 \\underset{+3}{\\longrightarrow} 7 \\underset{+3}{\\longrightarrow} 10 \\underset{+3}{\\longrightarrow} 13 \\cdots]
 
 Rumus:
 $b = U_n - U_{n-1}$
@@ -39,6 +42,14 @@ $S_n$ = Jumlah n suku pertama`,
     heading: "C. Barisan Geometri",
     content: `Barisan geometri adalah barisan dengan rasio antara dua suku yang berurutan selalu tetap. Rasio tersebut dilambangkan dengan "r".
 
+Setiap suku diperoleh dengan mengalikan suku sebelumnya dengan rasio tetap $r$.
+
+[BLOCKMATH:U_1 \\underset{\\times r}{\\longrightarrow} U_2 \\underset{\\times r}{\\longrightarrow} U_3 \\cdots \\underset{\\times r}{\\longrightarrow} U_n]
+
+Contoh: Barisan $2, 6, 18, 54, \\ldots$ memiliki rasio tetap $r=3$.
+
+[BLOCKMATH:2 \\underset{\\times 3}{\\longrightarrow} 6 \\underset{\\times 3}{\\longrightarrow} 18 \\underset{\\times 3}{\\longrightarrow} 54 \\cdots]
+
 Rumus:
 $r = \\frac{U_n}{U_{n-1}}$
 $U_n = ar^{n-1}$
@@ -55,18 +66,7 @@ $U_n$ = Suku ke-n
 $S_n$ = Jumlah n suku pertama`,
   },
   {
-    heading: "D. Barisan Bertingkat",
-    content: `1. Pola Bilangan Persegi
-$U_n = n^2$
-
-2. Pola Bilangan Persegi Panjang
-$U_n = n(n+1)$
-
-3. Pola Bilangan Segitiga
-$U_n = \\frac{n(n+1)}{2}$`,
-  },
-  {
-    heading: "E. Menentukan Rumus Suku Ke-n dengan Prosedur Matematika",
+    heading: "D. Menentukan Rumus Suku Ke-n dengan Prosedur Matematika",
     content: `Prosedur matematika dapat dilakukan dengan cara mengamati pola selisih suku-suku yang berurutan pada barisan bilangan yang bersangkutan.
 
 Secara umum, jika selisih tetapnya ditemukan pada:
