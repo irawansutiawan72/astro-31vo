@@ -1,6 +1,11 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import { getTkaContohSoal } from "@/data/tkaContohSoal";
+import DefinisiKesebangunanTKA from "@/components/tka/KesebangunanDefinisiTKA";
+import MenghitungRusukSebangunTKA from "@/components/tka/KesebangunanMenghitungRusukTKA";
+import SegitigaSebangunTKA from "@/components/tka/KesebangunanSegitigaSebangunTKA";
+import PerbandinganRusukSikuSikuTKA from "@/components/tka/KesebangunanPerbandinganRusukTKA";
+import KekongruenanBangunDatarTKA from "@/components/tka/KekongruenanBangunDatarTKA";
 const kesebangunanSoalSatuIImage = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795947794/kesebangunan-q1-i_jkyol7.png";
 
 const kesebangunanImages: Record<number, string> = {
@@ -183,32 +188,24 @@ const kesebangunanSoalDuaPuluhDiagram = (
 
 const materiSections: MateriSection[] = [
   {
-    heading: "A. Kesebangunan",
-    content: `Bangun-bangun datar yang sebangun artinya bangun-bangun datar tersebut mempunyai bentuk yang sama namun ukurannya berbeda dapat lebih besar atau lebih kecil.
-
-Untuk membuktikan dua buah bangun datar sebangun dapat dilakukan jika memenuhi salah satu syarat di bawah ini:
-1. Sudut-sudut yang bersesuaian sama besar.
-2. Sisi-sisi yang bersesuaian mempunyai perbandingan yang sama.
-
-Sisi yang bersesuaian terletak di hadapan sudut yang sama besar.
-
-Terdapat segitiga ABC dan segitiga ADE, dengan BC sejajar DE. Segitiga ABC dan segitiga ADE sebangun, maka:
-$\\dfrac{AB}{AD} = \\dfrac{BC}{DE} = \\dfrac{AC}{AE}$
-
-Pada segitiga siku-siku dapat dibuat garis tinggi ke sisi miring. Segitiga ABC sebangun dengan segitiga ADC:
-$AB^2 = BD \\times BC$
-$AC^2 = CD \\times CB$
-$AD^2 = BD \\times CD$`,
+    heading: "A. Definisi Kesebangunan dan Kekongruenan",
+    renderContent: () => <DefinisiKesebangunanTKA />,
   },
   {
-    heading: "B. Kekongruenan",
-    content: `Dua bangun dikatakan kongruen jika semua panjang sisi-sisi yang bersesuaian sama besar dan begitu juga sudutnya. Mudahnya, dua bangun itu sama ukurannya dan sama bentuknya.
-
-Syarat dua segitiga kongruen:
-1. Sisi-Sisi-Sisi (S.S.S): Ketiga sisi yang bersesuaian sama panjang.
-2. Sisi-Sudut-Sisi (S.Sd.S): Dua sisi yang bersesuaian sama panjang dan sudut yang diapit sama besar.
-3. Sudut-Sisi-Sudut (Sd.S.Sd): Dua sudut yang bersesuaian sama besar dan sisi di antara kedua sudut sama panjang.
-4. Sisi-Sisi-Sudut (S.S.Sd): Dua sisi yang bersesuaian sama panjang dan salah satu sudut yang bersesuaian sama besar.`,
+    heading: "B. Menghitung Panjang Rusuk Bangun Datar yang Sebangun",
+    renderContent: () => <MenghitungRusukSebangunTKA />,
+  },
+  {
+    heading: "C. Segitiga-Segitiga Sebangun",
+    renderContent: () => <SegitigaSebangunTKA />,
+  },
+  {
+    heading: "D. Perbandingan/Rasio Rusuk-Rusuk Segitiga Siku-Siku",
+    renderContent: () => <PerbandinganRusukSikuSikuTKA />,
+  },
+  {
+    heading: "E. Kekongruenan Bangun Datar",
+    renderContent: () => <KekongruenanBangunDatarTKA />,
   },
 ];
 
