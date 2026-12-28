@@ -620,7 +620,6 @@ const StatistikaPage = () => (
     latihanDasar={latihanDasar}
     gambarMap={gambarMap}
     imageScale="default"
-    showImageSourceLinks={false}
   />
 );
 

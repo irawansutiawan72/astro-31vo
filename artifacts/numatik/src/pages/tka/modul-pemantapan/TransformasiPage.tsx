@@ -524,7 +524,6 @@ const TransformasiPage = () => (
   materiSections={materiSections}
   contohSoal={contohSoal}
   latihanDasar={latihanDasar}
-  showImageSourceLinks={false}
   />
 );
 

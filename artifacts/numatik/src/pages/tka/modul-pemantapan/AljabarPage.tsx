@@ -3,7 +3,7 @@ import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanL
 
 const materiSections: MateriSection[] = [
   { heading: "A. Bentuk Umum", content: `$ax^n + b$\n\n$x$ disebut variabel, biasanya berupa huruf alfabet\n$a$ disebut koefisien (bilangan pengali variabel)\n$b$ disebut konstanta, bilangan tunggal (tanpa variabel)\n$n$ disebut pangkat/derajat` },
-  { heading: "B. Operasi", content: `1. Macam-macam suku\n   - Monomial (satu suku)\n   - Binomial (dua suku)\n   - Polinomial (banyak suku)\n\n2. Jumlah atau kurang\n   Menjumlahkan dan mengurangkan suku-suku sejenis.\n\n3. Perkalian\n   $a(b+c) = ab + ac$\n   $(a+b)(c+d) = ac + ad + bc + bd$\n   $(a+b)(a+b) = a^2 + 2ab + b^2$\n\n4. Pembagian\n   $\\frac{a^m}{a^n} = a^{m-n}$, dengan $a^n \\neq 0$` },
+  { heading: "B. Operasi", content: `1. Macam-macam suku\n   - Monomial (satu suku)\n   - Binomial (dua suku)\n   - Polinomial (banyak suku)\n\n2. Jumlah atau kurang\n   Menjumlahkan dan mengurangkan suku-suku sejenis.\n\n3. Perkalian\n   $a(b+c) = ab + ac$\n   $(a+b)(c+d) = ac + ad + bc + bd$\n   $(a+b)(a+b) = a^2 + 2ab + b^2$\n   $a^m \\times a^n = a^{m+n}$\n\n4. Pembagian\n   $\\frac{a^m}{a^n} = a^{m-n}$, dengan $a^n \\neq 0$` },
   { heading: "D. Faktorisasi", content: `1. Faktor Persekutuan\n   $ab \\pm ac = a(b \\pm c)$\n\n2. Selisih dua kuadrat\n   $a^2 - b^2 = (a+b)(a-b)$\n\n3. Bentuk $ax^2 + bx + c$\n   - Jika $a = 1$: $x^2 + bx + c = (x + p)(x + q)$ dengan $p + q = b$ dan $p \\times q = c$\n   - Jika $a \\neq 1$: $ax^2 + bx + c = (ax + p)(ax + q) / a$ dengan $p + q = b$ dan $p \\times q = a \\times c$` },
 ];
 

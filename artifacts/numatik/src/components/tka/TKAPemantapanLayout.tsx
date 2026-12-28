@@ -62,7 +62,6 @@ interface Props {
   soalSvgMap?: Record<string, React.ReactNode>;
   optionSvgMap?: Record<string, React.ReactNode>;
   gambarMap?: Record<number, React.ReactNode>;
-  showImageSourceLinks?: boolean;
   imageScale?: "default" | "half" | "responsiveHalf";
   imageScaleExceptQuestionNo?: number;
   /** Render fallback question diagrams before any statement list. */
@@ -293,7 +292,7 @@ const TYPE_BADGE: Record<string, { label: string; color: string; bg: string; bor
   },
 };
 
-const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGradeInHeader = true, materiSections, latihanDasar, contohSoal, soalSvgMap, optionSvgMap, gambarMap, showImageSourceLinks = true, imageScale = "default", imageScaleExceptQuestionNo, diagramBeforeStatements = false, showImmediateAnswerFeedback = false, showPembahasanTips = false }: Props) => {
+const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGradeInHeader = true, materiSections, latihanDasar, contohSoal, soalSvgMap, optionSvgMap, gambarMap, imageScale = "default", imageScaleExceptQuestionNo, diagramBeforeStatements = false, showImmediateAnswerFeedback = false, showPembahasanTips = false }: Props) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
   const isLightTheme = theme !== "dark" && theme !== "ocean";
@@ -302,6 +301,8 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
     (
       title.toLowerCase().includes("bilangan berpangkat")
       || title.toLowerCase().includes("dua variabel")
+      || title.toLowerCase().includes("aljabar")
+      || title.toLowerCase().includes("relasi dan fungsi")
     );
   const [activeTab, setActiveTab] = useState<"materi" | "contoh" | "dasar">("materi");
   /* PG & PGK: stores selected letter (A/B/C/D) per soal.no */
@@ -517,6 +518,27 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     <div className={`font-body text-sm leading-relaxed space-y-0.5 ${isLightTheme ? "text-slate-700" : "text-white/80"}`}>
                       {(section.content ?? "").split('\n').map((line, i) => {
                         const trimmed = line.trim();
+                        const imageRowMatch = trimmed.match(/^\[IMAGE_ROW:([^|]+)\|([^\]]+)\]$/);
+                        if (imageRowMatch) {
+                          return (
+                            <div
+                              key={i}
+                              className="my-3 grid items-start gap-2 sm:gap-4"
+                              style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
+                            >
+                              {[imageRowMatch[1], imageRowMatch[2]].map((source, imageIndex) => (
+                                <div key={source} className="min-w-0">
+                                  <AsyncImage
+                                    src={normalizeImageUrl(source)}
+                                    alt={`Diagram contoh bukan fungsi ${imageIndex + 1}`}
+                                    wrapperClassName="rounded-xl"
+                                    className="block h-auto max-h-[260px] w-full rounded-xl bg-white object-contain p-2"
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        }
                         const imgMatch = trimmed.match(/^\[IMAGE:([^|]+)(?:\|(\w+))?\]$/);
                         if (imgMatch) {
                           const sizeClass = imgMatch[2] === 'small'
@@ -529,29 +551,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                           return (
                             <div key={i} className="my-3 flex justify-center">
                               <div className={`${sizeClass} w-full`}>
-                                {showImageSourceLinks ? (
-                                  <a
-                                    href={normalizeImageUrl(imgMatch[1])}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="block rounded-xl shadow-lg transition-transform hover:scale-[1.01]"
-                                    title="Buka gambar sumber"
-                                  >
-                                    <AsyncImage src={normalizeImageUrl(imgMatch[1])} alt="Gambar materi" wrapperClassName="rounded-xl" className={`${imageScale === "responsiveHalf" ? "tka-responsive-image-half-content" : imageScale === "half" ? "max-h-[210px]" : "max-h-[420px]"} w-full rounded-xl object-contain bg-white p-2`} />
-                                  </a>
-                                ) : (
-                                  <AsyncImage src={normalizeImageUrl(imgMatch[1])} alt="Gambar materi" wrapperClassName="rounded-xl" className={`${imageScale === "responsiveHalf" ? "tka-responsive-image-half-content" : imageScale === "half" ? "max-h-[210px]" : "max-h-[420px]"} w-full rounded-xl object-contain bg-white p-2`} />
-                                )}
-                                {showImageSourceLinks && (
-                                  <a
-                                    href={normalizeImageUrl(imgMatch[1])}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="mt-1 block text-center text-[10px] text-cyan-300/80 underline underline-offset-2 hover:text-cyan-200"
-                                  >
-                                    Buka link gambar
-                                  </a>
-                                )}
+                                <AsyncImage src={normalizeImageUrl(imgMatch[1])} alt="Gambar materi" wrapperClassName="rounded-xl" className={`${imageScale === "responsiveHalf" ? "tka-responsive-image-half-content" : imageScale === "half" ? "max-h-[210px]" : "max-h-[420px]"} w-full rounded-xl object-contain bg-white p-2`} />
                               </div>
                             </div>
                           );
@@ -572,26 +572,40 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             <div key={i} className="my-3">
                               <div
                                 className="overflow-hidden rounded-2xl border shadow-sm"
-                                style={isLightTheme ? {
-                                  borderColor: "rgba(217,119,6,0.28)",
-                                  background: "linear-gradient(135deg, rgba(255,251,235,0.95), rgba(255,247,237,0.8))",
-                                  boxShadow: "0 5px 16px rgba(180,83,9,0.08)",
-                                } : {
-                                  borderColor: "rgba(251,191,36,0.25)",
-                                  background: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(120,53,15,0.08))",
-                                  boxShadow: "0 5px 18px rgba(245,158,11,0.08)",
-                                }}
+                                style={isLightTheme
+                                  ? useCoolFormulaTheme
+                                    ? {
+                                        borderColor: "rgba(59,130,246,0.3)",
+                                        background: "linear-gradient(135deg, rgba(224,242,254,0.95), rgba(238,242,255,0.9))",
+                                        boxShadow: "0 5px 16px rgba(37,99,235,0.08)",
+                                      }
+                                    : {
+                                        borderColor: "rgba(217,119,6,0.28)",
+                                        background: "linear-gradient(135deg, rgba(255,251,235,0.95), rgba(255,247,237,0.8))",
+                                        boxShadow: "0 5px 16px rgba(180,83,9,0.08)",
+                                      }
+                                  : {
+                                      borderColor: "rgba(251,191,36,0.25)",
+                                      background: "linear-gradient(135deg, rgba(245,158,11,0.12), rgba(120,53,15,0.08))",
+                                      boxShadow: "0 5px 18px rgba(245,158,11,0.08)",
+                                    }}
                               >
                                 <div className="flex items-center gap-2.5 border-b px-4 py-2.5"
-                                  style={{ borderColor: isLightTheme ? "rgba(217,119,6,0.16)" : "rgba(251,191,36,0.14)" }}>
+                                  style={{ borderColor: isLightTheme
+                                    ? useCoolFormulaTheme ? "rgba(59,130,246,0.2)" : "rgba(217,119,6,0.16)"
+                                    : "rgba(251,191,36,0.14)" }}>
                                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
                                     style={{
-                                      background: isLightTheme ? "rgba(217,119,6,0.12)" : "rgba(251,191,36,0.14)",
-                                      color: isLightTheme ? "#b45309" : "#fbbf24",
+                                      background: isLightTheme
+                                        ? useCoolFormulaTheme ? "rgba(59,130,246,0.12)" : "rgba(217,119,6,0.12)"
+                                        : "rgba(251,191,36,0.14)",
+                                      color: isLightTheme
+                                        ? useCoolFormulaTheme ? "#1d4ed8" : "#b45309"
+                                        : "#fbbf24",
                                     }}>
                                     <Lightbulb className="h-4 w-4" />
                                   </span>
-                                  <div className={`text-xs font-extrabold uppercase tracking-[0.12em] ${isLightTheme ? "text-amber-900" : "text-amber-200"}`}>
+                                  <div className={`text-xs font-extrabold uppercase tracking-[0.12em] ${isLightTheme ? useCoolFormulaTheme ? "text-blue-800" : "text-amber-900" : "text-amber-200"}`}>
                                     {formulaBoxMatch[1]}
                                   </div>
                                 </div>

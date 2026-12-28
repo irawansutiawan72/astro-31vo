@@ -1,6 +1,88 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 
+const korespondensiMaps = [
+  [0, 1, 2],
+  [0, 2, 1],
+  [1, 0, 2],
+  [1, 2, 0],
+  [2, 0, 1],
+  [2, 1, 0],
+] as const;
+
+const KorespondensiDiagrams = () => (
+  <div className="mt-4">
+    <h4 className="mb-3 font-display text-sm font-bold" style={{ color: "var(--text-primary)" }}>
+      Diagram enam korespondensi satu-satu
+    </h4>
+    <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+      {korespondensiMaps.map((mapping, diagramIndex) => {
+        const markerId = `korespondensi-arrow-${diagramIndex + 1}`;
+        const nodeY = [48, 86, 124];
+
+        return (
+          <div
+            key={diagramIndex}
+            className="min-w-0 rounded-xl border p-2"
+            style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
+          >
+            <p className="mb-1 text-xs font-bold" style={{ color: "var(--text-secondary)" }}>
+              Korespondensi {diagramIndex + 1}
+            </p>
+            <svg
+              viewBox="0 0 220 145"
+              className="block h-auto w-full"
+              role="img"
+              aria-labelledby={`${markerId}-title`}
+            >
+              <title id={`${markerId}-title`}>Diagram korespondensi satu-satu {diagramIndex + 1}</title>
+              <defs>
+                <marker
+                  id={markerId}
+                  markerWidth="7"
+                  markerHeight="7"
+                  refX="6"
+                  refY="3.5"
+                  orient="auto"
+                  markerUnits="userSpaceOnUse"
+                >
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="var(--numatik-accent)" />
+                </marker>
+              </defs>
+              <text x="50" y="19" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--text-primary)">A</text>
+              <text x="170" y="19" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--text-primary)">B</text>
+              <ellipse cx="50" cy="86" rx="26" ry="54" fill="none" stroke="var(--numatik-accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+              <ellipse cx="170" cy="86" rx="26" ry="54" fill="none" stroke="var(--numatik-accent)" strokeOpacity="0.5" strokeWidth="1.5" />
+              {mapping.map((targetIndex, sourceIndex) => (
+                <line
+                  key={`arrow-${sourceIndex}`}
+                  x1="78"
+                  y1={nodeY[sourceIndex]}
+                  x2="142"
+                  y2={nodeY[targetIndex]}
+                  stroke="var(--numatik-accent)"
+                  strokeWidth="2.2"
+                  markerEnd={`url(#${markerId})`}
+                />
+              ))}
+              {["a", "b", "c"].map((label, index) => (
+                <g key={`domain-${label}`}>
+                  <text x="50" y={nodeY[index]} textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="600" fill="var(--text-primary)">{label}</text>
+                </g>
+              ))}
+              {["1", "2", "3"].map((label, index) => (
+                <g key={`codomain-${label}`}>
+                  <text x="170" y={nodeY[index]} textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="600" fill="var(--text-primary)">{label}</text>
+                </g>
+              ))}
+            </svg>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
+
 const materiSections: MateriSection[] = [
   {
     heading: "A. Relasi",
@@ -43,10 +125,9 @@ Jika himpunan A adalah Domain (daerah asal) dan himpunan B adalah kodomain (daer
 [CENTER:Contoh fungsi]
 Relasi himpunan A ke himpunan B di atas adalah contoh relasi yang merupakan fungsi karena anggota pada domain (daerah asal) A mempunyai pasangan tepat satu di kodomain (daerah kawan) B, yaitu {(a, y), (b, z), (c, z)}. Pada diagram panah di atas kita peroleh Range (daerah hasil) yaitu {y, z}
 
-[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_3_s3dn3h.png]
-[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_2_rjpvf9.png]
+[IMAGE_ROW:https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_3_s3dn3h.png|https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_2_rjpvf9.png]
 [CENTER:Contoh bukan fungsi]
-Relasi himpunan A ke himpunan B di atas adalah contoh relasi yang bukan fungsi karena anggota pada domain A ada yang mempunyai pasangan di kodomain B lebih dari satu, yaitu {(b, x)} dan {(b, z)}.
+Relasi himpunan A ke himpunan B di atas adalah contoh relasi yang bukan fungsi karena pada relasi yang pertama anggota pada domain A ada yang mempunyai pasangan di kodomain B lebih dari satu, yaitu {(b, x)} dan {(b, z)} dan pada relasi kedua ada satu anggota domain yaitu b yang tidak memiliki pasangan.
 
 Jika himpunan A banyak anggota adalah n(A) dan himpunan B banyak anggota adalah n(B), maka banyaknya fungsi (pemetaan) yang dapat terjadi dapat kita hitung dengan rumus:
 [FORMULABOX:Rumus Banyak Fungsi|$n(A \\to B) = n(B)^{n(A)}$|$n(B \\to A) = n(A)^{n(B)}$]`,
@@ -58,7 +139,17 @@ Jika himpunan A banyak anggota adalah n(A) dan himpunan B banyak anggota adalah 
 - Setiap anggota domain dan kodomain memiliki tepat satu pasangan
 
 [SUBHEADING:b. Banyaknya korespondensi 1-1 yang mungkin $f : A \\to B$ yang memiliki anggota domain = banyak anggota kodomain = n adalah]
-$n(f) = n! = n \\times (n-1) \\times (n-2) \\times ... \\times 1$`,
+$n(f) = n! = n \\times (n-1) \\times (n-2) \\times ... \\times 1$
+
+[SUBHEADING:c. Contoh enam korespondensi satu-satu]
+Misalkan domain $A = \\{a, b, c\\}$ dan kodomain $B = \\{1, 2, 3\\}$. Enam korespondensi satu-satu yang berbeda adalah:
+1. $\\{(a,1),(b,2),(c,3)\\}$
+2. $\\{(a,1),(b,3),(c,2)\\}$
+3. $\\{(a,2),(b,1),(c,3)\\}$
+4. $\\{(a,2),(b,3),(c,1)\\}$
+5. $\\{(a,3),(b,1),(c,2)\\}$
+6. $\\{(a,3),(b,2),(c,1)\\}$`,
+    jsxAfter: <KorespondensiDiagrams />,
   },
   {
     heading: "E. Rumus Fungsi $f(x)$",
@@ -469,7 +560,6 @@ const RelasiFungsiPage = () => (
     backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
     contohSoal={contohSoal}
-    showImageSourceLinks={false}
     imageScale="default"
     soalSvgMap={{ "3": diagramLatihanNo3 }}
     latihanDasar={[
