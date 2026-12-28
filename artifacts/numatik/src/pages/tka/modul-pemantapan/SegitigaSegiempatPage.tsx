@@ -2,15 +2,10 @@ import type { ReactNode } from "react";
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import { getTkaContohSoal } from "@/data/tkaContohSoal";
+import SegitigaSegiempatRingkasanMateri from "@/components/tka/SegitigaSegiempatRingkasanMateri";
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Segitiga", content: `Jenis segitiga berdasarkan sisi:\n- Sama sisi: ketiga sisi sama panjang\n- Sama kaki: dua sisi sama panjang\n- Sembarang: ketiga sisi berbeda\n\nJenis berdasarkan sudut:\n- Siku-siku: ada sudut 90°\n- Lancip: semua sudut < 90°\n- Tumpul: ada sudut > 90°\n\nRumus:\n- Keliling = $a + b + c$\n- Luas = $\\frac{1}{2} \\times alas \\times tinggi$\n- Luas dengan rumus Heron: $L = \\sqrt{s(s-a)(s-b)(s-c)}$ dengan $s = \\frac{a+b+c}{2}$` },
-  { heading: "B. Persegi", content: `Semua sisi sama panjang dan semua sudut 90°.\n\n- Keliling = $4s$\n- Luas = $s^2$\n- Diagonal = $s\\sqrt{2}$\n- Jumlah diagonal: 2 diagonal yang sama panjang dan saling tegak lurus` },
-  { heading: "C. Persegi Panjang", content: `Dua pasang sisi sejajar sama panjang, semua sudut 90°.\n\n- Keliling = $2(p + l)$\n- Luas = $p \\times l$\n- Diagonal = $\\sqrt{p^2 + l^2}$` },
-  { heading: "D. Jajargenjang", content: `Dua pasang sisi sejajar dan sama panjang. Sudut berlawanan sama besar.\n\n- Keliling = $2(a + b)$\n- Luas = $alas \\times tinggi$` },
-  { heading: "E. Trapesium", content: `Tepat satu pasang sisi sejajar (sisi sejajar: $a$ dan $b$, tinggi: $t$).\n\n- Luas = $\\frac{1}{2}(a + b) \\times t$\n- Keliling = $a + b + c + d$ (semua sisi)\n\nTrapesium sama kaki: kedua kaki sama panjang.` },
-  { heading: "F. Belah Ketupat", content: `Semua sisi sama panjang, sudut berlawanan sama besar.\n\n- Keliling = $4s$\n- Luas = $\\frac{1}{2} d_1 \\times d_2$ (diagonal)\n- Sisi = $\\sqrt{\\left(\\frac{d_1}{2}\\right)^2 + \\left(\\frac{d_2}{2}\\right)^2}$` },
-  { heading: "G. Layang-layang", content: `Dua pasang sisi berdekatan sama panjang.\n\n- Keliling = $2(a + b)$\n- Luas = $\\frac{1}{2} d_1 \\times d_2$\n- Salah satu diagonal merupakan sumbu simetri` },
+  { heading: "A. Ringkasan Materi Segitiga dan Segiempat", renderContent: () => <SegitigaSegiempatRingkasanMateri /> },
 ];
 
 const latihanTambahan: LatihanSoal[] = [
