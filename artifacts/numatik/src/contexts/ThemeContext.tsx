@@ -17,36 +17,37 @@ const VALID_THEMES: Theme[] = ["dark", "light", "forest", "ocean", "sunset", "pa
 const STORAGE_KEY = "numatik-theme";
 const DEFAULT_THEME: Theme = "pastel";
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
+const getStoredTheme = (): Theme => {
+  const saved = readLocalStorage(STORAGE_KEY) || DEFAULT_THEME;
+  return VALID_THEMES.includes(saved as Theme) ? (saved as Theme) : DEFAULT_THEME;
+};
 
-  // Initial load from localStorage — sets data-theme on <html> before first paint
-  useEffect(() => {
-    const saved = readLocalStorage(STORAGE_KEY) || DEFAULT_THEME;
-    const resolved = VALID_THEMES.includes(saved as Theme) ? (saved as Theme) : DEFAULT_THEME;
-    applyTheme(resolved);
-    setThemeState(resolved);
-  }, []);
+const applyTheme = (theme: Theme) => {
+  const html = document.documentElement;
+  html.setAttribute("data-theme", theme);
+  writeLocalStorage(STORAGE_KEY, theme);
+
+  html.classList.remove("light-mode", "theme-ocean", "theme-forest", "theme-sunset", "theme-pastel");
+  if (!DARK_THEMES.includes(theme)) html.classList.add("light-mode");
+  if (theme === "ocean") html.classList.add("theme-ocean");
+  if (theme === "forest") html.classList.add("theme-forest");
+  if (theme === "sunset") html.classList.add("theme-sunset");
+  if (theme === "pastel") html.classList.add("theme-pastel");
+};
+
+export const initializeTheme = () => {
+  const theme = getStoredTheme();
+  applyTheme(theme);
+  return theme;
+};
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setThemeState] = useState<Theme>(getStoredTheme);
 
   // Apply theme whenever state changes
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
-
-  const applyTheme = (t: Theme) => {
-    const html = document.documentElement;
-    // data-theme drives all CSS variable blocks in index.css
-    html.setAttribute("data-theme", t);
-    writeLocalStorage(STORAGE_KEY, t);
-
-    // Legacy class system — kept for backward compat with existing Tailwind conditionals
-    html.classList.remove("light-mode", "theme-ocean", "theme-forest", "theme-sunset", "theme-pastel");
-    if (!DARK_THEMES.includes(t)) html.classList.add("light-mode");
-    if (t === "ocean")  html.classList.add("theme-ocean");
-    if (t === "forest") html.classList.add("theme-forest");
-    if (t === "sunset") html.classList.add("theme-sunset");
-    if (t === "pastel") html.classList.add("theme-pastel");
-  };
 
   const setTheme = (t: Theme) => setThemeState(t);
 

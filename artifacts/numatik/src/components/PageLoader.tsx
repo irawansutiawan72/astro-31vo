@@ -11,7 +11,10 @@ const LETTER_COLORS = [
 ];
 
 const PageLoader = () => (
-  <div className="fixed inset-0 flex flex-col items-center justify-center bg-background overflow-hidden">
+  <div
+    className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden"
+    style={{ backgroundColor: "var(--bg-primary)" }}
+  >
 
     {/* ── Sharp diagonal scan line ── */}
     <div className="absolute inset-0 pointer-events-none numatik-scan-sweep" />

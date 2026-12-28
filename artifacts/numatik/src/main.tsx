@@ -4,8 +4,11 @@ import { lazy, Suspense } from "react";
 import "./index.css";
 import "./i18n";
 import PageLoader from "./components/PageLoader";
+import { initializeTheme } from "./contexts/ThemeContext";
 
 const App = lazy(() => import("./App.tsx"));
+
+initializeTheme();
 
 if (Capacitor.isNativePlatform()) {
   document.documentElement.lang = "en";
