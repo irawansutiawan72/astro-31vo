@@ -1,16 +1,13 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import { getTkaContohSoal } from "@/data/tkaContohSoal";
+import GarisSudutRingkasanMateri from "@/components/tka/GarisSudutRingkasanMateri";
 import { useTheme } from "@/contexts/ThemeContext";
 
 // ─── Diagram SVG khusus untuk latihan Modul Pemantapan TKA ────────────────────
 // Seluruh visual latihan didefinisikan di modul ini agar halaman tetap mandiri.
 const materiSections: MateriSection[] = [
-  { heading: "A. Jenis-jenis Sudut", content: `- Sudut siku-siku: 90°\n- Sudut lancip: 0° < α < 90°\n- Sudut tumpul: 90° < α < 180°\n- Sudut lurus: 180°\n- Sudut refleks: 180° < α < 360°\n- Sudut penuh: 360°` },
-  { heading: "B. Hubungan Antar Sudut", content: `1. Sudut berpelurus (suplemen): dua sudut berjumlah 180°\n   Jika sudut A dan sudut B berpelurus: $A + B = 180°$\n\n2. Sudut berpenyiku (komplemen): dua sudut berjumlah 90°\n   Jika sudut A dan sudut B berpenyiku: $A + B = 90°$\n\n3. Sudut bertolak belakang: dua sudut yang bertolak belakang nilainya sama.\n\n4. Sudut sehadap: $\\alpha_1 = \\alpha_2$ (pada dua garis sejajar)\n5. Sudut berseberangan dalam: $\\alpha_1 = \\alpha_2$\n6. Sudut berseberangan luar: $\\alpha_1 = \\alpha_2$\n7. Sudut sepihak (dalam): $\\alpha_1 + \\alpha_2 = 180°$` },
-  { heading: "C. Hubungan Sudut pada Garis Sejajar", content: `Jika dua garis sejajar dipotong oleh garis lain (transversal):\n\n1. Sudut sehadap sama besar (F-angle)\n2. Sudut berseberangan dalam sama besar (Z-angle)\n3. Sudut berseberangan luar sama besar\n4. Sudut sepihak dalam berjumlah 180° (C-angle)` },
-  { heading: "D. Jumlah Sudut Segitiga dan Segiempat", content: `Segitiga: jumlah ketiga sudut = 180°\nSegiempat: jumlah keempat sudut = 360°\n\nSudut luar segitiga = jumlah dua sudut dalam yang tidak berdekatan dengan sudut luar tersebut.` },
-  { heading: "E. Sudut pada Lingkaran", content: `Sudut pusat = 2 × sudut keliling yang menghadap busur yang sama\n\nSudut keliling yang menghadap busur yang sama besarnya sama.\n\nSudut dalam setengah lingkaran = 90°` },
+  { heading: "A. Ringkasan Materi Garis dan Sudut", renderContent: () => <GarisSudutRingkasanMateri /> },
 ];
 const Soal1SVG = () => (
   <svg

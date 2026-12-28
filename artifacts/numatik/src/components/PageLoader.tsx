@@ -13,7 +13,10 @@ const LETTER_COLORS = [
 const PageLoader = () => (
   <div
     className="fixed inset-0 flex flex-col items-center justify-center overflow-hidden"
-    style={{ backgroundColor: "var(--bg-primary)" }}
+    style={{
+      backgroundColor: "var(--bg-primary)",
+      fontFamily: '"Nunito", sans-serif',
+    }}
   >
 
     {/* ── Sharp diagonal scan line ── */}
@@ -30,7 +33,7 @@ const PageLoader = () => (
       {LETTERS.map((letter, i) => (
         <span
           key={letter + i}
-          className="numatik-wave-letter font-display font-black numatik-sharp-letter"
+          className="numatik-wave-letter font-black numatik-sharp-letter"
           style={{
             fontSize: "clamp(3rem, 9vw, 5rem)",
             animationDelay: `${i * 0.11}s`,
@@ -83,7 +86,7 @@ const PageLoader = () => (
     {/* ── Loading text — clean, no decoration ── */}
     <div className="flex items-center gap-2">
       <span
-        className="font-display text-xs tracking-[0.3em] uppercase"
+        className="text-xs tracking-[0.3em] uppercase"
         style={{ color: "rgba(186,230,253,0.7)", letterSpacing: "0.3em" }}
       >
         Memuat

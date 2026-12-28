@@ -1,5 +1,6 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
+import TeoremaRingkasanMateri from "@/components/tka/TeoremaRingkasanMateri";
 
 // ─── Materi ───────────────────────────────────────────────────────────────────
 
@@ -67,54 +68,7 @@ const contohSvgMap: Record<string, React.ReactNode> = {
 };
 
 const materiSections: MateriSection[] = [
-  {
-    heading: "A. Konsep Dasar Pythagoras",
-    content: `1. Kuadrat bilangan
-$a^2 = a \\times a$ atau $a^2 = (-a) \\times (-a)$
-
-2. Akar dari bilangan pada konsep Teorema Pythagoras diambil yang hasilnya positif karena sisi pada segitiga adalah bilangan positif.
-$x^2 = p^2$ maka $x = p$
-$x^2 = p$ maka $x = \\sqrt{p}$
-$\\sqrt{a^2p} = a\\sqrt{p}$
-
-3. Jika a, b, c merupakan sisi segitiga dan c merupakan sisi yang paling panjang, maka untuk membuat suatu segitiga harus dipenuhi syarat:
-$c < a + b$
-
-4. Jika a, b, c merupakan sisi segitiga dan c paling panjang:
-$c^2 > a^2 + b^2$ : segitiga tumpul di C
-$c^2 = a^2 + b^2$ : segitiga siku-siku di C
-$c^2 < a^2 + b^2$ : segitiga lancip di C`,
-  },
-  {
-    heading: "B. Teorema Pythagoras",
-    content: `Diketahui segitiga siku-siku dengan sisi terpanjang c (sisi miring yang berhadapan dengan sudut siku-siku), sisi tegak a dan b, maka berlaku:
-
-"Sisi terpanjang (sisi miring) kuadrat sama dengan jumlah kuadrat sisi-sisi lainnya."
-
-$c^2 = a^2 + b^2$`,
-  },
-  {
-    heading: "C. Jarak Antara 2 Titik Koordinat",
-    content: `$|PQ| = \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$
-
-$|PQ|$: jarak titik P dan Q`,
-  },
-  {
-    heading: "D. Sudut Khusus pada Segitiga Siku-siku",
-    content: `1. Sudut $30°$ dan $60°$
-Pada segitiga siku-siku dengan sudut $30°$, $60°$, dan $90°$:
-- Sisi di depan sudut $30°$ = $\\frac{1}{2}$ sisi miring
-- Sisi di depan sudut $60°$ = $\\frac{\\sqrt{3}}{2}$ sisi miring
-
-2. Sudut $45°$
-Pada segitiga siku-siku sama kaki dengan sudut $45°$, $45°$, dan $90°$:
-- Kedua sisi tegak sama panjang
-- Sisi miring = $\\sqrt{2}$ kali sisi tegak`,
-  },
-  {
-    heading: "E. Tripel Pythagoras",
-    content: `Tripel Pythagoras adalah 3 bilangan asli yang memenuhi teorema Pythagoras.\n\nTripel dasar yang sering muncul:\n- 3, 4, 5 (dan kelipatannya: 6,8,10 ; 9,12,15 ; ...)\n- 5, 12, 13 (dan kelipatannya: 10,24,26 ; ...)\n- 7, 24, 25\n- 8, 15, 17\n- 9, 40, 41`,
-  },
+  { heading: "A. Ringkasan Materi Teorema Pythagoras", renderContent: () => <TeoremaRingkasanMateri /> },
 ];
 
 // ─── Latihan Soal — 20 soal: 8 PG · 7 PGK · 5 PGKBS ─────────────────────────

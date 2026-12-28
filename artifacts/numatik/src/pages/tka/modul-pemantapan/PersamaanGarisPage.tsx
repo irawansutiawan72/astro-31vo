@@ -1,11 +1,10 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
+import PersamaanGarisOlimpiadeContent from "@/components/tka/PersamaanGarisOlimpiadeContent";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Gradien (Kemiringan) Garis", content: `Gradien (m) menyatakan kemiringan garis lurus.\n\n1. Dari dua titik $(x_1, y_1)$ dan $(x_2, y_2)$:\n$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$\n\n2. Dari persamaan $y = mx + c$: gradien = m\n\n3. Dari persamaan $ax + by + c = 0$:\n$m = -\\dfrac{a}{b}$\n\nCatatan:\n- Garis naik (kiri ke kanan): m > 0\n- Garis turun (kiri ke kanan): m < 0\n- Garis mendatar: m = 0\n- Garis tegak: m tidak terdefinisi` },
-  { heading: "B. Persamaan Garis Lurus", content: `Bentuk-bentuk persamaan garis lurus:\n\n1. Bentuk slope-intercept: $y = mx + c$\n   (m = gradien, c = intersep-y)\n\n2. Bentuk umum: $ax + by + c = 0$\n\n3. Melalui titik $(x_1, y_1)$ dan gradien m:\n$y - y_1 = m(x - x_1)$\n\n4. Melalui dua titik $(x_1, y_1)$ dan $(x_2, y_2)$:\n$\\dfrac{y - y_1}{y_2 - y_1} = \\dfrac{x - x_1}{x_2 - x_1}$\n\n5. Intersep-x dan intersep-y:\n$\\dfrac{x}{a} + \\dfrac{y}{b} = 1$` },
-  { heading: "C. Kedudukan Dua Garis", content: `Dua garis $y = m_1x + c_1$ dan $y = m_2x + c_2$:\n\n1. Sejajar: $m_1 = m_2$ dan $c_1 \\neq c_2$\n2. Berimpit: $m_1 = m_2$ dan $c_1 = c_2$\n3. Berpotongan: $m_1 \\neq m_2$\n4. Tegak lurus: $m_1 \\times m_2 = -1$` },
+  { heading: "A. Materi Persamaan Garis", renderContent: () => <PersamaanGarisOlimpiadeContent /> },
 ];
 
 /* ============================================================
