@@ -106,7 +106,7 @@ const CubeHero = () => {
     };
   }, [onMouseMove, onMouseUp, onTouchMove, onTouchEnd]);
 
-  const cubeSize = 140;
+  const cubeSize = 70;
   const halfCubeSize = cubeSize / 2;
   const labels = { front: "DEPAN", back: "BELAKANG", left: "KIRI", right: "KANAN", top: "ATAS", bottom: "BAWAH" };
   const faces = [
@@ -145,7 +145,7 @@ const CubeHero = () => {
               borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center",
               boxShadow: "inset 0 0 18px rgba(0,0,0,0.25)",
             }}>
-              <span style={{ color: "var(--icon-color)", fontSize: 10, fontWeight: 700, letterSpacing: 1, fontFamily: "monospace", textShadow: "0 1px 3px rgba(0,0,0,0.5)" }}>
+              <span style={{ color: "var(--icon-color)", fontSize: 8, fontWeight: 700, letterSpacing: 1, fontFamily: "monospace", textShadow: "0 1px 3px rgba(0,0,0,0.5)" }}>
                 {labels[face.key as keyof typeof labels]}
               </span>
             </div>
@@ -199,6 +199,7 @@ const BalokHero = () => {
   }, []);
   const onTouchMove = useCallback((event: TouchEvent) => {
     if (!isDragRef.current) return;
+    event.preventDefault();
     const touch = event.touches[0];
     const nextY = dragRef.current.by - (touch.clientX - dragRef.current.sx) * 0.55;
     const nextX = dragRef.current.bx + (touch.clientY - dragRef.current.sy) * 0.55;
@@ -214,7 +215,7 @@ const BalokHero = () => {
   useEffect(() => {
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
-    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd);
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
@@ -257,15 +258,15 @@ const BalokHero = () => {
   return (
     <div
       ref={elementRef}
-      className={`w-full ${isDark ? "border-slate-700/50 bg-slate-900/70" : "border-gray-200 bg-white"} select-none rounded-xl border`}
-      style={{ padding: "10px 0 8px", cursor: isDragging ? "grabbing" : "grab" }}
+      className={`w-full select-none rounded-xl border ${isDark ? "border-slate-700/50 bg-slate-900/70" : "border-gray-200 bg-white"}`}
+      style={{ padding: "10px 0 8px", cursor: isDragging ? "grabbing" : "grab", touchAction: "none" }}
       onMouseDown={beginDrag}
       onTouchStart={beginDrag}
     >
       <p className={`mb-1 text-center font-body ${isDark ? "text-white/40" : "text-gray-400"}`} style={{ fontSize: 9 }}>
         Berputar otomatis · Drag untuk memutar sendiri
       </p>
-      <svg viewBox="0 0 280 220" className="my-1 mx-auto block w-full" style={{ overflow: "visible" }}>
+      <svg viewBox="0 0 280 220" className="my-1 mx-auto block" style={{ width: "75%", overflow: "visible" }}>
         {visibleFaces.map((face, index) => {
           const points = face.points.map(([x, y]) => `${140 + x},${110 + y}`).join(" ");
           const mx = face.points.reduce((sum, point) => sum + point[0], 0) / face.points.length;

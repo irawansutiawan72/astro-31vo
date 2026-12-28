@@ -77,6 +77,8 @@ const BangunRuangSisiDatarRingkasanMateri = () => (
             { label: "Volume", formula: <M math="V = r^3" />, color: "bg-violet-900/40 border-violet-400/30" },
             { label: "Diagonal Bidang", formula: <M math="d_b = r\sqrt{2}" />, color: "bg-purple-900/40 border-purple-400/30" },
             { label: "Diagonal Ruang", formula: <M math="d_r = r\sqrt{3}" />, color: "bg-fuchsia-900/40 border-fuchsia-400/30" },
+            { label: "Luas Permukaan Tanpa Tutup", formula: <M math="L = 5r^2" />, color: "bg-pink-900/40 border-pink-400/30" },
+            { label: "Panjang Kerangka Kubus", formula: <M math="12r" />, color: "bg-rose-900/40 border-rose-400/30" },
           ]} />
           <Rangkuman>
             <ul className="list-none space-y-1">
@@ -110,26 +112,11 @@ const BangunRuangSisiDatarRingkasanMateri = () => (
           ]} />
           <FormulaCards items={[
             { label: "Luas Permukaan", formula: <span>L = 2(<M math="pl + lt + pt" />)</span>, color: "bg-emerald-900/40 border-emerald-400/30" },
+            { label: "Luas Balok Tanpa Tutup", formula: <M math="L = pl + 2pt + 2lt" />, color: "bg-teal-900/40 border-teal-400/30" },
             { label: "Volume", formula: <M math="V = p \times l \times t" />, color: "bg-teal-900/40 border-teal-400/30" },
             { label: "Diagonal Ruang", formula: <M math="d = \sqrt{p^2+l^2+t^2}" />, color: "bg-green-900/40 border-green-400/30" },
-            { label: "Jml Panjang Rusuk", formula: <M math="4(p+l+t)" />, color: "bg-cyan-900/40 border-cyan-400/30" },
+            { label: "Jumlah Panjang Rusuk/panjang kerangka balok", formula: <M math="4(p+l+t)" />, color: "bg-cyan-900/40 border-cyan-400/30" },
           ]} />
-          <div className="mb-3">
-            <p className="mb-2 font-body text-xs font-bold uppercase tracking-wider text-white/50">🧊 Kubus-Kubus Satuan (Balok p×l×t)</p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {[
-                { label: "Cat 3 sisi (sudut)", formula: "8 buah" },
-                { label: "Cat 2 sisi (rusuk)", formula: "4[(p–2)+(l–2)+(t–2)]" },
-                { label: "Cat 1 sisi (bidang)", formula: "2[(p–2)(l–2)+(p–2)(t–2)+(l–2)(t–2)]" },
-                { label: "Tidak terkena cat", formula: "(p–2)(l–2)(t–2)" },
-              ].map((item, index) => (
-                <div key={index} className="rounded-lg border border-teal-400/20 bg-teal-500/10 px-3 py-2">
-                  <p className="font-body text-[10px] font-bold text-teal-300">{item.label}</p>
-                  <p className="font-body font-mono text-xs text-white/80">{item.formula}</p>
-                </div>
-              ))}
-            </div>
-          </div>
           <Rangkuman>
             <ul className="space-y-1">
               <li>✦ Balok adalah generalisasi kubus: jika p = l = t maka menjadi kubus</li>

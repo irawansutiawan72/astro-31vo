@@ -20,6 +20,14 @@ import {
   JuringKerucutDiagram,
   PerbandinganDrumTabungDiagram,
 } from "./BangunRuangSisiLengkungDiagrams";
+import {
+  BolaAnimationTKA,
+  BolaSifatTKA,
+  KerucutAnimationTKA,
+  KerucutSifatTKA,
+  TabungAnimationTKA,
+  TabungSifatTKA,
+} from "@/components/tka/BangunRuangSisiLengkungSlide1TKA";
 
 const toPembahasanText = (soalNo: number) => {
   const pembahasan = tkaBrslLatihanPembahasan[soalNo];
@@ -34,10 +42,10 @@ const toPembahasanText = (soalNo: number) => {
 };
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Tabung (Silinder)", content: `Tabung: bangun ruang dengan dua sisi alas dan tutup berbentuk lingkaran, sisi selimut berbentuk persegi panjang.\n\nJika jari-jari = r dan tinggi = t:\n- Luas selimut = $2\\pi rt$\n- Luas permukaan = $2\\pi r(r + t)$\n- Volume = $\\pi r^2 t$` },
-  { heading: "B. Kerucut", content: `Kerucut: bangun ruang dengan satu sisi alas berbentuk lingkaran dan satu sisi selimut berbentuk juring lingkaran.\n\nJika jari-jari = r, tinggi = t, garis pelukis = s:\n- $s = \\sqrt{r^2 + t^2}$\n- Luas selimut = $\\pi rs$\n- Luas permukaan = $\\pi r(r + s)$\n- Volume = $\\frac{1}{3} \\pi r^2 t$` },
-  { heading: "C. Bola", content: `Bola: bangun ruang dengan semua titik pada permukaannya berjarak sama dari pusat.\n\nJika jari-jari = r:\n- Luas permukaan = $4\\pi r^2$\n- Volume = $\\frac{4}{3} \\pi r^3$` },
-  { heading: "D. Perbandingan Volume", content: `Tabung : Kerucut : Bola\nDengan r dan t yang sama:\n$V_{tabung} : V_{kerucut} : V_{bola} = 3 : 1 : 2$\n\n(Catatan: r dan t/d harus sesuai)` },
+  { heading: "A. Tabung (Silinder)", content: `Tabung: bangun ruang dengan dua sisi alas dan tutup berbentuk lingkaran, sisi selimut berbentuk persegi panjang.\n\nJika jari-jari = r dan tinggi = t:\n[FORMULABOX:Luas Alas Tabung|$L_a = \\pi r^2$]\n[FORMULABOX:Luas Selimut Tabung|$L_s = 2\\pi rt$]\n[FORMULABOX:Luas Permukaan Tabung|$L = 2\\pi r(r + t)$]\n[FORMULABOX:Volume Tabung|$V = \\pi r^2 t$]`, jsxAfterFirstContentLine: <><TabungAnimationTKA /><TabungSifatTKA /></> },
+  { heading: "B. Kerucut", content: `Kerucut: bangun ruang dengan satu sisi alas berbentuk lingkaran dan satu sisi selimut berbentuk juring lingkaran.\n\nJika jari-jari = r, tinggi = t, garis pelukis = s:\n[FORMULABOX:Teorema Pythagoras pada Kerucut|$s^2 = r^2 + t^2$]\n[FORMULABOX:Mencari Garis Pelukis|$s = \\sqrt{r^2 + t^2}$]\n[FORMULABOX:Mencari Jari-Jari|$r = \\sqrt{s^2 - t^2}$]\n[FORMULABOX:Mencari Tinggi|$t = \\sqrt{s^2 - r^2}$]\n[FORMULABOX:Luas Alas Kerucut|$L_a = \\pi r^2$]\n[FORMULABOX:Luas Selimut Kerucut|$L_s = \\pi rs$]\n[FORMULABOX:Luas Permukaan Kerucut|$L = \\pi r(r + s)$]\n[FORMULABOX:Volume Kerucut|$V = \\frac{1}{3} \\pi r^2 t$]`, jsxAfterFirstContentLine: <><KerucutAnimationTKA /><KerucutSifatTKA /></> },
+  { heading: "C. Bola", content: `Bola: bangun ruang dengan semua titik pada permukaannya berjarak sama dari pusat.\n\nJika jari-jari = r:\n[FORMULABOX:Luas Permukaan Bola|$L = 4\\pi r^2$]\n[FORMULABOX:Luas Permukaan ½ Bola Pejal|$L = 3\\pi r^2$]\n[FORMULABOX:Volume Bola|$V = \\frac{4}{3} \\pi r^3$]`, jsxAfterFirstContentLine: <><BolaAnimationTKA /><BolaSifatTKA /></> },
+  { heading: "D. Perubahan Luas Permukaan dan Volume Bangun Ruang Sisi Lengkung", content: `Gunakan perbandingan akhir terhadap awal untuk melihat perubahan ukuran. Faktor pembesaran $k$ menunjukkan berapa kali ukuran baru dari ukuran awal.\n[FORMULABOX:Faktor Pembesaran|$x_{akhir} = kx_{awal}$]\n\n[FORMULABOX:Perbandingan Luas Permukaan|$L_{akhir}/L_{awal}$]\n[FORMULABOX:Perbandingan Volume|$V_{akhir}/V_{awal}$]\n\n[SUBHEADING:Pembesaran Serupa — Semua Ukuran Panjang Berubah]\nJika semua ukuran panjang bangun (misalnya $r$, $t$, dan $s$) diperbesar dengan faktor yang sama $k$:\n[FORMULABOX:Perbandingan Luas setelah Pembesaran Serupa|$L_{akhir}/L_{awal} = k^2$]\n[FORMULABOX:Perbandingan Volume setelah Pembesaran Serupa|$V_{akhir}/V_{awal} = k^3$]\nContoh: jika diperbesar 2 kali ($k=2$), luas permukaan menjadi 4 kali (4 : 1) dan volume menjadi 8 kali (8 : 1). Jika diperbesar 3 kali, luas permukaan menjadi 9 kali dan volume menjadi 27 kali.\n\n[SUBHEADING:Jika Hanya Jari-Jari atau Tinggi yang Berubah]\nVolume tabung dan kerucut mengikuti rumus berikut; untuk tabung $c=1$, sedangkan untuk kerucut $c=1/3$:\n[FORMULABOX:Rumus Volume Tabung dan Kerucut|$V = c\\pi r^2t$]\nJika ukuran lain tetap:\n[FORMULABOX:Perbandingan Volume saat Jari-Jari Diperbesar k Kali|$V_{akhir}/V_{awal} = k^2$]\n[FORMULABOX:Perbandingan Volume saat Tinggi Diperbesar k Kali|$V_{akhir}/V_{awal} = k$]\nUntuk bola dan ½ bola pejal, jika jari-jari diperbesar $k$ kali:\n[FORMULABOX:Perbandingan Luas Bola saat Jari-Jari Diperbesar|$L_{akhir}/L_{awal} = k^2$]\n[FORMULABOX:Perbandingan Volume Bola saat Jari-Jari Diperbesar|$V_{akhir}/V_{awal} = k^3$]\n[FORMULABOX:Perbandingan Luas ½ Bola Pejal saat Jari-Jari Diperbesar|$L_{akhir}/L_{awal} = k^2$]\n\n[SUBHEADING:Cara Membandingkan Luas Permukaan Total]\nLuas permukaan total tabung dan kerucut merupakan jumlah beberapa bagian. Jika hanya $r$ atau $t$ yang berubah, sementara ukuran lain tetap, luas total umumnya tidak berubah dengan satu faktor sederhana seperti $k^2$. Ganti ukuran lama dengan ukuran baru pada rumus luas permukaan, hitung luas akhir, lalu bandingkan dengan luas awal.` },
 ];
 
 const latihanDasarTkaLama: LatihanSoal[] = [

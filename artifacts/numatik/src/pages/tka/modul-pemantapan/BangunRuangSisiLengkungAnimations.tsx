@@ -1,5 +1,5 @@
 const figureClassName =
-  "mx-auto my-3 w-full max-w-xl rounded-xl border border-slate-200 bg-white p-3";
+  "mx-auto my-3 w-1/2 max-w-xl rounded-xl border border-slate-200 bg-white p-3";
 
 export const TornAirAnimation = () => (
   <figure className={figureClassName}>

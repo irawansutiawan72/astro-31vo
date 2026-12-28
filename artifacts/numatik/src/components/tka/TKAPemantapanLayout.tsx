@@ -14,6 +14,7 @@ export interface MateriSection {
   content?: string;
   renderContent?: () => React.ReactNode;
   jsx?: React.ReactNode;
+  jsxAfterFirstContentLine?: React.ReactNode;
   jsxAfter?: React.ReactNode;
 }
 
@@ -533,6 +534,14 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     <div className={`font-body text-sm leading-relaxed space-y-0.5 ${isLightTheme ? "text-slate-700" : "text-white/80"}`}>
                       {(section.content ?? "").split('\n').map((line, i) => {
                         const trimmed = line.trim();
+                        if (i === 0 && section.jsxAfterFirstContentLine) {
+                          return (
+                            <Fragment key={i}>
+                              <div>{contentRenderer(line)}</div>
+                              <div className="my-3">{section.jsxAfterFirstContentLine}</div>
+                            </Fragment>
+                          );
+                        }
                         const imageRowMatch = trimmed.match(/^\[IMAGE_ROW:([^|]+)\|([^\]]+)\]$/);
                         if (imageRowMatch) {
                           return (
