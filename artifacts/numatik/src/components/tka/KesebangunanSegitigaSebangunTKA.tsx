@@ -552,7 +552,6 @@ const DiagTerpisah = () => {
       <text x={B2.x-9} y={B2.y+9}  fontSize="8" fill="#86efac" fontWeight="bold">Q</text>
       <text x={C2.x+2} y={C2.y+9}  fontSize="8" fill="#86efac" fontWeight="bold">R</text>
       <text x={(B2.x+C2.x)/2-7} y={B2.y+20} fontSize="7.5" fill="#86efac">△PQR</text>
-
     </svg>
   );
 };
@@ -611,7 +610,7 @@ const DiagBertolakBelakang = () => {
 const DiagDiDalam = () => {
   const [A,B,C,D,E] = [{x:128,y:12},{x:15,y:155},{x:241,y:155},{x:62,y:95},{x:194,y:95}];
   return (
-    <svg viewBox="0 0 265 170" style={{ height: 120 }} className="mx-auto w-full rounded-lg bg-slate-950/50 object-contain">
+    <svg viewBox="0 0 265 170" className="w-full rounded-lg bg-slate-950/50">
       {/* big △ABC */}
       <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`} fill="#7dd3fc" fillOpacity=".35" stroke="#60a5fa" strokeWidth="1.8"/>
       {/* small △ADE shaded */}
@@ -641,7 +640,7 @@ const DiagDiDalamPTS = ({ t }: { t: T }) => {
   // T on PR ~42%, S on PQ ~42%
   const T = {x:115, y:122}, S = {x:136, y:185};
   return (
-    <svg viewBox="0 0 325 208" style={{ height: 120 }} className="mx-auto w-full rounded-lg bg-slate-950/50 object-contain">
+    <svg viewBox="0 0 325 208" className="w-full rounded-lg bg-slate-950/50">
       {/* judul */}
       <text x="162" y="13" textAnchor="middle" fontSize="8.5" fill="#fde68a" fontWeight="bold">{t.svgInsideTitle}</text>
       {/* segitiga besar PRQ — cyan */}
@@ -762,117 +761,68 @@ const DiagSudutBerimpit = () => {
   );
 };
 
-/* ── Bagian 1: Terpisah ────────────────────────────────── */
-const BagianTerpisahCard = ({ t }: { t: T }) => {
-  const text = t.positions[0];
-  const color = '#60a5fa';
-
-  return (
-    <section
-      className="mx-5 mb-4 rounded-xl border p-3 space-y-3"
-      style={{
-        background: `color-mix(in srgb, ${color} 7%, transparent)`,
-        borderColor: `color-mix(in srgb, ${color} 30%, transparent)`,
-      }}
-    >
-      <div className="flex items-baseline gap-2">
-        <span className="font-body text-xs font-bold" style={{ color }}>{t.sectionPart} 1</span>
-        <h3 className="font-body text-sm font-semibold" style={{ color }}>{text.title}</h3>
-        <span className="font-body text-xs text-white/40">— {text.sub}</span>
-      </div>
-      <div className="mx-auto max-w-[280px]">
-        <DiagTerpisah />
-      </div>
-    </section>
-  );
-};
-
 /* ── Posisi Sebangun Section ────────────────────────────── */
 const PosisiSebangunSection = ({ t }: { t: T }) => {
-  const configs = t.positions.map((text, i) => [
+  const configs = [
     {
-      title: text.title,
-      sub: text.sub,
-      color: '#60a5fa',
-      bg: 'bg-blue-500/20 border-blue-500/50',
-      active: 'bg-blue-500/30 border-blue-400',
-      diagram: <DiagTerpisah />,
-      info: text.info,
-      syarat: text.condition,
-    },
-    {
-      title: text.title,
-      sub: text.sub,
+      title: t.positions[1].title,
+      sub: t.positions[1].sub,
       color: '#f97316',
-      bg: 'bg-orange-500/20 border-orange-500/50',
-      active: 'bg-orange-500/30 border-orange-400',
       diagram: <DiagBertolakBelakang />,
-      info: text.info,
-      syarat: text.condition,
+      info: t.positions[1].info,
+      syarat: t.positions[1].condition,
     },
     {
-      title: text.title,
-      sub: text.sub,
+      title: t.positions[2].title,
+      sub: t.positions[2].sub,
       color: '#a855f7',
-      bg: 'bg-purple-500/20 border-purple-500/50',
-      active: 'bg-purple-500/30 border-purple-400',
       diagram: (
-        <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
-          <div className="min-w-0">
-            <p className="mb-1 text-center text-[10px] leading-tight text-purple-300/70 font-body">{t.positionCaption}</p>
-            <DiagDiDalam />
-          </div>
-          <div className="min-w-0">
-            <DiagDiDalamPTS t={t} />
-          </div>
+        <div className="flex flex-col gap-2">
+          <p className="text-center text-[10px] text-purple-300/70 font-body">{t.positionCaption}</p>
+          <DiagDiDalam />
+          <DiagDiDalamPTS t={t} />
         </div>
       ),
-      info: text.info,
-      syarat: text.condition,
+      info: t.positions[2].info,
+      syarat: t.positions[2].condition,
     },
     {
-      title: text.title,
-      sub: text.sub,
+      title: t.positions[3].title,
+      sub: t.positions[3].sub,
       color: '#fbbf24',
-      bg: 'bg-yellow-500/20 border-yellow-500/50',
-      active: 'bg-yellow-500/30 border-yellow-400',
       diagram: <DiagSikuTinggi />,
-      info: text.info,
-      syarat: text.condition,
+      info: t.positions[3].info,
+      syarat: t.positions[3].condition,
     },
     {
-      title: text.title,
-      sub: text.sub,
+      title: t.positions[4].title,
+      sub: t.positions[4].sub,
       color: '#e879f9',
-      bg: 'bg-fuchsia-500/20 border-fuchsia-500/50',
-      active: 'bg-fuchsia-500/30 border-fuchsia-400',
       diagram: <DiagSudutBerimpit />,
-      info: text.info,
-      syarat: text.condition,
+      info: t.positions[4].info,
+      syarat: t.positions[4].condition,
     },
-  ][i]);
+  ];
   return (
-    <div className="grid grid-cols-2 gap-2">
-      {configs.map((cfg, i) => i === 0 ? null : (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {configs.map((cfg, i) => (
         <section
           key={cfg.title}
-          className="min-w-0 rounded-lg border p-2 space-y-2"
+          className="rounded-xl border p-2.5 space-y-2"
           style={{
             background: `color-mix(in srgb, ${cfg.color} 7%, transparent)`,
             borderColor: `color-mix(in srgb, ${cfg.color} 30%, transparent)`,
           }}
         >
-          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0">
-            <span className="font-body text-[10px] font-bold" style={{ color: cfg.color }}>{t.sectionPart} {i + 1}</span>
-            <h3 className="font-body text-xs font-semibold" style={{ color: cfg.color }}>{cfg.title}</h3>
+          <div className="flex items-baseline gap-2">
+            <span className="font-body text-xs font-bold" style={{ color: cfg.color }}>{t.sectionPart} {i + 2}</span>
+            <h3 className="font-body text-sm font-semibold" style={{ color: cfg.color }}>{cfg.title}</h3>
+            <span className="font-body text-xs text-white/40">— {cfg.sub}</span>
           </div>
-          <p className="font-body text-[10px] leading-snug text-white/40">{cfg.sub}</p>
-          <div className="min-h-[92px] [&>svg]:h-[92px] [&>svg]:object-contain">
-            {cfg.diagram}
-          </div>
-          <div className="rounded-md p-2 space-y-1" style={{ background: `color-mix(in srgb, ${cfg.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 30%, transparent)` }}>
-            <p className="font-body text-[10px] leading-snug text-white/65">{cfg.info}</p>
-            <p className="font-body text-[10px] leading-snug text-white/40">{t.conditionLabel} <span className="text-white/60">{cfg.syarat}</span></p>
+          <div className="max-w-[220px] w-full mx-auto">{cfg.diagram}</div>
+          <div className="rounded-lg p-2 space-y-1" style={{ background: `color-mix(in srgb, ${cfg.color} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 30%, transparent)` }}>
+            <p className="font-body text-[11px] text-white/70 leading-relaxed">{cfg.info}</p>
+            <p className="font-body text-[10px] text-white/40 pt-1">{t.conditionLabel} <span className="text-white/60">{cfg.syarat}</span></p>
           </div>
         </section>
       ))}
@@ -910,8 +860,17 @@ const SegitigaSebangunPage = () => {
           {/* SYARAT AA */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header icon={<Target className="w-5 h-5" />} color="#4ade80" label={t.aaHeader} />
-            <BagianTerpisahCard t={t} />
             <div className="px-5 pb-5 space-y-4">
+                <div className="rounded-xl border border-blue-500/30 p-3 space-y-2 bg-blue-500/5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-body text-xs font-bold text-blue-300">{t.sectionPart} 1</span>
+                    <h3 className="font-body text-sm font-semibold text-blue-300">{t.positions[0].title}</h3>
+                    <span className="font-body text-xs text-white/40">— {t.positions[0].sub}</span>
+                  </div>
+                  <div className="max-w-[220px] w-full mx-auto">
+                    <DiagTerpisah />
+                  </div>
+                </div>
                 <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-green-300">{t.takeaway}</p>
                   <div className="space-y-3 font-body text-sm text-white/80">

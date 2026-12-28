@@ -1,4 +1,6 @@
-import { BookOpen, Lightbulb, Calculator, Target } from "lucide-react";
+import { useState } from "react";
+import { BookOpen, ChevronDown, ChevronUp, Lightbulb, Calculator, Target } from "lucide-react";
+import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
@@ -962,27 +964,49 @@ const DiagramSyaratRAR = () => (
 const KekongruenBangunDatarPage = () => {
   const { language } = useLanguage();
   const t = pickLang(translations, language);
+  const [expandedSections, setExpandedSections] = useState<string[]>([
+    "intro", "konsep1", "konsep2", "bangunLain", "contoh1",
+  ]);
+  const toggleSection = (s: string) => {
+    playPopSound();
+    setExpandedSections(prev =>
+      prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]
+    );
+  };
+
   const Header = ({
-    icon, color, label,
+    id, icon, color, label,
   }: {
-    id?: string; icon: React.ReactNode; color: string; label: string;
+    id: string; icon: React.ReactNode; color: string; label: string;
   }) => (
-    <div className="w-full flex items-center px-5 py-4 text-left">
+    <button
+      onClick={() => toggleSection(id)}
+      className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer"
+    >
       <div className="flex items-center gap-3">
         <span style={{ color }}>{icon}</span>
         <span className="font-body font-semibold text-white">{label}</span>
       </div>
-    </div>
+      {true
+        ? <ChevronUp className="w-5 h-5 text-primary" />
+        : <ChevronDown className="w-5 h-5 text-primary" />}
+    </button>
   );
 
   return (
     <div className="relative flex flex-col items-center kesebangunan-kekongruenan-route">
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
         <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
+        <h1 className="font-display text-xl md:text-2xl font-bold text-primary text-glow-cyan mb-2 text-center">
+          {t.pageTitle}
+        </h1>
+        <p className="text-white/50 text-xs text-center mb-6 font-body">
+          {t.pageSub}
+        </p>
+
         <div className="flex flex-col gap-4 animate-slide-up">
 
           {/* ── INTRO ── */}
-          {false && (
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header id="intro" icon={<Lightbulb className="w-5 h-5" />} color="#facc15" label={t.sec_intro} />
             {true && (
@@ -1007,7 +1031,6 @@ const KekongruenBangunDatarPage = () => {
               </div>
             )}
           </div>
-          )}
 
           {/* ── SIFAT SEGITIGA ── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
@@ -1030,6 +1053,20 @@ const KekongruenBangunDatarPage = () => {
                     </div>
                   </div>
                 </div>
+                <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
+                  <p className="font-body text-xs font-semibold text-slate-300 mb-3">{t.k1_diag_label}</p>
+                  <figure aria-label={t.fig1}>
+                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} angleMarks={["○","×","y"]} />
+                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig1}</figcaption>
+                  </figure>
+                </div>
+                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                  <p className="font-body text-sm text-yellow-200">
+                    <strong>⚠️ {t.k1_warn}</strong>{" "}
+                    <InlineMath math="\triangle ABC \cong \triangle PQR" /> {t.k1_warn2}{" "}
+                    <InlineMath math="AB = PQ" /> {t.k1_warn3} <InlineMath math="AB = PR" />{t.k1_warn3b}
+                  </p>
+                </div>
               </div>
             )}
           </div>
@@ -1049,6 +1086,10 @@ const KekongruenBangunDatarPage = () => {
                 {/* SSS / RRR */}
                 <div className="bg-slate-800/60 border border-green-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-green-300">{t.k2_rrr}</p>
+                  <figure aria-label={t.fig2}>
+                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} />
+                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig2}</figcaption>
+                  </figure>
                   <p className="font-body text-sm text-white/80">{t.k2_rrr_p}</p>
                   <div className="bg-slate-900/50 rounded p-3">
                     <BlockMath math="AB=PQ,\; BC=QR,\; CA=RP \Rightarrow \triangle ABC \cong \triangle PQR" />
@@ -1058,6 +1099,10 @@ const KekongruenBangunDatarPage = () => {
                 {/* SAS / RAR */}
                 <div className="bg-slate-800/60 border border-purple-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-purple-300">{t.k2_rar}</p>
+                  <figure aria-label={t.fig3}>
+                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} angleMarks={["○"]} hideTicks={[2]} />
+                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig3}</figcaption>
+                  </figure>
                   <p className="font-body text-sm text-white/80">
                     {t.k2_rar_p} <strong>{t.k2_rar_pb}</strong> {t.k2_rar_pc}
                   </p>
@@ -1131,200 +1176,9 @@ const KekongruenBangunDatarPage = () => {
                   </div>
                 </div>
 
-                {/* SEDANG */}
-                {false && (
-                <div className="border-l-4 border-yellow-500 pl-4 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">{t.badge_sedang}</span>
-                    <span className="font-body font-semibold text-white">{t.c2_title}</span>
-                  </div>
-                  <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
-                    <p className="font-body text-sm text-white">
-                      {t.c2_q} <InlineMath math="BC = CD" />. <InlineMath math="\triangle CDA \cong \triangle CBE" /> {t.c2_q2}
-                    </p>
-                    <figure aria-label={t.fig13}>
-                      <svg role="img" aria-label={t.fig13} viewBox="0 0 260 250" className="w-full max-w-xs mx-auto">
-                        <line x1="20"  y1="220" x2="220" y2="220" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="120" y1="20"  x2="120" y2="220" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="120" y1="20"  x2="220" y2="220" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="20"  y1="220" x2="180" y2="140" stroke="#facc15" strokeWidth="1.6" />
-                        <polyline points="120,212 112,212 112,220" fill="none" stroke="#facc15" strokeWidth="1.4" strokeLinejoin="miter" />
-                        <polyline points="183,146 177,149 174,143" fill="none" stroke="#facc15" strokeWidth="1.4" strokeLinejoin="miter" />
-                        <circle cx="20"  cy="220" r="3" fill="#facc15" />
-                        <circle cx="120" cy="220" r="3" fill="#facc15" />
-                        <circle cx="220" cy="220" r="3" fill="#facc15" />
-                        <circle cx="120" cy="20"  r="3" fill="#facc15" />
-                        <circle cx="180" cy="140" r="3" fill="#facc15" />
-                        <circle cx="120" cy="170" r="3" fill="#facc15" />
-                        <text x="10"  y="238" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">A</text>
-                        <text x="114" y="238" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">B</text>
-                        <text x="224" y="238" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">C</text>
-                        <text x="124" y="16"  fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">E</text>
-                        <text x="185" y="137" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">D</text>
-                        <text x="124" y="168" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">F</text>
-                      </svg>
-                      <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig13}</figcaption>
-                    </figure>
-                    <div className="grid grid-cols-2 gap-2 font-body text-sm text-white/90">
-                      <p>{t.c2_opt_a}</p><p>{t.c2_opt_c}</p>
-                      <p>{t.c2_opt_b}</p><p>{t.c2_opt_d}</p>
-                    </div>
-                  </div>
-                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
-                    <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.c2_discuss_title}</p>
-                    <div className="space-y-2 font-body text-sm text-white/80">
-                      <p>{t.c2_discuss_intro} <InlineMath math="\triangle CDA" /> {t.c2_discuss_introb} <InlineMath math="\triangle CBE" />:</p>
-                      <div className="bg-slate-900/50 rounded p-3 space-y-1">
-                        <p>① <InlineMath math="\angle DCA = \angle BCE" /> {t.c2_el1}</p>
-                        <p>② <InlineMath math="CD = CB" /> ({t.c2_el2} <InlineMath math="BC = CD" />) {t.c2_el2b}</p>
-                        <p>③ <InlineMath math="\angle CDA = \angle CBE = 90°" /> {t.c2_el3}</p>
-                      </div>
-                      <p>{t.c2_discuss_p} <strong className="text-yellow-300">{t.c2_discuss_pb}</strong></p>
-                      <p><strong className="text-yellow-300">{t.c2_answer}</strong></p>
-                    </div>
-                  </div>
-                </div>
-                )}
-
-                {/* SEDANG 2 */}
-                {false && (
-                <div className="border-l-4 border-orange-500 pl-4 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-orange-500/20 text-orange-400 text-xs font-bold px-2 py-1 rounded">{t.badge_sedang}</span>
-                    <span className="font-body font-semibold text-white">{t.c3_title}</span>
-                  </div>
-                  <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
-                    <p className="font-body text-sm text-white">
-                      {t.c3_q} <InlineMath math="\triangle ABC \cong \triangle PQR" />, {t.c3_q2} <InlineMath math="m" /> {t.c3_q3}
-                    </p>
-                    <figure aria-label={t.fig14}>
-                      <svg role="img" aria-label={t.fig14} viewBox="0 0 270 195" className="w-full max-w-sm mx-auto">
-                        <polygon points="20,165 120,165 55,25" fill="none" stroke="#facc15" strokeWidth="1.6" strokeLinejoin="round" />
-                        <text x="12" y="103" fontSize="11" fill="#ffffff" fontFamily="serif" fontStyle="italic"
-                          textAnchor="middle" transform="rotate(-57,12,103)">12 – m</text>
-                        <path d="M 32,165 A 12,12 0 0,0 26,154" fill="none" stroke="#facc15" strokeWidth="1" />
-                        <text x="33" y="158" fontSize="10" fill="#ffffff" fontFamily="serif">60°</text>
-                        <path d="M 108,165 A 12,12 0 0,1 113,153" fill="none" stroke="#facc15" strokeWidth="1" />
-                        <text x="85" y="158" fontSize="10" fill="#ffffff" fontFamily="serif">70°</text>
-                        <text x="8"   y="180" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">A</text>
-                        <text x="118" y="180" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">B</text>
-                        <text x="48"  y="18"  fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">C</text>
-                        <polygon points="148,165 242,165 196,30" fill="none" stroke="#facc15" strokeWidth="1.6" strokeLinejoin="round" />
-                        <text x="163" y="105" fontSize="12" fill="#ffffff" fontFamily="serif" fontStyle="italic" textAnchor="middle">5</text>
-                        <path d="M 160,165 A 12,12 0 0,0 154,154" fill="none" stroke="#facc15" strokeWidth="1" />
-                        <text x="161" y="158" fontSize="10" fill="#ffffff" fontFamily="serif">60°</text>
-                        <path d="M 188,42 A 12,12 0 0,1 204,42" fill="none" stroke="#facc15" strokeWidth="1" />
-                        <text x="183" y="55"  fontSize="10" fill="#ffffff" fontFamily="serif">50°</text>
-                        <text x="136" y="180" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">P</text>
-                        <text x="240" y="180" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">Q</text>
-                        <text x="193" y="22"  fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">R</text>
-                      </svg>
-                      <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig14}</figcaption>
-                    </figure>
-                    <div className="grid grid-cols-2 gap-2 font-body text-sm text-white/90">
-                      <p>A. &nbsp;4</p><p>C. &nbsp;6</p>
-                      <p>B. &nbsp;5</p><p>D. &nbsp;7</p>
-                    </div>
-                  </div>
-                  <div className="bg-orange-500/5 border border-orange-500/20 rounded-lg p-4">
-                    <p className="font-body text-xs font-semibold text-orange-400 mb-3">{t.c3_discuss_title}</p>
-                    <div className="space-y-2 font-body text-sm text-white/80">
-                      <p>{t.c3_discuss_intro} <InlineMath math="\triangle ABC \cong \triangle PQR" />{t.c3_discuss_introb}</p>
-                      <div className="bg-slate-900/50 rounded p-3 space-y-1">
-                        <p><InlineMath math="A \leftrightarrow P,\quad B \leftrightarrow Q,\quad C \leftrightarrow R" /></p>
-                        <p>{t.c3_el1}</p>
-                        <p><InlineMath math="AC = PR \Rightarrow 12 - m = 5" /></p>
-                        <p><InlineMath math="m = 12 - 5 = 7" /></p>
-                      </div>
-                      <p><strong className="text-orange-300">{t.c3_answer}</strong></p>
-                    </div>
-                  </div>
-                </div>
-                )}
-
               </div>
             )}
           </div>
-
-          {/* ── RANGKUMAN, TIPS & TRIK, KESIMPULAN ── */}
-          {false && (
-          <div className="space-y-4">
-
-            {/* Rangkuman */}
-            <div className="bg-gradient-to-br from-purple-900/40 to-blue-900/40 border border-purple-500/30 rounded-xl p-5 space-y-4">
-              <p className="font-body text-base font-bold text-purple-300">{t.rang_title}</p>
-              <div className="overflow-x-auto">
-                <table className="w-full font-body text-xs text-white/80">
-                  <thead>
-                    <tr className="border-b border-purple-500/30">
-                      <th className="text-left py-2 pr-3 text-purple-300">{t.rang_h1}</th>
-                      <th className="text-left py-2 pr-3 text-purple-300">{t.rang_h2}</th>
-                      <th className="text-left py-2 text-purple-300">{t.rang_h3}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-700">
-                    <tr><td className="py-2 pr-3 text-blue-300 font-semibold">{t.rang_r1n}</td><td className="py-2 pr-3">{t.rang_r1v}</td><td className="py-2 text-yellow-300">{t.rang_r1e}</td></tr>
-                    <tr><td className="py-2 pr-3 text-green-300 font-semibold">{t.rang_r2n}</td><td className="py-2 pr-3">{t.rang_r2v}</td><td className="py-2 text-yellow-300">{t.rang_r2e}</td></tr>
-                    <tr><td className="py-2 pr-3 text-cyan-300 font-semibold">{t.rang_r3n}</td><td className="py-2 pr-3">{t.rang_r3v}</td><td className="py-2 text-yellow-300">{t.rang_r3e}</td></tr>
-                    <tr><td className="py-2 pr-3 text-pink-300 font-semibold">{t.rang_r4n}</td><td className="py-2 pr-3">{t.rang_r4v}</td><td className="py-2 text-yellow-300">{t.rang_r4e}</td></tr>
-                    <tr><td className="py-2 pr-3 text-orange-300 font-semibold">{t.rang_r5n}</td><td className="py-2 pr-3">{t.rang_r5v}</td><td className="py-2 text-yellow-300">{t.rang_r5e}</td></tr>
-                    <tr><td className="py-2 pr-3 text-red-300 font-semibold">{t.rang_r6n}</td><td className="py-2 pr-3">{t.rang_r6v}</td><td className="py-2 text-yellow-300">{t.rang_r6e}</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div className="bg-slate-900/60 rounded-lg p-3 space-y-1 font-body text-xs text-white/75">
-                <p>📌 <strong className="text-purple-300">{t.rang_note1}</strong> {t.rang_note1b}</p>
-                <p>📌 <strong className="text-purple-300">{t.rang_note2}</strong> <InlineMath math="\triangle ABC \cong \triangle PQR" /> {t.rang_note2b}</p>
-                <p>📌 <strong className="text-purple-300">{t.rang_note3}</strong> {t.rang_note3b}</p>
-              </div>
-            </div>
-
-            {/* Tips & Trik */}
-            <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-5 space-y-3">
-              <p className="font-body text-base font-bold text-amber-300">{t.tips_title}</p>
-              <div className="space-y-3 font-body text-sm text-white/80">
-                <div className="flex gap-3">
-                  <span className="text-amber-400 font-bold shrink-0">①</span>
-                  <p><strong className="text-amber-300">{t.tips_1t}</strong> {t.tips_1b}</p>
-                </div>
-                <div className="flex gap-3">
-                  <span className="text-amber-400 font-bold shrink-0">②</span>
-                  <div>
-                    <p><strong className="text-amber-300">{t.tips_2t}</strong> {t.tips_2b} <InlineMath math="\triangle ABC \cong \triangle PQR" />{t.tips_2bb}</p>
-                    <div className="bg-slate-900/50 rounded p-2 mt-1 text-xs font-mono text-center">
-                      <p>A ↔ P &nbsp;|&nbsp; B ↔ Q &nbsp;|&nbsp; C ↔ R</p>
-                      <p className="text-white/50 mt-1">AB=PQ &nbsp;|&nbsp; BC=QR &nbsp;|&nbsp; AC=PR</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <span className="text-amber-400 font-bold shrink-0">③</span>
-                  <p><strong className="text-amber-300">{t.tips_3t}</strong> {t.tips_3b}</p>
-                </div>
-                <div className="flex gap-3">
-                  <span className="text-amber-400 font-bold shrink-0">④</span>
-                  <p><strong className="text-amber-300">{t.tips_4t}</strong> {t.tips_4b} <InlineMath math="AB = PQ" />{t.tips_4bb}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Kesimpulan */}
-            <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-5 space-y-3">
-              <p className="font-body text-base font-bold text-green-300">{t.conc_title}</p>
-              <div className="space-y-2 font-body text-sm text-white/80">
-                <p>{t.conc_p1} <strong className="text-yellow-300">{t.conc_p1k}</strong> {t.conc_p1b}</p>
-                <div className="bg-slate-900/60 rounded-lg p-3 space-y-1">
-                  <p>{t.conc_l1} <strong className="text-cyan-300">{t.conc_l1k}</strong> {t.conc_l1b}</p>
-                  <p>{t.conc_l2} <strong className="text-purple-300">{t.conc_l2k}</strong> {t.conc_l2b}</p>
-                  <p>{t.conc_l3} <strong className="text-green-300">{t.conc_l3k}</strong></p>
-                  <p>{t.conc_l4} <InlineMath math="k = 1" /></p>
-                </div>
-                <p className="text-xs text-white/55 italic">{t.conc_note}</p>
-              </div>
-            </div>
-
-          </div>
-          )}
 
         </div>
 

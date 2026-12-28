@@ -803,8 +803,12 @@ const PerbandinganRusukSikuSikuPage = () => {
           {/* c: GARIS TINGGI */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header id="konsep3" icon={<Target className="w-5 h-5" />} color="#22c55e" label={t.altitudeFormula} />
-            {false && (
-              <div />
+            {true && (
+              <div className="px-5 pb-5 space-y-4">
+                <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
+                  <DiagramGarisTinggi t={t} />
+                </div>
+              </div>
             )}
           </div>
 
@@ -822,10 +826,12 @@ const PerbandinganRusukSikuSikuPage = () => {
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
             <Header id="konsep4" icon={<Target className="w-5 h-5" />} color="#f97316" label={t.sideRelation} />
             {true && (
-              <div className="px-5 pb-5">
+              <div className="px-5 pb-5 space-y-4">
                 <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
                   <DiagramHubunganRusuk t={t} />
                 </div>
+
+
               </div>
             )}
           </div>
