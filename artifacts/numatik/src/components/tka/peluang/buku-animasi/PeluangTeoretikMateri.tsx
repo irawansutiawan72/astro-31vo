@@ -47,7 +47,6 @@ const PeluangTeoretikPage = () => {
       ],
       tipKey: "Perbedaan Kunci:",
       tipText: "Peluang empirik butuh percobaan nyata. Peluang teoretik cukup dengan menghitung kemungkinan secara logis, tanpa harus melakukan percobaan!",
-      intisariLabel: "🎯 Ringkasan Intisari",
       intisariText: "Peluang teoretik dihitung dengan membandingkan banyaknya hasil yang kita inginkan",
       intisariText2: "terhadap total semua kemungkinan hasil yang ada",
       formulaLabel: "📐 Rumus Peluang Teoretik",
@@ -64,8 +63,9 @@ const PeluangTeoretikPage = () => {
         ["Bilangan = 7", "{ }", "0", "0 (mustahil)"],
         ["Bilangan ≤ 6", "{1,2,3,4,5,6}", "6", "6/6 = 1 (pasti)"],
       ] as [string, string, string, string][],
-      bMudah: "MUDAH", bSedang: "SEDANG", bSulit: "SULIT",
-      soal: "Soal", pembahasan: "✅ Pembahasan",
+      bMudah: "MUDAH", bSedang: "SEDANG",
+      contohSoalPembahasan: "Contoh Soal dan Pembahasan",
+      pembahasan: "✅ Pembahasan",
       // Soal 1
       s1q: "Sebuah dadu bermuka enam dilempar satu kali. Tentukan peluang muncul mata dadu bilangan ganjil!",
       s1step1: "Langkah 1 — Tentukan ruang sampel:",
@@ -126,7 +126,6 @@ const PeluangTeoretikPage = () => {
       ],
       tipKey: "Key Difference:",
       tipText: "Empirical probability requires real experiments. Theoretical probability only needs logical counting — no experiment required!",
-      intisariLabel: "🎯 Key Summary",
       intisariText: "Theoretical probability is calculated by comparing the number of desired outcomes",
       intisariText2: "against the total number of all possible outcomes",
       formulaLabel: "📐 Theoretical Probability Formula",
@@ -143,8 +142,9 @@ const PeluangTeoretikPage = () => {
         ["Number = 7", "{ }", "0", "0 (impossible)"],
         ["Numbers ≤ 6", "{1,2,3,4,5,6}", "6", "6/6 = 1 (certain)"],
       ] as [string, string, string, string][],
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
-      soal: "Problem", pembahasan: "✅ Solution",
+      bMudah: "EASY", bSedang: "MEDIUM",
+      contohSoalPembahasan: "Example and Solution",
+      pembahasan: "✅ Solution",
       // Soal 1
       s1q: "A standard six-sided die is rolled once. Find the probability of rolling an odd number!",
       s1step1: "Step 1 — Determine the sample space:",
@@ -203,7 +203,6 @@ const PeluangTeoretikPage = () => {
       ],
       tipKey: "重要な違い：",
       tipText: "経験的確率は実際の実験が必要です。理論的確率は論理的な数え上げだけで求められます — 実験不要！",
-      intisariLabel: "🎯 重要まとめ",
       intisariText: "理論的確率は、求める結果の数",
       intisariText2: "をすべての起こりうる結果の総数と比較して計算します",
       formulaLabel: "📐 理論的確率の公式",
@@ -220,8 +219,9 @@ const PeluangTeoretikPage = () => {
         ["7に等しい数", "{ }", "0", "0（不可能）"],
         ["6以下の数", "{1,2,3,4,5,6}", "6", "6/6 = 1（確実）"],
       ] as [string, string, string, string][],
-      bMudah: "基本", bSedang: "標準", bSulit: "発展",
-      soal: "問題", pembahasan: "✅ 解説",
+      bMudah: "基本", bSedang: "標準",
+      contohSoalPembahasan: "例題と解説",
+      pembahasan: "✅ 解説",
       // Soal 1
       s1q: "標準的な6面サイコロを1回投げます。奇数の目が出る確率を求めなさい。",
       s1step1: "ステップ1 — 標本空間を決める：",
@@ -280,7 +280,6 @@ const PeluangTeoretikPage = () => {
       ],
       tipKey: "Perbezaan Utama:",
       tipText: "Kebarangkalian empirik memerlukan eksperimen sebenar. Kebarangkalian teori hanya memerlukan pengiraan logik — tiada eksperimen diperlukan!",
-      intisariLabel: "🎯 Ringkasan Utama",
       intisariText: "Kebarangkalian teori dikira dengan membandingkan bilangan kesudahan yang dikehendaki",
       intisariText2: "dengan jumlah semua kesudahan yang mungkin",
       formulaLabel: "📐 Rumus Kebarangkalian Teori",
@@ -297,8 +296,9 @@ const PeluangTeoretikPage = () => {
         ["Nombor = 7", "{ }", "0", "0 (mustahil)"],
         ["Nombor ≤ 6", "{1,2,3,4,5,6}", "6", "6/6 = 1 (pasti)"],
       ] as [string, string, string, string][],
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
-      soal: "Soalan", pembahasan: "✅ Penyelesaian",
+      bMudah: "EASY", bSedang: "MEDIUM",
+      contohSoalPembahasan: "Contoh Soalan dan Penyelesaian",
+      pembahasan: "✅ Penyelesaian",
       // Soal 1
       s1q: "Sebiji dadu enam sisi yang piawai digolek sekali. Cari kebarangkalian mendapat nombor ganjil!",
       s1step1: "Langkah 1 — Tentukan ruang sampel:",
@@ -357,7 +357,6 @@ const PeluangTeoretikPage = () => {
       ],
       tipKey: "主要区别:",
       tipText: "经验概率需要做真实的实验;理论概率只需要逻辑计数——不需要做实验!",
-      intisariLabel: "🎯 重点总结",
       intisariText: "理论概率是通过比较所需结果的个数",
       intisariText2: "与所有可能结果的总数来计算的",
       formulaLabel: "📐 理论概率公式",
@@ -374,8 +373,9 @@ const PeluangTeoretikPage = () => {
         ["点数 = 7", "{ }", "0", "0(不可能)"],
         ["点数 ≤ 6", "{1,2,3,4,5,6}", "6", "6/6 = 1(必然)"],
       ] as [string, string, string, string][],
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
-      soal: "题目", pembahasan: "✅ 解答",
+      bMudah: "EASY", bSedang: "MEDIUM",
+      contohSoalPembahasan: "例题与解析",
+      pembahasan: "✅ 解答",
       // Soal 1
       s1q: "一个标准六面骰子掷一次。求掷出奇数点的概率!",
       s1step1: "第1步——确定样本空间:",
@@ -434,7 +434,6 @@ const PeluangTeoretikPage = () => {
       ],
       tipKey: "Главное отличие:",
       tipText: "Эмпирическая вероятность требует реальных опытов. Теоретической вероятности нужен лишь логический подсчёт — опыт не нужен!",
-      intisariLabel: "🎯 Главное",
       intisariText: "Теоретическая вероятность вычисляется сравнением числа благоприятных исходов",
       intisariText2: "с общим числом всех возможных исходов",
       formulaLabel: "📐 Формула теоретической вероятности",
@@ -451,8 +450,9 @@ const PeluangTeoretikPage = () => {
         ["Число = 7", "{ }", "0", "0 (невозможное)"],
         ["Числа ≤ 6", "{1,2,3,4,5,6}", "6", "6/6 = 1 (достоверное)"],
       ] as [string, string, string, string][],
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
-      soal: "Задача", pembahasan: "✅ Решение",
+      bMudah: "EASY", bSedang: "MEDIUM",
+      contohSoalPembahasan: "Пример и решение",
+      pembahasan: "✅ Решение",
       // Soal 1
       s1q: "Стандартный шестигранный кубик бросили один раз. Найдите вероятность выпадения нечётного числа!",
       s1step1: "Шаг 1 — Определяем пространство исходов:",
@@ -520,10 +520,6 @@ const PeluangTeoretikPage = () => {
     </button>
   );
 
-  const Badge = ({ label, color }: { label: string; color: string }) => (
-    <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold font-body ${color}`}>{label}</span>
-  );
-
   return (
     <div className="relative w-full">
       <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-4">
@@ -559,7 +555,6 @@ const PeluangTeoretikPage = () => {
               <div className="px-5 pb-5 space-y-5">
 
                 <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
-                  <p className="font-body text-sm font-semibold text-blue-300 mb-2">{t.intisariLabel}</p>
                   <p className="font-body text-sm text-white/80 leading-relaxed">
                     {t.intisariText}{" "}
                     (<InlineMath math="n(A)" />){" "}
@@ -649,10 +644,7 @@ const PeluangTeoretikPage = () => {
 
                 {/* SOAL 3 — SULIT */}
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.bSulit} color="bg-red-700/60 text-red-200" />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal} 3</p>
-                  </div>
+                  <p className="font-body text-sm font-semibold text-white">{t.contohSoalPembahasan}</p>
                   <div className="bg-red-900/30 border border-red-500/30 rounded-lg p-4">
                     <p className="font-body text-sm text-white/90" style={{ whiteSpace: "pre-line" }}>{t.s3q}</p>
                   </div>

@@ -77,7 +77,7 @@ const materiSections: MateriSection[] = [
 const contohSoal: LatihanSoal[] = [
   // ─── CONTOH 1 · PG ─────────────────────────────────────────────────────────
   {
-    no: 101,
+    no: 1,
     type: "pg",
     soal: "Diketahui empat bilangan $\\dfrac{3}{4};\\; 0{,}6;\\; 45\\%;\\; \\dfrac{4}{5}$. Urutan bilangan tersebut dari yang terkecil ke terbesar adalah ....",
     options: [
@@ -101,7 +101,7 @@ Jawaban: D`,
 
   // ─── CONTOH 2 · PG (estimasi/konteks belanja) ──────────────────────────────
   {
-    no: 102,
+    no: 2,
     type: "pg",
     soal: "Dodi akan membeli susu dan biskuit di minimarket. Kebetulan sedang ada promo akhir bulan dengan diskon 15% untuk semua produk. Harga sebelum diskon: 1 liter susu Rp35.000 dan 1 kotak biskuit Rp28.000. Jika Dodi membeli 2 liter susu dan 3 kotak biskuit, estimasi harga yang harus dibayar adalah ....",
     options: [
@@ -129,7 +129,7 @@ Jawaban: C`,
 
   // ─── CONTOH 3 · PGK (konteks lahan kebun buah) ─────────────────────────────
   {
-    no: 103,
+    no: 3,
     type: "pgk",
     soal: `Perhatikan bacaan berikut untuk menjawab soal nomor 3 dan 4.
 
@@ -166,7 +166,7 @@ Jawaban: D — Pernyataan (1), (3), dan (4) benar.`,
 
   // ─── CONTOH 4 · PGKBS (masih konteks kebun Pak Eko) ───────────────────────
   {
-    no: 104,
+    no: 4,
     type: "pgkbs",
     soal: `Berdasarkan bacaan Kebun Buah Pak Eko (soal nomor 3), tentukan Benar atau Salah untuk setiap pernyataan berikut.`,
     pernyataan: [
@@ -188,7 +188,7 @@ Pernyataan (3): Pepaya (Rp210.000) < Mangga (Rp720.000) ✓ BENAR`,
 
   // ─── CONTOH 5 · PG (operasi campuran pecahan) ──────────────────────────────
   {
-    no: 105,
+    no: 5,
     type: "pg",
     soal: "Hasil dari $\\dfrac{3}{5} \\times \\dfrac{10}{9} - \\left(\\dfrac{5}{6} - \\dfrac{1}{4}\\right)$ adalah ....",
     options: [

@@ -293,6 +293,12 @@ const TYPE_BADGE: Record<string, { label: string; color: string; bg: string; bor
   },
 };
 
+const TYPE_BADGE_LIGHT: Record<string, { color: string; bg: string; border: string }> = {
+  pg: { color: "text-violet-800", bg: "#f5f3ff", border: "#ddd6fe" },
+  pgk: { color: "text-amber-800", bg: "#fffbeb", border: "#fcd34d" },
+  pgkbs: { color: "text-cyan-800", bg: "#ecfeff", border: "#a5f3fc" },
+};
+
 const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGradeInHeader = true, materiSections, latihanDasar, contohSoal, soalSvgMap, optionSvgMap, gambarMap, imageScale = "default", imageScaleExceptQuestionNo, diagramBeforeStatements = false, showImmediateAnswerFeedback = false, showPembahasanTips = false }: Props) => {
   const navigate = useNavigate();
   const { theme } = useTheme();
@@ -701,11 +707,11 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
             {/* Info banner */}
             <div className="mb-4 px-4 py-3 rounded-xl flex items-center gap-2.5"
               style={isLightTheme
-                ? { background: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.25)" }
+                ? { background: "#eff6ff", border: "1px solid #bfdbfe" }
                 : { background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.22)" }}>
-              <Lightbulb className="w-4 h-4 shrink-0 text-emerald-400" />
-              <p className="font-body text-xs leading-relaxed" style={{ color: isLightTheme ? "#065f46" : "rgba(255,255,255,0.6)" }}>
-                Soal-soal berikut disertai <span className="font-semibold" style={{ color: isLightTheme ? "#059669" : "#6ee7b7" }}>pembahasan lengkap</span> yang selalu ditampilkan.
+              <Lightbulb className={`w-4 h-4 shrink-0 ${isLightTheme ? "text-blue-700" : "text-emerald-400"}`} />
+              <p className="font-body text-xs leading-relaxed" style={{ color: isLightTheme ? "#1e3a8a" : "rgba(255,255,255,0.6)" }}>
+                Soal-soal berikut disertai <span className="font-semibold" style={{ color: isLightTheme ? "#1d4ed8" : "#6ee7b7" }}>pembahasan lengkap</span> yang selalu ditampilkan.
               </p>
             </div>
 
@@ -716,6 +722,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                 const selected = selectedContohAnswers[soal.no];
                 const bsArr = pgkbsContohAnswers[soal.no] ?? Array(soal.pernyataan?.length ?? 3).fill(null);
                 const typeBadge = TYPE_BADGE[type];
+                const lightTypeBadge = TYPE_BADGE_LIGHT[type];
                 const correctContohPGK = getPgkCorrectIndices(soal);
                 const pgkAnswerLabel = type === "pgk" && correctContohPGK.length > 0
                   ? correctContohPGK.map(index => `(${index + 1})`).join(", ")
@@ -740,16 +747,21 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     {/* ── Question header: number + type badge + soal text ── */}
                     <div className="flex items-start gap-3 px-5 pt-4 pb-2">
                       <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold font-display mt-0.5"
-                        style={{
-                          background: "linear-gradient(135deg, rgba(16,185,129,0.4), rgba(5,150,105,0.2))",
-                          border: "1px solid rgba(52,211,153,0.3)",
-                          color: "#6ee7b7",
-                        }}>
+                        style={isLightTheme
+                          ? { background: "#dbeafe", border: "1px solid #93c5fd", color: "#1e40af" }
+                          : {
+                              background: "linear-gradient(135deg, rgba(16,185,129,0.4), rgba(5,150,105,0.2))",
+                              border: "1px solid rgba(52,211,153,0.3)",
+                              color: "#6ee7b7",
+                            }}>
                         {soal.no}
                       </span>
                       <div className="flex-1 min-w-0">
-                        <span className={`inline-block text-[9px] font-bold font-display px-2 py-0.5 rounded-full mb-1.5 ${typeBadge.color}`}
-                          style={{ background: typeBadge.bg, border: `1px solid ${typeBadge.border}` }}>
+                        <span className={`inline-block text-[9px] font-bold font-display px-2 py-0.5 rounded-full mb-1.5 ${isLightTheme ? lightTypeBadge.color : typeBadge.color}`}
+                          style={{
+                            background: isLightTheme ? lightTypeBadge.bg : typeBadge.bg,
+                            border: `1px solid ${isLightTheme ? lightTypeBadge.border : typeBadge.border}`,
+                          }}>
                           {typeBadge.label}
                         </span>
                         <div className="font-body text-sm leading-relaxed" style={{ color: isLightTheme ? "var(--text-primary)" : "rgba(255,255,255,0.9)" }}>
@@ -784,8 +796,8 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             <span className="min-w-0">{contentRenderer(normalizeStatementText(p))}</span>
                           </div>
                         ))}
-                        <p className="text-[11px] font-body text-amber-300/60 mt-2 italic">
-                          Pernyataan yang <span className="font-bold not-italic text-amber-300/80">BENAR</span> adalah ...
+                        <p className={`text-[11px] font-body mt-2 italic ${isLightTheme ? "text-amber-800" : "text-amber-300/60"}`}>
+                          Pernyataan yang <span className={`font-bold not-italic ${isLightTheme ? "text-amber-900" : "text-amber-300/80"}`}>BENAR</span> adalah ...
                         </p>
                       </div>
                     )}
@@ -827,14 +839,16 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             >
                               <span className="flex-shrink-0 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold font-display"
                                 style={{
-                                  background: isThisCorrect ? "rgba(34,197,94,0.3)" : isSelected && !isThisCorrect ? "rgba(239,68,68,0.3)" : "rgba(255,255,255,0.08)",
+                                    background: isLightTheme
+                                      ? isThisCorrect ? "#bbf7d0" : isSelected && !isThisCorrect ? "#fecaca" : "rgba(15,23,42,0.06)"
+                                      : isThisCorrect ? "rgba(34,197,94,0.3)" : isSelected && !isThisCorrect ? "rgba(239,68,68,0.3)" : "rgba(255,255,255,0.08)",
                                   color: "inherit",
                                 }}>
                                 {letter}
                               </span>
                               <span className="leading-snug">{optionSvgMap?.[opt] ?? contentRenderer(opt.replace(/^[A-E]\.\s*/, ''))}</span>
-                              {isThisCorrect && <CheckCircle2 className="w-3.5 h-3.5 shrink-0 ml-auto text-green-400" />}
-                              {isSelected && !isThisCorrect && <XCircle className="w-3.5 h-3.5 shrink-0 ml-auto text-red-400" />}
+                                {isThisCorrect && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ml-auto ${isLightTheme ? "text-green-700" : "text-green-400"}`} />}
+                                {isSelected && !isThisCorrect && <XCircle className={`w-3.5 h-3.5 shrink-0 ml-auto ${isLightTheme ? "text-red-600" : "text-red-400"}`} />}
                             </button>
                           );
                         })}
@@ -845,12 +859,14 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     {type === "pgkbs" && soal.pernyataan && (
                       <div className="px-5 pb-3 ml-11">
                         <div className="rounded-xl overflow-hidden border"
-                          style={{ borderColor: "rgba(6,182,212,0.2)", background: "rgba(6,182,212,0.04)" }}>
+                          style={isLightTheme
+                            ? { borderColor: "#bae6fd", background: "#f8fcff" }
+                            : { borderColor: "rgba(6,182,212,0.2)", background: "rgba(6,182,212,0.04)" }}>
                           <div className="grid grid-cols-[1fr_auto_auto] gap-0 border-b"
-                            style={{ borderColor: "rgba(6,182,212,0.15)" }}>
-                            <div className="px-3 py-1.5 text-[9px] font-bold font-display tracking-widest uppercase text-cyan-400/60">Pernyataan</div>
-                            <div className="w-14 text-center py-1.5 text-[9px] font-bold font-display tracking-widest uppercase text-emerald-400/60">Benar</div>
-                            <div className="w-14 text-center py-1.5 text-[9px] font-bold font-display tracking-widest uppercase text-rose-400/60">Salah</div>
+                            style={{ borderColor: isLightTheme ? "#bae6fd" : "rgba(6,182,212,0.15)" }}>
+                            <div className={`px-3 py-1.5 text-[9px] font-bold font-display tracking-widest uppercase ${isLightTheme ? "text-sky-800" : "text-cyan-400/60"}`}>Pernyataan</div>
+                            <div className={`w-14 text-center py-1.5 text-[9px] font-bold font-display tracking-widest uppercase ${isLightTheme ? "text-emerald-800" : "text-emerald-400/60"}`}>Benar</div>
+                            <div className={`w-14 text-center py-1.5 text-[9px] font-bold font-display tracking-widest uppercase ${isLightTheme ? "text-rose-800" : "text-rose-400/60"}`}>Salah</div>
                           </div>
                           {soal.pernyataan.map((p, pi) => {
                             const correctAns = soal.jawabanBS?.[pi];
@@ -858,10 +874,12 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             return (
                               <div key={pi}
                                 className={`grid grid-cols-[1fr_auto_auto] gap-0 ${pi < soal.pernyataan!.length - 1 ? "border-b" : ""}`}
-                                style={{ borderColor: "rgba(6,182,212,0.1)" }}>
+                                style={{ borderColor: isLightTheme ? "#e0f2fe" : "rgba(6,182,212,0.1)" }}>
                                 <div className="px-3 py-2.5 flex items-center gap-2 min-w-0">
                                   <span className="flex-shrink-0 w-4 h-4 rounded flex items-center justify-center text-[9px] font-bold font-display"
-                                    style={{ background: "rgba(6,182,212,0.15)", color: "#67e8f9" }}>
+                                    style={isLightTheme
+                                      ? { background: "#dbeafe", color: "#1d4ed8" }
+                                      : { background: "rgba(6,182,212,0.15)", color: "#67e8f9" }}>
                                     {pi + 1}
                                   </span>
                                   <span className="font-body text-xs leading-snug flex-1 min-w-0"
@@ -888,10 +906,16 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                                         className="w-8 h-7 rounded-lg text-[10px] font-bold font-display transition-all duration-150"
                                         style={
                                           isCorrectChoice
-                                            ? { background: choice === "B" ? "rgba(34,197,94,0.3)" : "rgba(239,68,68,0.3)", border: `1px solid ${choice === "B" ? "rgba(34,197,94,0.6)" : "rgba(239,68,68,0.6)"}`, color: choice === "B" ? "#86efac" : "#fca5a5" }
+                                            ? isLightTheme
+                                              ? { background: choice === "B" ? "#dcfce7" : "#fee2e2", border: `1px solid ${choice === "B" ? "#86efac" : "#fca5a5"}`, color: choice === "B" ? "#166534" : "#991b1b" }
+                                              : { background: choice === "B" ? "rgba(34,197,94,0.3)" : "rgba(239,68,68,0.3)", border: `1px solid ${choice === "B" ? "rgba(34,197,94,0.6)" : "rgba(239,68,68,0.6)"}`, color: choice === "B" ? "#86efac" : "#fca5a5" }
                                             : isUserChoice && !isCorrectChoice
-                                              ? { background: "rgba(239,68,68,0.2)", border: "1px solid rgba(239,68,68,0.4)", color: "#fca5a5", cursor: "default" }
-                                              : { background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.4)", cursor: userAns != null ? "default" : "pointer" }
+                                              ? isLightTheme
+                                                ? { background: "#fee2e2", border: "1px solid #fca5a5", color: "#b91c1c", cursor: "default" }
+                                                : { background: "rgba(239,68,68,0.2)", border: "1px solid rgba(239,68,68,0.4)", color: "#fca5a5", cursor: "default" }
+                                              : isLightTheme
+                                                ? { background: "#fff", border: "1px solid #cbd5e1", color: "#64748b", cursor: userAns != null ? "default" : "pointer" }
+                                                : { background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.4)", cursor: userAns != null ? "default" : "pointer" }
                                         }>
                                         {choice}
                                       </button>
@@ -903,15 +927,23 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                           })}
                           {/* Answer key row */}
                           <div className="px-3 py-2 border-t flex items-center gap-2"
-                            style={{ borderColor: "rgba(6,182,212,0.15)", background: "rgba(6,182,212,0.06)" }}>
-                            <span className="text-[9px] font-body text-cyan-400/60">Kunci:</span>
+                            style={isLightTheme
+                              ? { borderColor: "#bae6fd", background: "#f0f9ff" }
+                              : { borderColor: "rgba(6,182,212,0.15)", background: "rgba(6,182,212,0.06)" }}>
+                            <span className={`text-[9px] font-body ${isLightTheme ? "text-sky-800" : "text-cyan-400/60"}`}>Kunci:</span>
                             {soal.jawabanBS?.map((ans, i) => (
                               <span key={i} className="text-[10px] font-bold font-display px-2 py-0.5 rounded-md"
-                                style={{
-                                  background: ans === "B" ? "rgba(34,197,94,0.2)" : "rgba(239,68,68,0.2)",
-                                  color: ans === "B" ? "#86efac" : "#fca5a5",
-                                  border: `1px solid ${ans === "B" ? "rgba(34,197,94,0.35)" : "rgba(239,68,68,0.35)"}`,
-                                }}>
+                                style={isLightTheme
+                                  ? {
+                                      background: ans === "B" ? "#dcfce7" : "#fee2e2",
+                                      color: ans === "B" ? "#166534" : "#991b1b",
+                                      border: `1px solid ${ans === "B" ? "#86efac" : "#fca5a5"}`,
+                                    }
+                                  : {
+                                      background: ans === "B" ? "rgba(34,197,94,0.2)" : "rgba(239,68,68,0.2)",
+                                      color: ans === "B" ? "#86efac" : "#fca5a5",
+                                      border: `1px solid ${ans === "B" ? "rgba(34,197,94,0.35)" : "rgba(239,68,68,0.35)"}`,
+                                    }}>
                                 ({i + 1}) {ans}
                               </span>
                             ))}
@@ -924,13 +956,13 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     {soal.pembahasan && (
                       <div className="mx-4 mb-4 space-y-2.5">
                         {(soal.jawaban || soal.jawabanBS || pgkAnswerLabel) && (
-                          <div className={`rounded-xl px-4 py-3 flex items-center gap-3 border ${isLightTheme ? "bg-green-50 border-green-300" : "bg-gradient-to-r from-green-900/60 to-emerald-900/30 border-green-500/60"}`}>
-                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-base border ${isLightTheme ? "bg-green-100 border-green-300" : "bg-green-500/20 border-green-400/40"}`}>
-                              <CheckCircle2 className="w-4 h-4 text-green-400" />
+                          <div className={`rounded-xl px-4 py-3 flex items-center gap-3 border ${isLightTheme ? "bg-sky-50 border-sky-300" : "bg-gradient-to-r from-green-900/60 to-emerald-900/30 border-green-500/60"}`}>
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-base border ${isLightTheme ? "bg-sky-100 border-sky-300" : "bg-green-500/20 border-green-400/40"}`}>
+                              <CheckCircle2 className={`w-4 h-4 ${isLightTheme ? "text-sky-700" : "text-green-400"}`} />
                             </div>
                             <div>
-                              <p className={`text-[9px] font-bold uppercase tracking-widest mb-0.5 ${isLightTheme ? "text-green-600" : "text-green-400"}`}>① Jawaban</p>
-                              <div className={`font-bold text-xs leading-snug ${isLightTheme ? "text-green-800" : "text-green-200"}`}>
+                              <p className={`text-[9px] font-bold uppercase tracking-widest mb-0.5 ${isLightTheme ? "text-sky-700" : "text-green-400"}`}>① Jawaban</p>
+                              <div className={`font-bold text-xs leading-snug ${isLightTheme ? "text-sky-950" : "text-green-200"}`}>
                                 {soal.jawaban
                                   ? <>
                                       {soal.jawaban}

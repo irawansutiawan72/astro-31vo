@@ -138,9 +138,7 @@ const PeluangKejadianMajemukPage = () => {
           ],
           soal2Note: <>A ∩ B ≠ ∅, maka <strong className="text-yellow-300">tidak saling eksklusif</strong>. Gunakan petua penambahan am:</>,
           soal2Key: <>💡 Kebarangkalian memilih kad merah atau kad bergambar ialah <InlineMath math="\frac{8}{13}" />.</>,
-          soal3Badge: "SUKAR",
-          soal3BadgeColor: "bg-red-700/60 text-red-200",
-          soal3Title: "Soalan 3 – Peristiwa Tak Bersandar & Bersyarat",
+          soal3Title: "Contoh Soalan dan Penyelesaian",
           soal3Q: (
             <>
               Sebuah kotak mengandungi 5 biji bola merah dan 3 biji bola biru. Dua biji bola dipilih satu demi satu <strong>tanpa pengembalian</strong>. Cari kebarangkalian:
@@ -282,9 +280,7 @@ const PeluangKejadianMajemukPage = () => {
           ],
           soal2Note: <>A ∩ B ≠ ∅,所以是<strong className="text-yellow-300">不互斥事件</strong>。使用一般加法公式:</>,
           soal2Key: <>💡 抽到红色牌或人头牌的概率是 <InlineMath math="\frac{8}{13}" />。</>,
-          soal3Badge: "困难",
-          soal3BadgeColor: "bg-red-700/60 text-red-200",
-          soal3Title: "题目3——独立事件与条件事件",
+          soal3Title: "例题与解析",
           soal3Q: (
             <>
               一个盒子里有5个红球和3个蓝球。依次抽取两个球,<strong>不放回</strong>。求下列事件的概率:
@@ -426,9 +422,7 @@ const PeluangKejadianMajemukPage = () => {
           ],
           soal2Note: <>A ∩ B ≠ ∅, значит, события <strong className="text-yellow-300">совместные</strong>. Используем общее правило сложения:</>,
           soal2Key: <>💡 Вероятность вытащить красную карту или картинку равна <InlineMath math="\frac{8}{13}" />.</>,
-          soal3Badge: "СЛОЖНО",
-          soal3BadgeColor: "bg-red-700/60 text-red-200",
-          soal3Title: "Задача 3 – независимые и условные события",
+          soal3Title: "Пример и решение",
           soal3Q: (
             <>
               В ящике 5 красных и 3 синих шара. Два шара вытаскивают по одному <strong>без возвращения</strong>. Найдите вероятность того, что:
@@ -571,9 +565,7 @@ const PeluangKejadianMajemukPage = () => {
           ],
           soal2Note: <>A ∩ B ≠ ∅, so <strong className="text-yellow-300">non-mutually exclusive</strong>. Use the general addition rule:</>,
           soal2Key: <>💡 The probability of drawing a red or face card is <InlineMath math="\frac{8}{13}" />.</>,
-          soal3Badge: "HARD",
-          soal3BadgeColor: "bg-red-700/60 text-red-200",
-          soal3Title: "Problem 3 – Independent & Conditional Events",
+          soal3Title: "Example and Solution",
           soal3Q: (
             <>
               A box contains 5 red balls and 3 blue balls. Two balls are drawn one by one <strong>without replacement</strong>. Find the probability of:
@@ -717,9 +709,7 @@ const PeluangKejadianMajemukPage = () => {
           ],
           soal2Note: <>A ∩ B ≠ ∅ なので<strong className="text-yellow-300">非排反事象</strong>。加法定理（一般）を使う：</>,
           soal2Key: <>💡 赤いカードまたは絵札を引く確率は <InlineMath math="\frac{8}{13}" />。</>,
-          soal3Badge: "発展",
-          soal3BadgeColor: "bg-red-700/60 text-red-200",
-          soal3Title: "問題3 — 独立事象と条件付き確率",
+          soal3Title: "例題と解説",
           soal3Q: (
             <>
               箱に赤いボール5個と青いボール3個が入っている。<strong>元に戻さず</strong>1個ずつ取り出す。次の確率を求めよ。
@@ -862,9 +852,7 @@ const PeluangKejadianMajemukPage = () => {
           ],
           soal2Note: <>A ∩ B ≠ ∅, jadi <strong className="text-yellow-300">tidak saling lepas</strong>. Gunakan aturan penjumlahan umum:</>,
           soal2Key: <>💡 Peluang terambil kartu merah atau bergambar adalah <InlineMath math="\frac{8}{13}" />.</>,
-          soal3Badge: "SULIT",
-          soal3BadgeColor: "bg-red-700/60 text-red-200",
-          soal3Title: "Soal 3 – Saling Bebas & Bersyarat",
+          soal3Title: "Contoh Soal dan Pembahasan",
           soal3Q: (
             <>
               Sebuah kotak berisi 5 bola merah dan 3 bola biru. Dua bola diambil satu per satu <strong>tanpa pengembalian</strong>. Tentukan peluang:

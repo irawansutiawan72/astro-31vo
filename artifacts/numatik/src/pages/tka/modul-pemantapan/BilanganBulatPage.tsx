@@ -283,16 +283,16 @@ const BilanganBulatPage = () => {
     <div className={`rounded-xl px-4 py-3 flex items-center gap-3 border ${
       isDark
         ? "bg-gradient-to-r from-green-900/60 to-emerald-900/30 border-green-500/60"
-        : "bg-green-50 border-green-300"
+        : "bg-sky-50 border-sky-300"
     }`}>
       <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-base border ${
-        isDark ? "bg-green-500/20 border-green-400/40" : "bg-green-100 border-green-300"
+        isDark ? "bg-green-500/20 border-green-400/40" : "bg-sky-100 border-sky-300"
       }`}>✅</div>
       <div>
-        <p className={`text-[9px] font-bold uppercase tracking-widest mb-0.5 ${isDark ? "text-green-400" : "text-green-600"}`}>
+        <p className={`text-[9px] font-bold uppercase tracking-widest mb-0.5 ${isDark ? "text-green-400" : "text-sky-700"}`}>
           ① Jawaban
         </p>
-        <p className={`font-bold text-xs leading-snug ${isDark ? "text-green-200" : "text-green-800"}`}>{children}</p>
+        <p className={`font-bold text-xs leading-snug ${isDark ? "text-green-200" : "text-sky-950"}`}>{children}</p>
       </div>
     </div>
   );
@@ -354,7 +354,7 @@ const BilanganBulatPage = () => {
         isDark ? "bg-card/70 backdrop-blur border border-border" : "bg-white border border-gray-200 shadow-sm"
       }`}>
         <div className="flex items-center gap-2 mb-3">
-          <span className="bg-emerald-500/20 text-emerald-400 font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0">{telaahOrder[num] ?? num}</span>
+          <span className={`font-display font-bold text-sm w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isDark ? "bg-emerald-500/20 text-emerald-400" : "bg-blue-100 text-blue-800 border border-blue-300"}`}>{telaahOrder[num] ?? num}</span>
           <span className={`text-[10px] font-body font-bold rounded-full px-2.5 py-0.5 border ${tipeColor}`}>{tipeBadge}</span>
           <span className={`text-[9px] font-body ${isDark ? "text-white/35" : "text-gray-400"}`}>{tipeLabel}</span>
         </div>
@@ -957,8 +957,8 @@ const BilanganBulatPage = () => {
         {activeTab === "telaah" && (
           <div className="flex flex-col gap-5">
             {/* header telaah */}
-            <div className={`border rounded-xl p-4 ${isDark ? "bg-emerald-900/15 border-emerald-500/25" : "bg-emerald-50 border-emerald-300"}`}>
-              <p className={`font-body text-xs font-bold mb-1 ${isDark ? "text-emerald-300" : "text-emerald-700"}`}>📚 CONTOH SOAL DAN PEMBAHASAN — BILANGAN BULAT</p>
+            <div className={`border rounded-xl p-4 ${isDark ? "bg-emerald-900/15 border-emerald-500/25" : "bg-blue-50 border-blue-300"}`}>
+              <p className={`font-body text-xs font-bold mb-1 ${isDark ? "text-emerald-300" : "text-blue-800"}`}>📚 CONTOH SOAL DAN PEMBAHASAN — BILANGAN BULAT</p>
               <p className={`font-body text-xs ${isDark ? "text-white/60" : "text-gray-600"}`}>
                 Soal-soal berikut disertai pembahasan lengkap untuk membantumu memahami pola soal TKA.
               </p>

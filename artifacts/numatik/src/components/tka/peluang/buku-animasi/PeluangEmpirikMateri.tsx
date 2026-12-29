@@ -56,8 +56,9 @@ const PeluangEmpirikPage = () => {
       tR1c3: "23/40 = 0,575", tR2c3: "17/40 = 0,425", tTotalc3: "1,000",
       tableTip: "💡 Secara teori, peluang muncul Angka = 0,5. Dari percobaan ini diperoleh 0,575 — <strong>semakin banyak percobaan, nilainya akan makin mendekati 0,5</strong>.",
       // contoh soal badges
-      bMudah: "MUDAH", bSedang: "SEDANG", bSulit: "SULIT",
+      bMudah: "MUDAH", bSedang: "SEDANG",
       soal: "Soal", pembahasan: "✅ Pembahasan", diketahui: "Diketahui:",
+      contohSoalPembahasan: "Contoh Soal dan Pembahasan",
       // soal 1
       s1q: "Sebuah dadu dilempar sebanyak 50 kali. Mata dadu 4 muncul sebanyak 8 kali. Tentukan peluang empirik muncul mata dadu 4!",
       s1d1: "Total percobaan:", s1d2: "Frekuensi muncul mata 4:",
@@ -115,8 +116,9 @@ const PeluangEmpirikPage = () => {
       tR1c1: "🪙 Heads (H)", tR2c1: "🪙 Tails (T)", tTotal: "Total",
       tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
       tableTip: "💡 Theoretically, the probability of Heads = 0.5. This experiment gave 0.575 — <strong>the more trials, the closer the value approaches 0.5</strong>.",
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      bMudah: "EASY", bSedang: "MEDIUM",
       soal: "Problem", pembahasan: "✅ Solution", diketahui: "Given:",
+      contohSoalPembahasan: "Example and Solution",
       s1q: "A die is rolled 50 times. Face 4 appears 8 times. Find the empirical probability of rolling face 4!",
       s1d1: "Total trials:", s1d2: "Frequency of face 4:",
       s1guide: "Use the empirical probability formula:",
@@ -170,8 +172,9 @@ const PeluangEmpirikPage = () => {
       tR1c1: "🪙 表 (H)", tR2c1: "🪙 裏 (T)", tTotal: "合計",
       tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
       tableTip: "💡 理論的には、表が出る確率 = 0.5です。この実験では0.575が得られました — <strong>試行回数が多いほど、0.5に近づきます</strong>。",
-      bMudah: "やさしい", bSedang: "ふつう", bSulit: "むずかしい",
+      bMudah: "やさしい", bSedang: "ふつう",
       soal: "問題", pembahasan: "✅ 解説", diketahui: "既知：",
+      contohSoalPembahasan: "例題と解説",
       s1q: "サイコロを50回振ります。4の目が8回出ます。4の目が出る経験的確率を求めなさい。",
       s1d1: "総試行回数：", s1d2: "4の目の頻度：",
       s1guide: "経験的確率の公式を使います：",
@@ -225,8 +228,9 @@ const PeluangEmpirikPage = () => {
       tR1c1: "🪙 Kepala (H)", tR2c1: "🪙 Ekor (T)", tTotal: "Jumlah",
       tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
       tableTip: "💡 Secara teori, kebarangkalian mendapat Kepala = 0.5. Eksperimen ini memberikan 0.575 — <strong>semakin banyak percubaan, semakin hampir nilainya kepada 0.5</strong>.",
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      bMudah: "EASY", bSedang: "MEDIUM",
       soal: "Soalan", pembahasan: "✅ Penyelesaian", diketahui: "Given:",
+      contohSoalPembahasan: "Contoh Soalan dan Penyelesaian",
       s1q: "Sebiji dadu digolek 50 kali. Muka 4 muncul sebanyak 8 kali. Cari kebarangkalian empirik mendapat muka 4!",
       s1d1: "Jumlah percubaan:", s1d2: "Kekerapan muka 4:",
       s1guide: "Gunakan rumus kebarangkalian empirik:",
@@ -280,8 +284,9 @@ const PeluangEmpirikPage = () => {
       tR1c1: "🪙 正面 (正)", tR2c1: "🪙 反面 (反)", tTotal: "合计",
       tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
       tableTip: "💡 理论上,出现正面的概率 = 0.5。这次实验得到 0.575 —— <strong>试验次数越多,这个值就越接近 0.5</strong>。",
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      bMudah: "EASY", bSedang: "MEDIUM",
       soal: "题目", pembahasan: "✅ 解答", diketahui: "Given:",
+      contohSoalPembahasan: "例题与解析",
       s1q: "一个骰子掷了50次,4点出现了8次。求掷出4点的经验概率!",
       s1d1: "试验总次数:", s1d2: "4点的频数:",
       s1guide: "使用经验概率公式:",
@@ -335,8 +340,9 @@ const PeluangEmpirikPage = () => {
       tR1c1: "🪙 Орёл (О)", tR2c1: "🪙 Решка (Р)", tTotal: "Всего",
       tR1c3: "23/40 = 0.575", tR2c3: "17/40 = 0.425", tTotalc3: "1.000",
       tableTip: "💡 Теоретически вероятность выпадения орла = 0,5. В этом опыте получилось 0,575 — <strong>чем больше испытаний, тем ближе значение к 0,5</strong>.",
-      bMudah: "EASY", bSedang: "MEDIUM", bSulit: "HARD",
+      bMudah: "EASY", bSedang: "MEDIUM",
       soal: "Задача", pembahasan: "✅ Решение", diketahui: "Given:",
+      contohSoalPembahasan: "Пример и решение",
       s1q: "Кубик бросили 50 раз. Грань 4 выпала 8 раз. Найдите эмпирическую вероятность выпадения грани 4!",
       s1d1: "Всего испытаний:", s1d2: "Частота грани 4:",
       s1guide: "Используем формулу эмпирической вероятности:",
@@ -542,10 +548,7 @@ const PeluangEmpirikPage = () => {
               <div className="px-5 pb-5 space-y-6">
 
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.bSulit} color="bg-red-700/60 text-red-200" />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal} 3</p>
-                  </div>
+                  <p className="font-body text-sm font-semibold text-white">{t.contohSoalPembahasan}</p>
                   <div className="bg-red-900/30 border border-red-500/30 rounded-lg p-4">
                     <p className="font-body text-sm text-white/90" style={{ whiteSpace: "pre-line" }}>{t.s3q}</p>
                   </div>

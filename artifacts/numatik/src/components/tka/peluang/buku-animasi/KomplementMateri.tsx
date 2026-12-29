@@ -134,7 +134,6 @@ const introTrans = {
 
 const konsepTrans = {
   id: {
-    ringkasanLabel: "🎯 Ringkasan Intisari",
     ringkasanText: "Jumlah peluang suatu kejadian dan komplemennya selalu sama dengan 1. Ini karena kejadian A dan komplemen A' bersama-sama mencakup seluruh ruang sampel S.",
     rumusLabel: "📐 Rumus Komplemen",
     rumusFooter: "Ketiga bentuk ini setara — gunakan yang paling sesuai dengan soal!",
@@ -152,7 +151,6 @@ const konsepTrans = {
     tableFooter: "Perhatikan: setiap baris, P(A) + P(A') = 1 ✓",
   },
   en: {
-    ringkasanLabel: "🎯 Key Summary",
     ringkasanText: "The sum of the probability of an event and its complement always equals 1. This is because event A and its complement A' together cover the entire sample space S.",
     rumusLabel: "📐 Complement Formula",
     rumusFooter: "These three forms are equivalent — use whichever suits the problem best!",
@@ -170,7 +168,6 @@ const konsepTrans = {
     tableFooter: "Notice: in every row, P(A) + P(A') = 1 ✓",
   },
   ja: {
-    ringkasanLabel: "🎯 要点まとめ",
     ringkasanText: "ある事象の確率とその余事象の確率の合計は常に1になる。これは、事象Aとその余事象A'が合わせて標本空間S全体をカバーするからである。",
     rumusLabel: "📐 余事象の公式",
     rumusFooter: "この3つの形はすべて同じことを表す — 問題に合わせて使いやすいものを選ぼう！",
@@ -188,7 +185,6 @@ const konsepTrans = {
     tableFooter: "注目：どの行も、P(A) + P(A') = 1 ✓",
   },
   "ms-MY": {
-    ringkasanLabel: "🎯 Ringkasan Utama",
     ringkasanText: "Hasil tambah kebarangkalian suatu peristiwa dengan pelengkapnya sentiasa sama dengan 1. Hal ini kerana peristiwa A dan pelengkapnya A' bersama-sama meliputi seluruh ruang sampel S.",
     rumusLabel: "📐 Rumus Pelengkap",
     rumusFooter: "Ketiga-tiga bentuk ini setara — gunakan yang paling sesuai dengan soalan!",
@@ -206,7 +202,6 @@ const konsepTrans = {
     tableFooter: "Perhatikan: dalam setiap baris, P(A) + P(A') = 1 ✓",
   },
   "zh-CN": {
-    ringkasanLabel: "🎯 重点总结",
     ringkasanText: "一个事件的概率与其对立事件的概率之和总是等于 1。这是因为事件 A 与对立事件 A' 合起来涵盖整个样本空间 S。",
     rumusLabel: "📐 对立事件公式",
     rumusFooter: "这三种形式是等价的——选择最适合题目的一种即可!",
@@ -224,7 +219,6 @@ const konsepTrans = {
     tableFooter: "注意:每一行都有 P(A) + P(A') = 1 ✓",
   },
   "ru": {
-    ringkasanLabel: "🎯 Главное",
     ringkasanText: "Сумма вероятности события и вероятности противоположного ему события всегда равна 1. Это потому, что событие A и противоположное ему A' вместе покрывают всё пространство элементарных исходов S.",
     rumusLabel: "📐 Формула противоположного события",
     rumusFooter: "Эти три записи равносильны — используйте ту, которая удобнее для задачи!",
@@ -305,7 +299,7 @@ const KomplementPage = () => {
                           <p className="font-body text-xs text-red-200/70">{it.komplemenLabel}</p>
                         </div>
                       </div>
-                      <div className="absolute top-1 left-1/2 -translate-x-1/2">
+                      <div className="absolute left-28 right-2 top-1 text-right">
                         <p className="font-body text-xs text-purple-300 font-bold">{it.ruangSampelLabel}</p>
                       </div>
                     </div>
@@ -338,7 +332,6 @@ const KomplementPage = () => {
               <div className="px-5 pb-5 space-y-5">
 
                 <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4">
-                  <p className="font-body text-sm font-semibold text-purple-300 mb-2">{kt.ringkasanLabel}</p>
                   <p className="font-body text-sm text-white/80 leading-relaxed">
                     {kt.ringkasanText}
                   </p>

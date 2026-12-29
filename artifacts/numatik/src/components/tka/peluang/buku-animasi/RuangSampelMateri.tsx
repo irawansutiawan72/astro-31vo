@@ -1,25 +1,65 @@
-import React, { useState } from "react";
-import { ChevronUp, Lightbulb, Target, Layers } from "lucide-react";
-import { playPopSound } from "@/hooks/useAudio";
+import React from "react";
+import { Lightbulb, Target, Layers } from "lucide-react";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { type Language, useLanguage } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
+import { pickLang } from "@/lib/pickLang";
 
 const RuangSampelPage = () => {
   const { language } = useLanguage();
-  const [expandedSections, setExpandedSections] = useState<string[]>([
-    "intro",
-    "konsep1", "contoh1a", "contoh1b", "contoh1c",
-    "konsep2", "contoh2a", "contoh2b", "contoh2c",
-    "rangkuman",
-  ]);
-
-  const toggleSection = (section: string) => {
-    playPopSound();
-    setExpandedSections((prev) =>
-      prev.includes(section) ? prev.filter((s) => s !== section) : [...prev, section]
-    );
-  };
+  const { theme } = useTheme();
+  const isBrightTheme = theme !== "dark" && theme !== "ocean";
+  const headingText = pickLang({
+    id: {
+      sub1: "1. Ruang Sampel Kejadian Tunggal",
+      sub2: "2. Ruang Sampel Kejadian Majemuk",
+      example1: "Contoh Soal dan Pembahasan",
+      example2: "Contoh soal dan pembahasan",
+      coinDieOutcomes: "Ruang sampel koin dan dadu",
+    },
+    en: {
+      sub1: "1. Sample Space of a Simple Event",
+      sub2: "2. Sample Space of a Compound Event",
+      example1: "Example and Solution",
+      example2: "Example and Solution",
+      coinDieOutcomes: "Coin and die sample space",
+    },
+    "ms-MY": {
+      sub1: "1. Ruang Sampel Peristiwa Tunggal",
+      sub2: "2. Ruang Sampel Peristiwa Majmuk",
+      example1: "Contoh Soalan dan Penyelesaian",
+      example2: "Contoh Soalan dan Penyelesaian",
+      coinDieOutcomes: "Ruang sampel syiling dan dadu",
+    },
+    ja: {
+      sub1: "1. 単純事象の標本空間",
+      sub2: "2. 複合事象の標本空間",
+      example1: "例題と解説",
+      example2: "例題と解説",
+      coinDieOutcomes: "コインとサイコロの標本空間",
+    },
+    "zh-CN": {
+      sub1: "1. 单一事件的样本空间",
+      sub2: "2. 复合事件的样本空间",
+      example1: "例题与解析",
+      example2: "例题与解析",
+      coinDieOutcomes: "硬币和骰子的样本空间",
+    },
+    ru: {
+      sub1: "1. Пространство исходов простого события",
+      sub2: "2. Пространство исходов составного события",
+      example1: "Пример и решение",
+      example2: "Пример и решение",
+      coinDieOutcomes: "Пространство исходов монеты и кубика",
+    },
+  } satisfies Record<Language, {
+    sub1: string;
+    sub2: string;
+    example1: string;
+    example2: string;
+    coinDieOutcomes: string;
+  }>, language);
 
   // ── Coin labels (language-adaptive) ──────────────────────────────
   const coinH = language === "ms-MY" ? "H" : language === "zh-CN" ? "正" : language === "ru" ? "О" : language === "id" ? "A" : language === "en" ? "H" : "表";
@@ -43,10 +83,7 @@ const RuangSampelPage = () => {
     breadcrumb:language === "ms-MY" ? "Gred 9 · Kebarangkalian · Matematik" : language === "zh-CN" ? "九年级 · 概率 · 数学" : language === "ru" ? "9 класс · Вероятность · Математика" : language === "id" ? "Kelas 9 · Peluang · Materi Matematika" : language === "en" ? "Grade 9 · Probability · Mathematics" : "中学3年 · 確率 · 数学",
     imgAlt:    language === "ms-MY" ? "Melambung syiling – ilustrasi ruang sampel" : language === "zh-CN" ? "抛硬币——样本空间示意图" : language === "ru" ? "Бросание монеты – иллюстрация пространства исходов" : language === "id" ? "Melempar koin – ilustrasi ruang sampel" : language === "en" ? "Tossing a coin – sample space illustration" : "コイン投げ – 標本空間の図解",
 
-    mudah: language === "ms-MY" ? "MUDAH" : language === "zh-CN" ? "简单" : language === "ru" ? "ЛЕГКО" : language === "id" ? "MUDAH"  : language === "en" ? "EASY"   : "基本",
-    sedang:language === "ms-MY" ? "SEDERHANA" : language === "zh-CN" ? "中等" : language === "ru" ? "СРЕДНЕ" : language === "id" ? "SEDANG" : language === "en" ? "MEDIUM" : "標準",
     sulit: language === "ms-MY" ? "SUKAR" : language === "zh-CN" ? "困难" : language === "ru" ? "СЛОЖНО" : language === "id" ? "SULIT"  : language === "en" ? "HARD"   : "発展",
-    soal:  language === "ms-MY" ? "Soalan" : language === "zh-CN" ? "题目" : language === "ru" ? "Задача" : language === "id" ? "Soal"   : language === "en" ? "Problem": "問題",
     pembahasan: language === "ms-MY" ? "✅ Penyelesaian" : language === "zh-CN" ? "✅ 解答" : language === "ru" ? "✅ Решение" : language === "id" ? "✅ Pembahasan" : language === "en" ? "✅ Solution" : "✅ 解答",
 
     // ── Intro ──────────────────────────────────────────────────────
@@ -58,7 +95,6 @@ const RuangSampelPage = () => {
     notasiNK:   language === "ms-MY" ? "= bilangan ahli peristiwa" : language === "zh-CN" ? "= 事件所含元素的个数" : language === "ru" ? "= число элементов события" : language === "id" ? "= banyaknya anggota kejadian" : language === "en" ? "= number of members of event" : "= 事象の要素の個数",
 
     // ── Sub-bab 1 ──────────────────────────────────────────────────
-    sub1Title: language === "ms-MY" ? "📘 Bab 1: Ruang Sampel — Peristiwa Mudah" : language === "zh-CN" ? "📘 第1章:样本空间——简单事件" : language === "ru" ? "📘 Глава 1: Пространство исходов — простые события" : language === "id" ? "📘 Sub-Bab 1: Ruang Sampel Kejadian Tunggal" : language === "en" ? "📘 Chapter 1: Sample Space — Simple Events" : "📘 第1節：単純事象の標本空間",
     summaryLabel: language === "ms-MY" ? "🎯 Konsep Utama" : language === "zh-CN" ? "🎯 核心概念" : language === "ru" ? "🎯 Ключевая идея" : language === "id" ? "🎯 Ringkasan Intisari" : language === "en" ? "🎯 Key Concept" : "🎯 重要概念",
     coinTitle: language === "ms-MY" ? "🪙 a. Syiling" : language === "zh-CN" ? "🪙 a. 硬币" : language === "ru" ? "🪙 а. Монета" : language === "id" ? "🪙 a. Uang Koin" : language === "en" ? "🪙 a. Coin" : "🪙 a. コイン",
     coinImgAlt:language === "ms-MY" ? "Syiling" : language === "zh-CN" ? "硬币" : language === "ru" ? "Монета" : language === "id" ? "Uang koin Rp1.000" : language === "en" ? "Coin" : "コイン",
@@ -73,7 +109,6 @@ const RuangSampelPage = () => {
     // ── Sub-bab 1 Examples ─────────────────────────────────────────
 
     // ── Sub-bab 2 ──────────────────────────────────────────────────
-    sub2Title:     language === "ms-MY" ? "📗 Bab 2: Ruang Sampel — Peristiwa Majmuk" : language === "zh-CN" ? "📗 第2章:样本空间——复合事件" : language === "ru" ? "📗 Глава 2: Пространство исходов — составные события" : language === "id" ? "📗 Sub-Bab 2: Ruang Sampel Kejadian Majemuk" : language === "en" ? "📗 Chapter 2: Sample Space — Compound Events" : "📗 第2節：複合事象の標本空間",
     sub2Multiply:  language === "ms-MY" ? "Darabkan bilangan kesudahan bagi setiap objek!" : language === "zh-CN" ? "把每个对象的结果数相乘!" : language === "ru" ? "Перемножьте числа исходов для каждого объекта!" : language === "id" ? "Kalikan banyaknya kemungkinan masing-masing alat!" : language === "en" ? "Multiply the number of outcomes for each object!" : "各道具の場合の数を掛け合わせます！",
     twoCoinTitle:  language === "ms-MY" ? "🪙🪙 a. Melambung Dua Syiling" : language === "zh-CN" ? "🪙🪙 a. 抛两枚硬币" : language === "ru" ? "🪙🪙 а. Бросание двух монет" : language === "id" ? "🪙🪙 a. Pengetosan Dua Koin"   : language === "en" ? "🪙🪙 a. Tossing Two Coins"      : "🪙🪙 a. コインを2枚投げる",
     threeCoinTitle:language === "ms-MY" ? "🪙🪙🪙 b. Melambung Tiga Syiling" : language === "zh-CN" ? "🪙🪙🪙 b. 抛三枚硬币" : language === "ru" ? "🪙🪙🪙 б. Бросание трёх монет" : language === "id" ? "🪙🪙🪙 b. Pengetosan Tiga Koin" : language === "en" ? "🪙🪙🪙 b. Tossing Three Coins" : "🪙🪙🪙 b. コインを3枚投げる",
@@ -84,12 +119,10 @@ const RuangSampelPage = () => {
     hasil:  language === "ms-MY" ? "Kesudahan" : language === "zh-CN" ? "结果" : language === "ru" ? "Исход" : language === "id" ? "Hasil"  : language === "en" ? "Outcome" : "結果",
     twoDieTitle:   language === "ms-MY" ? "🎲🎲 c. Menggolek Dua Dadu" : language === "zh-CN" ? "🎲🎲 c. 掷两个骰子" : language === "ru" ? "🎲🎲 в. Бросание двух кубиков" : language === "id" ? "🎲🎲 c. Pengetosan Dua Dadu"      : language === "en" ? "🎲🎲 c. Rolling Two Dice"          : "🎲🎲 c. サイコロを2つ振る",
     coinDieTitle:  language === "ms-MY" ? "🪙🎲 d. Melambung Syiling dan Dadu" : language === "zh-CN" ? "🪙🎲 d. 抛一枚硬币并掷一个骰子" : language === "ru" ? "🪙🎲 г. Бросание монеты и кубика" : language === "id" ? "🪙🎲 d. Pengetosan Koin dan Dadu"  : language === "en" ? "🪙🎲 d. Tossing a Coin and a Die"   : "🪙🎲 d. コインとサイコロを投げる",
-    coinDieHeader: language === "ms-MY" ? "Syiling \\ Dadu" : language === "zh-CN" ? "硬币 \\ 骰子" : language === "ru" ? "Монета \\ Кубик" : language === "id" ? "Koin \\ Dadu" : language === "en" ? "Coin \\ Die" : "コイン \\ サイコロ",
     orderedPairNote: language === "ms-MY" ? "Ditulis sebagai pasangan tertib (dadu1, dadu2)" : language === "zh-CN" ? "写成有序对 (骰子1, 骰子2)" : language === "ru" ? "Записано в виде упорядоченных пар (кубик 1, кубик 2)" : language === "id" ? "Ditulis sebagai pasangan terurut (dadu1, dadu2)" : language === "en" ? "Written as ordered pairs (die1, die2)" : "順序対 (サイコロ1, サイコロ2) として表す",
     sumHighlight: language === "ms-MY" ? "🟡 Sel kuning = pasangan yang hasil tambahnya 7 (6 pasangan)" : language === "zh-CN" ? "🟡 黄色格子 = 和为 7 的数对(共6对)" : language === "ru" ? "🟡 Жёлтые клетки = пары с суммой 7 (6 пар)" : language === "id" ? "🟡 Sel berwarna kuning = pasangan dengan jumlah 7 (ada 6 pasangan)" : language === "en" ? "🟡 Yellow cells = pairs that sum to 7 (6 pairs)" : "🟡 黄色のセル = 和が7になる組み合わせ（6通り）",
 
     // ── Sub-bab 2 Examples ─────────────────────────────────────────
-    contoh2Title: language === "ms-MY" ? "📝 Soalan Latihan — Bab 2" : language === "zh-CN" ? "📝 练习题——第2章" : language === "ru" ? "📝 Задачи для практики — Глава 2" : language === "id" ? "📝 Contoh Soal Sub-Bab 2" : language === "en" ? "📝 Practice Problems — Chapter 2" : "📝 例題 — 第2節",
 
     percobaan:     language === "ms-MY" ? "Eksperimen" : language === "zh-CN" ? "试验" : language === "ru" ? "Опыт" : language === "id" ? "Percobaan" : language === "en" ? "Experiment" : "試行",
     caraMenghitung:language === "ms-MY" ? "Cara Mengira" : language === "zh-CN" ? "计数方法" : language === "ru" ? "Как считать" : language === "id" ? "Cara Menghitung" : language === "en" ? "How to Count" : "計算方法",
@@ -191,24 +224,14 @@ const RuangSampelPage = () => {
 ;
 
   const SectionHeader = ({
-    id, icon, iconColor, title,
-  }: { id: string; icon: React.ReactNode; iconColor?: string; title: string }) => (
-    <button
-      onClick={() => toggleSection(id)}
-      className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer"
-    >
+    icon, iconColor, title,
+  }: { icon: React.ReactNode; iconColor?: string; title: string }) => (
+    <div className="px-5 py-4">
       <div className="flex items-center gap-3">
         <span className={iconColor}>{icon}</span>
-        <span className="font-body font-semibold text-white">{title}</span>
+        <h2 className="font-body font-semibold text-white">{title}</h2>
       </div>
-      {true
-        ? <ChevronUp className="w-5 h-5 text-primary" />
-        : <ChevronDown className="w-5 h-5 text-primary" />}
-    </button>
-  );
-
-  const Badge = ({ label, color }: { label: string; color: string }) => (
-    <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold font-body ${color}`}>{label}</span>
+    </div>
   );
 
   // ── Two-coin S string (language-adaptive) ────────────────────────
@@ -223,7 +246,7 @@ const RuangSampelPage = () => {
 
           {/* ── PENGANTAR ──────────────────────────────────────────── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="intro" icon={<Lightbulb className="w-5 h-5" />} iconColor="text-yellow-400" title={t.introTitle} />
+            <SectionHeader icon={<Lightbulb className="w-5 h-5" />} iconColor="text-yellow-400" title={t.introTitle} />
             {true && (
               <div className="px-5 pb-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -255,7 +278,7 @@ const RuangSampelPage = () => {
                SUB-BAB 1 — KEJADIAN TUNGGAL
           ════════════════════════════════════════════════════════════ */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="konsep1" icon={<Target className="w-5 h-5" />} iconColor="text-green-400" title={t.sub1Title} />
+            <SectionHeader icon={<Target className="w-5 h-5" />} iconColor="text-green-400" title={headingText.sub1} />
             {true && (
               <div className="px-5 pb-5 space-y-5">
 
@@ -357,13 +380,21 @@ const RuangSampelPage = () => {
                       : <>トランプ1セットは<strong className="text-white">52枚</strong>で4つのスートに分けられ、それぞれA, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, Kの13枚からなります。</>}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
-                    {cardSuits.map(({ suit, color, count, note }) => (
-                      <div key={suit} className={`border ${color} rounded-xl p-3 text-center`}>
-                        <p className="font-display text-xl font-bold mb-1">{suit}</p>
-                        <p className="font-body text-xs font-semibold">{count} {t.cardUnit} · {note}</p>
-                        <p className="font-body text-xs text-white/50 mt-1">A 2 3 4 5 6 7 8 9 10 J Q K</p>
-                      </div>
-                    ))}
+                    {cardSuits.map(({ suit, color, count, note }) => {
+                      const isBlackSuit = suit.startsWith("♠") || suit.startsWith("♣");
+                      const brightSuitColor = suit.startsWith("♠")
+                        ? "bg-amber-100 border-amber-400 text-amber-950"
+                        : "bg-emerald-100 border-emerald-400 text-emerald-950";
+                      const cardColor = isBrightTheme && isBlackSuit ? brightSuitColor : color;
+
+                      return (
+                        <div key={suit} className={`border ${cardColor} rounded-xl p-3 text-center`}>
+                          <p className="font-display text-xl font-bold mb-1">{suit}</p>
+                          <p className="font-body text-xs font-semibold">{count} {t.cardUnit} · {note}</p>
+                          <p className={`font-body text-xs mt-1 ${isBrightTheme && isBlackSuit ? "text-slate-700/70" : "text-white/50"}`}>A 2 3 4 5 6 7 8 9 10 J Q K</p>
+                        </div>
+                      );
+                    })}
                   </div>
                   <div className="bg-slate-800/60 border border-purple-500/20 rounded-lg p-3">
                     <BlockMath math={`n(S) = 52\\,${kKartu}`} />
@@ -379,16 +410,12 @@ const RuangSampelPage = () => {
 
           {/* ── CONTOH SOAL SUB-BAB 1 ──────────────────────────────── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="contoh1a" icon={<Target className="w-5 h-5" />} iconColor="text-green-400" title="" />
             {true && (
               <div className="px-5 pb-5 space-y-6">
 
                 {/* SOAL 2 — MEDIUM */}
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.sedang} color="bg-yellow-700/60 text-yellow-200" />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal} 2</p>
-                  </div>
+                  <p className="font-body text-sm font-semibold text-white">{headingText.example1}</p>
                   <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-4">
                     <p className="font-body text-sm text-white/90">
                       {language === "ms-MY" ? <>Sebiji dadu enam sisi digolek sekali. Cari ruang sampel <InlineMath math="S" />, kemudian cari ahli dan <InlineMath math="n(K)" /> bagi:<br />a. <InlineMath math="K_1" /> = nombor perdana muncul<br />b. <InlineMath math="K_2" /> = nombor lebih besar daripada 4 muncul</> : language === "zh-CN" ? <>掷一个六面骰子一次。求样本空间 <InlineMath math="S" />,再求下列事件的成员及 <InlineMath math="n(K)" />:<br />a. <InlineMath math="K_1" /> = 出现质数<br />b. <InlineMath math="K_2" /> = 出现大于4的数</> : language === "ru" ? <>Игральный кубик бросили один раз. Найдите пространство исходов <InlineMath math="S" />, а затем элементы и <InlineMath math="n(K)" /> для событий:<br />а. <InlineMath math="K_1" /> = выпало простое число<br />б. <InlineMath math="K_2" /> = выпало число больше 4</> : language === "id"
@@ -446,7 +473,7 @@ const RuangSampelPage = () => {
                SUB-BAB 2 — KEJADIAN MAJEMUK
           ════════════════════════════════════════════════════════════ */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="konsep2" icon={<Layers className="w-5 h-5" />} iconColor="text-cyan-400" title={t.sub2Title} />
+            <SectionHeader icon={<Layers className="w-5 h-5" />} iconColor="text-cyan-400" title={headingText.sub2} />
             {true && (
               <div className="px-5 pb-5 space-y-5">
 
@@ -606,32 +633,34 @@ const RuangSampelPage = () => {
                       ? <>Coin has 2 outcomes, die has 6: <InlineMath math="n(S) = 2 \times 6 = 12" /></>
                       : <>コインは2通り、サイコロは6通り：<InlineMath math="n(S) = 2 \times 6 = 12" /></>}
                   </p>
-                  <div className="overflow-x-auto">
-                    <table className="text-xs font-body border-collapse mx-auto">
-                      <thead>
-                        <tr>
-                          <th className="border border-teal-500/30 bg-teal-900/50 px-3 py-2 text-teal-200">{t.coinDieHeader}</th>
-                          {[1,2,3,4,5,6].map(n => (
-                            <th key={n} className="border border-teal-500/30 bg-teal-900/50 px-3 py-2 text-teal-200">{n}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {[coinH, coinT].map((k, i) => (
-                          <tr key={k}>
-                            <td className="border border-teal-500/30 bg-teal-900/30 px-3 py-2 font-bold text-teal-200 text-center">{k}</td>
-                            {[1,2,3,4,5,6].map((d) => (
-                              <td key={d} className={`border border-white/10 px-3 py-2 text-center ${i===0 ? "bg-yellow-900/20 text-yellow-200" : "bg-emerald-900/20 text-emerald-200"}`}>
-                                ({k},{d})
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  <div
+                    className="grid grid-cols-3 gap-2 sm:grid-cols-6"
+                    aria-label={headingText.coinDieOutcomes}
+                  >
+                    {[coinH, coinT].flatMap((k, i) =>
+                      [1, 2, 3, 4, 5, 6].map((d) => (
+                        <div
+                          key={`${k}-${d}`}
+                          className={`rounded-lg border border-white/10 px-2 py-2 text-center text-xs font-body ${
+                            i === 0
+                              ? "bg-yellow-900/20 text-yellow-200"
+                              : "bg-emerald-900/20 text-emerald-200"
+                          }`}
+                        >
+                          ({k},{d})
+                        </div>
+                      )),
+                    )}
                   </div>
                   <div className="bg-slate-800/60 border border-teal-500/20 rounded-lg p-3">
-                    <BlockMath math={`S = \\{(${coinH},1),(${coinH},2),(${coinH},3),(${coinH},4),(${coinH},5),(${coinH},6),(${coinT},1),(${coinT},2),(${coinT},3),(${coinT},4),(${coinT},5),(${coinT},6)\\}`} />
+                    <BlockMath
+                      math={`S = \\left\\{\\begin{array}{ccc}
+                        (${coinH},1), & (${coinH},2), & (${coinH},3), \\\\
+                        (${coinH},4), & (${coinH},5), & (${coinH},6), \\\\
+                        (${coinT},1), & (${coinT},2), & (${coinT},3), \\\\
+                        (${coinT},4), & (${coinT},5), & (${coinT},6)
+                      \\end{array}\\right\\}`}
+                    />
                     <BlockMath math="n(S) = 12" />
                   </div>
                 </div>
@@ -642,16 +671,12 @@ const RuangSampelPage = () => {
 
           {/* ── CONTOH SOAL SUB-BAB 2 ──────────────────────────────── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="contoh2a" icon={<Layers className="w-5 h-5" />} iconColor="text-cyan-400" title={t.contoh2Title} />
+            <SectionHeader icon={<Layers className="w-5 h-5" />} iconColor="text-cyan-400" title={headingText.example2} />
             {true && (
               <div className="px-5 pb-5 space-y-6">
 
                 {/* SOAL 1 — EASY */}
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.mudah} color="bg-green-700/60 text-green-200" />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal} 1</p>
-                  </div>
                   <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
                     <p className="font-body text-sm text-white/90">
                       {language === "ms-MY" ? <>Dua syiling dilambung serentak sekali. Tentukan:<br />a. <InlineMath math="n(S)" /><br />b. Peristiwa <InlineMath math="K" /> = tepat satu Kepala muncul, dan <InlineMath math="n(K)" /></> : language === "zh-CN" ? <>同时抛两枚硬币一次。求:<br />a. <InlineMath math="n(S)" /><br />b. 事件 <InlineMath math="K" /> = 恰好出现一个正面,以及 <InlineMath math="n(K)" /></> : language === "ru" ? <>Две монеты подбросили вместе один раз. Найдите:<br />а. <InlineMath math="n(S)" /><br />б. Событие <InlineMath math="K" /> = выпал ровно один орёл, и <InlineMath math="n(K)" /></> : language === "id"
@@ -690,16 +715,6 @@ const RuangSampelPage = () => {
                     </div>
                   </div>
                 </div>
-
-              </div>
-            )}
-          </div>
-
-          {/* ── RANGKUMAN TABLE ──────────────────────────────────────── */}
-          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="rangkuman" icon={<Lightbulb className="w-5 h-5" />} iconColor="text-yellow-400" title="" />
-            {true && (
-              <div className="px-5 pb-5 space-y-4">
 
               </div>
             )}
