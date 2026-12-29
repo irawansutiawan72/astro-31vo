@@ -1,6 +1,11 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import RuangSampelMateri from "@/components/tka/RuangSampelMateri";
+import RuangSampelMateri from "@/components/tka/peluang/buku-animasi/RuangSampelMateri";
+import PeluangEmpirikMateri from "@/components/tka/peluang/buku-animasi/PeluangEmpirikMateri";
+import PeluangTeoretikMateri from "@/components/tka/peluang/buku-animasi/PeluangTeoretikMateri";
+import FrekuensiHarapanMateri from "@/components/tka/peluang/buku-animasi/FrekuensiHarapanMateri";
+import KomplementMateri from "@/components/tka/peluang/buku-animasi/KomplementMateri";
+import PeluangKejadianMajemukMateri from "@/components/tka/peluang/buku-animasi/PeluangKejadianMajemukMateri";
 const diagramKelereng = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1796013597/image_1787583206453-DiZbDAKS_qdw8ws.png";
 const papanSpinner = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795947667/image_1791865167639_j7pniy.png";
 const gambarSakaKirana = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795942172/image_1791860500613_psey0u.png";
@@ -8,12 +13,12 @@ const gambarMesinTetas = "https://res.cloudinary.com/s4ge6not/image/upload/f_aut
 const gambarSoalKode = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795942170/image_1791860512596_jexj6u.png";
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Ruang Sampel", renderContent: () => <RuangSampelMateri /> },
-  { heading: "B. Frekuensi Relatif (Peluang Empirik)", content: `Frekuensi relatif menunjukkan perbandingan banyaknya suatu kejadian dengan banyak seluruh percobaan. Nilainya dapat digunakan sebagai peluang empirik.\n\n[SUBHEADING:Rumus frekuensi relatif (peluang empirik)]\n[BLOCKMATH:P(A) = \\dfrac{\\text{frekuensi kejadian } A}{\\text{banyak seluruh percobaan}}]\n\nSemakin banyak percobaan dilakukan, peluang empirik biasanya semakin mendekati peluang teoretik.` },
-  { heading: "C. Peluang", content: `Peluang teoretik suatu kejadian adalah perbandingan banyak hasil yang mendukung kejadian dengan banyak seluruh hasil yang mungkin, apabila setiap hasil memiliki kesempatan yang sama.\n\n[SUBHEADING:Rumus peluang teoretik]\n[BLOCKMATH:P(A) = \\dfrac{n(A)}{n(S)}]\n\n- $n(A)$ = banyak kejadian yang diharapkan\n- $n(S)$ = banyak semua kemungkinan (ruang sampel)\n- $0 \\leq P(A) \\leq 1$\n- $P(\\text{pasti terjadi}) = 1$\n- $P(\\text{mustahil}) = 0$` },
-  { heading: "D. Frekuensi Harapan", content: `Frekuensi harapan adalah banyak kemunculan suatu kejadian yang diperkirakan terjadi dalam sejumlah percobaan.\n\n[SUBHEADING:Rumus frekuensi harapan]\n[BLOCKMATH:F_h = P(A) \\times n]\n\n- $F_h$ = frekuensi harapan\n- $P(A)$ = peluang kejadian $A$\n- $n$ = banyak percobaan` },
-  { heading: "E. Peluang Komplemen", content: `Peluang komplemen suatu kejadian adalah peluang kejadian tersebut tidak terjadi.\n\n[SUBHEADING:Rumus peluang komplemen]\n[BLOCKMATH:P(A^c) = 1 - P(A)]\n\nDimana $A^c$ = kejadian bukan A.` },
-  { heading: "F. Peluang Kejadian Majemuk", content: `1. Kejadian saling lepas (mutually exclusive):\n[SUBHEADING:Rumus peluang gabungan kejadian saling lepas]\n[BLOCKMATH:P(A \\cup B) = P(A) + P(B)]\n\n2. Kejadian tidak saling lepas:\n[SUBHEADING:Rumus peluang gabungan kejadian tidak saling lepas]\n[BLOCKMATH:P(A \\cup B) = P(A) + P(B) - P(A \\cap B)]\n\n3. Kejadian bebas (independent):\n[SUBHEADING:Rumus peluang irisan kejadian bebas]\n[BLOCKMATH:P(A \\cap B) = P(A) \\times P(B)]\n\n4. Kejadian bersyarat:\n[SUBHEADING:Rumus peluang bersyarat]\n[BLOCKMATH:P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}]` },
+  { heading: "A. RUANG SAMPEL & TITIK SAMPEL", renderContent: () => <RuangSampelMateri /> },
+  { heading: "B. PELUANG EMPIRIK & FREKUENSI RELATIF", renderContent: () => <PeluangEmpirikMateri /> },
+  { heading: "C. PELUANG TEORETIK", renderContent: () => <PeluangTeoretikMateri /> },
+  { heading: "D. FREKUENSI HARAPAN", renderContent: () => <FrekuensiHarapanMateri /> },
+  { heading: "E. KOMPLEMEN SUATU KEJADIAN", renderContent: () => <KomplementMateri /> },
+  { heading: "F. PELUANG KEJADIAN MAJEMUK", renderContent: () => <PeluangKejadianMajemukMateri /> },
 ];
 
 const latihanPemantapan: LatihanSoal[] = [
