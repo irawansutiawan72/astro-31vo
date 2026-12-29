@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { playPopSound } from "@/hooks/useAudio";
 import { InlineMath, BlockMath } from "react-katex";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useTkaModuleProgress } from "@/hooks/useTkaModuleProgress";
 import { ArrowLeft, BookMarked } from "lucide-react";
 import "katex/dist/katex.min.css";
 
@@ -216,8 +217,13 @@ const AnimatedTemperatureGlasses = ({ variant = 0 }: { variant?: number }) => {
 
 const BilanganBulatPage = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { isDark, theme } = useTheme();
-  const [activeTab, setActiveTab]                   = useState<"materi" | "telaah" | "soal">("materi");
+  const [activeTab, setActiveTab] = useTkaModuleProgress(
+    pathname,
+    "materi",
+    ["materi", "telaah", "soal"],
+  );
   const [expandedPembahasan, setExpandedPembahasan] = useState<Set<number>>(new Set());
   const [selectedAnswers, setSelectedAnswers]       = useState<Record<number, number>>({});
   const [selectedComplex, setSelectedComplex]       = useState<Record<number, Set<number>>>({});

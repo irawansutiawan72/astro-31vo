@@ -167,11 +167,135 @@ const latihanDasarBangunRuang = [
   no: index + 1,
 }));
 
+const TendaPrismaSegitigaSvg = () => (
+  <svg
+    viewBox="0 0 420 310"
+    role="img"
+    aria-labelledby="tenda-prisma-title tenda-prisma-description"
+    className="mx-auto w-full max-w-lg"
+  >
+    <title id="tenda-prisma-title">Tenda berbentuk prisma segitiga sama kaki</title>
+    <desc id="tenda-prisma-description">
+      Prisma dengan segitiga depan ABC dan segitiga belakang DEF. Alas BC 6 meter,
+      tinggi segitiga 4 meter, dan panjang prisma AD 8 meter.
+    </desc>
+    <polygon points="55,240 245,240 355,180 165,180" fill="#bfdbfe" fillOpacity="0.55" stroke="#2563eb" strokeWidth="2" />
+    <polygon points="150,100 55,240 165,180 260,40" fill="#ddd6fe" fillOpacity="0.55" stroke="#7c3aed" strokeWidth="2" />
+    <polygon points="150,100 245,240 355,180 260,40" fill="#c7d2fe" fillOpacity="0.55" stroke="#4f46e5" strokeWidth="2" />
+    <polygon points="260,40 165,180 355,180" fill="#e0e7ff" fillOpacity="0.65" stroke="#6366f1" strokeWidth="2" />
+    <polygon points="150,100 55,240 245,240" fill="#dbeafe" fillOpacity="0.85" stroke="#1d4ed8" strokeWidth="2.5" />
+
+    <line x1="150" y1="100" x2="150" y2="240" stroke="#334155" strokeDasharray="5 4" strokeWidth="1.5" />
+    <path d="M150 228 h12 v12" fill="none" stroke="#334155" strokeWidth="1.5" />
+    <line x1="55" y1="265" x2="245" y2="265" stroke="#334155" strokeWidth="1.5" />
+    <line x1="55" y1="257" x2="55" y2="272" stroke="#334155" strokeWidth="1.5" />
+    <line x1="245" y1="257" x2="245" y2="272" stroke="#334155" strokeWidth="1.5" />
+
+    <g fill="#0f172a" fontFamily="sans-serif" fontSize="14" fontWeight="600">
+      <text x="138" y="91">A</text>
+      <text x="39" y="250">B</text>
+      <text x="249" y="250">C</text>
+      <text x="264" y="38">D</text>
+      <text x="151" y="178">E</text>
+      <text x="359" y="183">F</text>
+      <text x="158" y="198">4 m</text>
+      <text x="133" y="284">6 m</text>
+      <text x="198" y="76">8 m</text>
+    </g>
+  </svg>
+);
+
+const BangunanKubusLimasSvg = () => (
+  <svg
+    viewBox="0 0 420 410"
+    role="img"
+    aria-labelledby="bangunan-kubus-limas-title bangunan-kubus-limas-description"
+    className="mx-auto w-full max-w-lg"
+  >
+    <title id="bangunan-kubus-limas-title">Bangunan berbentuk kubus dengan atap limas</title>
+    <desc id="bangunan-kubus-limas-description">
+      Ilustrasi fasad bangunan dengan dinding krem, pintu dan jendela, serta atap
+      limas berwarna genting. Badan kubus memiliki rusuk 8 meter dan tinggi tegak
+      limas 3 meter.
+    </desc>
+    <ellipse cx="204" cy="359" rx="125" ry="13" fill="#64748b" fillOpacity="0.16" />
+    <polygon points="100,220 240,220 240,350 100,350" fill="#f3e5c8" stroke="#8b7355" strokeWidth="2" />
+    <polygon points="240,220 300,185 300,315 240,350" fill="#d8c29d" stroke="#8b7355" strokeWidth="2" />
+
+    <g fill="none" stroke="#c8b28e" strokeWidth="1.2">
+      <path d="M102 233 H239 M102 338 H239" />
+      <path d="M242 235 L298 203 M242 329 L298 297" />
+    </g>
+
+    <rect x="112" y="249" width="31" height="38" rx="1" fill="#9bd1e5" stroke="#725f47" strokeWidth="3" />
+    <path d="M127.5 250 V286 M113 268 H142" stroke="#f8fafc" strokeWidth="2" />
+    <rect x="202" y="249" width="27" height="38" rx="1" fill="#9bd1e5" stroke="#725f47" strokeWidth="3" />
+    <path d="M215.5 250 V286 M203 268 H228" stroke="#f8fafc" strokeWidth="2" />
+    <polygon points="256,238 282,223 282,255 256,271" fill="#8fc8df" stroke="#725f47" strokeWidth="3" />
+    <path d="M269 230 V263 M257 254 L281 240" stroke="#f8fafc" strokeWidth="2" />
+
+    <rect x="155" y="276" width="39" height="74" rx="2" fill="#805333" stroke="#5b3924" strokeWidth="2" />
+    <rect x="161" y="283" width="27" height="24" rx="1" fill="#acd9e8" stroke="#5b3924" strokeWidth="1.5" />
+    <circle cx="187" cy="322" r="2" fill="#f3d28b" />
+
+    <polygon points="200,80 100,220 240,220" fill="#a84432" stroke="#702c25" strokeWidth="2.5" />
+    <polygon points="200,80 240,220 300,185" fill="#85362c" stroke="#702c25" strokeWidth="2.5" />
+    <g fill="none" stroke="#e4a18a" strokeOpacity="0.68" strokeWidth="1.4">
+      <path d="M174 117 L211 117 M150 150 L220 150 M126 184 L229 184" />
+      <path d="M214 130 L235 118 M227 174 L268 150" />
+    </g>
+    <path d="M99 220 L240 220 L301 184" fill="none" stroke="#5b2925" strokeWidth="5" strokeLinejoin="round" />
+
+    <line x1="200" y1="80" x2="200" y2="202" stroke="#334155" strokeDasharray="5 4" strokeWidth="1.5" />
+    <rect x="205" y="137" width="38" height="21" rx="4" fill="#fff" fillOpacity="0.92" />
+    <line x1="100" y1="374" x2="240" y2="374" stroke="#334155" strokeWidth="1.5" />
+    <line x1="100" y1="366" x2="100" y2="382" stroke="#334155" strokeWidth="1.5" />
+    <line x1="240" y1="366" x2="240" y2="382" stroke="#334155" strokeWidth="1.5" />
+
+    <g fill="#0f172a" fontFamily="sans-serif" fontSize="14" fontWeight="600">
+      <text x="212" y="152">3 m</text>
+      <text x="158" y="397">8 m</text>
+    </g>
+  </svg>
+);
+
+const contohSoalBangunRuangSisiDatar: LatihanSoal[] = [
+  ...getTkaContohSoal("bangun-ruang-sisi-datar")
+    .filter((soal) => soal.no > 2)
+    .map((soal, index) => ({ ...soal, no: index + 1 })),
+  {
+    no: 5,
+    type: "pgkbs",
+    soal: "Sebuah tenda berbentuk prisma segitiga sama kaki. Pada penampang segitiga ABC, panjang BC = 6 m dan tinggi segitiga = 4 m. Panjang tenda AD = 8 m. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
+    gambar: <TendaPrismaSegitigaSvg />,
+    pernyataan: [
+      "Luas seluruh permukaan prisma, termasuk alas tenda, adalah 152 m².",
+      "Luas kain tenda tanpa alas adalah 104 m².",
+      "Luas satu bidang segitiga pada salah satu ujung tenda adalah 24 m².",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Setengah alas segitiga = 6 ÷ 2 = 3 m. Dengan tinggi 4 m, sisi miring segitiga = √(3² + 4²) = 5 m, sehingga luas satu segitiga = ½ × 6 × 4 = 12 m².\n\nDua sisi miring berbentuk persegi panjang, masing-masing berukuran 5 m × 8 m, sehingga luasnya 40 m². Alas tenda berukuran 6 m × 8 m, sehingga luasnya 48 m².\n\n1. Luas seluruh permukaan = 2 × 12 + 2 × 40 + 48 = 152 m². BENAR.\n2. Tanpa alas tenda = 2 × 12 + 2 × 40 = 104 m². BENAR.\n3. Luas satu bidang segitiga = 12 m², bukan 24 m². SALAH.\n\nJawaban: Benar, Benar, Salah.",
+  },
+  {
+    no: 6,
+    soal: "Sebuah bangunan terdiri atas badan berbentuk kubus dengan panjang rusuk 8 m dan atap berbentuk limas segiempat beraturan yang alasnya tepat menutupi sisi atas kubus. Tinggi tegak limas 3 m. Seluruh dinding luar dan sisi miring atap akan dicat dengan biaya Rp25.000,00 per m². Lantai bawah yang menempel tanah dan bidang pertemuan atap dengan kubus tidak dicat. Berapa biaya pengecatan seluruh bagian luar bangunan tersebut?",
+    gambar: <BangunanKubusLimasSvg />,
+    options: [
+      "A. Rp7.400.000,00",
+      "B. Rp8.400.000,00",
+      "C. Rp8.800.000,00",
+      "D. Rp9.600.000,00",
+    ],
+    jawaban: "B",
+    pembahasan: "Pada bangun ruang gabungan, bidang irisan atau bidang pertemuan antara kubus dan limas tidak dihitung sebagai luas permukaan karena tertutup di bagian dalam bangunan. Dalam pengecatan, alas bangunan yang menempel pada tanah juga tidak dicat. Jadi, yang dicat hanya empat dinding luar kubus dan empat sisi miring atap limas.\n\nLuas empat dinding kubus = 4 × 8 × 8 = 256 m².\n\nTinggi sisi miring atap diperoleh dari segitiga siku-siku dengan tinggi tegak 3 m dan setengah sisi alas 4 m: √(3² + 4²) = 5 m. Luas empat sisi segitiga atap = 4 × (½ × 8 × 5) = 80 m².\n\nTotal luas yang dicat = 256 + 80 = 336 m². Biaya pengecatan = 336 × Rp25.000,00 = Rp8.400.000,00.\n\nJawaban: B.",
+  },
+];
+
 const BangunRuangSisiDatarPage = () => (
   <TKAPemantapanLayout
     title="BANGUN RUANG SISI DATAR"
     materiSections={materiSections}
-    contohSoal={getTkaContohSoal("bangun-ruang-sisi-datar")}
+    contohSoal={contohSoalBangunRuangSisiDatar}
     latihanDasar={latihanDasarBangunRuang}
     showImmediateAnswerFeedback
   />

@@ -392,7 +392,7 @@ const uploadedContohSoal: LatihanSoal[] = [
       "Jarak antara garis cermin $x = 5$ ke titik $K$ adalah 3 satuan.",
     ],
     jawabanBS: ["B", "S", "B"],
-    gambar: <img src={uploadedRefleksiImage} alt="Diagram refleksi segitiga KLM terhadap garis x = 5" className="mx-auto w-full max-w-xl rounded-xl border border-white/10 bg-white p-2" />,
+    gambar: <img src={uploadedRefleksiImage} alt="Diagram refleksi segitiga KLM terhadap garis x = 5" className="mx-auto w-full max-w-sm rounded-xl border border-white/10 bg-white p-2" />,
     pembahasan: `Pembahasan Soal 1:
 Konsep & Trik Cepat:
 Refleksi terhadap garis vertikal $x = k$ menggunakan rumus:

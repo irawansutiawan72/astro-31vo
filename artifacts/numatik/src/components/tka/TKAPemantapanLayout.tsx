@@ -1,9 +1,10 @@
 import { Fragment, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen, ChevronDown, ChevronUp, CheckCircle2, XCircle, Lightbulb, ArrowLeft, BookMarked, PenLine } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useTkaModuleProgress } from "@/hooks/useTkaModuleProgress";
 import { playPopSound } from "@/hooks/useAudio";
 import 'katex/dist/katex.min.css';
 import { InlineMath, BlockMath } from 'react-katex';
@@ -301,6 +302,7 @@ const TYPE_BADGE_LIGHT: Record<string, { color: string; bg: string; border: stri
 
 const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGradeInHeader = true, materiSections, latihanDasar, contohSoal, soalSvgMap, optionSvgMap, gambarMap, imageScale = "default", imageScaleExceptQuestionNo, diagramBeforeStatements = false, showImmediateAnswerFeedback = false, showPembahasanTips = false }: Props) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { theme } = useTheme();
   const isLightTheme = theme !== "dark" && theme !== "ocean";
   const useCoolFormulaTheme =
@@ -326,7 +328,11 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
       || title.toLowerCase().includes("statistika")
       || title.toLowerCase().includes("peluang")
     );
-  const [activeTab, setActiveTab] = useState<"materi" | "contoh" | "dasar">("materi");
+  const [activeTab, setActiveTab] = useTkaModuleProgress(
+    pathname,
+    "materi",
+    ["materi", "contoh", "dasar"],
+  );
   /* PG & PGK: stores selected letter (A/B/C/D) per soal.no */
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   /* PGK modern: stores selected statement indices per soal.no */

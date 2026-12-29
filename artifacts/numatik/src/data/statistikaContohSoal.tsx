@@ -11,19 +11,19 @@ const svgFrame = (children: ReactNode) => (
 
 const laporanKeuanganSvg = svgFrame(
   <>
-    <rect x="70" y="30" width="580" height="240" rx="8" fill="rgba(15,23,42,0.78)" stroke="#94a3b8" strokeWidth="1" />
+    <rect x="70" y="30" width="580" height="240" rx="8" fill="var(--bg-secondary)" stroke="#94a3b8" strokeWidth="1" />
     {[0, 50, 100, 150, 200, 250, 300].map((value) => {
       const y = 260 - (value / 300) * 200;
       return (
         <g key={value}>
           <line x1="90" y1={y} x2="640" y2={y} stroke="#cbd5e1" strokeOpacity="0.7" />
-          <text x="60" y={y + 4} textAnchor="end" fontSize="10" fill="#e2e8f0">{value}</text>
+          <text x="60" y={y + 4} textAnchor="end" fontSize="10" fill="var(--text-secondary)">{value}</text>
         </g>
       );
     })}
-    <line x1="90" y1="60" x2="90" y2="260" stroke="#f1f5f9" strokeWidth="1.5" />
-    <line x1="90" y1="260" x2="640" y2="260" stroke="#f1f5f9" strokeWidth="1.5" />
-    <text x="365" y="20" textAnchor="middle" fontSize="14" fontWeight="700" fill="#f8fafc">Laporan Keuangan Startup (Miliar Rupiah)</text>
+    <line x1="90" y1="60" x2="90" y2="260" stroke="var(--text-primary)" strokeWidth="1.5" />
+    <line x1="90" y1="260" x2="640" y2="260" stroke="var(--text-primary)" strokeWidth="1.5" />
+    <text x="365" y="20" textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--text-primary)">Laporan Keuangan Startup (Miliar Rupiah)</text>
     {[
       ["2020", 120, 130],
       ["2021", 150, 140],
@@ -38,16 +38,16 @@ const laporanKeuanganSvg = svgFrame(
         <g key={year}>
           <rect x={x} y={260 - incomeHeight} width="28" height={incomeHeight} fill="#10b981" />
           <rect x={x + 34} y={260 - expenseHeight} width="28" height={expenseHeight} fill="#f97316" />
-          <text x={x + 31} y="278" textAnchor="middle" fontSize="12" fontWeight="700" fill="#f1f5f9">{year}</text>
-          <text x={x + 14} y={254 - incomeHeight} textAnchor="middle" fontSize="10" fontWeight="700" fill="#a7f3d0">{income}</text>
-          <text x={x + 48} y={254 - expenseHeight} textAnchor="middle" fontSize="10" fontWeight="700" fill="#fed7aa">{expense}</text>
+          <text x={x + 31} y="278" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--text-primary)">{year}</text>
+          <text x={x + 14} y={254 - incomeHeight} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text-primary)">{income}</text>
+          <text x={x + 48} y={254 - expenseHeight} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text-primary)">{expense}</text>
         </g>
       );
     })}
     <rect x="240" y="300" width="12" height="12" fill="#10b981" />
-    <text x="258" y="310" fontSize="11" fontWeight="600" fill="#f1f5f9">Pendapatan</text>
+    <text x="258" y="310" fontSize="11" fontWeight="600" fill="var(--text-primary)">Pendapatan</text>
     <rect x="380" y="300" width="12" height="12" fill="#f97316" />
-    <text x="398" y="310" fontSize="11" fontWeight="600" fill="#f1f5f9">Pengeluaran</text>
+    <text x="398" y="310" fontSize="11" fontWeight="600" fill="var(--text-primary)">Pengeluaran</text>
   </>,
 );
 
@@ -93,21 +93,21 @@ const ekstrakurikulerSvg = svgFrame(
 
 const pengunjungMuseumSvg = svgFrame(
   <>
-    <text x="360" y="18" textAnchor="middle" fontSize="14" fontWeight="700" fill="#f8fafc">Diagram Garis Jumlah Pengunjung Museum</text>
-    <rect x="112" y="40" width="526" height="218" rx="8" fill="rgba(15,23,42,0.78)" stroke="#64748b" />
+    <text x="360" y="18" textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--text-primary)">Diagram Garis Jumlah Pengunjung Museum</text>
+    <rect x="112" y="40" width="526" height="218" rx="8" fill="var(--bg-secondary)" stroke="#64748b" />
     {[0, 400, 800, 1200, 1600].map((value) => {
       const y = 238 - (value / 1600) * 170;
       return (
         <g key={value}>
-          <line x1="145" y1={y} x2="620" y2={y} stroke="#cbd5e1" strokeOpacity="0.35" strokeDasharray="4 4" />
-          <text x="136" y={y + 4} textAnchor="end" fontSize="10" fill="#cbd5e1">{value}</text>
+          <line x1="145" y1={y} x2="620" y2={y} stroke="var(--border)" strokeDasharray="4 4" />
+          <text x="136" y={y + 4} textAnchor="end" fontSize="10" fill="var(--text-secondary)">{value}</text>
         </g>
       );
     })}
-    <line x1="145" y1="68" x2="145" y2="238" stroke="#f1f5f9" strokeWidth="1.5" />
-    <line x1="145" y1="238" x2="620" y2="238" stroke="#f1f5f9" strokeWidth="1.5" />
-    <text x="64" y="153" textAnchor="middle" fontSize="10" fill="#94a3b8" transform="rotate(-90 64 153)">Pengunjung (orang)</text>
-    <text x="365" y="286" textAnchor="middle" fontSize="10" fill="#94a3b8">Hari</text>
+    <line x1="145" y1="68" x2="145" y2="238" stroke="var(--text-primary)" strokeWidth="1.5" />
+    <line x1="145" y1="238" x2="620" y2="238" stroke="var(--text-primary)" strokeWidth="1.5" />
+    <text x="64" y="153" textAnchor="middle" fontSize="10" fill="var(--text-secondary)" transform="rotate(-90 64 153)">Pengunjung (orang)</text>
+    <text x="365" y="286" textAnchor="middle" fontSize="10" fill="var(--text-secondary)">Hari</text>
     {[
       ["Sen", 300],
       ["Sel", 250],
@@ -132,12 +132,12 @@ const pengunjungMuseumSvg = svgFrame(
             />
           )}
           <circle cx={x} cy={y} r="5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5" />
-          <text x={x} y={y - 10} textAnchor="middle" fontSize="10" fontWeight="700" fill="#fde68a">{visitors}</text>
-          <text x={x} y="255" textAnchor="middle" fontSize="10" fontWeight="700" fill="#e2e8f0">{day}</text>
+          <text x={x} y={y - 10} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text-primary)">{visitors}</text>
+          <text x={x} y="255" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--text-primary)">{day}</text>
         </g>
       );
     })}
-    <text x="620" y="305" textAnchor="end" fontSize="10" fill="#94a3b8">Jumat = 1.500 orang dari perhitungan soal</text>
+    <text x="620" y="305" textAnchor="end" fontSize="10" fill="var(--text-secondary)">Jumat = 1.500 orang dari perhitungan soal</text>
   </>,
 );
 
