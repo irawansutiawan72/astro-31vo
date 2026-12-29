@@ -1,6 +1,6 @@
 import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Lightbulb, Shuffle } from "lucide-react";
+import { ChevronDown, ChevronUp, Lightbulb, Shuffle } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
@@ -21,27 +21,21 @@ const kali: Record<Language, string> = { id: "\\,\\mathrm{kali}", en: "\\,\\math
 const sectionTitles = {
   id: {
         konsep1: "📘 Rumus & Sifat Komplemen Kejadian",
-        rangkuman: "📋 Rangkuman",
   },
   en: {
         konsep1: "📘 Formula & Properties of the Complement",
-        rangkuman: "📋 Summary",
   },
   ja: {
         konsep1: "📘 余事象の公式と性質",
-        rangkuman: "📋 まとめ",
   },
   "ms-MY": {
         konsep1: "📘 Rumus & Sifat Pelengkap",
-        rangkuman: "📋 Rumusan",
   },
   "zh-CN": {
         konsep1: "📘 对立事件的公式与性质",
-        rangkuman: "📋 小结",
   },
   "ru": {
         konsep1: "📘 Формула и свойства противоположного события",
-        rangkuman: "📋 Итоги",
   },
 } as const;
 
@@ -250,61 +244,13 @@ const konsepTrans = {
 } as const;
 
 
-const rangkumanPoinTrans = {
-  id: [
-    { poin: "Komplemen A (ditulis A') adalah semua kejadian dalam S yang bukan anggota A.", icon: "🔄" },
-    { poin: "Rumus utama: P(A') = 1 − P(A), atau P(A) + P(A') = 1.", icon: "📐" },
-    { poin: "n(A') = n(S) − n(A) — menghitung banyak anggota komplemen.", icon: "🔢" },
-    { poin: "A ∪ A' = S dan A ∩ A' = ∅ — A dan A' saling lepas dan melengkapi.", icon: "🌐" },
-    { poin: "Gunakan strategi komplemen saat kejadian yang diminta lebih mudah dihitung dari kebalikannya.", icon: "💡" },
-  ],
-  en: [
-    { poin: "The complement of A (written A') is every outcome in S that is not a member of A.", icon: "🔄" },
-    { poin: "Main formula: P(A') = 1 − P(A), or P(A) + P(A') = 1.", icon: "📐" },
-    { poin: "n(A') = n(S) − n(A) — for counting the members of the complement.", icon: "🔢" },
-    { poin: "A ∪ A' = S and A ∩ A' = ∅ — A and A' are mutually exclusive and complementary.", icon: "🌐" },
-    { poin: "Use the complement strategy when the requested event is easier to compute from its opposite.", icon: "💡" },
-  ],
-  ja: [
-    { poin: "Aの余事象（A'と表す）は、Sの中でAに属さないすべての事象である。", icon: "🔄" },
-    { poin: "基本公式：P(A') = 1 − P(A)、または P(A) + P(A') = 1。", icon: "📐" },
-    { poin: "n(A') = n(S) − n(A) — 余事象の要素数を求める式。", icon: "🔢" },
-    { poin: "A ∪ A' = S、A ∩ A' = ∅ — AとA'は排反であり、互いを補い合う。", icon: "🌐" },
-    { poin: "求める事象がその反対から計算する方が簡単な場合は、余事象戦略を使う。", icon: "💡" },
-  ],
-  "ms-MY": [
-    { poin: "Pelengkap A (ditulis A') ialah setiap kesudahan dalam S yang bukan ahli A.", icon: "🔄" },
-    { poin: "Rumus utama: P(A') = 1 − P(A), atau P(A) + P(A') = 1.", icon: "📐" },
-    { poin: "n(A') = n(S) − n(A) — untuk mengira bilangan ahli pelengkap.", icon: "🔢" },
-    { poin: "A ∪ A' = S dan A ∩ A' = ∅ — A dan A' saling eksklusif dan saling melengkapi.", icon: "🌐" },
-    { poin: "Gunakan strategi pelengkap apabila peristiwa yang diminta lebih mudah dikira daripada peristiwa bertentangannya.", icon: "💡" },
-  ],
-  "zh-CN": [
-    { poin: "A 的对立事件(记作 A')是 S 中所有不属于 A 的结果。", icon: "🔄" },
-    { poin: "主要公式:P(A') = 1 − P(A),或 P(A) + P(A') = 1。", icon: "📐" },
-    { poin: "n(A') = n(S) − n(A)——用于数出对立事件中的元素个数。", icon: "🔢" },
-    { poin: "A ∪ A' = S 且 A ∩ A' = ∅——A 与 A' 互斥且互补。", icon: "🌐" },
-    { poin: "当所求事件从它的反面更容易计算时,就使用对立事件策略。", icon: "💡" },
-  ],
-  "ru": [
-    { poin: "Противоположное событие к A (обозначается A') — это все исходы в S, которые не входят в A.", icon: "🔄" },
-    { poin: "Основная формула: P(A') = 1 − P(A), или P(A) + P(A') = 1.", icon: "📐" },
-    { poin: "n(A') = n(S) − n(A) — для подсчёта числа элементов противоположного события.", icon: "🔢" },
-    { poin: "A ∪ A' = S и A ∩ A' = ∅ — A и A' несовместны и дополняют друг друга до всего пространства.", icon: "🌐" },
-    { poin: "Применяйте стратегию противоположного события, когда нужное событие проще вычислить через противоположное.", icon: "💡" },
-  ],
-} as const;
-
-
 const KomplementPage = () => {
   const { language } = useLanguage();
   const st = pickLang(sectionTitles, language);
   const it = pickLang(introTrans, language);
   const kt = pickLang(konsepTrans, language);
-  const rt = pickLang(rangkumanPoinTrans, language);
-
   const [expandedSections, setExpandedSections] = useState<string[]>([
-    "intro", "konsep1", "rangkuman",
+    "intro", "konsep1",
   ]);
 
   const toggleSection = (section: string) => {
@@ -335,7 +281,6 @@ const KomplementPage = () => {
   return (
     <div className="relative w-full">
       <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-4">
-        <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
         <div className="flex flex-col gap-4 animate-slide-up">
 
           {/* ── PENGANTAR ── */}
@@ -452,26 +397,6 @@ const KomplementPage = () => {
                   <p className="font-body text-xs text-center text-white/50">{kt.tableFooter}</p>
                 </div>
 
-              </div>
-            )}
-          </div>
-
-          {/* ── RANGKUMAN ── */}
-          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="rangkuman" icon={<BookOpen className="w-5 h-5" />} iconColor="text-primary" title={st.rangkuman} />
-            {true && (
-              <div className="px-5 pb-5 space-y-3">
-                <div className="grid grid-cols-1 gap-2 font-body text-sm">
-                  {rt.map(({ poin, icon }) => (
-                    <div key={poin} className="flex items-start gap-3 bg-slate-800/40 border border-white/10 rounded-lg px-4 py-3">
-                      <span className="text-lg shrink-0">{icon}</span>
-                      <p className="text-white/80">{poin}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-3 mt-2">
-                  <BlockMath math="P(A') = 1 - P(A) \quad \Leftrightarrow \quad P(A) + P(A') = 1" />
-                </div>
               </div>
             )}
           </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Lightbulb, Target, GitMerge, GitBranch, Layers } from "lucide-react";
+import { ChevronDown, ChevronUp, Target, GitMerge, GitBranch, Layers } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
@@ -9,7 +9,7 @@ const PeluangKejadianMajemukPage = () => {
   const { language } = useLanguage();
 
   const [expandedSections, setExpandedSections] = useState<string[]>([
-    "intro", "saling-lepas", "tidak-saling-lepas", "saling-bebas", "bersyarat", "contoh",
+    "intro", "saling-lepas", "tidak-saling-lepas", "saling-bebas", "bersyarat",
   ]);
 
   const toggleSection = (section: string) => {
@@ -23,15 +23,6 @@ const PeluangKejadianMajemukPage = () => {
   const kAce =
     language === "en" ? "Ace" :
     language === "ja" ? "エース" : "As";
-  const kDuaMerah =
-    language === "en" ? "both\\,red" :
-    language === "ja" ? "両方赤" : "keduanya\\,merah";
-  const kDuaBiru =
-    language === "en" ? "both\\,blue" :
-    language === "ja" ? "両方青" : "keduanya\\,biru";
-  const kMin1Merah =
-    language === "en" ? "at\\,least\\,1\\,red" :
-    language === "ja" ? "少なくとも1つ赤" : "setidaknya\\,1\\,merah";
 
   // ── UI translations ──
   const t =
@@ -922,26 +913,15 @@ const PeluangKejadianMajemukPage = () => {
     </button>
   );
 
-  const Badge = ({ label, color }: { label: string; color: string }) => (
-    <span className={`inline-block px-2 py-0.5 rounded text-xs font-bold font-body ${color}`}>{label}</span>
-  );
-
   return (
     <div className="relative w-full">
       <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-4">
-
-        {/* ── HEADER ── */}
-        <div className="flex flex-col items-center mb-6">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Layers className="w-10 h-10 text-primary" />
-          </div>
-        </div>
 
         <div className="flex flex-col gap-4 animate-slide-up">
 
           {/* ── INTRO ── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="intro" icon={<Lightbulb className="w-5 h-5" />} iconColor="text-yellow-400" title="" />
+            <SectionHeader id="intro" icon={null} iconColor="" title="" />
             {expandedSections.includes("intro") && (
               <div className="px-5 pb-5 space-y-4">
                 <p className="font-body text-sm text-white/80 leading-relaxed">{t.introText}</p>
@@ -1161,109 +1141,6 @@ const PeluangKejadianMajemukPage = () => {
                     <BlockMath math={`P(\\mathrm{${kAce}}_2 | \\mathrm{${kAce}}_1) = \\frac{3}{51} = \\frac{1}{17}`} />
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-
-          {/* ── WORKED EXAMPLES ── */}
-          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <SectionHeader id="contoh" icon={<BookOpen className="w-5 h-5" />} iconColor="text-yellow-400" title={t.sectionEx} />
-            {expandedSections.includes("contoh") && (
-              <div className="px-5 pb-5 space-y-6">
-
-                {/* PROBLEM 1 */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.soal1Badge} color={t.soal1BadgeColor} />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal1Title}</p>
-                  </div>
-                  <div className="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
-                    <p className="font-body text-sm text-white/90">{t.soal1Q}</p>
-                  </div>
-                  <div className="bg-slate-900/60 border border-green-500/20 rounded-lg p-4 space-y-3">
-                    <p className="font-body text-xs font-bold text-green-300 uppercase">{t.soal1Answer}</p>
-                    <div className="bg-slate-800/50 rounded-lg px-4 py-2 text-sm font-body text-white/80 space-y-1">
-                      {t.soal1Steps.map((step, i) => <p key={i}>{step}</p>)}
-                    </div>
-                    <BlockMath math="P(A \cup B) = P(A) + P(B) = \frac{1}{6} + \frac{1}{6} = \frac{2}{6} = \frac{1}{3}" />
-                    <div className="bg-green-900/20 border border-green-500/20 rounded p-2">
-                      <p className="font-body text-xs text-green-300">{t.soal1Key}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="border-t border-white/10" />
-
-                {/* PROBLEM 2 */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.soal2Badge} color={t.soal2BadgeColor} />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal2Title}</p>
-                  </div>
-                  <div className="bg-yellow-900/30 border border-yellow-500/30 rounded-lg p-4">
-                    <p className="font-body text-sm text-white/90">{t.soal2Q}</p>
-                  </div>
-                  <div className="bg-slate-900/60 border border-yellow-500/20 rounded-lg p-4 space-y-3">
-                    <p className="font-body text-xs font-bold text-yellow-300 uppercase">{t.soal2Answer}</p>
-                    <div className="bg-slate-800/50 rounded-lg px-4 py-2 text-sm font-body text-white/80 space-y-1">
-                      {t.soal2Steps.map((step, i) => <p key={i}>{step}</p>)}
-                    </div>
-                    <p className="font-body text-sm text-white/80">{t.soal2Note}</p>
-                    <BlockMath math="P(A \cup B) = \frac{26}{52} + \frac{12}{52} - \frac{6}{52} = \frac{32}{52} = \frac{8}{13}" />
-                    <div className="bg-yellow-900/20 border border-yellow-500/20 rounded p-2">
-                      <p className="font-body text-xs text-yellow-300">{t.soal2Key}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="border-t border-white/10" />
-
-                {/* PROBLEM 3 */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Badge label={t.soal3Badge} color={t.soal3BadgeColor} />
-                    <p className="font-body text-sm font-semibold text-white">{t.soal3Title}</p>
-                  </div>
-                  <div className="bg-red-900/30 border border-red-500/30 rounded-lg p-4">
-                    <p className="font-body text-sm text-white/90">{t.soal3Q}</p>
-                  </div>
-                  <div className="bg-slate-900/60 border border-red-500/20 rounded-lg p-4 space-y-4">
-                    <p className="font-body text-xs font-bold text-red-300 uppercase">{t.soal3Answer}</p>
-                    <div className="bg-slate-800/50 rounded-lg px-4 py-2 text-sm font-body text-white/80 space-y-1">
-                      {t.soal3Setup.map((s, i) => <p key={i}>{s}</p>)}
-                    </div>
-
-                    {/* Part a */}
-                    <div>
-                      <p className="font-body text-sm font-semibold text-white mb-2">{t.soal3aTitle}</p>
-                      <p className="font-body text-xs text-white/60 mb-1">{t.soal3aNote}</p>
-                      <BlockMath math={`P(\\mathrm{${kDuaMerah}}) = \\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}`} />
-                    </div>
-
-                    {/* Part b */}
-                    <div>
-                      <p className="font-body text-sm font-semibold text-white mb-2">{t.soal3bTitle}</p>
-                      <p className="font-body text-xs text-white/60 mb-1">{t.soal3bNote}</p>
-                      <BlockMath math="P(M_1 \cap B_2) = \frac{5}{8} \times \frac{3}{7} = \frac{15}{56}" />
-                    </div>
-
-                    {/* Part c */}
-                    <div>
-                      <p className="font-body text-sm font-semibold text-white mb-2">{t.soal3cTitle}</p>
-                      <p className="font-body text-xs text-white/60 mb-1">{t.soal3cNote}</p>
-                      <BlockMath math={`P(\\mathrm{${kDuaBiru}}) = \\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56} = \\frac{3}{28}`} />
-                      <BlockMath math={`P(\\mathrm{${kMin1Merah}}) = 1 - \\frac{3}{28} = \\frac{25}{28}`} />
-                    </div>
-
-                    <div className="bg-red-900/20 border border-red-500/20 rounded p-3 space-y-1">
-                      <p className="font-body text-xs font-bold text-red-300">⚠️ {language === "en" ? "Key Points:" : language === "ja" ? "重要ポイント：" : "Poin Penting:"}</p>
-                      {t.soal3Warning.map((w, i) => (
-                        <p key={i} className="font-body text-xs text-white/70">• {w}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
               </div>
             )}
           </div>

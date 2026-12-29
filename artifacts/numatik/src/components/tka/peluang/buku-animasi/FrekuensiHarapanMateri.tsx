@@ -1,6 +1,6 @@
 import { pickLang } from "@/lib/pickLang";
 import React, { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Lightbulb, TrendingUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Lightbulb, TrendingUp } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
@@ -236,7 +236,6 @@ const FrekuensiHarapanPage = () => {
   return (
     <div className="relative w-full">
       <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-4">
-        <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
         <div className="flex flex-col gap-4 animate-slide-up">
 
           {/* ── PENGANTAR ── */}
