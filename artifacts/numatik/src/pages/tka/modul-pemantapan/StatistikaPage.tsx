@@ -1,7 +1,26 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
-import type { LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
+import type { LatihanSoal, MateriSection } from "@/components/tka/TKAPemantapanLayout";
+import PengantarStatistikaMateri from "@/components/tka/statistika/buku-animasi/PengantarStatistikaMateri";
+import MedianModusMateri from "@/components/tka/statistika/buku-animasi/MedianModusMateri";
+import UkuranPemusatanMateri from "@/components/tka/statistika/buku-animasi/UkuranPemusatanMateri";
+import UkuranLetakMateri from "@/components/tka/statistika/buku-animasi/UkuranLetakMateri";
+import UkuranPenyebaranMateri from "@/components/tka/statistika/buku-animasi/UkuranPenyebaranMateri";
 import { statistikaContohSoal, statistikaContohSvgMap } from "@/data/statistikaContohSoal";
-import { tkaStatistikaMateri } from "@/data/tkaStatistikaMateri";
+
+const materiSections: MateriSection[] = [
+  { heading: "A. PENGANTAR STATISTIKA", renderContent: () => <PengantarStatistikaMateri /> },
+  {
+    heading: "B. UKURAN PEMUSATAN DATA",
+    renderContent: () => (
+      <div className="space-y-4">
+        <UkuranPemusatanMateri />
+        <MedianModusMateri />
+      </div>
+    ),
+  },
+  { heading: "C. UKURAN LETAK DATA", renderContent: () => <UkuranLetakMateri /> },
+  { heading: "D. UKURAN PENYEBARAN DATA", renderContent: () => <UkuranPenyebaranMateri /> },
+];
 
 type TableVisual = { kind: "table"; title: string; headers: string[]; rows: string[][] };
 type LineVisual = { kind: "line"; title: string; unit: string; rows: [string, number][] };
@@ -614,7 +633,7 @@ const gambarMap = Object.fromEntries(
 const StatistikaPage = () => (
   <TKAPemantapanLayout
     title="STATISTIKA"
-    materiSections={tkaStatistikaMateri}
+    materiSections={materiSections}
     contohSoal={statistikaContohSoal}
     soalSvgMap={statistikaContohSvgMap}
     latihanDasar={latihanDasar}
