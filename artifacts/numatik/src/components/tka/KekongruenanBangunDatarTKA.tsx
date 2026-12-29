@@ -1,19 +1,17 @@
-import { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Lightbulb, Calculator, Target } from "lucide-react";
-import { playPopSound } from "@/hooks/useAudio";
+import { Target } from "lucide-react";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
 import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
-import { DragCongruenceDemo } from "@/components/tka/CongruenceDragDemoTKA";
 
 // ─── Translations ─────────────────────────────────────────────────────────────
 const id = {
     pageTitle: "KEKONGRUENAN BANGUN DATAR",
     pageSub: "Kelas 9 · Kesebangunan dan Kekongruenan · Materi Matematika",
     sec_intro: "🧱 Apa Itu Kekongruenan?",
-    sec_konsep1: "📘 Sub-Bab 1 — Sifat Dua Segitiga Kongruen",
-    sec_konsep2: "📘 Sub-Bab 2 — Syarat Dua Segitiga Kongruen",
+    sec_konsep1: "1. Sifat Dua Segitiga Kongruen",
+    sec_konsep2: "2. Syarat Dua Segitiga Kongruen",
     sec_contoh: "📝 Contoh Soal — Kekongruenan Segitiga & Bangun Lain",
     intro_p1: "Dua bangun datar dikatakan",
     intro_k1: "kongruen",
@@ -47,14 +45,21 @@ const id = {
     k2_p1: "Untuk membuktikan dua segitiga kongruen, cukup tunjukkan",
     k2_p1b: "salah satu",
     k2_p1c: "dari syarat berikut:",
-    k2_rrr: "① Syarat RRR — Sisi-Sisi-Sisi",
-    fig2: "Gambar 2. Syarat RRR — ketiga pasang sisi bersesuaian sama panjang: AB=PQ, BC=QR, CA=RP",
+    k2_rrr: "① Syarat S, S, S — Sisi-Sisi-Sisi",
+    fig2: "Gambar 2. Syarat SSS — ketiga pasang sisi bersesuaian sama panjang: AB=PQ, BC=QR, CA=RP",
     k2_rrr_p: "Ketiga pasang sisi bersesuaian sama panjang.",
-    k2_rar: "② Syarat RAR — Sisi-Sudut-Sisi",
-    fig3: "Gambar 3. Syarat RAR — dua sisi bersesuaian sama panjang dan sudut apitnya sama besar: AB=PQ, ∠A=∠P, AC=PR",
+    k2_rar: "② Syarat S, Sd, S — Sisi-Sudut-Sisi",
+    fig3: "Gambar 3. Syarat SSdS — dua sisi bersesuaian sama panjang dan sudut apitnya sama besar: AB=PQ, ∠A=∠P, AC=PR",
     k2_rar_p: "Dua sisi bersesuaian sama panjang",
     k2_rar_pb: "dan sudut apitnya",
     k2_rar_pc: "sama besar.",
+    k2_aar: "③ Syarat Sd, Sd, S / Sd, S, Sd / S, Sd, Sd — Dua Sudut dan Satu Sisi",
+    k2_aar_p: "Dua pasang sudut bersesuaian sama besar dan satu pasang sisi bersesuaian sama panjang.",
+    criteriaDiagramTitle: "🔍 Ilustrasi Tiga Syarat Kekongruenan Segitiga",
+    criteriaDiagramAlt: "Tiga pasangan segitiga dengan tanda sisi dan sudut yang menunjukkan syarat kekongruenan.",
+    criteriaSssLabel: "S, S, S — tiga pasang sisi bersesuaian sama panjang",
+    criteriaSasLabel: "S, Sd, S — dua sisi dan sudut apit bersesuaian sama",
+    criteriaAasLabel: "Sd, Sd, S / Sd, S, Sd / S, Sd, Sd — dua pasang sudut dan satu sisi bersesuaian sama",
     badge_mudah: "MUDAH", badge_sedang: "SEDANG",
     c1_title: "Contoh 1 — Segitiga Kongruen",
     c1_q: "Perhatikan gambar berikut.",
@@ -77,7 +82,7 @@ const id = {
     c2_el2: "(diketahui", c2_el2b: ") ← sisi diapit",
     c2_el3: "(sudut siku-siku)",
     c2_discuss_p: "Dua sudut + sisi apit sama → aksioma",
-    c2_discuss_pb: "Sudut–Sisi–Sudut (S.Ss.S)",
+    c2_discuss_pb: "Sudut–Sisi–Sudut (Sd–S–Sd)",
     c2_answer: "Jawaban: D. sudut, sisi, sudut ✓",
     c3_title: "Contoh 3 — Mencari Nilai m",
     c3_q: "Jika", c3_q2: ", maka nilai", c3_q3: "= . . . .",
@@ -88,7 +93,7 @@ const id = {
     c3_answer: "Jawaban: D. 7 ✓",
     rang_title: "📋 Rangkuman — Kekongruenan Bangun Datar",
     rang_h1: "Bangun", rang_h2: "Syarat Kongruen", rang_h3: "Jumlah Syarat Min.",
-    rang_r1n: "Segitiga", rang_r1v: "RRR, RAR, ARA, atau AAR (salah satu)", rang_r1e: "3 unsur",
+    rang_r1n: "Segitiga", rang_r1v: "SSS, SSdS, SdSSd, atau SdSdS (salah satu)", rang_r1e: "3 unsur",
     rang_r2n: "Persegi", rang_r2v: "Sisi yang sama panjang", rang_r2e: "1 unsur",
     rang_r3n: "Persegi Panjang", rang_r3v: "Panjang dan lebar bersesuaian sama", rang_r3e: "2 unsur",
     rang_r4n: "Jajar Genjang", rang_r4v: "2 pasang sisi bersesuaian sama + sudut apit sama", rang_r4e: "3 unsur",
@@ -101,8 +106,8 @@ const id = {
     rang_note3: "Bangun bisa diputar/dicermin:",
     rang_note3b: "Kongruen tetap berlaku meski salah satu bangun diputar atau direfleksi (dicermin)",
     tips_title: "💡 Tips & Trik",
-    tips_1t: "Ingat urutan syarat segitiga (RRR, RAR, ARA, AAR):",
-    tips_1b: "Huruf R = Rusuk, A = sudut (Angle). Syarat tersebut menjamin ketiga sisi dan ketiga sudut otomatis sama — tidak perlu cek semuanya satu per satu!",
+    tips_1t: "Ingat urutan syarat segitiga (SSS, SSdS, SdSSd, SdSdS):",
+    tips_1b: "Huruf S = Sisi dan Sd = Sudut. Syarat tersebut menjamin ketiga sisi dan ketiga sudut otomatis sama — tidak perlu cek semuanya satu per satu!",
     tips_2t: "Cara cepat menentukan sisi bersesuaian dari notasi:",
     tips_2b: "Jika", tips_2bb: ", pasangkan huruf-huruf di posisi yang sama:",
     tips_3t: "Bedakan kongruen dengan sebangun di soal pilihan ganda:",
@@ -117,7 +122,7 @@ const id = {
     conc_l1: "🔹 Tidak semua bangun memerlukan semua syarat:",
     conc_l1k: "persegi dan lingkaran", conc_l1b: "hanya butuh 1 syarat",
     conc_l2: "🔹 Segitiga memiliki", conc_l2k: "4 cara pembuktian",
-    conc_l2b: "kekongruenan (RRR, RAR, ARA, AAR)",
+    conc_l2b: "kekongruenan (SSS, SSdS, SdSSd, SdSdS)",
     conc_l3: "🔹 Bangun yang diputar atau dicermin", conc_l3k: "tetap kongruen",
     conc_l4: "🔹 Kongruen adalah kasus khusus sebangun:",
     conc_note: "Kekongruenan adalah fondasi pembuktian geometri — digunakan untuk membuktikan garis sejajar, persamaan sudut, dan sifat-sifat bangun ruang.",
@@ -129,8 +134,8 @@ const en: T = {
     pageTitle: "CONGRUENCE OF PLANE FIGURES",
     pageSub: "Grade 9 · Congruence & Similarity · Mathematics",
     sec_intro: "🧱 What Is Congruence?",
-    sec_konsep1: "📘 Sub-Topic 1 — Properties of Two Congruent Triangles",
-    sec_konsep2: "📘 Sub-Topic 2 — Conditions for Two Congruent Triangles",
+    sec_konsep1: "1. Properties of Two Congruent Triangles",
+    sec_konsep2: "2. Conditions for Two Congruent Triangles",
     sec_contoh: "📝 Practice Problems — Triangle & Figure Congruence",
     intro_p1: "Two plane figures are said to be",
     intro_k1: "congruent",
@@ -172,6 +177,13 @@ const en: T = {
     k2_rar_p: "Two corresponding sides are equal",
     k2_rar_pb: "and their included angle",
     k2_rar_pc: "is equal.",
+    k2_aar: "③ AAS/ASA/SAA — Two Angles and One Side",
+    k2_aar_p: "Two pairs of corresponding angles are equal, and one pair of corresponding sides is equal.",
+    criteriaDiagramTitle: "🔍 Three Triangle Congruence Criteria",
+    criteriaDiagramAlt: "Three pairs of triangles marked to show the congruence criteria.",
+    criteriaSssLabel: "SSS — all three pairs of corresponding sides are equal",
+    criteriaSasLabel: "SAS — two corresponding sides and the included angle are equal",
+    criteriaAasLabel: "AAS / ASA / SAA — two pairs of corresponding angles and one corresponding side are equal",
     badge_mudah: "EASY", badge_sedang: "MEDIUM",
     c1_title: "Example 1 — Congruent Triangles",
     c1_q: "Look at the figure.",
@@ -245,8 +257,8 @@ const ja: T = {
     pageTitle: "平面図形の合同",
     pageSub: "中学3年 · 合同と相似 · 数学",
     sec_intro: "🧱 合同とは？",
-    sec_konsep1: "📘 第1節 — 合同な2つの三角形の性質",
-    sec_konsep2: "📘 第2節 — 2つの三角形が合同な条件",
+    sec_konsep1: "1. 合同な2つの三角形の性質",
+    sec_konsep2: "2. 2つの三角形が合同な条件",
     sec_contoh: "📝 練習問題 — 三角形と図形の合同",
     intro_p1: "2つの平面図形が",
     intro_k1: "合同",
@@ -277,7 +289,7 @@ const ja: T = {
     k1_warn3: "（ではなく",
     k1_warn3b: "！）",
     k2_summary: "🎯 重要なまとめ",
-    k2_p1: "2つの三角形の合同を証明するには、次の4つの条件の",
+    k2_p1: "2つの三角形の合同を証明するには、次の3つの条件の",
     k2_p1b: "いずれか1つ",
     k2_p1c: "を示せば十分です：",
     k2_rrr: "① 条件SSS — 3辺相等",
@@ -288,6 +300,13 @@ const ja: T = {
     k2_rar_p: "2辺が等しく",
     k2_rar_pb: "その挟む角も",
     k2_rar_pc: "等しい。",
+    k2_aar: "③ 条件AAS/ASA/SAA — 2つの角と1つの辺",
+    k2_aar_p: "2組の対応する角が等しく、1組の対応する辺も等しい。",
+    criteriaDiagramTitle: "🔍 三角形の3つの合同条件",
+    criteriaDiagramAlt: "合同条件を示す印が付いた3組の三角形。",
+    criteriaSssLabel: "SSS — 3組の対応する辺がすべて等しい",
+    criteriaSasLabel: "SAS — 2辺とその間の角がそれぞれ等しい",
+    criteriaAasLabel: "AAS / ASA / SAA — 2組の対応する角と1組の対応する辺が等しい",
     badge_mudah: "やさしい", badge_sedang: "ふつう",
     c1_title: "例題1 — 合同な三角形",
     c1_q: "次の図を見なさい。",
@@ -361,8 +380,8 @@ const msMY: T = {
   pageTitle: "KEKONGRUENAN BENTUK SATAH",
   pageSub: "Tingkatan 3 · Kesebangunan dan Kekongruenan · Matematik",
   sec_intro: "🧱 Apakah Kekongruenan?",
-  sec_konsep1: "📘 Subtopik 1 — Sifat Dua Segi Tiga Kongruen",
-  sec_konsep2: "📘 Subtopik 2 — Syarat Dua Segi Tiga Kongruen",
+  sec_konsep1: "1. Sifat Dua Segi Tiga Kongruen",
+  sec_konsep2: "2. Syarat Dua Segi Tiga Kongruen",
   sec_contoh: "📝 Contoh Soalan — Kekongruenan Segi Tiga dan Bentuk Lain",
   intro_p1: "Dua bentuk satah dikatakan",
   intro_k1: "kongruen",
@@ -404,6 +423,13 @@ const msMY: T = {
   k2_rar_p: "Dua sisi sepadan sama panjang",
   k2_rar_pb: "dan sudut terkepungnya",
   k2_rar_pc: "sama besar.",
+  k2_aar: "③ Syarat AAS/ASA/SAA — Dua Sudut dan Satu Sisi",
+  k2_aar_p: "Dua pasang sudut sepadan sama besar dan satu pasang sisi sepadan sama panjang.",
+  criteriaDiagramTitle: "🔍 Tiga Syarat Kekongruenan Segi Tiga",
+  criteriaDiagramAlt: "Tiga pasangan segi tiga dengan tanda sisi dan sudut yang menunjukkan syarat kekongruenan.",
+  criteriaSssLabel: "SSS — ketiga-tiga pasangan sisi sepadan sama panjang",
+  criteriaSasLabel: "SAS — dua sisi sepadan dan sudut terkepung sama",
+  criteriaAasLabel: "AAS / ASA / SAA — dua pasangan sudut sepadan dan satu sisi sepadan sama",
   badge_mudah: "MUDAH", badge_sedang: "SEDERHANA",
   c1_title: "Contoh 1 — Segi Tiga Kongruen",
   c1_q: "Perhatikan rajah berikut.",
@@ -477,8 +503,8 @@ const zhCN: T = {
   pageTitle: "平面图形的全等",
   pageSub: "九年级 · 全等与相似 · 数学",
   sec_intro: "🧱 什么是全等？",
-  sec_konsep1: "📘 子主题 1 — 全等三角形的性质",
-  sec_konsep2: "📘 子主题 2 — 两个三角形全等的条件",
+  sec_konsep1: "1. 全等三角形的性质",
+  sec_konsep2: "2. 两个三角形全等的条件",
   sec_contoh: "📝 练习题 — 三角形与图形的全等",
   intro_p1: "如果两个平面图形",
   intro_k1: "全等",
@@ -509,7 +535,7 @@ const zhCN: T = {
   k1_warn3: "（而不是",
   k1_warn3b: "！）",
   k2_summary: "🎯 要点总结",
-  k2_p1: "证明两个三角形全等，只需证明以下4个条件中的",
+  k2_p1: "证明两个三角形全等，只需证明以下3个条件中的",
   k2_p1b: "任意一个",
   k2_p1c: "：",
   k2_rrr: "① SSS 条件 — 边边边",
@@ -520,6 +546,13 @@ const zhCN: T = {
   k2_rar_p: "两条对应边相等",
   k2_rar_pb: "且它们的夹角",
   k2_rar_pc: "相等。",
+  k2_aar: "③ AAS/ASA/SAA条件 — 两个角和一条边",
+  k2_aar_p: "两组对应角相等，且一组对应边相等。",
+  criteriaDiagramTitle: "🔍 三角形全等的三种条件",
+  criteriaDiagramAlt: "三组三角形配对，用边和角的标记表示全等条件。",
+  criteriaSssLabel: "SSS — 三组对应边分别相等",
+  criteriaSasLabel: "SAS — 两边及其夹角分别相等",
+  criteriaAasLabel: "AAS / ASA / SAA — 两组对应角和一组对应边相等",
   badge_mudah: "简单", badge_sedang: "中等",
   c1_title: "例题1 — 全等三角形",
   c1_q: "观察下图。",
@@ -593,8 +626,8 @@ const ru: T = {
   pageTitle: "КОНГРУЭНТНОСТЬ ПЛОСКИХ ФИГУР",
   pageSub: "9 класс · Подобие и конгруэнтность фигур · Математика",
   sec_intro: "🧱 Что такое конгруэнтные фигуры?",
-  sec_konsep1: "📘 Раздел 1 — Свойства конгруэнтных треугольников",
-  sec_konsep2: "📘 Раздел 2 — Признаки конгруэнтности треугольников",
+  sec_konsep1: "1. Свойства конгруэнтных треугольников",
+  sec_konsep2: "2. Признаки конгруэнтности треугольников",
   sec_contoh: "📝 Задачи — Конгруэнтность треугольников и фигур",
   intro_p1: "Две плоские фигуры называются",
   intro_k1: "конгруэнтными",
@@ -636,6 +669,13 @@ const ru: T = {
   k2_rar_p: "Две соответствующие стороны равны",
   k2_rar_pb: "и угол между ними",
   k2_rar_pc: "равен.",
+  k2_aar: "③ Признак AAS/ASA/SAA — два угла и одна сторона",
+  k2_aar_p: "Две пары соответственных углов равны, и одна пара соответственных сторон равна.",
+  criteriaDiagramTitle: "🔍 Три признака равенства треугольников",
+  criteriaDiagramAlt: "Три пары треугольников с отметками равных сторон и углов.",
+  criteriaSssLabel: "SSS — равны три пары соответствующих сторон",
+  criteriaSasLabel: "SAS — равны две соответствующие стороны и угол между ними",
+  criteriaAasLabel: "AAS / ASA / SAA — равны две пары соответствующих углов и одна пара сторон",
   badge_mudah: "ЛЕГКО", badge_sedang: "СРЕДНЕ",
   c1_title: "Пример 1 — Конгруэнтные треугольники",
   c1_q: "Рассмотрите рисунок.",
@@ -840,7 +880,7 @@ const DiagramSifatKongruen = () => (
   </svg>
 );
 
-const DiagramSyaratRRR = () => (
+const DiagramSyaratSSS = () => (
   <svg viewBox="0 0 340 150" className="w-full max-w-sm mx-auto">
     <rect x="0" y="0" width="340" height="150" rx="10" fill="#0f172a" fillOpacity="0.5" />
 
@@ -883,16 +923,16 @@ const DiagramSyaratRRR = () => (
     <line x1="277" y1="81" x2="287" y2="75" stroke="#ffffff" strokeWidth="2.2" />
     <line x1="274" y1="77" x2="284" y2="71" stroke="#ffffff" strokeWidth="2.2" />
 
-    <text x="170" y="14" textAnchor="middle" fontSize="10" fill="#fde68a" fontWeight="bold" fontFamily="sans-serif">RRR — 3 sisi bersesuaian sama panjang</text>
+    <text x="170" y="14" textAnchor="middle" fontSize="10" fill="#fde68a" fontWeight="bold" fontFamily="sans-serif">SSS — 3 sisi bersesuaian sama panjang</text>
   </svg>
 );
 
-const DiagramSyaratRAR = () => (
+const DiagramSyaratSSdS = () => (
   /*
    * Triangles: △ABC = A(30,125) B(145,125) C(88,30)
    *            △PQR = P(195,125) Q(310,125) R(252,30)  (offset x+165)
    *
-   * RAR (Ruas-Apit-Ruas / SAS): AB=PQ, ∠A=∠P, AC=PR
+   * SSdS (Sisi-Sudut-Sisi / SAS): AB=PQ, ∠A=∠P, AC=PR
    *
    * Ticks:
    *   AB/PQ (horizontal): double tick, perpendicular=vertical, midpoint (87.5,125)/(252.5,125)
@@ -957,88 +997,183 @@ const DiagramSyaratRAR = () => (
     {/* Circle dot inside ∠P — at bisector r=12 from P */}
     <circle cx="206" cy="119" r="2.5" fill="#facc15" />
 
-    <text x="170" y="14" textAnchor="middle" fontSize="10" fill="#fde68a" fontWeight="bold" fontFamily="sans-serif">RAR — 2 sisi + sudut apit bersesuaian sama</text>
+    <text x="170" y="14" textAnchor="middle" fontSize="10" fill="#fde68a" fontWeight="bold" fontFamily="sans-serif">SSdS — 2 sisi + sudut apit bersesuaian sama</text>
   </svg>
 );
 
+const CorrespondingSideMarks = ({
+  x1, y1, x2, y2, count, color,
+}: {
+  x1: number; y1: number; x2: number; y2: number; count: 1 | 2 | 3; color: string;
+}) => {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const length = Math.hypot(dx, dy);
+  const ux = dx / length;
+  const uy = dy / length;
+  const nx = -uy;
+  const ny = ux;
+  const offsets = count === 1 ? [0] : count === 2 ? [-4, 4] : [-7, 0, 7];
+
+  return (
+    <g>
+      {offsets.map((offset) => {
+        const cx = (x1 + x2) / 2 + ux * offset;
+        const cy = (y1 + y2) / 2 + uy * offset;
+        return (
+          <line
+            key={offset}
+            x1={cx - nx * 6}
+            y1={cy - ny * 6}
+            x2={cx + nx * 6}
+            y2={cy + ny * 6}
+            stroke={color}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+type CongruenceDiagramPalette = {
+  fill: string;
+  outline: string;
+  label: string;
+  symbol: string;
+  separator: string;
+  sssTitle: string;
+  sasTitle: string;
+  aasTitle: string;
+  sideA: string;
+  sideB: string;
+  sideC: string;
+  angleA: string;
+  angleB: string;
+};
+
+const CongruenceTrianglePair = ({
+  topY,
+  palette,
+}: {
+  topY: number;
+  palette: CongruenceDiagramPalette;
+}) => (
+  <g>
+    <polygon points={`220,${topY} 180,${topY + 62} 260,${topY + 62}`} fill={palette.fill} stroke={palette.outline} strokeWidth="1.5" />
+    <polygon points={`420,${topY} 380,${topY + 62} 460,${topY + 62}`} fill={palette.fill} stroke={palette.outline} strokeWidth="1.5" />
+    <text x="216" y={topY - 5} fill={palette.label} fontSize="12" fontWeight="bold">A</text>
+    <text x="168" y={topY + 77} fill={palette.label} fontSize="12" fontWeight="bold">B</text>
+    <text x="263" y={topY + 77} fill={palette.label} fontSize="12" fontWeight="bold">C</text>
+    <text x="416" y={topY - 5} fill={palette.label} fontSize="12" fontWeight="bold">P</text>
+    <text x="368" y={topY + 77} fill={palette.label} fontSize="12" fontWeight="bold">Q</text>
+    <text x="463" y={topY + 77} fill={palette.label} fontSize="12" fontWeight="bold">R</text>
+    <text x="320" y={topY + 44} fill={palette.symbol} fontSize="22" textAnchor="middle">≅</text>
+  </g>
+);
+
+const CongruenceCriteriaIllustration = ({ t, isDark }: { t: T; isDark: boolean }) => {
+  const palette: CongruenceDiagramPalette = isDark
+    ? {
+        fill: "#0f172a", outline: "#cbd5e1", label: "#e2e8f0", symbol: "#facc15",
+        separator: "#334155", sssTitle: "#86efac", sasTitle: "#d8b4fe", aasTitle: "#93c5fd",
+        sideA: "#38bdf8", sideB: "#4ade80", sideC: "#c084fc", angleA: "#facc15", angleB: "#38bdf8",
+      }
+    : {
+        fill: "#f8fafc", outline: "#334155", label: "#1e293b", symbol: "#b45309",
+        separator: "#cbd5e1", sssTitle: "#166534", sasTitle: "#7e22ce", aasTitle: "#1d4ed8",
+        sideA: "#0369a1", sideB: "#15803d", sideC: "#7e22ce", angleA: "#b45309", angleB: "#0369a1",
+      };
+
+  return (
+  <figure className={`${isDark ? "bg-slate-900/50 border-slate-700/50" : "bg-white/90 border-slate-300"} border rounded-lg p-3`}>
+    <figcaption className={`font-body text-sm font-semibold ${isDark ? "text-slate-200" : "text-slate-800"} mb-2`}>{t.criteriaDiagramTitle}</figcaption>
+    <svg
+      role="img"
+      aria-label={t.criteriaDiagramAlt}
+      viewBox="0 0 640 420"
+      className="w-full max-w-2xl mx-auto"
+    >
+      <title>{t.criteriaDiagramTitle}</title>
+      <desc>{t.criteriaDiagramAlt}</desc>
+      <line x1="16" y1="140" x2="624" y2="140" stroke={palette.separator} strokeDasharray="4 5" />
+      <line x1="16" y1="280" x2="624" y2="280" stroke={palette.separator} strokeDasharray="4 5" />
+
+      <text x="18" y="20" fill={palette.sssTitle} fontSize="13" fontWeight="bold">{t.criteriaSssLabel}</text>
+      <CongruenceTrianglePair topY={42} palette={palette} />
+      <g fill="none" strokeLinecap="round">
+        <line x1="220" y1="42" x2="180" y2="104" stroke={palette.sideA} strokeWidth="2.5" />
+        <line x1="420" y1="42" x2="380" y2="104" stroke={palette.sideA} strokeWidth="2.5" />
+        <line x1="180" y1="104" x2="260" y2="104" stroke={palette.sideB} strokeWidth="2.5" />
+        <line x1="380" y1="104" x2="460" y2="104" stroke={palette.sideB} strokeWidth="2.5" />
+        <line x1="260" y1="104" x2="220" y2="42" stroke={palette.sideC} strokeWidth="2.5" />
+        <line x1="460" y1="104" x2="420" y2="42" stroke={palette.sideC} strokeWidth="2.5" />
+      </g>
+      <CorrespondingSideMarks x1={220} y1={42} x2={180} y2={104} count={1} color={palette.sideA} />
+      <CorrespondingSideMarks x1={420} y1={42} x2={380} y2={104} count={1} color={palette.sideA} />
+      <CorrespondingSideMarks x1={180} y1={104} x2={260} y2={104} count={2} color={palette.sideB} />
+      <CorrespondingSideMarks x1={380} y1={104} x2={460} y2={104} count={2} color={palette.sideB} />
+      <CorrespondingSideMarks x1={260} y1={104} x2={220} y2={42} count={3} color={palette.sideC} />
+      <CorrespondingSideMarks x1={460} y1={104} x2={420} y2={42} count={3} color={palette.sideC} />
+
+      <text x="18" y="160" fill={palette.sasTitle} fontSize="13" fontWeight="bold">{t.criteriaSasLabel}</text>
+      <CongruenceTrianglePair topY={182} palette={palette} />
+      <g fill="none" strokeLinecap="round">
+        <line x1="220" y1="182" x2="180" y2="244" stroke={palette.sideA} strokeWidth="2.5" />
+        <line x1="420" y1="182" x2="380" y2="244" stroke={palette.sideA} strokeWidth="2.5" />
+        <line x1="260" y1="244" x2="220" y2="182" stroke={palette.sideB} strokeWidth="2.5" />
+        <line x1="460" y1="244" x2="420" y2="182" stroke={palette.sideB} strokeWidth="2.5" />
+      </g>
+      <CorrespondingSideMarks x1={220} y1={182} x2={180} y2={244} count={1} color={palette.sideA} />
+      <CorrespondingSideMarks x1={420} y1={182} x2={380} y2={244} count={1} color={palette.sideA} />
+      <CorrespondingSideMarks x1={260} y1={244} x2={220} y2={182} count={2} color={palette.sideB} />
+      <CorrespondingSideMarks x1={460} y1={244} x2={420} y2={182} count={2} color={palette.sideB} />
+      <path d="M 212,194 A 15,15 0 0,1 228,194 M 412,194 A 15,15 0 0,1 428,194" fill="none" stroke={palette.angleA} strokeWidth="2" />
+
+      <text x="18" y="300" fill={palette.aasTitle} fontSize="13" fontWeight="bold">{t.criteriaAasLabel}</text>
+      <CongruenceTrianglePair topY={322} palette={palette} />
+      <g fill="none" strokeLinecap="round">
+        <line x1="260" y1="384" x2="220" y2="322" stroke={palette.sideB} strokeWidth="2.5" />
+        <line x1="460" y1="384" x2="420" y2="322" stroke={palette.sideB} strokeWidth="2.5" />
+      </g>
+      <CorrespondingSideMarks x1={260} y1={384} x2={220} y2={322} count={1} color={palette.sideB} />
+      <CorrespondingSideMarks x1={460} y1={384} x2={420} y2={322} count={1} color={palette.sideB} />
+      <path d="M 212,334 A 15,15 0 0,1 228,334 M 412,334 A 15,15 0 0,1 428,334" fill="none" stroke={palette.angleA} strokeWidth="2" />
+      <path d="M 187,371 A 15,15 0 0,0 195,384 M 387,371 A 15,15 0 0,0 395,384 M 190,366 A 21,21 0 0,0 201,384 M 390,366 A 21,21 0 0,0 401,384" fill="none" stroke={palette.angleB} strokeWidth="2" />
+    </svg>
+  </figure>
+  );
+};
+
 const KekongruenBangunDatarPage = () => {
   const { language } = useLanguage();
+  const { isDark } = useTheme();
   const t = pickLang(translations, language);
-  const [expandedSections, setExpandedSections] = useState<string[]>([
-    "intro", "konsep1", "konsep2", "bangunLain", "contoh1",
-  ]);
-  const toggleSection = (s: string) => {
-    playPopSound();
-    setExpandedSections(prev =>
-      prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]
-    );
-  };
-
   const Header = ({
-    id, icon, color, label,
+    icon, color, label,
   }: {
-    id: string; icon: React.ReactNode; color: string; label: string;
+    icon: React.ReactNode; color: string; label: string;
   }) => (
-    <button
-      onClick={() => toggleSection(id)}
-      className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer"
-    >
+    <div className="w-full flex items-center px-5 py-4">
       <div className="flex items-center gap-3">
         <span style={{ color }}>{icon}</span>
         <span className="font-body font-semibold text-white">{label}</span>
       </div>
-      {true
-        ? <ChevronUp className="w-5 h-5 text-primary" />
-        : <ChevronDown className="w-5 h-5 text-primary" />}
-    </button>
+    </div>
   );
 
   return (
     <div className="relative flex flex-col items-center kesebangunan-kekongruenan-route">
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
-        <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
-        <h1 className="font-display text-xl md:text-2xl font-bold text-primary text-glow-cyan mb-2 text-center">
-          {t.pageTitle}
-        </h1>
-        <p className="text-white/50 text-xs text-center mb-6 font-body">
-          {t.pageSub}
-        </p>
-
         <div className="flex flex-col gap-4 animate-slide-up">
-
-          {/* ── INTRO ── */}
-          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <Header id="intro" icon={<Lightbulb className="w-5 h-5" />} color="#facc15" label={t.sec_intro} />
-            {true && (
-              <div className="px-5 pb-5 space-y-4">
-                <p className="font-body text-sm text-white/80 leading-relaxed">
-                  {t.intro_p1} <strong className="text-cyan-300">{t.intro_k1}</strong> {t.intro_p1b}{" "}
-                  <em>{t.intro_em}</em> {t.intro_p1c}{" "}
-                  <strong className="text-yellow-300">{t.intro_k2}</strong>{t.intro_p1d}
-                </p>
-                <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4 space-y-2">
-                  <p className="font-body text-sm font-semibold text-cyan-300">{t.intro_formal}</p>
-                  <p className="font-body text-sm text-white/80">
-                    {t.intro_f1} <InlineMath math="F_1" /> {t.intro_f2} <InlineMath math="F_2" /> {t.intro_f3}{" "}
-                    (<InlineMath math="F_1 \cong F_2" />) {t.intro_f3b}
-                  </p>
-                  <div className="bg-slate-900/60 rounded-lg p-3 space-y-1 font-body text-sm text-white/80">
-                    <p>{t.intro_c1} <strong className="text-green-300">{t.intro_c1b}</strong></p>
-                    <p>{t.intro_c2} <strong className="text-blue-300">{t.intro_c2b}</strong></p>
-                  </div>
-                  <p className="font-body text-xs text-white/60 italic">{t.intro_note}</p>
-                </div>
-              </div>
-            )}
-          </div>
 
           {/* ── SIFAT SEGITIGA ── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <Header id="konsep1" icon={<Target className="w-5 h-5" />} color="#4ade80" label={t.sec_konsep1} />
+            <Header icon={<Target className="w-5 h-5" />} color="#4ade80" label={t.sec_konsep1} />
             {true && (
               <div className="px-5 pb-5 space-y-4">
                 <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 space-y-3">
-                  <p className="font-body text-sm font-semibold text-green-300">{t.k1_summary}</p>
                   <p className="font-body text-sm text-white/80">
                     {t.k1_p1} <InlineMath math="\triangle ABC \cong \triangle PQR" /> {t.k1_p1b}
                   </p>
@@ -1053,56 +1188,35 @@ const KekongruenBangunDatarPage = () => {
                     </div>
                   </div>
                 </div>
-                <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-4">
-                  <p className="font-body text-xs font-semibold text-slate-300 mb-3">{t.k1_diag_label}</p>
-                  <figure aria-label={t.fig1}>
-                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} angleMarks={["○","×","y"]} />
-                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig1}</figcaption>
-                  </figure>
-                </div>
-                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
-                  <p className="font-body text-sm text-yellow-200">
-                    <strong>⚠️ {t.k1_warn}</strong>{" "}
-                    <InlineMath math="\triangle ABC \cong \triangle PQR" /> {t.k1_warn2}{" "}
-                    <InlineMath math="AB = PQ" /> {t.k1_warn3} <InlineMath math="AB = PR" />{t.k1_warn3b}
-                  </p>
-                </div>
               </div>
             )}
           </div>
 
           {/* ── SYARAT SEGITIGA ── */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <Header id="konsep2" icon={<Target className="w-5 h-5" />} color="#c084fc" label={t.sec_konsep2} />
+            <Header icon={<Target className="w-5 h-5" />} color="#c084fc" label={t.sec_konsep2} />
             {true && (
               <div className="px-5 pb-5 space-y-4">
                 <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-4 space-y-2">
-                  <p className="font-body text-sm font-semibold text-purple-300">{t.k2_summary}</p>
                   <p className="font-body text-sm text-white/80">
                     {t.k2_p1} <strong>{t.k2_p1b}</strong> {t.k2_p1c}
                   </p>
                 </div>
 
-                {/* SSS / RRR */}
+                <CongruenceCriteriaIllustration t={t} isDark={isDark} />
+
+                {/* SSS */}
                 <div className="bg-slate-800/60 border border-green-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-green-300">{t.k2_rrr}</p>
-                  <figure aria-label={t.fig2}>
-                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} />
-                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig2}</figcaption>
-                  </figure>
                   <p className="font-body text-sm text-white/80">{t.k2_rrr_p}</p>
                   <div className="bg-slate-900/50 rounded p-3">
                     <BlockMath math="AB=PQ,\; BC=QR,\; CA=RP \Rightarrow \triangle ABC \cong \triangle PQR" />
                   </div>
                 </div>
 
-                {/* SAS / RAR */}
+                {/* SAS / SSdS */}
                 <div className="bg-slate-800/60 border border-purple-500/30 rounded-lg p-4 space-y-3">
                   <p className="font-body text-sm font-semibold text-purple-300">{t.k2_rar}</p>
-                  <figure aria-label={t.fig3}>
-                    <DragCongruenceDemo shape="triangle" leftLabels={["A","B","C"]} rightLabels={["P","Q","R"]} angleMarks={["○"]} hideTicks={[2]} />
-                    <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig3}</figcaption>
-                  </figure>
                   <p className="font-body text-sm text-white/80">
                     {t.k2_rar_p} <strong>{t.k2_rar_pb}</strong> {t.k2_rar_pc}
                   </p>
@@ -1111,68 +1225,12 @@ const KekongruenBangunDatarPage = () => {
                   </div>
                 </div>
 
-              </div>
-            )}
-          </div>
-
-          {/* ── CONTOH SOAL ── */}
-          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <Header id="contoh1" icon={<Calculator className="w-5 h-5" />} color="#60a5fa" label={t.sec_contoh} />
-            {true && (
-              <div className="px-5 pb-5 space-y-6">
-
-                {/* MUDAH */}
-                <div className="border-l-4 border-green-500 pl-4 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded">{t.badge_mudah}</span>
-                    <span className="font-body font-semibold text-white">{t.c1_title}</span>
-                  </div>
-                  <div className="bg-slate-800/50 rounded-lg p-4 space-y-3">
-                    <p className="font-body text-sm text-white">{t.c1_q}</p>
-                    <figure aria-label={t.fig12}>
-                      <svg role="img" aria-label={t.fig12} viewBox="0 0 280 275" className="w-full max-w-xs mx-auto">
-                        <line x1="35" y1="135" x2="240" y2="18"  stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="35" y1="135" x2="240" y2="257" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="35" y1="135" x2="149" y2="136" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="115" y1="83"  x2="149" y2="136" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="149" y1="136" x2="120" y2="183" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="240" y1="18"  x2="149" y2="136" stroke="#facc15" strokeWidth="1.6" />
-                        <line x1="240" y1="257" x2="149" y2="136" stroke="#facc15" strokeWidth="1.6" />
-                        <polyline points="121,80 125,86 119,89" fill="none" stroke="#facc15" strokeWidth="1.4" strokeLinejoin="miter" />
-                        <polyline points="126,187 130,181 124,177" fill="none" stroke="#facc15" strokeWidth="1.4" strokeLinejoin="miter" />
-                        <circle cx="35"  cy="135" r="3" fill="#facc15" />
-                        <circle cx="115" cy="83"  r="3" fill="#facc15" />
-                        <circle cx="149" cy="136" r="3" fill="#facc15" />
-                        <circle cx="120" cy="183" r="3" fill="#facc15" />
-                        <circle cx="240" cy="18"  r="3" fill="#facc15" />
-                        <circle cx="240" cy="257" r="3" fill="#facc15" />
-                        <text x="16"  y="140" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">P</text>
-                        <text x="108" y="74"  fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">T</text>
-                        <text x="153" y="132" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">U</text>
-                        <text x="112" y="200" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">S</text>
-                        <text x="245" y="22"  fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">R</text>
-                        <text x="245" y="263" fontSize="13" fill="#ffffff" fontWeight="bold" fontFamily="serif">Q</text>
-                      </svg>
-                      <figcaption className="text-center text-xs text-white/50 italic mt-2 font-body">{t.fig12}</figcaption>
-                    </figure>
-                    <p className="font-body text-sm text-white">{t.c1_q2}</p>
-                    <div className="grid grid-cols-2 gap-2 font-body text-sm text-white/90">
-                      <p>A. &nbsp;8</p><p>C. &nbsp;4</p>
-                      <p>B. &nbsp;6</p><p>D. &nbsp;3</p>
-                    </div>
-                  </div>
-                  <div className="bg-green-500/5 border border-green-500/20 rounded-lg p-4">
-                    <p className="font-body text-xs font-semibold text-green-400 mb-3">{t.c1_discuss_title}</p>
-                    <div className="space-y-2 font-body text-sm text-white/80">
-                      <p>{t.c1_discuss_intro}</p>
-                      <div className="bg-slate-900/50 rounded p-3 space-y-1">
-                        <p>① <InlineMath math="\triangle PTU" /> — {t.c1_t1} (<InlineMath math="\angle PTU = 90°" />)</p>
-                        <p>② <InlineMath math="\triangle PSU" /> — {t.c1_t2} (<InlineMath math="\angle PSU = 90°" />)</p>
-                        <p>③ <InlineMath math="\triangle TUS" /> — {t.c1_t3}</p>
-                      </div>
-                      <p>{t.c1_discuss_p}</p>
-                      <p><strong className="text-green-300">{t.c1_answer}</strong></p>
-                    </div>
+                {/* Two angles and one corresponding side */}
+                <div className="bg-slate-800/60 border border-blue-500/30 rounded-lg p-4 space-y-3">
+                  <p className="font-body text-sm font-semibold text-blue-300">{t.k2_aar}</p>
+                  <p className="font-body text-sm text-white/80">{t.k2_aar_p}</p>
+                  <div className="bg-slate-900/50 rounded p-3">
+                    <BlockMath math="\angle A=\angle P,\; \angle B=\angle Q,\; AC=PR \Rightarrow \triangle ABC \cong \triangle PQR" />
                   </div>
                 </div>
 

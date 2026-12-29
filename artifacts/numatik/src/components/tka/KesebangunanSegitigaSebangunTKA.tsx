@@ -1,4 +1,4 @@
-import { Calculator, Target } from "lucide-react";
+import { Target } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { pickLang } from "@/lib/pickLang";
@@ -10,26 +10,27 @@ const id = {
   introAA: "Sudut-sudut yang bersesuaian sama besar",
   introSSS: "Sisi-sisi yang bersesuaian sebanding",
   introSAS: "Dua pasang sisi sebanding dan sudut apit sama besar",
-  aaHeader: "📘 Sub-Bab 1: Syarat Kesebangunan Segitiga",
+  aaHeader: "1. Syarat Kesebangunan Segitiga",
   aaCriterion: "Syarat Sd, Sd (Sudut-Sudut):",
+  aaSymbol: "Sd–Sd",
   aaExplanation: "Jika dua pasang sudut bersesuaian dari dua segitiga sama besar, sudut ketiga juga sama besar karena jumlah sudut segitiga adalah 180°. Jadi, kedua segitiga sebangun.",
   sssCriterion: "Syarat S, S, S (Sisi-Sisi-Sisi):",
   sasCriterion: "Syarat S, Sd, S (Sisi-Sudut-Sisi):",
-  positionsHeader: "🔷 Sub-Bab 2: Posisi Dua Segitiga Sebangun",
+  positionsHeader: "2. Posisi Dua Segitiga Sebangun",
   positionsIntro: "Dua segitiga sebangun dapat muncul dalam berbagai konfigurasi. Walaupun tampilannya berbeda, kesebangunan tetap berlaku; perhatikan tanda busur berwarna yang sama pada sudut-sudut bersesuaian.",
   positionCaption: "△ADE di dalam △ABC (DE ∥ BC)",
   positions: [
     { title: "Terpisah", sub: "Dua segitiga bebas", info: "Kedua segitiga terpisah dan tidak saling bersentuhan. Busur berwarna sama menandai sudut-sudut bersesuaian yang sama besar. Ini adalah konfigurasi yang umum dijumpai dalam soal.", condition: "Sd, Sd, Sd — ketiga pasang sudut sama besar" },
     { title: "Bertolak Belakang", sub: "Sudut bertolak belakang", info: "Kedua segitiga bertemu di titik E. Sudut AEB dan CED sama besar karena merupakan sudut bertolak belakang. Jika AB sejajar dengan DC, sudut-sudut bersesuaian pada A dan D serta B dan C juga sama besar.", condition: "∠AEB = ∠CED (bertolak belakang) dan AB ∥ DC" },
-    { title: "Di Dalam", sub: "Garis sejajar memotong", info: "Segitiga kecil PTS berada di dalam segitiga besar PRQ dan berbagi sudut P. Karena TS sejajar dengan RQ, sudut-sudut bersesuaian sama besar; maka segitiga PTS sebangun dengan PRQ.", condition: "Sudut P sama dan TS ∥ RQ → kriteria AA terpenuhi" },
+    { title: "Di Dalam", sub: "Garis sejajar memotong", info: "Segitiga kecil PTS berada di dalam segitiga besar PRQ dan berbagi sudut P. Karena TS sejajar dengan RQ, sudut-sudut bersesuaian sama besar; maka segitiga PTS sebangun dengan PRQ.", condition: "Sudut P sama dan TS ∥ RQ → kriteria Sd–Sd terpenuhi" },
     { title: "Siku-siku dan Garis Tinggi", sub: "Tiga segitiga sebangun", info: "Pada segitiga siku-siku ACB dengan sudut siku-siku di C, garis tinggi CD membentuk segitiga ADC dan CDB. Ketiganya saling sebangun karena masing-masing berbagi sudut dengan segitiga induk.", condition: "△ADC ∼ △CDB ∼ △ACB (siku-siku dan sudut)" },
-    { title: "Sudut Berimpit", sub: "Sudut sekutu di satu titik", info: "Kedua segitiga berbagi sudut P. Busur dan tanda sama menunjukkan bahwa sudut T dan Q juga sama besar. Karena TS tidak sejajar dengan RQ, kesebangunan PTS dan PQR berasal dari dua pasang sudut yang sama besar, bukan dari garis sejajar.", condition: "Sudut P sama dan ∠PTS = ∠PQR → kriteria AA terpenuhi" },
+    { title: "Sudut Berimpit", sub: "Sudut sekutu di satu titik", info: "Kedua segitiga berbagi sudut P. Busur dan tanda sama menunjukkan bahwa sudut T dan Q juga sama besar. Karena TS tidak sejajar dengan RQ, kesebangunan PTS dan PQR berasal dari dua pasang sudut yang sama besar, bukan dari garis sejajar.", condition: "Sudut P sama dan ∠PTS = ∠PQR → kriteria Sd–Sd terpenuhi" },
   ],
   sectionPart: "Bagian",
   conditionLabel: "✅ Syarat yang terpenuhi:",
   examplesHeader: "📝 Contoh Soal — Segitiga Sebangun",
   example3Question: "Pada gambar, D terletak pada AC dan E terletak pada BC. Diketahui AD = 12 cm, DC = 8 cm, DE = 6 cm, dan EC = 10 cm. Tanda busur menunjukkan ∠ABC = ∠CDE, sedangkan sudut di C sama besar. Tentukan x (panjang BE) dan y (panjang AB).",
-  example3Reason: "Tanda busur menunjukkan ∠CDE = ∠ABC. Sudut di C juga sama besar, yaitu ∠DCE = ∠BCA. Jadi, berdasarkan kriteria AA, △DEC ∼ △BAC, dengan pasangan titik D ↔ B, E ↔ A, dan C ↔ C.",
+  example3Reason: "Tanda busur menunjukkan ∠CDE = ∠ABC. Sudut di C juga sama besar, yaitu ∠DCE = ∠BCA. Jadi, berdasarkan kriteria Sd–Sd, △DEC ∼ △BAC, dengan pasangan titik D ↔ B, E ↔ A, dan C ↔ C.",
   redrawTip: "💡 Trik: gambar ulang dengan orientasi yang sama",
   redrawExplanation: "Agar orientasi segitiga lebih jelas, gambar ulang △ABC seperti pada soal. Di sebelah kanannya, tambahkan segitiga yang sama tetapi lebih kecil, lalu beri label D, E, dan C. Dengan begitu, titik-titik bersesuaian berada pada posisi yang sama.",
   pointPairs: "Pembahasan tetap menggunakan pasangan titik pada gambar soal:",
@@ -56,12 +57,13 @@ const en: T = {
   introAA: "Corresponding angles are equal",
   introSSS: "Corresponding sides are proportional",
   introSAS: "Two pairs of proportional sides and an equal included angle",
-  aaHeader: "📘 Subtopic 1: Triangle Similarity Criteria",
+  aaHeader: "1. Triangle Similarity Criteria",
   aaCriterion: "AA criterion (Angle-Angle):",
+  aaSymbol: "AA",
   aaExplanation: "If two pairs of corresponding angles in two triangles are equal, the third pair is equal too because the angles in a triangle sum to 180°. Therefore, the triangles are similar.",
   sssCriterion: "SSS criterion (Side-Side-Side):",
   sasCriterion: "SAS criterion (Side-Angle-Side):",
-  positionsHeader: "🔷 Subtopic 2: Configurations of Similar Triangles",
+  positionsHeader: "2. Configurations of Similar Triangles",
   positionsIntro: "Similar triangles can appear in many configurations. Even when they look different, the similarity criteria still hold; look for matching colored arcs on corresponding angles.",
   positionCaption: "△ADE inside △ABC (DE ∥ BC)",
   positions: [
@@ -101,26 +103,27 @@ const msMY: T = {
   introAA: "Sudut sepadan sama besar",
   introSSS: "Sisi sepadan berkadaran",
   introSAS: "Dua pasang sisi berkadaran dan sudut apit sama besar",
-  aaHeader: "📘 Subtopik 1: Syarat Keserupaan Segi Tiga",
+  aaHeader: "1. Syarat Keserupaan Segi Tiga",
   aaCriterion: "Syarat Sd, Sd (Sudut-Sudut):",
+  aaSymbol: "Sd–Sd",
   aaExplanation: "Jika dua pasang sudut sepadan bagi dua segi tiga sama besar, pasangan ketiga juga sama kerana jumlah sudut segi tiga ialah 180°. Maka, kedua-dua segi tiga serupa.",
   sssCriterion: "Syarat S, S, S (Sisi-Sisi-Sisi):",
   sasCriterion: "Syarat S, Sd, S (Sisi-Sudut-Sisi):",
-  positionsHeader: "🔷 Subtopik 2: Kedudukan Dua Segi Tiga Serupa",
+  positionsHeader: "2. Kedudukan Dua Segi Tiga Serupa",
   positionsIntro: "Segi tiga serupa boleh muncul dalam pelbagai susunan. Walaupun rupanya berbeza, syarat keserupaan tetap dipenuhi; perhatikan tanda lengkok berwarna sama pada sudut sepadan.",
   positionCaption: "△ADE di dalam △ABC (DE ∥ BC)",
   positions: [
     { title: "Berasingan", sub: "Dua segi tiga bebas", info: "Kedua-dua segi tiga terpisah dan tidak bersentuhan. Lengkok berwarna sama menandakan sudut sepadan yang sama besar. Susunan ini kerap ditemui dalam soalan geometri.", condition: "Sd, Sd, Sd — ketiga-tiga pasang sudut sama besar" },
     { title: "Bertentangan Menegak", sub: "Sudut bertentangan menegak", info: "Kedua-dua segi tiga bertemu di titik E. Sudut AEB dan CED sama besar kerana merupakan sudut bertentangan menegak. Jika AB selari dengan DC, sudut sepadan di A dan D serta B dan C juga sama besar.", condition: "∠AEB = ∠CED (bertentangan menegak) dan AB ∥ DC" },
-    { title: "Di Dalam", sub: "Garis selari memotong segi tiga", info: "Segi tiga kecil PTS berada di dalam segi tiga besar PRQ dan berkongsi sudut P. Oleh sebab TS selari dengan RQ, sudut sepadan sama besar, maka PTS serupa dengan PRQ.", condition: "Sudut P sama dan TS ∥ RQ → syarat AA dipenuhi" },
+    { title: "Di Dalam", sub: "Garis selari memotong segi tiga", info: "Segi tiga kecil PTS berada di dalam segi tiga besar PRQ dan berkongsi sudut P. Oleh sebab TS selari dengan RQ, sudut sepadan sama besar, maka PTS serupa dengan PRQ.", condition: "Sudut P sama dan TS ∥ RQ → syarat Sd–Sd dipenuhi" },
     { title: "Sudut Tegak dan Garis Tinggi", sub: "Tiga segi tiga serupa", info: "Dalam segi tiga bersudut tegak ACB dengan sudut tegak di C, garis tinggi CD membentuk segi tiga ADC dan CDB. Ketiga-tiganya serupa kerana setiap segi tiga berkongsi sudut dengan segi tiga asal.", condition: "△ADC ∼ △CDB ∼ △ACB (sudut tegak dan sudut)" },
-    { title: "Sudut Sepunya", sub: "Sudut sepunya pada satu titik", info: "Kedua-dua segi tiga berkongsi sudut P. Lengkok dan tanda yang sepadan menunjukkan sudut T dan Q juga sama besar. Oleh sebab TS tidak selari dengan RQ, segi tiga PTS dan PQR serupa kerana dua pasang sudut sama besar, bukannya kerana garis selari.", condition: "Sudut P sama dan ∠PTS = ∠PQR → syarat AA dipenuhi" },
+    { title: "Sudut Sepunya", sub: "Sudut sepunya pada satu titik", info: "Kedua-dua segi tiga berkongsi sudut P. Lengkok dan tanda yang sepadan menunjukkan sudut T dan Q juga sama besar. Oleh sebab TS tidak selari dengan RQ, segi tiga PTS dan PQR serupa kerana dua pasang sudut sama besar, bukannya kerana garis selari.", condition: "Sudut P sama dan ∠PTS = ∠PQR → syarat Sd–Sd dipenuhi" },
   ],
   sectionPart: "Bahagian",
   conditionLabel: "✅ Syarat dipenuhi:",
   examplesHeader: "📝 Contoh Soalan — Segi Tiga Serupa",
   example3Question: "Dalam rajah, D terletak pada AC dan E terletak pada BC. Diberi AD = 12 cm, DC = 8 cm, DE = 6 cm dan EC = 10 cm. Lengkok menunjukkan ∠ABC = ∠CDE, manakala sudut di C adalah sama. Cari x (panjang BE) dan y (panjang AB).",
-  example3Reason: "Tanda lengkok menunjukkan ∠CDE = ∠ABC. Sudut di C juga sama, iaitu ∠DCE = ∠BCA. Maka, mengikut syarat AA, △DEC ∼ △BAC dengan pasangan titik D ↔ B, E ↔ A dan C ↔ C.",
+  example3Reason: "Tanda lengkok menunjukkan ∠CDE = ∠ABC. Sudut di C juga sama, iaitu ∠DCE = ∠BCA. Maka, mengikut syarat Sd–Sd, △DEC ∼ △BAC dengan pasangan titik D ↔ B, E ↔ A dan C ↔ C.",
   redrawTip: "💡 Petua: lukis semula dengan orientasi yang sama",
   redrawExplanation: "Untuk melihat orientasi dengan jelas, lukis semula △ABC seperti dalam soalan. Tambahkan salinan yang lebih kecil di sebelah kanannya dan labelkan D, E dan C. Dengan itu, titik sepadan berada pada kedudukan yang sama.",
   pointPairs: "Penyelesaian masih menggunakan pasangan titik daripada rajah soalan:",
@@ -146,12 +149,13 @@ const ja: T = {
   introAA: "対応する角が等しい",
   introSSS: "対応する辺の比が等しい",
   introSAS: "2組の辺の比が等しく、その間の角も等しい",
-  aaHeader: "📘 小節1：三角形の相似条件",
+  aaHeader: "1. 三角形の相似条件",
   aaCriterion: "角・角（AA）の条件：",
+  aaSymbol: "AA",
   aaExplanation: "2つの三角形で対応する2組の角が等しければ、第3の角も等しくなります。三角形の内角の和は180°だからです。したがって相似です。",
   sssCriterion: "辺・辺・辺（SSS）の条件：",
   sasCriterion: "辺・角・辺（SAS）の条件：",
-  positionsHeader: "🔷 小節2：相似な三角形の配置",
+  positionsHeader: "2. 相似な三角形の配置",
   positionsIntro: "相似な三角形はさまざまな配置で現れます。見た目が違っても相似条件は成り立ちます。対応する角に同じ色の弧が付いていることに注目しましょう。",
   positionCaption: "△ADEは△ABCの内側（DE ∥ BC）",
   positions: [
@@ -191,12 +195,13 @@ const zhCN: T = {
   introAA: "对应角相等",
   introSSS: "对应边成比例",
   introSAS: "两组对应边成比例，且夹角相等",
-  aaHeader: "📘 子主题 1：三角形相似条件",
+  aaHeader: "1. 三角形相似条件",
   aaCriterion: "角角（AA）条件：",
+  aaSymbol: "AA",
   aaExplanation: "如果两个三角形的两组对应角相等，由于三角形内角和为180°，第三组角也必然相等。因此，这两个三角形相似。",
   sssCriterion: "边边边（SSS）条件：",
   sasCriterion: "边角边（SAS）条件：",
-  positionsHeader: "🔷 子主题 2：相似三角形的位置关系",
+  positionsHeader: "2. 相似三角形的位置关系",
   positionsIntro: "相似三角形可能以多种位置关系出现。即使外观不同，相似条件依然成立；请留意对应角上颜色相同的弧线标记。",
   positionCaption: "△ADE位于△ABC内（DE ∥ BC）",
   positions: [
@@ -236,12 +241,13 @@ const ru: T = {
   introAA: "Соответствующие углы равны",
   introSSS: "Соответствующие стороны пропорциональны",
   introSAS: "Две пары сторон пропорциональны, а угол между ними равен",
-  aaHeader: "📘 Раздел 1: Признаки подобия треугольников",
+  aaHeader: "1. Признаки подобия треугольников",
   aaCriterion: "Признак УУ (угол-угол):",
+  aaSymbol: "УУ",
   aaExplanation: "Если две пары соответствующих углов двух треугольников равны, то равны и третьи углы, поскольку сумма углов треугольника равна 180°. Значит, треугольники подобны.",
   sssCriterion: "Признак ССС (сторона-сторона-сторона):",
   sasCriterion: "Признак СУС (сторона-угол-сторона):",
-  positionsHeader: "🔷 Раздел 2: Расположение подобных треугольников",
+  positionsHeader: "2. Расположение подобных треугольников",
   positionsIntro: "Подобные треугольники могут располагаться по-разному. Даже если они выглядят неодинаково, признаки подобия сохраняются; обратите внимание на дуги одного цвета у соответствующих углов.",
   positionCaption: "△ADE внутри △ABC (DE ∥ BC)",
   positions: [
@@ -371,7 +377,7 @@ const DiagramContoh3 = () => {
   };
 
   return (
-    <svg viewBox="0 0 340 220" className="w-full max-w-sm mx-auto">
+    <svg viewBox="0 0 340 220" className="w-full max-w-[220px] mx-auto">
       {/* △DEC shaded */}
       <polygon points={`${D.x},${D.y} ${E.x},${E.y} ${C.x},${C.y}`} fill="#facc15" fillOpacity="0.14" stroke="#facc15" strokeWidth="1.5" strokeDasharray="5,3"/>
       {/* △ABC main */}
@@ -849,7 +855,7 @@ const SegitigaSebangunPage = () => {
               <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4 space-y-2">
                 <p className="font-body text-sm text-cyan-200 font-semibold">{t.introRule}</p>
                 <div className="font-body text-sm text-cyan-100 space-y-1">
-                  <p>🔹 <strong>AA:</strong> {t.introAA}</p>
+                  <p>🔹 <strong>{t.aaSymbol}:</strong> {t.introAA}</p>
                   <p>🔹 <strong>SSS:</strong> {t.introSSS}</p>
                   <p>🔹 <strong>SAS:</strong> {t.introSAS}</p>
                 </div>
@@ -902,62 +908,6 @@ const SegitigaSebangunPage = () => {
                 <PosisiSebangunSection t={t} />
               </div>
           </div>
-
-          {/* CONTOH SOAL */}
-          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
-            <Header icon={<Calculator className="w-5 h-5" />} color="#60a5fa" label={t.examplesHeader} />
-            <div className="px-5 pb-5 space-y-6">
-                {/* SEDANG — contoh lama digeser menjadi contoh 3 */}
-                <div className="border-l-4 border-yellow-500 pl-4 space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded">{t.medium}</span>
-                    <span className="font-body font-semibold text-white">{t.example(3)}</span>
-                  </div>
-                  <div className="bg-slate-800/50 rounded-lg p-4">
-                    <p className="font-body text-sm text-white">
-                      {t.example3Question}
-                    </p>
-                  </div>
-                  <div className="bg-slate-800/60 border border-slate-600/40 rounded-lg p-3">
-                    <p className="font-body text-xs font-semibold text-slate-300 mb-2">{t.illustration}</p>
-                      <DiagramContoh3 />
-                  </div>
-                  <div className="bg-yellow-500/5 border border-yellow-500/20 rounded-lg p-4">
-                    <p className="font-body text-xs font-semibold text-yellow-400 mb-3">{t.solution}</p>
-                    <div className="space-y-2 font-body text-sm text-white/80">
-                      <p>{t.example3Reason}</p>
-                      <div className="bg-purple-500/10 border border-purple-400/30 rounded-lg p-3 space-y-2">
-                        <p className="text-purple-200 font-semibold">{t.redrawTip}</p>
-                        <p>{t.redrawExplanation}</p>
-                        <DiagramTrikArahSama />
-                        <p>{t.pointPairs}</p>
-                        <BlockMath math="DE \leftrightarrow BA,\qquad EC \leftrightarrow AC,\qquad DC \leftrightarrow BC" />
-                        <p className="text-purple-200 text-xs">{t.triangleOrder} △DEC ∼ △BAC.</p>
-                      </div>
-                      <p><strong>{t.step(1)}</strong> {t.findAC}</p>
-                      <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math="AC = AD + DC = 12 + 8 = 20\,\mathrm{cm}" />
-                      </div>
-                      <p><strong>{t.step(2)}</strong> {t.findY}</p>
-                      <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math="\frac{DE}{BA} = \frac{EC}{AC} \Rightarrow \frac{6}{y} = \frac{10}{20} \Rightarrow y = \frac{6 \times 20}{10} = 12\,\mathrm{cm}" />
-                      </div>
-                      <p><strong>{t.step(3)}</strong> {t.findX}</p>
-                      <div className="bg-slate-900/50 rounded p-3">
-                        <BlockMath math="\frac{DC}{BC} = \frac{EC}{AC} \Rightarrow \frac{8}{BC} = \frac{10}{20} \Rightarrow BC = 16\,\mathrm{cm}" />
-                        <BlockMath math="x = BE = BC - EC = 16 - 10 = 6\,\mathrm{cm}" />
-                      </div>
-                      <p className="text-yellow-300 font-semibold">
-                        <strong>{t.example3Result}</strong>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-          </div>
-
-
 
         </div>
       </div>
