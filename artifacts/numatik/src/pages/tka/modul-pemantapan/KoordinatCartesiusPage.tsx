@@ -2,16 +2,17 @@ import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import { koordinatKartesiusDasarPembahasan } from "@/data/pembahasan/koordinatKartesiusDasar";
+import KoordinatCartesiusOlimpiadeMateri from "@/components/tka/KoordinatCartesiusOlimpiadeMateri";
 const petaPekaranganAyunda = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795947761/image_1792161242034_sfu9ly.png";
 import type { ReactNode } from "react";
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Sistem Koordinat Kartesius", content: `Sistem koordinat kartesius memposisikan titik dengan acuan sumbu-x (mendatar) dan sumbu-y (tegak) yang saling tegak lurus.\n\n- Sumbu X: ke kanan positif, ke kiri negatif\n- Sumbu Y: ke atas positif, ke bawah negatif\n- Titik potong = titik asal O(0, 0)\n- Koordinat titik ditulis (x, y)\n  - x = absis (jarak dari sumbu-Y)\n  - y = ordinat (jarak dari sumbu-X)` },
-  { heading: "B. Kuadran", content: `Sumbu-X dan sumbu-Y membagi bidang menjadi 4 kuadran:\n- Kuadran I: x > 0, y > 0\n- Kuadran II: x < 0, y > 0\n- Kuadran III: x < 0, y < 0\n- Kuadran IV: x > 0, y < 0` },
-  { heading: "C. Jarak Antara 2 Titik", content: `Jarak titik $P(x_1, y_1)$ ke $Q(x_2, y_2)$:\n\n$|PQ| = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$` },
-  { heading: "D. Titik Tengah Segmen", content: `Titik tengah antara $A(x_1, y_1)$ dan $B(x_2, y_2)$:\n\n$M = \\left(\\dfrac{x_1 + x_2}{2},\\ \\dfrac{y_1 + y_2}{2}\\right)$` },
-  { heading: "E. Jarak Titik ke Garis", content: `Jarak titik $A(x_1, y_1)$ ke garis $ax + by + c = 0$:\n\n$d = \\dfrac{|ax_1 + by_1 + c|}{\\sqrt{a^2 + b^2}}$` },
-  { heading: "F. Posisi Relatif", content: `Posisi relatif titik $T(x_2, y_2)$ terhadap titik acuan $D(x_1, y_1)$:\n\n$T_D = (x_2 - x_1,\\ y_2 - y_1)$` },
+  { heading: "A. Sistem Koordinat Kartesius", renderContent: () => <KoordinatCartesiusOlimpiadeMateri sectionIndex={0} /> },
+  { heading: "B. Unsur-unsur pada Diagram Kartesius", renderContent: () => <KoordinatCartesiusOlimpiadeMateri sectionIndex={1} /> },
+  { heading: "C. Jarak Antara 2 Titik Koordinat", renderContent: () => <KoordinatCartesiusOlimpiadeMateri sectionIndex={2} /> },
+  { heading: "D. Posisi Relatif Terhadap Sembarang Titik Acuan", renderContent: () => <KoordinatCartesiusOlimpiadeMateri sectionIndex={3} /> },
+  { heading: "E. Jarak Titik ke Garis", renderContent: () => <KoordinatCartesiusOlimpiadeMateri sectionIndex={4} /> },
+  { heading: "F. Rumus Titik Tengah Segmen", renderContent: () => <KoordinatCartesiusOlimpiadeMateri sectionIndex={5} /> },
 ];
 
 const SoalSatuKoordinatSvg = () => {
@@ -44,8 +45,8 @@ const SoalSatuKoordinatSvg = () => {
         <rect x="0" y="0" width="560" height="440" rx="10" fill="#ffffff" />
         {ticks.map((tick) => (
           <g key={`grid-${tick}`}>
-            <line x1={toX(tick)} y1={38} x2={toX(tick)} y2={398} stroke="#dbe3ed" strokeWidth="1" />
-            <line x1={95} y1={toY(tick)} x2={455} y2={toY(tick)} stroke="#dbe3ed" strokeWidth="1" />
+            <line x1={toX(tick)} y1={38} x2={toX(tick)} y2={398} stroke="#94a3b8" strokeWidth="1" />
+            <line x1={95} y1={toY(tick)} x2={455} y2={toY(tick)} stroke="#94a3b8" strokeWidth="1" />
           </g>
         ))}
         <line x1="79" y1={originY} x2="478" y2={originY} stroke="#334155" strokeWidth="2" markerEnd="url(#koordinat-soal-1-arrow)" />
@@ -181,13 +182,13 @@ const KoordinatGridPembahasan = ({
         <rect width="480" height="360" rx="8" fill="#fff" />
         {ticksX.map((tick) => (
           <g key={`x-${tick}`}>
-            <line x1={toX(tick)} y1={plot.top} x2={toX(tick)} y2={plot.bottom} stroke="#dbe3ed" />
+            <line x1={toX(tick)} y1={plot.top} x2={toX(tick)} y2={plot.bottom} stroke="#94a3b8" />
             <text x={toX(tick)} y={Math.min(plot.bottom + 17, 350)} textAnchor="middle" fontSize="10" fill="#475569">{tick}</text>
           </g>
         ))}
         {ticksY.map((tick) => (
           <g key={`y-${tick}`}>
-            <line x1={plot.left} y1={toY(tick)} x2={plot.right} y2={toY(tick)} stroke="#dbe3ed" />
+            <line x1={plot.left} y1={toY(tick)} x2={plot.right} y2={toY(tick)} stroke="#94a3b8" />
             {tick !== 0 && <text x={plot.left - 7} y={toY(tick) + 3} textAnchor="end" fontSize="10" fill="#475569">{tick}</text>}
           </g>
         ))}
@@ -533,6 +534,7 @@ const KoordinatCartesiusPage = () => (
     materiSections={materiSections}
     contohSoal={getTkaContohSoal("koordinat-kartesius")}
     latihanDasar={latihanDasar}
+    imageScale="half"
   />
 );
 

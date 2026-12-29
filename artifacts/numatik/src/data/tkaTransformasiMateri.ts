@@ -33,13 +33,25 @@ $$M_{y=k}: (x,y) \\to (x,2k-y)$$`,
   },
   {
     heading: "D. Rotasi (Perputaran)",
-    content: `Rotasi ditentukan oleh pusat, arah, dan besar sudut. Untuk pusat $O(0,0)$:
+    content: `Sudut rotasi **berlawanan arah jarum jam** bernilai positif ($+$), sedangkan sudut rotasi **searah jarum jam** bernilai negatif ($-$).
 
-$$R_{90^\\circ}: (x,y) \\to (-y,x)$$
-$$R_{180^\\circ}: (x,y) \\to (-x,-y)$$
-$$R_{270^\\circ}: (x,y) \\to (y,-x)$$
+Rotasi ditentukan oleh pusat, arah, dan besar sudut. Untuk pusat $O(0,0)$:
 
-Rotasi berlawanan arah jarum jam bernilai positif, sedangkan rotasi searah jarum jam bernilai negatif.`,
+$R_{+90^\\circ}$ atau $R_{-270^\\circ}$: $(x,y) \\to (-y,x)$
+$R_{+180^\\circ}$ atau $R_{-180^\\circ}$: $(x,y) \\to (-x,-y)$
+$R_{+270^\\circ}$ atau $R_{-90^\\circ}$: $(x,y) \\to (y,-x)$
+
+Jika pusat rotasi adalah $P(a,b)$:
+
+$R_{+90^\\circ,P(a,b)}$ atau $R_{-270^\\circ,P(a,b)}$: $(x,y) \\to (a-(y-b),b+(x-a))$
+$R_{+180^\\circ,P(a,b)}$ atau $R_{-180^\\circ,P(a,b)}$: $(x,y) \\to (2a-x,2b-y)$
+$R_{+270^\\circ,P(a,b)}$ atau $R_{-90^\\circ,P(a,b)}$: $(x,y) \\to (a+(y-b),b-(x-a))$
+
+Komposisi rotasi dengan pusat yang sama dilakukan dengan menjumlahkan sudut-sudutnya secara aljabar:
+
+$$R_\\alpha \\circ R_\\beta=R_{\\alpha+\\beta}$$
+
+Contoh: rotasi $+90^\\circ$ lalu $-30^\\circ$ dengan pusat yang sama setara dengan satu rotasi $+60^\\circ$.`,
   },
   {
     heading: "E. Dilatasi (Perubahan Skala)",

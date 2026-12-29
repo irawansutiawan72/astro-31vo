@@ -757,7 +757,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             <Fragment key={lineIdx}>
                               {lineIdx > 0 && <br />}
                               {line.trim() === "[DIAGRAM]" ? (
-                                <div className={`my-2 min-w-0 max-w-full overflow-x-auto ${imageScale === "responsiveHalf" ? "tka-responsive-diagram" : imageScale === "half" ? "w-1/2 mx-auto" : ""}`}>{diagram}</div>
+                                <div className={`my-2 min-w-0 max-w-full overflow-x-auto ${imageScale === "responsiveHalf" ? "tka-responsive-diagram" : imageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={imageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>{diagram}</div>
                               ) : contentRenderer(line)}
                             </Fragment>
                           ))}
@@ -768,7 +768,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     {/* ── Optional diagram/image, placed after the statements ── */}
                     {!hasInlineVisual && diagram && (
                       <div className="px-5 pb-2 min-w-0 max-w-full overflow-x-auto">
-                        <div className={`min-w-0 max-w-full ${imageScale === "responsiveHalf" ? "tka-responsive-diagram" : imageScale === "half" ? "w-1/2 mx-auto" : ""}`}>{diagram}</div>
+                        <div className={`min-w-0 max-w-full ${imageScale === "responsiveHalf" ? "tka-responsive-diagram" : imageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={imageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>{diagram}</div>
                       </div>
                     )}
 
@@ -963,7 +963,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             ))}
                           </div>
                           {soal.pembahasanDiagram && (
-                            <div className="mt-4 overflow-x-auto">
+                            <div className={`mt-4 overflow-x-auto ${soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={soalImageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>
                               {soal.pembahasanDiagram}
                             </div>
                           )}
@@ -1131,7 +1131,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             if (trimmedLine === "[DIAGRAM]" && diagram) {
                               diagramInserted = true;
                               return (
-                                <div key={lineIdx} className={`${soal.diagramTight ? "my-0" : "my-2"} min-w-0 max-w-full overflow-x-auto`}>
+                                <div key={lineIdx} className={`${soal.diagramTight ? "my-0" : "my-2"} min-w-0 max-w-full overflow-x-auto ${soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={soalImageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>
                                   {diagram}
                                 </div>
                               );
@@ -1143,7 +1143,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                                 {!hasInlineVisual && !diagramInserted && diagram && /berikut/i.test(line) && (
                                   (() => {
                                     diagramInserted = true;
-                                   return <div className={`${soal.diagramTight ? "my-0" : "my-2"} min-w-0 max-w-full overflow-x-auto ${soalImageScale === "responsiveHalf" ? "tka-responsive-diagram" : soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`}>{diagram}</div>;
+                                   return <div className={`${soal.diagramTight ? "my-0" : "my-2"} min-w-0 max-w-full overflow-x-auto ${soalImageScale === "responsiveHalf" ? "tka-responsive-diagram" : soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={soalImageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>{diagram}</div>;
                                   })()
                                 )}
                               </Fragment>
@@ -1155,7 +1155,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
 
                     {diagramBeforeStatementsForQuestion && !diagramInserted && diagram && (
                       <div className="px-5 pb-2 min-w-0 max-w-full overflow-x-auto">
-                        <div className={`min-w-0 max-w-full ${soalImageScale === "responsiveHalf" ? "tka-responsive-diagram" : soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`}>{diagram}</div>
+                        <div className={`min-w-0 max-w-full ${soalImageScale === "responsiveHalf" ? "tka-responsive-diagram" : soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={soalImageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>{diagram}</div>
                       </div>
                     )}
 
@@ -1235,7 +1235,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                     {/* ── Optional diagram/image, placed after the statements ── */}
                     {!diagramBeforeStatementsForQuestion && !diagramInserted && diagram && (
                       <div className="px-5 pb-2 min-w-0 max-w-full overflow-x-auto">
-                         <div className={`min-w-0 max-w-full ${soalImageScale === "responsiveHalf" ? "tka-responsive-diagram" : soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`}>{diagram}</div>
+                         <div className={`min-w-0 max-w-full ${soalImageScale === "responsiveHalf" ? "tka-responsive-diagram" : soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={soalImageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>{diagram}</div>
                       </div>
                     )}
 
@@ -1524,7 +1524,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                             ))}
                           </div>
                           {soal.pembahasanDiagram && (
-                            <div className="mt-4 overflow-x-auto">
+                            <div className={`mt-4 overflow-x-auto ${soalImageScale === "half" ? "w-1/2 mx-auto" : ""}`} style={soalImageScale === "half" ? { width: "50%", marginInline: "auto" } : undefined}>
                               {soal.pembahasanDiagram}
                             </div>
                           )}

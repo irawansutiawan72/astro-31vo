@@ -3,19 +3,7 @@ import type { LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import { tkaTransformasiMateri } from "@/data/tkaTransformasiMateri";
 
-const materiImagesByHeading: Record<string, string> = {
-  "A. Definisi Transformasi": "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795907240/translasi-claw-machine_ajkc69.png",
-  "B. Translasi (Pergeseran)": "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795908223/cermin-refleksi_znmpyw.png",
-  "C. Refleksi (Pencerminan)": "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795912819/pontiac-rotasi_ghwwqs.png",
-};
-
-const materiSections = tkaTransformasiMateri.map((section) => {
-  const image = materiImagesByHeading[section.heading];
-  return {
-    ...section,
-    content: image ? `${section.content}\n\n[IMAGE:${image}]` : section.content,
-  };
-});
+const materiSections = tkaTransformasiMateri;
 
 const DilatasiSegitigaGrid = () => {
   const xMin = -4;
