@@ -444,7 +444,7 @@ const latihanDasar: LatihanSoal[] = [
   { no: 35, soal: "Kontraktor memprediksi pembuatan jembatan selesai dalam $40\\text{ hari}$ dengan $15\\text{ pekerja}$. Setelah $10\\text{ hari}$ bekerja, proyek terhenti selama $6\\text{ hari}$ akibat kendala cuaca. Jika proyek harus selesai tepat sesuai jadwal semula, berapa tambahan pekerja yang dibutuhkan?", options: ["A. $3\\text{ orang}$", "B. $4\\text{ orang}$", "C. $5\\text{ orang}$", "D. $6\\text{ orang}$"], jawaban: "B", pembahasan: "Sisa waktu ideal $= 40 - 10 = 30\\text{ hari}$.\nSisa waktu nyata $= 30 - 6 = 24\\text{ hari}$.\nBeban kerja tersisa $= 30 \\times 15 = 450\\text{ hari-orang}$.\nPekerja yang diperlukan $= \\frac{450}{24} = 18{,}75$ orang. Karena jumlah pekerja harus bilangan bulat dan seluruh pekerjaan harus selesai, dibulatkan ke atas menjadi 19 orang.\nTambahan $= 19 - 15 = 4\\text{ orang}$ → Jawaban B" },
 ];
 
-const soalDihapus = new Set([4, 19, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]);
+const soalDihapus = new Set([4, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]);
 
 const formatPembahasan = (soal: LatihanSoal) => {
   const answer = soal.jawaban
@@ -529,10 +529,52 @@ const contohSoal: LS[] = [
     jawaban: "B",
     pembahasan: "Konsep: Perbandingan Berbalik Nilai (waktu lebih singkat → pekerja lebih banyak).\nFormulasi: $\\frac{\\text{Pekerja}_1}{\\text{Pekerja}_2} = \\frac{\\text{Waktu}_2}{\\text{Waktu}_1}$\nPerhitungan: $\\frac{10}{x} = \\frac{8}{20}$\n$8x = 200$\n$x = 25$ pekerja → Jawaban B",
   },
+  {
+    no: 6,
+    type: "pgk",
+    soal: "Sebuah gedung direncanakan selesai dalam 36 hari oleh 15 pekerja. Setelah bekerja selama 18 hari, proyek berhenti selama 3 hari. Batas waktu pembangunan tetap 36 hari.\n\nPernyataan yang BENAR adalah ...",
+    pernyataan: [
+      "Total pekerjaan yang harus diselesaikan adalah 540 satuan kerja.",
+      "Pekerjaan yang selesai selama 18 hari pertama adalah 270 satuan kerja.",
+      "Setelah proyek berhenti, waktu yang tersisa sampai batas akhir adalah 15 hari.",
+      "Diperlukan tambahan 3 pekerja agar proyek selesai tepat waktu.",
+    ],
+    jawabanPGK: [0, 1, 2, 3],
+    pembahasan: "Anggap setiap pekerja menyelesaikan satu satuan kerja per hari.\n1. Total pekerjaan = $15\\times36=540$ satuan kerja.\n2. Pekerjaan 18 hari pertama = $15\\times18=270$ satuan kerja.\n3. Waktu tersisa = $36-18-3=15$ hari.\n4. Sisa pekerjaan = $540-270=270$ satuan kerja, sehingga diperlukan $270\\div15=18$ pekerja. Tambahan pekerja = $18-15=3$ orang.\n\nKeempat pernyataan benar.",
+  },
+  {
+    no: 7,
+    type: "pgk",
+    soal: "Perbandingan uang Ali dan Daryl adalah 3 : 4, sedangkan perbandingan uang Daryl dan Citra adalah 6 : 5. Uang Ali adalah Rp45.000,00.\n\nPernyataan yang BENAR adalah ...",
+    pernyataan: [
+      "Perbandingan uang Ali : Daryl : Citra setelah disamakan adalah 9 : 12 : 10.",
+      "Jumlah uang mereka bertiga adalah Rp150.000,00.",
+      "Uang Citra adalah Rp50.000,00.",
+      "Jumlah uang Daryl dan Citra adalah Rp115.000,00.",
+    ],
+    jawabanPGK: [0, 2],
+    pembahasan: "Samakan bagian Daryl pada kedua perbandingan: Ali : Daryl = 3 : 4 = 9 : 12, sedangkan Daryl : Citra = 6 : 5 = 12 : 10. Jadi Ali : Daryl : Citra = 9 : 12 : 10.\n\nAli mewakili 9 bagian dan nilainya Rp45.000,00, sehingga 1 bagian = Rp45.000,00 ÷ 9 = Rp5.000,00. Maka uang Daryl = $12\\times\\text{Rp}5.000,00=\\text{Rp}60.000,00$ dan uang Citra = $10\\times\\text{Rp}5.000,00=\\text{Rp}50.000,00$.\n\nJumlah ketiganya = Rp155.000,00, bukan Rp150.000,00. Jumlah uang Daryl dan Citra = Rp110.000,00, bukan Rp115.000,00. Jadi pernyataan (1) dan (3) benar.",
+  },
+  {
+    no: 8,
+    type: "pgk",
+    soal: "Sebuah denah kebun dibuat dengan skala 1 : 400. Ukuran kebun pada denah adalah 12 cm × 9 cm.\n\nPernyataan yang BENAR adalah ...",
+    pernyataan: [
+      "Panjang kebun sebenarnya adalah 48 m.",
+      "Lebar kebun sebenarnya adalah 36 m.",
+      "Luas kebun sebenarnya adalah 1.728 m².",
+      "Keliling kebun sebenarnya adalah 156 m.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    pembahasan: "Skala 1 : 400 berarti 1 cm pada denah mewakili 400 cm atau 4 m sebenarnya.\n1. Panjang sebenarnya = $12\\times4=48$ m.\n2. Lebar sebenarnya = $9\\times4=36$ m.\n3. Luas sebenarnya = $48\\times36=1.728$ m².\n4. Keliling sebenarnya = $2(48+36)=168$ m, bukan 156 m.\n\nJadi pernyataan (1), (2), dan (3) benar.",
+  },
 ];
 
+const nomorLatihanDihapus = new Set([7, 13, 17, 19, 20, 21, 23, 29]);
 const latihanPerbandinganTampil = latihanDasar
-  .filter((soal) => !new Set([12, 13]).has(soal.no))
+  .filter((soal) => !new Set([12, 13, 21, 22, 23]).has(soal.no))
+  .map((soal, index) => ({ ...soal, displayNo: index + 1 }))
+  .filter((soal) => soal.displayNo !== undefined && !nomorLatihanDihapus.has(soal.displayNo))
   .map((soal, index) => ({ ...soal, displayNo: index + 1 }));
 
 const PerbandinganPage = () => (
