@@ -147,7 +147,20 @@ const contohSoal: LatihanSoal[] = [
     soal: "Tentukan himpunan penyelesaian dari pertidaksamaan $\\dfrac{1}{3}x - 3 > \\dfrac{3}{5}x + 5$!",
     options: ["A. $x < -30$", "B. $x < -20$", "C. $x > -30$", "D. $x > -20$"],
     jawaban: "A",
-    pembahasan: "Kelompokkan variabel dan konstanta:\n$\\frac{1}{3}x - \\frac{3}{5}x > 5 + 3$\nSamakan penyebut ruas kiri:\n$\\left(\\frac{5 - 9}{15}\\right)x > 8$\n$-\\frac{4}{15}x > 8$\nKalikan kedua ruas dengan $-\\frac{15}{4}$ (tanda pertidaksamaan dibalik):\n$x < 8 \\times \\left(-\\frac{15}{4}\\right)$\n$x < -30$\nJawaban: A",
+    pembahasan: "KPK dari penyebut 3 dan 5 adalah 15. Kalikan semua suku di kedua ruas dengan 15 untuk menghilangkan penyebut:\n$15\\left(\\frac{1}{3}x - 3\\right) > 15\\left(\\frac{3}{5}x + 5\\right)$\n$5x - 45 > 9x + 75$\n$-4x > 120$\nBagi kedua ruas dengan $-4$. Karena dibagi bilangan negatif, tanda pertidaksamaan dibalik:\n$x < -30$\nJawaban: A",
+  },
+  {
+    no: 6,
+    type: "pgk",
+    soal: "Untuk pameran sekolah, Maya memiliki anggaran paling banyak Rp200.000,00. Ia perlu membayar biaya tetap Rp20.000,00 untuk menyewa meja dan Rp12.000,00 untuk bahan setiap model yang dibuat. Misalkan $x$ adalah banyak model yang dibuat. Pernyataan yang BENAR adalah ...",
+    pernyataan: [
+      "Model pertidaksamaannya adalah $12.000x + 20.000 \\leq 200.000$.",
+      "Maya dapat membuat paling banyak 15 model.",
+      "Jika Maya membuat 16 model, biaya seluruhnya Rp212.000,00.",
+      "Jika Maya membuat 10 model, sisa anggarannya Rp70.000,00.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    pembahasan: "Biaya total terdiri dari biaya bahan dan sewa meja. Karena anggaran paling banyak Rp200.000,00, modelnya $12.000x+20.000\\leq200.000$.\nKurangi kedua ruas dengan Rp20.000,00: $12.000x\\leq180.000$. Bagi dengan Rp12.000,00: $x\\leq15$. Jadi Maya dapat membuat paling banyak 15 model.\n\n1. Model pertidaksamaan sesuai dengan informasi soal. BENAR.\n2. Batas maksimum $x=15$. BENAR.\n3. Untuk 16 model, biaya $=16(12.000)+20.000=212.000$. BENAR.\n4. Untuk 10 model, biaya $=10(12.000)+20.000=140.000$, sehingga sisa anggaran $=200.000-140.000=60.000$, bukan Rp70.000,00. SALAH.\n\nJawaban: Pernyataan (1), (2), dan (3).",
   },
 ];
 
@@ -462,6 +475,19 @@ const soalTkaGarisBilangan: LatihanSoal = {
   sourceLabel: "TKA Matematika 2026",
 };
 latihanDasarDiurutkan.splice(9, 0, soalTkaGarisBilangan);
+latihanDasarDiurutkan.push({
+  no: 20,
+  type: "pgk",
+  soal: "Rafi memiliki uang Rp180.000,00 untuk membeli buku tulis. Harga satu buku tulis Rp12.000,00. Misalkan $x$ adalah banyak buku tulis yang dibeli. Pernyataan yang BENAR adalah ...",
+  pernyataan: [
+    "Model pertidaksamaannya adalah $12.000x \\leq 180.000$.",
+    "Rafi dapat membeli paling banyak 15 buku tulis.",
+    "Uang Rafi cukup untuk membeli 16 buku tulis.",
+    "Jika Rafi membeli 10 buku tulis, uangnya tersisa Rp60.000,00.",
+  ],
+  jawabanPGK: [0, 1, 3],
+  pembahasan: "Misalkan $x$ adalah banyak buku tulis. Harga totalnya $12.000x$ dan tidak boleh melebihi uang Rafi, sehingga $12.000x\\leq180.000$. Bagi kedua ruas dengan 12.000, diperoleh $x\\leq15$. Karena jumlah buku harus bilangan bulat, Rafi dapat membeli paling banyak 15 buku.\n\n1. Model pertidaksamaan $12.000x\\leq180.000$ benar.\n2. Jumlah maksimum 15 buku benar.\n3. Harga 16 buku $=16\\times12.000=192.000$, lebih besar dari uang Rafi, jadi pernyataan salah.\n4. Harga 10 buku $=10\\times12.000=120.000$, sehingga sisa uang $=180.000-120.000=60.000$. Pernyataan benar.\n\nJawaban: Pernyataan (1), (2), dan (4).",
+});
 
 const latihanDasarBernomor: LatihanSoal[] = latihanDasarDiurutkan.map((soal, index) => ({
   ...soal,

@@ -19,7 +19,7 @@ const contohSoal: LatihanSoal[] = [
   },
   {
     no: 2, type: "pgk",
-    soal: "Cermati beberapa bentuk pemfaktoran aljabar berikut!\nManakah dari pemfaktoran di atas yang bernilai benar?",
+    soal: "Cermati beberapa bentuk pemfaktoran aljabar berikut!\nManakah dari pemfaktoran di bawah yang bernilai benar?",
     pernyataan: [
       "(i) $9x^2 - 16 = (3x - 4)(3x + 4)$",
       "(ii) $3x^2 + 5x - 2 = (3x - 1)(x - 2)$",
@@ -31,16 +31,17 @@ const contohSoal: LatihanSoal[] = [
   },
   {
     no: 3, type: "pgkbs",
-    soal: "TKA Matematika 2026 — Diketahui bentuk aljabar berikut: $2ab-b^2+3a^2b+ab^2-5$. Tentukan Benar atau Salah pada setiap pernyataan berikut!",
+    sourceLabel: "TKA Matematika 2026 —",
+    soal: "Diketahui bentuk aljabar berikut: $2ab-b^2+3a^2b+ab^2-5$. Tentukan Benar atau Salah pada setiap pernyataan berikut!",
     pernyataan: ["Terdapat 2 variabel yaitu a dan b.", "Konstanta pada bentuk aljabar tersebut adalah 5.", "Bilangan 2, −1, 3, dan 1 merupakan koefisien."],
     jawabanBS: ["B", "S", "B"],
     pembahasan: "Variabelnya adalah a dan b. Konstanta adalah −5, sehingga pernyataan kedua salah. Koefisien suku-sukunya adalah 2, −1, 3, dan 1.",
   },
   {
     no: 4, type: "pg",
-    soal: "Di sekeliling taman kota tersebut akan dipasang pagar kawat pembatas setinggi $2$ m. Jika panjang taman diketahui $15$ m dan harga kawat pembatas adalah Rp15.000/m², hitung total biaya pembelian kawat yang dibutuhkan!",
-    options: ["A. Rp1.200.000", "B. Rp1.320.000", "C. Rp1.440.000", "D. Rp1.560.000"], jawaban: "D",
-    pembahasan: "Dari $p=2x+3=15$, diperoleh $x=6$. Lebar $l=2(6)-1=11$ m.\n\nKeliling $=2(15+11)=52$ m. Luas kawat $=52\\times2=104$ m².\n\nTotal biaya $=104\\times$ Rp15.000 = Rp1.560.000.\n\nJawaban: D",
+    soal: "Sebuah kebun berbentuk persegi panjang memiliki panjang $(3x+2)$ m dan lebar $(x-1)$ m. Jika keliling kebun dinyatakan dengan $K=2(p+l)$, persamaan aljabar paling sederhana yang menyatakan keliling kebun adalah ...",
+    options: ["A. $K=8x+2$", "B. $K=8x+1$", "C. $K=4x+2$", "D. $K=6x+2$"], jawaban: "A",
+    pembahasan: "Substitusikan $p=3x+2$ dan $l=x-1$ ke rumus keliling:\n$K=2((3x+2)+(x-1))$\n$K=2(4x+1)$\n$K=8x+2$.\n\nJadi, persamaan aljabar paling sederhana untuk keliling kebun adalah $K=8x+2$ → Jawaban A.",
   },
   {
     no: 5, type: "pg",
@@ -49,6 +50,14 @@ const contohSoal: LatihanSoal[] = [
     pembahasan: "Pembilang: $3x^2-7x-6=(3x+2)(x-3)$. Penyebut: $9x^2-4=(3x-2)(3x+2)$.\n\nMaka $$\\frac{(3x+2)(x-3)}{(3x-2)(3x+2)}=\\frac{x-3}{3x-2}$$\n\nJawaban: A",
   },
 ];
+
+const urutanContohSoal = [1, 3, 4, 2, 5];
+const contohSoalByNomor = new Map(contohSoal.map((soal) => [soal.no, soal]));
+const contohSoalTerurut = urutanContohSoal.map((nomorAsal, index) => {
+  const soal = contohSoalByNomor.get(nomorAsal);
+  if (!soal) throw new Error(`Contoh soal nomor ${nomorAsal} tidak ditemukan.`);
+  return { ...soal, no: index + 1 };
+});
 
 // ─── Latihan Soal — 20 soal: PG, PG Kompleks (4 pernyataan), dan PG Benar-Salah (3 pernyataan) ───
 // Pola: PG (1,4,7,...) · PGK (2,5,8,...) · PGKBS (3,6,9,...).
@@ -424,7 +433,7 @@ const AljabarPage = () => (
     title="BENTUK ALJABAR"
     backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
-    contohSoal={contohSoal}
+    contohSoal={contohSoalTerurut}
     latihanDasar={latihanDasarAljabarDenganSoalTka}
   />
 );

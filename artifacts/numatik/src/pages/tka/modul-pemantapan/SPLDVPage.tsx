@@ -111,7 +111,7 @@ const contohSoal: LatihanSoal[] = [
   // ── Soal 3 — PGKBS (bacaan: Toko Busana Indah) ──────────────────────────────
   {
     no: 3, type: "pgkbs",
-    soal: "📖 Bacaan (untuk Soal 3 dan 4)\nIbu Sarah membeli 3 potong kemeja dan 2 potong celana di toko \"Busana Indah\" seharga Rp450.000,00. Ibu Maya membeli 2 potong kemeja dan 1 potong celana di toko yang sama seharga Rp260.000,00. Ibu Rini berniat membeli 4 potong kemeja dan 3 potong celana di toko tersebut.\n\nBerdasarkan teks di atas, tentukan kategorisasi Tepat atau Tidak Tepat untuk setiap pernyataan berikut!",
+    soal: "📖 Bacaan (untuk Soal 7 dan 8)\nIbu Sarah membeli 3 potong kemeja dan 2 potong celana di toko \"Busana Indah\" seharga Rp450.000,00. Ibu Maya membeli 2 potong kemeja dan 1 potong celana di toko yang sama seharga Rp260.000,00. Ibu Rini berniat membeli 4 potong kemeja dan 3 potong celana di toko tersebut.\n\nBerdasarkan teks di atas, tentukan kategorisasi Tepat atau Tidak Tepat untuk setiap pernyataan berikut!",
     pernyataan: [
       "Harga satu potong kemeja di toko \"Busana Indah\" adalah Rp70.000,00.",
       "Harga dua potong celana di toko \"Busana Indah\" adalah Rp240.000,00.",
@@ -124,7 +124,7 @@ const contohSoal: LatihanSoal[] = [
   // ── Soal 4 — PG (lanjutan bacaan Toko Busana Indah) ─────────────────────────
   {
     no: 4, type: "pg",
-    soal: "Berdasarkan bacaan pada Soal 3, apabila Ibu Rini hendak melunasi belanjaannya sebesar Rp640.000,00 menggunakan pecahan uang Rp100.000,00, berapa lembar uang kertas yang minimal harus ia bayarkan?",
+    soal: "Berdasarkan bacaan pada Soal 7, apabila Ibu Rini hendak melunasi belanjaannya sebesar Rp640.000,00 menggunakan pecahan uang Rp100.000,00, berapa lembar uang kertas yang minimal harus ia bayarkan?",
     options: [
       "A. 6 lembar",
       "B. 7 lembar",
@@ -148,7 +148,74 @@ const contohSoal: LatihanSoal[] = [
     jawaban: "A",
     pembahasan: "Misalkan $a = \\dfrac{1}{x}$ dan $b = \\dfrac{1}{y}$, sehingga:\n$a + 3b = \\dfrac{5}{6} \\implies 6a + 18b = 5 \\quad\\text{--- (1)}$\n$3a - b = \\dfrac{1}{2} \\implies 6a - 2b = 1 \\quad\\text{--- (2)}$\nEliminasi variabel $a$ dengan (1) $-$ (2):\n$$20b = 4 \\implies b = \\frac{1}{5}$$\nSubstitusi $b = \\dfrac{1}{5}$ ke (2):\n$$6a - \\frac{2}{5} = 1 \\implies 6a = \\frac{7}{5} \\implies a = \\frac{7}{30}$$\nKembalikan ke variabel asli: $x = \\dfrac{1}{a} = \\dfrac{30}{7}$ dan $y = \\dfrac{1}{b} = 5$.\nJadi penyelesaiannya adalah $\\left(\\dfrac{30}{7}, 5\\right)$ → Jawaban A.",
   },
+  {
+    no: 6, type: "pgkbs",
+    soal: "Di sebuah tempat parkir terdapat sepeda motor dan mobil. Jumlah kendaraan adalah 38, sedangkan jumlah seluruh rodanya 112. Tarif parkir satu sepeda motor Rp3.000,00 dan satu mobil Rp7.000,00. Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+    pernyataan: [
+      "Banyak sepeda motor di tempat parkir adalah 20.",
+      "Banyak mobil di tempat parkir adalah 20.",
+      "Jumlah uang parkir yang diterima adalah Rp186.000,00.",
+    ],
+    jawabanBS: ["B", "S", "B"],
+    pembahasan: "Misalkan $m$ = banyak sepeda motor dan $c$ = banyak mobil.\nModel SPLDV:\n$m+c=38$ (jumlah kendaraan)\n$2m+4c=112$ (jumlah roda)\n\nMetode campuran:\nKalikan persamaan pertama dengan 2: $2m+2c=76$. Kurangkan dari persamaan kedua:\n$$(2m+4c)-(2m+2c)=112-76 \\Rightarrow 2c=36 \\Rightarrow c=18.$$\nSubstitusikan $c=18$ ke $m+c=38$: $m+18=38$, sehingga $m=20$.\n\n1. Sepeda motor ada 20. BENAR.\n2. Mobil ada 18, bukan 20. SALAH.\n3. Uang parkir $=20(3.000)+18(7.000)=60.000+126.000=\\text{Rp}186.000,00$. BENAR.\n\nJawaban: Benar, Salah, Benar.",
+  },
+  {
+    no: 7, type: "pgk",
+    soal: "Empat tahun yang lalu, usia paman Ricky adalah 4 kali usia Ricky saat itu. Empat tahun yang akan datang, usia paman Ricky menjadi 2 kali usia Ricky saat itu. Pernyataan yang BENAR adalah ...",
+    pernyataan: [
+      "Usia paman Ricky saat ini adalah 20 tahun.",
+      "Usia Ricky saat ini adalah 10 tahun.",
+      "Empat tahun yang lalu Ricky berusia 4 tahun dan pamannya 16 tahun.",
+      "Empat tahun yang akan datang Ricky berusia 12 tahun dan pamannya 24 tahun.",
+    ],
+    jawabanPGK: [0, 2, 3],
+    pembahasan: "Misalkan $r$ = usia Ricky saat ini dan $p$ = usia pamannya saat ini.\nEmpat tahun lalu: $p-4=4(r-4)$, sehingga $p=4r-12$.\nEmpat tahun yang akan datang: $p+4=2(r+4)$, sehingga $p=2r+4$.\n\nMetode campuran: samakan kedua bentuk $p$:\n$4r-12=2r+4 \\Rightarrow 2r=16 \\Rightarrow r=8$.\nSubstitusikan $r=8$ ke $p=2r+4$: $p=2(8)+4=20$.\n\n1. Usia paman 20 tahun. BENAR.\n2. Usia Ricky 8 tahun, bukan 10 tahun. SALAH.\n3. Empat tahun lalu Ricky berusia 4 tahun dan pamannya 16 tahun; $16=4\\times4$. BENAR.\n4. Empat tahun yang akan datang Ricky berusia 12 tahun dan pamannya 24 tahun; $24=2\\times12$. BENAR.\n\nJawaban: Pernyataan (1), (3), dan (4).",
+  },
+  {
+    no: 8, type: "pg",
+    soal: "Tentukan penyelesaian SPLDV berikut dengan $(x,y)$:\n$$\\frac{x}{2}+\\frac{y}{3}=3 \\qquad \\text{dan} \\qquad \\frac{x}{4}-\\frac{y}{2}=-\\frac{1}{2}$$",
+    options: [
+      "A. $(4,3)$",
+      "B. $(3,4)$",
+      "C. $(-4,3)$",
+      "D. $(4,-3)$",
+    ],
+    jawaban: "A",
+    pembahasan: "Hilangkan penyebut pada setiap persamaan dengan mengalikan kedua ruas dengan KPK penyebutnya.\n\nPersamaan (1), KPK dari 2 dan 3 adalah 6:\n$6\\left(\\frac{x}{2}+\\frac{y}{3}\\right)=6(3) \\Rightarrow 3x+2y=18$.\n\nPersamaan (2), KPK dari 4 dan 2 adalah 4:\n$4\\left(\\frac{x}{4}-\\frac{y}{2}\\right)=4\\left(-\\frac{1}{2}\\right) \\Rightarrow x-2y=-2$.\n\nMetode campuran: jumlahkan kedua persamaan untuk mengeliminasi $y$:\n$$(3x+2y)+(x-2y)=18+(-2) \\Rightarrow 4x=16 \\Rightarrow x=4.$$\nSubstitusikan $x=4$ ke persamaan $x-2y=-2$:\n$4-2y=-2 \\Rightarrow -2y=-6 \\Rightarrow y=3$.\n\nJadi, penyelesaiannya adalah $(x,y)=(4,3)$ → Jawaban A.",
+  },
+  {
+    no: 9, type: "pg",
+    soal: "Di koperasi sekolah, Sinta membeli 2 buku tulis dan 3 pulpen seharga Rp19.000,00. Raka membeli 4 buku tulis dan 1 pulpen seharga Rp23.000,00. Jika $x$ menyatakan harga satu buku tulis dan $y$ menyatakan harga satu pulpen, model SPLDV yang sesuai adalah ...",
+    options: [
+      "A. $2x+3y=19.000$ dan $4x+y=23.000$",
+      "B. $3x+2y=19.000$ dan $x+4y=23.000$",
+      "C. $2x+3y=23.000$ dan $4x+y=19.000$",
+      "D. $2x+y=19.000$ dan $4x+3y=23.000$",
+    ],
+    jawaban: "A",
+    pembahasan: "Misalkan $x$ = harga satu buku tulis dan $y$ = harga satu pulpen.\nPembelian Sinta terdiri dari 2 buku tulis dan 3 pulpen, sehingga $2x+3y=19.000$.\nPembelian Raka terdiri dari 4 buku tulis dan 1 pulpen, sehingga $4x+y=23.000$.\nJadi, model SPLDV yang sesuai adalah $2x+3y=19.000$ dan $4x+y=23.000$ → Jawaban A.",
+  },
+  {
+    no: 10, type: "pg",
+    soal: "Diketahui $m$ dan $n$ merupakan bilangan real. Sistem persamaan linear $3x+my=17$ dan $nx-2y=12$ mempunyai penyelesaian $(x,y)=(2,1)$. Nilai dari $m+n$ adalah ...",
+    options: [
+      "A. $14$",
+      "B. $16$",
+      "C. $18$",
+      "D. $20$",
+    ],
+    jawaban: "C",
+    pembahasan: "Substitusikan $x=2$ dan $y=1$ ke persamaan pertama:\n$3(2)+m(1)=17 \\Rightarrow 6+m=17 \\Rightarrow m=11$.\nSubstitusikan $x=2$ dan $y=1$ ke persamaan kedua:\n$n(2)-2(1)=12 \\Rightarrow 2n-2=12 \\Rightarrow 2n=14 \\Rightarrow n=7$.\nJadi, $m+n=11+7=18$ → Jawaban C.",
+  },
 ];
+
+const urutanContohSoal = [1, 2, 8, 5, 9, 6, 3, 4, 7, 10];
+const contohSoalByNomor = new Map(contohSoal.map((soal) => [soal.no, soal]));
+const contohSoalTerurut = urutanContohSoal.map((nomorAsal, index) => {
+  const soal = contohSoalByNomor.get(nomorAsal);
+  if (!soal) throw new Error(`Contoh soal nomor ${nomorAsal} tidak ditemukan.`);
+  return { ...soal, no: index + 1 };
+});
 
 const materiSections: MateriSection[] = [
   { heading: "A. Persamaan Linear Dua Variabel (PLDV)", content: `Bentuk umum PLDV: $ax + by = c$ dengan $a, b \\neq 0$, variabel x dan y.` },
@@ -662,7 +729,7 @@ const SPLDVPage = () => (
     title="SISTEM PERSAMAAN LINEAR DUA VARIABEL"
     backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
-    contohSoal={contohSoal}
+    contohSoal={contohSoalTerurut}
     latihanDasar={latihanDasarSPLDVDenganTambahanDitukarNomor}
   />
 );

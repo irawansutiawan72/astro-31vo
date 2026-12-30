@@ -273,7 +273,7 @@ const latihanDasarGrouped: LatihanSoal[] = urutanLatihanBerdasarkanSubmateri.map
   return { ...soal, no: index + 1 };
 });
 
-const contohSoal: LatihanSoal[] = [
+const contohSoalAwal: LatihanSoal[] = [
   {
     no: 1,
     type: "pg",
@@ -322,7 +322,100 @@ const contohSoal: LatihanSoal[] = [
     jawaban: "A",
     pembahasan: "Geser tanda koma 5 tempat ke kanan hingga koefisien berada antara 1 dan 10.\n$0{,}000035 = 3{,}5 \\times 10^{-5}$.",
   },
+  {
+    no: 7,
+    type: "pg",
+    soal: "Dalam sebuah teka-teki matematika, nilai ekspresi $(-3)^3+(-3)^2+(-3)^1+(-3)^0$ adalah ...",
+    options: ["A. $-20$", "B. $-22$", "C. $-28$", "D. $20$"],
+    jawaban: "A",
+    pembahasan: "Hitung setiap pangkat dengan memperhatikan tanda negatif pada basis.\n$(-3)^3=-27$, $(-3)^2=9$, $(-3)^1=-3$, dan $(-3)^0=1$.\nJumlahnya $=-27+9-3+1=-20$. Jadi jawabannya A.",
+  },
+  {
+    no: 8,
+    type: "pg",
+    soal: "Bentuk sederhana dari $\\frac{5^3\\times5^{-4}}{5^{-2}}$ adalah ...",
+    options: ["A. $\\frac{1}{5}$", "B. 5", "C. 25", "D. 125"],
+    jawaban: "B",
+    pembahasan: "Gunakan sifat pembagian bilangan berpangkat dengan basis sama: pangkat dikurangkan.\n$\\frac{5^3\\times5^{-4}}{5^{-2}}=5^{3+(-4)-(-2)}=5^1=5$. Jadi jawabannya B.",
+  },
+  {
+    no: 9,
+    type: "pg",
+    soal: "Bentuk sederhana dari $\\frac{5}{2\\sqrt{3}-\\sqrt{2}}$ adalah ...",
+    options: [
+      "A. $\\frac{2\\sqrt{3}+\\sqrt{2}}{2}$",
+      "B. $\\frac{2\\sqrt{3}-\\sqrt{2}}{2}$",
+      "C. $2\\sqrt{3}+\\sqrt{2}$",
+      "D. $\\frac{2\\sqrt{3}+\\sqrt{2}}{10}$",
+    ],
+    jawaban: "A",
+    pembahasan: "Kalikan pembilang dan penyebut dengan bentuk sekawan $2\\sqrt{3}+\\sqrt{2}$.\n$\\frac{5}{2\\sqrt{3}-\\sqrt{2}}\\times\\frac{2\\sqrt{3}+\\sqrt{2}}{2\\sqrt{3}+\\sqrt{2}}=\\frac{5(2\\sqrt{3}+\\sqrt{2})}{(2\\sqrt{3})^2-(\\sqrt{2})^2}$.\nPenyebutnya $12-2=10$, sehingga hasilnya $\\frac{5(2\\sqrt{3}+\\sqrt{2})}{10}=\\frac{2\\sqrt{3}+\\sqrt{2}}{2}$. Jadi jawabannya A.",
+  },
+  {
+    no: 10,
+    type: "pg",
+    soal: "Sederhanakan bentuk $\\frac{12a^5b^{-2}}{3a^{-2}b^4}$.",
+    options: [
+      "A. $\\frac{4a^7}{b^6}$",
+      "B. $4a^3b^2$",
+      "C. $\\frac{4a^3}{b^6}$",
+      "D. $\\frac{4a^7}{b^2}$",
+    ],
+    jawaban: "A",
+    pembahasan: "Bagi koefisien, lalu kurangkan pangkat untuk setiap variabel dengan basis yang sama.\n$\\frac{12a^5b^{-2}}{3a^{-2}b^4}=4a^{5-(-2)}b^{-2-4}=4a^7b^{-6}=\\frac{4a^7}{b^6}$. Jadi jawabannya A.",
+  },
+  {
+    no: 11,
+    type: "pg",
+    soal: "Sebuah motif ubin menggunakan ekspresi $\\sqrt{27}+\\sqrt{12}-\\sqrt{75}+\\sqrt{48}$. Bentuk sederhananya adalah ...",
+    options: ["A. $2\\sqrt{3}$", "B. $4\\sqrt{3}$", "C. $6\\sqrt{3}$", "D. $14\\sqrt{3}$"],
+    jawaban: "B",
+    pembahasan: "Sederhanakan setiap akar menjadi suku sejenis.\n$\\sqrt{27}=3\\sqrt{3}$, $\\sqrt{12}=2\\sqrt{3}$, $\\sqrt{75}=5\\sqrt{3}$, dan $\\sqrt{48}=4\\sqrt{3}$.\nMaka $3\\sqrt{3}+2\\sqrt{3}-5\\sqrt{3}+4\\sqrt{3}=(3+2-5+4)\\sqrt{3}=4\\sqrt{3}$. Jadi jawabannya B.",
+  },
+  {
+    no: 12,
+    type: "pgkbs",
+    soal: "Di sebuah kota terjadi penyebaran virus dengan pola eksponensial. Pada awalnya terdapat 12 orang yang terinfeksi, dan jumlahnya menjadi dua kali lipat setiap minggu. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
+    pernyataan: [
+      "Model matematis jumlah orang yang terinfeksi setelah $t$ minggu adalah $N(t)=12\\times2^t$.",
+      "Setelah 4 minggu, jumlah orang yang terinfeksi adalah 192 orang.",
+      "Setelah 7 minggu, jumlah orang yang terinfeksi adalah 768 orang.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Jumlah orang terinfeksi berlipat dua setiap minggu, sehingga modelnya $N(t)=12\\times2^t$.\n1. Model tersebut sesuai dengan jumlah awal 12 orang dan faktor penggandaan 2. BENAR.\n2. $N(4)=12\\times2^4=12\\times16=192$ orang. BENAR.\n3. $N(7)=12\\times2^7=12\\times128=1.536$ orang, bukan 768. SALAH.\nJawaban: Benar, Benar, Salah.",
+  },
+  {
+    no: 13,
+    type: "pgkbs",
+    soal: "Sebuah kebun berbentuk persegi panjang memiliki panjang $\\sqrt{192}$ meter dan lebar $2\\sqrt{75}$ meter. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut.",
+    gambar: (
+      <svg viewBox="0 0 640 300" className="my-3 w-full rounded-xl border border-border bg-background p-3" role="img" aria-label="Diagram kebun persegi panjang dengan panjang akar 192 meter dan lebar 2 akar 75 meter">
+        <rect x="150" y="95" width="320" height="135" rx="8" fill="#dcfce7" stroke="#16a34a" strokeWidth="3" />
+        <text x="310" y="170" textAnchor="middle" fontSize="22" fontWeight="700" fill="#166534">KEBUN</text>
+        <line x1="150" y1="70" x2="470" y2="70" stroke="#166534" strokeWidth="2" />
+        <path d="M150 70l12-6v12zM470 70l-12-6v12z" fill="#166534" />
+        <line x1="495" y1="95" x2="495" y2="230" stroke="#166534" strokeWidth="2" />
+        <path d="M495 95l-6 12h12zM495 230l-6-12h12z" fill="#166534" />
+        <text x="310" y="55" textAnchor="middle" fontSize="20" fontWeight="700" fill="#166534">√192 m</text>
+        <text x="535" y="165" textAnchor="middle" fontSize="20" fontWeight="700" fill="#166534" transform="rotate(90 535 165)">2√75 m</text>
+      </svg>
+    ),
+    pernyataan: [
+      "Bentuk sederhana dari $\\sqrt{192}$ adalah $8\\sqrt{3}$.",
+      "Luas kebun tersebut adalah $80\\sqrt{3}$ m².",
+      "Keliling kebun tersebut adalah $36\\sqrt{3}$ meter.",
+    ],
+    jawabanBS: ["B", "S", "B"],
+    pembahasan: "Sederhanakan panjang dan lebar kebun: $\\sqrt{192}=\\sqrt{64\\times3}=8\\sqrt{3}$ m dan $2\\sqrt{75}=2\\sqrt{25\\times3}=10\\sqrt{3}$ m.\n1. Pernyataan (1) benar.\n2. Luas kebun $=(8\\sqrt{3})(10\\sqrt{3})=80\\times3=240$ m², bukan $80\\sqrt{3}$ m². Pernyataan (2) salah.\n3. Keliling kebun $=2(8\\sqrt{3}+10\\sqrt{3})=36\\sqrt{3}$ m. Pernyataan (3) benar.\nJawaban: Benar, Salah, Benar.",
+  },
 ];
+
+const contohSoalTersisa = contohSoalAwal.filter((soal) => !new Set([1, 3, 4]).has(soal.no));
+const contohSoal: LatihanSoal[] = [
+  ...contohSoalTersisa.slice(0, 2),
+  ...contohSoalTersisa.slice(3),
+  contohSoalTersisa[2],
+].map((soal, index) => ({ ...soal, no: index + 1 }));
 
 const BilanganBerpangkatIrasionalPage = () => (
   <TKAPemantapanLayout

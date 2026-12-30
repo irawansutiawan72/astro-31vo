@@ -46,7 +46,7 @@ export interface LatihanSoal {
   diagramTight?: boolean;
   /** Render this question's fallback diagram before its statement list. */
   diagramBeforeStatements?: boolean;
-  /** Optional source label displayed on exercise questions. */
+  /** Optional source label displayed beside the number on question cards. */
   sourceLabel?: string;
   /** Optional table or visual to show inside the example-question explanation. */
   pembahasanDiagram?: React.ReactNode;
@@ -770,6 +770,16 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                           }}>
                           {typeBadge.label}
                         </span>
+                        {soal.sourceLabel && (
+                          <span
+                            className="ml-1 inline-flex max-w-[150px] items-center rounded-full px-2 py-0.5 text-[9px] font-bold font-display mb-1.5"
+                            style={isLightTheme
+                              ? { background: "#ecfeff", border: "1px solid #a5f3fc", color: "#155e75" }
+                              : { background: "rgba(6,182,212,0.12)", border: "1px solid rgba(34,211,238,0.3)", color: "#a5f3fc" }}
+                          >
+                            {soal.sourceLabel}
+                          </span>
+                        )}
                         <div className="font-body text-sm leading-relaxed" style={{ color: isLightTheme ? "var(--text-primary)" : "rgba(255,255,255,0.9)" }}>
                           {soal.soal.split('\n').map((line, lineIdx) => (
                             <Fragment key={lineIdx}>
