@@ -533,6 +533,121 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   },
 ];
 
+type GrafikOpsiNo7Props = {
+  line: { x1: number; y1: number; x2: number; y2: number };
+  xIntercept: string;
+  xInterceptX: number;
+  yIntercept: string;
+  yInterceptY: number;
+};
+
+const GrafikOpsiNo7 = ({ line, xIntercept, xInterceptX, yIntercept, yInterceptY }: GrafikOpsiNo7Props) => (
+  <svg viewBox="0 0 220 210" width="160" height="150" role="img" aria-label="Grafik pilihan persamaan garis">
+    <line x1="12" y1="105" x2="204" y2="105" stroke="#3B82F6" strokeWidth="1.5" />
+    <polygon points="208,105 200,101 200,109" fill="#3B82F6" />
+    <line x1="100" y1="198" x2="100" y2="12" stroke="#3B82F6" strokeWidth="1.5" />
+    <polygon points="100,8 96,16 104,16" fill="#3B82F6" />
+    <text x="207" y="110" fill="var(--icon-color)" fontSize="10">x</text>
+    <text x="104" y="14" fill="var(--icon-color)" fontSize="10">y</text>
+    <text x="88" y="118" fill="var(--icon-color)" fontSize="9">0</text>
+    <line {...line} stroke="#c2410c" strokeWidth="2.5" />
+    <circle cx={xInterceptX} cy="105" r="3" fill="#c2410c" />
+    <circle cx="100" cy={yInterceptY} r="3" fill="#c2410c" />
+    <text x={xInterceptX - 8} y="120" fill="var(--icon-color)" fontSize="8">{xIntercept}</text>
+    <text x="103" y={yInterceptY + 3} fill="var(--icon-color)" fontSize="8">{yIntercept}</text>
+  </svg>
+);
+
+const GrafikPembahasanContoh6 = () => (
+  <svg viewBox="0 0 420 260" width="100%" height="220" role="img" aria-label="Grafik garis k: y sama dengan negatif setengah x ditambah 4">
+    <line x1="40" y1="210" x2="380" y2="210" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="386,210 376,205 376,215" fill="#3B82F6" />
+    <line x1="100" y1="240" x2="100" y2="20" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="100,14 95,24 105,24" fill="#3B82F6" />
+    <text x="390" y="215" fill="var(--icon-color)" fontSize="14">x</text>
+    <text x="106" y="22" fill="var(--icon-color)" fontSize="14">y</text>
+    <text x="86" y="226" fill="var(--icon-color)" fontSize="12">0</text>
+    <line x1="50" y1="10" x2="350" y2="250" stroke="#c2410c" strokeWidth="3" />
+    <circle cx="100" cy="50" r="4" fill="#c2410c" />
+    <circle cx="300" cy="210" r="4" fill="#c2410c" />
+    <text x="108" y="45" fill="var(--icon-color)" fontSize="12">(0, 4)</text>
+    <text x="302" y="202" fill="var(--icon-color)" fontSize="12">(8, 0)</text>
+    <text x="322" y="230" fill="#c2410c" fontSize="14" fontWeight="bold">k</text>
+  </svg>
+);
+
+const GrafikContohNo9 = () => (
+  <svg viewBox="0 0 480 320" width="100%" height="250" role="img" aria-label="Garis m memotong sumbu-x di 6 dan sumbu-y di 4">
+    <line x1="40" y1="230" x2="440" y2="230" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="446,230 436,225 436,235" fill="#3B82F6" />
+    <line x1="120" y1="290" x2="120" y2="25" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="120,19 115,29 125,29" fill="#3B82F6" />
+    <text x="450" y="235" fill="var(--icon-color)" fontSize="14">x</text>
+    <text x="126" y="27" fill="var(--icon-color)" fontSize="14">y</text>
+    <text x="105" y="247" fill="var(--icon-color)" fontSize="12">0</text>
+    <line x1="60" y1="70" x2="420" y2="310" stroke="#c2410c" strokeWidth="3" />
+    <circle cx="120" cy="110" r="4" fill="#c2410c" />
+    <circle cx="300" cy="230" r="4" fill="#c2410c" />
+    <text x="128" y="103" fill="var(--icon-color)" fontSize="12">4</text>
+    <text x="293" y="250" fill="var(--icon-color)" fontSize="12">6</text>
+    <text x="244" y="180" fill="#c2410c" fontSize="15" fontWeight="bold">m</text>
+  </svg>
+);
+
+const GrafikContohNo10 = () => (
+  <svg viewBox="0 0 420 280" width="100%" height="230" role="img" aria-label="Garis g dan garis h yang tegak lurus">
+    <line x1="35" y1="180" x2="390" y2="180" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="396,180 386,175 386,185" fill="#3B82F6" />
+    <line x1="180" y1="255" x2="180" y2="20" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="180,14 175,24 185,24" fill="#3B82F6" />
+    <text x="398" y="185" fill="var(--icon-color)" fontSize="13">x</text>
+    <text x="186" y="24" fill="var(--icon-color)" fontSize="13">y</text>
+    <text x="166" y="197" fill="var(--icon-color)" fontSize="11">0</text>
+    <line x1="105" y1="200" x2="240" y2="20" stroke="#c2410c" strokeWidth="3" />
+    <line x1="110" y1="97.5" x2="340" y2="270" stroke="#7c3aed" strokeWidth="3" />
+    <path d="M 156 132 L 163.2 122.4 L 172.8 129.6 L 165.6 139.2 Z" fill="none" stroke="var(--icon-color)" strokeWidth="1.5" />
+    <circle cx="120" cy="180" r="4" fill="#c2410c" />
+    <circle cx="180" cy="100" r="4" fill="#c2410c" />
+    <circle cx="220" cy="180" r="4" fill="#7c3aed" />
+    <text x="108" y="199" fill="var(--icon-color)" fontSize="11">(-3, 0)</text>
+    <text x="184" y="94" fill="var(--icon-color)" fontSize="11">(0, 4)</text>
+    <text x="223" y="199" fill="var(--icon-color)" fontSize="11">(2, 0)</text>
+    <text x="230" y="45" fill="#c2410c" fontSize="14" fontWeight="bold">g</text>
+    <text x="320" y="255" fill="#7c3aed" fontSize="14" fontWeight="bold">h</text>
+  </svg>
+);
+
+const GrafikContohNo11 = () => (
+  <svg viewBox="0 0 420 330" width="100%" height="245" role="img" aria-label="Garis l dan p sejajar, dipotong tegak lurus oleh garis q">
+    <line x1="35" y1="220" x2="390" y2="220" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="396,220 386,215 386,225" fill="#3B82F6" />
+    <line x1="100" y1="275" x2="100" y2="20" stroke="#3B82F6" strokeWidth="2" />
+    <polygon points="100,14 95,24 105,24" fill="#3B82F6" />
+    <text x="398" y="225" fill="var(--icon-color)" fontSize="13">x</text>
+    <text x="106" y="24" fill="var(--icon-color)" fontSize="13">y</text>
+    <text x="86" y="237" fill="var(--icon-color)" fontSize="11">0</text>
+    <line x1="50" y1="32.5" x2="350" y2="257.5" stroke="#c2410c" strokeWidth="3" />
+    <line x1="50" y1="82.5" x2="350" y2="307.5" stroke="#7c3aed" strokeWidth="3" />
+    <line x1="115" y1="308.3" x2="247.5" y2="131.7" stroke="#c2410c" strokeWidth="3" />
+    <polygon points="50,32.5 57.2,42.9 62,36.5" fill="#c2410c" />
+    <polygon points="350,257.5 338,253.5 342.8,247.1" fill="#c2410c" />
+    <polygon points="50,82.5 57.2,92.9 62,86.5" fill="#7c3aed" />
+    <polygon points="350,307.5 338,303.5 342.8,297.1" fill="#7c3aed" />
+    <polygon points="115,308.3 125.4,301.1 119,296.3" fill="#c2410c" />
+    <polygon points="247.5,131.7 243.5,143.7 237.1,138.9" fill="#c2410c" />
+    <path d="M 224 163 L 233.6 170.2 L 240.8 160.6 L 231.2 153.4 Z" fill="none" stroke="var(--icon-color)" strokeWidth="1.5" />
+    <circle cx="100" cy="70" r="4" fill="#c2410c" />
+    <circle cx="300" cy="220" r="4" fill="#c2410c" />
+    <circle cx="200" cy="195" r="4" fill="#7c3aed" />
+    <text x="108" y="65" fill="var(--icon-color)" fontSize="12">(0, 6)</text>
+    <text x="293" y="240" fill="var(--icon-color)" fontSize="12">(8, 0)</text>
+    <text x="204" y="190" fill="var(--icon-color)" fontSize="12">(4, 1)</text>
+    <text x="320" y="235" fill="#c2410c" fontSize="14" fontStyle="italic" fontWeight="bold">l</text>
+    <text x="320" y="287" fill="#7c3aed" fontSize="14" fontStyle="italic" fontWeight="bold">p</text>
+    <text x="122" y="276" fill="#c2410c" fontSize="14" fontStyle="italic" fontWeight="bold">q</text>
+  </svg>
+);
+
 const contohSoal: LatihanSoal[] = [
   {
     no: 1,
@@ -564,7 +679,7 @@ const contohSoal: LatihanSoal[] = [
   {
     no: 4,
     type: "pgk",
-    soal: "Diketahui garis $g: 2x + 3y = 6$.",
+    soal: "Diketahui garis $g: 2x + 3y = 6$. Pernyataan yang BENAR adalah ...",
     pernyataan: [
       "Gradien garis $g$ adalah $-\\dfrac{2}{3}$.",
       "Garis $g$ memotong sumbu-x di titik $(3, 0)$.",
@@ -601,6 +716,81 @@ const contohSoal: LatihanSoal[] = [
     jawabanBS: ["B", "S", "B"],
     pembahasan:
       "1. JAWABAN\n(1) Benar, (2) Salah, (3) Benar\n\n2. TRIK & TIPS\nPada bentuk $y=mx+c$, nilai $c$ adalah titik potong sumbu-y dan $m$ adalah gradien. Dua garis sejajar jika gradiennya sama persis (termasuk tandanya).\n\n3. STEP BY STEP PENYELESAIAN\n(1) Pada $y=-\\frac{1}{2}x+4$, konstanta $c=4$, sehingga memotong sumbu-y di $(0,4)$. BENAR\n(2) Gradien $k$ adalah $-\\dfrac{1}{2}$, bukan $\\dfrac{1}{2}$ (tandanya salah). SALAH\n(3) Ubah $x+2y=10$: $2y=-x+10 \\Rightarrow y=-\\dfrac{1}{2}x+5$, gradiennya $-\\dfrac{1}{2}$, sama dengan gradien $k$, dan konstanta berbeda ($4 \\neq 5$) sehingga sejajar. BENAR",
+    pembahasanDiagram: <GrafikPembahasanContoh6 />,
+  },
+  {
+    no: 7,
+    type: "pg",
+    soal: "Grafik garis dengan persamaan $3x-y=4$, dengan $x,y\\in\\mathbb{R}$, adalah ...",
+    options: ["A.", "B.", "C.", "D."],
+    optionsJsx: [
+      <GrafikOpsiNo7 line={{ x1: 100, y1: 185, x2: 160, y2: 5 }} xIntercept="4/3" xInterceptX={126.7} yIntercept="-4" yInterceptY={185} />,
+      <GrafikOpsiNo7 line={{ x1: 100, y1: 25, x2: 160, y2: 205 }} xIntercept="4/3" xInterceptX={126.7} yIntercept="4" yInterceptY={25} />,
+      <GrafikOpsiNo7 line={{ x1: 60, y1: 145, x2: 120, y2: -35 }} xIntercept="-4/3" xInterceptX={73.3} yIntercept="4" yInterceptY={25} />,
+      <GrafikOpsiNo7 line={{ x1: 60, y1: 65, x2: 120, y2: 245 }} xIntercept="-4/3" xInterceptX={73.3} yIntercept="-4" yInterceptY={185} />,
+    ],
+    jawaban: "A",
+    pembahasan:
+      "1. JAWABAN\nA.\n\n2. TRIK & TIPS\nUbah persamaan ke bentuk $y=mx+c$. Titik potong sumbu-y adalah $(0,c)$ dan titik potong sumbu-x diperoleh dengan mengambil $y=0$.\n\n3. STEP BY STEP PENYELESAIAN\n$3x-y=4 \\Rightarrow y=3x-4$, sehingga gradiennya 3. Titik potong sumbu-y adalah $(0,-4)$; jika $y=0$, maka $3x=4$ sehingga titik potong sumbu-x adalah $(\\frac{4}{3},0)$. Grafik A menunjukkan kedua titik potong tersebut dan garis yang naik ke kanan.",
+  },
+  {
+    no: 8,
+    type: "pgk",
+    soal: "Perhatikan empat persamaan garis berikut.\n(P) $3y=9x+12$\n(Q) $5y=10x-5$\n(R) $4y=12x+8$\n(S) $6y=-2x+12$\nTentukan pernyataan yang benar.",
+    pernyataan: [
+      "Garis (P) dan (R) memiliki gradien yang sama.",
+      "Garis (Q) memiliki gradien 2.",
+      "Garis (P) sejajar dengan garis (S).",
+      "Garis (R) dan (S) saling tegak lurus.",
+    ],
+    jawabanPGK: [0, 1, 3],
+    pembahasan:
+      "1. JAWABAN\nPernyataan (1), (2), dan (4) benar.\n\n2. TRIK & TIPS\nUbah setiap persamaan ke bentuk $y=mx+c$ untuk membaca gradien. Garis sejajar memiliki gradien sama; garis tegak lurus memiliki hasil kali gradien $-1$.\n\n3. STEP BY STEP PENYELESAIAN\n(P) $y=3x+4$, maka $m_P=3$. (Q) $y=2x-1$, maka $m_Q=2$. (R) $y=3x+2$, maka $m_R=3$. (S) $y=-\\frac{1}{3}x+2$, maka $m_S=-\\frac{1}{3}$.\n(1) $m_P=m_R=3$, benar. (2) $m_Q=2$, benar. (3) $m_P\\ne m_S$, jadi tidak sejajar, salah. (4) $m_Rm_S=3(-\\frac{1}{3})=-1$, jadi tegak lurus, benar.",
+  },
+  {
+    no: 9,
+    type: "pg",
+    soal: "Perhatikan gambar! Persamaan garis $m$ adalah ...",
+    gambar: <GrafikContohNo9 />,
+    options: [
+      "A. $2x+3y-12=0$",
+      "B. $3x+2y-12=0$",
+      "C. $2x-3y-12=0$",
+      "D. $3x-2y-12=0$",
+    ],
+    jawaban: "A",
+    pembahasan:
+      "Garis $m$ memotong sumbu-y di $(0,4)$ dan sumbu-x di $(6,0)$. Gradiennya $\\frac{0-4}{6-0}=-\\frac{2}{3}$, sehingga $y=-\\frac{2}{3}x+4$. Kalikan dengan 3: $3y=-2x+12$, atau $2x+3y-12=0$. Jawaban A.",
+  },
+  {
+    no: 10,
+    type: "pg",
+    soal: "Pada gambar, garis $g$ melalui titik $(-3,0)$ dan $(0,4)$. Garis $h$ tegak lurus dengan $g$ dan melalui titik $(2,0)$. Persamaan garis $h$ adalah ...",
+    gambar: <GrafikContohNo10 />,
+    options: [
+      "A. $3x+4y-6=0$",
+      "B. $4x-3y-8=0$",
+      "C. $3x+4y+6=0$",
+      "D. $4x+3y-8=0$",
+    ],
+    jawaban: "A",
+    pembahasan:
+      "Gradien garis $g$ adalah $\\frac{4-0}{0-(-3)}=\\frac{4}{3}$. Karena $h$ tegak lurus $g$, gradiennya $-\\frac{3}{4}$. Dengan titik $(2,0)$: $y=-\\frac{3}{4}(x-2)=-\\frac{3}{4}x+\\frac{3}{2}$. Kalikan dengan 4 sehingga persamaan garisnya $3x+4y-6=0$. Jawaban A.",
+  },
+  {
+    no: 11,
+    type: "pg",
+    soal: "Perhatikan gambar! Garis $l$ sejajar dengan garis $p$, sedangkan garis $q$ tegak lurus terhadap keduanya. Garis $l$ melalui titik $(0,6)$ dan $(8,0)$, sementara garis $p$ melalui $(4,1)$. Persamaan garis $p$ adalah ...",
+    gambar: <GrafikContohNo11 />,
+    options: [
+      "A. $3x+4y-16=0$",
+      "B. $4x+3y-16=0$",
+      "C. $3x+4y+16=0$",
+      "D. $3x-4y-16=0$",
+    ],
+    jawaban: "A",
+    pembahasan:
+      "Garis $g$ melalui $(0,6)$ dan $(8,0)$, sehingga gradiennya $\\frac{0-6}{8-0}=-\\frac{3}{4}$. Karena $h$ sejajar dengan $g$, gradien $h$ juga $-\\frac{3}{4}$. Dengan titik $(4,1)$: $y-1=-\\frac{3}{4}(x-4)$, maka $4y-4=-3x+12$ dan $3x+4y-16=0$. Jawaban A.",
   },
 ];
 
