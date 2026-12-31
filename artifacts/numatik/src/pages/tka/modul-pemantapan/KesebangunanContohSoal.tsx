@@ -79,7 +79,7 @@ const SegitigaAirMancurSvg = () => (
       <text x="45" y="215">S</text><text x="314" y="215">Q</text><text x="148" y="67">P</text><text x="146" y="219">R</text>
       <text x="92" y="145" transform="rotate(-53 92 145)">15 cm</text>
       <text x="245" y="123" transform="rotate(37 245 123)">20 cm</text>
-      <text x="104" y="241">9 cm</text><text x="231" y="241">16 cm</text>
+      <text x="104" y="225">9 cm</text><text x="231" y="225">16 cm</text>
     </g>
   </svg>
 );
@@ -107,9 +107,8 @@ const SegitigaSejajarSvg = () => (
       <text x="53" y="38">A</text><text x="49" y="250">B</text><text x="320" y="250">C</text>
       <text x="48" y="151">D</text><text x="225" y="150">E</text>
       <text x="190" y="250" textAnchor="middle">BC = 25 cm</text>
-      <text x="118" y="108" textAnchor="middle">18 cm</text>
-      <text x="241" y="196" textAnchor="middle">12 cm</text>
-      <text x="187" y="149" textAnchor="middle">DE</text>
+      <text x="126" y="108" textAnchor="middle">18 cm</text>
+      <text x="247" y="196" textAnchor="middle">12 cm</text>
     </g>
   </svg>
 );
@@ -167,7 +166,7 @@ const RuasSejajarTrapesiumSvg = () => (
       <text x="96" y="42">E</text><text x="194" y="42">D</text><text x="27" y="246">A</text><text x="305" y="246">B</text>
       <text x="73" y="112">F</text><text x="234" y="112">C</text>
       <text x="140" y="37">8 cm</text>
-      <text x="230" y="76">4 cm</text><text x="287" y="163">8 cm</text>
+      <text x="223" y="70">4 cm</text><text x="279" y="163">8 cm</text>
       <text x="157" y="130" textAnchor="middle">FC = ?</text>
     </g>
   </svg>
