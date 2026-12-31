@@ -862,7 +862,23 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                                 }}>
                                 {letter}
                               </span>
-                              <span className="leading-snug">{optionSvgMap?.[opt] ?? contentRenderer(opt.replace(/^[A-E]\.\s*/, ''))}</span>
+                              {soal.optionsJsx?.[j] ? (
+                                <div className="flex-1 flex flex-col items-center">{soal.optionsJsx[j]}</div>
+                              ) : (() => {
+                                const pipeIdx = opt.indexOf('|');
+                                const isImg = pipeIdx !== -1 && (opt[pipeIdx + 1] === '/' || opt.slice(pipeIdx + 1, pipeIdx + 5) === 'http');
+                                if (isImg) {
+                                  return (
+                                    <AsyncImage
+                                      src={normalizeImageUrl(opt.slice(pipeIdx + 1))}
+                                      alt={`Pilihan ${letter}`}
+                                      wrapperClassName={`${soalImageScale === "responsiveHalf" ? "tka-responsive-option-image" : ""} w-full max-w-[280px]`}
+                                      className="w-full rounded bg-white p-1 object-contain"
+                                    />
+                                  );
+                                }
+                                return <span className="leading-snug">{optionSvgMap?.[opt] ?? contentRenderer(opt.replace(/^[A-E]\.\s*/, ''))}</span>;
+                              })()}
                                 {isThisCorrect && <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ml-auto ${isLightTheme ? "text-green-700" : "text-green-400"}`} />}
                                 {isSelected && !isThisCorrect && <XCircle className={`w-3.5 h-3.5 shrink-0 ml-auto ${isLightTheme ? "text-red-600" : "text-red-400"}`} />}
                             </button>

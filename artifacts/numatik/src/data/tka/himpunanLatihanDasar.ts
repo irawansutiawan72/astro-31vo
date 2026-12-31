@@ -121,7 +121,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
   },
   {
     no: 6,
-    soal: "Diketahui himpunan\nS = {bilangan asli kurang dari 12}\nA = {bilangan ganjil kurang dari 11}\nB = {bilangan prima kurang dari 12}\nKomplemen dari $(A \\cap B)^c$ adalah ...",
+    soal: "Diketahui himpunan\nS = {bilangan asli kurang dari 12}\nA = {bilangan ganjil kurang dari 11}\nB = {bilangan prima kurang dari 12}\nPernyataan berikut yang benar adalah ....",
     type: "pgk",
     options: [],
     pernyataan: [
@@ -347,18 +347,24 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
   },
   {
     no: 20,
-    soal: "Suatu kelas terdiri dari 42 siswa. $\\frac{1}{3}$ dari seluruh siswa itu menyukai olahraga berenang, $\\frac{1}{6}$ nya menyukai berenang dan sepakbola dan $\\frac{3}{7}$ nya tidak menyukai kedua olahraga tersebut. Banyak orang yang menyukai sepakbola adalah ...",
-    options: ["A. 7 siswa","B. 10 siswa","C. 17 siswa","D. 24 siswa"],
-    jawaban: "C",
+    type: "pgk",
+    soal: "Dari 52 siswa, 28 menyukai berenang, 25 menyukai sepak bola, dan 10 menyukai kedua olahraga tersebut. Pilih semua pernyataan yang benar.",
+    options: [],
+    pernyataan: [
+      "Banyak siswa yang menyukai berenang adalah 28 orang.",
+      "Banyak siswa yang menyukai sepak bola adalah 25 orang.",
+      "Banyak siswa yang menyukai berenang dan sepak bola adalah 10 orang.",
+      "Banyak siswa yang tidak menyukai berenang maupun sepak bola adalah 11 orang.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    jawaban: "",
     pembahasan: {
-      konsep: "Terjemahkan pecahan ke bilangan nyata, gunakan rumus dua himpunan untuk mencari n(Sepakbola).",
+      konsep: "Gunakan prinsip inklusi-eksklusi untuk menghitung banyak siswa yang menyukai setidaknya satu olahraga, lalu kurangkan dari jumlah seluruh siswa untuk memperoleh banyak siswa yang tidak menyukai keduanya.",
       langkah: [
-        "Total = 42",
-        "$n(R) = \\frac{1}{3} \\times 42 = 14$ (renang)",
-        "$n(R \\cap S) = \\frac{1}{6} \\times 42 = 7$ (renang dan sepakbola)",
-        "Tidak keduanya = $\\frac{3}{7} \\times 42 = 18$",
-        "$n(R \\cup S) = 42 - 18 = 24$",
-        "$24 = 14 + n(S) - 7 \\Rightarrow n(S) = 17$"
+        "$n(R)=28$, $n(S)=25$, dan $n(R\\cap S)=10$.",
+        "$n(R\\cup S)=28+25-10=43$ siswa menyukai setidaknya satu olahraga.",
+        "Yang tidak menyukai keduanya adalah $52-43=9$ siswa.",
+        "Jadi pernyataan (1), (2), dan (3) benar. Pernyataan (4) salah karena jumlah yang tidak menyukai keduanya adalah 9, bukan 11."
       ],
       rumus: "$n(R \\cup S) = n(R) + n(S) - n(R \\cap S)$"
     }

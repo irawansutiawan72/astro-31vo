@@ -1,7 +1,6 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { LatihanSoal, MateriSection } from "@/components/tka/TKAPemantapanLayout";
 import PolaBilanganPengertianContent from "@/components/tka/PolaBilanganPengertianContent";
-import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import { polaBilanganDasarPembahasan } from "@/data/pembahasan/polaBilanganDasar";
 import {
   latihanDasarPolaBilanganTka,
@@ -287,11 +286,150 @@ const latihanDasar: LatihanSoal[] = urutanNomorSebelumnya.map((nomorSebelumnya, 
   return { ...soal, no: index + 1 };
 });
 
+const PolaPersegiPanjang = () => (
+  <svg
+    viewBox="0 0 470 160"
+    role="img"
+    aria-label="Pola persegi panjang dari bulatan: pola pertama 2 baris 3 kolom, pola kedua 3 baris 4 kolom, pola ketiga 4 baris 5 kolom"
+    className="mx-auto my-3 h-auto w-full max-w-xl rounded-lg border border-border bg-background p-3 text-foreground"
+  >
+    {[
+      { label: "Pola 1", rows: 2, columns: 3, x: 70 },
+      { label: "Pola 2", rows: 3, columns: 4, x: 190 },
+      { label: "Pola 3", rows: 4, columns: 5, x: 315 },
+    ].map(({ label, rows, columns, x }) => (
+      <g key={label}>
+        {Array.from({ length: rows * columns }, (_, index) => (
+          <circle
+            key={`${label}-${index}`}
+            cx={x + (index % columns) * 16}
+            cy={48 + Math.floor(index / columns) * 16}
+            r="4.5"
+            fill="currentColor"
+          />
+        ))}
+        <text
+          x={x + ((columns - 1) * 16) / 2}
+          y="132"
+          textAnchor="middle"
+          fontSize="13"
+          fill="currentColor"
+        >
+          {label}
+        </text>
+      </g>
+    ))}
+  </svg>
+);
+
+const contohSoal: LatihanSoal[] = [
+  {
+    no: 1,
+    type: "pg",
+    soal: "Suku ke-10 dari pola 3, 6, 9, 12, ... adalah ...",
+    options: ["A. 27", "B. 30", "C. 33", "D. 36"],
+    jawaban: "B",
+    pembahasan: "Pola tersebut bertambah 3 setiap suku, sehingga merupakan barisan aritmetika dengan suku pertama 3 dan beda 3.\n$U_{10}=3+(10-1)(3)=3+27=30$.\nJadi, suku ke-10 adalah 30 → Jawaban B.",
+  },
+  {
+    no: 2,
+    type: "pg",
+    soal: "Perhatikan pola persegi panjang dari bulatan berikut.\n[DIAGRAM]\nBanyak bulatan pada pola ke-12 adalah ...",
+    gambar: <PolaPersegiPanjang />,
+    options: ["A. 156", "B. 182", "C. 272", "D. 306"],
+    jawaban: "B",
+    pembahasan: "Banyak bulatan pada pola 1, 2, dan 3 berturut-turut adalah $2\\times3=6$, $3\\times4=12$, dan $4\\times5=20$. Jadi pola ke-$n$ memiliki $(n+1)(n+2)$ bulatan.\nPola ke-12 memiliki $(12+1)(12+2)=13\\times14=182$ bulatan → Jawaban B.",
+  },
+  {
+    no: 3,
+    type: "pgkbs",
+    soal: "Diketahui barisan $84,77,70,63,\\ldots$. Tentukan Benar atau Salah untuk setiap pernyataan.",
+    pernyataan: [
+      "Beda barisan tersebut adalah $-7$.",
+      "Suku ke-18 adalah $-35$.",
+      "Suku ke-22 adalah $-56$.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Beda barisan adalah $77-84=-7$.\nGunakan $U_n=84+(n-1)(-7)$:\n$U_{18}=84+17(-7)=-35$ dan $U_{22}=84+21(-7)=-63$, bukan $-56$.\nJadi pernyataan (1) dan (2) benar, sedangkan (3) salah.",
+  },
+  {
+    no: 4,
+    type: "pgkbs",
+    soal: "Diketahui $U_4=22$ dan $U_9=47$ pada suatu barisan aritmetika. Tentukan Benar atau Salah untuk setiap pernyataan.",
+    pernyataan: [
+      "Beda barisan tersebut adalah 5.",
+      "Suku pertamanya adalah 7.",
+      "Suku ke-20 adalah 107.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Dari $U_9-U_4=5b=47-22=25$, diperoleh $b=5$. Suku pertama $a=U_4-3b=22-15=7$.\n$U_{20}=7+19(5)=102$, bukan 107.\nJadi pernyataan (1) dan (2) benar, sedangkan (3) salah.",
+  },
+  {
+    no: 5,
+    type: "pg",
+    soal: "Rumus suku ke-$n$ suatu barisan adalah $U_n=3n(n+1)$. Nilai dari $U_9-U_7$ adalah ...",
+    options: ["A. 102", "B. 114", "C. 126", "D. 138"],
+    jawaban: "A",
+    pembahasan: "$U_9=3(9)(10)=270$ dan $U_7=3(7)(8)=168$.\nMaka $U_9-U_7=270-168=102$ → Jawaban A.",
+  },
+  {
+    no: 6,
+    type: "pgk",
+    soal: "Sebuah aula memiliki 18 baris kursi. Baris pertama berisi 17 kursi dan setiap baris berikutnya bertambah 3 kursi. Pilih semua pernyataan yang benar.",
+    pernyataan: [
+      "Banyak kursi pada baris ke-18 adalah 68.",
+      "Jumlah seluruh kursi adalah 765.",
+      "Banyak kursi pada baris ke-12 adalah 50.",
+      "Jumlah seluruh kursi adalah 755.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    pembahasan: "Dengan suku pertama $a=17$, beda $b=3$, dan banyak baris $n=18$:\n$U_{18}=17+17(3)=68$ dan $U_{12}=17+11(3)=50$.\nJumlah seluruh kursi $S_{18}=\\frac{18}{2}(17+68)=9(85)=765$.\nJadi pernyataan (1), (2), dan (3) benar.",
+  },
+  {
+    no: 7,
+    type: "pgk",
+    soal: "Sebuah perpustakaan memberi nomor pada buku-buku inventaris dengan bilangan asli antara 100 dan 300 yang habis dibagi 6. Pilih semua pernyataan yang benar.",
+    pernyataan: [
+      "Nomor-nomor buku tersebut merupakan kelipatan 6.",
+      "Nomor terkecil yang memenuhi adalah 102.",
+      "Nomor terbesar yang memenuhi adalah 294.",
+      "Jumlah semua nomor yang memenuhi adalah 6.534.",
+    ],
+    jawabanPGK: [0, 1, 2, 3],
+    pembahasan: "Nomor yang memenuhi membentuk barisan $102,108,\\ldots,294$ dengan beda 6. Banyak nomor adalah $((294-102)/6)+1=33$.\nJumlahnya $S_{33}=\\frac{33}{2}(102+294)=33(198)=6.534$.\nKeempat pernyataan benar.",
+  },
+  {
+    no: 8,
+    type: "pgkbs",
+    soal: "Kultur ragi membelah menjadi dua setiap 20 menit. Pada pukul 09.20 terdapat 40 sel ragi. Tentukan Benar atau Salah untuk pukul 11.40.",
+    pernyataan: [
+      "Lama waktu tersebut sama dengan 7 periode pembelahan.",
+      "Banyak sel ragi pada pukul 11.40 adalah 10.240.",
+      "Banyak sel ragi pada pukul 11.40 adalah 5.120.",
+    ],
+    jawabanBS: ["B", "S", "B"],
+    pembahasan: "Dari pukul 09.20 sampai 11.40 ada 140 menit, yaitu $140/20=7$ periode pembelahan.\nBanyak sel ragi menjadi $40\\times2^7=40\\times128=5.120$.\nPernyataan (1) dan (3) benar, sedangkan (2) salah.",
+  },
+  {
+    no: 9,
+    type: "pgk",
+    soal: "Diketahui $U_2=162$ dan $U_5=6$ pada barisan geometri dengan rasio positif. Pilih semua pernyataan yang benar.",
+    pernyataan: [
+      "Rasio barisan adalah $\\frac{1}{3}$.",
+      "Suku pertamanya adalah 486.",
+      "Suku ke-8 adalah $\\frac{2}{9}$.",
+      "Suku ke-6 adalah 6.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    pembahasan: "$\\frac{U_5}{U_2}=r^3=\\frac{6}{162}=\\frac{1}{27}$. Karena rasionya positif, $r=\\frac{1}{3}$.\nDari $U_2=ar=162$, diperoleh $a=486$. Lalu $U_8=486(\\frac13)^7=\\frac29$ dan $U_6=486(\\frac13)^5=2$, bukan 6.\nPernyataan (1), (2), dan (3) benar.",
+  },
+];
+
 const PolaBilanganPage = () => (
   <TKAPemantapanLayout
     title="POLA BILANGAN"
     materiSections={materiSections}
-    contohSoal={getTkaContohSoal("pola-bilangan")}
+    contohSoal={contohSoal}
     latihanDasar={latihanDasar}
     soalSvgMap={polaBilanganSoalSvgMap}
   />

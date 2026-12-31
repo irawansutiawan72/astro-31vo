@@ -23,11 +23,11 @@ const contohSoal: LatihanSoal[] = [
   {
     no: 2,
     type: "pgk",
-    soal: "Bima menyimpan uang sebesar Rp1.200.000,00 di sebuah bank dengan suku bunga tunggal 15% setahun. Setelah beberapa bulan, ia mengambil seluruh tabungannya beserta bunganya sebesar Rp1.260.000,00.\n\nBerilah tanda centang pada semua pernyataan yang benar! Jawaban benar lebih dari satu.",
+    soal: "Pak Aldi menyimpan uang sebesar Rp1.200.000,00 di sebuah bank dengan suku bunga tunggal 15% setahun. Setelah beberapa bulan, ia mengambil seluruh tabungannya beserta bunganya sebesar Rp1.260.000,00.\n\nBerilah tanda centang pada semua pernyataan yang benar! Jawaban benar lebih dari satu.",
     pernyataan: [
-      "Besar bunga yang diperoleh Bima selama menabung adalah Rp60.000,00.",
-      "Bunga yang diperoleh Bima per bulan adalah Rp15.000,00.",
-      "Lama Bima menabung di bank tersebut adalah 4 bulan.",
+      "Besar bunga yang diperoleh Pak Aldi selama menabung adalah Rp60.000,00.",
+      "Bunga yang diperoleh Pak Aldi per bulan adalah Rp15.000,00.",
+      "Lama Pak Aldi menabung di bank tersebut adalah 4 bulan.",
       "Persentase total bunga yang didapatkan terhadap tabungan awal adalah 5%.",
     ],
     options: ["A. (1) dan (2) saja", "B. (1), (2), dan (3) saja", "C. (2) dan (4) saja", "D. (1), (2), (3), dan (4)"],
