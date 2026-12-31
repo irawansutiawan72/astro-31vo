@@ -51,7 +51,6 @@ const PersegiPanjangKecilSvg = () => (
     <g fill="#0f172a" fontSize="14" fontWeight="700" textAnchor="middle">
       <text x="60" y="116" transform="rotate(-90 60 116)">28 cm</text>
       <text x="310" y="177" transform="rotate(-90 310 177)">7 cm</text>
-      <text x="148" y="216">lebih besar</text><text x="362" y="216">lebih kecil</text>
     </g>
   </svg>
 );
@@ -64,7 +63,7 @@ const TinggiSegitigaSikuSvg = () => (
     <path d="M108 190 V181 H117" fill="none" stroke="#111827" strokeWidth="2" />
     <g fill="#0f172a" fontSize="14" fontWeight="700">
       <text x="31" y="206">A</text><text x="249" y="207">B</text><text x="113" y="82">C</text><text x="111" y="211">D</text>
-      <text x="128" y="143">12 cm</text><text x="173" y="231">16 cm</text>
+      <text x="122" y="143" fontSize="12">12 cm</text><text x="173" y="221" fontSize="12">16 cm</text>
     </g>
   </svg>
 );
@@ -78,7 +77,7 @@ const SegitigaAirMancurSvg = () => (
     <g fill="#0f172a" fontSize="14" fontWeight="700">
       <text x="45" y="215">S</text><text x="314" y="215">Q</text><text x="148" y="67">P</text><text x="146" y="219">R</text>
       <text x="92" y="145" transform="rotate(-53 92 145)">15 cm</text>
-      <text x="245" y="123" transform="rotate(37 245 123)">20 cm</text>
+      <text x="235" y="123" transform="rotate(37 235 123)">20 cm</text>
       <text x="104" y="225">9 cm</text><text x="231" y="225">16 cm</text>
     </g>
   </svg>
@@ -107,8 +106,8 @@ const SegitigaSejajarSvg = () => (
       <text x="53" y="38">A</text><text x="49" y="250">B</text><text x="320" y="250">C</text>
       <text x="48" y="151">D</text><text x="225" y="150">E</text>
       <text x="190" y="250" textAnchor="middle">BC = 25 cm</text>
-      <text x="126" y="108" textAnchor="middle">18 cm</text>
-      <text x="247" y="196" textAnchor="middle">12 cm</text>
+      <text x="135" y="116" textAnchor="middle">18 cm</text>
+      <text x="251" y="200" textAnchor="middle">12 cm</text>
     </g>
   </svg>
 );
@@ -207,6 +206,7 @@ const FotoKartonSebangunSvg = () => (
       <text x="121" y="56">3 cm</text><text x="239" y="56">3 cm</text>
       <text x="121" y="140" transform="rotate(-90 121 140)">3 cm</text>
       <text x="239" y="140" transform="rotate(-90 239 140)">3 cm</text>
+      <text x="210" y="235">x</text>
     </g>
   </svg>
 );
