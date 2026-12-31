@@ -14,57 +14,16 @@ const contohSoal: LatihanSoal[] = [
   {
     no: 1,
     type: "pg",
-    soal: "Perhatikan gambar berikut. Pernyataan yang merupakan teorema Pythagoras dari segitiga di atas adalah ...",
-    soalSvg: "soal-1",
-    options: ["A. (QR)² = (PR)² − (PQ)²", "B. (PQ)² = (PR)² + (QR)²", "C. (PR)² = (QR)² + (PQ)²", "D. (QR)² = (PR)² + (PQ)²"],
-    jawaban: "D",
-    pembahasan: "Oleh karena sisi QR paling panjang dan merupakan hipotenusa pada segitiga siku-siku, berlaku:\n$(QR)^2 = (PR)^2 + (PQ)^2$\nJadi, jawaban yang tepat adalah D.",
-  },
-  {
-    no: 2,
-    type: "pg",
     soal: "Sebuah kapal berlayar sejauh 45 km ke arah timur, kemudian belok ke arah utara sejauh 60 km. Jarak terpendek yang dilalui kapal tersebut dari titik awal adalah ...",
-    soalSvg: "soal-2",
+    soalSvg: "soal-1",
     options: ["A. 45 km", "B. 60 km", "C. 75 km", "D. 80 km"],
     jawaban: "C",
     pembahasan: "Jarak terpendek merupakan sisi miring segitiga siku-siku:\n$AC = \\sqrt{AB^2 + BC^2}$\n$AC = \\sqrt{45^2 + 60^2} = \\sqrt{2.025 + 3.600} = \\sqrt{5.625} = 75$ km.\nJadi, jawabannya C.",
   },
-  {
-    no: 3,
-    type: "pgkbs",
-    soal: "Perhatikan gambar berikut. Berdasarkan gambar tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    soalSvg: "soal-3",
-    pernyataan: ["Panjang AC = 10 cm.", "Panjang AE = 10√2 cm.", "Panjang AB = AF."],
-    jawabanBS: ["B", "B", "S"],
-    pembahasan: "Gunakan Teorema Pythagoras pada setiap segitiga siku-siku yang terbentuk. Dari gambar, $AC=10$ cm dan diagonal berikutnya diperoleh dengan mengalikan faktor $\\sqrt{2}$. Pernyataan (1) dan (2) sesuai dengan gambar, sedangkan pernyataan (3) tidak sesuai.",
-  },
-  {
-    no: 4,
-    type: "pgkbs",
-    soal: "Sebuah eskalator panjangnya 10 m bergerak dengan kecepatan 0,4 m/s. Sudut elevasi eskalator terhadap lantai adalah 60° (√2 = 1,42 dan √3 = 1,73). Berdasarkan informasi tersebut, pilihlah benar atau salah.",
-    soalSvg: "soal-4",
-    pernyataan: ["Sudut antara eskalator dan dinding vertikal adalah 30°.", "Tinggi lantai yang dihubungkan oleh eskalator adalah 8,65 m.", "Waktu yang dibutuhkan untuk menaiki lantai gedung menggunakan eskalator adalah 25 detik."],
-    jawabanBS: ["B", "B", "B"],
-    pembahasan: "Pernyataan (1): sudut eskalator terhadap lantai adalah $60°$, sehingga sudutnya terhadap dinding vertikal adalah $90°-60°=30°$ → BENAR.\nPernyataan (2): $\\sin 60° = \\frac{\\sqrt{3}}{2}$, sehingga tinggi $=10\\times\\frac{1,73}{2}=8,65$ m → BENAR.\nPernyataan (3): waktu $=\\frac{10}{0,4}=25$ detik → BENAR.",
-  },
-  {
-    no: 5,
-    type: "pgk",
-    soal: "Perhatikan gambar berikut. Berdasarkan gambar tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    soalSvg: "soal-5",
-    pernyataan: ["Panjang BD adalah 10 cm.", "Panjang BC adalah 25 cm.", "Luas ΔBCD adalah 5 kali luas ΔABD.", "Keliling segitiga ABD adalah 24 cm."],
-    jawabanPGK: [0, 2, 3],
-    jawaban: "Pernyataan (1), (3), dan (4)",
-    pembahasan: "Pernyataan (1) benar: $BD=\\sqrt{AD^2+AB^2}=\\sqrt{6^2+8^2}=10$ cm.\nPernyataan (2) salah: $BC=\\sqrt{CD^2-BD^2}=\\sqrt{26^2-10^2}=24$ cm, bukan 25 cm.\nPernyataan (3) benar: luas $\\triangle BCD=\\frac{10\\times24}{2}=120$ dan luas $\\triangle ABD=\\frac{6\\times8}{2}=24$, sehingga perbandingannya $120:24=5:1$.\nPernyataan (4) benar: keliling $\\triangle ABD=6+8+10=24$ cm.",
-  },
 ];
 
 const contohSvgMap: Record<string, React.ReactNode> = {
-  "soal-1": contohDiagram({ children: <><path d="M70 145 L70 35 L285 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M70 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="58" y="158" fontSize="14">P</text><text x="58" y="30" fontSize="14">R</text><text x="290" y="160" fontSize="14">Q</text><text x="158" y="166" fontSize="13">PQ</text><text x="42" y="92" fontSize="13">PR</text><text x="174" y="82" fontSize="13">QR</text></> }),
-  "soal-2": contohDiagram({ children: <><path d="M70 135 L220 135 L220 45 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M205 135 h15 v-15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="58" y="150" fontSize="14">A</text><text x="224" y="150" fontSize="14">B</text><text x="224" y="40" fontSize="14">C</text><text x="130" y="153" fontSize="13">45 km</text><text x="230" y="92" fontSize="13">60 km</text><text x="140" y="78" fontSize="13">AC</text></> }),
-  "soal-3": contohDiagram({ children: <><path d="M70 145 L70 30 L160 145 L70 145 M160 145 L160 65 L250 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><text x="54" y="158" fontSize="13">A</text><text x="55" y="25" fontSize="13">F</text><text x="160" y="160" fontSize="13">C</text><text x="255" y="160" fontSize="13">E</text><text x="168" y="62" fontSize="13">10 cm</text></> }),
-  "soal-4": contohDiagram({ children: <><path d="M65 145 L245 145 L245 55 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M230 145 h15 v-15" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M205 145 A40 40 0 0 0 225 110" fill="none" stroke="currentColor" strokeWidth="1.2"/><text x="52" y="158" fontSize="13">8 m</text><text x="250" y="103" fontSize="13">8,65 m</text><text x="205" y="137" fontSize="13">60°</text><text x="140" y="135" fontSize="13">10 m</text></> }),
-  "soal-5": contohDiagram({ children: <><path d="M55 145 L135 145 L270 35 L135 145 L55 75 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M125 135 h10 v10" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="42" y="150" fontSize="13">A</text><text x="128" y="160" fontSize="13">B</text><text x="276" y="32" fontSize="13">C</text><text x="42" y="70" fontSize="13">D</text><text x="92" y="158" fontSize="13">8 cm</text><text x="43" y="110" fontSize="13">6 cm</text><text x="192" y="84" fontSize="13">26 cm</text></> }),
+  "soal-1": contohDiagram({ children: <><path d="M70 135 L220 135 L220 45 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M205 135 h15 v-15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="58" y="150" fontSize="14">A</text><text x="224" y="150" fontSize="14">B</text><text x="224" y="40" fontSize="14">C</text><text x="130" y="153" fontSize="13">45 km</text><text x="230" y="92" fontSize="13">60 km</text><text x="140" y="78" fontSize="13">AC</text></> }),
 };
 
 const materiSections: MateriSection[] = [
@@ -78,10 +37,10 @@ const latihanDasarTka: LatihanSoal[] = [
   {
     no: 1,
     type: "pg",
-    soal: "Diketahui sebuah segitiga siku-siku dengan panjang dua sisi tegaknya 6 cm dan 8 cm. Panjang sisi miringnya adalah ...",
-    options: ["A. 10 cm", "B. 12 cm", "C. 14 cm", "D. 15 cm"],
+    soal: "Diketahui sebuah segitiga siku-siku dengan panjang dua sisi tegaknya 20 cm dan 21 cm. Panjang sisi miringnya adalah ...",
+    options: ["A. 29 cm", "B. 30 cm", "C. 31 cm", "D. 41 cm"],
     jawaban: "A",
-    pembahasan: "Gunakan Teorema Pythagoras:\n$c^2 = a^2 + b^2 = 6^2 + 8^2 = 36 + 64 = 100$\n$c = \\sqrt{100} = 10$ cm → Jawaban A",
+    pembahasan: "Gunakan Teorema Pythagoras:\n$c^2 = a^2 + b^2 = 20^2 + 21^2 = 400 + 441 = 841$\n$c = \\sqrt{841} = 29$ cm → Jawaban A",
   },
 
   // ── SOAL 2 — PGK ───────────────────────────────────────────────────────────
@@ -166,10 +125,10 @@ const latihanDasarTka: LatihanSoal[] = [
     type: "pgk",
     soal: "Pada segitiga siku-siku dengan sudut $30°$, $60°$, dan $90°$ serta panjang sisi miring 24 cm. Perhatikan pernyataan berikut!",
     pernyataan: [
-      "Panjang sisi di depan sudut $30°$ adalah 12 cm",
-      "Panjang sisi di depan sudut $60°$ adalah $12\\sqrt{3}$ cm",
-      "Keliling segitiga adalah $(36 + 12\\sqrt{3})$ cm",
-      "Luas segitiga adalah 144 cm²",
+      "Panjang sisi $AC = 12$ cm",
+      "Panjang sisi $AB = 12\\sqrt{3}$ cm",
+      "Keliling $\\triangle ABC$ adalah $(36 + 12\\sqrt{3})$ cm",
+      "Luas $\\triangle ABC$ adalah 144 cm²",
     ],
     options: [
       "A. (1) dan (2) saja",
@@ -380,6 +339,38 @@ const latihanDasarTka: LatihanSoal[] = [
     jawaban: "B",
     pembahasan: "(1) $9^2+40^2 = 81+1600 = 1681 = 41^2$ → siku-siku ✓ BENAR\n(2) $6^2+7^2 = 85 < 100 = 10^2$ → $c^2 > a^2+b^2$ → tumpul ✓ BENAR\n(3) $4^2+5^2 = 41 > 36 = 6^2$ → $c^2 < a^2+b^2$ → lancip ✓ BENAR\n(4) $5^2+6^2 = 61 \\neq 64 = 8^2$ → bukan siku-siku ✗ SALAH\n→ Jawaban B",
   },
+  {
+    no: 21,
+    type: "pg",
+    soal: "Pada gambar di atas, $AD \\perp DC$ dan $AC \\perp BC$. Panjang $BC$ adalah ...",
+    options: ["A. 20 cm", "B. 21 cm", "C. 24 cm", "D. 25 cm"],
+    jawaban: "A",
+    pembahasan: "Pada segitiga siku-siku $ADC$, $AC^2=AD^2+DC^2=9^2+12^2=225$, sehingga $AC=15$ cm. Pada segitiga siku-siku $ABC$, $AB$ adalah sisi miring. Maka $BC^2=AB^2-AC^2=25^2-15^2=625-225=400$, sehingga $BC=20$ cm. Jawaban A.",
+  },
+  {
+    no: 22,
+    type: "pg",
+    soal: "Pada gambar di atas, $\\triangle ABC$ siku-siku di $B$ dan $BD \\perp AC$. Jika panjang $BC=10$ cm dan $AB=24$ cm, maka panjang $BD$ adalah ...",
+    options: ["A. 4,8 cm", "B. 5 cm", "C. 9,2 cm", "D. 14 cm"],
+    jawaban: "C",
+    pembahasan: "Pertama, hitung sisi miring $AC=\\sqrt{AB^2+BC^2}=\\sqrt{24^2+10^2}=26$ cm. Luas segitiga dapat dihitung dengan dua cara: $\\frac12\\times24\\times10=\\frac12\\times26\\times BD$. Jadi, $BD=\\frac{240}{26}=\\frac{120}{13}\\approx9,2$ cm. Jawaban C.",
+  },
+  {
+    no: 23,
+    type: "pg",
+    soal: "Pada persegi panjang $PQRS$ di atas, panjang $PR=20$ cm dan besar $\\angle QPR=30°$. Luas persegi panjang $PQRS$ adalah ...",
+    options: ["A. $50\\sqrt{2}$ cm²", "B. $50\\sqrt{3}$ cm²", "C. $100\\sqrt{2}$ cm²", "D. $100\\sqrt{3}$ cm²"],
+    jawaban: "D",
+    pembahasan: "Segitiga $PQR$ siku-siku di $Q$ dan memiliki hipotenusa $PR=20$ cm. $PQ=20\\cos30°=10\\sqrt{3}$ cm dan $QR=20\\sin30°=10$ cm. Luas persegi panjang $PQRS=PQ\\times QR=10\\sqrt{3}\\times10=100\\sqrt{3}$ cm². Jawaban D.",
+  },
+  {
+    no: 24,
+    type: "pg",
+    soal: "Sebuah trapesium sama kaki mempunyai panjang sisi-sisi sejajar 10 cm dan 26 cm. Jika luas trapesium tersebut 270 cm², maka kelilingnya adalah ...",
+    options: ["A. 66 cm", "B. 68 cm", "C. 70 cm", "D. 153 cm"],
+    jawaban: "C",
+    pembahasan: "Luas $=\\frac12(10+26)h=270$, sehingga $18h=270$ dan $h=15$ cm. Selisih sisi sejajar $26-10=16$ cm, jadi proyeksi mendatar setiap kaki adalah $8$ cm. Panjang setiap kaki $=\\sqrt{15^2+8^2}=17$ cm. Keliling $=10+26+17+17=70$ cm. Jawaban C.",
+  },
 
 ];
 
@@ -403,6 +394,9 @@ const rightTriangleDiagram = ({
   topAngle,
   endAngle,
   angleType,
+  topAnglePosition,
+  endAnglePosition,
+  vertexLabels,
 }: {
   ariaLabel: string;
   left: string;
@@ -412,6 +406,9 @@ const rightTriangleDiagram = ({
   topAngle?: string;
   endAngle?: string;
   angleType?: "30-60-90" | "45-45-90";
+  topAnglePosition?: { x: number; y: number };
+  endAnglePosition?: { x: number; y: number };
+  vertexLabels?: { topLeft: string; bottomLeft: string; bottomRight: string };
 }) => {
   const bottomRightX = angleType === "45-45-90" ? 187 : angleType === "30-60-90" ? 269 : 285;
   const midpointX = (75 + bottomRightX) / 2;
@@ -419,14 +416,51 @@ const rightTriangleDiagram = ({
   return latihanDiagram(ariaLabel, <>
     <path d={`M75 150 L75 38 L${bottomRightX} 150 Z`} fill="none" stroke="currentColor" strokeWidth="2.5" />
     <path d="M75 136 h14 v14" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <text x="34" y="100" fontSize="14" fill="currentColor">{left}</text>
-    <text x={midpointX} y="174" textAnchor="middle" fontSize="14" fill="currentColor">{bottom}</text>
-    <text x={midpointX + 12} y="83" textAnchor="middle" fontSize="14" fill="currentColor">{hypotenuse}</text>
-    {topAngle && <text x="62" y="57" fontSize="12" fill="currentColor">{topAngle}</text>}
-    {endAngle && <text x={bottomRightX - 35} y="140" fontSize="12" fill="currentColor">{endAngle}</text>}
+    {left && <text x="34" y="100" fontSize="14" fill="currentColor">{left}</text>}
+    {bottom && <text x={midpointX} y="174" textAnchor="middle" fontSize="14" fill="currentColor">{bottom}</text>}
+    {hypotenuse && <text x={midpointX + 12} y="83" textAnchor="middle" fontSize="14" fill="currentColor">{hypotenuse}</text>}
+    {topAngle && <text x={topAnglePosition?.x ?? 62} y={topAnglePosition?.y ?? 57} fontSize="12" fill="currentColor">{topAngle}</text>}
+    {endAngle && <text x={endAnglePosition?.x ?? bottomRightX - 35} y={endAnglePosition?.y ?? 140} fontSize="12" fill="currentColor">{endAngle}</text>}
+    {vertexLabels && <>
+      <text x="58" y="33" fontSize="13" fill="currentColor">{vertexLabels.topLeft}</text>
+      <text x="58" y="166" fontSize="13" fill="currentColor">{vertexLabels.bottomLeft}</text>
+      <text x={bottomRightX + 6} y="166" fontSize="13" fill="currentColor">{vertexLabels.bottomRight}</text>
+    </>}
     {caption && <text x="180" y="202" textAnchor="middle" fontSize="12" fill="currentColor">{caption}</text>}
   </>);
 };
+
+const ladderDiagram = () => latihanDiagram(
+  "Tangga kayu 10 m bersandar pada dinding, kaki tangga 6 m dari dinding dan tinggi yang dicari",
+  <>
+    <rect x="230" y="20" width="115" height="144" fill="#d6c3a5" stroke="#8b7355" strokeWidth="1.5" />
+    <path d="M230 44 H345 M230 68 H345 M230 92 H345 M230 116 H345 M230 140 H345 M259 20 V44 M316 20 V44 M288 44 V68 M259 68 V92 M316 68 V92 M288 92 V116 M259 116 V140 M316 116 V140"
+      fill="none" stroke="#9a826a" strokeWidth="1" opacity=".8" />
+    <path d="M25 164 H345 V205 H25 Z" fill="#a8a29e" opacity=".22" />
+    <path d="M25 164 H345 M70 164 V205 M150 164 V205 M230 164 V205 M310 164 V205 M25 185 H345"
+      fill="none" stroke="#78716c" strokeWidth="1" opacity=".5" />
+    <line x1="120" y1="164" x2="230" y2="20" stroke="#292524" strokeWidth="15" opacity=".16" strokeLinecap="round" />
+    <line x1="115.2" y1="160.4" x2="225.2" y2="16.4" stroke="#5b3a23" strokeWidth="8" strokeLinecap="round" />
+    <line x1="124.8" y1="167.6" x2="234.8" y2="23.6" stroke="#5b3a23" strokeWidth="8" strokeLinecap="round" />
+    <path d="M126.8 141.9 L139.6 151.5 M141.1 123.2 L153.9 132.8 M155.4 104.5 L168.2 114.1 M169.7 85.8 L182.5 95.4 M184 67 L196.8 76.6 M198.3 48.3 L211.1 57.9 M212.6 29.6 L225.4 39.2"
+      fill="none" stroke="#6b4226" strokeWidth="5" strokeLinecap="round" />
+    <path d="M126.8 141.9 L139.6 151.5 M141.1 123.2 L153.9 132.8 M155.4 104.5 L168.2 114.1 M169.7 85.8 L182.5 95.4 M184 67 L196.8 76.6 M198.3 48.3 L211.1 57.9 M212.6 29.6 L225.4 39.2"
+      fill="none" stroke="#c58d55" strokeWidth="2.5" strokeLinecap="round" />
+    <line x1="120" y1="178" x2="230" y2="178" stroke="#44403c" strokeWidth="1.2" />
+    <path d="M120 173 V183 M230 173 V183 M224 175 L230 178 L224 181 M126 175 L120 178 L126 181"
+      fill="none" stroke="#44403c" strokeWidth="1.2" />
+    <line x1="246" y1="20" x2="246" y2="164" stroke="#44403c" strokeWidth="1.2" />
+    <path d="M241 20 H251 M241 164 H251 M243 26 L246 20 L249 26 M243 158 L246 164 L249 158"
+      fill="none" stroke="#44403c" strokeWidth="1.2" />
+    <path d="M230 164 H218 V152 H230" fill="none" stroke="#292524" strokeWidth="1.5" />
+    <rect x="145" y="62" width="38" height="19" rx="4" fill="#f8fafc" opacity=".94" />
+    <text x="151" y="76" fontSize="13" fill="#292524">10 m</text>
+    <rect x="171" y="182" width="35" height="18" rx="4" fill="#f8fafc" opacity=".94" />
+    <text x="178" y="195" fontSize="12" fill="#292524">6 m</text>
+    <rect x="251" y="83" width="35" height="18" rx="4" fill="#f8fafc" opacity=".94" />
+    <text x="258" y="96" fontSize="12" fill="#292524">?</text>
+  </>,
+);
 
 const coordinateDiagram = (
   ariaLabel: string,
@@ -475,29 +509,77 @@ const rhombusDiagram = (
   <path d="M180 28 L300 100 L180 172 L60 100 Z" fill="none" stroke="currentColor" strokeWidth="2.5" />
   <path d="M180 28 V172 M60 100 H300" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 4" />
   <path d="M174 100 h12 M180 94 v12" fill="none" stroke="currentColor" strokeWidth="1.5" />
-  <text x="185" y="48" fontSize="13" fill="currentColor">{diagonalVertical}</text>
-  <text x="95" y="94" fontSize="13" fill="currentColor">{diagonalHorizontal}</text>
-  <text x="240" y="62" fontSize="13" fill="currentColor">{side}</text>
+  <text x="180" y="20" textAnchor="middle" fontSize="13" fill="currentColor">A</text>
+  <text x="308" y="104" fontSize="13" fill="currentColor">B</text>
+  <text x="180" y="190" textAnchor="middle" fontSize="13" fill="currentColor">C</text>
+  <text x="43" y="104" fontSize="13" fill="currentColor">D</text>
+  {diagonalVertical && <text x="185" y="48" fontSize="13" fill="currentColor">{diagonalVertical}</text>}
+  {diagonalHorizontal && <text x="95" y="94" fontSize="13" fill="currentColor">{diagonalHorizontal}</text>}
+  {side && <text x="240" y="62" fontSize="13" fill="currentColor">{side}</text>}
   {caption && <text x="180" y="202" textAnchor="middle" fontSize="12" fill="currentColor">{caption}</text>}
 </>);
 
 const latihanSvgMap: Record<string, React.ReactNode> = {
-  "pythagoras-latihan-1": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku dengan sisi tegak 6 cm dan 8 cm serta sisi miring yang dicari", left: "6 cm", bottom: "8 cm", hypotenuse: "c = ?" }),
+  "pythagoras-latihan-1": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku dengan sisi tegak 20 cm dan 21 cm serta sisi miring yang dicari", left: "20 cm", bottom: "21 cm", hypotenuse: "c = ?" }),
   "pythagoras-latihan-4": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku dengan hipotenusa 13 cm, satu sisi 5 cm, dan sisi lain yang dicari", left: "5 cm", bottom: "?", hypotenuse: "13 cm" }),
-  "pythagoras-latihan-7": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku 30°–60°–90° dengan sisi miring 24 cm; sisi di depan 30° adalah 12 cm dan sisi di depan 60° adalah 12√3 cm", left: "12 cm", bottom: "12√3 cm", hypotenuse: "24 cm", topAngle: "60°", endAngle: "30°", angleType: "30-60-90" }),
-  "pythagoras-latihan-9": coordinateDiagram("Jarak titik P(1,2) dan Q(4,6) pada bidang koordinat", "P(1,2)", "Q(4,6)", "Δx = 3", "Δy = 4", "PQ = ?"),
-  "pythagoras-latihan-10": rhombusDiagram("Belah ketupat dengan diagonal 10 cm dan 24 cm serta sisi 13 cm", "24 cm", "10 cm", "13 cm", "Diagonal saling membagi dua tegak lurus"),
-  "pythagoras-latihan-11": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku sama kaki 45°–45°–90° dengan kedua sisi tegak sama panjang a cm dan sisi miring a√2 cm", left: "a cm", bottom: "a cm", hypotenuse: "a√2 cm", topAngle: "45°", endAngle: "45°", angleType: "45-45-90" }),
-  "pythagoras-latihan-14": rhombusDiagram("Belah ketupat dengan diagonal 16 cm dan 12 cm", "16 cm", "12 cm", "10 cm", "Sisi diperoleh dari setengah diagonal"),
-  "pythagoras-latihan-15": rhombusDiagram("Belah ketupat dengan diagonal 16 cm dan 12 cm untuk menghitung keliling", "16 cm", "12 cm", "10 cm", "Keliling = 4 × sisi"),
-  "pythagoras-latihan-16": rightTriangleDiagram({ ariaLabel: "Segitiga ABC siku-siku di B dengan AB 15 cm, BC 20 cm, dan AC 25 cm", left: "AB = 15", bottom: "BC = 20", hypotenuse: "AC = 25", caption: "Luas = 150 cm²; keliling = 60 cm" }),
+  "pythagoras-latihan-6": ladderDiagram(),
+  "pythagoras-latihan-7": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku 30°–60°–90° dengan sisi miring 24 cm", left: "", bottom: "", hypotenuse: "24 cm", topAngle: "60°", endAngle: "30°", angleType: "30-60-90", topAnglePosition: { x: 80, y: 66 }, endAnglePosition: { x: 219, y: 147 }, vertexLabels: { topLeft: "C", bottomLeft: "A", bottomRight: "B" } }),
+  "pythagoras-latihan-9": coordinateDiagram("Jarak titik P(1,2) dan Q(4,6) pada bidang koordinat", "P(1,2)", "Q(4,6)", "", "", "PQ = ?"),
+  "pythagoras-latihan-10": rhombusDiagram("Belah ketupat dengan diagonal AC 10 cm dan BD 24 cm serta sisi 13 cm", "", "", "", "Diagonal saling membagi dua tegak lurus"),
+  "pythagoras-latihan-11": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku sama kaki 45°–45°–90° dengan kedua sisi tegak sama panjang a cm", left: "a cm", bottom: "a cm", hypotenuse: "", topAngle: "", endAngle: "", angleType: "45-45-90" }),
+  "pythagoras-latihan-16": rightTriangleDiagram({ ariaLabel: "Segitiga ABC siku-siku di B", left: "", bottom: "", hypotenuse: "", vertexLabels: { topLeft: "A", bottomLeft: "B", bottomRight: "C" } }),
   "pythagoras-latihan-18": rectangleDiagram("Persegi panjang dengan panjang 15 cm, lebar 8 cm, dan diagonal dicari", "15 cm", "8 cm", "d = ?"),
   "pythagoras-latihan-19": rightTriangleDiagram({ ariaLabel: "Segitiga siku-siku 30°–60°–90° dengan sisi miring 20 cm; sisi di depan 30° adalah 10 cm dan sisi di depan 60° adalah 10√3 cm", left: "10 cm", bottom: "10√3 cm", hypotenuse: "20 cm", topAngle: "60°", endAngle: "30°", angleType: "30-60-90" }),
+  "pythagoras-latihan-21": latihanDiagram("Segiempat ABCD dengan AD 9 cm, DC 12 cm, AB 25 cm, sudut siku-siku di D dan C, serta diagonal AC", <>
+    <path d="M40 150 L40 60 L160 60 L240 166 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M40 150 L160 60" fill="none" stroke="currentColor" strokeWidth="2" />
+    <path d="M40 72 H52 V60 M152 66 L158 74 L166 68" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <text x="29" y="56" fontSize="13" fill="currentColor">D</text>
+    <text x="29" y="165" fontSize="13" fill="currentColor">A</text>
+    <text x="162" y="55" fontSize="13" fill="currentColor">C</text>
+    <text x="245" y="176" fontSize="13" fill="currentColor">B</text>
+    <text x="2" y="112" fontSize="13" fill="currentColor">9 cm</text>
+    <text x="91" y="53" fontSize="13" fill="currentColor">12 cm</text>
+    <text x="126" y="190" fontSize="13" fill="currentColor">25 cm</text>
+  </>),
+  "pythagoras-latihan-22": latihanDiagram("Segitiga siku-siku ABC dengan AB 24 cm, BC 10 cm, tinggi BD tegak lurus AC", <>
+    <path d="M45 165 L249 165 L249 80 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    <line x1="45" y1="165" x2="249" y2="80" stroke="currentColor" strokeWidth="2" />
+    <line x1="249" y1="165" x2="219" y2="92.5" stroke="currentColor" strokeWidth="2" />
+    <path d="M237 165 V153 H249 M211 96 L214 104 L222 101" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <text x="33" y="178" fontSize="13" fill="currentColor">A</text>
+    <text x="253" y="178" fontSize="13" fill="currentColor">B</text>
+    <text x="253" y="77" fontSize="13" fill="currentColor">C</text>
+    <text x="200" y="86" fontSize="13" fill="currentColor">D</text>
+    <text x="132" y="184" fontSize="13" fill="currentColor">24 cm</text>
+    <text x="256" y="128" fontSize="13" fill="currentColor">10 cm</text>
+  </>),
+  "pythagoras-latihan-23": latihanDiagram("Persegi panjang PQRS dengan diagonal PR 20 cm dan sudut QPR 30 derajat", <>
+    <path d="M50 165 H310 V25 H50 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2.5" />
+    <line x1="50" y1="165" x2="310" y2="25" stroke="currentColor" strokeWidth="2" />
+    <path d="M298 165 V153 H310 M78 165 A28 28 0 0 0 74.8 151.8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <text x="37" y="179" fontSize="13" fill="currentColor">P</text>
+    <text x="314" y="179" fontSize="13" fill="currentColor">Q</text>
+    <text x="314" y="25" fontSize="13" fill="currentColor">R</text>
+    <text x="37" y="25" fontSize="13" fill="currentColor">S</text>
+    <text x="165" y="78" fontSize="13" fill="currentColor">20 cm</text>
+    <text x="82" y="161" fontSize="13" fill="currentColor">30°</text>
+  </>),
+  "pythagoras-latihan-24": latihanDiagram("Trapesium sama kaki dengan sisi sejajar 10 cm dan 26 cm serta luas 270 cm persegi", <>
+    <path d="M27 165 L120 30 H240 L333 165 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    <path d="M68 100 L80 108 M280 108 L292 100" fill="none" stroke="currentColor" strokeWidth="2" />
+    <text x="180" y="23" textAnchor="middle" fontSize="13" fill="currentColor">10 cm</text>
+    <text x="180" y="185" textAnchor="middle" fontSize="13" fill="currentColor">26 cm</text>
+  </>),
 };
 
-const latihanDenganDiagram = latihanDasarTka.map((soal) => {
+const latihanDasarTkaTerpilih = latihanDasarTka
+  .filter((soal) => ![3, 4, 5, 8, 14, 15, 19].includes(soal.no))
+  .map((soal, index) => ({ soal, no: index + 1 }));
+
+const latihanDenganDiagram = latihanDasarTkaTerpilih.map(({ soal, no }) => {
   const soalSvg = `pythagoras-latihan-${soal.no}`;
-  return latihanSvgMap[soalSvg] ? { ...soal, soalSvg } : soal;
+  return latihanSvgMap[soalSvg] ? { ...soal, no, soalSvg } : { ...soal, no };
 });
 
 const TeoremaPage = () => (
