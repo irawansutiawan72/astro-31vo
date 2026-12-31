@@ -1,7 +1,7 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import { tkaBrslLatihanPembahasan } from "@/data/tka/modul-pemantapan/brslLatihanPembahasan";
+import { contohSoalBangunRuangSisiLengkung } from "./BangunRuangSisiLengkungContohSoal";
 import type { ReactNode } from "react";
 const bolaTigaPerempatImage = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795947380/image_1792232484011_w6i1s5.png";
 const duaTopiUlangTahunImage = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795947381/image_1792232576189_e03sbw.png";
@@ -284,7 +284,7 @@ const BangunRuangSisiLengkungPage = () => (
   <TKAPemantapanLayout
     title="BANGUN RUANG SISI LENGKUNG"
     materiSections={materiSections}
-    contohSoal={getTkaContohSoal("bangun-ruang-sisi-lengkung")}
+    contohSoal={contohSoalBangunRuangSisiLengkung}
     latihanDasar={latihanDasarTkaBerurutan}
     gambarMap={brslDasarGambarMap}
     showImmediateAnswerFeedback

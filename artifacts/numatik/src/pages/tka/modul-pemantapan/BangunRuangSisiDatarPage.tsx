@@ -1,6 +1,5 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import { bangunRuangSisiDatarDasarPembahasan } from "@/data/pembahasan/bangunRuangSisiDatarDasar";
 import { tkaBangunRuangSisiDatarPembahasan } from "@/data/pembahasan/tkaBangunRuangSisiDatar";
 import BangunRuangSisiDatarRingkasanMateri from "@/components/tka/BangunRuangSisiDatarRingkasanMateri";
@@ -69,7 +68,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   { no: 46, soal: "Sebuah bak mandi berukuran panjang = 80 cm, lebar = 40 cm, tinggi 60 cm, berisi air setinggi 40 cm, jika 3 buah kubus yang panjang rusuknya 20 cm, dimasukkan ke dalam bak tersebut sehingga tenggelam, tentukan tinggi air sekarang!", options: [] },
 ];
 
-const nomorBangunRuangDihapus = new Set([2, 3, 4, 6, 7, 8, 10, 11, 13, 14, 18, 19, 20, 23, 24, 25, 26, 28, 30, 31, 32, 34, 35, 36, 37, 38, 41, 42, 44, 46]);
+const nomorBangunRuangDihapus = new Set([2, 3, 4, 6, 7, 8, 10, 11, 13, 14, 18, 19, 20, 23, 24, 25, 26, 30, 31, 32, 34, 35, 36, 37, 38, 41, 42, 44, 46]);
 const dasarImagesByOriginalNo: Record<number, string> = {
   9: "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117311/BANGUN_RUANG_SISI_DATAR_-_LATIHAN_DASAR_-_NO_9_dlckst.png",
   25: "https://drive.google.com/thumbnail?id=1eedXYvdSO5Ae6ZcP0sdCukxXFWcrzICI&sz=w400",
@@ -207,7 +206,7 @@ const TendaPrismaSegitigaSvg = () => (
 
 const BangunanKubusLimasSvg = () => (
   <svg
-    viewBox="0 0 420 410"
+    viewBox="0 65 420 345"
     role="img"
     aria-labelledby="bangunan-kubus-limas-title bangunan-kubus-limas-description"
     className="mx-auto w-full max-w-lg"
@@ -238,13 +237,15 @@ const BangunanKubusLimasSvg = () => (
     <rect x="161" y="283" width="27" height="24" rx="1" fill="#acd9e8" stroke="#5b3924" strokeWidth="1.5" />
     <circle cx="187" cy="322" r="2" fill="#f3d28b" />
 
-    <polygon points="200,80 100,220 240,220" fill="#a84432" stroke="#702c25" strokeWidth="2.5" />
+    <polygon points="200,80 300,185 160,185" fill="#6f3029" stroke="#702c25" strokeWidth="2.5" />
+    <polygon points="200,80 160,185 100,220" fill="#963b2f" stroke="#702c25" strokeWidth="2.5" />
     <polygon points="200,80 240,220 300,185" fill="#85362c" stroke="#702c25" strokeWidth="2.5" />
+    <polygon points="200,80 100,220 240,220" fill="#a84432" stroke="#702c25" strokeWidth="2.5" />
     <g fill="none" stroke="#e4a18a" strokeOpacity="0.68" strokeWidth="1.4">
       <path d="M174 117 L211 117 M150 150 L220 150 M126 184 L229 184" />
-      <path d="M214 130 L235 118 M227 174 L268 150" />
+      <path d="M214 130 L235 118 M227 174 L268 150 M185 120 L170 126 M170 150 L147 161" />
     </g>
-    <path d="M99 220 L240 220 L301 184" fill="none" stroke="#5b2925" strokeWidth="5" strokeLinejoin="round" />
+    <path d="M99 220 L240 220 L301 184 M160 185 L200 80" fill="none" stroke="#5b2925" strokeWidth="5" strokeLinejoin="round" />
 
     <line x1="200" y1="80" x2="200" y2="202" stroke="#334155" strokeDasharray="5 4" strokeWidth="1.5" />
     <rect x="205" y="137" width="38" height="21" rx="4" fill="#fff" fillOpacity="0.92" />
@@ -259,12 +260,20 @@ const BangunanKubusLimasSvg = () => (
   </svg>
 );
 
+const VolumeGabunganContohSvg = () => (
+  <svg viewBox="0 0 360 240" role="img" aria-label="Bangun gabungan dua balok berukuran 10 kali 8 kali 4 dan 4 kali 4 kali 6 cm" className="mx-auto w-full max-w-sm rounded-lg border border-border/40 bg-white p-2 text-slate-900">
+    <path d="M50 125 L190 125 L230 100 L90 100 Z M50 125 V185 L190 185 V125 M190 125 L230 100 V160 L190 185" fill="#bfdbfe" stroke="currentColor" strokeWidth="2" />
+    <path d="M110 35 L166 35 L190 20 L134 20 Z M110 35 V125 H166 V35 M166 35 L190 20 V110 L166 125" fill="#fde68a" stroke="currentColor" strokeWidth="2" />
+    <g fill="currentColor" fontSize="12">
+      <text x="112" y="205">10 cm</text><text x="214" y="177">8 cm</text><text x="21" y="159">4 cm</text>
+      <text x="127" y="17">4 cm</text><text x="192" y="40">4 cm</text><text x="171" y="82">6 cm</text>
+    </g>
+  </svg>
+);
+
 const contohSoalBangunRuangSisiDatar: LatihanSoal[] = [
-  ...getTkaContohSoal("bangun-ruang-sisi-datar")
-    .filter((soal) => soal.no > 2)
-    .map((soal, index) => ({ ...soal, no: index + 1 })),
   {
-    no: 5,
+    no: 1,
     type: "pgkbs",
     soal: "Sebuah tenda berbentuk prisma segitiga sama kaki. Pada penampang segitiga ABC, panjang BC = 6 m dan tinggi segitiga = 4 m. Panjang tenda AD = 8 m. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     gambar: <TendaPrismaSegitigaSvg />,
@@ -277,7 +286,7 @@ const contohSoalBangunRuangSisiDatar: LatihanSoal[] = [
     pembahasan: "Setengah alas segitiga = 6 ÷ 2 = 3 m. Dengan tinggi 4 m, sisi miring segitiga = √(3² + 4²) = 5 m, sehingga luas satu segitiga = ½ × 6 × 4 = 12 m².\n\nDua sisi miring berbentuk persegi panjang, masing-masing berukuran 5 m × 8 m, sehingga luasnya 40 m². Alas tenda berukuran 6 m × 8 m, sehingga luasnya 48 m².\n\n1. Luas seluruh permukaan = 2 × 12 + 2 × 40 + 48 = 152 m². BENAR.\n2. Tanpa alas tenda = 2 × 12 + 2 × 40 = 104 m². BENAR.\n3. Luas satu bidang segitiga = 12 m², bukan 24 m². SALAH.\n\nJawaban: Benar, Benar, Salah.",
   },
   {
-    no: 6,
+    no: 2,
     soal: "Sebuah bangunan terdiri atas badan berbentuk kubus dengan panjang rusuk 8 m dan atap berbentuk limas segiempat beraturan yang alasnya tepat menutupi sisi atas kubus. Tinggi tegak limas 3 m. Seluruh dinding luar dan sisi miring atap akan dicat dengan biaya Rp25.000,00 per m². Lantai bawah yang menempel tanah dan bidang pertemuan atap dengan kubus tidak dicat. Berapa biaya pengecatan seluruh bagian luar bangunan tersebut?",
     gambar: <BangunanKubusLimasSvg />,
     options: [
@@ -288,6 +297,112 @@ const contohSoalBangunRuangSisiDatar: LatihanSoal[] = [
     ],
     jawaban: "B",
     pembahasan: "Pada bangun ruang gabungan, bidang irisan atau bidang pertemuan antara kubus dan limas tidak dihitung sebagai luas permukaan karena tertutup di bagian dalam bangunan. Dalam pengecatan, alas bangunan yang menempel pada tanah juga tidak dicat. Jadi, yang dicat hanya empat dinding luar kubus dan empat sisi miring atap limas.\n\nLuas empat dinding kubus = 4 × 8 × 8 = 256 m².\n\nTinggi sisi miring atap diperoleh dari segitiga siku-siku dengan tinggi tegak 3 m dan setengah sisi alas 4 m: √(3² + 4²) = 5 m. Luas empat sisi segitiga atap = 4 × (½ × 8 × 5) = 80 m².\n\nTotal luas yang dicat = 256 + 80 = 336 m². Biaya pengecatan = 336 × Rp25.000,00 = Rp8.400.000,00.\n\nJawaban: B.",
+  },
+  {
+    no: 3,
+    type: "pg",
+    soal: "Via akan membuat kerangka balok dari kawat. Jika kerangka balok yang akan dibuat berukuran 12 cm × 8 cm × 5 cm dan panjang kawat yang tersedia 10,8 m, maka banyak kerangka balok yang dapat dibuat oleh Via adalah ....",
+    options: ["A. 8 buah", "B. 9 buah", "C. 10 buah", "D. 12 buah"],
+    jawaban: "C",
+    pembahasan: "Panjang kawat untuk satu kerangka balok adalah $4(12+8+5)=100$ cm. Kawat yang tersedia 10,8 m atau 1.080 cm. Jadi banyak kerangka yang dapat dibuat $=1.080/100=10$ buah utuh.",
+  },
+  {
+    no: 4,
+    type: "pg",
+    soal: "Sebuah aquarium besar berbentuk balok tanpa tutup berukuran 3 m × 1,2 m × 0,6 m. Jika harga kaca Rp75.000,00 per meter persegi, biaya pembelian kaca adalah...",
+    options: ["A. Rp576.000,00", "B. Rp648.000,00", "C. Rp720.000,00", "D. Rp810.000,00"],
+    jawaban: "B",
+    pembahasan: "Luas kaca tanpa tutup adalah alas dan empat sisi: $(3\\times1{,}2)+2(3\\times0{,}6)+2(1{,}2\\times0{,}6)=3{,}6+3{,}6+1{,}44=8{,}64$ m². Biayanya $8{,}64\\times Rp75.000=Rp648.000,00$.",
+  },
+  {
+    no: 5,
+    type: "pg",
+    soal: "Perbandingan panjang rusuk-rusuk sebuah balok adalah 3 : 4 : 5. Jika luas permukaannya 846 cm², volumenya adalah ....",
+    options: ["A. 1.350 cm³", "B. 1.440 cm³", "C. 1.620 cm³", "D. 1.800 cm³"],
+    jawaban: "C",
+    pembahasan: "Misalkan ukuran balok $3k$, $4k$, dan $5k$. Luas permukaan $=2(12+20+15)k^2=94k^2=846$, sehingga $k=3$. Ukurannya 9 cm × 12 cm × 15 cm dan volumenya $=9\\times12\\times15=1.620$ cm³.",
+  },
+  {
+    no: 6,
+    type: "pg",
+    soal: "Sebuah kerangka aquarium berbentuk prisma segitiga dengan tinggi 80 cm dibuat dari aluminium. Panjang sisi-sisi segitiganya 15 cm, 20 cm, dan 25 cm. Jika harga 1 m aluminium adalah Rp50.000,00, biaya aluminium untuk membuat kerangka tersebut adalah ....",
+    options: ["A. Rp150.000,00", "B. Rp165.000,00", "C. Rp180.000,00", "D. Rp200.000,00"],
+    jawaban: "C",
+    pembahasan: "Kerangka prisma terdiri dari dua keliling segitiga dan tiga rusuk sepanjang prisma. Panjang kawat $=2(15+20+25)+3(80)=120+240=360$ cm atau 3,6 m. Biaya $=3{,}6\\times Rp50.000=Rp180.000,00$.",
+  },
+  {
+    no: 7,
+    type: "pg",
+    soal: "Sebuah bak air berbentuk balok berukuran 1,5 m × 1 m × 0,4 m berisi air $\\frac{2}{3}$ bagian. Air tersebut akan dituangkan ke dalam wadah berbentuk kubus dengan panjang rusuk 20 cm. Banyak kubus yang diperlukan untuk menampung air adalah.....",
+    options: ["A. 30 buah", "B. 40 buah", "C. 50 buah", "D. 60 buah"],
+    jawaban: "C",
+    pembahasan: "Volume bak $=1{,}5\\times1\\times0{,}4=0{,}6$ m³. Volume air $=\\frac23\\times0{,}6=0{,}4$ m³ atau 400.000 cm³. Volume satu wadah kubus $=20^3=8.000$ cm³. Banyak wadah yang diperlukan $=400.000/8.000=50$.",
+  },
+  {
+    no: 8,
+    type: "pg",
+    soal: "Sebuah prisma tegak alasnya berbentuk segitiga siku-siku dengan panjang sisi siku-sikunya 9 cm dan 12 cm. Jika tinggi prisma 18 cm, luas permukaan prisma adalah ...",
+    options: ["A. 720 cm²", "B. 756 cm²", "C. 780 cm²", "D. 810 cm²"],
+    jawaban: "B",
+    pembahasan: "Sisi miring alas $=\\sqrt{9^2+12^2}=15$ cm. Luas dua alas $=2(\\frac12\\times9\\times12)=108$ cm². Luas selimut $=(9+12+15)\\times18=648$ cm². Luas permukaan $=108+648=756$ cm².",
+  },
+  {
+    no: 9,
+    type: "pg",
+    soal: "Alas sebuah prisma berbentuk belah ketupat dengan panjang diagonal 16 cm dan 30 cm. Jika tinggi prisma 15 cm, volume prisma adalah ...",
+    options: ["A. 3.200 cm³", "B. 3.400 cm³", "C. 3.600 cm³", "D. 3.900 cm³"],
+    jawaban: "C",
+    pembahasan: "Luas alas belah ketupat $=\\frac12\\times16\\times30=240$ cm². Volume prisma $=240\\times15=3.600$ cm³.",
+  },
+  {
+    no: 10,
+    type: "pg",
+    soal: "Nama bangun yang mempunyai rusuk sebanyak 30 dan sisi sebanyak 16 adalah ....",
+    options: ["A. Prisma segi-10", "B. Prisma segi-14", "C. Limas segi-15", "D. Limas segi-20"],
+    jawaban: "C",
+    pembahasan: "Limas segi-$n$ mempunyai $2n$ rusuk dan $n+1$ sisi. Untuk $n=15$, banyak rusuknya $2(15)=30$ dan banyak sisinya $15+1=16$. Jadi bangunnya limas segi-15.",
+  },
+  {
+    no: 11,
+    type: "pg",
+    soal: "Atap sebuah gedung berbentuk limas yang alasnya persegi. Panjang sisi alas limas 12 m dan tinggi limas 8 m. Jika atap akan dicat dengan biaya Rp15.000,00 per meter persegi, biaya keseluruhan yang diperlukan adalah ....",
+    options: ["A. Rp3.000.000,00", "B. Rp3.300.000,00", "C. Rp3.600.000,00", "D. Rp4.200.000,00"],
+    jawaban: "C",
+    pembahasan: "Tinggi sisi tegak limas $=\\sqrt{8^2+6^2}=10$ m. Luas empat sisi atap $=4(\\frac12\\times12\\times10)=240$ m². Biaya pengecatan $=240\\times Rp15.000=Rp3.600.000,00$.",
+  },
+  {
+    no: 12,
+    type: "pg",
+    soal: "Perhatikan gambar limas T.ABCD. Titik O adalah titik potong diagonal-diagonal alas ABCD dan E adalah titik tengah sisi BC. Panjang AB = BC = CD = DA = 30 cm. Jika volume limas 6.000 cm³, panjang TE adalah ....",
+    gambar: <img src={dasarImagesByOriginalNo[39]} alt="Limas T.ABCD dengan O di perpotongan diagonal alas dan E di tengah sisi BC" className="bangun-ruang-sisi-datar-question-image mx-auto w-full max-w-sm rounded-lg border border-border/40 bg-background p-2" />,
+    options: ["A. 20 cm", "B. 25 cm", "C. 35 cm", "D. 40 cm"],
+    jawaban: "B",
+    pembahasan: "Luas alas persegi $=30^2=900$ cm². Dari $V=\\frac13 L_{alas}\\times TO$, tinggi tegak limas $TO=6.000\\times3/900=20$ cm. Karena O adalah pusat alas dan E titik tengah sisi BC, $OE=30/2=15$ cm. Segitiga TOE siku-siku di O, sehingga $TE=\\sqrt{TO^2+OE^2}=\\sqrt{20^2+15^2}=25$ cm.\n\nJawaban: B.",
+  },
+  {
+    no: 13,
+    type: "pg",
+    soal: "Alas sebuah limas berbentuk belah ketupat dengan keliling 68 cm dan panjang salah satu diagonalnya 16 cm serta tinggi limas 15 cm. Volume limas tersebut adalah....",
+    options: ["A. 900 cm³", "B. 1.050 cm³", "C. 1.200 cm³", "D. 1.350 cm³"],
+    jawaban: "C",
+    pembahasan: "Sisi belah ketupat $=68/4=17$ cm. Dengan setengah diagonal pertama 8 cm, setengah diagonal lainnya $=\\sqrt{17^2-8^2}=15$ cm, sehingga diagonal kedua 30 cm. Luas alas $=\\frac12\\times16\\times30=240$ cm². Volume limas $=\\frac13\\times240\\times15=1.200$ cm³.",
+  },
+  {
+    no: 14,
+    type: "pg",
+    soal: "Rosa akan membuat model kerangka limas dan prisma masing-masing satu buah. Model kerangka limas alasnya berbentuk persegi panjang dengan ukuran 8 cm × 6 cm dan tinggi limas 12 cm. Kerangka prisma beralas segi enam beraturan dengan panjang sisi 10 cm dan tinggi 15 cm. Jika Rosa memiliki persediaan kawat 4 m, sisa kawat yang tidak terpakai adalah ....",
+    options: ["A. 90 cm", "B. 100 cm", "C. 110 cm", "D. 120 cm"],
+    jawaban: "C",
+    pembahasan: "Setengah diagonal alas limas persegi panjang adalah $\\sqrt{4^2+3^2}=5$ cm, sehingga rusuk tegak limas $=\\sqrt{12^2+5^2}=13$ cm. Kawat untuk kerangka limas $=2(8+6)+4(13)=80$ cm. Kawat untuk prisma $=2(6\\times10)+6(15)=210$ cm. Total kawat terpakai $=290$ cm. Sisa kawat $=400-290=110$ cm.",
+  },
+  {
+    no: 15,
+    type: "pg",
+    soal: "Perhatikan gambar berikut. Luas permukaan seluruh bangun gabungan tersebut adalah ....",
+    gambar: <VolumeGabunganContohSvg />,
+    options: ["A. 384 cm²", "B. 400 cm²", "C. 416 cm²", "D. 432 cm²"],
+    jawaban: "B",
+    pembahasan: "Luas permukaan balok bawah $=2(10\\times8+10\\times4+8\\times4)=304$ cm². Luas permukaan balok atas $=2(4\\times4+4\\times6+4\\times6)=128$ cm². Bidang pertemuan kedua balok berukuran $4\\times4=16$ cm² dan terhitung pada kedua balok, jadi harus dikurangi dua kali. Luas permukaan gabungan $=304+128-2(16)=400$ cm².\n\nJawaban: B.",
   },
 ];
 
