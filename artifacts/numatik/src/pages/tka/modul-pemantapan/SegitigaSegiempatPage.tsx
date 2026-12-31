@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import SegitigaSegiempatRingkasanMateri from "@/components/tka/SegitigaSegiempatRingkasanMateri";
 
 const materiSections: MateriSection[] = [
@@ -527,13 +526,100 @@ const latihanDasar: LatihanSoal[] = [
   },
 ];
 
+const contohSoal: LatihanSoal[] = [
+  {
+    no: 2, type: "pg", soal: "Perhatikan bangun berlekuk berikut. Keliling bangun tersebut adalah ...",
+    soalSvg: "contoh-segiempat-2", options: ["A. 88 cm", "B. 92 cm", "C. 96 cm", "D. 100 cm"], jawaban: "C",
+    pembahasan: "Keliling bangun siku-siku berlekuk sama dengan keliling persegi panjang pembungkusnya, yaitu $2(22+26)=96$ cm.",
+  },
+  {
+    no: 3, type: "pg", soal: "Pada gambar jajargenjang $PUVQ$ dan belah ketupat $QVST$, diketahui $PQ=22$ cm, $QV=17$ cm, dan diagonal $QS=16$ cm. Luas seluruh bangun adalah ...",
+    soalSvg: "contoh-segiempat-3", options: ["A. 510 cm²", "B. 540 cm²", "C. 570 cm²", "D. 600 cm²"], jawaban: "C",
+    pembahasan: "Setengah diagonal $QS$ adalah 8 cm. Setengah diagonal lainnya $=\\sqrt{17^2-8^2}=15$ cm, sehingga diagonal $RT=30$ cm. Tinggi jajargenjang juga 15 cm. Luas jajargenjang $=22\\times15=330$ cm² dan luas belah ketupat $=\\frac12\\times16\\times30=240$ cm². Jumlahnya $570$ cm².",
+  },
+  {
+    no: 8, type: "pg", soal: "Taman berbentuk trapesium sama kaki memiliki sisi-sisi sejajar 48 m dan 24 m serta tinggi 16 m. Tiang lampu dipasang mengelilingi taman dengan jarak 4 m. Banyak tiang yang dibutuhkan adalah ...",
+    options: ["A. 24 tiang", "B. 26 tiang", "C. 28 tiang", "D. 30 tiang"], jawaban: "C",
+    pembahasan: "Setengah selisih sisi sejajar $=(48-24)/2=12$ m. Panjang kaki $=\\sqrt{12^2+16^2}=20$ m. Keliling taman $=48+24+20+20=112$ m, sehingga banyak tiang $=112/4=28$.",
+  },
+  {
+    no: 9, type: "pg", soal: "Taman berbentuk lingkaran berdiameter 28 m dipasangi tiang dengan jarak 4 m. Jika harga satu tiang Rp300.000,00, biaya seluruh tiang adalah ...",
+    options: ["A. Rp5.400.000,00", "B. Rp6.000.000,00", "C. Rp6.600.000,00", "D. Rp7.200.000,00"], jawaban: "C",
+    pembahasan: "Keliling taman $=\\frac{22}{7}\\times28=88$ m. Banyak tiang $=88/4=22$. Biaya seluruh tiang $=22\\times Rp300.000=Rp6.600.000,00$.",
+  },
+  {
+    no: 10, type: "pg", soal: "Lantai berukuran 4,8 m × 4,2 m akan dipasangi keramik persegi dengan sisi 30 cm. Banyak keramik yang diperlukan adalah ...",
+    options: ["A. 196", "B. 210", "C. 224", "D. 240"], jawaban: "C",
+    pembahasan: "Banyak keramik sepanjang lantai $=4{,}8/0{,}3=16$ dan lebarnya $=4{,}2/0{,}3=14$. Jadi diperlukan $16\\times14=224$ keramik.",
+  },
+  {
+    no: 11, type: "pg", soal: "Kolam persegi panjang berukuran 24 m × 12 m dikelilingi jalan selebar 2 m. Jika pemasangan keramik pada jalan berbiaya Rp50.000,00 per m², total biayanya adalah ...",
+    options: ["A. Rp6.000.000,00", "B. Rp7.000.000,00", "C. Rp8.000.000,00", "D. Rp9.000.000,00"], jawaban: "C",
+    pembahasan: "Ukuran luar adalah $28\\times16$, luasnya 448 m². Luas kolam $=24\\times12=288$ m², maka luas jalan $=160$ m². Biaya $=160\\times Rp50.000=Rp8.000.000,00$.",
+  },
+  {
+    no: 14, type: "pg", soal: "Trapesium luar dan kolam trapesium di dalamnya sebangun. Sisi sejajar trapesium luar adalah 18 m dan 54 m, sisi miring luarnya 30 m, sedangkan sisi miring kolam 20 m. Luas jalan di antara keduanya adalah ...",
+    soalSvg: "contoh-segiempat-14", options: ["A. 420 m²", "B. 450 m²", "C. 480 m²", "D. 520 m²"], jawaban: "C",
+    pembahasan: "Skala luar:kolam $=30:20=3:2$, maka sisi sejajar kolam adalah 12 m dan 36 m. Tinggi trapesium luar $=\\sqrt{30^2-18^2}=24$ m; tinggi kolam $=16$ m. Luas luar $=\\frac12(18+54)24=864$ m² dan luas kolam $=\\frac12(12+36)16=384$ m². Luas jalan $=864-384=480$ m².",
+  },
+  {
+    no: 15, type: "pg", soal: "Pekarangan berbentuk persegi panjang berukuran 30 m × 20 m dipasangi pagar kawat sebanyak 2 lapis. Panjang kawat yang diperlukan adalah ...",
+    options: ["A. 180 m", "B. 200 m", "C. 220 m", "D. 240 m"], jawaban: "B",
+    pembahasan: "Keliling pekarangan $=2(30+20)=100$ m. Untuk dua lapis kawat diperlukan $2\\times100=200$ m.",
+  },
+  {
+    no: 16, type: "pg", soal: "Keliling persegi panjang 96 cm. Jika perbandingan panjang dan lebarnya 5:3, luas persegi panjang tersebut adalah ...",
+    options: ["A. 480 cm²", "B. 510 cm²", "C. 540 cm²", "D. 570 cm²"], jawaban: "C",
+    pembahasan: "Misalkan panjang $5k$ dan lebar $3k$. Dari $2(5k+3k)=96$, diperoleh $k=6$. Ukurannya 30 cm × 18 cm, sehingga luasnya $540$ cm².",
+  },
+  {
+    no: 18, type: "pg", soal: "Perhatikan daerah rumput berarsir pada gambar. Sisi miring trapesium adalah 50 cm, tinggi 40 cm, alas bawah 70 cm, dan cekungan berukuran 24 cm × 16 cm. Luas daerah rumput adalah ...",
+    soalSvg: "contoh-segiempat-18", options: ["A. 1.700 cm²", "B. 1.750 cm²", "C. 1.816 cm²", "D. 1.900 cm²"], jawaban: "C",
+    pembahasan: "Proyeksi mendatar sisi miring $=\\sqrt{50^2-40^2}=30$ cm, sehingga alas atas $=70-30=40$ cm. Luas trapesium $=\\frac12(40+70)40=2.200$ cm². Luas cekungan $=24\\times16=384$ cm². Luas rumput $=2.200-384=1.816$ cm².",
+  },
+].map((soal, index) => ({ ...soal, no: index + 1 }));
+
+const contohDiagram = (label: string, children: ReactNode, viewBox = "0 0 520 340") => (
+  <svg viewBox={viewBox} role="img" aria-label={label} className="mx-auto my-2 block h-auto w-full max-w-sm rounded-lg border border-border bg-white p-3 text-slate-900">
+    {children}
+  </svg>
+);
+
+const contohSvgMap: Record<string, React.ReactNode> = {
+  "contoh-segiempat-2": contohDiagram("Bangun berlekuk dengan ukuran keseluruhan 22 cm dan 26 cm", <>
+    <path d="M70 55 H445 V285 H260 V225 H325 V145 H70 Z" fill="#e0f2fe" stroke="currentColor" strokeWidth="3" />
+    <path d="M253 255 h14 M292 218 v14" fill="none" stroke="currentColor" strokeWidth="2" />
+    <text x="258" y="42" textAnchor="middle">22 cm</text><text x="455" y="175">26 cm</text>
+  </>),
+  "contoh-segiempat-3": contohDiagram("Jajargenjang PUVQ dan belah ketupat QVST dengan diagonal tegak lurus di O", <>
+    <path d="M55 250 L115 80 L285 80 L345 250 L285 420 L225 250 Z" fill="#fef08a" stroke="currentColor" strokeWidth="3" />
+    <path d="M285 80 L225 250 M225 250 L345 250 M285 80 V420" fill="none" stroke="currentColor" strokeWidth="2" />
+    <path d="M285 238 H297 V250 H285 Z" fill="none" stroke="currentColor" strokeWidth="2" />
+    <text x="38" y="265">P</text><text x="215" y="265">Q</text><text x="278" y="70">V</text><text x="352" y="265">S</text><text x="278" y="440">T</text><text x="105" y="70">U</text><text x="300" y="235">O</text>
+    <text x="130" y="272">22 cm</text><text x="20" y="170">17 cm</text><text x="250" y="270">16 cm</text>
+  </>, "0 0 520 470"),
+  "contoh-segiempat-14": contohDiagram("Kolam trapesium sebangun di dalam trapesium luar", <>
+    <path d="M125 220 L215 100 H305 L395 220 Z" fill="#e2e8f0" stroke="currentColor" strokeWidth="3" />
+    <path d="M170 200 L230 120 H290 L350 200 Z" fill="#7dd3fc" stroke="currentColor" strokeWidth="2" />
+    <text x="260" y="88" textAnchor="middle">18 m</text><text x="260" y="245" textAnchor="middle">54 m</text>
+    <text x="118" y="188" textAnchor="middle" transform="rotate(-53 118 188)">30 m</text>
+    <text x="203" y="184" textAnchor="middle" transform="rotate(-53 203 184)">20 m</text>
+  </>),
+  "contoh-segiempat-18": contohDiagram("Daerah rumput berarsir berbentuk trapesium dengan cekungan", <>
+    <path d="M70 70 H155 V160 H300 V70 H350 L465 280 H70 Z" fill="#86efac" stroke="currentColor" strokeWidth="3" />
+    <path d="M80 260 h15 v20 H80 M70 70 h15 v15 H70" fill="none" stroke="currentColor" />
+    <text x="43" y="175">40 cm</text><text x="230" y="150">24 cm</text><text x="160" y="125">16 cm</text>
+    <text x="382" y="170" transform="rotate(61 382 170)">50 cm</text><text x="250" y="310">70 cm</text>
+  </>),
+};
+
 const SegitigaSegiempatPage = () => (
   <TKAPemantapanLayout
     title="SEGITIGA DAN SEGIEMPAT"
     materiSections={materiSections}
-    contohSoal={getTkaContohSoal("segitiga-dan-segiempat")}
+    contohSoal={contohSoal}
     latihanDasar={[...latihanDasar, ...latihanTambahan]}
-    soalSvgMap={latihanSvgMap}
+    soalSvgMap={{ ...latihanSvgMap, ...contohSvgMap }}
   />
 );
 
