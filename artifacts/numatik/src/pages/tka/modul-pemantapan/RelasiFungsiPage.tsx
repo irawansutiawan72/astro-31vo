@@ -286,7 +286,104 @@ Jadi range adalah $\\{8,11,14,17\\}$ dan himpunan pasangan berurutannya adalah $
 
 Ketiga pernyataan benar.`,
   },
+  {
+    no: 6,
+    type: "pgk",
+    soal: "Suatu jasa penyewaan studio musik menentukan biaya sewa berdasarkan fungsi linear $y=5.000d+15.000$, dengan $d$ adalah durasi sewa dalam jam dan $y$ total biaya dalam rupiah. Seorang pemusik memiliki anggaran maksimum Rp80.000,00. Pilih semua pernyataan yang benar!",
+    gambar: <StudioMusikGraph />,
+    pernyataan: [
+      "Model pertidaksamaan untuk anggaran tersebut adalah $5.000d+15.000 \\leq 80.000$.",
+      "Durasi sewa maksimal yang dapat dipilih pemusik adalah 13 jam.",
+      "Biaya sewa untuk durasi 10 jam adalah Rp65.000,00.",
+      "Penambahan durasi sewa selama 2 jam menambah biaya sebesar Rp10.000,00.",
+    ],
+    jawabanPGK: [0, 1, 2, 3],
+    options: [
+      "A. 1 dan 2",
+      "B. 1, 2, dan 3",
+      "C. 1, 3, dan 4",
+      "D. 1, 2, 3, dan 4",
+    ],
+    jawaban: "D",
+    pembahasan: "Model anggaran maksimum adalah $5.000d+15.000 \\leq 80.000$, sehingga pernyataan (1) benar.\n\n$5.000d \\leq 65.000 \\Rightarrow d \\leq 13$. Jadi durasi maksimum 13 jam dan pernyataan (2) benar.\n\nUntuk $d=10$, biaya $=5.000(10)+15.000=65.000$, sehingga pernyataan (3) benar.\n\nSetiap tambahan 2 jam menambah biaya $2(5.000)=10.000$ rupiah, sehingga pernyataan (4) benar.\n\nSemua pernyataan benar → Jawaban D.",
+  },
+  {
+    no: 7,
+    type: "pgk",
+    soal: `Di sebuah klub renang, ukuran papan renang ditentukan dengan rumus $\\text{Ukuran Papan}=\\text{Tinggi Badan}-115$. Aris memiliki tinggi badan 165 cm, Bella 158 cm, Candra 170 cm, dan Dina 162 cm. Pilih semua pernyataan yang benar!`,
+    pernyataan: [
+      "Ukuran papan renang Aris adalah 50 cm.",
+      "Ukuran papan renang Bella adalah 43 cm.",
+      "Ukuran papan renang Candra adalah 55 cm.",
+      "Ukuran papan renang Dina adalah 47 cm.",
+    ],
+    jawabanPGK: [0, 1, 2, 3],
+    pembahasan: `Gunakan rumus $\\text{Ukuran Papan}=\\text{Tinggi Badan}-115$ untuk setiap siswa:
+
+Aris: $165-115=50$ cm.
+Bella: $158-115=43$ cm.
+Candra: $170-115=55$ cm.
+Dina: $162-115=47$ cm.
+
+Keempat pernyataan benar.`,
+  },
 ];
+
+const urutanContohSoal = [5, 2, 3, 4, 1];
+const contohSoalByNomor = new Map(contohSoal.map((soal) => [soal.no, soal]));
+const contohSoalTerurutAwal = urutanContohSoal.map((nomorAsal, index) => {
+  const soal = contohSoalByNomor.get(nomorAsal);
+  if (!soal) throw new Error(`Contoh soal nomor ${nomorAsal} tidak ditemukan.`);
+  return { ...soal, no: index + 1 };
+});
+function StudioMusikGraph() {
+  return (
+  <div className="mx-auto my-3 w-full max-w-2xl overflow-hidden rounded-xl border border-cyan-400/30 bg-slate-950/90 p-2 sm:p-3">
+    <svg viewBox="0 0 560 280" role="img" aria-labelledby="studio-musik-title studio-musik-desc" className="h-auto w-full">
+      <title id="studio-musik-title">Grafik biaya sewa studio musik</title>
+      <desc id="studio-musik-desc">Biaya sewa mengikuti y sama dengan 5.000d ditambah 15.000. Batas anggaran 80.000 tercapai pada durasi 13 jam.</desc>
+      <rect width="560" height="280" rx="12" fill="#0f172a" />
+      <text x="280" y="24" textAnchor="middle" fill="#e2e8f0" fontSize="16" fontWeight="700">Grafik Biaya Sewa Studio Musik</text>
+      <text x="280" y="267" textAnchor="middle" fill="#94a3b8" fontSize="12">Durasi sewa, d (jam)</text>
+      <text x="17" y="145" textAnchor="middle" fill="#94a3b8" fontSize="12" transform="rotate(-90 17 145)">Biaya (ribu rupiah)</text>
+      <rect x="70" y="65" width="390" height="130" fill="#06b6d4" fillOpacity="0.08" />
+      {[0, 20, 40, 60, 80].map((value) => {
+        const y = 195 - value * 1.625;
+        return (
+          <g key={value}>
+            <line x1="70" y1={y} x2="490" y2={y} stroke="#334155" strokeDasharray={value ? "4 5" : undefined} />
+            <text x="58" y={y + 4} textAnchor="end" fill="#94a3b8" fontSize="10">{value}</text>
+          </g>
+        );
+      })}
+      {[0, 5, 10, 13].map((value) => {
+        const x = 70 + value * 30;
+        return (
+          <g key={value}>
+            <line x1={x} y1="65" x2={x} y2="195" stroke="#334155" strokeDasharray={value ? "4 5" : undefined} />
+            <text x={x} y="213" textAnchor="middle" fill="#94a3b8" fontSize="10">{value}</text>
+          </g>
+        );
+      })}
+      <line x1="70" y1="195" x2="490" y2="195" stroke="#cbd5e1" strokeWidth="1.5" />
+      <line x1="70" y1="65" x2="70" y2="195" stroke="#cbd5e1" strokeWidth="1.5" />
+      <line x1="70" y1="65" x2="490" y2="65" stroke="#f59e0b" strokeDasharray="8 6" strokeWidth="2" />
+      <text x="480" y="58" textAnchor="end" fill="#fbbf24" fontSize="10">Batas anggaran: Rp80.000</text>
+      <line x1="70" y1="170.625" x2="460" y2="65" stroke="#22d3ee" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="70" cy="170.625" r="5" fill="#22d3ee" stroke="#ecfeff" strokeWidth="2" />
+      <circle cx="370" cy="89.375" r="5" fill="#34d399" stroke="#ecfdf5" strokeWidth="2" />
+      <circle cx="460" cy="65" r="6" fill="#a78bfa" stroke="#f5f3ff" strokeWidth="2" />
+      <text x="378" y="84" fill="#a7f3d0" fontSize="10">(10, 65)</text>
+      <text x="450" y="82" textAnchor="end" fill="#c4b5fd" fontSize="10">(13, 80)</text>
+    </svg>
+  </div>
+  );
+}
+const soalContohNomor7 = contohSoalByNomor.get(7);
+if (!soalContohNomor7) throw new Error("Contoh soal nomor 7 tidak ditemukan.");
+const soalContohNomor6 = contohSoalByNomor.get(6);
+if (!soalContohNomor6) throw new Error("Contoh soal nomor 6 tidak ditemukan.");
+const contohSoalTerurut = [...contohSoalTerurutAwal, soalContohNomor6, soalContohNomor7];
 
 const diagramLatihanNo3 = (
   <svg
@@ -341,19 +438,6 @@ const latihanDasar: LatihanSoal[] = [
     ],
     jawabanPGK: [0, 2],
     pembahasan: "Pemetaan mensyaratkan setiap anggota domain memiliki tepat satu pasangan.\n\n(1) {(1, a), (2, b), (3, b)} merupakan pemetaan: 1→a, 2→b, dan 3→b.\n(2) {(1, a), (1, b), (3, c)} bukan pemetaan karena anggota domain 1 memiliki dua pasangan.\n(3) {(2, 4), (4, 8), (6, 12)} merupakan pemetaan: setiap anggota domain memiliki satu pasangan.\n(4) {(2, 4), (2, 8), (6, 12)} bukan pemetaan karena anggota domain 2 memiliki dua pasangan.\n\nJadi, pernyataan yang benar adalah pernyataan 1 dan 3.",
-  },
-  {
-    no: 6,
-    type: "pgk",
-    soal: "Perhatikan empat himpunan pasangan berurutan berikut.\n(1) {(1, a), (2, a), (3, a), (4, a)}\n(2) {(a, 1), (b, 1), (c, 1), (d, 1)}\n(3) {(1, a), (2, a), (1, b), (2, b)}\n(4) {(a, 1), (a, 2), (a, 3), (a, 4)}\nPilih semua pernyataan yang benar tentang fungsi!",
-    pernyataan: [
-      "Himpunan (1) merupakan fungsi karena 1, 2, 3, dan 4 masing-masing memiliki tepat satu pasangan.",
-      "Himpunan (2) merupakan fungsi karena a, b, c, dan d masing-masing memiliki tepat satu pasangan.",
-      "Himpunan (3) merupakan fungsi karena beberapa anggota domain boleh memiliki dua pasangan.",
-      "Himpunan (4) merupakan fungsi karena anggota domain a dapat dipasangkan dengan 1, 2, 3, dan 4.",
-    ],
-    jawabanPGK: [0, 1],
-    pembahasan: "Fungsi mensyaratkan setiap anggota domain memiliki tepat satu pasangan.\n\n(1) {(1, a), (2, a), (3, a), (4, a)} merupakan fungsi karena setiap anggota domain memiliki satu pasangan.\n(2) {(a, 1), (b, 1), (c, 1), (d, 1)} merupakan fungsi karena setiap anggota domain memiliki satu pasangan.\n(3) {(1, a), (2, a), (1, b), (2, b)} bukan fungsi karena 1 dan 2 masing-masing memiliki dua pasangan.\n(4) {(a, 1), (a, 2), (a, 3), (a, 4)} bukan fungsi karena a memiliki empat pasangan.\n\nJadi, pernyataan yang benar adalah pernyataan 1 dan 2.",
   },
   { no: 7, soal: "Diketahui A = {a, b, c} dan B = {1, 2, 3, 4, 5}. Banyak pemetaan yang mungkin dari A ke B adalah ...", options: ["A. 15", "B. 32", "C. 125", "D. 243"], jawaban: "C", pembahasan: "n(A) = 3, n(B) = 5\nBanyak pemetaan dari A ke B = $n(B)^{n(A)} = 5^3 = 125$\nSetiap anggota A (ada 3) bisa dipasangkan ke salah satu dari 5 anggota B.\nJawaban C" },
   {
@@ -436,51 +520,7 @@ const soalTkaRelasiFungsi: LatihanSoal[] = [
   },
 ];
 
-const StudioMusikGraph = () => (
-  <div className="mx-auto my-3 w-full max-w-2xl overflow-hidden rounded-xl border border-cyan-400/30 bg-slate-950/90 p-2 sm:p-3">
-    <svg viewBox="0 0 560 280" role="img" aria-labelledby="studio-musik-title studio-musik-desc" className="h-auto w-full">
-      <title id="studio-musik-title">Grafik biaya sewa studio musik</title>
-      <desc id="studio-musik-desc">Biaya sewa mengikuti y sama dengan 5.000d ditambah 15.000. Batas anggaran 80.000 tercapai pada durasi 13 jam.</desc>
-      <rect width="560" height="280" rx="12" fill="#0f172a" />
-      <text x="280" y="24" textAnchor="middle" fill="#e2e8f0" fontSize="16" fontWeight="700">Grafik Biaya Sewa Studio Musik</text>
-      <text x="280" y="267" textAnchor="middle" fill="#94a3b8" fontSize="12">Durasi sewa, d (jam)</text>
-      <text x="17" y="145" textAnchor="middle" fill="#94a3b8" fontSize="12" transform="rotate(-90 17 145)">Biaya (ribu rupiah)</text>
-      <rect x="70" y="65" width="390" height="130" fill="#06b6d4" fillOpacity="0.08" />
-      {[0, 20, 40, 60, 80].map((value) => {
-        const y = 195 - value * 1.625;
-        return (
-          <g key={value}>
-            <line x1="70" y1={y} x2="490" y2={y} stroke="#334155" strokeDasharray={value ? "4 5" : undefined} />
-            <text x="58" y={y + 4} textAnchor="end" fill="#94a3b8" fontSize="10">{value}</text>
-          </g>
-        );
-      })}
-      {[0, 5, 10, 13].map((value) => {
-        const x = 70 + value * 30;
-        return (
-          <g key={value}>
-            <line x1={x} y1="65" x2={x} y2="195" stroke="#334155" strokeDasharray={value ? "4 5" : undefined} />
-            <text x={x} y="213" textAnchor="middle" fill="#94a3b8" fontSize="10">{value}</text>
-          </g>
-        );
-      })}
-      <line x1="70" y1="195" x2="490" y2="195" stroke="#cbd5e1" strokeWidth="1.5" />
-      <line x1="70" y1="65" x2="70" y2="195" stroke="#cbd5e1" strokeWidth="1.5" />
-      <line x1="70" y1="65" x2="490" y2="65" stroke="#f59e0b" strokeDasharray="8 6" strokeWidth="2" />
-      <text x="480" y="58" textAnchor="end" fill="#fbbf24" fontSize="10">Batas anggaran: Rp80.000</text>
-      <line x1="70" y1="170.625" x2="460" y2="65" stroke="#22d3ee" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="70" cy="170.625" r="5" fill="#22d3ee" stroke="#ecfeff" strokeWidth="2" />
-      <circle cx="370" cy="89.375" r="5" fill="#34d399" stroke="#ecfdf5" strokeWidth="2" />
-      <circle cx="460" cy="65" r="6" fill="#a78bfa" stroke="#f5f3ff" strokeWidth="2" />
-      <text x="378" y="84" fill="#a7f3d0" fontSize="10">(10, 65)</text>
-      <text x="450" y="82" textAnchor="end" fill="#c4b5fd" fontSize="10">(13, 80)</text>
-    </svg>
-  </div>
-);
-
 const latihanPindahanPLSV: LatihanSoal[] = [
-  { no: 17, type: "pg", soal: "Tentukan penyelesaian $2x+5=17$.", options: ["A. 5", "B. 6", "C. 7", "D. 8"], jawaban: "B", pembahasan: "$2x=12$, maka $x=6$." },
-  { no: 20, type: "pg", soal: "Himpunan penyelesaian $x+3\\leq9$ adalah ...", options: ["A. $x\\leq6$", "B. $x\\geq6$", "C. $x<6$", "D. $x>6$"], jawaban: "A", pembahasan: "$x\\leq6$." },
   {
     no: 6,
     type: "pg",
@@ -519,56 +559,30 @@ const latihanPindahanPLSV: LatihanSoal[] = [
     jawabanBS: ["B", "B", "B"],
     pembahasan: "Biaya total terdiri dari biaya penanganan awal dan biaya berdasarkan jarak:\n$4.000x+6.000 \\leq 100.000$\n→ Pernyataan (1) BENAR.\n\n$4.000x \\leq 94.000 \\Rightarrow x \\leq 23,5$\nJarak maksimum adalah 23,5 km → Pernyataan (2) BENAR.\n\nUntuk jarak 20 km:\n$4.000(20)+6.000=80.000+6.000=86.000$\nBiaya totalnya Rp86.000,00 → Pernyataan (3) BENAR.",
   },
-  {
-    no: 9,
-    type: "pgk",
-    soal: "Suatu jasa penyewaan studio musik menentukan biaya sewa harian berdasarkan fungsi linear $y=5.000d+15.000$, dengan $d$ adalah durasi sewa dalam jam dan $y$ total biaya dalam rupiah. Seorang pemusik memiliki anggaran maksimum sebesar Rp80.000,00 untuk menyewa studio. Manakah pernyataan berikut yang benar? Pilihan jawaban benar bisa lebih dari satu.",
-    gambar: <StudioMusikGraph />,
-    pernyataan: [
-      "Jika $d$ menyatakan durasi latihan (jam), masalah ini dapat dimodelkan dengan $5.000d+15.000 \\leq 80.000$.",
-      "Durasi latihan maksimal yang dapat dipilih pemusik adalah 13 jam.",
-      "Jika durasi sewa adalah 10 jam, biaya total yang harus dibayar tepat sama dengan Rp65.000,00.",
-      "Penambahan durasi latihan selama 2 jam akan menambah biaya sewa sebesar Rp10.000,00.",
-    ],
-    options: [
-      "A. 1 dan 2",
-      "B. 1, 2, dan 3",
-      "C. 1, 3, dan 4",
-      "D. 1, 2, 3, dan 4",
-    ],
-    jawaban: "D",
-    pembahasan: "Dengan anggaran maksimum Rp80.000, model pertidaksamaannya adalah:\n$5.000d+15.000 \\leq 80.000$\n→ Pernyataan (1) BENAR.\n\n$5.000d \\leq 65.000 \\Rightarrow d \\leq 13$\nDurasi maksimum adalah 13 jam → Pernyataan (2) BENAR.\n\nUntuk $d=10$:\n$y=5.000(10)+15.000=50.000+15.000=65.000$\n→ Pernyataan (3) BENAR.\n\nTambahan 2 jam menambah biaya sebesar $2\\times5.000=10.000$ rupiah → Pernyataan (4) BENAR.\n\nJadi, pernyataan yang benar adalah 1, 2, 3, dan 4 → Jawaban D",
-  },
 ];
 
 const latihanTambahan: LatihanSoal[] = [
   { no: 27, soal: "Suatu relasi $R:X\\to Y$ dinyatakan dalam himpunan pasangan berurutan $\\{(2,7),(4,11),(5,p),(7,q)\\}$. Jika aturan relasi dirumuskan dengan $f(x)=2x+3$, nilai $p+q$ adalah ....", options: ["A. $30$", "B. $32$", "C. $34$", "D. $36$"], jawaban: "A", pembahasan: "$p=f(5)=2(5)+3=13$.\n$q=f(7)=2(7)+3=17$.\n$p+q=13+17=30$.\nJawaban A." },
-  { no: 28, type: "pgk", soal: "Di sebuah klub renang, ukuran papan renang ditentukan dengan rumus $\\text{Ukuran Papan}=\\text{Tinggi Badan}-115$. Aris 165 cm, Bella 158 cm, Candra 170 cm, dan Dina 162 cm. Pilih semua pernyataan yang benar.", pernyataan: ["Aris berpasangan dengan ukuran papan $50$ cm.", "Bella berpasangan dengan ukuran papan $43$ cm.", "Candra berpasangan dengan ukuran papan $55$ cm.", "Dina berpasangan dengan ukuran papan $47$ cm."], jawabanPGK: [0,1,2,3], pembahasan: "Aris: $165-115=50$ cm.\nBella: $158-115=43$ cm.\nCandra: $170-115=55$ cm.\nDina: $162-115=47$ cm.\nSemua pernyataan benar." },
-  { no: 30, soal: "Grafik fungsi linear $f(x)$ memotong sumbu-$Y$ di titik $(0,4)$ dan sumbu-$X$ di titik $(2,0)$. Rumus fungsi $f(x)$ tersebut adalah ....", options: ["A. $f(x)=2x+4$", "B. $f(x)=-2x+4$", "C. $f(x)=-2x-4$", "D. $f(x)=2x-4$"], jawaban: "B", pembahasan: "Bentuk fungsi linear adalah $f(x)=ax+b$. Dari titik $(0,4)$, diperoleh $b=4$.\nGunakan titik $(2,0)$: $0=2a+4$, maka $a=-2$.\nJadi $f(x)=-2x+4$. Jawaban B." },
-  { no: 31, soal: "Banyaknya pemetaan yang mungkin dari himpunan $P=\\{a,b,c\\}$ ke himpunan $Q=\\{1,2,3,4\\}$ adalah ....", options: ["A. $12$", "B. $64$", "C. $81$", "D. $256$"], jawaban: "B", pembahasan: "Banyak fungsi dari A ke B adalah $n(B)^{n(A)}$.\n$n(P)=3$ dan $n(Q)=4$, sehingga $4^3=64$.\nJawaban B." },
-  { no: 32, soal: "Fungsi $h:A\\to B$ ditentukan oleh $h(x)=\\frac{1}{3}x+2$. Jika $A=\\{3,6,9,12\\}$ dan $B=\\{p,q,r,s\\}$, nilai $p+q+r+s$ adalah ....", options: ["A. $18$", "B. $19$", "C. $20$", "D. $22$"], jawaban: "A", pembahasan: "$p=h(3)=3$, $q=h(6)=4$, $r=h(9)=5$, dan $s=h(12)=6$.\n$p+q+r+s=3+4+5+6=18$.\nJawaban A." },
-  { no: 34, soal: "Diketahui fungsi $f(x)=mx+n$. Jika $f(2)=1$ dan $f(-2)=-11$, nilai $n-m$ adalah ....", options: ["A. $-8$", "B. $-2$", "C. $2$", "D. $8$"], jawaban: "A", pembahasan: "Diperoleh $2m+n=1$ dan $-2m+n=-11$.\nEliminasi menghasilkan $4m=12$, sehingga $m=3$. Substitusi memberi $n=-5$.\n$n-m=-5-3=-8$. Jawaban A." },
-      { no: 37, soal: "Bayangan dari $-3$ oleh fungsi $f:x\\mapsto10-3x$ adalah ....", options: ["A. $-1$", "B. $1$", "C. $19$", "D. $-19$"], jawaban: "C", pembahasan: "$f(-3)=10-3(-3)=10+9=19$.\nJadi bayangan dari $-3$ adalah $19$. Jawaban C." },
-  { no: 38, soal: "Suatu fungsi linear memiliki himpunan pasangan berurutan $\\{(1,3),(2,5),(3,7),(4,9)\\}$. Rumus fungsi yang memenuhi adalah ....", options: ["A. $f(x)=x+2$", "B. $f(x)=2x+1$", "C. $f(x)=3x-1$", "D. $f(x)=2x-1$"], jawaban: "B", pembahasan: "Selisih nilai $y$ selalu 2, maka bentuknya $f(x)=2x+b$.\nGunakan $(1,3)$: $2+b=3$, sehingga $b=1$.\nJadi $f(x)=2x+1$. Jawaban B." },
-  { no: 39, soal: "Diketahui $f(x)=4-x$ dengan domain $D=\\{x\\mid -1\\le x<3,\\ x\\in\\text{bilangan bulat}\\}$. Range fungsi tersebut adalah ....", options: ["A. $\\{1,2,3,4\\}$", "B. $\\{2,3,4,5\\}$", "C. $\\{1,2,3,5\\}$", "D. $\\{2,3,4\\}$"], jawaban: "B", pembahasan: "Domain bilangan bulatnya adalah $\\{-1,0,1,2\\}$.\nNilai fungsi berturut-turut: $5,4,3,2$.\nJadi range = $\\{2,3,4,5\\}$. Jawaban B." },
   { no: 40, soal: "Tempat penyewaan sepeda motor mengenakan tarif awal Rp10.000,00 dan tarif tambahan Rp5.000,00 untuk setiap jam. Jika total pembayaran Rp35.000,00, durasi sewa adalah ....", options: ["A. $3$ jam", "B. $4$ jam", "C. $5$ jam", "D. $6$ jam"], jawaban: "C", pembahasan: "Misalkan durasi $t$ jam. Modelnya $35.000=10.000+5.000t$.\n$25.000=5.000t$, sehingga $t=5$ jam.\nJawaban C." },
 ];
+
+const latihanSoalTerurut = [
+  ...latihanDasar.slice(0, 2),
+  ...soalTkaRelasiFungsi,
+  ...latihanDasar.slice(2),
+  ...latihanTambahan,
+  ...latihanPindahanPLSV,
+].map((soal, index) => ({ ...soal, no: index + 1 }));
 
 const RelasiFungsiPage = () => (
   <TKAPemantapanLayout
     title="RELASI DAN FUNGSI"
     backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
-    contohSoal={contohSoal}
+    contohSoal={contohSoalTerurut}
     imageScale="default"
     soalSvgMap={{ "3": diagramLatihanNo3 }}
-    latihanDasar={[
-      ...latihanDasar.slice(0, 2),
-      ...soalTkaRelasiFungsi,
-      ...latihanDasar.slice(2),
-      ...latihanTambahan,
-      ...latihanPindahanPLSV,
-    ].map((soal, index) => ({ ...soal, no: index + 1 }))}
+    latihanDasar={latihanSoalTerurut}
   />
 );
 
