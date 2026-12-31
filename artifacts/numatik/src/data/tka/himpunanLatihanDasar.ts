@@ -348,23 +348,24 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
   {
     no: 20,
     type: "pgk",
-    soal: "Dari 52 siswa, 28 menyukai berenang, 25 menyukai sepak bola, dan 10 menyukai kedua olahraga tersebut. Pilih semua pernyataan yang benar.",
+    soal: "Suatu kelas terdiri dari 42 siswa. $\\frac{1}{3}$ dari seluruh siswa menyukai olahraga berenang, $\\frac{1}{6}$ menyukai berenang dan sepak bola, dan $\\frac{3}{7}$ tidak menyukai kedua olahraga tersebut. Pilih semua pernyataan yang benar.",
     options: [],
     pernyataan: [
-      "Banyak siswa yang menyukai berenang adalah 28 orang.",
-      "Banyak siswa yang menyukai sepak bola adalah 25 orang.",
-      "Banyak siswa yang menyukai berenang dan sepak bola adalah 10 orang.",
-      "Banyak siswa yang tidak menyukai berenang maupun sepak bola adalah 11 orang.",
+      "Banyak siswa yang menyukai berenang adalah 14 orang.",
+      "Banyak siswa yang menyukai sepak bola adalah 17 orang.",
+      "Banyak siswa yang menyukai berenang dan sepak bola adalah 7 orang.",
+      "Banyak siswa yang tidak menyukai berenang maupun sepak bola adalah 18 orang.",
     ],
-    jawabanPGK: [0, 1, 2],
+    jawabanPGK: [0, 1, 2, 3],
     jawaban: "",
     pembahasan: {
-      konsep: "Gunakan prinsip inklusi-eksklusi untuk menghitung banyak siswa yang menyukai setidaknya satu olahraga, lalu kurangkan dari jumlah seluruh siswa untuk memperoleh banyak siswa yang tidak menyukai keduanya.",
+      konsep: "Ubah pecahan dari jumlah siswa menjadi banyak siswa, lalu gunakan prinsip inklusi-eksklusi untuk mencari banyak siswa yang menyukai sepak bola.",
       langkah: [
-        "$n(R)=28$, $n(S)=25$, dan $n(R\\cap S)=10$.",
-        "$n(R\\cup S)=28+25-10=43$ siswa menyukai setidaknya satu olahraga.",
-        "Yang tidak menyukai keduanya adalah $52-43=9$ siswa.",
-        "Jadi pernyataan (1), (2), dan (3) benar. Pernyataan (4) salah karena jumlah yang tidak menyukai keduanya adalah 9, bukan 11."
+        "$n(R)=\\frac{1}{3}\\times42=14$ siswa menyukai berenang.",
+        "$n(R\\cap S)=\\frac{1}{6}\\times42=7$ siswa menyukai kedua olahraga.",
+        "Yang tidak menyukai keduanya adalah $\\frac{3}{7}\\times42=18$ siswa, sehingga $n(R\\cup S)=42-18=24$.",
+        "Gunakan $n(R\\cup S)=n(R)+n(S)-n(R\\cap S)$: $24=14+n(S)-7$, maka $n(S)=17$.",
+        "Keempat pernyataan benar."
       ],
       rumus: "$n(R \\cup S) = n(R) + n(S) - n(R \\cap S)$"
     }

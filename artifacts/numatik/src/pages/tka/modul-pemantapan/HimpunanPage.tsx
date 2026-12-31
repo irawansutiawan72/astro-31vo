@@ -232,6 +232,19 @@ const contohSoal: LatihanSoal[] = [
     jawaban: "C",
     pembahasan: "Banyak pendengar yang berlangganan setidaknya satu layanan adalah $80-30=50$.\nDengan prinsip inklusi-eksklusi, $50=30+28+26-15-14-13+x$, dengan $x$ banyak pendengar yang berlangganan ketiganya.\nMaka $50=42+x$, sehingga $x=8$ orang → Jawaban C.",
   },
+  {
+    no: 7,
+    type: "pgk",
+    soal: "Dari 60 anggota sanggar musik, $\\frac{2}{5}$ menyukai paduan suara, $\\frac{1}{6}$ menyukai paduan suara dan ansambel musik, dan $\\frac{1}{5}$ tidak menyukai kedua kegiatan tersebut. Pilih semua pernyataan yang benar.",
+    pernyataan: [
+      "Banyak anggota yang menyukai paduan suara adalah 24 orang.",
+      "Banyak anggota yang menyukai ansambel musik adalah 34 orang.",
+      "Banyak anggota yang menyukai paduan suara dan ansambel musik adalah 10 orang.",
+      "Banyak anggota yang tidak menyukai paduan suara maupun ansambel musik adalah 12 orang.",
+    ],
+    jawabanPGK: [0, 1, 2, 3],
+    pembahasan: "Banyak anggota yang menyukai paduan suara adalah $\\frac{2}{5}\\times60=24$ orang. Banyak yang menyukai kedua kegiatan adalah $\\frac{1}{6}\\times60=10$ orang, sedangkan yang tidak menyukai keduanya ada $\\frac{1}{5}\\times60=12$ orang.\nMaka banyak anggota yang menyukai setidaknya satu kegiatan adalah $60-12=48$. Dengan prinsip inklusi-eksklusi, banyak yang menyukai ansambel musik adalah $48-24+10=34$ orang.\nKeempat pernyataan benar.",
+  },
 ];
 
 const HimpunanPage = () => (
