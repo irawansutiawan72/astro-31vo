@@ -121,38 +121,6 @@ const TabungKerucutContohSvg = () => (
   </svg>
 );
 
-const KapsulContohSvg = () => (
-  <svg viewBox="0 0 360 190" role="img" aria-label="Tabung dengan dua ujung setengah bola, diameter 14 cm dan panjang 42 cm" className={figureClass}>
-    <defs>
-      <linearGradient id="brsl18-barrel" x1="0" x2="1">
-        <stop offset="0" stopColor="#0e7490" />
-        <stop offset=".5" stopColor="#bae6fd" />
-        <stop offset="1" stopColor="#0369a1" />
-      </linearGradient>
-      <radialGradient id="brsl18-cap-left" cx="30%" cy="35%">
-        <stop offset="0" stopColor="#e0f2fe" />
-        <stop offset=".65" stopColor="#60a5fa" />
-        <stop offset="1" stopColor="#1e40af" />
-      </radialGradient>
-      <radialGradient id="brsl18-cap-right" cx="30%" cy="35%">
-        <stop offset="0" stopColor="#dbeafe" />
-        <stop offset=".65" stopColor="#3b82f6" />
-        <stop offset="1" stopColor="#1e3a8a" />
-      </radialGradient>
-    </defs>
-    <ellipse cx="164" cy="153" rx="124" ry="12" fill="#0f172a" opacity=".14" />
-    <path d="M95 55 H235 A40 40 0 0 1 235 135 H95 A40 40 0 0 1 95 55 Z" fill="url(#brsl18-barrel)" stroke="#1e3a8a" strokeWidth="2.5" />
-    <path d="M95 55 A40 40 0 0 0 95 135 Z" fill="url(#brsl18-cap-left)" stroke="#1e3a8a" strokeWidth="2" />
-    <path d="M235 55 A40 40 0 0 1 235 135 Z" fill="url(#brsl18-cap-right)" stroke="#1e3a8a" strokeWidth="2" />
-    <path d="M112 61 H218" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".55" />
-    <path d="M95 55 A40 40 0 0 0 95 135 M235 55 A40 40 0 0 1 235 135" fill="none" stroke="#1e40af" strokeWidth="1.5" />
-    <path d="M55 160 H275 M55 154 V166 M275 154 V166 M95 43 V147" fill="none" stroke="#475569" strokeWidth="1.5" strokeDasharray="5 4" />
-    <text x="165" y="181" fill="#0f172a" fontSize="13" fontWeight="700" textAnchor="middle">panjang total 42 cm</text>
-    <text x="104" y="101" fill="#fff" fontSize="12" fontWeight="700">14 cm</text>
-    <text x="165" y="47" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">bagian tabung 28 cm</text>
-  </svg>
-);
-
 const BandulContohSvg = () => (
   <svg viewBox="0 0 300 230" role="img" aria-label="Bandul dari kerucut dan setengah bola dengan jari-jari 6 cm" className={figureClass}>
     <defs>
@@ -175,100 +143,6 @@ const BandulContohSvg = () => (
     <path d="M150 35 V140 M82 140 H218" fill="none" stroke="#334155" strokeWidth="1.5" strokeDasharray="5 4" />
     <text x="158" y="91" fill="#312e81" fontSize="12" fontWeight="700">tinggi kerucut 8 cm</text>
     <text x="150" y="226" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">jari-jari 6 cm</text>
-  </svg>
-);
-
-const BolaPasTabungContohSvg = () => (
-  <svg viewBox="0 0 340 240" role="img" aria-label="Bola berjari-jari 14 cm pas di dalam tabung" className={figureClass}>
-    <defs>
-      <radialGradient id="brsl22-sphere" cx="32%" cy="26%">
-        <stop offset="0" stopColor="#fef3c7" />
-        <stop offset=".52" stopColor="#fbbf24" />
-        <stop offset="1" stopColor="#b45309" />
-      </radialGradient>
-      <linearGradient id="brsl22-glass" x1="0" x2="1">
-        <stop offset="0" stopColor="#38bdf8" stopOpacity=".08" />
-        <stop offset=".5" stopColor="#e0f2fe" stopOpacity=".35" />
-        <stop offset="1" stopColor="#0284c7" stopOpacity=".1" />
-      </linearGradient>
-    </defs>
-    <ellipse cx="160" cy="202" rx="84" ry="12" fill="#0f172a" opacity=".13" />
-    <circle cx="160" cy="118" r="72" fill="url(#brsl22-sphere)" stroke="#92400e" strokeWidth="2" />
-    <ellipse cx="160" cy="118" rx="72" ry="24" fill="none" stroke="#d97706" strokeWidth="2" opacity=".8" />
-    <ellipse cx="160" cy="118" rx="30" ry="72" fill="none" stroke="#d97706" strokeWidth="2" opacity=".65" />
-    <path d="M88 46 V190 A72 18 0 0 0 232 190 V46 Z" fill="url(#brsl22-glass)" stroke="#0369a1" strokeWidth="2.5" />
-    <path d="M88 46 A72 18 0 0 1 232 46 M88 190 A72 18 0 0 0 232 190" fill="none" stroke="#075985" strokeWidth="2.5" />
-    <path d="M99 62 V178 M108 58 V176" stroke="#fff" strokeWidth="3" opacity=".65" />
-    <text x="160" y="28" fill="#0f172a" fontSize="13" fontWeight="700" textAnchor="middle">Luas permukaan bola = 2.464 cm²</text>
-    <text x="160" y="220" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">diameter tabung 28 cm</text>
-  </svg>
-);
-
-const BakAirContohSvg = () => (
-  <svg viewBox="0 0 360 250" role="img" aria-label="Bak air berbentuk tabung dengan aliran air keluar" className={figureClass}>
-    <defs>
-      <linearGradient id="brsl23-water" x1="0" x2="1">
-        <stop offset="0" stopColor="#0284c7" />
-        <stop offset=".45" stopColor="#7dd3fc" />
-        <stop offset="1" stopColor="#0369a1" />
-      </linearGradient>
-      <linearGradient id="brsl23-tank" x1="0" x2="1">
-        <stop offset="0" stopColor="#bae6fd" stopOpacity=".45" />
-        <stop offset=".5" stopColor="#f0f9ff" stopOpacity=".12" />
-        <stop offset="1" stopColor="#38bdf8" stopOpacity=".35" />
-      </linearGradient>
-    </defs>
-    <ellipse cx="168" cy="197" rx="84" ry="13" fill="#0f172a" opacity=".13" />
-    <path d="M90 55 A78 18 0 0 1 246 55 V185 A78 18 0 0 1 90 185 Z" fill="url(#brsl23-tank)" stroke="#0369a1" strokeWidth="2.5" />
-    <path d="M92 112 H244 V185 A76 16 0 0 1 92 185 Z" fill="url(#brsl23-water)" opacity=".85" />
-    <path d="M92 112 A76 16 0 0 0 244 112" fill="none" stroke="#e0f2fe" strokeWidth="3" />
-    <path d="M90 55 A78 18 0 0 1 246 55 M90 185 A78 18 0 0 0 246 185" fill="none" stroke="#075985" strokeWidth="2.5" />
-    <path d="M101 61 V172 M110 58 V169" stroke="#fff" strokeWidth="3" opacity=".7" />
-    <path d="M246 175 H274 V190 H259 M274 190 V220" fill="none" stroke="#475569" strokeWidth="5" strokeLinecap="round" />
-    <path d="M274 220 Q277 226 274 232" fill="none" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" />
-    <path d="M310 55 V185 M305 55 H315 M305 185 H315" stroke="#475569" strokeWidth="1.5" />
-    <text x="168" y="35" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">debit 12 L/menit selama 60 menit</text>
-    <text x="168" y="225" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">diameter 112 cm</text>
-    <text x="327" y="125" fill="#0f172a" fontSize="12" fontWeight="700" transform="rotate(90 327 125)">tinggi 125 cm</text>
-  </svg>
-);
-
-const TigaBolaTabungContohSvg = () => (
-  <svg viewBox="0 0 340 250" role="img" aria-label="Tiga bola berjari-jari 7 cm dimasukkan ke tabung berjari-jari 14 cm" className={figureClass}>
-    <defs>
-      <linearGradient id="brsl24-water" x1="0" x2="1">
-        <stop offset="0" stopColor="#0284c7" />
-        <stop offset=".5" stopColor="#7dd3fc" />
-        <stop offset="1" stopColor="#0369a1" />
-      </linearGradient>
-      <linearGradient id="brsl24-glass" x1="0" x2="1">
-        <stop offset="0" stopColor="#38bdf8" stopOpacity=".08" />
-        <stop offset=".5" stopColor="#e0f2fe" stopOpacity=".2" />
-        <stop offset="1" stopColor="#0284c7" stopOpacity=".18" />
-      </linearGradient>
-      <radialGradient id="brsl24-steel" cx="30%" cy="25%">
-        <stop offset="0" stopColor="#fff" />
-        <stop offset=".35" stopColor="#cbd5e1" />
-        <stop offset="1" stopColor="#475569" />
-      </radialGradient>
-    </defs>
-    <ellipse cx="155" cy="194" rx="80" ry="12" fill="#0f172a" opacity=".13" />
-    <path d="M85 50 A70 16 0 0 1 225 50 V185 A70 16 0 0 1 85 185 Z" fill="url(#brsl24-glass)" stroke="#075985" strokeWidth="2.5" />
-    <path d="M87 116 A68 14 0 0 0 223 116 V185 A68 14 0 0 1 87 185 Z" fill="url(#brsl24-water)" opacity=".82" />
-    <path d="M87 116 A68 14 0 0 0 223 116" fill="none" stroke="#e0f2fe" strokeWidth="3" />
-    <g fill="url(#brsl24-steel)" stroke="#334155" strokeWidth="2">
-      <circle cx="118" cy="167" r="18" /><circle cx="155" cy="167" r="18" /><circle cx="192" cy="167" r="18" />
-    </g>
-    <g fill="#fff" opacity=".65">
-      <ellipse cx="112" cy="160" rx="5" ry="8" /><ellipse cx="149" cy="160" rx="5" ry="8" /><ellipse cx="186" cy="160" rx="5" ry="8" />
-    </g>
-    <path d="M85 50 A70 16 0 0 1 225 50 M85 185 A70 16 0 0 0 225 185" fill="none" stroke="#075985" strokeWidth="2.5" />
-    <path d="M94 58 V174 M101 56 V172" stroke="#fff" strokeWidth="3" opacity=".7" />
-    <path d="M250 50 V185 M245 50 H255 M245 185 H255" stroke="#475569" strokeWidth="1.5" />
-    <text x="168" y="31" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">3 bola, masing-masing r = 7 cm</text>
-    <text x="275" y="120" fill="#0f172a" fontSize="12" fontWeight="700" transform="rotate(90 275 120)">tinggi 60 cm</text>
-    <text x="155" y="220" fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">jari-jari tabung 14 cm</text>
-    <text x="155" y="103" fill="#075985" fontSize="11" fontWeight="700" textAnchor="middle">air awal 1/2 tinggi</text>
   </svg>
 );
 
@@ -360,30 +234,6 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
   {
     no: 7,
     type: "pgkbs",
-    soal: "Luas selimut kerucut adalah 423,9 cm² dan garis pelukisnya 15 cm ($\\pi=3{,}14$). Tentukan benar atau salah pernyataan berikut.",
-    pernyataan: [
-      "Jari-jari alas kerucut adalah 9 cm.",
-      "Tinggi kerucut adalah 12 cm.",
-      "Volume kerucut adalah 1.237,36 cm³.",
-    ],
-    jawabanBS: ["B", "B", "S"],
-    pembahasan: "Dari $L_s=\\pi rs$, diperoleh $r=423{,}9/(3{,}14\\times15)=9$ cm. Tinggi $t=\\sqrt{15^2-9^2}=12$ cm. Volume $=\\frac13(3{,}14)(9^2)(12)=1.017{,}36$ cm³, bukan 1.237,36 cm³.\n\nJawaban: Benar, Benar, Salah.",
-  },
-  {
-    no: 8,
-    type: "pgkbs",
-    soal: "Luas permukaan sebuah bola adalah $400\\pi$ cm². Tentukan benar atau salah pernyataan berikut tentang bola tersebut.",
-    pernyataan: [
-      "Jari-jari bola adalah 10 cm.",
-      "Diameter bola adalah 18 cm.",
-      "Volume bola adalah $\\frac{4.000}{3}\\pi$ cm³.",
-    ],
-    jawabanBS: ["B", "S", "B"],
-    pembahasan: "$4\\pi r^2=400\\pi$ memberikan $r=10$ cm. Diameter bola $=20$ cm, bukan 18 cm. Volume $=\\frac43\\pi(10^3)=\\frac{4.000}{3}\\pi$ cm³.\n\nJawaban: Benar, Salah, Benar.",
-  },
-  {
-    no: 9,
-    type: "pgkbs",
     soal: "Naura membuat nasi tumpeng berbentuk kerucut. Bagian selimut akan dihias makanan. Diameter tumpeng 42 cm dan tingginya 28 cm ($\\pi=\\frac{22}{7}$). Tentukan benar atau salah pernyataan berikut.",
     gambar: <TumpengContohSvg />,
     pernyataan: [
@@ -395,7 +245,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Jari-jari $=42/2=21$ cm. Garis pelukis $s=\\sqrt{21^2+28^2}=35$ cm. Luas selimut $=\\frac{22}{7}(21)(35)=2.310$ cm², bukan 2.520 cm².\n\nJawaban: Benar, Benar, Salah.",
   },
   {
-    no: 10,
+    no: 8,
     type: "pg",
     soal: "Atap sebuah gedung berbentuk setengah bola dengan diameter 28 m. Atap dicat dengan biaya Rp40.000,00 per m² ($\\pi=\\frac{22}{7}$). Biaya pengecatan atap adalah ....",
     gambar: <KubahGedungContohSvg />,
@@ -404,7 +254,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Jari-jari kubah $=28/2=14$ m. Luas permukaan lengkung setengah bola $=2\\pi r^2=2\\times\\frac{22}{7}\\times14^2=1.232$ m². Biaya $=1.232\\times$ Rp40.000,00 $=$ Rp49.280.000,00.\n\nJawaban: B.",
   },
   {
-    no: 11,
+    no: 9,
     type: "pg",
     soal: "Drum besar berjari-jari 60 cm dan tinggi 90 cm penuh berisi minyak. Minyak dituangkan ke tabung-tabung kecil berjari-jari 30 cm dan tinggi 45 cm. Banyak tabung kecil yang diperlukan adalah ....",
     gambar: <DrumPerbandinganContohSvg />,
@@ -413,15 +263,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Perbandingan volume drum besar dan tabung kecil $=(60/30)^2(90/45)=4\\times2=8$. Jadi diperlukan 8 tabung kecil.\n\nJawaban: C.",
   },
   {
-    no: 12,
-    type: "pg",
-    soal: "Jari-jari dua buah bola masing-masing 10 cm dan 15 cm. Perbandingan volume kedua bola adalah ....",
-    options: ["A. 8 : 27", "B. 2 : 3", "C. 4 : 9", "D. 10 : 15"],
-    jawaban: "A",
-    pembahasan: "Volume bola sebanding dengan pangkat tiga jari-jari. Perbandingan volumenya $=10^3:15^3=1.000:3.375=8:27$.\n\nJawaban: A.",
-  },
-  {
-    no: 13,
+    no: 10,
     type: "pg",
     soal: "Volume sebuah kerucut adalah 50 cm³. Jika diameter alas diperbesar 3 kali dan tinggi diperbesar 2 kali, volume kerucut yang baru adalah ....",
     options: ["A. 450 cm³", "B. 750 cm³", "C. 900 cm³", "D. 1.200 cm³"],
@@ -429,7 +271,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Volume kerucut sebanding dengan $r^2t$. Diameter 3 kali membuat jari-jari 3 kali, sedangkan tinggi 2 kali. Faktor volume $=3^2\\times2=18$. Volume baru $=18\\times50=900$ cm³.\n\nJawaban: C.",
   },
   {
-    no: 14,
+    no: 11,
     type: "pg",
     soal: "Diameter alas sebuah kerucut diperbesar menjadi 3 kali ukuran semula dan tingginya menjadi 2 kali. Perbandingan volume mula-mula dan setelah diperbesar adalah ....",
     options: ["A. 1 : 6", "B. 1 : 9", "C. 1 : 18", "D. 18 : 1"],
@@ -437,7 +279,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Faktor perubahan volume $=3^2\\times2=18$. Maka perbandingan volume mula-mula dengan volume baru adalah $1:18$.\n\nJawaban: C.",
   },
   {
-    no: 15,
+    no: 12,
     type: "pg",
     soal: "Kertas karton berbentuk juring dengan sudut pusat 288° dan jari-jari 25 cm dibuat menjadi kerucut. Volume kerucut yang terbentuk adalah ....",
     gambar: <JuringKerucutContohSvg />,
@@ -446,7 +288,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Jari-jari juring menjadi garis pelukis $s=25$ cm. Panjang busur menjadi keliling alas: $\\frac{288}{360}(2\\pi\\times25)=40\\pi=2\\pi r$, sehingga $r=20$ cm. Tinggi kerucut $=\\sqrt{25^2-20^2}=15$ cm. Volume $=\\frac13\\pi(20^2)(15)=2.000\\pi$ cm³.\n\nJawaban: C.",
   },
   {
-    no: 16,
+    no: 13,
     type: "pg",
     soal: "Bangun gabungan terdiri atas kerucut di atas tabung. Jari-jari keduanya 14 cm, tinggi tabung 21 cm, tinggi kerucut 48 cm, dan garis pelukis kerucut 50 cm. Luas seluruh permukaan luar bangun ($\\pi=\\frac{22}{7}$) adalah ....",
     gambar: <TabungKerucutContohSvg />,
@@ -455,16 +297,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Bidang luar terdiri dari selimut tabung, selimut kerucut, dan alas bawah tabung. Luasnya $=2\\pi(14)(21)+\\pi(14)(50)+\\pi(14^2)=588\\pi+700\\pi+196\\pi=1.484\\pi=4.664$ cm². Lingkaran pertemuan tabung dan kerucut tidak dihitung.\n\nJawaban: B.",
   },
   {
-    no: 17,
-    type: "pg",
-    soal: "Sebuah kapsul terdiri atas tabung dan dua setengah bola. Diameternya 14 cm, panjang bagian tabung 28 cm, dan panjang keseluruhan 42 cm. Luas permukaan kapsul adalah ....",
-    gambar: <KapsulContohSvg />,
-    options: ["A. $490\\pi$ cm²", "B. $588\\pi$ cm²", "C. $686\\pi$ cm²", "D. $784\\pi$ cm²"],
-    jawaban: "B",
-    pembahasan: "Jari-jari kapsul $=7$ cm. Dua setengah bola membentuk satu bola penuh. Luas permukaan $=2\\pi(7)(28)+4\\pi(7^2)=392\\pi+196\\pi=588\\pi$ cm².\n\nJawaban: B.",
-  },
-  {
-    no: 18,
+    no: 14,
     type: "pg",
     soal: "Bandul terdiri atas kerucut dan setengah bola dengan jari-jari 6 cm. Tinggi kerucut 8 cm. Jika massa setiap 1 cm³ logam adalah 10 gram dan $\\pi=3{,}14$, massa bandul adalah ....",
     gambar: <BandulContohSvg />,
@@ -473,34 +306,7 @@ export const contohSoalBangunRuangSisiLengkung: LatihanSoal[] = [
     pembahasan: "Volume kerucut $=\\frac13\\pi(6^2)(8)=96\\pi$ cm³. Volume setengah bola $=\\frac23\\pi(6^3)=144\\pi$ cm³. Volume total $=240\\pi=753{,}6$ cm³. Massa $=753{,}6\\times10=7.536$ gram.\n\nJawaban: A.",
   },
   {
-    no: 19,
-    type: "pg",
-    soal: "Bola tepat pas di dalam tabung. Jika luas permukaan bola 2.464 cm² dan $\\pi=\\frac{22}{7}$, luas seluruh permukaan tabung adalah ....",
-    gambar: <BolaPasTabungContohSvg />,
-    options: ["A. 3.080 cm²", "B. 3.696 cm²", "C. 4.312 cm²", "D. 4.928 cm²"],
-    jawaban: "B",
-    pembahasan: "Dari $4\\pi r^2=2.464$, diperoleh $r=14$ cm. Karena bola pas di dalam tabung, tinggi tabung $=2r=28$ cm. Luas seluruh permukaan tabung $=2\\pi r^2+2\\pi rh=392\\pi+784\\pi=1.176\\pi=3.696$ cm².\n\nJawaban: B.",
-  },
-  {
-    no: 20,
-    type: "pg",
-    soal: "Bak air berbentuk tabung berdiameter 112 cm dan tinggi 125 cm terisi penuh. Air dialirkan dengan debit 12 liter/menit selama 60 menit. Volume air yang tersisa adalah ....",
-    gambar: <BakAirContohSvg />,
-    options: ["A. 392 liter", "B. 480 liter", "C. 512 liter", "D. 612 liter"],
-    jawaban: "C",
-    pembahasan: "Jari-jari bak $=56$ cm. Volume awal $=\\frac{22}{7}(56^2)(125)=1.232.000$ cm³ $=1.232$ liter. Air yang keluar $=12\\times60=720$ liter. Sisa air $=1.232-720=512$ liter.\n\nJawaban: C.",
-  },
-  {
-    no: 21,
-    type: "pg",
-    soal: "Tabung berjari-jari 14 cm dan tinggi 60 cm berisi air setinggi setengah tabung. Tiga bola besi berjari-jari 7 cm dimasukkan hingga tenggelam. Tinggi permukaan air sekarang adalah ....",
-    gambar: <TigaBolaTabungContohSvg />,
-    options: ["A. 34 cm", "B. 35 cm", "C. 37 cm", "D. 40 cm"],
-    jawaban: "C",
-    pembahasan: "Tinggi air awal $=\\frac12(60)=30$ cm. Volume tiga bola $=3\\times\\frac43\\pi(7^3)=1.372\\pi$ cm³. Luas alas tabung $=\\pi(14^2)=196\\pi$ cm², sehingga air naik $=1.372\\pi/196\\pi=7$ cm. Tinggi akhir $=30+7=37$ cm.\n\nJawaban: C.",
-  },
-  {
-    no: 22,
+    no: 15,
     type: "pg",
     soal: "Lilin berbentuk tabung berdiameter 4,2 cm dan tinggi 10 cm terbakar dengan laju 2,1 cm³ per menit. Waktu sampai lilin habis terbakar ($\\pi=\\frac{22}{7}$) adalah ....",
     gambar: <LilinContohSvg />,

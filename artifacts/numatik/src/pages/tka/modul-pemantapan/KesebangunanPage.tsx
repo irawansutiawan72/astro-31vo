@@ -1,6 +1,6 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import { getTkaContohSoal } from "@/data/tkaContohSoal";
+import { contohSoalKesebangunan } from "./KesebangunanContohSoal";
 import DefinisiKesebangunanTKA from "@/components/tka/KesebangunanDefinisiTKA";
 import MenghitungRusukSebangunTKA from "@/components/tka/KesebangunanMenghitungRusukTKA";
 import SegitigaSebangunTKA from "@/components/tka/KesebangunanSegitigaSebangunTKA";
@@ -384,7 +384,7 @@ const KesebangunanPage = () => (
     title="KESEBANGUNAN DAN KEKONGRUENAN"
     backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
-    contohSoal={getTkaContohSoal("kesebangunan")}
+    contohSoal={contohSoalKesebangunan}
     latihanDasar={latihanDasarTkaLama}
     gambarMap={{
       1: kesebangunanSoalSatuDiagram,
