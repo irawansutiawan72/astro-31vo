@@ -3,66 +3,42 @@ import type { LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 const figureClass = "mx-auto my-3 block w-full max-w-xl rounded-lg border border-border/40 bg-white p-2 text-slate-800";
 
 const BangunPastiSebangunSvg = () => (
-  <svg viewBox="0 0 560 250" role="img" aria-label="Empat pasangan bangun untuk menguji kesebangunan" className={figureClass}>
+  <svg viewBox="0 0 560 330" role="img" aria-label="Empat pasangan bangun dalam susunan dua baris dan dua kolom untuk menguji kesebangunan" className={figureClass}>
     <g fill="#0f172a" fontSize="16" fontWeight="700" textAnchor="middle">
-      <text x="70" y="24">(i)</text><text x="210" y="24">(ii)</text>
-      <text x="350" y="24">(iii)</text><text x="490" y="24">(iv)</text>
+      <text x="140" y="27">(i)</text><text x="420" y="27">(ii)</text>
+      <text x="140" y="176">(iii)</text><text x="420" y="176">(iv)</text>
     </g>
     <g fill="#bfdbfe" stroke="#1d4ed8" strokeWidth="2.5">
-      <circle cx="48" cy="82" r="28" /><circle cx="103" cy="82" r="17" />
-      <rect x="174" y="52" width="56" height="56" /><rect x="245" y="66" width="28" height="28" />
-      <rect x="308" y="58" width="66" height="34" /><rect x="390" y="61" width="48" height="30" />
+      <path d="M105 59 L137 79 L105 99 L73 79 Z" />
+      <path d="M171 69 L187 79 L171 89 L155 79 Z" />
+    </g>
+    <g fill="#ddd6fe" stroke="#6d28d9" strokeWidth="2.5">
+      <rect x="365" y="51" width="56" height="56" /><rect x="441" y="65" width="28" height="28" />
+    </g>
+    <g fill="#bbf7d0" stroke="#15803d" strokeWidth="2.5">
+      <rect x="63" y="207" width="66" height="34" /><rect x="149" y="211" width="48" height="26" />
     </g>
     <g fill="#fde68a" stroke="#b45309" strokeWidth="2.5">
-      <path d="M463 112 L463 54 L519 54 L540 112 Z" />
-      <path d="M463 208 L463 155 L508 155 L540 208 Z" />
+      <path d="M320 241 L335 195 L383 195 L398 241 Z" />
+      <path d="M408 241 L430 211 L458 211 L480 241 Z" />
     </g>
     <g fill="#0f172a" fontSize="12" textAnchor="middle">
-      <text x="70" y="139">lingkaran</text><text x="223" y="139">persegi</text>
-      <text x="372" y="139">persegi panjang</text><text x="500" y="229">trapesium</text>
+      <text x="140" y="133">belah ketupat</text><text x="420" y="133">persegi</text>
+      <text x="140" y="278">persegi panjang</text><text x="420" y="278">trapesium sama kaki</text>
     </g>
   </svg>
 );
 
 const PersegiPanjangRasioSvg = () => (
   <svg viewBox="0 0 460 180" role="img" aria-label="Empat persegi panjang dengan ukuran berbeda" className={figureClass}>
-    <g fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5">
-      <rect x="28" y="45" width="72" height="48" />
-      <rect x="132" y="33" width="84" height="56" />
-      <rect x="255" y="45" width="60" height="48" />
-      <rect x="350" y="36" width="80" height="64" />
-    </g>
+    <rect x="28" y="45" width="72" height="48" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" />
+    <rect x="132" y="33" width="84" height="56" fill="#ddd6fe" stroke="#6d28d9" strokeWidth="2.5" />
+    <rect x="255" y="45" width="60" height="48" fill="#bbf7d0" stroke="#15803d" strokeWidth="2.5" />
+    <rect x="350" y="36" width="80" height="64" fill="#fde68a" stroke="#b45309" strokeWidth="2.5" />
     <g fill="#0f172a" fontSize="13" textAnchor="middle">
       <text x="64" y="119">(i) 18 × 12</text><text x="174" y="119">(ii) 21 × 14</text>
       <text x="285" y="119">(iii) 15 × 12</text><text x="390" y="119">(iv) 20 × 16</text>
       <text x="230" y="157">semua ukuran dalam cm</text>
-    </g>
-  </svg>
-);
-
-const SegitigaKongruenSvg = () => (
-  <svg viewBox="0 0 400 240" role="img" aria-label="Dua segitiga kongruen dengan sisi dan sudut bersesuaian sama" className={figureClass}>
-    <path d="M50 35 L260 125 L200 185 Z" fill="#bfdbfe" fillOpacity=".8" stroke="#1d4ed8" strokeWidth="2.5" />
-    <path d="M350 35 L140 125 L200 185 Z" fill="#fed7aa" fillOpacity=".76" stroke="#c2410c" strokeWidth="2.5" />
-    <path d="M250 115 l9 8 M141 115 l-9 8" stroke="#111827" strokeWidth="2.5" />
-    <path d="M241 126 Q248 132 253 138 M159 126 Q152 132 147 138" fill="none" stroke="#111827" strokeWidth="2" />
-    <g fill="#111827" fontSize="15" fontWeight="700">
-      <text x="34" y="31">A</text><text x="264" y="122">C</text><text x="202" y="207">B</text>
-      <text x="355" y="31">D</text><text x="119" y="122">E</text>
-    </g>
-  </svg>
-);
-
-const SegitigaKongruenAASSvg = () => (
-  <svg viewBox="0 0 400 250" role="img" aria-label="Dua segitiga dengan sudut siku-siku, sudut B sama, dan sisi AD sama dengan CE" className={figureClass}>
-    <path d="M320 220 L215 159 L180 220 Z" fill="#bfdbfe" fillOpacity=".8" stroke="#1d4ed8" strokeWidth="2.5" />
-    <path d="M250 99 L250 220 L180 220 Z" fill="#fed7aa" fillOpacity=".75" stroke="#c2410c" strokeWidth="2.5" />
-    <path d="M209 166 L216 171 L221 164 M247 208 L255 208 L255 216" fill="none" stroke="#111827" strokeWidth="2" />
-    <path d="M191 214 Q197 207 204 210 M195 220 Q199 213 206 216" fill="none" stroke="#111827" strokeWidth="2" />
-    <path d="M285 180 H294 M247 176 H256" stroke="#111827" strokeWidth="2.5" />
-    <g fill="#111827" fontSize="15" fontWeight="700">
-      <text x="325" y="222">A</text><text x="202" y="154">D</text><text x="165" y="224">B</text>
-      <text x="253" y="91">C</text><text x="255" y="224">E</text>
     </g>
   </svg>
 );
@@ -81,35 +57,35 @@ const PersegiPanjangKecilSvg = () => (
 );
 
 const TinggiSegitigaSikuSvg = () => (
-  <svg viewBox="0 0 390 260" role="img" aria-label="Segitiga ABC siku-siku di C dengan tinggi CD 12 cm dan DB 16 cm" className={figureClass}>
+  <svg viewBox="0 45 390 210" role="img" aria-label="Segitiga ABC siku-siku di C dengan tinggi CD 12 cm dan DB 16 cm" className={figureClass}>
     <path d="M45 190 L117 94 L245 190 Z" fill="#dbeafe" fillOpacity=".65" stroke="#1d4ed8" strokeWidth="2.5" />
     <path d="M117 94 V190" stroke="#7c3aed" strokeWidth="3" />
+    <path d="M110 104 L119 111 L127 101" fill="none" stroke="#111827" strokeWidth="2" />
     <path d="M108 190 V181 H117" fill="none" stroke="#111827" strokeWidth="2" />
-    <path d="M111 176 l12 8" stroke="#111827" strokeWidth="2" />
     <g fill="#0f172a" fontSize="14" fontWeight="700">
-      <text x="31" y="206">A</text><text x="249" y="207">B</text><text x="113" y="82">C</text><text x="111" y="209">D</text>
-      <text x="128" y="143">CD = 12 cm</text><text x="173" y="211">DB = 16 cm</text>
+      <text x="31" y="206">A</text><text x="249" y="207">B</text><text x="113" y="82">C</text><text x="111" y="211">D</text>
+      <text x="128" y="143">12 cm</text><text x="173" y="231">16 cm</text>
     </g>
   </svg>
 );
 
 const SegitigaAirMancurSvg = () => (
-  <svg viewBox="0 0 420 260" role="img" aria-label="Segitiga siku-siku SPQ dengan sisi 15 cm dan 20 cm serta tinggi PR" className={figureClass}>
+  <svg viewBox="0 45 420 210" role="img" aria-label="Segitiga siku-siku SPQ dengan sisi 15 cm dan 20 cm serta tinggi PR" className={figureClass}>
     <path d="M60 200 L150 80 L310 200 Z" fill="#e0e7ff" fillOpacity=".78" stroke="#4338ca" strokeWidth="2.5" />
     <path d="M150 80 V200" stroke="#0f766e" strokeWidth="3" />
+    <path d="M143 90 L152 97 L160 87" fill="none" stroke="#111827" strokeWidth="2" />
     <path d="M141 200 V191 H150" fill="none" stroke="#111827" strokeWidth="2" />
-    <path d="M147 185 l12 8" stroke="#111827" strokeWidth="2" />
     <g fill="#0f172a" fontSize="14" fontWeight="700">
       <text x="45" y="215">S</text><text x="314" y="215">Q</text><text x="148" y="67">P</text><text x="146" y="219">R</text>
-      <text x="82" y="142">15 cm</text><text x="230" y="216">20 cm</text>
-      <text x="82" y="241">SR = 9 cm</text><text x="241" y="241">RQ = 16 cm</text>
-      <text x="161" y="145">PR</text>
+      <text x="92" y="145" transform="rotate(-53 92 145)">15 cm</text>
+      <text x="245" y="123" transform="rotate(37 245 123)">20 cm</text>
+      <text x="104" y="241">9 cm</text><text x="231" y="241">16 cm</text>
     </g>
   </svg>
 );
 
 const TrapesiumSebangunSvg = () => (
-  <svg viewBox="0 0 480 260" role="img" aria-label="Dua trapesium siku-siku sebangun dengan skala 2 banding 1" className={figureClass}>
+  <svg viewBox="0 0 480 175" role="img" aria-label="Dua trapesium siku-siku sebangun dengan skala 2 banding 1" className="mx-auto my-3 block w-full max-w-3xl rounded-lg border border-border/40 bg-white p-2 text-slate-800">
     <path d="M40 75 H112 L80 99 H40 Z" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" />
     <path d="M250 55 H394 L330 103 H250 Z" fill="#fde68a" stroke="#b45309" strokeWidth="2.5" />
     <g fill="#0f172a" fontSize="13" fontWeight="700" textAnchor="middle">
@@ -122,75 +98,62 @@ const TrapesiumSebangunSvg = () => (
 );
 
 const SegitigaSejajarSvg = () => (
-  <svg viewBox="0 0 400 280" role="img" aria-label="Segitiga siku-siku ABC dengan DE sejajar BC" className={figureClass}>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Segitiga siku-siku ABC dengan DE sejajar BC, AE 18 cm, EC 12 cm, dan BC 25 cm" className={figureClass}>
     <path d="M65 45 L65 230 L315 230 Z" fill="#dbeafe" fillOpacity=".5" stroke="#1d4ed8" strokeWidth="2.5" />
-    <path d="M65 156 H215" stroke="#ea580c" strokeWidth="3" />
+    <path d="M65 156 H215" stroke="#1d4ed8" strokeWidth="2.5" />
     <path d="M65 230 V218 H77" fill="none" stroke="#111827" strokeWidth="2" />
-    <path d="M136 152 l8 8 M286 226 l8 8" stroke="#111827" strokeWidth="2" />
+    <path d="M142 156 H159 M154 151 L159 156 L154 161 M242 230 H259 M254 225 L259 230 L254 235" fill="none" stroke="#111827" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     <g fill="#0f172a" fontSize="13" fontWeight="700">
       <text x="53" y="38">A</text><text x="49" y="250">B</text><text x="320" y="250">C</text>
-      <text x="49" y="163">D</text><text x="218" y="163">E</text>
-      <text x="227" y="219">BC = 25 cm</text><text x="93" y="106">AE = 18 cm</text>
-      <text x="93" y="194">EC = 12 cm</text><text x="126" y="149">DE</text>
+      <text x="48" y="151">D</text><text x="225" y="150">E</text>
+      <text x="190" y="250" textAnchor="middle">BC = 25 cm</text>
+      <text x="118" y="108" textAnchor="middle">18 cm</text>
+      <text x="241" y="196" textAnchor="middle">12 cm</text>
+      <text x="187" y="149" textAnchor="middle">DE</text>
     </g>
-  </svg>
-);
-
-const SegitigaBerlawananSebangunSvg = () => (
-  <svg viewBox="0 0 400 270" role="img" aria-label="Dua segitiga sebangun dengan sisi sejajar AB dan DE" className={figureClass}>
-    <path d="M120 55 L280 55 L320 225 L80 225 Z" fill="#f1f5f9" stroke="#64748b" strokeWidth="1.5" />
-    <path d="M120 55 L280 55 M80 225 L320 225 M120 55 L320 225 M280 55 L80 225" fill="none" stroke="#2563eb" strokeWidth="2.5" />
-    <path d="M194 132 l12 1 M194 139 l12 1" stroke="#111827" strokeWidth="2" />
-    <g fill="#0f172a" fontSize="14" fontWeight="700">
-      <text x="108" y="48">A</text><text x="284" y="48">B</text><text x="68" y="246">D</text><text x="325" y="246">E</text>
-      <text x="195" y="132">C</text>
-      <text x="200" y="43" textAnchor="middle">AB = 10 cm</text>
-      <text x="200" y="254" textAnchor="middle">DE = 15 cm</text>
-      <text x="207" y="116" transform="rotate(40 207 116)">AE = 20 cm</text>
-    </g>
-  </svg>
-);
-
-const TrapesiumDiarsirSvg = () => (
-  <svg viewBox="0 0 560 190" role="img" aria-label="Dua trapesium sama kaki sebangun dan daerah di antara keduanya" className={figureClass}>
-    <path d="M270 45 H486 L438 81 H318 Z" fill="#fde68a" stroke="#b45309" strokeWidth="2.5" />
-    <path d="M40 60 H148 L124 78 H64 Z" fill="#bfdbfe" stroke="#1d4ed8" strokeWidth="2.5" />
-    <path d="M40 60 L270 45 M148 60 L486 45 M64 78 L318 81 M124 78 L438 81" stroke="#475569" strokeWidth="1.5" strokeDasharray="5 5" />
-    <g fill="#0f172a" fontSize="13" fontWeight="700" textAnchor="middle">
-      <text x="94" y="52">EF = 18 cm</text><text x="94" y="99">HG = 10 cm</text>
-      <text x="151" y="73">EH = 5 cm</text>
-      <text x="378" y="36">AB = 36 cm</text><text x="378" y="103">DC = 20 cm</text>
-      <text x="464" y="70">AD = 10 cm</text>
-    </g>
-    <text x="213" y="71" fill="#334155" fontSize="24" textAnchor="middle">→</text>
   </svg>
 );
 
 const BayanganTiangPohonSvg = () => (
-  <svg viewBox="0 0 500 260" role="img" aria-label="Tiang 6 meter berbayang 4 meter dan pohon berbayang 14 meter" className={figureClass}>
-    <path d="M25 210 H475" stroke="#475569" strokeWidth="2" />
-    <path d="M90 90 V210 M90 210 H170 M320 50 V210 M320 210 H460" stroke="#334155" strokeWidth="4" />
-    <path d="M90 90 L170 210 M320 50 L460 210" stroke="#f59e0b" strokeWidth="2.5" strokeDasharray="7 5" />
-    <path d="M84 90 V210 M79 90 H89 M79 210 H89 M90 222 H170 M90 217 V227 M170 217 V227 M320 222 H460 M320 217 V227 M460 217 V227" stroke="#475569" strokeWidth="1.5" />
-    <g fill="#0f172a" fontSize="13" fontWeight="700" textAnchor="middle">
-      <text x="61" y="155">6 m</text><text x="130" y="247">4 m</text>
-      <text x="350" y="247">14 m</text><text x="320" y="40">Pohon</text><text x="90" y="78">Tiang</text>
-      <text x="305" y="130">h</text>
+  <svg viewBox="0 0 540 280" role="img" aria-label="Tiang kayu setinggi 6 meter dengan bayangan 4 meter dan pohon berdaun dengan bayangan 14 meter" className={figureClass}>
+    <defs>
+      <linearGradient id="bayangan-tiang-wood" x1="0" x2="1">
+        <stop offset="0" stopColor="#6b4226" />
+        <stop offset=".45" stopColor="#b77943" />
+        <stop offset="1" stopColor="#70452b" />
+      </linearGradient>
+      <radialGradient id="bayangan-tiang-leaves">
+        <stop offset="0" stopColor="#65a30d" />
+        <stop offset="1" stopColor="#166534" />
+      </radialGradient>
+      <linearGradient id="bayangan-tiang-shadow" x1="0" x2="1">
+        <stop offset="0" stopColor="#334155" stopOpacity=".36" />
+        <stop offset="1" stopColor="#64748b" stopOpacity=".1" />
+      </linearGradient>
+    </defs>
+    <path d="M24 228 H516" stroke="#475569" strokeWidth="2" />
+    <path d="M95 226 L139 226 L132 221 L95 223 Z M345 226 L485 226 L465 219 L345 222 Z" fill="url(#bayangan-tiang-shadow)" />
+    <path d="M95 162 L139 228 M345 18 L485 228" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="6 5" />
+    <path d="M74 162 V228 M69 162 H79 M69 228 H79 M274 18 V228 M269 18 H279 M269 228 H279" fill="none" stroke="#475569" strokeWidth="1.5" />
+    <path d="M90 162 L100 162 L103 228 L87 228 Z" fill="url(#bayangan-tiang-wood)" stroke="#57351f" strokeWidth="1.5" />
+    <path d="M92 174 L100 174 M90 216 L102 216 M95 166 V225" fill="none" stroke="#e6b878" strokeOpacity=".6" strokeWidth="1" />
+    <path d="M338 228 C341 190 338 154 343 120 C343 99 341 77 344 55 L351 55 C355 86 352 102 355 124 C356 161 359 194 364 228 Z" fill="url(#bayangan-tiang-wood)" stroke="#57351f" strokeWidth="1.5" />
+    <path d="M349 174 C332 148 318 125 309 96 M350 151 C369 126 378 101 385 78 M348 122 C331 99 327 78 327 57" fill="none" stroke="#70452b" strokeWidth="7" strokeLinecap="round" />
+    <g fill="url(#bayangan-tiang-leaves)" stroke="#14532d" strokeWidth="1">
+      <circle cx="344" cy="45" r="28" /><circle cx="319" cy="67" r="25" />
+      <circle cx="370" cy="68" r="27" /><circle cx="337" cy="83" r="29" />
+      <circle cx="362" cy="94" r="23" /><circle cx="307" cy="91" r="20" />
+      <circle cx="333" cy="28" r="20" /><circle cx="365" cy="38" r="21" />
     </g>
-  </svg>
-);
-
-const PersegiGarisPTSvg = () => (
-  <svg viewBox="0 0 360 200" role="img" aria-label="Persegi PQRS sisi 12 cm dengan UQ 3 cm dan garis PT melalui U" className={figureClass}>
-    <rect x="95" y="35" width="48" height="48" fill="#dcfce7" stroke="#15803d" strokeWidth="2.5" />
-    <path d="M95 35 L287 83" stroke="#7c3aed" strokeWidth="2.5" />
-    <path d="M95 35 L143 47 M143 35 V47" stroke="#334155" strokeWidth="1.5" strokeDasharray="4 3" />
-    <path d="M143 35 V83" stroke="#ea580c" strokeWidth="3" />
-    <g fill="#0f172a" fontSize="13" fontWeight="700">
-      <text x="83" y="31">P</text><text x="147" y="31">Q</text><text x="147" y="98">R</text><text x="83" y="98">S</text>
-      <text x="147" y="61">U</text><text x="292" y="87">T</text>
-      <text x="118" y="29" textAnchor="middle">12 cm</text><text x="148" y="45">3 cm</text>
-      <text x="215" y="68">PT</text>
+    <g fill="#a3e635" fillOpacity=".55">
+      <circle cx="327" cy="55" r="4" /><circle cx="356" cy="62" r="5" />
+      <circle cx="315" cy="82" r="4" /><circle cx="344" cy="37" r="4" />
+      <circle cx="373" cy="82" r="4" /><circle cx="337" cy="99" r="4" />
+    </g>
+    <g fill="#0f172a" fontSize="13" fontWeight="700" textAnchor="middle">
+      <text x="95" y="151">Tiang</text><text x="345" y="12">Pohon</text>
+      <text x="58" y="198">6 m</text><text x="258" y="129">h</text>
+      <text x="117" y="256">4 m</text><text x="415" y="256">14 m</text>
     </g>
   </svg>
 );
@@ -198,45 +161,53 @@ const PersegiGarisPTSvg = () => (
 const RuasSejajarTrapesiumSvg = () => (
   <svg viewBox="0 0 380 280" role="img" aria-label="Trapesium dengan ruas FC sejajar terhadap kedua alas" className={figureClass}>
     <path d="M110 46 H190 L300 230 H40 Z" fill="#e0f2fe" stroke="#0369a1" strokeWidth="2.5" />
-    <path d="M87 107 H227" stroke="#ea580c" strokeWidth="3" />
-    <path d="M123 42 l8 8 M269 225 l8 8" stroke="#111827" strokeWidth="2" />
+    <path d="M87 107 H227" stroke="#0369a1" strokeWidth="2.5" />
+    <path d="M166 46 H177 M173 42 L177 46 L173 50 M145 107 H156 M152 103 L156 107 L152 111 M168 230 H179 M175 226 L179 230 L175 234" fill="none" stroke="#111827" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     <g fill="#0f172a" fontSize="13" fontWeight="700">
       <text x="96" y="42">E</text><text x="194" y="42">D</text><text x="27" y="246">A</text><text x="305" y="246">B</text>
-      <text x="77" y="107">F</text><text x="231" y="107">C</text>
-      <text x="147" y="39">ED = 8 cm</text><text x="170" y="249">AB = 26 cm</text>
-      <text x="216" y="82">DC = 4 cm</text><text x="269" y="177">CB = 8 cm</text>
-      <text x="158" y="101">FC = ?</text>
+      <text x="73" y="112">F</text><text x="234" y="112">C</text>
+      <text x="140" y="37">8 cm</text>
+      <text x="230" y="76">4 cm</text><text x="287" y="163">8 cm</text>
+      <text x="157" y="130" textAnchor="middle">FC = ?</text>
     </g>
   </svg>
 );
 
 const FotoKartonSebangunSvg = () => (
-  <svg viewBox="0 0 360 300" role="img" aria-label="Foto 6 cm kali 9 cm pada karton 12 cm kali 18 cm" className={figureClass}>
+  <svg viewBox="0 0 360 300" role="img" aria-label="Foto lanskap pegunungan, danau, dan bukit berukuran 6 cm kali 9 cm pada karton 12 cm kali 18 cm" className={figureClass}>
+    <defs>
+      <linearGradient id="foto-karton-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#7dd3fc" />
+        <stop offset="1" stopColor="#dbeafe" />
+      </linearGradient>
+      <linearGradient id="foto-karton-lake" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#38bdf8" />
+        <stop offset="1" stopColor="#0e7490" />
+      </linearGradient>
+      <clipPath id="foto-karton-clip">
+        <rect x="140" y="70" width="80" height="120" />
+      </clipPath>
+    </defs>
     <rect x="100" y="30" width="160" height="240" rx="3" fill="#facc15" stroke="#92400e" strokeWidth="2.5" />
-    <rect x="140" y="70" width="80" height="120" fill="#67e8f9" stroke="#0e7490" strokeWidth="2.5" />
-    <text x="180" y="135" fill="#164e63" fontSize="17" fontWeight="700" textAnchor="middle">FOTO</text>
-    <path d="M100 282 H260 M100 277 V287 M260 277 V287 M80 30 V270 M75 30 H85 M75 270 H85" stroke="#334155" strokeWidth="1.5" />
+    <g clipPath="url(#foto-karton-clip)">
+      <rect x="140" y="70" width="80" height="120" fill="url(#foto-karton-sky)" />
+      <circle cx="199" cy="91" r="10" fill="#fde68a" />
+      <path d="M134 145 L159 106 L178 132 L194 112 L226 150 V190 H134 Z" fill="#64748b" />
+      <path d="M151 119 L159 106 L168 119 L161 116 L157 121 Z M188 120 L194 112 L202 123 L195 119 L191 124 Z" fill="#f8fafc" />
+      <path d="M136 143 Q154 132 171 143 T206 140 L224 146 V164 H136 Z" fill="#65a30d" />
+      <path d="M136 154 Q157 145 173 155 T206 152 L224 158 V190 H136 Z" fill="url(#foto-karton-lake)" />
+      <path d="M138 172 Q155 166 170 172 M181 179 Q197 174 215 180" fill="none" stroke="#bae6fd" strokeWidth="2" strokeLinecap="round" />
+      <path d="M136 179 Q154 168 171 178 T206 175 L224 181 V190 H136 Z" fill="#15803d" />
+      <path d="M147 185 l3-7 3 7 M151 185 l3-5 3 5 M204 185 l3-8 3 8" fill="#fef08a" />
+    </g>
+    <rect x="140" y="70" width="80" height="120" fill="none" stroke="#0e7490" strokeWidth="2.5" />
+    <path d="M101 70 H139 M221 70 H259 M101 190 H139 M221 190 H259 M140 31 V69 M220 31 V69 M140 191 V269 M220 191 V269" fill="none" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
+    <path d="M80 30 V270 M75 30 H85 M75 270 H85" stroke="#334155" strokeWidth="1.5" />
     <g fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">
       <text x="180" y="20">Karton 12 cm × 18 cm</text>
-      <text x="180" y="298">bawah = x</text><text x="121" y="56">3 cm</text>
+      <text x="121" y="56">3 cm</text><text x="239" y="56">3 cm</text>
       <text x="121" y="140" transform="rotate(-90 121 140)">3 cm</text>
       <text x="239" y="140" transform="rotate(-90 239 140)">3 cm</text>
-    </g>
-  </svg>
-);
-
-const FotoKartonLuasBawahSvg = () => (
-  <svg viewBox="0 0 380 310" role="img" aria-label="Foto pada karton 24 cm kali 30 cm dengan margin 3 cm di kiri, kanan, dan atas" className={figureClass}>
-    <rect x="100" y="35" width="144" height="180" fill="#facc15" stroke="#92400e" strokeWidth="2.5" />
-    <rect x="100" y="188" width="144" height="27" fill="#fb923c" />
-    <rect x="118" y="53" width="108" height="135" fill="#67e8f9" stroke="#0e7490" strokeWidth="2.5" />
-    <text x="172" y="125" fill="#164e63" fontSize="17" fontWeight="700" textAnchor="middle">FOTO</text>
-    <g fill="#0f172a" fontSize="12" fontWeight="700" textAnchor="middle">
-      <text x="172" y="25">Karton 24 cm × 30 cm</text>
-      <text x="109" y="126" transform="rotate(-90 109 126)">3 cm</text>
-      <text x="235" y="126" transform="rotate(-90 235 126)">3 cm</text>
-      <text x="172" y="50">3 cm</text>
-      <text x="172" y="238">bagian bawah</text>
     </g>
   </svg>
 );
@@ -251,7 +222,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
     jawabanPGK: [0, 1],
     jawaban: "Bangun (i) dan (ii).",
     diagramTight: true,
-    pembahasan: "Semua lingkaran sebangun karena bentuknya sama, demikian juga semua persegi. Dua persegi panjang atau trapesium belum tentu sebangun hanya karena jenis bangunnya sama; ukuran sisi bersesuaian dan sudut-sudutnya juga harus sebanding.\n\nJadi, bangun yang pasti sebangun adalah (i) dan (ii).",
+    pembahasan: "Belah ketupat pada gambar memiliki bentuk dan sudut bersesuaian yang sama, hanya ukurannya berbeda, sehingga keduanya sebangun. Semua persegi juga sebangun. Persegi panjang dan trapesium sama kaki belum tentu sebangun hanya karena jenis bangunnya sama; sisi dan sudut bersesuaian harus sebanding.\n\nJadi, bangun yang pasti sebangun adalah (i) dan (ii).",
   },
   {
     no: 2,
@@ -267,24 +238,6 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
     jawabanPGK: [0, 2],
     jawaban: "Pasangan (i)–(ii) dan (iii)–(iv).",
     pembahasan: "Rasio sisi panjang terhadap sisi pendek:\n\n• (i): $18:12=3:2$.\n• (ii): $21:14=3:2$.\n• (iii): $15:12=5:4$.\n• (iv): $20:16=5:4$.\n\nJadi, pasangan (i)–(ii) dan (iii)–(iv) sebangun.",
-  },
-  {
-    no: 3,
-    type: "pg",
-    soal: "$\\triangle$ ABC kongruen dengan $\\triangle$ DBE karena memenuhi syarat ...",
-    gambar: <SegitigaKongruenSvg />,
-    options: ["A. Sisi, sisi, sisi", "B. Sisi, sudut, sisi", "C. Sudut, sisi, sudut", "D. Sudut, sudut, sudut"],
-    jawaban: "C",
-    pembahasan: "Pada gambar, $BC=BE$ dan sudut di $C$ sama besar dengan sudut di $E$. Sudut di $B$ merupakan sudut bertolak belakang sehingga sama besar. Sisi $BC$ dan $BE$ terletak di antara kedua sudut tersebut.\n\nJadi, syarat kongruensi yang digunakan adalah Sudut–Sisi–Sudut (ASA), pilihan C.",
-  },
-  {
-    no: 4,
-    type: "pg",
-    soal: "Segitiga ADB kongruen dengan segitiga CEB. Jika panjang AD = CE, syarat kekongruenan yang digunakan adalah ....",
-    gambar: <SegitigaKongruenAASSvg />,
-    options: ["A. Sisi, sisi, sudut", "B. Sisi, sudut, sisi", "C. Sudut, sisi, sudut", "D. Sisi, sudut, sudut"],
-    jawaban: "D",
-    pembahasan: "Sudut $ADB$ dan $CEB$ sama-sama siku-siku. Sudut di $B$ sama besar, dan diketahui $AD=CE$. Sisi yang diketahui sama bukan sisi di antara kedua sudut tersebut.\n\nMaka syarat yang digunakan adalah Sisi–Sudut–Sudut (AAS), pilihan D.",
   },
   {
     no: 5,
@@ -351,34 +304,6 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
     pembahasan: "$AC=AE+EC=18+12=30$ cm. Karena $DE\\parallel BC$, diperoleh $DE/BC=AE/AC=18/30=3/5$, sehingga $DE=15$ cm. Jadi $DE:BC=3:5$, bukan $4:5$.\n\nSegitiga ABC siku-siku di B. Maka $AB^2=AC^2-BC^2=30^2-25^2=275$, sehingga $AB=5\\sqrt{11}$ cm. Jawaban: Benar, Salah, Benar.",
   },
   {
-    no: 10,
-    type: "pgkbs",
-    soal: "Diketahui AB = 10 cm, DE = 15 cm, dan AE = 20 cm pada gambar. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    gambar: <SegitigaBerlawananSebangunSvg />,
-    pernyataan: [
-      "Panjang CE adalah 12 cm.",
-      "Panjang AC adalah 8 cm.",
-      "Perbandingan AC : CE adalah 3 : 2.",
-    ],
-    jawabanBS: ["B", "B", "S"],
-    pembahasan: "Karena $AB\\parallel DE$, segitiga CAB dan CED sebangun. Perbandingan sisi bersesuaian $AB:DE=10:15=2:3$, sehingga $AC:CE=2:3$.\n\nJumlah $AE=AC+CE=20$ cm terdiri atas 5 bagian, jadi satu bagian 4 cm. Maka $AC=8$ cm dan $CE=12$ cm. Rasio yang benar $2:3$, bukan $3:2$.",
-  },
-  {
-    no: 11,
-    type: "pgk",
-    soal: "ABCD dan EFGH adalah trapesium sama kaki yang sebangun. Diketahui EF = 18 cm, HG = 10 cm, EH = 5 cm, dan DC = 20 cm. Pilih semua pernyataan yang benar.",
-    gambar: <TrapesiumDiarsirSvg />,
-    pernyataan: [
-      "Perbandingan ukuran sisi trapesium ABCD terhadap EFGH adalah 2 : 1.",
-      "Panjang AB adalah 36 cm.",
-      "Tinggi trapesium EFGH adalah 3 cm.",
-      "Luas daerah yang diarsir adalah 130 cm².",
-    ],
-    jawabanPGK: [0, 1, 2],
-    jawaban: "Pernyataan (1), (2), dan (3) benar.",
-    pembahasan: "Skala ABCD terhadap EFGH adalah $DC:HG=20:10=2:1$. Jadi $AB=2(18)=36$ cm.\n\nUntuk tinggi EFGH, setengah selisih alas adalah $(18-10)/2=4$ cm. Dengan sisi miring 5 cm, tingginya $\\sqrt{5^2-4^2}=3$ cm. Luas EFGH $=\\frac12(18+10)(3)=42$ cm², sedangkan luas ABCD $=4(42)=168$ cm². Luas arsiran $=168-42=126$ cm², bukan 130 cm².",
-  },
-  {
     no: 12,
     type: "pg",
     soal: "Sebuah tiang yang tingginya 6 m memiliki bayangan 400 cm. Pada saat yang sama bayangan sebuah pohon 14 m. Tinggi pohon tersebut adalah ....",
@@ -386,19 +311,6 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
     options: ["A. 18 m", "B. 20 m", "C. 21 m", "D. 24 m"],
     jawaban: "C",
     pembahasan: "Ubah panjang bayangan tiang: $400$ cm $=4$ m. Karena sinar matahari membentuk segitiga-segitiga sebangun, $6/4=h/14$. Maka $h=6\\times14/4=21$ m. Jawaban C.",
-  },
-  {
-    no: 13,
-    type: "pgkbs",
-    soal: "PQRS adalah persegi dengan sisi 12 cm. Garis PT memotong RQ di U dan UQ = 3 cm. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    gambar: <PersegiGarisPTSvg />,
-    pernyataan: [
-      "Panjang RU adalah 9 cm.",
-      "Panjang RT adalah 36 cm.",
-      "Panjang PU adalah $3\\sqrt{17}$ cm.",
-    ],
-    jawabanBS: ["B", "B", "B"],
-    pembahasan: "Karena $RQ=12$ cm, maka $RU=RQ-UQ=12-3=9$ cm. Segitiga PQU dan RUT sebangun, sehingga $RT/RU=PQ/UQ=12/3=4$. Jadi $RT=36$ cm.\n\nDengan Pythagoras pada segitiga siku-siku PQU, $PU=\\sqrt{12^2+3^2}=\\sqrt{153}=3\\sqrt{17}$ cm. Ketiga pernyataan benar.",
   },
   {
     no: 14,
@@ -423,14 +335,5 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
     jawabanPGK: [0, 1, 2],
     jawaban: "Pernyataan (1), (2), dan (3) benar.",
     pembahasan: "Lebar foto $=12-3-3=6$ cm. Karena foto sebangun dengan karton, panjang foto $=18\\times6/12=9$ cm. Sisa bawah $=18-3-9=6$ cm.\n\nLuas foto $=6\\times9=54$ cm², bukan 48 cm². Jawaban: pernyataan (1), (2), dan (3).",
-  },
-  {
-    no: 16,
-    type: "pg",
-    soal: "Foto ditempel pada karton berukuran 24 cm × 30 cm. Di sebelah kiri, kanan, dan atas foto terdapat sisa karton selebar 3 cm. Jika foto dan karton sebangun, luas karton bagian bawah foto adalah ....",
-    gambar: <FotoKartonLuasBawahSvg />,
-    options: ["A. 72 cm²", "B. 96 cm²", "C. 108 cm²", "D. 120 cm²"],
-    jawaban: "C",
-    pembahasan: "Lebar foto $=24-3-3=18$ cm. Karena sebangun, tinggi foto $=30\\times18/24=22{,}5$ cm. Sisa bagian bawah $=30-3-22{,}5=4{,}5$ cm.\n\nLuas karton di bawah foto $=24\\times4{,}5=108$ cm². Jawaban C.",
   },
 ];
