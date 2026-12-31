@@ -4,8 +4,8 @@ import TeoremaRingkasanMateri from "@/components/tka/TeoremaRingkasanMateri";
 
 // ─── Materi ───────────────────────────────────────────────────────────────────
 
-const contohDiagram = ({ children }: { children: React.ReactNode }) => (
-  <svg viewBox="0 0 360 180" role="img" aria-label="Diagram geometri soal Teorema Pythagoras" className="mx-auto my-3 h-auto w-full max-w-md rounded-lg border border-border bg-background p-3 text-foreground">
+const contohDiagram = ({ children, viewBox = "0 0 360 180" }: { children: React.ReactNode; viewBox?: string }) => (
+  <svg viewBox={viewBox} role="img" aria-label="Diagram geometri soal Teorema Pythagoras" className="mx-auto my-3 h-auto w-full max-w-md rounded-lg border border-border bg-background p-3 text-foreground">
     {children}
   </svg>
 );
@@ -95,15 +95,15 @@ const contohSoal: LatihanSoal[] = [
   {
     no: 8,
     type: "pgkbs",
-    soal: "Segitiga siku-siku sama kaki mempunyai kedua sisi tegak masing-masing sepanjang $a$ cm. Tentukan benar (B) atau salah (S)!",
+    soal: "Segitiga siku-siku sama kaki mempunyai kedua sisi tegak masing-masing sepanjang 6 cm. Tentukan benar (B) atau salah (S)!",
     soalSvg: "contoh-8",
     pernyataan: [
       "Sudut-sudut segitiga adalah 45°, 45°, dan 90°",
-      "Panjang sisi miring = $a\\sqrt{2}$ cm",
-      "Jika $a=6$ cm, luas segitiga = 30 cm²",
+      "Panjang sisi miring = $6\\sqrt{2}$ cm",
+      "Luas segitiga tersebut adalah 30 cm²",
     ],
     jawabanBS: ["B", "B", "S"],
-    pembahasan: "(1) Segitiga siku-siku sama kaki memiliki sudut 45°, 45°, dan 90°, benar. (2) Jika kedua kaki $a$, sisi miringnya $\\sqrt{a^2+a^2}=a\\sqrt2$, benar. (3) Untuk $a=6$ cm, luasnya $\\frac12\\times6\\times6=18$ cm², bukan 30 cm², jadi salah.",
+    pembahasan: "(1) Segitiga siku-siku sama kaki memiliki sudut 45°, 45°, dan 90°, benar. (2) Sisi miringnya $\\sqrt{6^2+6^2}=6\\sqrt2$ cm, benar. (3) Luasnya $\\frac12\\times6\\times6=18$ cm², bukan 30 cm², jadi salah.",
   },
   {
     no: 9,
@@ -118,7 +118,6 @@ const contohSoal: LatihanSoal[] = [
     no: 10,
     type: "pgk",
     soal: "Empat titik koordinat $A(0,0)$, $B(6,0)$, $C(6,8)$, dan $D(0,8)$. Perhatikan pernyataan berikut!",
-    soalSvg: "contoh-10",
     pernyataan: [
       "Jarak $AC=10$ satuan",
       "Jarak $BD=10$ satuan",
@@ -128,6 +127,7 @@ const contohSoal: LatihanSoal[] = [
     options: ["A. (1) dan (2) saja", "B. (1), (2), dan (3)", "C. (2) dan (4) saja", "D. Semua benar"],
     jawaban: "B",
     pembahasan: "$AC=BD=\\sqrt{6^2+8^2}=10$ satuan. Keempat sudutnya siku-siku, jadi $ABCD$ persegi panjang. Diagonalnya 10, bukan 12. Jawaban B.",
+    pembahasanDiagram: contohDiagram({ children: <><path d="M120 145 H210 V25 H120 Z M120 145 L210 25 M210 145 L120 25" fill="none" stroke="currentColor" strokeWidth="2"/><text x="55" y="157" fontSize="12">A(0,0)</text><text x="214" y="157" fontSize="12">B(6,0)</text><text x="214" y="26" fontSize="12">C(6,8)</text><text x="54" y="26" fontSize="12">D(0,8)</text></> }),
   },
   {
     no: 11,
@@ -145,32 +145,9 @@ const contohSoal: LatihanSoal[] = [
     pembahasan: "$AC=\\sqrt{12^2+16^2}=20$ cm. Luasnya $\\frac12\\times12\\times16=96$ cm² dan kelilingnya $12+16+20=48$ cm. Sudut terbesar adalah sudut siku-siku $B$, bukan $A$. Jawaban C.",
   },
   {
-    no: 12,
-    type: "pgkbs",
-    soal: "Sebuah kapal berlayar ke arah timur sejauh 8 km, lalu ke arah utara sejauh 15 km. Tentukan benar (B) atau salah (S)!",
-    soalSvg: "contoh-12",
-    pernyataan: [
-      "Lintasan kapal membentuk segitiga siku-siku",
-      "Jarak langsung dari titik awal ke posisi akhir adalah 17 km",
-      "Jarak langsung kembali ke titik awal adalah 20 km",
-    ],
-    jawabanBS: ["B", "B", "S"],
-    pembahasan: "Arah timur dan utara saling tegak lurus. Jarak langsung $=\\sqrt{8^2+15^2}=17$ km. Jadi pernyataan (1) dan (2) benar, sedangkan jarak langsung bukan 20 km.",
-  },
-  {
-    no: 13,
-    type: "pg",
-    soal: "Sebuah persegi panjang mempunyai panjang 20 cm dan lebar 21 cm. Panjang diagonalnya adalah ...",
-    soalSvg: "contoh-13",
-    options: ["A. 25 cm", "B. 27 cm", "C. 29 cm", "D. 31 cm"],
-    jawaban: "C",
-    pembahasan: "Diagonal $=\\sqrt{20^2+21^2}=\\sqrt{400+441}=\\sqrt{841}=29$ cm. Jawaban C.",
-  },
-  {
     no: 14,
     type: "pgk",
     soal: "Perhatikan pernyataan berikut tentang jenis segitiga berdasarkan panjang sisinya!",
-    soalSvg: "contoh-14",
     pernyataan: [
       "Segitiga dengan sisi 7 cm, 24 cm, dan 25 cm adalah segitiga siku-siku",
       "Segitiga dengan sisi 8 cm, 9 cm, dan 13 cm adalah segitiga tumpul",
@@ -180,15 +157,6 @@ const contohSoal: LatihanSoal[] = [
     options: ["A. (1) dan (2) saja", "B. (1), (2), dan (3)", "C. (2) dan (4) saja", "D. Semua benar"],
     jawaban: "B",
     pembahasan: "(1) $7^2+24^2=49+576=625=25^2$, jadi siku-siku. (2) $8^2+9^2=145<169=13^2$, jadi tumpul. (3) $5^2+7^2=74>64=8^2$, jadi lancip. (4) $6^2+8^2=100\\ne121=11^2$, jadi bukan siku-siku. Jawaban B.",
-  },
-  {
-    no: 15,
-    type: "pg",
-    soal: "Pada gambar di atas, $AD\\perp DC$ dan $AC\\perp BC$. Panjang $BC$ adalah ...",
-    soalSvg: "contoh-15",
-    options: ["A. 84 cm", "B. 80 cm", "C. 85 cm", "D. 91 cm"],
-    jawaban: "A",
-    pembahasan: "Pada segitiga siku-siku $ADC$, $AC=\\sqrt{5^2+12^2}=13$ cm. Pada segitiga siku-siku $ABC$, $AB=85$ cm adalah hipotenusa, maka $BC=\\sqrt{85^2-13^2}=\\sqrt{7225-169}=\\sqrt{7056}=84$ cm. Jawaban A.",
   },
   {
     no: 16,
@@ -217,27 +185,25 @@ const contohSoal: LatihanSoal[] = [
     jawaban: "C",
     pembahasan: "$300=\\frac12(12+28)h$, sehingga $h=15$ cm. Selisih sisi sejajar adalah 16 cm, jadi proyeksi mendatar setiap kaki 8 cm. Panjang kaki $=\\sqrt{15^2+8^2}=17$ cm. Keliling $=12+28+17+17=74$ cm. Jawaban C.",
   },
-];
+].filter((soal) => ![12, 13, 15].includes(soal.no)).map((soal, index) => ({
+  ...soal,
+  no: index + 1,
+}));
 
 const contohSvgMap: Record<string, React.ReactNode> = {
-  "soal-1": contohDiagram({ children: <><path d="M70 135 L220 135 L220 45 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M205 135 h15 v-15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="58" y="150" fontSize="14">A</text><text x="224" y="150" fontSize="14">B</text><text x="224" y="40" fontSize="14">C</text><text x="130" y="153" fontSize="13">45 km</text><text x="230" y="92" fontSize="13">60 km</text><text x="140" y="78" fontSize="13">AC</text></> }),
-  "contoh-2": contohDiagram({ children: <><path d="M70 145 L70 100 L280 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M70 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="50" y="155" fontSize="13">A</text><text x="50" y="96" fontSize="13">B</text><text x="284" y="155" fontSize="13">C</text><text x="28" y="126" fontSize="12">9 cm</text><text x="166" y="163" fontSize="12">40 cm</text><text x="174" y="108" fontSize="12">41 cm</text></> }),
-  "contoh-3": contohDiagram({ children: <><path d="M70 145 L70 45 L280 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M70 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="50" y="155" fontSize="13">A</text><text x="50" y="40" fontSize="13">B</text><text x="284" y="155" fontSize="13">C</text><text x="28" y="98" fontSize="12">8 cm</text><text x="166" y="163" fontSize="12">15 cm</text><text x="174" y="88" fontSize="12">17 cm</text></> }),
+  "soal-1": contohDiagram({ children: <><path d="M70 135 L220 135 L220 45 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M205 135 h15 v-15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="58" y="150" fontSize="14">A</text><text x="224" y="150" fontSize="14">B</text><text x="224" y="40" fontSize="14">C</text><text x="130" y="153" fontSize="13">45 km</text><text x="230" y="92" fontSize="13">60 km</text></> }),
+  "contoh-2": contohDiagram({ children: <><path d="M70 145 L70 100 L280 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M70 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="50" y="155" fontSize="13">A</text><text x="50" y="96" fontSize="13">B</text><text x="284" y="155" fontSize="13">C</text><text x="28" y="126" fontSize="12">9 cm</text><text x="166" y="163" fontSize="12">40 cm</text></> }),
+  "contoh-3": contohDiagram({ children: <><path d="M70 145 L70 45 L280 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><text x="50" y="155" fontSize="13">A</text><text x="50" y="40" fontSize="13">B</text><text x="284" y="155" fontSize="13">C</text><text x="28" y="98" fontSize="12">8 cm</text><text x="166" y="163" fontSize="12">15 cm</text><text x="174" y="88" fontSize="12">17 cm</text></> }),
   "contoh-4": contohDiagram({ children: <><rect x="235" y="24" width="100" height="120" fill="#d6c3a5" stroke="currentColor" strokeWidth="1.5"/><path d="M235 48 H335 M235 72 H335 M235 96 H335 M235 120 H335 M260 24 V48 M310 24 V48 M285 48 V72 M260 72 V96 M310 72 V96 M285 96 V120" fill="none" stroke="#8b7355" strokeWidth="1"/><path d="M35 145 H335" fill="none" stroke="currentColor" strokeWidth="2"/><line x1="120" y1="145" x2="235" y2="24" stroke="#7c4a24" strokeWidth="8" strokeLinecap="round"/><path d="M235 145 H221 V131 H235" fill="none" stroke="currentColor" strokeWidth="1.4"/><text x="165" y="163" fontSize="12">5 m</text><text x="241" y="91" fontSize="12">? m</text><text x="151" y="76" fontSize="12">13 m</text></> }),
-  "contoh-5": contohDiagram({ children: <><path d="M80 145 L80 45 L260 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M80 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="59" y="54" fontSize="12">60°</text><text x="229" y="137" fontSize="12">30°</text><text x="36" y="100" fontSize="12">15 cm</text><text x="164" y="163" fontSize="12">15√3 cm</text><text x="174" y="86" fontSize="12">30 cm</text></> }),
+  "contoh-5": contohDiagram({ children: <><path d="M80 145 L80 45 L260 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M80 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="86" y="66" fontSize="12">60°</text><text x="215" y="137" fontSize="12">30°</text><text x="174" y="86" fontSize="12">30 cm</text><text x="61" y="39" fontSize="12">C</text><text x="61" y="163" fontSize="12">A</text><text x="264" y="163" fontSize="12">B</text></> }),
   "contoh-6": contohDiagram({ children: <><path d="M45 145 H320 M75 165 V20" fill="none" stroke="currentColor" strokeWidth="1" opacity=".5"/><path d="M110 140 H206 V20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 4"/><path d="M110 140 L206 20" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="110" cy="140" r="3" fill="currentColor"/><circle cx="206" cy="20" r="3" fill="currentColor"/><path d="M194 20 h12 v12" fill="none" stroke="currentColor"/><text x="46" y="155" fontSize="12">P(2,1)</text><text x="213" y="24" fontSize="12">Q(8,9)</text><text x="147" y="80" fontSize="12">PQ = ?</text></> }),
-  "contoh-7": contohDiagram({ children: <><path d="M180 28 L290 90 L180 152 L70 90 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M180 28 V152 M70 90 H290" fill="none" stroke="currentColor" strokeWidth="1.3" strokeDasharray="5 4"/><path d="M174 90 h12 M180 84 v12" fill="none" stroke="currentColor"/><text x="176" y="20" fontSize="12">A</text><text x="296" y="94" fontSize="12">B</text><text x="176" y="168" fontSize="12">C</text><text x="55" y="94" fontSize="12">D</text><text x="186" y="52" fontSize="12">12 cm</text><text x="91" y="84" fontSize="12">16 cm</text></> }),
+  "contoh-7": contohDiagram({ children: <><path d="M180 28 L290 90 L180 152 L70 90 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M180 28 V152 M70 90 H290" fill="none" stroke="currentColor" strokeWidth="1.3" strokeDasharray="5 4"/><path d="M174 90 h12 M180 84 v12" fill="none" stroke="currentColor"/><text x="176" y="20" fontSize="12">A</text><text x="296" y="94" fontSize="12">B</text><text x="176" y="168" fontSize="12">C</text><text x="55" y="94" fontSize="12">D</text></> }),
   "contoh-8": contohDiagram({ children: <><path d="M100 145 L100 65 L180 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M100 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="65" y="105" fontSize="12">6 cm</text><text x="129" y="163" fontSize="12">6 cm</text><text x="147" y="94" fontSize="12">6√2 cm</text></> }),
-  "contoh-9": contohDiagram({ children: <><path d="M70 145 L115 48 L285 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><text x="82" y="95" fontSize="12">9 cm</text><text x="185" y="163" fontSize="12">12 cm</text><text x="206" y="94" fontSize="12">16 cm</text></> }),
-  "contoh-10": contohDiagram({ children: <><path d="M120 145 H210 V25 H120 Z M120 145 L210 25 M210 145 L120 25" fill="none" stroke="currentColor" strokeWidth="2"/><text x="55" y="157" fontSize="12">A(0,0)</text><text x="214" y="157" fontSize="12">B(6,0)</text><text x="214" y="26" fontSize="12">C(6,8)</text><text x="54" y="26" fontSize="12">D(0,8)</text></> }),
-  "contoh-11": contohDiagram({ children: <><path d="M75 145 L75 25 L235 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M75 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="59" y="157" fontSize="12">B</text><text x="58" y="20" fontSize="12">A</text><text x="239" y="157" fontSize="12">C</text><text x="34" y="88" fontSize="12">12 cm</text><text x="143" y="162" fontSize="12">16 cm</text><text x="159" y="79" fontSize="12">20 cm</text></> }),
-  "contoh-12": contohDiagram({ children: <><path d="M65 140 H220 V45" fill="none" stroke="currentColor" strokeWidth="2.5"/><path d="M205 140 h15 v-15" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M65 140 L220 45" fill="none" stroke="currentColor" strokeWidth="2"/><text x="47" y="155" fontSize="12">Awal</text><text x="222" y="43" fontSize="12">Akhir</text><text x="126" y="158" fontSize="12">8 km</text><text x="226" y="95" fontSize="12">15 km</text><text x="133" y="84" fontSize="12">17 km</text></> }),
-  "contoh-13": contohDiagram({ children: <><path d="M105 155 H255 V25 H105 Z M105 155 L255 25" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M105 40 h15 v-15 H105" fill="none" stroke="currentColor" strokeWidth="1.3"/><text x="167" y="169" fontSize="12">20 cm</text><text x="259" y="94" fontSize="12">21 cm</text><text x="179" y="92" fontSize="12">d = ?</text></> }),
-  "contoh-14": contohDiagram({ children: <><path d="M45 75 L45 31 L99 75 Z M235 75 L235 31 L289 75 Z M45 151 L45 107 L99 151 Z M235 151 L235 107 L289 151 Z" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="106" y="56" fontSize="11">7, 24, 25</text><text x="296" y="56" fontSize="11">8, 9, 13</text><text x="106" y="132" fontSize="11">5, 7, 8</text><text x="296" y="132" fontSize="11">6, 8, 11</text></> }),
-  "contoh-15": contohDiagram({ children: <><path d="M60 145 L47.5 140 L60 110 L287 110 L60 145 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2"/><path d="M60 145 L60 110 M56 135 L62 137 L60 143 M60 122 H72 V110" fill="none" stroke="currentColor" strokeWidth="1.4"/><text x="48" y="157" fontSize="12">A</text><text x="35" y="143" fontSize="12">D</text><text x="58" y="103" fontSize="12">C</text><text x="291" y="115" fontSize="12">B</text><text x="8" y="143" fontSize="12">5 cm</text><text x="8" y="124" fontSize="12">12 cm</text><text x="166" y="137" fontSize="12">85 cm</text></> }),
-  "contoh-16": contohDiagram({ children: <><path d="M55 25 L55 145 L215 145 Z M55 145 L113 68" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M55 130 h15 v15 M108 72 l8 3 -3-8" fill="none" stroke="currentColor" strokeWidth="1.4"/><text x="38" y="20" fontSize="12">A</text><text x="38" y="159" fontSize="12">B</text><text x="219" y="159" fontSize="12">C</text><text x="102" y="64" fontSize="12">D</text><text x="32" y="88" fontSize="12">15 cm</text><text x="122" y="162" fontSize="12">20 cm</text><text x="91" y="111" fontSize="12">12 cm</text></> }),
-  "contoh-17": contohDiagram({ children: <><path d="M60 145 H250 V35 H60 Z M60 145 L250 35" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M236 145 v-14 h14 M87 145 A28 28 0 0 0 84 131" fill="none" stroke="currentColor" strokeWidth="1.3"/><text x="44" y="158" fontSize="12">P</text><text x="254" y="158" fontSize="12">Q</text><text x="254" y="33" fontSize="12">R</text><text x="44" y="33" fontSize="12">S</text><text x="155" y="84" fontSize="12">26 cm</text><text x="87" y="138" fontSize="12">30°</text></> }),
-  "contoh-18": contohDiagram({ children: <><path d="M40 165 L120 15 H240 L320 165 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2"/><path d="M40 165 H320 M120 15 V165 M240 15 V165 M78 87 L88 92 M272 92 L282 87" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 3"/><text x="180" y="12" textAnchor="middle" fontSize="12">12 cm</text><text x="180" y="178" textAnchor="middle" fontSize="12">28 cm</text><text x="180" y="95" textAnchor="middle" fontSize="12">L = 300 cm²</text></> }),
+  "contoh-9": contohDiagram({ children: <><path d="M70 145 L115 48 L285 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><text x="42" y="95" fontSize="12">9 cm</text><text x="206" y="94" fontSize="12">12 cm</text><text x="185" y="163" fontSize="12">16 cm</text></> }),
+  "contoh-11": contohDiagram({ children: <><path d="M75 145 L75 25 L235 145 Z" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M75 130 h15 v15" fill="none" stroke="currentColor" strokeWidth="1.5"/><text x="59" y="157" fontSize="12">B</text><text x="58" y="20" fontSize="12">A</text><text x="239" y="157" fontSize="12">C</text><text x="34" y="88" fontSize="12">12 cm</text><text x="143" y="162" fontSize="12">16 cm</text></> }),
+  "contoh-16": contohDiagram({ children: <><path d="M55 25 L55 145 L215 145 Z M55 145 L113 68" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M55 130 h15 v15 M106.6 63.4 L101.4 70.2 L107.8 74.6" fill="none" stroke="currentColor" strokeWidth="1.4"/><text x="38" y="20" fontSize="12">A</text><text x="38" y="159" fontSize="12">B</text><text x="219" y="159" fontSize="12">C</text><text x="112" y="56" fontSize="12">D</text><text x="32" y="88" fontSize="12">15 cm</text><text x="122" y="162" fontSize="12">20 cm</text><text x="91" y="111" fontSize="12">12 cm</text></> }),
+  "contoh-17": contohDiagram({ children: <><path d="M60 145 H250 V35 H60 Z M60 145 L250 35" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M236 145 v-14 h14 M88 145 A28 28 0 0 0 84 131" fill="none" stroke="currentColor" strokeWidth="1.3"/><text x="44" y="158" fontSize="12">P</text><text x="254" y="158" fontSize="12">Q</text><text x="254" y="33" fontSize="12">R</text><text x="44" y="33" fontSize="12">S</text><text x="155" y="84" fontSize="12">26 cm</text><text x="87" y="138" fontSize="12">30°</text></> }),
+  "contoh-18": contohDiagram({ viewBox: "0 0 360 220", children: <><path d="M40 150 L120 15 H240 L320 150 Z" fill="#bfeaf2" stroke="currentColor" strokeWidth="2"/><path d="M40 150 H320 M120 15 V150 M240 15 V150 M78 78 L88 83 M272 83 L282 78 M40 150 V184 M320 150 V184 M40 178 H320 M40 174 L34 178 L40 182 M320 174 L326 178 L320 182" fill="none" stroke="currentColor" strokeWidth="1.2"/><path d="M40 182 L40 174 L34 178 Z M320 182 L320 174 L326 178 Z" fill="currentColor"/><text x="180" y="12" textAnchor="middle" fontSize="12">12 cm</text><text x="180" y="201" textAnchor="middle" fontSize="12">28 cm</text><text x="180" y="95" textAnchor="middle" fontSize="12">L = 300 cm²</text></> }),
 };
 
 const materiSections: MateriSection[] = [
