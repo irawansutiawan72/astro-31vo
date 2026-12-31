@@ -1,6 +1,5 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import { getTkaContohSoal } from "@/data/tkaContohSoal";
 import GarisSudutRingkasanMateri from "@/components/tka/GarisSudutRingkasanMateri";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -647,7 +646,21 @@ const Soal21SVG = () => (
 );
 
 // ── Soal 22: Two parallel lines l, m with diagonal & triangle (1..6 angles) ──
-const Soal22SVG = () => (
+const Soal22SVG = ({
+  upperRightLabel = "4",
+  firstAngleLabel = "1",
+  apexUpperLabel = "2",
+  apexLowerLabel = "6",
+  lowerIntersectionLabel = "5",
+  triangleLabel = "3",
+}: {
+  upperRightLabel?: string;
+  firstAngleLabel?: string;
+  apexUpperLabel?: string;
+  apexLowerLabel?: string;
+  lowerIntersectionLabel?: string;
+  triangleLabel?: string;
+}) => (
   <svg viewBox="0 0 400 300" className="w-full max-w-md mx-auto" style={{ background: "transparent" }} xmlns="http://www.w3.org/2000/svg">
     <defs><ArrowDef id="ar-s22" /></defs>
     {/* Top horizontal l */}
@@ -663,17 +676,17 @@ const Soal22SVG = () => (
     <text x="364" y="234" fill="#fbbf24" fontSize="14" fontStyle="italic" fontFamily="serif">m</text>
 
     {/* Numbers at top intersection ≈ (180, 80) */}
-    <text x="192" y="74" fill="#38bdf8" fontSize="13" fontWeight="bold">4</text>
-    <text x="156" y="98" fill="#38bdf8" fontSize="13" fontWeight="bold">1</text>
+    <text x="192" y="74" fill="#38bdf8" fontSize="13" fontWeight="bold">{upperRightLabel}</text>
+    <text x="156" y="98" fill="#38bdf8" fontSize="13" fontWeight="bold">{firstAngleLabel}</text>
 
     {/* Numbers at triangle apex (170, 130) */}
-    <text x="174" y="124" fill="#38bdf8" fontSize="13" fontWeight="bold">2</text>
-    <text x="172" y="148" fill="#38bdf8" fontSize="13" fontWeight="bold">6</text>
+    <text x="174" y="124" fill="#38bdf8" fontSize="13" fontWeight="bold">{apexUpperLabel}</text>
+    <text x="172" y="148" fill="#38bdf8" fontSize="13" fontWeight="bold">{apexLowerLabel}</text>
 
     {/* Numbers at bottom intersection of diagonal & m ≈ (138, 240) */}
-    <text x="148" y="234" fill="#38bdf8" fontSize="13" fontWeight="bold">5</text>
+    <text x="148" y="234" fill="#38bdf8" fontSize="13" fontWeight="bold">{lowerIntersectionLabel}</text>
     {/* 3 inside triangle near bottom-right */}
-    <text x="282" y="234" fill="#38bdf8" fontSize="13" fontWeight="bold">3</text>
+    <text x="282" y="234" fill="#38bdf8" fontSize="13" fontWeight="bold">{triangleLabel}</text>
 
     <circle cx="180" cy="80" r="3" fill="#ef4444" />
     <circle cx="138" cy="240" r="3" fill="#ef4444" />
@@ -798,7 +811,15 @@ const Soal26SVG = () => (
 );
 
 // ── Soal 27: Two parallels with zigzag; 30° top, a° middle, 50° bottom ───────
-const Soal27SVG = () => (
+const Soal27SVG = ({
+  topAngle = "30°",
+  middleLabel = "a",
+  bottomAngle = "50°",
+}: {
+  topAngle?: string;
+  middleLabel?: string;
+  bottomAngle?: string;
+}) => (
   <svg viewBox="0 0 380 280" className="w-full max-w-md mx-auto" style={{ background: "transparent" }} xmlns="http://www.w3.org/2000/svg">
     <defs><ArrowDef id="ar-s27" /></defs>
     <line x1="40" y1="40" x2="360" y2="40" stroke="var(--icon-stroke)" strokeWidth="2" markerEnd="url(#ar-s27)" />
@@ -807,9 +828,9 @@ const Soal27SVG = () => (
     <line x1="90" y1="40" x2="240" y2="140" stroke="var(--icon-stroke)" strokeWidth="2" />
     <line x1="240" y1="140" x2="90" y2="240" stroke="var(--icon-stroke)" strokeWidth="2" />
 
-    <text x="122" y="56" fill="#fbbf24" fontSize="13" fontFamily="serif">30°</text>
-    <text x="206" y="148" fill="#fbbf24" fontSize="13" fontFamily="serif"><tspan fontStyle="italic">a</tspan>°</text>
-    <text x="124" y="232" fill="#fbbf24" fontSize="13" fontFamily="serif">50°</text>
+    <text x="122" y="56" fill="#fbbf24" fontSize="13" fontFamily="serif">{topAngle}</text>
+    <text x="206" y="148" fill="#fbbf24" fontSize="13" fontFamily="serif"><tspan fontStyle="italic">{middleLabel}</tspan>°</text>
+    <text x="124" y="232" fill="#fbbf24" fontSize="13" fontFamily="serif">{bottomAngle}</text>
 
     <circle cx="90" cy="40" r="3" fill="#ef4444" />
     <circle cx="240" cy="140" r="3" fill="#ef4444" />
@@ -818,7 +839,15 @@ const Soal27SVG = () => (
 );
 
 // ── Soal 28: Two parallels with triangle apex; 30° top, x apex, 110° bottom ──
-const Soal28SVG = () => (
+const Soal28SVG = ({
+  topAngle = "30°",
+  resultLabel = "x",
+  bottomAngle = "110°",
+}: {
+  topAngle?: string;
+  resultLabel?: string;
+  bottomAngle?: string;
+}) => (
   <svg viewBox="0 0 380 260" className="w-full max-w-md mx-auto" style={{ background: "transparent" }} xmlns="http://www.w3.org/2000/svg">
     <defs><ArrowDef id="ar-s28" /></defs>
     {/* Top horizontal */}
@@ -831,11 +860,11 @@ const Soal28SVG = () => (
     <line x1="130" y1="60" x2="200" y2="130" stroke="var(--icon-stroke)" strokeWidth="2" />
 
     {/* 30° at top - moved right to clear short segment line */}
-    <text x="156" y="78" fill="#fbbf24" fontSize="13" fontFamily="serif">30°</text>
+    <text x="156" y="78" fill="#fbbf24" fontSize="13" fontFamily="serif">{topAngle}</text>
     {/* x at left supplementary angle of apex (~191,121) */}
-    <text x="176" y="124" fill="#fbbf24" fontSize="14" fontStyle="italic" fontFamily="serif">x</text>
+    <text x="176" y="124" fill="#fbbf24" fontSize="14" fontStyle="italic" fontFamily="serif">{resultLabel}</text>
     {/* 110° at bottom-left - moved right to clear diagonal line */}
-    <text x="92" y="208" fill="#fbbf24" fontSize="13" fontFamily="serif">110°</text>
+    <text x="92" y="208" fill="#fbbf24" fontSize="13" fontFamily="serif">{bottomAngle}</text>
   </svg>
 );
 
@@ -1083,12 +1112,484 @@ const latihanDasar: LatihanSoal[] = [
   },
 ];
 
+type DiagramLabel = { x: number; y: number; text: string };
+
+const GarisSejajarSVG = ({ labels, thirdLine = false }: { labels: DiagramLabel[]; thirdLine?: boolean }) => (
+  <svg viewBox="0 0 360 200" className="w-full max-w-md mx-auto" role="img" aria-label="Dua garis sejajar dipotong garis transversal">
+    <line x1="25" y1="50" x2="335" y2="50" stroke="var(--icon-stroke)" strokeWidth="2" />
+    {thirdLine && <line x1="25" y1="100" x2="335" y2="100" stroke="var(--icon-stroke)" strokeWidth="2" />}
+    <line x1="25" y1="150" x2="335" y2="150" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="95" y1="190" x2="260" y2="10" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <text x="310" y="43" fill="var(--icon-color)" fontSize="13" fontStyle="italic">l₁</text>
+    <text x="310" y="143" fill="var(--icon-color)" fontSize="13" fontStyle="italic">l₂</text>
+    <text x="80" y="188" fill="var(--icon-color)" fontSize="12" fontStyle="italic">t</text>
+    {labels.map((label, index) => (
+      <text key={`${label.text}-${index}`} x={label.x} y={label.y} fill="#9a3412" fontSize="11" fontWeight="bold">{label.text}</text>
+    ))}
+  </svg>
+);
+
+const SegitigaSudutSVG = ({
+  left,
+  right,
+  apex,
+  leftExterior,
+  rightExterior,
+  leftExteriorVertex,
+  leftVertex = "A",
+  rightVertex = "B",
+  topVertex = "C",
+}: {
+  left: string;
+  right: string;
+  apex: string;
+  leftExterior?: string;
+  rightExterior?: string;
+  leftExteriorVertex?: string;
+  leftVertex?: string;
+  rightVertex?: string;
+  topVertex?: string;
+}) => (
+  <svg viewBox="0 0 360 210" className="w-full max-w-md mx-auto" role="img" aria-label="Segitiga dengan label besar sudut">
+    {(leftExterior || rightExterior) && <line x1="20" y1="170" x2="340" y2="170" stroke="var(--icon-stroke)" strokeWidth="2" />}
+    <path d="M 60 170 L 180 30 L 300 170 Z" fill="none" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <circle cx="60" cy="170" r="3" fill="#b45309" />
+    <circle cx="300" cy="170" r="3" fill="#b45309" />
+    <circle cx="180" cy="30" r="3" fill="#b45309" />
+    <path d="M 82 170 A 22 22 0 0 0 73 153" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <path d="M 168 44 A 20 20 0 0 0 192 44" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <path d="M 278 170 A 22 22 0 0 1 287 153" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    {leftExterior && <path d="M 40 170 A 20 20 0 0 1 73 154.8" fill="none" stroke="#b45309" strokeWidth="1.5" />}
+    {rightExterior && <path d="M 320 170 A 20 20 0 0 0 310 153" fill="none" stroke="#b45309" strokeWidth="1.5" />}
+    <text x="44" y="192" fill="var(--icon-color)" fontSize="13" fontStyle="italic">{leftVertex}</text>
+    {leftExteriorVertex && <text x="22" y="192" fill="var(--icon-color)" fontSize="13" fontStyle="italic">{leftExteriorVertex}</text>}
+    <text x="302" y="192" fill="var(--icon-color)" fontSize="13" fontStyle="italic">{rightVertex}</text>
+    <text x="176" y="23" fill="var(--icon-color)" fontSize="13" fontStyle="italic">{topVertex}</text>
+    <text x="80" y="160" fill="#9a3412" fontSize="11" fontWeight="bold">{left}</text>
+    <text x="264" y="160" fill="#9a3412" fontSize="11" fontWeight="bold">{right}</text>
+    <text x="171" y="58" fill="#9a3412" fontSize="11" fontWeight="bold">{apex}</text>
+    {leftExterior && <text x="48" y="146" fill="#9a3412" fontSize="11" fontWeight="bold">{leftExterior}</text>}
+    {rightExterior && <text x="307" y="149" fill="#9a3412" fontSize="11" fontWeight="bold">{rightExterior}</text>}
+  </svg>
+);
+
+const SudutBerpelurusSVG = ({ first, second }: { first: string; second: string }) => (
+  <svg viewBox="0 0 360 160" className="w-full max-w-sm mx-auto" role="img" aria-label="Dua sudut berpelurus pada garis lurus">
+    <line x1="25" y1="115" x2="335" y2="115" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="180" y1="115" x2="260" y2="30" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <circle cx="180" cy="115" r="3" fill="#b45309" />
+    <path d="M 145 115 A 35 35 0 0 1 204 90" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <path d="M 204 90 A 35 35 0 0 1 215 115" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <text x="105" y="96" fill="#b45309" fontSize="12" fontWeight="bold">{first}</text>
+    <text x="218" y="97" fill="#b45309" fontSize="12" fontWeight="bold">{second}</text>
+    <text x="168" y="138" fill="var(--icon-color)" fontSize="12">O</text>
+  </svg>
+);
+
+const DuaGarisPotongSVG = ({ p, q, r, s }: { p: string; q: string; r: string; s: string }) => (
+  <svg viewBox="0 0 300 180" className="w-full max-w-sm mx-auto" role="img" aria-label="Dua garis berpotongan dengan empat sudut">
+    <line x1="45" y1="155" x2="255" y2="25" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="45" y1="25" x2="255" y2="155" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <circle cx="150" cy="90" r="3" fill="#b45309" />
+    <text x="128" y="61" fill="#9a3412" fontSize="11" fontWeight="bold">{p}</text>
+    <text x="205" y="94" fill="#9a3412" fontSize="11" fontWeight="bold">{q}</text>
+    <text x="128" y="124" fill="#9a3412" fontSize="11" fontWeight="bold">{r}</text>
+    <text x="48" y="94" fill="#9a3412" fontSize="11" fontWeight="bold">{s}</text>
+  </svg>
+);
+
+const SudutSikuBagiSVG = ({ first, second }: { first: string; second: string }) => (
+  <svg viewBox="0 0 300 180" className="w-full max-w-sm mx-auto" role="img" aria-label="Sudut siku-siku dibagi menjadi dua sudut">
+    <line x1="70" y1="145" x2="230" y2="145" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="70" y1="145" x2="70" y2="25" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="70" y1="145" x2="155" y2="60" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <path d="M 70 125 L 90 125 L 90 145" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <text x="61" y="20" fill="var(--icon-color)" fontSize="13" fontStyle="italic">A</text>
+    <text x="234" y="150" fill="var(--icon-color)" fontSize="13" fontStyle="italic">C</text>
+    <text x="151" y="55" fill="var(--icon-color)" fontSize="13" fontStyle="italic">B</text>
+    <text x="83" y="65" fill="#b45309" fontSize="12" fontWeight="bold">{first}</text>
+    <text x="105" y="132" fill="#b45309" fontSize="12" fontWeight="bold">{second}</text>
+    <text x="57" y="162" fill="var(--icon-color)" fontSize="12">O</text>
+  </svg>
+);
+
+const JamSVG = ({ hour, minute, time }: { hour: number; minute: number; time: string }) => {
+  const minuteAngle = (minute * 6 * Math.PI) / 180;
+  const hourAngle = ((hour % 12) * 30 + minute * 0.5) * Math.PI / 180;
+  const handPoint = (angle: number, length: number) => ({
+    x: 100 + Math.sin(angle) * length,
+    y: 90 - Math.cos(angle) * length,
+  });
+  const m = handPoint(minuteAngle, 56);
+  const h = handPoint(hourAngle, 38);
+  return (
+    <svg viewBox="0 0 200 140" className="w-full max-w-xs mx-auto" role="img" aria-label={`Jam menunjukkan pukul ${time}`}>
+      <circle cx="100" cy="90" r="65" fill="none" stroke="var(--icon-stroke)" strokeWidth="2" />
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => {
+        const angle = (n * 30 * Math.PI) / 180;
+        return <text key={n} x={100 + Math.sin(angle) * 51} y={90 - Math.cos(angle) * 51} textAnchor="middle" dominantBaseline="middle" fill="var(--icon-color)" fontSize="9">{n === 0 ? 12 : n}</text>;
+      })}
+      <line x1="100" y1="90" x2={m.x} y2={m.y} stroke="#b45309" strokeWidth="2" />
+      <line x1="100" y1="90" x2={h.x} y2={h.y} stroke="#7c3aed" strokeWidth="4" />
+      <circle cx="100" cy="90" r="3" fill="#b45309" />
+      <text x="100" y="135" textAnchor="middle" fill="var(--icon-color)" fontSize="13" fontWeight="bold">{time}</text>
+    </svg>
+  );
+};
+
+const ZigZagParalelSVG = ({ first, second, result }: { first: string; second: string; result: string }) => (
+  <svg viewBox="0 0 360 190" className="w-full max-w-md mx-auto" role="img" aria-label="Garis zig-zag memotong dua garis sejajar">
+    <line x1="25" y1="35" x2="335" y2="35" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="25" y1="155" x2="335" y2="155" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <path d="M 70 155 L 180 35 L 290 155" fill="none" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <text x="82" y="140" fill="#b45309" fontSize="12" fontWeight="bold">{first}</text>
+    <text x="250" y="140" fill="#b45309" fontSize="12" fontWeight="bold">{second}</text>
+    <text x="155" y="72" fill="#9a3412" fontSize="11" fontWeight="bold">{result}</text>
+  </svg>
+);
+
+const SegitigaPadaGarisSejajarSVG = ({ left, right, apex, apexExternal = false }: { left: string; right: string; apex: string; apexExternal?: boolean }) => (
+  <svg viewBox="0 0 360 210" className="w-full max-w-md mx-auto" role="img" aria-label="Segitiga yang dibentuk oleh dua garis sejajar">
+    <line x1="25" y1="45" x2="335" y2="45" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <line x1="25" y1="170" x2="335" y2="170" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <path d="M 82 170 L 180 45 L 290 170" fill="none" stroke="var(--icon-stroke)" strokeWidth="2" />
+    <path d="M 101 170 A 20 20 0 0 0 96 152" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <path d="M 271 170 A 20 20 0 0 1 276 152" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <path d="M 165 64 A 20 20 0 0 0 195 64" fill="none" stroke="#b45309" strokeWidth="1.5" />
+    <text x="103" y="151" fill="#9a3412" fontSize="11" fontWeight="bold">{left}</text>
+    <text x="230" y="151" fill="#9a3412" fontSize="11" fontWeight="bold">{right}</text>
+    <text x="158" y={apexExternal ? "34" : "78"} fill="#9a3412" fontSize="11" fontWeight="bold">{apex}</text>
+    <text x="313" y="40" fill="var(--icon-color)" fontSize="12" fontStyle="italic">l₁</text>
+    <text x="313" y="165" fill="var(--icon-color)" fontSize="12" fontStyle="italic">l₂</text>
+  </svg>
+);
+
+const contohSoal: LatihanSoal[] = [
+  {
+    no: 1,
+    type: "pgk",
+    soal: "Pada segitiga $KLM$, titik $N$, $K$, dan $L$ terletak pada satu garis lurus. Sudut dalam di $K$, $L$, dan $M$ berturut-turut adalah $(4x+12)°$, $3x°$, dan $42°$. Pernyataan yang benar adalah ...",
+    gambar: <SegitigaSudutSVG left="4x+12°" right="3x°" apex="42°" leftExterior="96°" leftVertex="K" rightVertex="L" topVertex="M" />,
+    pernyataan: [
+      "Nilai $x=18$.",
+      "Besar $\\angle KLM=54°$.",
+      "Besar $\\angle MKL=86°$.",
+      "Besar sudut luar $\\angle NKM=96°$.",
+    ],
+    jawabanPGK: [0, 1, 3],
+    jawaban: "Pernyataan (1), (2), dan (4) benar.",
+    pembahasan: "Jumlah sudut segitiga adalah $180°$.\n$(4x+12)+3x+42=180$, sehingga $7x=126$ dan $x=18$.\nMaka $\\angle KLM=3(18)=54°$ dan $\\angle MKL=4(18)+12=84°$, bukan $86°$. Karena sudut luar di K berpelurus dengan $84°$, diperoleh $\\angle NKM=96°$.",
+  },
+  {
+    no: 2,
+    type: "pgk",
+    soal: "Dua garis sejajar dipotong sebuah garis transversal. Pada kedua titik potong, sudut 1, 2, 3, dan 4 menempati posisi atas-kanan, bawah-kanan, bawah-kiri, dan atas-kiri secara berurutan. Diketahui sudut A1 pada titik potong pertama adalah $68°$. Pernyataan yang benar adalah ...",
+    gambar: <GarisSejajarSVG labels={[
+      { x: 228, y: 40, text: "A1 68°" }, { x: 232, y: 76, text: "A2 112°" },
+      { x: 184, y: 70, text: "A3" }, { x: 187, y: 40, text: "A4" },
+      { x: 145, y: 140, text: "B1 68°" }, { x: 149, y: 177, text: "B2" },
+      { x: 96, y: 164, text: "B3" }, { x: 92, y: 139, text: "B4 112°" },
+    ]} />,
+    pernyataan: [
+      "Sudut A3 bertolak belakang dengan A1 dan besarnya $68°$.",
+      "Sudut A2 berpelurus dengan A1 dan besarnya $112°$.",
+      "Sudut B1 sehadap dengan A1 dan besarnya $68°$.",
+      "Sudut B4 sehadap dengan A1 dan besarnya $68°$.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    jawaban: "Pernyataan (1), (2), dan (3) benar.",
+    pembahasan: "Sudut bertolak belakang dan sudut sehadap besarnya sama. Sudut berpelurus berjumlah $180°$.\nA3=$68°$, A2=$180°-68°=112°$, dan B1=$68°$. B4 menempati posisi sehadap dengan A4, bukan A1; nilainya $112°$.",
+  },
+  {
+    no: 3,
+    type: "pgkbs",
+    soal: "Dua garis sejajar dipotong transversal. Pada setiap titik potong, sudut 1, 2, 3, dan 4 menempati posisi atas-kanan, bawah-kanan, bawah-kiri, dan atas-kiri. Jika sudut A1=$116°$, tentukan Benar atau Salah.",
+    gambar: <GarisSejajarSVG labels={[
+      { x: 245, y: 43, text: "A1 = 116°" }, { x: 221, y: 70, text: "A2" },
+      { x: 183, y: 70, text: "A3" }, { x: 203, y: 40, text: "A4" },
+      { x: 156, y: 140, text: "B1" }, { x: 138, y: 165, text: "B2" },
+      { x: 95, y: 165, text: "B3" }, { x: 119, y: 140, text: "B4" },
+    ]} />,
+    pernyataan: [
+      "Sudut B1=$116°$.",
+      "Sudut A2=$64°$.",
+      "Sudut B4=$116°$.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "B1 sehadap dengan A1, jadi B1=$116°$. A2 berpelurus dengan A1, jadi A2=$180°-116°=64°$. B4 sehadap dengan A4 yang berpelurus dengan A1, sehingga B4=$64°$, bukan $116°$.",
+  },
+  {
+    no: 4,
+    type: "pgkbs",
+    soal: "Dua garis sejajar dipotong transversal. Sepasang sudut dalam sepihak berturut-turut besarnya $(2x+10)°$ dan $(3x+15)°$. Tentukan Benar atau Salah.",
+    gambar: <GarisSejajarSVG labels={[
+      { x: 228, y: 68, text: "2x+10°" }, { x: 156, y: 140, text: "3x+15°" },
+    ]} />,
+    pernyataan: [
+      "Nilai $x=31$.",
+      "Sudut pertama besarnya $72°$.",
+      "Sudut kedua besarnya $102°$.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Sudut dalam sepihak berjumlah $180°$.\n$(2x+10)+(3x+15)=180$, maka $5x=155$ dan $x=31$.\nSudut pertama $2(31)+10=72°$; sudut kedua $3(31)+15=108°$, bukan $102°$.",
+  },
+  {
+    no: 5,
+    type: "pg",
+    soal: "Dua sudut berpelurus masing-masing berukuran $(2x+20)°$ dan $(3x+10)°$. Besar sudut pelurus dari sudut $(2x+20)°$ adalah ...",
+    gambar: <SudutBerpelurusSVG first="2x+20°" second="3x+10°" />,
+    options: ["A. $70°$", "B. $80°$", "C. $100°$", "D. $110°$"],
+    jawaban: "C",
+    pembahasan: "Karena berpelurus, $(2x+20)+(3x+10)=180$, sehingga $5x=150$ dan $x=30$.\nSudut yang ditanyakan adalah sudut lainnya: $3(30)+10=100°$.",
+  },
+  {
+    no: 6,
+    type: "pg",
+    soal: "Pada segitiga $PQR$, besar sudut $QPR=(2x+10)°$, sudut $PQR=(x+20)°$, dan sudut $PRQ=60°$. Besar $\\angle QPR$ adalah ...",
+    gambar: <SegitigaSudutSVG left="2x+10°" right="60°" apex="x+20°" leftVertex="P" rightVertex="R" topVertex="Q" />,
+    options: ["A. $50°$", "B. $60°$", "C. $70°$", "D. $80°$"],
+    jawaban: "C",
+    pembahasan: "Jumlah sudut segitiga $180°$.\n$(2x+10)+(x+20)+60=180$, sehingga $3x=90$ dan $x=30$.\nMaka $\\angle QPR=2(30)+10=70°$.",
+  },
+  {
+    no: 7,
+    type: "pgkbs",
+    soal: "Pada segitiga $ABC$, diketahui $\\angle BAC=48°$ dan $\\angle ACB=57°$. Sudut $CBD$ adalah sudut luar di titik B. Tentukan Benar atau Salah.",
+    gambar: <SegitigaSudutSVG left="75°" right="57°" apex="48°" leftExterior="105°" leftVertex="B" rightVertex="C" topVertex="A" />,
+    pernyataan: [
+      "Besar $\\angle ACB=57°$.",
+      "Besar $\\angle ABC=75°$.",
+      "Besar $\\angle CBD=115°$.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Jumlah sudut segitiga memberi $\\angle ABC=180°-48°-57°=75°$. Sudut luar $CBD$ berpelurus dengan sudut ABC, sehingga $CBD=180°-75°=105°$, bukan $115°$.",
+  },
+  {
+    no: 8,
+    type: "pgk",
+    soal: "Pada segitiga $ABC$, titik $D$ terletak pada perpanjangan $BC$ melewati $B$. Sudut luar $ABD=4x°$, sedangkan sudut dalam yang tidak berdekatan dengannya adalah $42°$ dan $(3x-6)°$. Pernyataan yang benar adalah ...",
+    gambar: <SegitigaSudutSVG left="" right="3x-6°" apex="42°" leftExterior="4x°" leftExteriorVertex="D" leftVertex="B" rightVertex="C" topVertex="A" />,
+    pernyataan: [
+      "Nilai $x=36$.",
+      "Besar sudut luar $ABD=144°$.",
+      "Besar sudut $ABC=40°$.",
+      "Besar sudut $ACB=102°$.",
+    ],
+    jawabanPGK: [0, 1, 3],
+    jawaban: "Pernyataan (1), (2), dan (4) benar.",
+    pembahasan: "Sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak berdekatan.\n$4x=42+(3x-6)$, sehingga $x=36$. Jadi $ABD=4(36)=144°$ dan $ACB=3(36)-6=102°$. Sudut dalam ABC berpelurus dengan ABD, yaitu $36°$, bukan $40°$.",
+  },
+  {
+    no: 9,
+    type: "pg",
+    soal: "Besar sudut terkecil antara jarum jam dan jarum menit pada pukul 22.20 adalah ...",
+    gambar: <JamSVG hour={10} minute={20} time="22.20" />,
+    options: ["A. $150°$", "B. $160°$", "C. $170°$", "D. $180°$"],
+    jawaban: "C",
+    pembahasan: "Pukul 22.20 sama dengan 10.20.\nPosisi jarum jam $=10(30°)+20(0{,}5°)=310°$. Posisi jarum menit $=20(6°)=120°$.\nSelisihnya $190°$, sehingga sudut terkecil $=360°-190°=170°$.",
+  },
+  {
+    no: 10,
+    type: "pg",
+    soal: "Besar sudut terkecil antara jarum jam dan jarum menit pada pukul 08.10 adalah ...",
+    options: ["A. $165°$", "B. $170°$", "C. $175°$", "D. $180°$"],
+    jawaban: "C",
+    pembahasan: "Posisi jarum jam $=8(30°)+10(0{,}5°)=245°$. Posisi jarum menit $=10(6°)=60°$.\nSelisihnya $185°$, maka sudut terkecil $=360°-185°=175°$.",
+  },
+  {
+    no: 11,
+    type: "pg",
+    soal: "Sudut $A=(2x+5)°$ dan $B=(3x+10)°$ saling berpelurus. Besar penyiku sudut A adalah ...",
+    gambar: <SudutBerpelurusSVG first="2x+5°" second="3x+10°" />,
+    options: ["A. $19°$", "B. $33°$", "C. $71°$", "D. $109°$"],
+    jawaban: "A",
+    pembahasan: "$(2x+5)+(3x+10)=180$, maka $5x=165$ dan $x=33$.\nSudut A $=2(33)+5=71°$. Penyikunya $=90°-71°=19°$.",
+  },
+  {
+    no: 12,
+    type: "pgkbs",
+    soal: "Pada konfigurasi garis sejajar, sudut $x$ sehadap dengan sudut $108°$ dan sudut $y$ sehadap dengan sudut $64°$. Tentukan Benar atau Salah.",
+    gambar: <GarisSejajarSVG labels={[
+      { x: 228, y: 40, text: "x = 108°" }, { x: 42, y: 140, text: "y = 64°" },
+    ]} />,
+    pernyataan: [
+      "Nilai $x=108°$.",
+      "Nilai $y=64°$.",
+      "Selisih nilai $x$ dan $y$ adalah $40°$.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Sudut sehadap pada dua garis sejajar sama besar, sehingga $x=108°$ dan $y=64°$. Selisihnya $108°-64°=44°$, bukan $40°$.",
+  },
+  {
+    no: 13,
+    type: "pg",
+    soal: "Dua garis sejajar dipotong transversal. Sepasang sudut dalam berseberangan masing-masing berukuran $(4x+10)°$ dan $114°$. Nilai $x$ adalah ...",
+    gambar: <GarisSejajarSVG labels={[
+      { x: 228, y: 76, text: "4x+10°" }, { x: 63, y: 140, text: "114°" },
+    ]} />,
+    options: ["A. $18$", "B. $24$", "C. $26$", "D. $32$"],
+    jawaban: "C",
+    pembahasan: "Sudut dalam berseberangan besarnya sama.\n$4x+10=114$, sehingga $4x=104$ dan $x=26$.",
+  },
+  {
+    no: 14,
+    type: "pgk",
+    soal: "Dua garis berpotongan membentuk sudut $q=58°$. Sudut $p$ berpelurus dengan $q$, sedangkan $r$ bertolak belakang dengan $p$ dan $s$ bertolak belakang dengan $q$. Pernyataan yang benar adalah ...",
+    gambar: <DuaGarisPotongSVG p="p = 122°" q="q = 58°" r="r = 122°" s="s = 58°" />,
+    pernyataan: [
+      "$p=122°$.",
+      "$r=122°$.",
+      "$s=58°$.",
+      "$q=122°$.",
+    ],
+    jawabanPGK: [0, 1, 2],
+    jawaban: "Pernyataan (1), (2), dan (3) benar.",
+    pembahasan: "$p=180°-58°=122°$. Sudut bertolak belakang sama besar, sehingga $r=p=122°$ dan $s=q=58°$. Pernyataan terakhir salah karena $q=58°$.",
+  },
+  {
+    no: 15,
+    type: "pg",
+    soal: "Sudut siku-siku $AOC$ dibagi oleh sinar $OB$ menjadi $\\angle AOB=(2x+10)°$ dan $\\angle BOC=(x+20)°$. Besar $\\angle AOB$ adalah ...",
+    gambar: <SudutSikuBagiSVG first="2x+10°" second="x+20°" />,
+    options: ["A. $40°$", "B. $50°$", "C. $60°$", "D. $130°$"],
+    jawaban: "B",
+    pembahasan: "Kedua sudut membentuk sudut siku-siku, jadi $(2x+10)+(x+20)=90$. Maka $3x=60$ dan $x=20$. Jadi $\\angle AOB=2(20)+10=50°$.",
+  },
+  {
+    no: 16,
+    type: "pgkbs",
+    soal: "Dalam segitiga $LPR$, sudut di P adalah $37°$ dan sudut di R adalah $48°$. Sudut $x$ adalah sudut luar di L, sedangkan $y$ adalah sudut luar di R. Tentukan Benar atau Salah.",
+    gambar: <SegitigaSudutSVG left="95°" right="48°" apex="37°" leftExterior="x=85°" rightExterior="y=132°" leftVertex="L" rightVertex="R" topVertex="P" />,
+    pernyataan: [
+      "$x=85°$.",
+      "$y=132°$.",
+      "Jumlah $x$ dan $y$ adalah $210°$.",
+    ],
+    jawabanBS: ["B", "B", "S"],
+    pembahasan: "Sudut dalam di L adalah $180°-37°-48°=95°$, sehingga sudut luarnya $x=180°-95°=85°$. Sudut luar di R adalah $y=180°-48°=132°$. Jumlahnya $217°$, bukan $210°$.",
+  },
+  {
+    no: 17,
+    type: "pg",
+    soal: "Dua garis sejajar dipotong transversal. Sepasang sudut sehadap berukuran $(5x-8)°$ dan $(4x+16)°$. Nilai $x$ adalah ...",
+    gambar: <GarisSejajarSVG labels={[
+      { x: 228, y: 40, text: "5x-8°" }, { x: 145, y: 140, text: "4x+16°" },
+    ]} />,
+    options: ["A. $20$", "B. $24$", "C. $36$", "D. $48$"],
+    jawaban: "B",
+    pembahasan: "Sudut sehadap sama besar, maka $5x-8=4x+16$. Diperoleh $x=24$.",
+  },
+  {
+    no: 18,
+    type: "pg",
+    soal: "Pada segitiga $PQR$, $\\angle QPR=46°$ dan $\\angle PRQ=69°$. Besar penyiku $\\angle PQR$ adalah ...",
+    gambar: <SegitigaSudutSVG left="46°" right="69°" apex="65°" leftVertex="P" rightVertex="R" topVertex="Q" />,
+    options: ["A. $15°$", "B. $25°$", "C. $35°$", "D. $65°$"],
+    jawaban: "B",
+    pembahasan: "$\\angle PQR=180°-46°-69°=65°$. Penyikunya $=90°-65°=25°$.",
+  },
+  {
+    no: 19,
+    type: "pg",
+    soal: "Pada pola zig-zag antara dua garis sejajar, sudut 1 adalah $112°$ dan sudut 2 adalah $148°$. Besar sudut 3 adalah ...",
+    gambar: <ZigZagParalelSVG first="1 = 112°" second="2 = 148°" result="3 = 80°" />,
+    options: ["A. $60°$", "B. $70°$", "C. $80°$", "D. $90°$"],
+    jawaban: "C",
+    pembahasan: "Sudut pelurus sudut 2 adalah $180°-148°=32°$. Pada pola zig-zag, sudut 3 merupakan selisih sudut 1 dan sudut tersebut: $112°-32°=80°$.",
+  },
+  {
+    no: 20,
+    type: "pg",
+    soal: "Dalam segitiga $ABC$, besar $\\angle ABC=53°$ dan $\\angle BCA=71°$. Besar $\\angle BAC$ adalah ...",
+    gambar: <SegitigaSudutSVG left="53°" right="71°" apex="56°" leftVertex="B" rightVertex="C" topVertex="A" />,
+    options: ["A. $46°$", "B. $56°$", "C. $66°$", "D. $76°$"],
+    jawaban: "B",
+    pembahasan: "Jumlah sudut segitiga $180°$, sehingga $\\angle BAC=180°-53°-71°=56°$.",
+  },
+  {
+    no: 21,
+    type: "pg",
+    soal: "Dua pasang garis sejajar membentuk bangun bertingkat. Sudut $SPT=76°$ dan $PQT=53°$. Jika hubungan garis sejajar memindahkan sudut $SPT$ menjadi sudut $PTQ$, besar sudut luar $x$ adalah ...",
+    gambar: <SegitigaPadaGarisSejajarSVG left="76°" right="53°" apex="x=129°" apexExternal />,
+    options: ["A. $107°$", "B. $119°$", "C. $129°$", "D. $143°$"],
+    jawaban: "C",
+    pembahasan: "Karena pasangan garis sejajar, $\\angle PTQ=\\angle SPT=76°$. Sudut luar $x$ merupakan jumlah sudut dalam yang tidak berdekatan: $x=76°+53°=129°$.",
+  },
+  {
+    no: 22,
+    type: "pg",
+    soal: "Dua sudut $x$ dan $y$ saling berpelurus. Jika perbandingan $x:y=4:11$, besar sudut $x$ adalah ...",
+    gambar: <SudutBerpelurusSVG first="4 bagian (x)" second="11 bagian (y)" />,
+    options: ["A. $36°$", "B. $48°$", "C. $60°$", "D. $132°$"],
+    jawaban: "B",
+    pembahasan: "$x+y=180°$ dan perbandingannya $4:11$, jadi $x=\\frac{4}{4+11}\\times180°=48°$.",
+  },
+  {
+    no: 23,
+    type: "pg",
+    soal: "Sebuah sudut luar segitiga besarnya $137°$. Salah satu sudut dalam yang tidak berdekatan dengannya adalah $52°$. Besar sudut dalam yang lain adalah ...",
+    gambar: <SegitigaSudutSVG left="43°" right="52°" apex="85°" leftExterior="137°" />,
+    options: ["A. $75°$", "B. $85°$", "C. $95°$", "D. $105°$"],
+    jawaban: "B",
+    pembahasan: "Sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak berdekatan. Maka sudut dalam yang lain $=137°-52°=85°$.",
+  },
+  {
+    no: 24,
+    type: "pg",
+    soal: "Tiga garis sejajar dipotong sebuah transversal. Sudut sehadap dengan sudut $72°$ berpindah ke titik potong lain, dan sudut $a$ berpelurus dengannya. Besar $a$ adalah ...",
+    gambar: <GarisSejajarSVG thirdLine labels={[
+      { x: 228, y: 40, text: "72°" }, { x: 145, y: 110, text: "72°" },
+      { x: 38, y: 177, text: "a = 108°" },
+    ]} />,
+    options: ["A. $72°$", "B. $98°$", "C. $108°$", "D. $118°$"],
+    jawaban: "C",
+    pembahasan: "Sudut sehadap tetap $72°$. Karena $a$ berpelurus dengan sudut tersebut, $a=180°-72°=108°$.",
+  },
+  {
+    no: 25,
+    type: "pg",
+    soal: "Dua garis sejajar dipotong dua transversal yang membentuk segitiga. Sudut-sudut dalam yang berhadapan dengan sudut luar $x$ masing-masing adalah $42°$ dan $61°$. Besar $x$ adalah ...",
+    gambar: <SegitigaPadaGarisSejajarSVG left="42°" right="61°" apex="x=103°" apexExternal />,
+    options: ["A. $93°$", "B. $103°$", "C. $113°$", "D. $123°$"],
+    jawaban: "B",
+    pembahasan: "Sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak berdekatan. Jadi $x=42°+61°=103°$.",
+  },
+  {
+    no: 26,
+    type: "pg",
+    soal: "Pada gambar, garis $l$ dan $m$ sejajar. Sudut $A=100°$ dan sudut $B=130°$. Besar sudut $C$ adalah ...",
+    gambar: <Soal22SVG upperRightLabel="D" firstAngleLabel="A" apexUpperLabel="B" apexLowerLabel="F" lowerIntersectionLabel="E" triangleLabel="C" />,
+    options: ["A. $30°$", "B. $40°$", "C. $50°$", "D. $60°$"],
+    jawaban: "C",
+    pembahasan: "Sudut pelurus sudut $B$ adalah $180°-130°=50°$. Pada konfigurasi garis sejajar, sudut $C=100°-50°=50°$.",
+  },
+  {
+    no: 27,
+    type: "pg",
+    soal: "Dua garis horizontal pada gambar sejajar. Sudut pada bagian atas adalah $35°$ dan sudut pada bagian bawah adalah $55°$. Besar sudut $b$ di titik belok adalah ...",
+    gambar: <Soal27SVG topAngle="35°" middleLabel="b" bottomAngle="55°" />,
+    options: ["A. $80°$", "B. $90°$", "C. $100°$", "D. $110°$"],
+    jawaban: "B",
+    pembahasan: "Dengan menggunakan hubungan sudut pada garis-garis sejajar, sudut di titik belok merupakan jumlah kedua sudut tersebut. Jadi $b=35°+55°=90°$.",
+  },
+  {
+    no: 28,
+    type: "pg",
+    soal: "Pada gambar, sudut yang diketahui adalah $40°$ dan $115°$. Jika garis-garis horizontal sejajar, besar sudut $y$ adalah ...",
+    gambar: <Soal28SVG topAngle="40°" resultLabel="y" bottomAngle="115°" />,
+    options: ["A. $145°$", "B. $150°$", "C. $155°$", "D. $165°$"],
+    jawaban: "C",
+    pembahasan: "Hubungan sudut pada gambar memberikan $y=40°+115°=155°$.",
+  },
+].filter((soal) => ![2, 5, 6, 7, 8, 9, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25].includes(soal.no))
+  .map((soal, index) => ({ ...soal, no: index + 1 }));
+
 const GarisSudutPage = () => (
   <TKAPemantapanLayout
     title="GARIS DAN SUDUT"
     materiSections={materiSections}
-    contohSoal={getTkaContohSoal("garis-dan-sudut")}
-  latihanDasar={latihanDasar}
+    contohSoal={contohSoal}
+    latihanDasar={latihanDasar}
   />
 );
 
