@@ -5968,6 +5968,39 @@ html.light-mode .statistics-interactive-calculator {
   max-width: 50px;
 }
 
+@media (orientation: portrait) {
+  .tka-pemantapan .tka-pemantapan-content {
+    max-width: 100vw;
+  }
+
+  .tka-pemantapan .tka-responsive-image-half,
+  .tka-pemantapan .tka-responsive-image-small,
+  .tka-pemantapan .tka-responsive-diagram {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .tka-pemantapan img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain;
+  }
+
+  .tka-pemantapan :is(div, figure):has(> img),
+  .tka-pemantapan div:has(> picture) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .tka-pemantapan .tka-responsive-image-half-content {
+    width: 100% !important;
+    max-height: none !important;
+  }
+}
+
 @media (orientation: landscape) {
   .kesebangunan-landscape-image,
   .kesebangunan-landscape-diagram {
