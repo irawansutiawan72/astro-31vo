@@ -13267,6 +13267,16 @@ html.light-mode svg text tspan:not(.game-quiz-panel *):not(.nmw *) {
   color: #1e293b !important;
 }
 
+/* Keep TKA diagram labels visible on both dark canvases and light diagram fills. */
+:is([data-theme="dark"], [data-theme="ocean"]) .tka-pemantapan svg text,
+:is([data-theme="dark"], [data-theme="ocean"]) .tka-pemantapan svg text tspan {
+  fill: #ffffff !important;
+  stroke: #0f172a !important;
+  stroke-width: 1.75px !important;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
 /* Some diagrams hardcode their canvas color in the first SVG rectangle,
    bypassing the light-theme background utility overrides. */
 html[data-theme="pastel"]
