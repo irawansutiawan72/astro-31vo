@@ -245,16 +245,14 @@ const soalTambahan: LatihanSoal[] = [
 ];
 
 const latihanDasar: LatihanSoal[] = [
-  ...latihanPemantapan.filter((soal) => soal.no === 10),
-  ...latihanPemantapan.filter((soal) => soal.no !== 10),
-  ...soalTambahan.filter((soal) => soal.no === 19),
-  ...soalTambahan.filter((soal) => soal.no !== 19),
+  ...latihanPemantapan,
+  ...soalTambahan,
 ].map((soal, index) => {
   const no = index + 1;
   return {
     ...soal,
     no,
-    ...(no >= 13 && no <= 15 ? { sourceLabel: "TKA Matematika 2026" } : {}),
+    ...(soal.no >= 16 && soal.no <= 18 ? { sourceLabel: "TKA Matematika 2026" } : {}),
   };
 });
 
