@@ -204,6 +204,8 @@ const rumusRangkuman = [
   { n: 6, b: "Trapesium", l: "\\tfrac{1}{2}(a + b) \\, t", k: "a + b + c + d" },
   { n: 7, b: "Segitiga", l: "\\tfrac{1}{2} \\times a \\times t", k: "a + b + c" },
   { n: 8, b: "Segitiga Sama Sisi", l: "\\tfrac{\\sqrt{3}}{4} \\, s^{2}", k: "3 \\times s" },
+  { n: 9, b: "Segitiga Siku-siku", l: "\\tfrac{1}{2} \\times a \\times t", k: "a + b + c" },
+  { n: 10, b: "Segitiga Sama Kaki", l: "\\tfrac{1}{2} \\times a \\times t", k: "a + 2b" },
 ];
 
 const SegitigaSegiempatRingkasanMateri = () => (

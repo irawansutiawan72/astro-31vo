@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 import PersamaanGarisOlimpiadeContent from "@/components/tka/PersamaanGarisOlimpiadeContent";
@@ -132,7 +133,7 @@ const GrafikSoal4 = () => {
   const x1 = gx(1), y1 = gy(6);
   const x2 = gx(7), y2 = gy(2);
 
-  const gridLines: JSX.Element[] = [];
+  const gridLines: ReactNode[] = [];
   for (let c = 0; c <= cols; c++) {
     gridLines.push(
       <line key={`v${c}`} x1={gx(c)} y1={offset} x2={gx(c)} y2={h - offset}
@@ -336,7 +337,7 @@ const GrafikSoal24 = () => (
   </svg>
 );
 
-const garisSvgMap: Record<string, JSX.Element> = {
+const garisSvgMap: Record<string, ReactNode> = {
   "SVG:SOAL1A": <GrafikSoal1A />,
   "SVG:SOAL1B": <GrafikSoal1B />,
   "SVG:SOAL1C": <GrafikSoal1C />,
@@ -494,10 +495,10 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   {
     no: 19,
     soal: "Perhatikan gambar berikut! Persamaan garis h adalah ...",
-    options: ["A. $3x + y = 4$", "B. $3x - y = 4$", "C. $x + 3y = 4$", "D. $x - 3y = 4$"],
+    options: ["A. $3x + y = 4$", "B. $2x - y - 6 = 0$", "C. $x + 3y = 4$", "D. $x - 3y = 4$"],
     jawaban: "B",
     gambar: <GrafikSoal20 />,
-    pembahasan: "Pada gambar, garis h sejajar dengan garis pertama (gradien sama).\nGaris pertama melalui dua titik yang menentukan gradiennya, dan garis h melalui titik potong sumbu yang terbaca pada gambar.\nDengan menyamakan gradien dan mensubstitusikan titik yang dilalui h, diperoleh persamaan: $3x - y = 4$ (gradien 3 dan titik potong sumbu-y di $-4$).\nUji: pada $(0, -4)$ → $3(0) - (-4) = 4$ ✓.\nJawaban B.",
+    pembahasan: "Garis pertama pada gambar memotong sumbu-x di $(-2,0)$ dan sumbu-y di $(0,4)$, sehingga gradiennya $m=\\dfrac{4-0}{0-(-2)}=2$. Garis $h$ sejajar dengan garis tersebut, jadi gradiennya juga 2. Grafik menunjukkan titik potong sumbu-y garis $h$ adalah $(0,-6)$.\nMaka persamaan garis $h$ adalah $y=2x-6$, atau $2x-y-6=0$. Jawaban B.",
   },
   {
     no: 20,
@@ -525,7 +526,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   },
   {
     no: 23,
-    soal: "Perhatikan gambar di bawah ini! Persamaan garis adalah ...",
+    soal: "Perhatikan gambar di bawah ini! Persamaan garis $l$ adalah ...",
     options: ["A. $2x + 3y - 27 = 0$", "B. $2x + 3y + 27 = 0$", "C. $2x - 3y - 27 = 0$", "D. $3x + 2y - 27 = 0$"],
     jawaban: "A",
     gambar: <GrafikSoal24 />,

@@ -31,7 +31,7 @@ const MateriJenisHimpunan = () => (
     {[
       { title: "Himpunan Kosong", color: "violet", desc: "Himpunan yang tidak memiliki anggota", formula: "\\{\\} \\text{ atau } \\emptyset", ex: "Contoh: {bilangan asli antara 1 dan 2}" },
       { title: "Himpunan Semesta", color: "blue", desc: "Memuat semua anggota yang dibicarakan", formula: "S", ex: "Dinotasikan dengan huruf S" },
-      { title: "Himpunan Bagian", color: "green", desc: "Setiap anggota A juga anggota B", formula: "A \\subset B", ex: "Jika A = {1,2}, B = {1,2,3} maka A ⊂ B" },
+      { title: "Himpunan Bagian", color: "green", desc: "Setiap anggota A juga anggota B", formula: "A \\subseteq B", ex: "Jika A = {1,2}, B = {1,2,3} maka A ⊆ B" },
     ].map((item, index) => (
       <div key={index} className={`rounded-xl border border-${item.color}-400/35 bg-${item.color}-400/10 p-3`}>
         <div className={`text-xs font-bold text-${item.color}-300 mb-1`}>{item.title}</div>
@@ -80,9 +80,9 @@ const MateriDiagramVenn = () => (
     </figure>
     <div className="rounded-xl border border-cyan-400/35 bg-cyan-400/10 p-3 text-center">
       <div className="text-xs text-white/50 mb-1">Rumus Diagram Venn dua himpunan:</div>
-      <BlockMath math="S = A + B + C - X" />
+      <BlockMath math="n(S) = n(A) + n(B) - n(A \\cap B) + n(S \\setminus (A \\cup B))" />
       <div className="grid grid-cols-2 gap-1 mt-2 text-xs text-left text-white/55">
-        {[["A", "Anggota A"], ["B", "Anggota B"], ["C", "Bukan A maupun B"], ["X", "Anggota bersama A dan B"]].map(([key, value]) => (
+        {[["n(A)", "Jumlah anggota A"], ["n(B)", "Jumlah anggota B"], ["n(A ∩ B)", "Jumlah anggota yang ada di A dan B"], ["n(S \\ (A ∪ B))", "Jumlah anggota di luar A maupun B"]].map(([key, value]) => (
           <div key={key}><span className="text-cyan-300 font-bold">{key}</span> = {value}</div>
         ))}
       </div>
@@ -105,7 +105,7 @@ const MateriOperasiHimpunan = () => {
     { label: "Gabungan", sym: "\\cup", color: "green", def: "A \\cup B = \\{x \\mid x \\in A \\text{ atau } x \\in B\\}", img: "/images/tka/himpunan/gabungan.png", alt: "Diagram gabungan" },
     { label: "Komplemen", sym: "A^c \\text{ atau } A'", color: "amber", def: "A^c = \\{x \\mid x \\in S \\text{ dan } x \\notin A\\}", img: "/images/tka/himpunan/komplemen.png", alt: "Diagram komplemen" },
     { label: "Selisih", sym: "A - B", color: "rose", def: "A - B = \\{x \\mid x \\in A \\text{ dan } x \\notin B\\}", img: "/images/tka/himpunan/selisih.png", alt: "Diagram selisih" },
-    { label: "Jumlah", sym: "A + B", color: "violet", def: "A + B = (A - B) \\cup (B - A)", img: "/images/tka/himpunan/jumlah.png", alt: "Diagram jumlah" },
+    { label: "Beda Setangkup", sym: "\\triangle", color: "violet", def: "A \\triangle B = (A - B) \\cup (B - A)", img: "/images/tka/himpunan/jumlah.png", alt: "Diagram beda setangkup" },
   ];
 
   return (

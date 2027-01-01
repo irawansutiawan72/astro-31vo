@@ -147,7 +147,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 8,
+    no: 7,
     soal: "Diketahui himpunan D = {bilangan genap antara 3 dan 14}, himpunan L = {bilangan prima kurang dari 8}, himpunan semesta S = {bilangan asli kurang dari 14}. Komplemen dari $D \\cup L$ adalah ...",
     type: "pgk",
     options: [],
@@ -173,7 +173,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 10,
+    no: 8,
     type: "pgkbs",
     soal: "Diketahui\nS = {1, 2, 3, ..., 10}\nA = {x | x $\\leq$ 10, x Bilangan ganjil}\nB = {x | 1 $\\leq$ x $\\leq$ 10, x Bilangan prima}\nTentukan Benar atau Salah untuk setiap pernyataan berikut!",
     options: [],
@@ -197,7 +197,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 11,
+    no: 9,
     soal: "Diketahui A = {huruf pembentuk kata \"matematika\"}, dan B = {huruf pembentuk kata \"Jakarta\"}\nA - B adalah ...",
     options: ["A. {m, e, i, k, j, r}","B. {m, e, i}","C. {a, t, k}","D. {j, r}"],
     jawaban: "B",
@@ -214,7 +214,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 12,
+    no: 10,
     soal: "Diketahui himpunan P = {bilangan prima kurang dari 15} dan $P \\cap Q = \\{2, 3, 5\\}$. Himpunan Q yang mungkin adalah ....",
     options: ["A. {faktor dari 15}","B. {faktor dari 30}","C. {bilangan prima kurang dari 11}","D. {bilangan ganjil kurang dari 9}"],
     jawaban: "B",
@@ -232,7 +232,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 13,
+    no: 11,
     soal: "Diketahui A = {x | 4 $\\leq$ x $\\leq$ 15, x $\\in$ bilangan prima}. Banyak himpunan bagian dari A adalah ...",
     options: ["A. 8","B. 16","C. 25","D. 32"],
     jawaban: "B",
@@ -248,14 +248,14 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 14,
-    soal: "Diketahui P = {x | x < 10, x $\\in$ bilangan asli genap}. Banyaknya himpunan bagian dari P yang mempunyai 3 anggota adalah ...",
+    no: 12,
+    soal: "Diketahui P = {x | x < 10, x $\\in$ bilangan cacah genap}. Banyaknya himpunan bagian dari P yang mempunyai 3 anggota adalah ...",
     options: ["A. 5","B. 10","C. 16","D. 32"],
     jawaban: "B",
     pembahasan: {
       konsep: "Gunakan rumus kombinasi $\\binom{n}{r}$ untuk menghitung himpunan bagian dengan tepat r anggota.",
       langkah: [
-        "P = bilangan asli genap < 10 = {0, 2, 4, 6, 8} (termasuk 0 sebagai bilangan cacah genap)",
+        "P = bilangan cacah genap < 10 = {0, 2, 4, 6, 8}",
         "n(P) = 5",
         "Himpunan bagian dengan tepat 3 anggota = $\\binom{5}{3} = \\frac{5!}{3! \\cdot 2!} = 10$"
       ],
@@ -263,7 +263,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 15,
+    no: 13,
     soal: "Dari 30 siswa diketahui 16 anak gemar IPA, 12 anak gemar Matematika, serta 5 anak tidak gemar IPA atau Matematika. Banyaknya anak yang hanya gemar Matematika adalah ...",
     options: ["A. 3","B. 9","C. 10","D. 12"],
     jawaban: "B",
@@ -279,7 +279,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 16,
+    no: 14,
     soal: "Petugas lalu lintas melakukan pemeriksaan terhadap pengendara kendaraan bermotor. Hasilnya 25 orang memiliki SIM A, 30 orang memiliki SIM C, 17 orang memiliki SIM A & C, sedangkan 12 orang tidak memiliki SIM A maupun C. Banyak pengendara bermotor yang diperiksa adalah....",
     options: ["A. 50 orang","B. 60 orang","C. 72 orang","D. 84 orang"],
     jawaban: "A",
@@ -290,12 +290,12 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
         "n(A∪C) = n(A) + n(C) - n(A∩C) = 25 + 30 - 17 = 38",
         "Total = n(A∪C) + tidak keduanya = 38 + 12 = 50"
       ],
-      rumus: "Total = $n(A \\cup C) + $ yang tidak keduanya"
+      rumus: "$n(A \\cup C) = n(A) + n(C) - n(A \\cap C)$"
     }
   },
   {
-    no: 17,
-    soal: "Dari 24 siswa kelas A, diketahui 15 siswa suka basket, 5 siswa suka Futsal dan basket, serta 4 siswa tidak suka keduanya, maka banyak siswa yang menyukai salah satu adalah...",
+    no: 15,
+    soal: "Dari 24 siswa kelas A, diketahui 15 siswa suka basket, 5 siswa suka futsal dan basket, serta 4 siswa tidak suka keduanya. Berapa banyak siswa yang menyukai tepat satu olahraga?",
     options: ["A. 4","B. 5","C. 10","D. 15"],
     jawaban: "D",
     pembahasan: {
@@ -305,13 +305,13 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
         "n(B∪F) = 24 - 4 = 20",
         "n(F) = n(B∪F) - n(B) + n(B∩F) = 20 - 15 + 5 = 10",
         "Hanya basket = 15 - 5 = 10 | Hanya futsal = 10 - 5 = 5",
-        "Menyukai salah satu (tidak keduanya) = 10 + 5 = 15"
+        "Menyukai tepat satu olahraga = 10 + 5 = 15"
       ],
       rumus: "$n(B \\cup F) = n(B) + n(F) - n(B \\cap F)$"
     }
   },
   {
-    no: 18,
+    no: 16,
     soal: "Peserta tes dinyatakan diterima masuk sekolah jika lulus tes wawancara dan psikotes. Dari 50 peserta tes, setiap peserta lulus setidaknya salah satu dari kedua tes tersebut. Jumlah peserta yang lulus tes psikotes dua kali jumlah yang lulus tes wawancara. Jika 10 peserta lulus kedua tes, berapa banyak peserta yang lulus psikotes?",
     options: ["A. 20","B. 30","C. 40","D. 45"],
     jawaban: "C",
@@ -328,7 +328,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 19,
+    no: 17,
     soal: "Dalam suatu survey yang dilakukan terhadap 60 orang, diperoleh informasi bahwa 25 orang berlangganan Newsweek, 26 orang berlangganan Time, dan 26 orang berlangganan Fortune. Diketahui juga bahwa 9 orang berlangganan Newsweek dan Fortune, 11 orang berlangganan Newsweek dan Time, 8 orang berlangganan Time dan Fortune, dan 8 orang tidak berlangganan majalah apapun. Berapa orangkah yang berlangganan ketiga majalah Newsweek, Time dan Fortune?",
     options: ["A. 2","B. 3","C. 4","D. 5"],
     jawaban: "B",
@@ -345,7 +345,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
     }
   },
   {
-    no: 20,
+    no: 18,
     type: "pgk",
     soal: "Suatu kelas terdiri dari 42 siswa. $\\frac{1}{3}$ dari seluruh siswa menyukai olahraga berenang, $\\frac{1}{6}$ menyukai berenang dan sepak bola, dan $\\frac{3}{7}$ tidak menyukai kedua olahraga tersebut. Pilih semua pernyataan yang benar.",
     options: [],

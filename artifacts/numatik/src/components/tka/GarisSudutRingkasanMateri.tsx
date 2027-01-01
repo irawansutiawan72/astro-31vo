@@ -13,7 +13,6 @@ const gambar10 = "https://drive.google.com/thumbnail?id=1j1CV3PAj1_G1z8dnhwKeY0M
 const gambar11 = "https://drive.google.com/thumbnail?id=1CuCTC1EzP10kOIspa_KWSjFnWz9LFdRD&sz=w800";
 const gambar12 = "https://drive.google.com/thumbnail?id=1DpHlWvzdBSR62ux_X8Uinkpzhko10RjS&sz=w800";
 const gambar13 = "https://drive.google.com/thumbnail?id=1-tXJ8fspwZJKxkfUC961Z5W8zAjR6a3S&sz=w800";
-const gambar14 = "https://drive.google.com/thumbnail?id=1-tXJ8fspwZJKxkfUC961Z5W8zAjR6a3S&sz=w800";
 
 const renderWithLatex = (text: string) => {
   const parts = text.split(/(\$[^$]+\$)/g);
@@ -72,7 +71,7 @@ const materiSections: MaterialSection[] = [
     items: [
       {
         type: "text",
-        value: `Sebuah sudut dibentuk ketika dua garis yang berbeda bertemu di satu titik. Sudut adalah besaran rotasi suatu ruas garis dari satu titik pangkalnya ke posisi yang lain. Selain itu, dalam bangun dua dimensi yang beraturan, sudut dapat pula diartikan sebagai ruang antara dua buah ruas garis lurus yang saling berpotongan.`
+        value: `Sebuah sudut terbentuk dari dua sinar yang memiliki titik pangkal yang sama. Besar sudut menyatakan ukuran rotasi dari satu sinar ke sinar lainnya.`
       }
     ]
   },
@@ -108,11 +107,11 @@ const materiSections: MaterialSection[] = [
     ]
   },
   {
-    heading: "D. Sudut Yang Bersebelahan",
+    heading: "D. Sudut yang Bersebelahan",
     items: [
       {
         type: "text",
-        value: `Sudut yang bersebelahan adalah sudut yang memiliki titik sudut dan satu sisi yang sama.`
+        value: `Sudut bersebelahan memiliki titik sudut dan satu sisi yang sama, serta bagian dalam kedua sudut tidak saling tumpang tindih.`
       },
       { type: "image", src: gambar2, caption: "Gambar 2: Sudut Bersebelahan" }
     ]
@@ -128,23 +127,23 @@ const materiSections: MaterialSection[] = [
     ]
   },
   {
-    heading: "F. Sudut Berpelurus (Sudut Suplemen)",
+    heading: "F. Sudut Berpelurus (Pasangan Suplementer)",
     items: [
       {
         type: "text",
-        value: `Sudut yang berpelurus adalah dua buah sudut yang membentuk sudut $180^\\circ$. Masing-masing sudut tersebut saling berpelurus satu dengan yang lainnya.`
+        value: `Dua sudut berpelurus adalah sudut bersebelahan yang sisi-sisi tidak bersamanya membentuk satu garis lurus. Jumlah besar keduanya adalah $180^\\circ$.`
       },
       { type: "image", src: gambar4, caption: "Gambar 4: Sudut Saling Berpelurus" },
       {
         type: "text",
-        value: `Pada segi empat tali busur (segi empat siklik), sudut-sudut yang berhadapan saling berpelurus. Jadi, $a^\\circ + c^\\circ = 180^\\circ$ atau $b^\\circ + d^\\circ = 180^\\circ$.`
+        value: `Pada segi empat tali busur (segi empat siklik), jumlah sudut-sudut yang berhadapan adalah $180^\\circ$: $a^\\circ + c^\\circ = 180^\\circ$ dan $b^\\circ + d^\\circ = 180^\\circ$. Pasangan sudut ini saling bersuplemen, tetapi tidak selalu berpelurus karena belum tentu bersebelahan.`
       },
-      { type: "image", src: gambar6, caption: "Gambar 6: Sudut Saling Berpelurus 3" },
+      { type: "image", src: gambar5, caption: "Gambar 5: Sudut Saling Berpelurus 2" },
       {
         type: "text",
-        value: `Pada gambar ketiga ini sudut $a^\\circ$ dan sudut $b^\\circ$ adalah sudut-sudut yang terletak di antara 2 garis sejajar yang berpotongan dengan garis transversal adalah sudut berpelurus, sehingga $a^\\circ + b^\\circ = 180^\\circ$.`
+        value: `Pada dua garis sejajar yang dipotong garis transversal, sepasang sudut dalam sepihak juga berjumlah $180^\\circ$.`
       },
-      { type: "image", src: gambar5, caption: "Gambar 5: Sudut Saling Berpelurus 2" }
+      { type: "image", src: gambar6, caption: "Gambar 6: Sudut Saling Berpelurus 3" }
     ]
   },
   {
@@ -168,7 +167,7 @@ const materiSections: MaterialSection[] = [
       { type: "image", src: gambar11, caption: "Gambar 11: Sudut Bertolak Belakang 2" },
       {
         type: "text",
-        value: `Pada dua garis sejajar yang dipotong oleh garis transversal terdapat juga sudut bertolak belakang.`
+        value: `Pada setiap titik potong transversal dengan salah satu garis sejajar, dua garis yang berpotongan membentuk sepasang sudut bertolak belakang yang sama besar.`
       }
     ]
   },
@@ -177,7 +176,7 @@ const materiSections: MaterialSection[] = [
     items: [
       {
         type: "text",
-        value: `Sudut yang berseberangan adalah sudut yang terbentuk secara berlawanan pada suatu garis transversal yang berada di antara dua buah garis sejajar. Besar sudut yang berseberangan adalah sama.`
+        value: `Sudut berseberangan berada pada sisi berlawanan terhadap transversal. Pada dua garis sejajar, sudut dalam berseberangan (di antara kedua garis) dan sudut luar berseberangan (di luar kedua garis) masing-masing sama besar.`
       },
       { type: "image", src: gambar9, caption: "Gambar 9: Sudut Berseberangan" }
     ]
@@ -197,9 +196,11 @@ const materiSections: MaterialSection[] = [
     items: [
       {
         type: "text",
-        value: `Saat dua garis sejajar dipotong garis ketiga dapat kita peroleh sudut sepihak. Ada dua jenis sudut sepihak yaitu sudut sepihak dalam dan sudut sepihak luar. Sudut luar sepihak adalah sudut yang berada di sisi luar dan berada pada sisi yang sama. Sedangkan sudut dalam sepihak adalah sudut yang berada di sisi dalam dan berada pada sisi yang sama.
+        value: `Saat dua garis sejajar dipotong garis transversal, sudut sepihak berada pada sisi yang sama terhadap transversal. Sudut dalam sepihak terletak di antara kedua garis, sedangkan sudut luar sepihak terletak di luar keduanya.
 
-Jumlah sepasang sudut sepihak (dalam atau luar) selalu $180^\\circ$, yaitu $\\angle_{\\text{dalam}} + \\angle_{\\text{dalam}} = 180^\\circ$.`
+Sepasang sudut dalam sepihak maupun sepasang sudut luar sepihak masing-masing berjumlah $180^\\circ$:
+$\\angle_{\\text{dalam }1}+\\angle_{\\text{dalam }2}=180^\\circ$
+$\\angle_{\\text{luar }1}+\\angle_{\\text{luar }2}=180^\\circ$.`
       },
       { type: "image", src: gambar12, caption: "Gambar 12: Sudut Saling Sepihak" }
     ]
@@ -216,9 +217,8 @@ Jumlah total sudut dalam sebuah segitiga adalah $180^\\circ$, yaitu $\\angle A +
       { type: "image", src: gambar13, caption: "Gambar 13: Jumlah Sudut pada Segitiga" },
       {
         type: "text",
-        value: `Sudut pada segitiga sama sisi, segitiga sama kaki, dan segitiga sembarang.`
-      },
-      { type: "image", src: gambar14, caption: "Gambar 14: Sudut-sudut pada Segitiga" }
+        value: `Pada segitiga sama sisi, setiap sudut besarnya $60^\\circ$. Pada segitiga sama kaki, dua sudut alas sama besar. Segitiga sembarang memiliki tiga sudut berbeda; pada semua segitiga, jumlah sudut dalam tetap $180^\\circ$.`
+      }
     ]
   },
   {

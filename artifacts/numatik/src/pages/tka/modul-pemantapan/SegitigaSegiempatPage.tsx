@@ -280,6 +280,7 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
         <g fill="#21170f" fontSize="24" fontWeight="600">
           <text x="188" y="52" textAnchor="middle">4 cm</text>
           <text x="12" y="317">10 cm</text>
+          <text x="350" y="252" textAnchor="middle">3,5 cm</text>
         </g>
       </>
     ),
@@ -313,10 +314,11 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
       <>
         <rect width="760" height="510" fill="white" />
         <path d="M100 320 L175 140 H475 L550 320 L475 500 L400 320 Z" fill="white" stroke="#704322" strokeWidth="5" strokeLinejoin="round" />
-        <path d="M475 140 L400 320" fill="none" stroke="#704322" strokeWidth="4" />
+        <path d="M475 140 L400 320 M475 140 V500 M400 320 H550" fill="none" stroke="#704322" strokeWidth="4" />
         <g fill="none" stroke="#704322" strokeWidth="5" strokeLinecap="round">
           <path d="M131 227 L145 233 M431 227 L445 233 M506 233 L520 227 M506 407 L520 413 M431 413 L445 407" />
         </g>
+        <path d="M463 320 H475 V332 H463" fill="none" stroke="#704322" strokeWidth="3" />
         <g fill="#704322" fontSize="26" fontWeight="600">
           <text x="76" y="340">A</text>
           <text x="382" y="344">B</text>
@@ -416,16 +418,16 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
       <>
         <rect width="540" height="400" fill="white" />
         <rect x="55" y="45" width="240" height="240" fill="white" />
-        <rect x="175" y="165" width="300" height="180" fill="white" />
-        <rect x="175" y="165" width="120" height="120" fill="#bfdbfe" />
+        <rect x="85" y="165" width="300" height="180" fill="white" />
+        <rect x="85" y="165" width="210" height="120" fill="#bfdbfe" />
         <g fill="none" stroke="#111827" strokeWidth="4">
           <rect x="55" y="45" width="240" height="240" />
-          <rect x="175" y="165" width="300" height="180" />
+          <rect x="85" y="165" width="300" height="180" />
         </g>
         <g fill="#111827" fontSize="19" fontStyle="italic">
           <text x="175" y="33" textAnchor="middle">8 cm</text>
-          <text x="325" y="382" textAnchor="middle">10 cm</text>
-          <text x="510" y="255" textAnchor="middle" transform="rotate(90 510 255)">6 cm</text>
+          <text x="235" y="382" textAnchor="middle">10 cm</text>
+          <text x="420" y="255" textAnchor="middle" transform="rotate(90 420 255)">6 cm</text>
           <text x="34" y="62">D</text>
           <text x="300" y="52">C</text>
           <text x="34" y="292">A</text>
@@ -442,19 +444,19 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
 const latihanDasar: LatihanSoal[] = [
   {
     no: 1, type: "pg",
-    soal: "Perhatikan gambar berikut.\n\nKeliling bangun di atas adalah ...",
+    soal: "Pada gambar, sisi bertanda satu garis panjangnya 4 cm, sisi bertanda dua garis panjangnya 3,5 cm, dan sisi kiri panjangnya 10 cm. Keliling bangun tersebut adalah ...",
     soalSvg: "latihan-dasar-1",
-    options: ["A. 44 cm", "B. 48 cm", "C. 49 cm", "D. 52 cm"],
+    options: ["A. 44 cm", "B. 48 cm", "C. 50 cm", "D. 52 cm"],
     jawaban: "C",
-    pembahasan: "Konsep & Trik: keliling bangun gabungan = jumlah seluruh sisi luar. Pakai sifat \"sisi luar tetap sama\" walau bangun dipotong: panjang total horizontal $=$ panjang sisi terpanjang horizontal, demikian pula vertikal.\n\nLangkah: tambahkan seluruh ruas tepi. Untuk bangun bertingkat (L atau T), kelompokkan sisi horizontal dan vertikal terpisah, lalu jumlahkan. Dengan ukuran-ukuran pada gambar, total $=49$ cm.\n\nTips: trik \"kotak luar\" — bayangkan bangun L sebagai persegi panjang besar; keliling L sama dengan keliling persegi panjang luarnya.\n\nKesimpulan: keliling bangun adalah 49 cm.\n\nJawaban: C",
+    pembahasan: "Jumlah panjang sisi mendatar adalah $2\\times(4+3{,}5+4)=23$ cm. Jumlah panjang sisi tegak adalah $2\\times(10+3{,}5)=27$ cm. Jadi kelilingnya $23+27=50$ cm. Jawaban C.",
   },
   {
     no: 2, type: "pg",
     soal: "Perhatikan gambar berikut ini.\n\nKeliling bangun di atas adalah ...",
     soalSvg: "latihan-dasar-2",
-    options: ["A. 61 cm", "B. 84 cm", "C. 90 cm", "D. 94 cm"],
-    jawaban: "D",
-    pembahasan: "Konsep & Trik: tambahkan semua sisi luar bangun. Sisi miring (jika ada) dihitung dengan Pythagoras.\n\nLangkah: identifikasi setiap sisi luar dari gambar. Bila ada sisi miring, hitung $c=\\sqrt{a^2+b^2}$. Jumlahkan total semua sisi $=94$ cm.\n\nTips: tandai setiap sisi yang sudah dihitung dengan tanda centang agar tidak dobel.\n\nKesimpulan: keliling bangun adalah 94 cm.\n\nJawaban: D",
+    options: ["A. 76 cm", "B. 84 cm", "C. 90 cm", "D. 94 cm"],
+    jawaban: "A",
+    pembahasan: "Sisi-sisi mendatar berjumlah $2\\times18=36$ cm dan sisi-sisi tegak berjumlah $2\\times20=40$ cm. Lekukan hanya membagi sisi-sisi itu menjadi beberapa ruas. Jadi kelilingnya $36+40=76$ cm. Jawaban A.",
   },
   {
     no: 3, type: "pg",
@@ -528,56 +530,56 @@ const latihanDasar: LatihanSoal[] = [
 
 const contohSoal: LatihanSoal[] = [
   {
-    no: 2, type: "pg", soal: "Perhatikan bangun berlekuk berikut. Keliling bangun tersebut adalah ...",
+    no: 1, type: "pg", soal: "Perhatikan bangun berlekuk berikut. Keliling bangun tersebut adalah ...",
     soalSvg: "contoh-segiempat-2", options: ["A. 88 cm", "B. 92 cm", "C. 96 cm", "D. 100 cm"], jawaban: "C",
     pembahasan: "Keliling bangun siku-siku berlekuk sama dengan keliling persegi panjang pembungkusnya, yaitu $2(22+26)=96$ cm.",
   },
   {
-    no: 3, type: "pg", soal: "Pada gambar jajargenjang $PUVQ$ dan belah ketupat $QVST$, diketahui $PQ=22$ cm, $QV=17$ cm, dan diagonal $QS=16$ cm. Luas seluruh bangun adalah ...",
+    no: 2, type: "pg", soal: "Pada gambar jajargenjang $PUVQ$ dan belah ketupat $QVST$, diketahui $PQ=22$ cm, $QV=17$ cm, dan diagonal $QS=16$ cm. Luas seluruh bangun adalah ...",
     soalSvg: "contoh-segiempat-3", options: ["A. 510 cm²", "B. 540 cm²", "C. 570 cm²", "D. 600 cm²"], jawaban: "C",
     pembahasan: "Setengah diagonal $QS$ adalah 8 cm. Setengah diagonal lainnya $=\\sqrt{17^2-8^2}=15$ cm, sehingga diagonal $RT=30$ cm. Tinggi jajargenjang juga 15 cm. Luas jajargenjang $=22\\times15=330$ cm² dan luas belah ketupat $=\\frac12\\times16\\times30=240$ cm². Jumlahnya $570$ cm².",
   },
   {
-    no: 8, type: "pg", soal: "Taman berbentuk trapesium sama kaki memiliki sisi-sisi sejajar 48 m dan 24 m serta tinggi 16 m. Tiang lampu dipasang mengelilingi taman dengan jarak 4 m. Banyak tiang yang dibutuhkan adalah ...",
+    no: 3, type: "pg", soal: "Taman berbentuk trapesium sama kaki memiliki sisi-sisi sejajar 48 m dan 24 m serta tinggi 16 m. Tiang lampu dipasang mengelilingi taman dengan jarak 4 m. Banyak tiang yang dibutuhkan adalah ...",
     options: ["A. 24 tiang", "B. 26 tiang", "C. 28 tiang", "D. 30 tiang"], jawaban: "C",
     pembahasan: "Setengah selisih sisi sejajar $=(48-24)/2=12$ m. Panjang kaki $=\\sqrt{12^2+16^2}=20$ m. Keliling taman $=48+24+20+20=112$ m, sehingga banyak tiang $=112/4=28$.",
   },
   {
-    no: 9, type: "pg", soal: "Taman berbentuk lingkaran berdiameter 28 m dipasangi tiang dengan jarak 4 m. Jika harga satu tiang Rp300.000,00, biaya seluruh tiang adalah ...",
+    no: 4, type: "pg", soal: "Taman berbentuk lingkaran berdiameter 28 m dipasangi tiang dengan jarak 4 m. Jika harga satu tiang Rp300.000,00, biaya seluruh tiang adalah ...",
     options: ["A. Rp5.400.000,00", "B. Rp6.000.000,00", "C. Rp6.600.000,00", "D. Rp7.200.000,00"], jawaban: "C",
     pembahasan: "Keliling taman $=\\frac{22}{7}\\times28=88$ m. Banyak tiang $=88/4=22$. Biaya seluruh tiang $=22\\times Rp300.000=Rp6.600.000,00$.",
   },
   {
-    no: 10, type: "pg", soal: "Lantai berukuran 4,8 m × 4,2 m akan dipasangi keramik persegi dengan sisi 30 cm. Banyak keramik yang diperlukan adalah ...",
+    no: 5, type: "pg", soal: "Lantai berukuran 4,8 m × 4,2 m akan dipasangi keramik persegi dengan sisi 30 cm. Banyak keramik yang diperlukan adalah ...",
     options: ["A. 196", "B. 210", "C. 224", "D. 240"], jawaban: "C",
     pembahasan: "Banyak keramik sepanjang lantai $=4{,}8/0{,}3=16$ dan lebarnya $=4{,}2/0{,}3=14$. Jadi diperlukan $16\\times14=224$ keramik.",
   },
   {
-    no: 11, type: "pg", soal: "Kolam persegi panjang berukuran 24 m × 12 m dikelilingi jalan selebar 2 m. Jika pemasangan keramik pada jalan berbiaya Rp50.000,00 per m², total biayanya adalah ...",
+    no: 6, type: "pg", soal: "Kolam persegi panjang berukuran 24 m × 12 m dikelilingi jalan selebar 2 m. Jika pemasangan keramik pada jalan berbiaya Rp50.000,00 per m², total biayanya adalah ...",
     options: ["A. Rp6.000.000,00", "B. Rp7.000.000,00", "C. Rp8.000.000,00", "D. Rp9.000.000,00"], jawaban: "C",
     pembahasan: "Ukuran luar adalah $28\\times16$, luasnya 448 m². Luas kolam $=24\\times12=288$ m², maka luas jalan $=160$ m². Biaya $=160\\times Rp50.000=Rp8.000.000,00$.",
   },
   {
-    no: 14, type: "pg", soal: "Trapesium luar dan kolam trapesium di dalamnya sebangun. Sisi sejajar trapesium luar adalah 18 m dan 54 m, sisi miring luarnya 30 m, sedangkan sisi miring kolam 20 m. Luas jalan di antara keduanya adalah ...",
+    no: 7, type: "pg", soal: "Trapesium luar dan kolam trapesium di dalamnya sebangun. Sisi sejajar trapesium luar adalah 18 m dan 54 m, sisi miring luarnya 30 m, sedangkan sisi miring kolam 20 m. Luas jalan di antara keduanya adalah ...",
     soalSvg: "contoh-segiempat-14", options: ["A. 420 m²", "B. 450 m²", "C. 480 m²", "D. 520 m²"], jawaban: "C",
     pembahasan: "Skala luar:kolam $=30:20=3:2$, maka sisi sejajar kolam adalah 12 m dan 36 m. Tinggi trapesium luar $=\\sqrt{30^2-18^2}=24$ m; tinggi kolam $=16$ m. Luas luar $=\\frac12(18+54)24=864$ m² dan luas kolam $=\\frac12(12+36)16=384$ m². Luas jalan $=864-384=480$ m².",
   },
   {
-    no: 15, type: "pg", soal: "Pekarangan berbentuk persegi panjang berukuran 30 m × 20 m dipasangi pagar kawat sebanyak 2 lapis. Panjang kawat yang diperlukan adalah ...",
+    no: 8, type: "pg", soal: "Pekarangan berbentuk persegi panjang berukuran 30 m × 20 m dipasangi pagar kawat sebanyak 2 lapis. Panjang kawat yang diperlukan adalah ...",
     options: ["A. 180 m", "B. 200 m", "C. 220 m", "D. 240 m"], jawaban: "B",
     pembahasan: "Keliling pekarangan $=2(30+20)=100$ m. Untuk dua lapis kawat diperlukan $2\\times100=200$ m.",
   },
   {
-    no: 16, type: "pg", soal: "Keliling persegi panjang 96 cm. Jika perbandingan panjang dan lebarnya 5:3, luas persegi panjang tersebut adalah ...",
+    no: 9, type: "pg", soal: "Keliling persegi panjang 96 cm. Jika perbandingan panjang dan lebarnya 5:3, luas persegi panjang tersebut adalah ...",
     options: ["A. 480 cm²", "B. 510 cm²", "C. 540 cm²", "D. 570 cm²"], jawaban: "C",
     pembahasan: "Misalkan panjang $5k$ dan lebar $3k$. Dari $2(5k+3k)=96$, diperoleh $k=6$. Ukurannya 30 cm × 18 cm, sehingga luasnya $540$ cm².",
   },
   {
-    no: 18, type: "pg", soal: "Perhatikan daerah rumput berarsir pada gambar. Sisi miring trapesium adalah 50 cm, tinggi 40 cm, alas bawah 70 cm, dan cekungan berukuran 24 cm × 16 cm. Luas daerah rumput adalah ...",
+    no: 10, type: "pg", soal: "Perhatikan daerah rumput berarsir pada gambar. Sisi miring trapesium adalah 50 cm, tinggi 40 cm, alas bawah 70 cm, dan cekungan berukuran 24 cm × 16 cm. Luas daerah rumput adalah ...",
     soalSvg: "contoh-segiempat-18", options: ["A. 1.700 cm²", "B. 1.750 cm²", "C. 1.816 cm²", "D. 1.900 cm²"], jawaban: "C",
     pembahasan: "Proyeksi mendatar sisi miring $=\\sqrt{50^2-40^2}=30$ cm, sehingga alas atas $=70-30=40$ cm. Luas trapesium $=\\frac12(40+70)40=2.200$ cm². Luas cekungan $=24\\times16=384$ cm². Luas rumput $=2.200-384=1.816$ cm².",
   },
-].map((soal, index) => ({ ...soal, no: index + 1 }));
+];
 
 const contohDiagram = (label: string, children: ReactNode, viewBox = "0 0 520 340") => (
   <svg viewBox={viewBox} role="img" aria-label={label} className="mx-auto my-2 block h-auto w-full max-w-sm rounded-lg border border-border bg-white p-3 text-slate-900">
@@ -596,7 +598,7 @@ const contohSvgMap: Record<string, React.ReactNode> = {
     <path d="M285 80 L225 250 M225 250 L345 250 M285 80 V420" fill="none" stroke="currentColor" strokeWidth="2" />
     <path d="M285 238 H297 V250 H285 Z" fill="none" stroke="currentColor" strokeWidth="2" />
     <text x="38" y="265">P</text><text x="215" y="265">Q</text><text x="278" y="70">V</text><text x="352" y="265">S</text><text x="278" y="440">T</text><text x="105" y="70">U</text><text x="300" y="235">O</text>
-    <text x="130" y="272">22 cm</text><text x="20" y="170">17 cm</text><text x="250" y="270">16 cm</text>
+    <text x="130" y="272">22 cm</text><text x="255" y="165" textAnchor="middle" transform="rotate(-70 255 165)">17 cm</text><text x="250" y="270">16 cm</text>
   </>, "0 0 520 470"),
   "contoh-segiempat-14": contohDiagram("Kolam trapesium sebangun di dalam trapesium luar", <>
     <path d="M125 220 L215 100 H305 L395 220 Z" fill="#e2e8f0" stroke="currentColor" strokeWidth="3" />
@@ -605,12 +607,16 @@ const contohSvgMap: Record<string, React.ReactNode> = {
     <text x="118" y="188" textAnchor="middle" transform="rotate(-53 118 188)">30 m</text>
     <text x="203" y="184" textAnchor="middle" transform="rotate(-53 203 184)">20 m</text>
   </>),
-  "contoh-segiempat-18": contohDiagram("Daerah rumput berarsir berbentuk trapesium dengan cekungan", <>
-    <path d="M70 70 H155 V160 H300 V70 H350 L465 280 H70 Z" fill="#86efac" stroke="currentColor" strokeWidth="3" />
-    <path d="M80 260 h15 v20 H80 M70 70 h15 v15 H70" fill="none" stroke="currentColor" />
-    <text x="43" y="175">40 cm</text><text x="230" y="150">24 cm</text><text x="160" y="125">16 cm</text>
-    <text x="382" y="170" transform="rotate(61 382 170)">50 cm</text><text x="250" y="310">70 cm</text>
-  </>),
+  "contoh-segiempat-18": contohDiagram("Daerah rumput berbentuk trapesium dengan cekungan, seluruh ukurannya terlihat", <>
+    <path d="M80 70 H105 V102 H153 V70 H160 L220 150 H80 Z" fill="#86efac" stroke="currentColor" strokeWidth="3" />
+    <path d="M80 130 h10 v10 H80" fill="none" stroke="currentColor" />
+    <text x="120" y="60" textAnchor="middle">40 cm</text>
+    <text x="65" y="115" textAnchor="middle" transform="rotate(-90 65 115)">40 cm</text>
+    <text x="183" y="114" textAnchor="middle" transform="rotate(53 183 114)">50 cm</text>
+    <text x="150" y="166" textAnchor="middle">70 cm</text>
+    <text x="129" y="96" textAnchor="middle">16 cm</text>
+    <text x="129" y="120" textAnchor="middle">24 cm</text>
+  </>, "35 45 215 130"),
 };
 
 const SegitigaSegiempatPage = () => (

@@ -255,25 +255,25 @@ const materiaSections: { heading: string; items: SectionItem[] }[] = [
       { t: "svg", name: "GRAFIK4" },
       { t: "heading", text: "2. Menentukan Gradien / Kemiringan Garis Lurus", color: "green" },
       { t: "formula", headline: "a. Diketahui Panjang Sisi Tegak dan Sisi Datar", color: "green", lines: [{ svg: "GRADIEN_POSITIF" }, { svg: "GRADIEN_NEGATIF" }] },
-      { t: "formula", headline: "b. Diketahui 2 Titik yang Dilalui", color: "blue", lines: ["Garis melalui titik $A(x_1, y_1)$ dan $B(x_2, y_2)$", "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$"] },
-      { t: "formula", headline: "c. Diketahui Persamaan Garis", color: "pink", lines: ["$ax + by = c \\Rightarrow m = -\\dfrac{a}{b}$", "$y = mx + c \\Rightarrow$ gradien adalah $m$ (koefisien $x$)"] },
+      { t: "formula", headline: "b. Diketahui 2 Titik yang Dilalui", color: "blue", lines: ["Garis melalui titik $A(x_1, y_1)$ dan $B(x_2, y_2)$", "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$, untuk $x_2 \\ne x_1$", "Jika $x_2 = x_1$, garis vertikal dan gradiennya tidak terdefinisi."] },
+      { t: "formula", headline: "c. Diketahui Persamaan Garis", color: "pink", lines: ["$ax + by = c \\Rightarrow m = -\\dfrac{a}{b}$, untuk $b \\ne 0$", "$y = mx + c \\Rightarrow$ gradien adalah $m$ (koefisien $x$)", "Jika $b = 0$, garis vertikal dan gradiennya tidak terdefinisi."] },
     ],
   },
   {
     heading: "B. Menyusun Persamaan Garis Lurus",
     items: [
       { t: "formula", headline: "a. Melalui Titik (x₁, y₁) dan Bergradien m", color: "teal", lines: ["$y - y_1 = m(x - x_1)$"] },
-      { t: "formula", headline: "b. Melalui 2 Titik: A(x₁, y₁) dan B(x₂, y₂)", color: "orange", lines: ["$\\dfrac{y - y_1}{y_2 - y_1} = \\dfrac{x - x_1}{x_2 - x_1}$"] },
-      { t: "formula", headline: "C. Diketahui Intersep-x dan Intersep-y", color: "purple", lines: ["$\\dfrac{x}{a} + \\dfrac{y}{b} = 1$"] },
+      { t: "formula", headline: "b. Melalui 2 Titik: A(x₁, y₁) dan B(x₂, y₂)", color: "orange", lines: ["$\\dfrac{y - y_1}{y_2 - y_1} = \\dfrac{x - x_1}{x_2 - x_1}$, untuk $x_2 \\ne x_1$ dan $y_2 \\ne y_1$.", "Jika $x_2 = x_1$, garis vertikalnya adalah $x = x_1$; jika $y_2 = y_1$, garis horizontalnya adalah $y = y_1$."] },
+      { t: "formula", headline: "C. Diketahui Intersep-x dan Intersep-y", color: "purple", lines: ["$\\dfrac{x}{a} + \\dfrac{y}{b} = 1$, dengan $a \\ne 0$ dan $b \\ne 0$"] },
     ],
   },
   {
     heading: "C. Hubungan Dua Garis Lurus",
     items: [
-      { t: "formula", headline: "a. Garis Sejajar ", headlineSuffix: "(g // h)", color: "cyan", lines: [{ svg: "GARIS_SEJAJAR" }, "Jika $g // h$ maka gradiennya sama: $m_g = m_h$", "Jika $g : ax + by + c = 0$ dan $g // h$ melalui $A(x_1, y_1)$:", "$h : ax + by = ax_1 + by_1$"] },
-      { t: "formula", headline: "b. Garis Tegak Lurus ", headlineSuffix: "(g ⊥ h)", color: "pink", lines: [{ svg: "GARIS_TEGAK_LURUS" }, "$g \\perp h \\Rightarrow m_g \\cdot m_h = -1$", "Jika $g : ax + by + c = 0$ dan tegak lurus $h$ melalui $A(x_1, y_1)$:", "$h : bx - ay = bx_1 - ay_1$"] },
+      { t: "formula", headline: "a. Garis Sejajar ", headlineSuffix: "(g // h)", color: "cyan", lines: [{ svg: "GARIS_SEJAJAR" }, "Jika kedua gradien terdefinisi dan $g // h$, maka $m_g = m_h$.", "Jika $g : ax + by + c = 0$ dan $g // h$ melalui $A(x_1, y_1)$:", "$h : ax + by = ax_1 + by_1$"] },
+      { t: "formula", headline: "b. Garis Tegak Lurus ", headlineSuffix: "(g ⊥ h)", color: "pink", lines: [{ svg: "GARIS_TEGAK_LURUS" }, "Jika kedua gradien terdefinisi: $g \\perp h \\Rightarrow m_g \\cdot m_h = -1$. Garis vertikal dan horizontal juga saling tegak lurus.", "Jika $g : ax + by + c = 0$ dan tegak lurus $h$ melalui $A(x_1, y_1)$:", "$h : bx - ay = bx_1 - ay_1$"] },
       { t: "formula", headline: "c. Garis Berpotongan", color: "green", lines: [{ svg: "GARIS_BERPOTONGAN" }, "Titik potong garis $g$ dan $h$ adalah $A(x_1, y_1)$", "(diperoleh dengan substitusi - eliminasi)"] },
-      { t: "formula", headline: "d. Garis Berimpit", color: "purple", lines: [{ svg: "GARIS_BERIMPIT" }, "$m_g = m_h$", "$g = A \\cdot h$ dengan $A$ adalah koefisien"] },
+      { t: "formula", headline: "d. Garis Berimpit", color: "purple", lines: [{ svg: "GARIS_BERIMPIT" }, "Jika $g: ax + by + c = 0$, maka $h$ berimpit dengan $g$ bila $h: kax + kby + kc = 0$ untuk $k \\ne 0$."] },
     ],
   },
 ];
