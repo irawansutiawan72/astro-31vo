@@ -262,11 +262,11 @@ const UkuranPenyebaranMateri = () => {
                     <span className="absolute text-[10px] font-bold text-white/60"
                       style={{ left: "10%", transform: "translateX(-50%)" }}>{language === "id" ? "Min=2" : language === "en" ? "Min=2" : "最小=2"}</span>
                     <span className="absolute text-[10px] font-bold text-green-300"
-                      style={{ left: "30%", transform: "translateX(-50%)" }}>Q₁=6</span>
+                      style={{ left: "35%", transform: "translateX(-50%)" }}>Q₁=7</span>
                     <span className="absolute text-[10px] font-bold text-cyan-300"
                       style={{ left: "52.5%", transform: "translateX(-50%)" }}>Q₂={language === "en" ? "10.5" : "10,5"}</span>
                     <span className="absolute text-[10px] font-bold text-orange-300"
-                      style={{ left: "75%", transform: "translateX(-50%)" }}>Q₃=15</span>
+                      style={{ left: "80%", transform: "translateX(-50%)" }}>Q₃=16</span>
                     <span className="absolute text-[10px] font-bold text-white/60"
                       style={{ left: "100%", transform: "translateX(-50%)" }}>{language === "id" ? "Maks=20" : language === "en" ? "Max=20" : "最大=20"}</span>
                   </div>
@@ -276,15 +276,15 @@ const UkuranPenyebaranMateri = () => {
 
                     {/* Garis whisker kiri: Min → Q₁ */}
                     <div className="absolute bg-slate-400"
-                      style={{ top: "50%", left: "10%", width: "20%", height: "2px", transform: "translateY(-50%)" }} />
+                      style={{ top: "50%", left: "10%", width: "25%", height: "2px", transform: "translateY(-50%)" }} />
 
                     {/* Garis whisker kanan: Q₃ → Maks */}
                     <div className="absolute bg-slate-400"
-                      style={{ top: "50%", left: "75%", width: "25%", height: "2px", transform: "translateY(-50%)" }} />
+                      style={{ top: "50%", left: "80%", width: "20%", height: "2px", transform: "translateY(-50%)" }} />
 
                     {/* Kotak IQR: Q₁ → Q₃ */}
                     <div className="absolute rounded border-2 border-blue-400/70 bg-blue-800/30"
-                      style={{ top: "10%", bottom: "10%", left: "30%", width: "45%" }} />
+                      style={{ top: "10%", bottom: "10%", left: "35%", width: "45%" }} />
 
                     {/* Garis median Q₂ */}
                     <div className="absolute bg-cyan-400 rounded"
@@ -336,7 +336,7 @@ const UkuranPenyebaranMateri = () => {
                 </div>
                 <div className="bg-slate-900/50 rounded-lg p-3 space-y-1">
                   <BlockMath math="J = 20 - 2 = 18" />
-                  <BlockMath math="\text{JIK} = Q_3 - Q_1 = 15 - 6 = 9" />
+                  <BlockMath math="\text{JIK} = Q_3 - Q_1 = 16 - 7 = 9" />
                   <BlockMath math={language === "en" ? "Q_d = \\frac{9}{2} = 4.5" : "Q_d = \\frac{9}{2} = 4{,}5"} />
                 </div>
               </div>

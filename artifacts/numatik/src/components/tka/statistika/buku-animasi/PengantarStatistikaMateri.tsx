@@ -3,9 +3,118 @@ import { BookOpen, Lightbulb, Calculator, Target, Database } from "lucide-react"
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { Language } from "@/contexts/LanguageContext";
+
+const basicsId = {
+  title: "Pengantar: data dan statistika",
+  intro: "Data adalah fakta atau informasi yang dikumpulkan. Statistika mencakup cara mengumpulkan, mengolah, menyajikan, menganalisis, dan menarik kesimpulan dari data.",
+  qualitativeTitle: "Data kualitatif",
+  qualitativeDesc: "Data berupa kategori atau sifat, bukan hasil pengukuran angka, misalnya jenis transportasi.",
+  quantitativeTitle: "Data kuantitatif",
+  quantitativeDesc: "Data berupa angka yang dapat dihitung atau diukur, misalnya jumlah siswa atau tinggi badan.",
+  populationTitle: "Populasi",
+  populationDesc: "Seluruh objek atau individu yang menjadi sasaran penelitian.",
+  sampleTitle: "Sampel",
+  sampleDesc: "Sebagian anggota populasi yang dipilih untuk diteliti.",
+  sampleNote: "Sampel sebaiknya mewakili populasi agar kesimpulan penelitian dapat dipercaya.",
+  methodsTitle: "Cara mengumpulkan data",
+  methods: "Wawancara: bertanya langsung; angket: meminta respon melalui pertanyaan tertulis; observasi: mengamati langsung; dokumentasi: memakai catatan atau sumber yang tersedia.",
+};
+
+type Basics = typeof basicsId;
+
+const basicsEn: Basics = {
+  title: "Introduction: data and statistics",
+  intro: "Data are facts or information collected for a study. Statistics covers how data are collected, processed, presented, analyzed, and used to draw conclusions.",
+  qualitativeTitle: "Qualitative data",
+  qualitativeDesc: "Data expressed as categories or qualities rather than measurements, such as transportation type.",
+  quantitativeTitle: "Quantitative data",
+  quantitativeDesc: "Data expressed as numbers that can be counted or measured, such as student counts or height.",
+  populationTitle: "Population",
+  populationDesc: "The complete set of objects or individuals being studied.",
+  sampleTitle: "Sample",
+  sampleDesc: "A subset of the population selected for study.",
+  sampleNote: "A sample should represent the population so the study's conclusions are reliable.",
+  methodsTitle: "Ways to collect data",
+  methods: "Interview: ask people directly; questionnaire: collect responses to written questions; observation: observe directly; documentation: use existing records or sources.",
+};
+
+const basicsMsMY: Basics = {
+  title: "Pengenalan: data dan statistik",
+  intro: "Data ialah fakta atau maklumat yang dikumpulkan untuk sesuatu kajian. Statistik merangkumi cara mengumpulkan, memproses, mempersembahkan dan menganalisis data serta membuat kesimpulan.",
+  qualitativeTitle: "Data kualitatif",
+  qualitativeDesc: "Data dalam bentuk kategori atau sifat, bukan hasil ukuran angka, seperti jenis pengangkutan.",
+  quantitativeTitle: "Data kuantitatif",
+  quantitativeDesc: "Data dalam bentuk angka yang boleh dihitung atau diukur, seperti bilangan murid atau ketinggian.",
+  populationTitle: "Populasi",
+  populationDesc: "Keseluruhan objek atau individu yang menjadi sasaran kajian.",
+  sampleTitle: "Sampel",
+  sampleDesc: "Sebahagian anggota populasi yang dipilih untuk dikaji.",
+  sampleNote: "Sampel sepatutnya mewakili populasi supaya kesimpulan kajian boleh dipercayai.",
+  methodsTitle: "Cara mengumpulkan data",
+  methods: "Temu bual: bertanya secara langsung; soal selidik: mengumpulkan jawapan melalui soalan bertulis; pemerhatian: memerhati secara langsung; dokumentasi: menggunakan rekod atau sumber sedia ada.",
+};
+
+const basicsJa: Basics = {
+  title: "導入：データと統計",
+  intro: "データとは、調査のために集めた事実や情報です。統計学では、データの収集・処理・提示・分析を行い、結論を導きます。",
+  qualitativeTitle: "質的データ",
+  qualitativeDesc: "交通手段の種類など、数値の測定結果ではなく、分類や性質で表されるデータです。",
+  quantitativeTitle: "量的データ",
+  quantitativeDesc: "生徒数や身長など、数えたり測ったりできる数値データです。",
+  populationTitle: "母集団",
+  populationDesc: "調査対象となるすべての対象や人々です。",
+  sampleTitle: "標本",
+  sampleDesc: "調査のために母集団から選ばれた一部です。",
+  sampleNote: "調査結果を信頼できるものにするため、標本は母集団を適切に代表する必要があります。",
+  methodsTitle: "データの集め方",
+  methods: "インタビュー：直接質問する。質問紙：書面の質問で回答を集める。観察：対象を直接観察する。資料調査：既存の記録や資料を使う。",
+};
+
+const basicsZhCN: Basics = {
+  title: "导入：数据与统计学",
+  intro: "数据是为研究收集的事实或信息。统计学涉及数据的收集、整理、呈现、分析以及据此得出结论。",
+  qualitativeTitle: "定性数据",
+  qualitativeDesc: "以类别或特征表示、而非通过数值测量得到的数据，例如交通方式。",
+  quantitativeTitle: "定量数据",
+  quantitativeDesc: "可以计数或测量的数值数据，例如学生人数或身高。",
+  populationTitle: "总体",
+  populationDesc: "研究所关注的全部对象或个体。",
+  sampleTitle: "样本",
+  sampleDesc: "从总体中选出用于研究的一部分个体。",
+  sampleNote: "样本应能代表总体，这样研究结论才更可信。",
+  methodsTitle: "数据收集方法",
+  methods: "访谈：直接提问；问卷：通过书面问题收集回答；观察：直接观察对象；资料收集：使用已有记录或资料。",
+};
+
+const basicsRu: Basics = {
+  title: "Введение: данные и статистика",
+  intro: "Данные — это факты или сведения, собранные для исследования. Статистика охватывает сбор, обработку, представление и анализ данных, а также формулирование выводов.",
+  qualitativeTitle: "Качественные данные",
+  qualitativeDesc: "Данные в виде категорий или характеристик, а не числовых измерений, например вид транспорта.",
+  quantitativeTitle: "Количественные данные",
+  quantitativeDesc: "Числовые данные, которые можно подсчитать или измерить, например число учеников или рост.",
+  populationTitle: "Генеральная совокупность",
+  populationDesc: "Все объекты или люди, рассматриваемые в исследовании.",
+  sampleTitle: "Выборка",
+  sampleDesc: "Часть генеральной совокупности, отобранная для исследования.",
+  sampleNote: "Выборка должна представлять генеральную совокупность, чтобы выводам исследования можно было доверять.",
+  methodsTitle: "Способы сбора данных",
+  methods: "Интервью: прямые вопросы; анкета: сбор ответов на письменные вопросы; наблюдение: непосредственное изучение объекта; документы: использование имеющихся записей и источников.",
+};
+
+const basicsTrans = {
+  id: basicsId,
+  en: basicsEn,
+  "ms-MY": basicsMsMY,
+  ja: basicsJa,
+  "zh-CN": basicsZhCN,
+  ru: basicsRu,
+} satisfies Record<Language, Basics>;
 
 const PengantarStatistikaMateri = () => {
   const { language } = useLanguage();
+  const basics = pickLang(basicsTrans, language);
 
   const t = {
     pageTitle:  language === "ms-MY" ? "PENGENALAN STATISTIK" : language === "zh-CN" ? "统计学入门" : language === "ru" ? "ВВЕДЕНИЕ В СТАТИСТИКУ" : language === "id" ? "PENGANTAR STATISTIKA"               : language === "en" ? "INTRODUCTION TO STATISTICS"            : "統計学入門",
@@ -44,9 +153,9 @@ const PengantarStatistikaMateri = () => {
   /* ── Chart data (language-neutral numbers) ── */
   const DATA = [
     { nilai: 50,  f: 2,  pct: "6,7%",  deg: "24°",  color: "#818cf8", turus: "||" },
-    { nilai: 60,  f: 5,  pct: "16,7%", deg: "60°",  color: "#22d3ee", turus: "||||" },
-    { nilai: 70,  f: 10, pct: "33,3%", deg: "120°", color: "#22c55e", turus: "|||| |||||" },
-    { nilai: 80,  f: 8,  pct: "26,7%", deg: "96°",  color: "#f59e0b", turus: "|||| |||" },
+    { nilai: 60,  f: 5,  pct: "16,7%", deg: "60°",  color: "#22d3ee", turus: "|||||" },
+    { nilai: 70,  f: 10, pct: "33,3%", deg: "120°", color: "#22c55e", turus: "||||| |||||" },
+    { nilai: 80,  f: 8,  pct: "26,7%", deg: "96°",  color: "#f59e0b", turus: "||||| |||" },
     { nilai: 90,  f: 4,  pct: "13,3%", deg: "48°",  color: "#f472b6", turus: "||||" },
     { nilai: 100, f: 1,  pct: "3,3%",  deg: "12°",  color: "#f87171", turus: "|" },
   ];
@@ -94,6 +203,31 @@ const PengantarStatistikaMateri = () => {
 
           {/* Contoh Soal Sub-Bab 2 */}
 
+
+          <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">
+            <SectionHeader icon={<Database className="w-5 h-5" />} iconColor="text-blue-400" title={basics.title} />
+            <div className="px-5 pb-5 space-y-4">
+              <p className="font-body text-sm text-white/80 leading-relaxed">{basics.intro}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  { title: basics.qualitativeTitle, description: basics.qualitativeDesc },
+                  { title: basics.quantitativeTitle, description: basics.quantitativeDesc },
+                  { title: basics.populationTitle, description: basics.populationDesc },
+                  { title: basics.sampleTitle, description: basics.sampleDesc },
+                ].map(({ title, description }) => (
+                  <div key={title} className="bg-slate-800/60 border border-blue-500/20 rounded-lg p-3">
+                    <p className="font-body text-sm font-bold text-blue-300">{title}</p>
+                    <p className="font-body text-xs text-white/70 mt-1">{description}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="font-body text-xs text-yellow-200">{basics.sampleNote}</p>
+              <div className="bg-slate-800/60 border border-cyan-500/20 rounded-lg p-3">
+                <p className="font-body text-sm font-bold text-cyan-300">{basics.methodsTitle}</p>
+                <p className="font-body text-xs text-white/70 mt-1">{basics.methods}</p>
+              </div>
+            </div>
+          </div>
 
           {/* ===== SUB-BAB 3: PENYAJIAN DATA ===== */}
           <div className="bg-card/80 backdrop-blur border border-border rounded-xl overflow-hidden">

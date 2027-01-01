@@ -80,13 +80,6 @@ export const tkaBrslLatihanPembahasan: Record<number, Pembahasan> = {
     "Alas tumpeng tidak dihias, jadi luas lingkaran alas tidak ditambahkan.",
     "Jari-jari dan garis pelukis sesuai pernyataan; luas selimut yang dihias adalah 2.200 $cm^2$.",
   ),
-  20: pembahasan(
-    "(1) Benar, (2) Benar, (3) Salah.",
-    "Cari garis pelukis dengan $s=\\sqrt{r^2+t^2}$. Luas selimut kerucut $=\\pi rs$ dan luas total menambahkan luas alas.",
-    "$s=\\sqrt{6^2+8^2}=10$ cm.\nLuas selimut $=3{,}14(6)(10)=188{,}4$ $cm^2$.\nLuas seluruh permukaan $=188{,}4+3{,}14(6^2)=301{,}44$ $cm^2$.",
-    "Pernyataan (3) menyebut luas seluruh permukaan; tambahkan luas alas pada luas selimut.",
-    "Garis pelukis dan luas selimut benar; luas seluruh permukaan bukan 188,4 $cm^2$.",
-  ),
   21: pembahasan(
     "B. Rp15.400.000,00",
     "Atap berupa setengah bola dicat pada permukaan lengkungnya, sehingga luas yang dicat $=2\\pi r^2$.",

@@ -151,7 +151,7 @@ Jawaban: D.` },
   { no: 26, type: "pgk", soal: "Pilihlah semua koordinat bayangan titik sudut segitiga yang tepat setelah dilatasi.", gambar: <DilatasiSegitigaGrid /> },
   { no: 27, type: "pgkbs", soal: "Tentukan Benar atau Salah untuk setiap pernyataan tentang ukuran bayangan segitiga setelah dilatasi.", },
   { no: 28, type: "pg", soal: "Jika hasil translasi titik $(a,-2)$ oleh pergeseran $\\begin{pmatrix}3\\\\5\\end{pmatrix}$ menghasilkan bayangan $(4,b)$, nilai $a$ dan $b$ berturut-turut adalah ....", options: ["A. $1$ dan $3$", "B. $1$ dan $7$", "C. $-1$ dan $3$", "D. $7$ dan $3$"], jawaban: "A", pembahasan: "Translasi dengan vektor $(3,5)$ memetakan $(a,-2)$ menjadi $(a+3,-2+5)=(a+3,3)$. Samakan dengan $(4,b)$: $a+3=4$ sehingga $a=1$, dan $b=3$. Jadi jawabannya A." },
-  { no: 7, soal: "Jika titik B(3, -7) digeser oleh T(a, b) sehingga bayangannya adalah titik B'(20, -3), tentukan T ...", options: ["A. T(17, 4)", "B. T(17, 10)", "C. T(3, 4)", "D. T(2, 10)"] },
+  { no: 7, soal: "Jika titik B(3, -7) digeser oleh T(a, b) sehingga bayangannya adalah titik B'(20, -3), tentukan T ...", options: ["A. T(17, 4)", "B. T(17, 10)", "C. T(3, 4)", "D. T(2, 10)"], pembahasan: "Vektor translasi diperoleh dari koordinat bayangan dikurangi koordinat awal: $T=(20-3,-3-(-7))=(17,4)$. Jadi jawabannya A." },
   {
     no: 29,
     type: "pg",
@@ -165,6 +165,7 @@ Jawaban: D.` },
     ),
     options: ["A. Tegak lurus", "B. Berpotongan", "C. Sejajar", "D. Berhimpit"],
     jawaban: "C",
+    sourceLabel: "TKA Matematika 2026",
     pembahasan: `Dari gambar, $P(-6,9)$, $Q=K(0,7)$, $R(-3,4)$, $L(6,5)$, dan $M(3,2)$.
 
 Translasi $T=(-4,-2)$ menghasilkan:
@@ -176,14 +177,14 @@ Bandingkan titik-titik bayangan dengan segitiga $KLM$: $P'$ dan $K$, $Q'$ dan $L
 
 Jawaban: C. Sejajar.`,
   },
-  { no: 10, soal: "Tentukan bayangan titik A(3, -4) jika dicerminkan oleh garis x = 3 ...", options: ["A. A'(3, 10)", "B. A'(4, -3)", "C. A'(3, -4)", "D. A'(3, 4)"] },
+  { no: 10, soal: "Tentukan bayangan titik A(3, -4) jika dicerminkan oleh garis x = 3 ...", options: ["A. A'(3, 10)", "B. A'(4, -3)", "C. A'(3, -4)", "D. A'(3, 4)"], pembahasan: "Titik $A(3,-4)$ terletak tepat pada garis cermin $x=3$, sehingga bayangannya tidak berubah: $A'=(3,-4)$. Jadi jawabannya C." },
   { no: 12, soal: "Tentukanlah bayangan titik C(2, 8) jika dicerminkan oleh sumbu x ...", options: ["A. C''(2, 8)", "B. C''(2, -8)", "C. C''(-2, 8)", "D. C''(-2, -8)"] },
-  { no: 13, soal: "Tentukanlah bayangan titik D(9, 0) jika dicerminkan oleh sumbu y ...", options: ["A. D''(9, 0)", "B. D''(-9, 0)", "C. D''(0, 9)", "D. D''(0, -9)"] },
+  { no: 13, soal: "Tentukanlah bayangan titik D(9, 0) jika dicerminkan oleh sumbu y ...", options: ["A. D''(9, 0)", "B. D''(-9, 0)", "C. D''(0, 9)", "D. D''(0, -9)"], pembahasan: "Refleksi terhadap sumbu-$y$ memetakan $(x,y)$ menjadi $(-x,y)$. Maka $D(9,0)$ menjadi $D''=(-9,0)$. Jadi jawabannya B." },
   { no: 14, soal: "Jika titik A(27, -12) dicerminkan menjadi A'(27, 12), sumbu refleksinya adalah ...", options: ["A. Sumbu x", "B. Titik (0, 0)", "C. Sumbu y", "D. x = 2"] },
   { no: 15, soal: "Jika titik B(3, -7) dicerminkan menjadi A'(-7, 3), sumbu refleksinya adalah ...", options: ["A. Sumbu y = x", "B. Sumbu x", "C. Sumbu y = -x", "D. Sumbu y"] },
-  { no: 16, soal: "Jika titik A(2, 8) dicerminkan menjadi A'(2, 12), sumbu refleksinya adalah ...", options: ["A. x = 10", "B. y = 2", "C. x = 2", "D. y = 10"] },
+  { no: 16, soal: "Jika titik A(2, 8) dicerminkan menjadi A'(2, 12), sumbu refleksinya adalah ...", options: ["A. x = 10", "B. y = 2", "C. x = 2", "D. y = 10"], pembahasan: "Koordinat $x$ tetap, sehingga garis cerminnya horizontal. Garis cermin berada di titik tengah ordinat $8$ dan $12$: $y=\\frac{8+12}{2}=10$. Jadi jawabannya D." },
   { no: 17, soal: "Jika titik B(2, -2) dicerminkan menjadi A'(6, -2), sumbu refleksinya adalah ...", options: ["A. x = 4", "B. y = 4", "C. x = 5", "D. y = 5"] },
-  { no: 19, soal: "Titik $(5,-3)$ dirotasi $90^\\circ$ berlawanan arah jarum jam dengan pusat rotasi $O(0,0)$. Koordinat bayangannya adalah ...", options: ["A. $(3,5)$", "B. $(-3,-5)$", "C. $(-3,5)$", "D. $(3,-5)$"], pembahasan: `Pembahasan Soal 17:
+  { no: 19, soal: "Titik $(5,-3)$ dirotasi $90^\\circ$ berlawanan arah jarum jam dengan pusat rotasi $O(0,0)$. Koordinat bayangannya adalah ...", options: ["A. $(3,5)$", "B. $(-3,-5)$", "C. $(-3,5)$", "D. $(3,-5)$"], pembahasan: `Pembahasan Soal 18:
 Rotasi $90^\\circ$ berlawanan arah jarum jam dengan pusat $O(0,0)$ menggunakan aturan $(x,y)\\mapsto(-y,x)$.
 
 Substitusikan titik $(5,-3)$:
@@ -192,7 +193,7 @@ $$ (5,-3)\\mapsto(-(-3),5)=(3,5) $$
 Jadi, bayangannya adalah $(3,5)$.
 Jawaban: A.` },
   { no: 20, soal: "Titik $A(-3,1)$ diputar dengan pusat $O(0,0)$ sejauh $90^\\circ$ dan $180^\\circ$ berlawanan arah jarum jam. Tentukan bayangan-bayangan yang dihasilkan.", options: ["A. $(1,3)$ dan $(-3,-1)$", "B. $(-1,-3)$ dan $(3,-1)$", "C. $(1,-2)$ dan $(-1,-2)$", "D. $(-2,1)$ dan $(2,-1)$"] },
-  { no: 22, soal: "Titik M'(8, -6) merupakan hasil dilatasi dari titik M(-24, 18). Maka faktor skala dilatasi tersebut jika pusatnya (0, 0) adalah ...", options: ["A. $-\\frac{1}{3}$", "B. 3", "C. -3", "D. -2"] },
+  { no: 22, soal: "Titik M'(8, -6) merupakan hasil dilatasi dari titik M(-24, 18). Maka faktor skala dilatasi tersebut jika pusatnya (0, 0) adalah ...", options: ["A. $-\\frac{1}{3}$", "B. 3", "C. -3", "D. -2"], pembahasan: "Dilatasi berpusat di $O(0,0)$ memenuhi $(x',y')=(kx,ky)$. Dari $M(-24,18)$ ke $M'(8,-6)$, diperoleh $k=\\frac{8}{-24}=-\\frac{1}{3}$ dan $\\frac{-6}{18}=-\\frac{1}{3}$. Jadi jawabannya A." },
   { no: 23, soal: "Segitiga PQR memiliki koordinat P(1, 1); Q(1, 5) dan R(3, 3). Didilatasi dengan [O, c] menghasilkan bayangan P'(-2, -2); Q'(-2, -10) dan R'(-6, -6). Nilai c adalah ...", options: ["A. 2", "B. 3", "C. -3", "D. -2"] },
 ];
 
@@ -372,12 +373,7 @@ const latihanDasar: LatihanSoal[] = latihanDasarSource
       type: "pg" as const,
       jawaban: soal.jawaban ?? kunciJawaban[sourceNo - 1],
     };
-  })
-  .map((soal) => (
-    soal.no === 10
-      ? { ...soal, sourceLabel: "TKA Matematika 2026" }
-      : soal
-  ));
+  });
 
 const uploadedRefleksiImage = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1796013688/soal-refleksi-segitiga-klm_qkuwf0.png";
 
@@ -385,13 +381,13 @@ const uploadedContohSoal: LatihanSoal[] = [
   {
     no: 1,
     type: "pgkbs",
-    soal: "Sebuah segitiga $KLM$ dicerminkan terhadap garis tegak $x = 5$ sehingga menghasilkan bayangan segitiga $K'L'M'$. Diketahui koordinat titik $K(2, 4)$, $L'(6, 2)$, dan $M'(4, 8)$.",
+    soal: "Sebuah segitiga $KLM$ dicerminkan terhadap garis tegak $x = 5$ sehingga menghasilkan bayangan segitiga $K'L'M'$. Diketahui koordinat titik $K(2, 4)$, $L'(6, 2)$, dan $M(4, 8)$.",
     pernyataan: [
       "Koordinat awal titik $L$ adalah $(4, 2)$.",
-      "Koordinat bayangan titik $M'$ adalah $(6, 8)$.",
+      "Koordinat bayangan titik $M(4,8)$ adalah $M'(6,8)$.",
       "Jarak antara garis cermin $x = 5$ ke titik $K$ adalah 3 satuan.",
     ],
-    jawabanBS: ["B", "S", "B"],
+    jawabanBS: ["B", "B", "B"],
     gambar: <img src={uploadedRefleksiImage} alt="Diagram refleksi segitiga KLM terhadap garis x = 5" className="mx-auto w-full max-w-sm rounded-xl border border-white/10 bg-white p-2" />,
     pembahasan: `Pembahasan Soal 1:
 Konsep & Trik Cepat:
@@ -406,15 +402,15 @@ $$6 = 2(5) - x \\implies x = 4$$
 Karena nilai $y$ tetap ($y = 2$), maka koordinat titik $L$ adalah $(4, 2)$. Pernyataan 1 BENAR.
 
 Analisis Pernyataan 2:
-Titik awal $M(x, y)$ yang menghasilkan $M'(4, 8)$ melalui garis $x = 5$:
-$$4 = 2(5) - x \\implies x = 6$$
-Maka koordinat asal titik $M$ adalah $(6, 8)$. Bayangan yang terbentuk tetap $M'(4, 8)$. Pernyataan 2 SALAH.
+Refleksi terhadap $x=5$ memetakan $(x,y)$ menjadi $(2(5)-x,y)$.
+$$M(4,8)\\mapsto M'(10-4,8)=(6,8)$$
+Pernyataan 2 BENAR.
 
 Analisis Pernyataan 3:
 $$\\text{Jarak} = |5 - 2| = 3 \\text{ satuan}$$
 Pernyataan 3 BENAR.
 
-Jawaban: 1. Benar | 2. Salah | 3. Benar`,
+Jawaban: 1. Benar | 2. Benar | 3. Benar`,
   },
   {
     no: 2,
@@ -498,9 +494,71 @@ Jawaban: A.`,
   },
 ];
 
+const transformasiContohTambahan: LatihanSoal[] = getTkaContohSoal("transformasi-geometri").map((soal) => {
+  if (soal.no === 3) {
+    return {
+      ...soal,
+      soal: "Pilih semua pernyataan yang benar tentang transformasi geometri.",
+      pernyataan: [
+        "Translasi dengan vektor $(a,b)$ memetakan $(x,y)$ menjadi $(x+a,y+b)$.",
+        "Refleksi terhadap garis $y=x$ memetakan $(x,y)$ menjadi $(y,x)$.",
+        "Rotasi $90^\\circ$ berlawanan arah jarum jam berpusat di $O$ memetakan $(x,y)$ menjadi $(y,-x)$.",
+        "Dilatasi berpusat di $O$ dengan faktor skala 2 mengubah setiap panjang menjadi setengahnya.",
+      ],
+      jawaban: "Pernyataan (1) dan (2) benar.",
+      jawabanPGK: [0, 1],
+      pembahasan: "Translasi menambahkan vektor yang sama ke setiap titik, dan refleksi terhadap $y=x$ menukar koordinat, sehingga (1) dan (2) benar. Rotasi $90^\\circ$ berlawanan arah jarum jam memakai aturan $(x,y)\\mapsto(-y,x)$, bukan $(y,-x)$. Dilatasi dengan faktor 2 menggandakan panjang, bukan menjadikannya setengah. Jadi hanya (1) dan (2) benar.",
+    };
+  }
+
+  if (soal.no === 4) {
+    return {
+      ...soal,
+      soal: "Pilih semua pernyataan yang benar tentang refleksi.",
+      pernyataan: [
+        "Refleksi terhadap sumbu-$x$ memetakan $(x,y)$ menjadi $(x,-y)$.",
+        "Refleksi terhadap garis $y=x$ memetakan $(x,y)$ menjadi $(-y,-x)$.",
+        "Titik yang berada pada garis cermin tetap pada posisinya.",
+        "Refleksi mengubah panjang bangun.",
+      ],
+      jawaban: "Pernyataan (1) dan (3) benar.",
+      jawabanPGK: [0, 2],
+      pembahasan: "Refleksi terhadap sumbu-$x$ mengubah tanda ordinat, sedangkan titik pada garis cermin tidak berpindah. Refleksi terhadap $y=x$ seharusnya menukar koordinat menjadi $(y,x)$, dan refleksi mempertahankan panjang. Jadi (1) dan (3) benar.",
+    };
+  }
+
+  if (soal.no === 5) {
+    return {
+      ...soal,
+      pernyataan: [
+        "Translasi dengan vektor $(a,b)$ memetakan $(x,y)$ menjadi $(x+a,y+b)$.",
+        "Translasi mengubah ukuran bangun.",
+        "Setiap titik pada bangun mengalami vektor translasi yang sama.",
+      ],
+      jawabanBS: ["B", "S", "B"],
+      pembahasan: "Translasi menambahkan vektor yang sama ke setiap titik tanpa mengubah ukuran bangun. Jadi pernyataan (1) dan (3) benar, sedangkan (2) salah.",
+    };
+  }
+
+  if (soal.no === 6) {
+    return {
+      ...soal,
+      pernyataan: [
+        "Rotasi $90^\\circ$ berlawanan arah jarum jam dengan pusat $O$ memetakan $(x,y)$ menjadi $(-y,x)$.",
+        "Rotasi mempertahankan jarak antara titik-titik.",
+        "Rotasi selalu mengubah ukuran bangun.",
+      ],
+      jawabanBS: ["B", "B", "S"],
+      pembahasan: "Rotasi merupakan isometri: bentuk, ukuran, dan jarak antartitik tetap. Aturan rotasi $90^\\circ$ berlawanan arah jarum jam dengan pusat $O$ adalah $(x,y)\\mapsto(-y,x)$. Jadi (1) dan (2) benar, sedangkan (3) salah.",
+    };
+  }
+
+  return soal;
+});
+
 const contohSoal: LatihanSoal[] = [
   ...uploadedContohSoal,
-  ...getTkaContohSoal("transformasi-geometri").map((soal) => ({
+  ...transformasiContohTambahan.map((soal) => ({
     ...soal,
     no: soal.no + uploadedContohSoal.length,
   })),

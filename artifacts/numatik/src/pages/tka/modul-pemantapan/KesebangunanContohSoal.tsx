@@ -157,7 +157,7 @@ const BayanganTiangPohonSvg = () => (
 );
 
 const RuasSejajarTrapesiumSvg = () => (
-  <svg viewBox="0 0 380 280" role="img" aria-label="Trapesium dengan ruas FC sejajar terhadap kedua alas" className={figureClass}>
+  <svg viewBox="0 0 380 280" role="img" aria-label="Trapesium dengan ED 8 cm, AB 26 cm, DC 4 cm, CB 8 cm, dan ruas FC sejajar terhadap kedua alas" className={figureClass}>
     <path d="M110 46 H190 L300 230 H40 Z" fill="#e0f2fe" stroke="#0369a1" strokeWidth="2.5" />
     <path d="M87 107 H227" stroke="#0369a1" strokeWidth="2.5" />
     <path d="M166 46 H177 M173 42 L177 46 L173 50 M145 107 H156 M152 103 L156 107 L152 111 M168 230 H179 M175 226 L179 230 L175 234" fill="none" stroke="#111827" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
@@ -166,6 +166,7 @@ const RuasSejajarTrapesiumSvg = () => (
       <text x="73" y="112">F</text><text x="234" y="112">C</text>
       <text x="140" y="37">8 cm</text>
       <text x="223" y="70">4 cm</text><text x="279" y="163">8 cm</text>
+      <text x="170" y="255" textAnchor="middle">AB = 26 cm</text>
       <text x="157" y="130" textAnchor="middle">FC = ?</text>
     </g>
   </svg>
@@ -240,6 +241,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 5,
+    displayNo: 3,
     type: "pg",
     soal: "Perhatikan dua persegi panjang berikut. Kedua persegi panjang sebangun. Luas persegi panjang yang lebih besar adalah 448 cm². Berapakah keliling persegi panjang yang lebih kecil?",
     gambar: <PersegiPanjangKecilSvg />,
@@ -250,6 +252,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 6,
+    displayNo: 4,
     type: "pgk",
     soal: "Perhatikan segitiga ABC siku-siku di C. Garis CD tegak lurus AB. Pada gambar, CD = 12 cm dan DB = 16 cm. Pilih semua pernyataan yang benar.",
     gambar: <TinggiSegitigaSikuSvg />,
@@ -265,6 +268,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 7,
+    displayNo: 5,
     type: "pgkbs",
     soal: "Pada segitiga siku-siku SPQ, PR tegak lurus SQ. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     gambar: <SegitigaAirMancurSvg />,
@@ -278,6 +282,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 8,
+    displayNo: 6,
     type: "pgkbs",
     soal: "Bangun ABCD dan AEFG sebangun seperti pada gambar. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     gambar: <TrapesiumSebangunSvg />,
@@ -291,6 +296,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 9,
+    displayNo: 7,
     type: "pgkbs",
     soal: "Pada gambar, DE sejajar BC, AE = 18 cm, EC = 12 cm, dan BC = 25 cm. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     gambar: <SegitigaSejajarSvg />,
@@ -304,6 +310,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 12,
+    displayNo: 8,
     type: "pg",
     soal: "Sebuah tiang yang tingginya 6 m memiliki bayangan 400 cm. Pada saat yang sama bayangan sebuah pohon 14 m. Tinggi pohon tersebut adalah ....",
     gambar: <BayanganTiangPohonSvg />,
@@ -313,8 +320,9 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 14,
+    displayNo: 9,
     type: "pg",
-    soal: "Panjang FC adalah ....",
+    soal: "Pada gambar, diketahui ED = 8 cm, AB = 26 cm, DC = 4 cm, dan CB = 8 cm. Panjang FC adalah ....",
     gambar: <RuasSejajarTrapesiumSvg />,
     options: ["A. 12 cm", "B. 14 cm", "C. 16 cm", "D. 18 cm"],
     jawaban: "B",
@@ -322,6 +330,7 @@ export const contohSoalKesebangunan: LatihanSoal[] = [
   },
   {
     no: 15,
+    displayNo: 10,
     type: "pgk",
     soal: "Foto ditempel pada karton berukuran 12 cm × 18 cm. Sisa karton di kiri, kanan, dan atas foto masing-masing 3 cm. Jika foto dan karton sebangun, pilih semua pernyataan yang benar.",
     gambar: <FotoKartonSebangunSvg />,

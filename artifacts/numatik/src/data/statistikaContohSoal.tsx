@@ -284,7 +284,7 @@ export const statistikaContohSoal: LatihanSoal[] = [
   {
     no: 5,
     type: "pg",
-    soal: "Seorang peneliti ingin menguji tingkat efektivitas instalasi pengolahan air limbah (IPAL) sebuah pabrik tekstil yang dibuang ke aliran sungai. Teknik pengambilan sampel air yang paling representatif untuk tujuan penelitian tersebut adalah ....",
+    soal: "Seorang peneliti ingin menilai kualitas air keluaran instalasi pengolahan air limbah (IPAL) sebuah pabrik tekstil serta kondisi air sungai setelah menerima buangan tersebut. Lokasi pengambilan sampel yang paling sesuai adalah ....",
     options: [
       "A. Mengambil sampel air dari seluruh area sungai dari hulu hingga hilir",
       "B. Mengambil sampel air dari sungai lain yang dekat dengan kawasan industri",
@@ -292,7 +292,7 @@ export const statistikaContohSoal: LatihanSoal[] = [
       "D. Mengambil sampel air di hulu sungai sebelum lokasi pabrik didirikan",
     ],
     jawaban: "C",
-    pembahasan: "Jawaban Akhir: C. Mengambil sampel air di titik keluaran (outfall) IPAL pabrik dan daerah hilir setelah titik pembuangan\n\nKonsep dan Trik:\n• Konsep Sampel Representatif: Sampel harus diambil langsung dari objek yang terpengaruh oleh variabel yang diteliti (dalam hal ini, dampak limbah pabrik).\n• Trik: Abaikan pilihan yang terlalu luas/tidak efisien (seperti meneliti seluruh sungai) atau lokasi kontrol yang tidak terkena paparan langsung.\n\nStep by Step Penyelesaian:\n1. Tujuan penelitian: Menguji dampak/efektivitas limbah pabrik.\n2. Titik sampel yang valid harus mencakup lokasi terdampak langsung (outfall limbah dan bagian hilir tempat air bercampur).\n3. Pilihan A tidak efisien. Pilihan B tidak relevan. Pilihan D hanya berfungsi sebagai kontrol awal, bukan pengujian tingkat pencemaran pabrik tersebut. Maka jawaban tepat adalah C.",
+    pembahasan: "Jawaban Akhir: C. Mengambil sampel air di titik keluaran (outfall) IPAL pabrik dan daerah hilir setelah titik pembuangan\n\nKonsep Sampel Representatif: Sampel di titik keluaran IPAL menilai air yang dibuang, sedangkan sampel di hilir menilai kondisi air sungai setelah menerima buangan.\n\nStep by Step Penyelesaian:\n1. Tujuan penelitian adalah menilai kualitas air keluaran IPAL dan kondisi air sungai di hilir, bukan menghitung efisiensi proses pengolahan.\n2. Karena itu, sampel diambil pada outfall IPAL dan di bagian hilir setelah air bercampur.\n3. Pilihan A terlalu luas, B tidak mewakili sungai yang diteliti, dan D hanya menggambarkan kondisi hulu. Maka jawaban yang tepat adalah C.",
   },
   {
     no: 6,
@@ -302,10 +302,10 @@ export const statistikaContohSoal: LatihanSoal[] = [
       "A. Apakah ruang belanja minimarket ini bersih dan nyaman?",
       "B. Bagaimana tanggapan dan masukan Anda mengenai kualitas pelayanan pegawai minimarket ini?",
       "C. Apakah petugas kasir melayani Anda secara cepat dan ramah?",
-      "D. Berapa kali Anda berbelanja di minimarket ini dalam sebulan terakhir?",
+      "D. Berapa kali Anda berbelanja di minimarket ini dalam sebulan terakhir? (0 kali, 1–2 kali, 3–5 kali, atau lebih dari 5 kali)",
     ],
     jawaban: "B",
-    pembahasan: "Jawaban Akhir: B. Bagaimana tanggapan dan masukan Anda mengenai kualitas pelayanan pegawai minimarket ini?\n\nKonsep dan Trik:\n• Pertanyaan Tertutup: Pertanyaan yang menyediakan pilihan jawaban terbatas (Ya/Tidak, Skala Likert, Pilihan Ganda).\n• Pertanyaan Terbuka: Pertanyaan yang meminta uraian bebas/pendapat pribadi responden tanpa batas pilihan.\n• Trik: Cari kalimat yang menggunakan kata tanya \"Bagaimana\" atau \"Mengapa\" yang membutuhkan deskripsi panjang.\n\nStep by Step Penyelesaian:\n1. Pilihan A: Jawaban berupa (Ya / Tidak) → Pertanyaan Tertutup.\n2. Pilihan B: Meminta \"tanggapan dan masukan\" secara bebas → Pertanyaan Terbuka.\n3. Pilihan C: Jawaban berupa (Ya / Tidak / Sangat Setuju) → Pertanyaan Tertutup.\n4. Pilihan D: Jawaban berupa angka pasti/pilihan rentang → Pertanyaan Tertutup.\n5. Oleh karena itu, pertanyaan yang tidak tepat sebagai pertanyaan tertutup adalah opsi B.",
+    pembahasan: "Jawaban Akhir: B. Bagaimana tanggapan dan masukan Anda mengenai kualitas pelayanan pegawai minimarket ini?\n\nKonsep dan Trik:\n• Pertanyaan tertutup menyediakan pilihan jawaban terbatas, seperti Ya/Tidak, skala Likert, atau rentang angka.\n• Pertanyaan terbuka meminta uraian bebas atau pendapat pribadi tanpa pilihan jawaban yang ditentukan.\n\nStep by Step Penyelesaian:\n1. Pilihan A dapat dijawab Ya atau Tidak, sehingga tertutup.\n2. Pilihan B meminta tanggapan dan masukan bebas, sehingga terbuka.\n3. Pilihan C menyediakan pilihan jawaban terbatas, sehingga tertutup.\n4. Pilihan D menyediakan rentang jumlah belanja yang terbatas, sehingga tertutup.\n5. Jadi, pertanyaan yang tidak tepat untuk angket tertutup adalah opsi B.",
   },
   {
     no: 7,

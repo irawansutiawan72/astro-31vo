@@ -760,7 +760,7 @@ const TKAPemantapanLayout = ({ title, backPath = "/tka/modul-pemantapan", showGr
                               border: "1px solid rgba(52,211,153,0.3)",
                               color: "#6ee7b7",
                             }}>
-                        {soal.no}
+                        {soal.displayNo ?? soal.no}
                       </span>
                       <div className="flex-1 min-w-0">
                         <span className={`inline-block text-[9px] font-bold font-display px-2 py-0.5 rounded-full mb-1.5 ${isLightTheme ? lightTypeBadge.color : typeBadge.color}`}

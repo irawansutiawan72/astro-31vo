@@ -1,6 +1,6 @@
 import type { Pembahasan } from "@/components/PembahasanCard";
 
-export const koordinatKartesiusDasarPembahasan: Record<number, Pembahasan> = {
+export const koordinatKartesiusOlimpiadeDasarPembahasan: Record<number, Pembahasan> = {
   1: {
     jawaban: "A. Titik A (sesuai gambar)",
     konsepTrik:

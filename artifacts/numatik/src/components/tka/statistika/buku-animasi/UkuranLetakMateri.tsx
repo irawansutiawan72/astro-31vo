@@ -319,7 +319,7 @@ const rangkumanSectionTrans = {
     ],
     rumus: [
       { label: "Jangkauan Interkuartil", rumus: "\\text{IQR} = Q_3 - Q_1" },
-      { label: "Q2 = Median seluruh data", rumus: "Q_1 < Q_2 < Q_3" },
+      { label: "Q2 = Median seluruh data", rumus: "Q_1 \\leq Q_2 \\leq Q_3" },
     ],
     tips: [
       { emoji: "🔑", teks: "Langkah wajib: (1) Urutkan data dari terkecil, (2) Cari Q2 dahulu, (3) Pisah menjadi kaum bawah dan kaum atas, (4) Cari median masing-masing kaum." },
@@ -340,7 +340,7 @@ const rangkumanSectionTrans = {
     ],
     rumus: [
       { label: "Interquartile Range", rumus: "\\text{IQR} = Q_3 - Q_1" },
-      { label: "Q2 = Median of all data", rumus: "Q_1 < Q_2 < Q_3" },
+      { label: "Q2 = Median of all data", rumus: "Q_1 \\leq Q_2 \\leq Q_3" },
     ],
     tips: [
       { emoji: "🔑", teks: "Required steps: (1) Sort data from smallest, (2) Find Q2 first, (3) Split into lower and upper halves, (4) Find the median of each half." },
@@ -361,7 +361,7 @@ const rangkumanSectionTrans = {
     ],
     rumus: [
       { label: "四分位範囲", rumus: "\\text{IQR} = Q_3 - Q_1" },
-      { label: "Q2 = 全データの中央値", rumus: "Q_1 < Q_2 < Q_3" },
+      { label: "Q2 = 全データの中央値", rumus: "Q_1 \\leq Q_2 \\leq Q_3" },
     ],
     tips: [
       { emoji: "🔑", teks: "必須ステップ：（1）データを小さい順に並べる、（2）先にQ2を求める、（3）下半分と上半分に分ける、（4）各半分の中央値を求める。" },
@@ -430,7 +430,11 @@ const UkuranLetakMateri = () => {
                 {/* Ilustrasi Visual — n ganjil */}
                 <div className="bg-slate-800/60 border border-green-500/20 rounded-xl p-4 space-y-3">
                   <p className="font-body text-xs font-bold text-green-300 uppercase tracking-wide">{k1.illustrationATitle}</p>
-                  <p className="font-body text-xs text-white/60">{k1.illustrationAData.replace("10", "")}<span className="text-cyan-300 font-bold">10</span></p>
+                  <p className="font-body text-xs text-white/60">
+                    {k1.illustrationAData.split(/(10)/).map((part, index) => part === "10"
+                      ? <span key={index} className="text-cyan-300 font-bold">{part}</span>
+                      : part)}
+                  </p>
 
                   {/* Langkah 2: Q2 */}
                   <div className="bg-cyan-900/20 border border-cyan-500/30 rounded-lg p-3">
@@ -579,16 +583,23 @@ const UkuranLetakMateri = () => {
                           ["75", "10", "28"],
                           ["80", "7", "35"],
                           ["85", "5", "40"],
-                        ].map(([x, f, fk]) => (
-                          <tr key={x} className={`hover:bg-slate-700/20
-                            ${parseInt(fk) >= 10 && parseInt(fk) - parseInt(f) < 10 ? "bg-green-900/20" : ""}
-                            ${parseInt(fk) >= 20 && parseInt(fk) - parseInt(f) < 20 && parseInt(fk) > 10 ? "bg-cyan-900/20" : ""}
-                            ${parseInt(fk) >= 30 && parseInt(fk) - parseInt(f) < 30 && parseInt(fk) > 20 ? "bg-orange-900/20" : ""}`}>
-                            <td className="px-3 py-2 text-white font-semibold">{x}</td>
-                            <td className="px-3 py-2 text-center text-green-300">{f}</td>
-                            <td className="px-3 py-2 text-center text-yellow-300 font-bold">{fk}</td>
-                          </tr>
-                        ))}
+                        ].map(([x, f, fk]) => {
+                          const cumulative = Number(fk);
+                          const previousCumulative = cumulative - Number(f);
+                          const q1Row = previousCumulative < 10.25 && 10.25 <= cumulative;
+                          const q2Row = previousCumulative < 20.5 && 20.5 <= cumulative;
+                          const q3Row = previousCumulative < 30.75 && 30.75 <= cumulative;
+                          return (
+                            <tr key={x} className={`hover:bg-slate-700/20
+                              ${q1Row ? "bg-green-900/20" : ""}
+                              ${q2Row ? "bg-cyan-900/20" : ""}
+                              ${q3Row ? "bg-orange-900/20" : ""}`}>
+                              <td className="px-3 py-2 text-white font-semibold">{x}</td>
+                              <td className="px-3 py-2 text-center text-green-300">{f}</td>
+                              <td className="px-3 py-2 text-center text-yellow-300 font-bold">{fk}</td>
+                            </tr>
+                          );
+                        })}
                         <tr className="bg-slate-700/30 border-t border-slate-500/50">
                           <td className="px-3 py-2 text-white font-bold">{k2.total}</td>
                           <td className="px-3 py-2 text-center text-green-400 font-bold">40</td>

@@ -330,33 +330,13 @@ const latihanSvgMap: Record<string, React.ReactNode> = {
       </>
     ),
   }),
-  "latihan-dasar-4": latihanDiagram({
-    label: "Bangun gabungan bertitik A, G, B, C, H, D, dan E dengan dua garis bantu putus-putus",
-    viewBox: "0 0 820 740",
-    maxWidth: "max-w-[4.5rem]",
-    children: (
-      <>
-        <rect width="820" height="740" fill="white" />
-        <path d="M250 35 L750 260 L570 480 V700 L70 480 L250 260 Z" fill="#fff0c9" stroke="#704322" strokeWidth="5" strokeLinejoin="round" />
-        <g fill="none" stroke="#704322" strokeWidth="4">
-          <path d="M250 260 H750 M70 480 H570" />
-          <path d="M250 260 V480 M570 260 V480" strokeDasharray="9 8" />
-          <path d="M241 165 H259 M241 177 H259 M561 630 H579 M561 642 H579" />
-          <path d="M149 360 L166 370 M654 370 L671 360" />
-          <path d="M250 480 V450 H220 V480" />
-        </g>
-        <g fill="#704322" fontSize="30" fontWeight="600">
-          <text x="34" y="510">A</text>
-          <text x="224" y="30">G</text>
-          <text x="755" y="250">B</text>
-          <text x="580" y="470">C</text>
-          <text x="580" y="735">H</text>
-          <text x="224" y="250">D</text>
-          <text x="220" y="515">E</text>
-        </g>
-      </>
-    ),
-  }),
+  "latihan-dasar-4": (
+    <img
+      src="/images/tka/segitiga-segiempat-latihan-4.png"
+      alt="Bangun gabungan AGBCHD dengan garis bantu dan tanda kesamaan panjang"
+      className="mx-auto my-0 block h-auto w-1/2 max-w-[12rem]"
+    />
+  ),
   "latihan-dasar-5": latihanDiagram({
     label: "Trapesium berwarna dengan cekungan segitiga siku-siku di sisi kanan",
     viewBox: "0 0 820 640",
@@ -468,11 +448,11 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 4, type: "pg",
-    soal: "Perhatikan gambar berikut.\n\nPanjang AD = BE = 17 cm dan DE = 15 cm. Luas bangun AGBCHD adalah ...",
+    soal: "Perhatikan gambar berikut.\n\nPanjang $AD = BC = 17\\text{ cm}$, $DE = GD = 15\\text{ cm}$, dan $AC = 20\\text{ cm}$. Luas bangun $AGBCHD$ adalah ...",
     soalSvg: "latihan-dasar-4",
     options: ["A. 375 $cm^2$", "B. 525 $cm^2$", "C. 600 $cm^2$", "D. 750 $cm^2$"],
     jawaban: "C",
-    pembahasan: "Konsep & Trik: AD = BE = 17 dan DE = 15 menyiratkan kemunculan tripel Pythagoras 8-15-17. Pisahkan bangun menjadi persegi panjang (DE × tinggi) ditambah dua segitiga siku-siku 8-15-17.\n\nLangkah: tinggi tambahan $=\\sqrt{17^2-15^2}=\\sqrt{64}=8$. Luas total persegi panjang + dua segitiga $=600$ cm².\n\nTips: tripel 8-15-17 sangat khas; selalu cek bila muncul angka 15 dan 17 bersamaan.\n\nKesimpulan: luas bangun AGBCHD adalah 600 cm².\n\nJawaban: C",
+    pembahasan: "Karena $DE$ tegak lurus $AC$, luas jajargenjang $ADBC$ adalah $AC\\times DE=20\\times15=300\\text{ cm}^2$. Sisi berhadapan jajargenjang sama panjang, sehingga $DB=AC=20\\text{ cm}$. Luas segitiga $GDB=\\frac12\\times DB\\times GD=\\frac12\\times20\\times15=150\\text{ cm}^2$. Pada gambar, $CH=GD=15\\text{ cm}$, maka luas segitiga $ACH=\\frac12\\times AC\\times CH=\\frac12\\times20\\times15=150\\text{ cm}^2$. Jadi luas bangun $AGBCHD=300+150+150=600\\text{ cm}^2$. Jawaban C.",
   },
   {
     no: 5, type: "pg",
@@ -487,8 +467,8 @@ const latihanDasar: LatihanSoal[] = [
     soal: "Perhatikan gambar di bawah!\n\nLuas daerah yang diarsir adalah ...",
     soalSvg: "latihan-dasar-6",
     options: ["A. 42 $cm^2$", "B. 56 $cm^2$", "C. 70 $cm^2$", "D. 84 $cm^2$"],
-    jawaban: "C",
-    pembahasan: "Konsep & Trik: bagi daerah arsir menjadi segitiga/persegi panjang, lalu pakai rumus standar.\n\nLangkah: identifikasi daerah arsir. Gunakan $L_{\\triangle}=\\frac{1}{2}\\cdot a\\cdot t$ dan $L_{persegi\\ panjang}=p\\cdot l$. Total $=70$ cm².\n\nTips: garis bantu sering kali memecah daerah arsir kompleks menjadi 2-3 bentuk standar.\n\nKesimpulan: luas daerah yang diarsir adalah 70 cm².\n\nJawaban: C",
+    jawaban: "A",
+    pembahasan: "### Jawaban\n**A. $42\\text{ cm}^2$**\n\n### Tips dan Trik\nGunakan sifat pindah luas segitiga: jika dua segitiga memiliki alas sama panjang pada satu garis lurus dan titik puncak yang sama, luasnya sama. Segitiga arsir $CDE$ dapat dipindahkan untuk menggantikan segitiga putih $FDE$. Gabungan daerah arsir lalu sama luasnya dengan segitiga siku-siku $AFE$.\n\n### Step-by-step Penyelesaian\n1. **Identifikasi ukuran pada gambar:** $FE=7\\text{ cm}$. Tinggi $D$ dari garis $FE$ adalah $4\\text{ cm}$, tinggi $C$ adalah $4+4=8\\text{ cm}$, dan tinggi total $AF=4+4+4=12\\text{ cm}$.\n2. **Buktikan luas $\\triangle CDE$ sama dengan luas $\\triangle FDE$:** Titik $F,D,C$ segaris. Karena jarak tegak lurus $D$ dan $C$ dari garis $FE$ berturut-turut $4\\text{ cm}$ dan $8\\text{ cm}$, $D$ adalah titik tengah $FC$, sehingga $FD=DC$. Kedua segitiga memiliki alas yang sama panjang pada garis $FC$ dan titik puncak yang sama, yaitu $E$. Jadi, luas $\\triangle CDE=\\text{luas }\\triangle FDE$.\n3. **Sederhanakan luas daerah arsir:** Karena $D$ terletak pada sisi $AE$, $\\text{luas arsir}=\\text{luas }\\triangle AFD+\\text{luas }\\triangle CDE=\\text{luas }\\triangle AFD+\\text{luas }\\triangle FDE=\\text{luas }\\triangle AFE$.\n4. **Hitung luas $\\triangle AFE$:** $\\frac12\\times FE\\times AF=\\frac12\\times7\\times12=42\\text{ cm}^2$.\n\nJadi, luas daerah yang diarsir adalah **$42\\text{ cm}^2$**, pilihan **A**.",
   },
   {
     no: 7, type: "pg",

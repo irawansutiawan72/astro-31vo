@@ -338,6 +338,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   },
   {
     no: 14,
+    displayNo: 13,
     type: "pgkbs",
     soal: "PQRS adalah persegi dengan sisi 10 cm. Garis PT memotong RQ di U dan UQ = 4 cm. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     pernyataan: [
@@ -351,6 +352,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   },
   {
     no: 16,
+    displayNo: 14,
     soal: "Panjang FC adalah …",
     options: ["A. 5 cm", "B. 10 cm", "C. 12 cm", "D. 14 cm"],
     jawaban: "B",
@@ -358,6 +360,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   },
   {
     no: 17,
+    displayNo: 15,
     type: "pgk",
     soal: "Foto ditempel pada karton berukuran 10 cm × 15 cm. Sisa karton di kiri, kanan, dan atas foto masing-masing 2 cm. Jika foto dan karton sebangun, pilih semua pernyataan yang benar.",
     pernyataan: [
@@ -372,6 +375,7 @@ const latihanDasarTkaLama: LatihanSoal[] = [
   },
   {
     no: 18,
+    displayNo: 16,
     soal: "Foto yang ditempel pada kertas karton berukuran 20 cm × 25 cm. Di sebelah kiri, kanan, dan atas foto terdapat sisa karton selebar 2 cm. Jika foto dan karton sebangun, luas karton bagian bawah foto adalah ....",
     options: ["A. $26 \\text{ cm}^2$", "B. $30 \\text{ cm}^2$", "C. $60 \\text{ cm}^2$", "D. $72 \\text{ cm}^2$"],
     jawaban: "C",
@@ -392,10 +396,15 @@ const KesebangunanPage = () => (
       12: kesebangunanSoalEmpatBelasDiagram,
       17: kesebangunanSoalSembilanBelasDiagram,
       18: kesebangunanSoalDuaPuluhDiagram,
-      ...Object.fromEntries(Object.entries(kesebangunanImages).map(([no, src]) => [
-        Number(no),
-        <img key={no} src={src} alt={`Gambar soal ${no}`} className="kesebangunan-landscape-image mx-auto w-full max-w-sm rounded-lg border border-border/40 bg-background p-2" />,
-      ])),
+      ...Object.fromEntries(Object.entries(kesebangunanImages).map(([no, src]) => {
+        const questionNo = Number(no);
+        const displayNo = latihanDasarTkaLama.find((soal) => soal.no === questionNo)?.displayNo ?? questionNo;
+
+        return [
+          questionNo,
+          <img key={no} src={src} alt={`Gambar soal ${displayNo}`} className="kesebangunan-landscape-image mx-auto w-full max-w-sm rounded-lg border border-border/40 bg-background p-2" />,
+        ] as const;
+      })),
     }}
   />
 );

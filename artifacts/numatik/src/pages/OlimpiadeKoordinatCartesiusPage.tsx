@@ -7,7 +7,7 @@ import { playPopSound } from "@/hooks/useAudio";
 import 'katex/dist/katex.min.css';
 import { InlineMath } from 'react-katex';
 import PembahasanCard from "@/components/PembahasanCard";
-import { koordinatKartesiusDasarPembahasan } from "@/data/pembahasan/koordinatKartesiusDasar";
+import { koordinatKartesiusOlimpiadeDasarPembahasan } from "@/data/pembahasan/koordinatKartesiusOlimpiadeDasar";
 import { koordinatKartesiusOlimpiadePembahasan } from "@/data/pembahasan/koordinatKartesiusOlimpiade";
 
 // SVG: Diagram Kartesius dengan 4 kuadran (K1, K2, K3, K4)
@@ -803,10 +803,10 @@ const OlimpiadeKoordinatCartesiusPage = () => {
                     ))}
                   </div>
                 )}
-                {koordinatKartesiusDasarPembahasan[soal.no] && (
+                {koordinatKartesiusOlimpiadeDasarPembahasan[soal.no] && (
                   <PembahasanCard
                     pembahasanKey={`kk-dasar-${soal.no}`}
-                    pembahasan={koordinatKartesiusDasarPembahasan[soal.no]}
+                    pembahasan={koordinatKartesiusOlimpiadeDasarPembahasan[soal.no]}
                   />
                 )}
               </div>

@@ -67,17 +67,17 @@ export const tkaBangunRuangSisiDatarPembahasan: Record<number, Pembahasan> = {
       "Volume balok adalah $192$ cm³, yaitu pilihan D.",
   },
   39: {
-    jawaban: "A. 20 cm",
+    jawaban: "B. 25 cm",
     konsepTrik:
-      "E adalah pusat alas persegi, sehingga TE tegak lurus bidang alas dan merupakan tinggi limas yang digunakan dalam rumus volume.",
+      "Gunakan volume untuk mencari tinggi tegak TO, lalu gunakan segitiga siku-siku TOE untuk menghitung TE.",
     stepByStep:
       "Luas alas persegi ABCD: $30\\times30=900$ cm².\n" +
-      "Rumus volume limas: $V=\\frac{1}{3}L_{alas}\\times TE$.\n" +
-      "$6000=\\frac{1}{3}\\times900\\times TE=300\\times TE$.\n" +
-      "$TE=6000\\div300=20$ cm.",
+      "Dari rumus volume limas, $6000=\\frac{1}{3}\\times900\\times TO$, sehingga $TO=20$ cm.\n" +
+      "O adalah pusat persegi dan E titik tengah BC, maka $OE=30/2=15$ cm. Karena $TO$ tegak lurus bidang alas, segitiga TOE siku-siku di O.\n" +
+      "$TE=\\sqrt{TO^2+OE^2}=\\sqrt{20^2+15^2}=25$ cm.",
     tips:
-      "Pastikan TE adalah tinggi tegak lurus ke pusat alas, bukan rusuk tegak atau tinggi sisi segitiga.",
+      "Bedakan tinggi tegak limas TO dengan tinggi sisi tegak TE; keduanya membentuk segitiga siku-siku bersama OE.",
     kesimpulan:
-      "Panjang TE adalah $20$ cm, yaitu pilihan A.",
+      "Panjang TE adalah $25$ cm, yaitu pilihan B.",
   },
 };

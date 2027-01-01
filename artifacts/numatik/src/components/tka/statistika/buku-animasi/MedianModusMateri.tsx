@@ -563,7 +563,7 @@ const rangkumanSectionTrans = {
     ringkasan: [
       { emoji: "⬆️", judul: "Median Data Ganjil", isi: "Urutkan data, lalu ambil nilai tepat di posisi tengah. Posisi tengah = (n+1)/2. Contoh: n=7, posisi median = data ke-4 setelah diurutkan." },
       { emoji: "🔀", judul: "Median Data Genap", isi: "Tidak ada satu nilai tepat di tengah. Median = rata-rata dua nilai tengah. Posisi = data ke-(n/2) dan data ke-(n/2 + 1) setelah diurutkan." },
-      { emoji: "👑", judul: "Modus", isi: "Nilai yang paling sering muncul (frekuensi tertinggi). Data bisa punya: 0 modus (semua sama), 1 modus (unimodal), 2 modus (bimodal), atau lebih (multimodal)." },
+      { emoji: "👑", judul: "Modus", isi: "Nilai yang paling sering muncul (frekuensi tertinggi). Data bisa tidak memiliki modus jika semua nilai berbeda muncul sama sering, memiliki 1 modus (unimodal), 2 modus (bimodal), atau lebih (multimodal)." },
       { emoji: "⚖️", judul: "Perbandingan Ketiganya", isi: "Mean terpengaruh outlier. Median tahan outlier. Modus paling mudah dicari. Distribusi normal: Mean = Median = Modus. Gunakan sesuai karakteristik data!" },
     ],
     rumus: [
@@ -574,7 +574,7 @@ const rangkumanSectionTrans = {
       { emoji: "⚠️", teks: "WAJIB urutkan data dari terkecil ke terbesar SEBELUM mencari median! Median yang dicari dari data tidak terurut akan menghasilkan jawaban salah." },
       { emoji: "🎯", teks: "Modus tidak memerlukan pengurutan — cukup temukan nilai yang paling sering muncul. Jika ada dua nilai sama-sama paling sering, keduanya adalah modus." },
       { emoji: "🛡️", teks: "Median tidak terpengaruh outlier. Contoh: data gaji 10 karyawan dengan 1 bos bergaji sangat tinggi — gunakan median bukan mean agar lebih adil!" },
-      { emoji: "💡", teks: "Distribusi data: jika Mean > Median > Modus, data miring ke kanan (positif). Jika Mean < Median < Modus, data miring ke kiri (negatif)." },
+      { emoji: "💡", teks: "Pada distribusi unimodal yang mendekati bentuk lonceng, Mean > Median > Modus sering mengindikasikan kemencengan ke kanan, sedangkan Mean < Median < Modus sering mengindikasikan kemencengan ke kiri. Ini bukan aturan mutlak." },
     ],
     kesimpulan: "Median dan Modus adalah pasangan sempurna rata-rata yang tahan terhadap nilai ekstrem. Median dipakai di statistik pendapatan nasional dan survei perumahan. Modus dipakai untuk analisis preferensi konsumen, tren fashion, dan hasil pemilihan umum. Tiga ukuran, satu tujuan: memahami pusat data!",
   },
@@ -584,7 +584,7 @@ const rangkumanSectionTrans = {
     ringkasan: [
       { emoji: "⬆️", judul: "Median of Odd Data", isi: "Sort the data, then take the value exactly at the middle position. Middle position = (n+1)/2. Example: n=7, the median position is the 4th value once sorted." },
       { emoji: "🔀", judul: "Median of Even Data", isi: "There's no single value exactly in the middle. Median = average of the two middle values. Positions = the (n/2)-th and (n/2 + 1)-th values once sorted." },
-      { emoji: "👑", judul: "Mode", isi: "The value that appears most often (highest frequency). Data can have: 0 modes (all equal), 1 mode (unimodal), 2 modes (bimodal), or more (multimodal)." },
+      { emoji: "👑", judul: "Mode", isi: "The value that appears most often (highest frequency). A dataset has no mode when all distinct values occur equally often; it may have 1 mode (unimodal), 2 modes (bimodal), or more (multimodal)." },
       { emoji: "⚖️", judul: "Comparing All Three", isi: "The mean is affected by outliers. The median resists outliers. The mode is the easiest to find. In a normal distribution: Mean = Median = Mode. Use whichever fits your data's characteristics!" },
     ],
     rumus: [
@@ -595,7 +595,7 @@ const rangkumanSectionTrans = {
       { emoji: "⚠️", teks: "You MUST sort the data from smallest to largest BEFORE finding the median! Finding the median from unsorted data will give a wrong answer." },
       { emoji: "🎯", teks: "The mode doesn't need sorting — just find the value that appears most often. If two values are tied for most frequent, both are modes." },
       { emoji: "🛡️", teks: "The median is unaffected by outliers. Example: the salaries of 10 employees with one boss earning an extremely high salary — use the median, not the mean, for fairness!" },
-      { emoji: "💡", teks: "Data distribution: if Mean > Median > Mode, the data is skewed right (positive). If Mean < Median < Mode, the data is skewed left (negative)." },
+      { emoji: "💡", teks: "For a roughly bell-shaped, unimodal distribution, Mean > Median > Mode often indicates right skew, while Mean < Median < Mode often indicates left skew. This is a guideline, not a universal rule." },
     ],
     kesimpulan: "Median and Mode are the perfect pair of averages that resist extreme values. The median is used in national income statistics and housing surveys. The mode is used to analyze consumer preferences, fashion trends, and election results. Three measures, one goal: understanding the center of data!",
   },
@@ -605,7 +605,7 @@ const rangkumanSectionTrans = {
     ringkasan: [
       { emoji: "⬆️", judul: "奇数データの中央値", isi: "データを並べ替えて、ちょうど中央の位置にある値を取ります。中央の位置 = (n+1)/2。例：n=7のとき、並べ替えた後の4番目の値が中央値の位置です。" },
       { emoji: "🔀", judul: "偶数データの中央値", isi: "ちょうど中央にある値は1つもありません。中央値 = 中央の2つの値の平均。位置 = 並べ替えた後の(n/2)番目と(n/2 + 1)番目の値。" },
-      { emoji: "👑", judul: "最頻値", isi: "最も頻繁に出現する値（頻度が最も高い）。データには、最頻値0個（すべて同じ）、1個（単峰性）、2個（双峰性）、それ以上（多峰性）の場合があります。" },
+      { emoji: "👑", judul: "最頻値", isi: "最も頻繁に出現する値（頻度が最も高い）。異なる値がすべて同じ回数出現する場合、最頻値はありません。最頻値が1つ（単峰性）、2つ（双峰性）、またはそれ以上（多峰性）の場合もあります。" },
       { emoji: "⚖️", judul: "3つの比較", isi: "平均値は外れ値の影響を受けます。中央値は外れ値に強いです。最頻値は最も求めやすいです。正規分布では：平均値 = 中央値 = 最頻値。データの特徴に合わせて使い分けましょう！" },
     ],
     rumus: [
@@ -616,7 +616,7 @@ const rangkumanSectionTrans = {
       { emoji: "⚠️", teks: "中央値を求める前に、必ずデータを小さい順から大きい順に並べ替えましょう！並べ替えていないデータから中央値を求めると、間違った答えになります。" },
       { emoji: "🎯", teks: "最頻値は並べ替えが不要です — 最も頻繁に出現する値を見つけるだけです。2つの値が同じ最多頻度なら、両方が最頻値になります。" },
       { emoji: "🛡️", teks: "中央値は外れ値の影響を受けません。例：10人の従業員の給料のうち1人の上司が非常に高い給料をもらっている場合 — 公平にするため、平均値ではなく中央値を使いましょう！" },
-      { emoji: "💡", teks: "データの分布：平均値 > 中央値 > 最頻値なら右に偏っている（正の歪み）。平均値 < 中央値 < 最頻値なら左に偏っている（負の歪み）。" },
+      { emoji: "💡", teks: "おおむね釣鐘型の単峰分布では、平均値 > 中央値 > 最頻値は右への歪み、平均値 < 中央値 < 最頻値は左への歪みを示すことが多いですが、普遍的な規則ではありません。" },
     ],
     kesimpulan: "中央値と最頻値は、極端な値に強い平均の完璧なペアです。中央値は国民所得の統計や住宅調査で使われます。最頻値は消費者の好みの分析、ファッションの流行、選挙結果の分析に使われます。3つの尺度、1つの目的：データの中心を理解すること！",
   }, "ms-MY": {
@@ -625,7 +625,7 @@ const rangkumanSectionTrans = {
     ringkasan: [
       { emoji: "⬆️", judul: "Median Data Ganjil", isi: "Susun data, kemudian ambil nilai tepat pada kedudukan tengah. Kedudukan tengah = (n+1)/2. Contoh: n=7, kedudukan median ialah nilai ke-4 selepas data disusun." },
       { emoji: "🔀", judul: "Median Data Genap", isi: "Tiada satu nilai pun yang tepat di tengah. Median = purata dua nilai tengah. Kedudukan = nilai ke-(n/2) dan ke-(n/2 + 1) selepas data disusun." },
-      { emoji: "👑", judul: "Mod", isi: "Nilai yang paling kerap muncul (kekerapan tertinggi). Data boleh mempunyai: 0 mod (semua sama), 1 mod (unimodal), 2 mod (bimodal), atau lebih (multimodal)." },
+      { emoji: "👑", judul: "Mod", isi: "Nilai yang paling kerap muncul (kekerapan tertinggi). Data tidak mempunyai mod jika semua nilai yang berbeza muncul dengan kekerapan yang sama; data juga boleh mempunyai 1 mod (unimodal), 2 mod (bimodal), atau lebih (multimodal)." },
       { emoji: "⚖️", judul: "Membandingkan Ketiga-tiganya", isi: "Min dipengaruhi oleh data terpencil. Median tahan terhadap data terpencil. Mod paling mudah dicari. Dalam taburan normal: Min = Median = Mod. Gunakan yang sesuai dengan ciri data anda!" },
     ],
     rumus: [
@@ -636,7 +636,7 @@ const rangkumanSectionTrans = {
       { emoji: "⚠️", teks: "Anda MESTI menyusun data dari terkecil ke terbesar SEBELUM mencari median! Mencari median daripada data yang belum disusun akan memberikan jawapan yang salah." },
       { emoji: "🎯", teks: "Mod tidak memerlukan data disusun — cari sahaja nilai yang paling kerap muncul. Jika dua nilai sama-sama paling kerap, kedua-duanya ialah mod." },
       { emoji: "🛡️", teks: "Median tidak dipengaruhi oleh data terpencil. Contoh: gaji 10 orang pekerja dengan seorang bos bergaji sangat tinggi — gunakan median, bukan min, supaya adil!" },
-      { emoji: "💡", teks: "Taburan data: jika Min > Median > Mod, data condong ke kanan (positif). Jika Min < Median < Mod, data condong ke kiri (negatif)." },
+      { emoji: "💡", teks: "Bagi taburan unimodal yang hampir berbentuk loceng, Min > Median > Mod sering menandakan kecondongan ke kanan, manakala Min < Median < Mod sering menandakan kecondongan ke kiri. Ini panduan, bukan hukum mutlak." },
     ],
     kesimpulan: "Median dan Mod ialah pasangan purata yang sempurna dan tahan terhadap nilai ekstrem. Median digunakan dalam statistik pendapatan negara dan tinjauan perumahan. Mod digunakan untuk menganalisis citarasa pengguna, trend fesyen dan keputusan pilihan raya. Tiga ukuran, satu matlamat: memahami pusat data!",
   }, "zh-CN": {
@@ -645,7 +645,7 @@ const rangkumanSectionTrans = {
     ringkasan: [
       { emoji: "⬆️", judul: "奇数个数据的中位数", isi: "先把数据排序，再取正中间位置上的数值。中间位置 = (n+1)/2。例如：n=7，中位数位置就是排序后的第4个数值。" },
       { emoji: "🔀", judul: "偶数个数据的中位数", isi: "正中间没有恰好一个数值。中位数 = 中间两个数值的平均数。位置 = 排序后的第 (n/2) 个和第 (n/2 + 1) 个数值。" },
-      { emoji: "👑", judul: "众数", isi: "出现次数最多（频数最高）的数值。一组数据可以有：0个众数（全部相同）、1个众数（单峰）、2个众数（双峰）或更多（多峰）。" },
+      { emoji: "👑", judul: "众数", isi: "出现次数最多（频数最高）的数值。如果所有不同数值出现的次数都相同，则没有众数；也可能有1个众数（单峰）、2个众数（双峰）或更多（多峰）。" },
       { emoji: "⚖️", judul: "三者比较", isi: "平均数受离群值影响，中位数不受离群值影响，众数最容易找。在正态分布中：平均数 = 中位数 = 众数。请根据数据的特点选用合适的度量！" },
     ],
     rumus: [
@@ -656,7 +656,7 @@ const rangkumanSectionTrans = {
       { emoji: "⚠️", teks: "求中位数之前，你必须先把数据从小到大排序！用没有排序的数据求中位数会得到错误的答案。" },
       { emoji: "🎯", teks: "求众数不需要排序——找出出现次数最多的数值即可。如果有两个数值并列出现最多，它们都是众数。" },
       { emoji: "🛡️", teks: "中位数不受离群值影响。例如：10名员工中有一位老板的工资极高——为了公平，应该用中位数而不是平均数！" },
-      { emoji: "💡", teks: "数据分布：若 平均数 > 中位数 > 众数，数据右偏（正偏）；若 平均数 < 中位数 < 众数，数据左偏（负偏）。" },
+      { emoji: "💡", teks: "对于近似钟形的单峰分布，平均数 > 中位数 > 众数通常表示右偏，平均数 < 中位数 < 众数通常表示左偏；这只是经验提示，并非普遍规律。" },
     ],
     kesimpulan: "中位数和众数是一对抗极端值的完美“平均数”。中位数用于全国收入统计和住房调查；众数用于分析消费者偏好、时尚趋势和选举结果。三种度量，一个目标：理解数据的中心！",
   }, ru: {
@@ -665,7 +665,7 @@ const rangkumanSectionTrans = {
     ringkasan: [
       { emoji: "⬆️", judul: "Медиана при нечётном количестве данных", isi: "Упорядочьте данные и возьмите значение ровно на средней позиции. Средняя позиция = (n+1)/2. Пример: при n=7 позиция медианы — 4-е значение после упорядочивания." },
       { emoji: "🔀", judul: "Медиана при чётном количестве данных", isi: "Ровно посередине нет ни одного значения. Медиана = среднее двух средних значений. Позиции — (n/2)-е и (n/2 + 1)-е значения после упорядочивания." },
-      { emoji: "👑", judul: "Мода", isi: "Значение, которое встречается чаще всего (наибольшая частота). В данных может быть: 0 мод (все значения равны по частоте), 1 мода (унимодальные), 2 моды (бимодальные) или больше (мультимодальные)." },
+      { emoji: "👑", judul: "Мода", isi: "Значение с наибольшей частотой. Если все различные значения встречаются одинаково часто, мода отсутствует. В данных может быть одна мода (унимодальное распределение), две (бимодальное) или больше (мультимодальное)." },
       { emoji: "⚖️", judul: "Сравнение всех трёх", isi: "На среднее влияют выбросы. Медиана к выбросам устойчива. Моду проще всего найти. При нормальном распределении: среднее = медиана = мода. Используйте то, что подходит характеру ваших данных!" },
     ],
     rumus: [
@@ -676,7 +676,7 @@ const rangkumanSectionTrans = {
       { emoji: "⚠️", teks: "Данные НУЖНО упорядочить по возрастанию ДО нахождения медианы! Если искать медиану по неупорядоченным данным, ответ будет неверным." },
       { emoji: "🎯", teks: "Для моды упорядочивание не нужно — просто найдите значение, которое встречается чаще всего. Если два значения делят первое место по частоте, обе являются модами." },
       { emoji: "🛡️", teks: "Медиана не зависит от выбросов. Пример: зарплаты 10 сотрудников, среди которых один начальник с очень высокой зарплатой — для справедливости используйте медиану, а не среднее!" },
-      { emoji: "💡", teks: "Распределение данных: если среднее > медиана > мода, данные скошены вправо (положительно). Если среднее < медиана < мода, данные скошены влево (отрицательно)." },
+      { emoji: "💡", teks: "Для приблизительно колоколообразного одномодального распределения среднее > медиана > мода часто указывает на правостороннюю асимметрию, а среднее < медиана < мода — на левостороннюю. Это ориентир, а не универсальное правило." },
     ],
     kesimpulan: "Медиана и мода — идеальная пара средних, устойчивых к экстремальным значениям. Медиана используется в статистике национальных доходов и обследованиях рынка жилья. Мода применяется для анализа предпочтений потребителей, модных тенденций и результатов выборов. Три меры, одна цель: понять центр данных!",
   },

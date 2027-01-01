@@ -1,6 +1,6 @@
 import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
-import { koordinatKartesiusDasarPembahasan } from "@/data/pembahasan/koordinatKartesiusDasar";
+import { koordinatKartesiusTkaDasarPembahasan } from "@/data/pembahasan/koordinatKartesiusTkaDasar";
 import KoordinatCartesiusOlimpiadeMateri from "@/components/tka/KoordinatCartesiusOlimpiadeMateri";
 const petaPekaranganAyunda = "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,fl_progressive/v1795947761/image_1792161242034_sfu9ly.png";
 import type { ReactNode } from "react";
@@ -723,19 +723,16 @@ const latihanDasarTkaLama: LatihanSoal[] = [
     gambar: <img src={petaPekaranganAyunda} alt="Peta pekarangan Ayunda dengan empat lokasi tanam pada bidang koordinat Kartesius" className="mx-auto my-2 h-auto max-h-[520px] w-full max-w-3xl rounded-lg bg-white object-contain" />,
     sourceLabel: "TKA Matematika 2026",
   },
-  { no: 5, soal: "Titik $P(-5, 7)$ terletak di kuadran...", options: ["A. II", "B. IV", "C. I", "D. III"] },
   { no: 6, soal: "Perhatikan gambar di samping!\nKoordinat titik C dan D berturut-turut $C(4, -3)$ dan $D(4, 1)$, bangun ABCD disebut...", options: ["A. jajargenjang", "B. layang-layang", "C. persegi", "D. persegi panjang"] },
   { no: 7, soal: "Bangun yang terbentuk dari titik $M(0,3)$, $N(0,-3)$ dan $O(7,0)$ adalah bangun ....", options: ["A. Segitiga sama sisi", "B. Segitiga sembarang", "C. Segitiga sama kaki", "D. Segitiga siku-siku"] },
   { no: 8, soal: "Diketahui titik $A(3,1)$, $B(3, 5)$, $C(-2, 5)$. Jika ketiga titik tersebut dihubungkan akan membentuk", options: ["A. segitiga sama sisi", "B. segitiga sama kaki", "C. segitiga siku-siku", "D. segitiga sembarang"] },
   { no: 10, soal: "Diketahui segiempat ABCD dengan koordinat titik $A(-2, 5)$, $B(-2, 1)$, $C(4, 1)$, dan $D(4,5)$. Segiempat ABCD berbentuk....", options: ["A. persegi", "B. persegi panjang", "C. jajargenjang", "D. trapesium"] },
   { no: 11, soal: "Diketahui koordinat titik $A(-3, 5)$; $B(-5, 1)$; $C(-3, -3)$; dan $D(-1, 1)$. Jika keempat titik tersebut dihubungkan, ABCD membentuk bangun...", options: ["A. trapesium", "B. layang-layang", "C. jajargenjang", "D. belahketupat"] },
-  { no: 13, soal: "Jarak titik $(-3, 5)$ terhadap sumbu-x adalah ...", options: ["A. 3 satuan", "B. 4 satuan", "C. 5 satuan", "D. 8 satuan"] },
   { no: 14, soal: "Jarak titik $(-4, -5)$ terhadap sumbu-y adalah ...", options: ["A. 4 satuan", "B. 5 satuan", "C. 8 satuan", "D. 9 satuan"] },
   { no: 15, soal: "Jarak antara titik $P(3, 5)$ dan garis $x = -2$ adalah...", options: ["A. 7", "B. 3", "C. 1", "D. 5"] },
   { no: 16, soal: "Jarak antara titik $A(2, 3)$ dan $B(10, -3)$ adalah...", options: ["A. 12", "B. 14", "C. 10", "D. 8"] },
   { no: 17, soal: "Koordinat titik R berada di tengah-tengah garis PQ. Jika titik $P(-2, 5)$ dan $Q(4, -11)$, koordinat titik R adalah ...", options: ["A. $(2, -6)$", "B. $(1, -6)$", "C. $(1, -3)$", "D. $(3, 1)$"] },
   { no: 18, soal: "Titik tengah dari segmen garis yang menghubungkan titik $A(2, 8)$ dan $B(10, 4)$ adalah...", options: ["A. $(4, 2)$", "B. $(6, 6)$", "C. $(12, 12)$", "D. $(8, 4)$"] },
-  { no: 19, soal: "Titik $M(5, -2)$ adalah titik tengah dari segmen garis PQ. Jika koordinat titik P adalah $(8, 3)$, maka koordinat titik Q adalah...", options: ["A. $(3, -5)$", "B. $(2, -7)$", "C. $(6.5, 0.5)$", "D. $(11, -1)$"] },
   {
     no: 22,
     soal: "Luas segitiga yang titik-titik sudutnya adalah $P(0, 0)$, $Q(6, 0)$, dan $R(3, 4)$ adalah...",
@@ -778,17 +775,6 @@ const pgkVariants: Record<number, ComplexVariant & { jawabanPGK: number[] }> = {
     ],
     jawabanPGK: [0, 1, 2],
     pembahasan: "Pada titik $Q(3,-1)$, absisnya adalah 3 dan ordinatnya -1. Karena x positif dan y negatif, Q berada di kuadran IV. Jadi (1), (2), dan (3) benar.",
-  },
-  5: {
-    soal: "Titik $P(-5,7)$ berada pada bidang koordinat Kartesius. Pilih semua pernyataan yang benar.",
-    pernyataan: [
-      "Absis titik P bernilai negatif.",
-      "Ordinat titik P bernilai positif.",
-      "Titik P berada di kuadran II.",
-      "Titik P berada di kuadran IV.",
-    ],
-    jawabanPGK: [0, 1, 2],
-    pembahasan: "Titik $P(-5,7)$ memiliki x negatif dan y positif, sehingga berada di kuadran II. Jadi (1), (2), dan (3) benar.",
   },
   8: {
     soal: "Diketahui $A(3,1)$, $B(3,5)$, dan $C(-2,5)$. Pilih semua pernyataan yang benar.",
@@ -878,12 +864,8 @@ const pgkbsVariants: Record<number, ComplexVariant & { jawabanBS: ("B" | "S")[] 
   },
 };
 
-const deletedQuestionNumbers = new Set([6, 12, 18]);
-
 const latihanDasar: LatihanSoal[] = latihanDasarTkaLama
-  .map((soal, index) => ({ soal, originalDisplayNo: index + 1 }))
-  .filter(({ originalDisplayNo }) => !deletedQuestionNumbers.has(originalDisplayNo))
-  .map(({ soal }, index) => {
+  .map((soal, index) => {
     const sourceNo = soal.no;
     const displayNo = index + 1;
     const type = pgkVariants[sourceNo] ? "pgk" : pgkbsVariants[sourceNo] ? "pgkbs" : "pg";
@@ -920,7 +902,7 @@ const latihanDasar: LatihanSoal[] = latihanDasarTkaLama
       };
     }
 
-    const pembahasan = koordinatKartesiusDasarPembahasan[sourceNo];
+    const pembahasan = koordinatKartesiusTkaDasarPembahasan[sourceNo];
     return {
       ...soal,
       no: displayNo,

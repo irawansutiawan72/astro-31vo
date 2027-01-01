@@ -211,23 +211,6 @@ const latihanDasarSumber: LatihanSoal[] = [
     "pembahasan": "Jumlah data = $2+4+8+4+2=20$.\n\nModus adalah 7 karena frekuensinya paling besar, yaitu 8.\nMean = $\\frac{(5\\times2)+(6\\times4)+(7\\times8)+(8\\times4)+(9\\times2)}{20}=\\frac{140}{20}=7$.\n\nData ke-1–2 bernilai 5, ke-3–6 bernilai 6, dan ke-7–14 bernilai 7. Jadi data ke-10 dan ke-11 sama-sama 7, sehingga median = 7.\nJangkauan = $9-5=4$. Maka pernyataan 1, 2, dan 3 benar; pernyataan 4 salah."
   },
   {
-    "no": 2,
-    "type": "pgk",
-    "soal": "Diagram batang berikut menunjukkan distribusi nilai kuis IPA siswa kelas VIII:\nBerdasarkan diagram batang diatas, pilihlah semua pernyataan yang benar. pernyataan yang benar (Jawaban benar lebih dari satu):",
-    "pernyataan": [
-      "Jumlah seluruh siswa di kelas tersebut adalah 22 orang.",
-      "Nilai 8 merupakan modus (nilai yang paling banyak diperoleh).",
-      "Selisih banyaknya siswa yang mendapat nilai tertinggi (10) dan terendah (5) adalah 2 orang.",
-      "Jumlah siswa yang memperoleh nilai 6 dan 9 adalah 8 orang."
-    ],
-    "jawabanPGK": [
-      0,
-      1,
-      3
-    ],
-    "pembahasan": "Jawaban Akhir:\nJumlah seluruh siswa di kelas tersebut adalah 22 orang (Benar).\nNilai 8 merupakan modus (Benar).\nJumlah siswa yang memperoleh nilai 6 dan 9 adalah 8 orang (Benar).\n\nKonsep dan Trik: Modus = nilai dengan batang tertinggi (frekuensi terbesar). $\\text{Total Siswa} = \\sum \\text{Frekuensi}$.\n\nStep by Step Penyelesaian:\n1. Total siswa: $1 + 4 + 5 + 6 + 4 + 2 = 22\\text{ orang}$ → Benar.\n2. Batang tertinggi ada pada nilai 8 (frekuensi = 6) → Benar.\n3. Selisih siswa nilai 10 (2 orang) dan nilai 5 (1 orang) $= 2 - 1 = 1\\text{ orang}$ → Salah.\n4. Siswa bernilai 6 (4 orang) + siswa bernilai 9 (4 orang) $= 8\\text{ orang}$ → Benar."
-  },
-  {
     "no": 3,
     "type": "pgk",
     "soal": "Dalam suatu pemeriksaan kesehatan, dicatat massa tubuh dari 11 siswa sebagai berikut: 42, 45, 50, 55, 50, 55, 60, 55, 40, 65, 55.\nBerdasarkan data di atas, pilihlah semua pernyataan yang benar.",
@@ -245,22 +228,6 @@ const latihanDasarSumber: LatihanSoal[] = [
     "pembahasan": "Jawaban Akhir: Jangkauan data 25 kg (Benar); modus 55 kg (Benar); rata-rata 52 kg (Benar).\n\nKonsep & Trik: Urutkan data terlebih dahulu untuk menentukan median dan modus dengan cepat.\n\nStep by Step:\nData terurut: 40, 42, 45, 50, 50, 55, 55, 55, 55, 60, 65 (banyak data, $n = 11$).\nJangkauan: $\\text{Maks} - \\text{Min} = 65 - 40 = 25\\text{ kg}$.\nModus: nilai paling sering muncul adalah 55 (muncul 4 kali).\nMedian: data ke-$\\frac{11+1}{2} = 6$, yaitu 55.\nRata-rata: $\\frac{572}{11} = 52\\text{ kg}$."
   },
   {
-    "no": 4,
-    "type": "pgkbs",
-    "soal": "Perhatikan diagram batang berikut.\nBerdasarkan diagram tersebut, tentukan kebenaran dari pernyataan berikut.",
-    "pernyataan": [
-      "Modus data sama dengan mediannya.",
-      "Jangkauan data tersebut adalah 50.",
-      "Rata-rata nilai ujian siswa adalah 75."
-    ],
-    "jawabanBS": [
-      "B",
-      "B",
-      "S"
-    ],
-    "pembahasan": "Jawaban Akhir: Pernyataan 1 dan 2 Benar; Pernyataan 3 Salah.\n\nStep by Step:\nTotal siswa = $2 + 3 + 8 + 5 + 6 + 1 = 25$ orang.\nModus: frekuensi terbanyak adalah 8 (nilai 70). Median: data ke-13 adalah nilai 70. Maka modus = median = 70.\nJangkauan: $100 - 50 = 50$.\nRata-rata: $\\frac{(50\\times2)+(60\\times3)+(70\\times8)+(80\\times5)+(90\\times6)+(100\\times1)}{25} = \\frac{1.880}{25} = 75{,}2$, bukan 75."
-  },
-  {
     "no": 5,
     "type": "pgkbs",
     "soal": "Perhatikan tabel distribusi frekuensi berikut.\n[DIAGRAM]\nTentukan status Benar / Salah untuk pernyataan berikut.",
@@ -275,22 +242,6 @@ const latihanDasarSumber: LatihanSoal[] = [
       "B"
     ],
     "pembahasan": "Jawaban Akhir: Semua pernyataan benar.\n\nStep by Step:\n1. Usia 3 tahun, kolom laki-laki → 96,1 cm (Benar).\n2. Usia 5 tahun → $110{,}0 - 109{,}4 = 0{,}6$ cm (Benar).\n3. Jangkauan perempuan → $109{,}4 - 74{,}0 = 35{,}4$ cm (Benar)."
-  },
-  {
-    "no": 6,
-    "soal": "Dalam sebuah kelas, nilai rata-rata siswa putra adalah 7,2, sedangkan rata-rata kelompok putri adalah 8,1. Jika nilai rata-rata kelas adalah 7,5, tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    "type": "pgkbs",
-    "pernyataan": [
-      "Perbandingan banyak siswa putra dan putri adalah 2 : 1.",
-      "Banyak siswa putra dua kali banyak siswa putri.",
-      "Jika jumlah siswa 30 orang, banyak siswa putri adalah 15 orang."
-    ],
-    "jawabanBS": [
-      "B",
-      "B",
-      "S"
-    ],
-    "pembahasan": "Gunakan rumus rata-rata gabungan: $\\bar{x}_{gab} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$. Buat persamaan dan cari perbandingan $n_1 : n_2$.\n\nMisal banyak putra = $x$, putri = $y$\n$\\frac{7{,}2x + 8{,}1y}{x+y} = 7{,}5$\n$7{,}2x + 8{,}1y = 7{,}5x + 7{,}5y$\n$0{,}6y = 0{,}3x \\Rightarrow \\frac{x}{y} = 2$\nRasio putra : putri = 2 : 1\n\nPada masalah rata-rata gabungan, jika rata-rata gabungan lebih dekat ke salah satu kelompok, kelompok itu lebih banyak.\n\nPerbandingan siswa putra dan putri = 2 : 1."
   },
   {
     "no": 7,
@@ -311,7 +262,7 @@ const latihanDasarSumber: LatihanSoal[] = [
   },
   {
     "no": 8,
-    "soal": "Suatu hari Ani menemukan sobekan kertas koran yang memuat data pengunjung perpustakaan berupa gambar diagram batang. Rata-rata pengunjung 41 orang selama lima hari. Data tersedia: Senin = 30, Selasa = 45, Rabu = ?, Kamis = 50, Jumat = 25. Tolong bantu Ani mencari banyak pengunjung pada hari Rabu ...",
+    "soal": "Data pengunjung perpustakaan selama lima hari memiliki rata-rata 41 orang per hari. Jumlah pengunjung: Senin = 30, Selasa = 45, Rabu = ?, Kamis = 50, dan Jumat = 25. Berapa banyak pengunjung pada hari Rabu?",
     "options": [
       "A. 55 orang",
       "B. 60 orang",
@@ -368,19 +319,6 @@ const latihanDasarSumber: LatihanSoal[] = [
     ],
     "jawaban": "A",
     "pembahasan": "Misalkan hasil panen orang yang pindah dari A adalah $x$ ton dan dari B adalah $y$ ton. Jumlah awal panen A = $10\\times6=60$ ton dan B = $15\\times9=135$ ton.\n\nSetelah bertukar, kedua rata-rata sama:\n$\\frac{60-x+y}{10}=\\frac{135-y+x}{15}$.\nKalikan silang: $15(60-x+y)=10(135-y+x)$, sehingga $25(y-x)=450$ dan $y-x=18$.\nJadi, selisih hasil panen kedua orang tersebut adalah 18 ton.",
-    "type": "pg"
-  },
-  {
-    "no": 12,
-    "soal": "Rata-rata nilai ujian siswa laki-laki di suatu kelas adalah 7,5 dan rata-rata nilai siswa perempuan adalah 8,0. Jika rata-rata gabungan seluruh siswa di kelas tersebut adalah 7,8, berapakah perbandingan banyaknya siswa laki-laki dan perempuan?",
-    "options": [
-      "A. $2 : 3$",
-      "B. $3 : 2$",
-      "C. $1 : 4$",
-      "D. $4 : 1$"
-    ],
-    "jawaban": "A",
-    "pembahasan": "Jawaban Akhir: A. 2 : 3\n\nKonsep & Trik: Gunakan metode selisih silang rata-rata terhadap rata-rata gabungan.\n\nStep by Step:\nRumus: $n_L(\\bar{x}_L - \\bar{x}_G) = n_P(\\bar{x}_G - \\bar{x}_P)$.\n$n_L(7{,}8 - 7{,}5) = n_P(8{,}0 - 7{,}8)$.\n$0{,}3 \\cdot n_L = 0{,}2 \\cdot n_P$.\nPerbandingan: $\\frac{n_L}{n_P} = \\frac{0{,}2}{0{,}3} = \\frac{2}{3} \\implies 2 : 3$.",
     "type": "pg"
   },
   {
@@ -542,11 +480,11 @@ const latihanDasarSumber: LatihanSoal[] = [
     "options": [
       "A. 24",
       "B. 25",
-      "C. 25,75",
+      "C. 26",
       "D. 27"
     ],
     "jawaban": "C",
-    "pembahasan": "Jumlah data $N=3+6+10+11+8+2=40$. Gunakan posisi kuartil $Q_1=\\frac{N+1}{4}=10{,}25$ dan $Q_3=\\frac{3(N+1)}{4}=30{,}75$, dengan interpolasi di antara dua data yang mengapit posisi tersebut.\n\nDari tabel, data ke-10 dan ke-11 bernilai 12, sehingga $Q_1=12$. Data ke-30 bernilai 13 dan data ke-31 bernilai 14, sehingga $Q_3=13+0{,}75(14-13)=13{,}75$.\nJadi, $Q_1+Q_3=12+13{,}75=25{,}75$.",
+    "pembahasan": "Jumlah data $N=3+6+10+11+8+2=40$. Gunakan posisi kuartil $Q_1=\\frac{N+1}{4}=10{,}25$ dan $Q_3=\\frac{3(N+1)}{4}=30{,}75$. Untuk tabel frekuensi tunggal, ambil nilai data pada posisi bulat pertama yang sama dengan atau lebih besar dari posisi kuartil.\n\nFrekuensi kumulatifnya adalah 3, 9, 19, 30, 38, dan 40. Posisi $Q_1=10{,}25$ jatuh pada nilai 12, sehingga $Q_1=12$. Posisi $Q_3=30{,}75$ jatuh pada nilai 14, sehingga $Q_3=14$.\nJadi, $Q_1+Q_3=12+14=26$.",
     "type": "pg"
   },
   {
@@ -591,12 +529,12 @@ const visualBerdasarkanNomorSumber: Record<number, React.ReactNode> = {
   ),
   1: renderTkaStatistikaVisual(1),
   5: renderTkaStatistikaVisual(5),
-  8: "https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto/v1787612146/STATISTIKA_-_LATIHAN_DASAR_-_NO_13_fxctir.png",
   14: renderTkaStatistikaVisual(14),
   15: renderTkaStatistikaVisual(15),
   16: renderTkaStatistikaVisual(16),
   17: renderTkaStatistikaVisual(17),
   18: renderTkaStatistikaVisual(18),
+  19: renderTkaStatistikaVisual(18),
   20: renderTkaStatistikaVisual(20),
   21: renderTkaStatistikaVisual(21),
   22: renderTkaStatistikaVisual(22),
