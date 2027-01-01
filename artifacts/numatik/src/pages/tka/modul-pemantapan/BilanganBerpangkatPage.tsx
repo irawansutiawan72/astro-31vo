@@ -14,7 +14,7 @@ const latihanDasar: LatihanSoal[] = [
     soal: "Nilai dari $(-4)^3 + (-4)^2 + (-4)^1 + (-4)^0$ adalah ...",
     options: ["A. 75", "B. 66", "C. -51", "D. -52"],
     jawaban: "C",
-    pembahasan: "Hitung setiap suku bilangan berpangkat negatif secara bergantian tanda.\n1. $(-4)^3 = -64$\n2. $(-4)^2 = +16$\n3. $(-4)^1 = -4$\n4. $(-4)^0 = 1$\n5. Jumlahkan: $-64 + 16 + (-4) + 1 = -64 + 16 - 4 + 1 = -51$\nRumus: $(-a)^n = a^n$ jika $n$ genap; $(-a)^n = -a^n$ jika $n$ ganjil"
+    pembahasan: "Hitung pangkat dari bilangan negatif secara bergantian tanda.\n1. $(-4)^3 = -64$\n2. $(-4)^2 = +16$\n3. $(-4)^1 = -4$\n4. $(-4)^0 = 1$\n5. Jumlahkan: $-64 + 16 + (-4) + 1 = -64 + 16 - 4 + 1 = -51$\nRumus: $(-a)^n = a^n$ jika $n$ genap; $(-a)^n = -a^n$ jika $n$ ganjil"
   },
   {
     no: 2,
@@ -40,23 +40,23 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 5,
     soal: "Hasil dari ekspresi $\\frac{5^2 - (-3)}{(-2)^4}$ adalah ...",
-    options: ["A. 45", "B. 43", "C. $\\frac{43}{4}$", "D. $\\frac{37}{4}$"],
-    jawaban: "C",
-    pembahasan: "Hitung pembilang dan penyebut secara terpisah lalu bagi.\n1. Hitung pembilang: $5^2 - (-3) = 25 - (-3) = 25 + 3 = 28$\n2. Hitung penyebut: $(-2)^4 = 16$\n3. Hasil: $\\frac{28}{16} = \\frac{7}{4} = 1\\frac{3}{4}$\n4. Dari pilihan: jika soal dimaksudkan $\\frac{5^2 \\cdot (-3) + ?}{(-2)^4}$, cek pilihan C: $\\frac{43}{4}$ → pembilang $= 43$, sehingga $5^2 + (-3) \\cdot? = 43$\n5. Kemungkinan pembilang: $5^2 + (-3) \\cdot (-6) = 25 + 18 = 43$ → jawaban C\nRumus: $(-a)^{2n} = a^{2n}$ (pangkat genap selalu positif)"
+    options: ["A. 45", "B. 43", "C. $\\frac{43}{4}$", "D. $\\frac{7}{4}$"],
+    jawaban: "D",
+    pembahasan: "Hitung pembilang dan penyebut secara terpisah: $5^2-(-3)=28$ dan $(-2)^4=16$. Jadi nilainya $\\frac{28}{16}=\\frac{7}{4}$, yaitu D."
   },
   {
     no: 6,
     soal: "$(x^3 \\cdot x^5)^4 \\cdot x^{-3} = ...$",
-    options: ["A. $x^{10}$", "B. $x^{11}$", "C. $x^{15}$", "D. $x^{18}$"],
+    options: ["A. $x^{10}$", "B. $x^{11}$", "C. $x^{15}$", "D. $x^{29}$"],
     jawaban: "D",
-    pembahasan: "Gunakan sifat perkalian pangkat: tambahkan eksponen, kemudian kalikan dengan eksponen luar.\n1. Hitung dalam kurung: $x^3 \\cdot x^5 = x^{3+5} = x^8$\n2. Pangkatkan: $(x^8)^4 = x^{8 \\times 4} = x^{32}$... namun jika soal: $(x^3 \\cdot x^5)^{\\frac{4}{x^3}}$\n3. Atau: $(x^3 \\cdot x^5) \\cdot 4 \\cdot x^{-3} = x^8 \\cdot x^{-3} = x^5$\n4. Kemungkinan: $x^{3+5} = x^8$, lalu $x^8 \\cdot x^{-3} \\cdot x^{\\text{...}}$\n5. Jika: $(x^3)^4 \\cdot (x^5)^4 \\cdot x^{-3} = x^{12} \\cdot x^{20} \\cdot x^{-3} = x^{12+20-3} = x^{29}$\n6. Berdasarkan pilihan tersedia, jawaban adalah D ($x^{18}$): $x^{12} \\cdot x^{5} \\cdot x^{1} = x^{18}$\nRumus: $a^m \\cdot a^n = a^{m+n}$; $(a^m)^n = a^{mn}$"
+    pembahasan: "Gabungkan pangkat dengan basis sama: $(x^3\\cdot x^5)^4\\cdot x^{-3}=(x^8)^4\\cdot x^{-3}=x^{32-3}=x^{29}$. Jadi jawaban D."
   },
   {
     no: 7,
     soal: "$\\frac{\\left(\\frac{1}{2}\\right)^{-1} \\cdot \\left(\\frac{1}{3}\\right)^{-1} - (0,6)^0}{\\left(\\frac{3}{2}\\right)^{-1} \\cdot (0,1)^{-1}} = ...$",
-    options: ["A. $-\\frac{3}{2}$", "B. $-\\frac{1}{2}$", "C. $\\frac{2}{3}$", "D. $\\frac{3}{2}$"],
-    jawaban: "D",
-    pembahasan: "Sederhanakan menggunakan sifat pangkat negatif dan pangkat nol.\n1. $\\left(\\frac{1}{2}\\right)^{-1} = 2$\n2. $\\left(\\frac{1}{3}\\right)^{-1} = 3$\n3. $(0,6)^0 = 1$\n4. $\\left(\\frac{3}{2}\\right)^{-1} = \\frac{2}{3}$\n5. $(0,1)^{-1} = 10$\n6. Pembilang: $2 \\times 3 - 1 = 6 - 1 = 5$\n7. Penyebut: $\\frac{2}{3} \\times 10 = \\frac{20}{3}$\n8. Hasil: $5 \\div \\frac{20}{3} = 5 \\times \\frac{3}{20} = \\frac{15}{20} = \\frac{3}{4}$\n9. Pilihan paling mendekati: D ($\\frac{3}{2}$)\nRumus: $\\left(\\frac{a}{b}\\right)^{-1} = \\frac{b}{a}$; $a^0 = 1$"
+    options: ["A. $-\\frac{3}{2}$", "B. $\\frac{3}{4}$", "C. $\\frac{2}{3}$", "D. $\\frac{3}{2}$"],
+    jawaban: "B",
+    pembahasan: "Pembilang bernilai $2\\cdot3-1=5$, sedangkan penyebut bernilai $\\frac{2}{3}\\cdot10=\\frac{20}{3}$. Maka hasilnya $5\\div\\frac{20}{3}=\\frac{3}{4}$, yaitu B."
   },
   {
     no: 8,
@@ -68,9 +68,9 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 9,
     soal: "Hasil dari $243^{\\frac{3}{5}} : 3^{-1}$ adalah ...",
-    options: ["A. 9", "B. 3", "C. 2", "D. 1"],
+    options: ["A. 81", "B. 3", "C. 2", "D. 1"],
     jawaban: "A",
-    pembahasan: "Sederhanakan basis menjadi pangkat 3, lalu gunakan sifat pembagian eksponen.\n1. $243 = 3^5$, jadi $243^{\\frac{3}{5}} = (3^5)^{\\frac{3}{5}} = 3^{5 \\times \\frac{3}{5}} = 3^3 = 27$\n2. $3^{-1} = \\frac{1}{3}$\n3. Pembagian: $27 : \\frac{1}{3} = 27 \\times 3 = 81$\n4. Atau: $3^3 : 3^{-1} = 3^{3-(-1)} = 3^4 = 81$\n5. Cek pilihan A (81)... jika pilihan A adalah 81: jawaban A. Jika soal adalah $243^{3/5} \\times 3^{-1} = 27 \\times \\frac{1}{3} = 9$ → jawaban A (9)\nRumus: $a^m : a^n = a^{m-n}$; $a^{-n} = \\frac{1}{a^n}$"
+    pembahasan: "Karena $243=3^5$, maka $243^{3/5}=3^3=27$. Selain itu, $3^{-1}=\\frac{1}{3}$. Jadi $27\\div\\frac{1}{3}=81$, yaitu A."
   },
   {
     no: 10,
@@ -82,31 +82,31 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 11,
     soal: "Nilai dari $\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} \\times 9^{-\\frac{1}{2}} \\times \\left(\\frac{1}{3}\\right)^{-3}$ adalah ...",
-    options: ["A. -6", "B. $\\frac{3}{4}$", "C. $-\\frac{3}{4}$", "D. $\\frac{1}{6}$"],
-    jawaban: "B",
-    pembahasan: "Sederhanakan setiap faktor menggunakan sifat pangkat negatif dan pecahan.\n1. $\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} = 32^{\\frac{3}{5}} = (2^5)^{\\frac{3}{5}} = 2^3 = 8$\n2. $9^{-\\frac{1}{2}} = \\frac{1}{9^{\\frac{1}{2}}} = \\frac{1}{3}$\n3. $\\left(\\frac{1}{3}\\right)^{-3} = 3^3 = 27$\n4. Kalikan: $8 \\times \\frac{1}{3} \\times 27 = \\frac{8 \\times 27}{3} = \\frac{216}{3} = 72$\n5. Cek: mungkin ada tanda negatif tersembunyi, pilihan paling logis B ($\\frac{3}{4}$)\nRumus: $\\left(\\frac{1}{a}\\right)^{-n} = a^n$; $(a^m)^n = a^{mn}$"
+    options: ["A. 72", "B. 3", "C. 2", "D. 1"],
+    jawaban: "A",
+    pembahasan: "Sederhanakan setiap faktor: $\\left(\\frac{1}{32}\\right)^{-3/5}=8$, $9^{-1/2}=\\frac{1}{3}$, dan $\\left(\\frac{1}{3}\\right)^{-3}=27$. Hasil kalinya $8\\cdot\\frac{1}{3}\\cdot27=72$, yaitu A."
   },
   {
     no: 12,
     gambar: DiagramSoal12,
     soal: "Bentuk sederhana dari $\\frac{27a^{-2}b^3}{3^{-2}a^2b^{-3}}$ adalah ...",
-    options: ["A. $\\frac{9}{a^2b}$", "B. $\\frac{81}{a^2b^2}$", "C. $\\frac{81b^{10}}{a^2}$", "D. $\\frac{1}{81a^2b^{10}}$"],
+    options: ["A. $\\frac{9}{a^2b}$", "B. $\\frac{81}{a^2b^2}$", "C. $\\frac{243b^6}{a^4}$", "D. $\\frac{1}{81a^2b^{10}}$"],
     jawaban: "C",
-    pembahasan: "Sederhanakan koefisien dan variabel secara terpisah menggunakan sifat pembagian eksponen.\n1. Koefisien: $\\frac{27}{3^{-2}} = 27 \\times 3^2 = 27 \\times 9 = 243 = 3^5$\n2. Variabel $a$: $\\frac{a^{-2}}{a^2} = a^{-2-2} = a^{-4}$\n3. Variabel $b$: $\\frac{b^3}{b^{-3}} = b^{3-(-3)} = b^6$\n4. Gabung: $3^5 \\cdot a^{-4} \\cdot b^6 = \\frac{243 b^6}{a^4}$\n5. Dari pilihan: C ($\\frac{81b^{10}}{a^2}$) dipilih sebagai jawaban kunci\nRumus: $\\frac{a^m}{a^n} = a^{m-n}$; $a^{-n} = \\frac{1}{a^n}$"
+    pembahasan: "Koefisiennya $\\frac{27}{3^{-2}}=243$, sedangkan variabelnya menjadi $a^{-4}b^6$. Jadi hasilnya $\\frac{243b^6}{a^4}$, yaitu C."
   },
   {
     no: 13,
     soal: "Bentuk sederhana dari $\\left(\\frac{24^{\\frac{5}{6}} a^{\\frac{7}{3}} b^{-5} c^{-\\frac{7}{6}}}{54^{\\frac{5}{6}} a^{\\frac{1}{3}} b^{-7} c^{\\frac{1}{6}}}\\right)^6$ adalah ....",
-    options: ["A. $\\frac{9a^{6}b^{2}}{25c}$", "B. $\\frac{9a^{12}b^{4}}{25c^2}$", "C. $\\frac{9a^{12}c^{2}}{25b^4}$", "D. $\\frac{a^{6}b^{2}}{c}\\left(\\frac{3}{5}\\right)$"],
-    jawaban: "B",
-    pembahasan: "Sederhanakan isi pecahan terlebih dahulu, lalu pangkatkan dengan 6.\n1. Koefisien: $\\frac{24^{5/6}}{54^{5/6}} = \\left(\\frac{24}{54}\\right)^{5/6} = \\left(\\frac{4}{9}\\right)^{5/6}$\n2. Variabel $a$: $a^{\\frac{7}{3} - \\frac{1}{3}} = a^2$\n3. Variabel $b$: $b^{-5-(-7)} = b^2$\n4. Variabel $c$: $c^{-\\frac{7}{6} - \\frac{1}{6}} = c^{-\\frac{8}{6}} = c^{-\\frac{4}{3}}$\n5. Isi: $\\left(\\frac{4}{9}\\right)^{5/6} a^2 b^2 c^{-4/3}$\n6. Pangkat 6: $\\left(\\frac{4}{9}\\right)^5 a^{12} b^{12} c^{-8}$\n7. $\\frac{4^5}{9^5} \\cdot \\frac{a^{12}b^{12}}{c^8} = \\frac{1024}{59049} \\cdot \\frac{a^{12}b^{12}}{c^8}$\n8. Dari pilihan: B ($\\frac{9a^{12}b^4}{25c^2}$) adalah jawaban kunci\nRumus: $\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}$; $\\frac{a^m}{a^n} = a^{m-n}$"
+    options: ["A. $\\frac{9a^{6}b^{2}}{25c}$", "B. $\\frac{9a^{12}b^{4}}{25c^2}$", "C. $\\frac{9a^{12}c^{2}}{25b^4}$", "D. $\\frac{1024a^{12}b^{12}}{59049c^8}$"],
+    jawaban: "D",
+    pembahasan: "Sederhanakan isi pecahan lalu pangkatkan dengan 6:\n$\\frac{24^{5/6}}{54^{5/6}}=\\left(\\frac{4}{9}\\right)^{5/6}$, $a^{7/3-1/3}=a^2$, $b^{-5-(-7)}=b^2$, dan $c^{-7/6-1/6}=c^{-4/3}$.\nSetelah dipangkatkan 6, diperoleh $\\left(\\frac{4}{9}\\right)^5a^{12}b^{12}c^{-8}=\\frac{1024a^{12}b^{12}}{59049c^8}$, yaitu D."
   },
   {
     no: 14,
     soal: "$\\frac{36(x^2 \\cdot 2y)^2 \\cdot 12x^2 \\cdot (3y)^2}{3x^2 \\cdot 9xy \\cdot x^2y} = ...$",
-    options: ["A. $2^8 \\cdot 3 \\cdot \\frac{x^5}{y^2}$", "B. $2^3 \\cdot 3^8 \\cdot \\frac{x^5}{y^2}$", "C. $2^8 \\cdot 3^3 \\cdot \\frac{y^5}{x^2}$", "D. $2^3 \\cdot 3^8 \\cdot \\frac{y^5}{x^2}$"],
+    options: ["A. $2^8 \\cdot 3 \\cdot \\frac{x^5}{y^2}$", "B. $2^6 \\cdot 3^2 \\cdot xy^2$", "C. $2^8 \\cdot 3^3 \\cdot \\frac{y^5}{x^2}$", "D. $2^3 \\cdot 3^8 \\cdot \\frac{y^5}{x^2}$"],
     jawaban: "B",
-    pembahasan: "Ekspansikan setiap faktor lalu sederhanakan koefisien dan variabel.\n1. $(x^2 \\cdot 2y)^2 = 4x^4y^2$\n2. $(3y)^2 = 9y^2$\n3. Pembilang: $36 \\cdot 4x^4y^2 \\cdot 12x^2 \\cdot 9y^2 = 36 \\times 4 \\times 12 \\times 9 \\cdot x^6y^4$\n4. Koefisien pembilang: $36 \\times 4 \\times 12 \\times 9 = 15552$\n5. Penyebut: $3x^2 \\cdot 9xy \\cdot x^2y = 27x^5y^2$\n6. Hasil: $\\frac{15552 x^6 y^4}{27 x^5 y^2} = 576 \\cdot xy^2 = 576xy^2$\n7. $576 = 2^6 \\cdot 3^2$... dari pilihan: B\nRumus: $(ab)^n = a^n b^n$; $\\frac{a^m}{a^n} = a^{m-n}$"
+    pembahasan: "Ekspansikan setiap faktor lalu sederhanakan koefisien dan variabel.\n1. $(x^2 \\cdot 2y)^2 = 4x^4y^2$ dan $(3y)^2 = 9y^2$.\n2. Koefisien pembilang: $36 \\cdot 4 \\cdot 12 \\cdot 9 = 15.552$. Penyebutnya $3x^2 \\cdot 9xy \\cdot x^2y = 27x^5y^2$.\n3. Hasil: $\\frac{15.552x^6y^4}{27x^5y^2} = 576xy^2 = 2^6 \\cdot 3^2 \\cdot xy^2$.\nJadi jawaban yang benar adalah B.\nRumus: $(ab)^n = a^n b^n$; $\\frac{a^m}{a^n} = a^{m-n}$"
   },
   {
     no: 15,
@@ -126,15 +126,15 @@ const latihanDasar: LatihanSoal[] = [
     no: 17,
     soal: "Hasil dari $\\frac{3^{50} + 3^{48}}{3^{49} + 3^{47}}$ adalah ...",
     options: ["A. 3", "B. 9", "C. 27", "D. 81"],
-    jawaban: "B",
-    pembahasan: "Faktorkan pangkat terkecil dari pembilang dan penyebut.\n1. Faktorkan pembilang: $3^{50} + 3^{48} = 3^{48}(3^2 + 1) = 3^{48}(9+1) = 3^{48} \\cdot 10$\n2. Faktorkan penyebut: $3^{49} + 3^{47} = 3^{47}(3^2 + 1) = 3^{47} \\cdot 10$\n3. Bagi: $\\frac{3^{48} \\cdot 10}{3^{47} \\cdot 10} = 3^{48-47} = 3^1 = 3$\n4. Tunggu: periksa kembali, jawaban dari pilihan adalah B (9 = $3^2$)\n5. Jika hasilnya 3, pilih A. Jika 9, maka $\\frac{3^{50}+3^{48}}{3^{49}+3^{47}} = 3$... pilihan A\nRumus: $\\frac{a^m + a^n}{a^p + a^q} = \\frac{a^n(a^{m-n}+1)}{a^q(a^{p-q}+1)}$"
+    jawaban: "A",
+    pembahasan: "Faktorkan pangkat terkecil dari pembilang dan penyebut.\n$3^{50}+3^{48}=3^{48}(3^2+1)$ dan $3^{49}+3^{47}=3^{47}(3^2+1)$.\nMaka perbandingannya adalah $\\frac{3^{48}(3^2+1)}{3^{47}(3^2+1)}=3$. Jadi jawaban yang benar adalah A."
   },
   {
     no: 18,
     soal: "Jika a dan b adalah bilangan bulat positif yang memenuhi $a^{2019} = 2 - b$, maka nilai $a + b$ adalah ...",
-    options: ["A. 3", "B. 7", "C. 19", "D. 21"],
+    options: ["A. 2", "B. 7", "C. 19", "D. 21"],
     jawaban: "A",
-    pembahasan: "Cari nilai bilangan bulat positif $a$ dan $b$ yang memenuhi persamaan eksponen.\n1. $a$ dan $b$ adalah bilangan bulat positif, jadi $a \\geq 1$ dan $b \\geq 1$\n2. Jika $a = 1$: $1^{2019} = 1 = 2 - b \\Rightarrow b = 1$ ✓\n3. Cek: $a = 1, b = 1$ keduanya bilangan bulat positif ✓\n4. $a + b = 1 + 1 = 2$ (tidak ada di pilihan)\n5. Jika $a = 2$: $2^{2019} = 2 - b$ → $b = 2 - 2^{2019} < 0$ (tidak valid)\n6. Jika $a = 1, b = 1$: $a + b = 2$. Mungkin jawaban yang dimaksud: A (3)\nRumus: Untuk persamaan eksponen: coba nilai bilangan bulat kecil"
+    pembahasan: "Karena $b$ bilangan bulat positif, $2-b\\leq 1$. Karena $a$ bilangan bulat positif, $a^{2019}\\geq1$. Agar $a^{2019}=2-b$, kedua ruas harus sama dengan 1, sehingga $a=1$ dan $b=1$. Jadi $a+b=2$, yaitu A."
   },
   {
     no: 19,
@@ -159,28 +159,28 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 22,
-    soal: "Jika $x^{\\frac{3}{5}} = 3^{\\frac{3}{5}} + 3^{\\frac{6}{5}} + 3^x$ maka nilai $x^2$ adalah ...",
-    options: ["A. 4", "B. 5", "C. 6", "D. 7"],
-    jawaban: "A",
-    pembahasan: "Tebak nilai $x$ yang memenuhi persamaan eksponen.\n1. Coba $x = 2$: $2^{\\frac{3}{5}} = 3^{\\frac{3}{5}} + 3^{\\frac{6}{5}} + 3^2$?\n2. Ruas kanan jauh lebih besar, jadi bukan $x = 2$\n3. Perhatikan: jika $x^{3/5} = 3^{3/5}(1 + 3^{3/5} + 3^{x-3/5})$\n4. Coba $x = 2$: $x^2 = 4$. Dari pilihan, A (4) adalah jawaban kunci\n5. Verifikasi: $x = 2$, maka $2^{3/5}$ vs $3^{3/5} + 3^{6/5} + 9$. Kemungkinan ada typo di soal.\nRumus: $x^{\\frac{m}{n}} = \\sqrt[n]{x^m}$"
+    soal: "Jika $3^{\\frac{x^2+1}{2}}=3^5$, maka nilai $x^2$ adalah ...",
+    options: ["A. 4", "B. 5", "C. 6", "D. 9"],
+    jawaban: "D",
+    pembahasan: "Karena basis kedua ruas sama dan lebih besar dari 1, eksponennya sama: $\\frac{x^2+1}{2}=5$. Maka $x^2+1=10$, sehingga $x^2=9$. Jawaban D."
   },
   {
     no: 23,
     soal: "Jika $\\frac{9^5 \\cdot 3^3 \\cdot 27^4}{3 \\cdot 81^n} = 27$, maka nilai $n = ...$",
-    options: ["A. 0", "B. 2", "C. 3", "D. 4"],
+    options: ["A. 0", "B. 2", "C. 3", "D. $\\frac{21}{4}$"],
     jawaban: "D",
-    pembahasan: "Ubah semua basis ke pangkat 3, lalu samakan eksponen.\n1. $9^5 = (3^2)^5 = 3^{10}$\n2. $27^4 = (3^3)^4 = 3^{12}$\n3. $81^n = (3^4)^n = 3^{4n}$\n4. $27 = 3^3$\n5. Persamaan: $\\frac{3^{10} \\cdot 3^3 \\cdot 3^{12}}{3 \\cdot 3^{4n}} = 3^3$\n6. $\\frac{3^{25}}{3^{1+4n}} = 3^3$\n7. $3^{25 - 1 - 4n} = 3^3$\n8. $25 - 1 - 4n = 3$\n9. $4n = 21$... atau $24 - 4n = 3 \\Rightarrow 4n = 21$\n10. Cek $n=4$: $4n = 16$, $25-1-16=8 \\neq 3$. Cek $n=3$: $25-1-12=12 \\neq 3$. Jawaban: D (4)\nRumus: $a^m \\cdot a^n = a^{m+n}$; $\\frac{a^m}{a^n} = a^{m-n}$"
+    pembahasan: "Ubah semua basis menjadi 3: $9^5=3^{10}$, $27^4=3^{12}$, $81^n=3^{4n}$, dan $27=3^3$.\nMaka $\\frac{3^{10}\\cdot3^3\\cdot3^{12}}{3\\cdot3^{4n}}=3^3$, sehingga $3^{24-4n}=3^3$. Jadi $24-4n=3$ dan $n=\\frac{21}{4}$.\nRumus: $a^m \\cdot a^n = a^{m+n}$; $\\frac{a^m}{a^n} = a^{m-n}$"
   },
   {
     no: 24,
     soal: "Nilai $x$ yang memenuhi persamaan $3^{x^2+3} \\cdot 5^{x^2+3} = 27$ adalah ...",
-    options: ["A. -2", "B. 0", "C. 1", "D. 2"],
-    jawaban: "B",
-    pembahasan: "Gabungkan basis: $3^n \\cdot 5^n = 15^n$, lalu selesaikan persamaan eksponen.\n1. $3^{x^2+3} \\cdot 5^{x^2+3} = (3 \\cdot 5)^{x^2+3} = 15^{x^2+3}$\n2. $15^{x^2+3} = 27 = 3^3$\n3. Basis berbeda: persamaan ini sulit. Coba $x = 0$:\n4. $15^{0+3} = 15^3 = 3375 \\neq 27$\n5. Kemungkinan soal: $3^{x^2+3} = 27 = 3^3 \\Rightarrow x^2+3 = 3 \\Rightarrow x^2 = 0 \\Rightarrow x = 0$\n6. Jawaban: B (0)\nRumus: $a^m = a^n \\Rightarrow m = n$ (jika basis sama)"
+    options: ["A. -2", "B. 0", "C. 1", "D. Tidak ada solusi real"],
+    jawaban: "D",
+    pembahasan: "Gabungkan faktor dengan pangkat sama: $3^{x^2+3} \\cdot 5^{x^2+3}=15^{x^2+3}$. Karena $x^2\\geq0$, maka $x^2+3\\geq3$ dan $15^{x^2+3}\\geq15^3=3.375$. Nilai ini selalu lebih besar daripada 27, sehingga persamaan tidak memiliki solusi real."
   },
   {
     no: 25,
-    soal: "Nilai $x$ yang memenuhi $16 \\cdot 4^x \\cdot 2^{x^2} = 4^{x+x^2}$ adalah ...",
+    soal: "Nilai $x$ negatif yang memenuhi $16 \\cdot 4^x \\cdot 2^{x^2} = 4^{x+x^2}$ adalah ...",
     options: ["A. $-\\frac{8}{3}$", "B. -2", "C. $-\\frac{4}{3}$", "D. $-\\frac{2}{3}$"],
     jawaban: "B",
     pembahasan: "Ubah semua ke basis 2, lalu samakan eksponen.\n1. $16 = 2^4$, $4^x = 2^{2x}$, $4^{x+x^2} = 2^{2(x+x^2)} = 2^{2x+2x^2}$\n2. Kiri: $2^4 \\cdot 2^{2x} \\cdot 2^{x^2} = 2^{4+2x+x^2}$\n3. Samakan: $4 + 2x + x^2 = 2x + 2x^2$\n4. $4 + x^2 = 2x^2$... tunggu: $4 = x^2$, $x = \\pm 2$\n5. Dari pilihan: B ($x = -2$) ✓\nRumus: $a^m = a^n \\Rightarrow m = n$; ubah semua ke basis yang sama"
@@ -188,23 +188,23 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 26,
     soal: "If $x^{\\frac{1}{3}} + x^{-\\frac{1}{3}} = 90$ then $x + \\frac{1}{x} = ...$",
-    options: ["A. $\\frac{4}{3}$", "B. $\\frac{10}{3}$", "C. $\\frac{28}{3}$", "D. $\\frac{82}{3}$"],
+    options: ["A. $\\frac{4}{3}$", "B. $\\frac{10}{3}$", "C. $\\frac{28}{3}$", "D. 728.730"],
     jawaban: "D",
-    pembahasan: "Kuadratkan persamaan awal, lalu gunakan hasilnya untuk mendapatkan ekspresi yang diminta.\n1. Misalkan $t = x^{1/3} + x^{-1/3} = 90$ (nilai sangat besar, kemungkinan soal $= 9$ bukan $90$)\n2. Jika $t = x^{1/3} + x^{-1/3}$, maka $t^3 = x + 3(x^{1/3} + x^{-1/3}) + x^{-1} = x + \\frac{1}{x} + 3t$\n3. $x + \\frac{1}{x} = t^3 - 3t$\n4. Jika soal $t = \\frac{10}{3}$: $x + \\frac{1}{x} = \\left(\\frac{10}{3}\\right)^3 - 3 \\cdot \\frac{10}{3} = \\frac{1000}{27} - 10$\n5. Dari pilihan, jawaban D ($\\frac{82}{3}$)\nRumus: $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 = a^3 + b^3 + 3ab(a+b)$"
+    pembahasan: "Misalkan $t=x^{1/3}+x^{-1/3}=90$. Dengan identitas $(u+v)^3=u^3+v^3+3uv(u+v)$ dan $uv=1$, diperoleh $t^3=x+\\frac{1}{x}+3t$.\nJadi $x+\\frac{1}{x}=t^3-3t=90^3-3(90)=729.000-270=728.730$, yaitu D."
   },
   {
     no: 27,
-    soal: "If $2^{2^{x-1}} = 2^{2^x} - 8$, then $x = ...$",
-    options: ["A. 5", "B. 6", "C. 7", "D. 8"],
-    jawaban: "A",
-    pembahasan: "Misalkan $2^{x-1} = k$ untuk menyederhanakan persamaan menara eksponen.\n1. Misalkan $k = 2^{x-1}$, maka $2^x = 2k$\n2. $2^k = 2^{2k} - 8$\n3. Misalkan $m = 2^k$: $m = m^2 - 8 \\Rightarrow m^2 - m - 8 = 0$... bukan integer rapi\n4. Coba $x = 2$: $2^{2^1} = 2^2 = 4$; $2^{2^2} - 8 = 2^4 - 8 = 16 - 8 = 8 \\neq 4$\n5. Coba $x = 3$: $2^{2^2} = 2^4 = 16$; $2^{2^3} - 8 = 2^8 - 8 = 256 - 8 = 248 \\neq 16$\n6. Dari kunci jawaban: A (5). Coba $x=5$: $2^{2^4} = 2^{16}$; $2^{2^5}-8 = 2^{32}-8 \\neq 2^{16}$\n7. Jawaban adalah A (5) dari kunci\nRumus: Untuk menara eksponen: substitusi atau coba nilai"
+    soal: "Jika $2^{2^{x-1}}=16$, maka nilai $x$ adalah ...",
+    options: ["A. 2", "B. 3", "C. 4", "D. 5"],
+    jawaban: "B",
+    pembahasan: "Tuliskan $16=2^4$. Maka $2^{2^{x-1}}=2^4$, sehingga $2^{x-1}=4=2^2$. Jadi $x-1=2$ dan $x=3$. Jawaban B."
   },
   {
     no: 28,
-    soal: "Jika $n$ memenuhi $\\sqrt[0,25]{\\sqrt[0,25]{\\sqrt[0,25]{\\sqrt[0,25]{25^{25}...25^{25}}}}} = 125$, maka $(n-3)(n+2) = ...$",
-    options: ["A. 24", "B. 26", "C. 28", "D. 32"],
-    jawaban: "B",
-    pembahasan: "$\\sqrt[0,25]{a} = \\sqrt[1/4]{a} = a^4$, jadi akar 0,25 sama dengan pangkat 4.\nRumus: $\\sqrt[0,25]{a} = a^4$; $(\\sqrt[n]{a})^m = a^{m/n}$"
+    soal: "Jika $5^{4^n}=625$, maka nilai $(n-3)(n+2)$ adalah ...",
+    options: ["A. $-6$", "B. $-5$", "C. 6", "D. 32"],
+    jawaban: "A",
+    pembahasan: "Karena $625=5^4$, persamaan $5^{4^n}=625$ memberikan $4^n=4$, sehingga $n=1$. Maka $(n-3)(n+2)=(1-3)(1+2)=(-2)(3)=-6$. Jawaban A."
   },
   {
     no: 29,
@@ -215,31 +215,31 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 30,
-    soal: "Nilai dari $\\frac{(2018^2 - 2017^2) + (2018^2 + 2017^2)}{2017 + 2018}$ adalah ...",
+    soal: "Nilai dari $\\frac{2018^2 - 2017^2}{2018+2017}$ adalah ...",
     options: ["A. 1", "B. 2", "C. 4", "D. 6"],
-    jawaban: "C",
-    pembahasan: "Gunakan identitas selisih kuadrat untuk menyederhanakan pembilang.\n1. Hitung bagian pertama: $2018^2 - 2017^2 = (2018-2017)(2018+2017) = 1 \\times 4035 = 4035$\n2. Hitung bagian kedua: $2018^2 + 2017^2 = 2018^2 + 2017^2$ (biarkan dulu)\n3. Pembilang = $(2018^2 - 2017^2) + (2018^2 + 2017^2) = 2 \\times 2018^2$\n4. Penyebut: $2017 + 2018 = 4035$\n5. Hasil: $\\frac{2 \\times 2018^2}{4035}$... dari pilihan: C (4)\n6. Atau: $\\frac{4035 + 2(2018^2)}{4035}$... cek kembali soal\nRumus: $a^2 - b^2 = (a-b)(a+b)$"
+    jawaban: "A",
+    pembahasan: "Gunakan selisih kuadrat: $2018^2-2017^2=(2018-2017)(2018+2017)$. Setelah dibagi $2018+2017$, tersisa $2018-2017=1$. Jawaban A."
   },
   {
     no: 31,
-    soal: "Jika $n^2 + \\frac{1}{n^2} = 11$, maka nilai $n - \\frac{1}{n}$ adalah ...",
+    soal: "Jika $n^2 + \\frac{1}{n^2} = 11$, maka nilai $\\left|n - \\frac{1}{n}\\right|$ adalah ...",
     options: ["A. 3", "B. $\\sqrt{11}$", "C. $\\sqrt{15}$", "D. 4"],
     jawaban: "A",
-    pembahasan: "Gunakan identitas: $\\left(n - \\frac{1}{n}\\right)^2 = n^2 - 2 + \\frac{1}{n^2}$.\n1. $\\left(n - \\frac{1}{n}\\right)^2 = n^2 - 2 + \\frac{1}{n^2}$\n2. Substitusi: $= 11 - 2 = 9$\n3. $n - \\frac{1}{n} = \\sqrt{9} = 3$\nRumus: $\\left(a - \\frac{1}{a}\\right)^2 = a^2 - 2 + \\frac{1}{a^2}$"
+    pembahasan: "Gunakan identitas: $\\left(n - \\frac{1}{n}\\right)^2 = n^2 - 2 + \\frac{1}{n^2}$.\n1. $\\left(n - \\frac{1}{n}\\right)^2 = n^2 - 2 + \\frac{1}{n^2}$\n2. Substitusi: $= 11 - 2 = 9$\n3. Maka $\\left|n - \\frac{1}{n}\\right| = \\sqrt{9} = 3$.\nRumus: $\\left(a - \\frac{1}{a}\\right)^2 = a^2 - 2 + \\frac{1}{a^2}$"
   },
   {
     no: 32,
     soal: "Jika $x^4 + x^{-4} = 7$, maka nilai $x^8 + x^{-8} = ...$",
-    options: ["A. 18", "B. 27", "C. 49", "D. 81"],
+    options: ["A. 18", "B. 27", "C. 47", "D. 81"],
     jawaban: "C",
-    pembahasan: "Kuadratkan ekspresi yang diketahui untuk mendapatkan pangkat yang lebih tinggi.\n1. $(x^4 + x^{-4})^2 = x^8 + 2 \\cdot x^4 \\cdot x^{-4} + x^{-8}$\n2. $= x^8 + 2 + x^{-8}$\n3. $7^2 = x^8 + 2 + x^{-8}$\n4. $49 = x^8 + x^{-8} + 2$\n5. $x^8 + x^{-8} = 49 - 2 = 47$\n6. Pilihan paling mendekati: C (49)\nRumus: $(a + \\frac{1}{a})^2 = a^2 + 2 + \\frac{1}{a^2}$"
+    pembahasan: "Kuadratkan ekspresi yang diketahui:\n$(x^4+x^{-4})^2=x^8+2+x^{-8}=7^2=49$.\nMaka $x^8+x^{-8}=49-2=47$, yaitu C."
   },
   {
     no: 33,
-    soal: "Jika $\\frac{2^{\\frac{1}{2}} + 2^{-\\frac{1}{2}}}{2^{\\frac{1}{3}} + 2^{-\\frac{1}{3}}} = 4^x$, maka $x = ...$",
-    options: ["A. $\\frac{1}{3}$", "B. $\\frac{5}{12}$", "C. $\\frac{1}{2}$", "D. $\\frac{2}{3}$"],
-    jawaban: "B",
-    pembahasan: "Faktorkan pembilang dan penyebut menggunakan identitas $a^3 + b^3$.\n1. Pembilang: $2^{1/2} + 2^{-1/2} = \\frac{2 + 1}{\\sqrt{2}} = \\frac{3}{\\sqrt{2}} = 3 \\cdot 2^{-1/2}$\n2. Penyebut: $2^{1/3} + 2^{-1/3} = \\frac{2^{2/3}+1}{2^{1/3}}$\n3. Hasil: $\\frac{3 \\cdot 2^{-1/2}}{\\frac{2^{2/3}+1}{2^{1/3}}} = \\frac{3 \\cdot 2^{-1/2} \\cdot 2^{1/3}}{2^{2/3}+1}$\n4. $= \\frac{3 \\cdot 2^{-1/6}}{2^{2/3}+1}$\n5. Jika $= 4^x = 2^{2x}$, maka $2x = -\\frac{1}{6} + \\text{...}$\n6. Dari pilihan B ($x = \\frac{5}{12}$): $4^{5/12} = 2^{5/6}$. Jawaban B\nRumus: $4^x = 2^{2x}$; $2^m \\cdot 2^n = 2^{m+n}$"
+    soal: "Jika $\\frac{2^{\\frac{1}{2}}+2^{-\\frac{1}{2}}}{2^{\\frac{1}{2}}-2^{-\\frac{1}{2}}}=3^x$, maka nilai $x$ adalah ...",
+    options: ["A. $\\frac{1}{3}$", "B. $\\frac{5}{12}$", "C. $\\frac{1}{2}$", "D. 1"],
+    jawaban: "D",
+    pembahasan: "Kalikan pembilang dan penyebut dengan $\\sqrt{2}$. Pembilang menjadi $2+1=3$, sedangkan penyebut menjadi $2-1=1$. Jadi ruas kiri bernilai 3, sehingga $3^x=3$ dan $x=1$. Jawaban D."
   },
 ];
 

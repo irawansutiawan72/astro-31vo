@@ -1,9 +1,8 @@
 import { pickLang } from "@/lib/pickLang";
+import type { Language } from "@/contexts/LanguageContext";
 import React, { useState, useEffect } from "react";
 import { InlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
-
-type Language = "id" | "en" | "ja";
 
 interface PatternConfig {
   label: string;

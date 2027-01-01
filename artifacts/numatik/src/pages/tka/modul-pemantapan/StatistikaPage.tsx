@@ -256,9 +256,9 @@ const latihanDasarSumber: LatihanSoal[] = [
     "jawabanBS": [
       "B",
       "B",
-      "B"
+      "S"
     ],
-    "pembahasan": "Jawaban Akhir: Pernyataan 1 Benar; Pernyataan 2 Benar; Pernyataan 3 Benar.\n\nStep by Step:\nTotal siswa = $2 + 3 + 8 + 5 + 6 + 1 = 25$ orang.\nModus: frekuensi terbanyak adalah 8 (nilai 70). Median: data ke-13 adalah nilai 70. Maka modus = median = 70.\nJangkauan: $100 - 50 = 50$.\nRata-rata: $\\frac{(50\\times2)+(60\\times3)+(70\\times8)+(80\\times5)+(90\\times6)+(100\\times1)}{25} = \\frac{1.875}{25} = 75$."
+    "pembahasan": "Jawaban Akhir: Pernyataan 1 dan 2 Benar; Pernyataan 3 Salah.\n\nStep by Step:\nTotal siswa = $2 + 3 + 8 + 5 + 6 + 1 = 25$ orang.\nModus: frekuensi terbanyak adalah 8 (nilai 70). Median: data ke-13 adalah nilai 70. Maka modus = median = 70.\nJangkauan: $100 - 50 = 50$.\nRata-rata: $\\frac{(50\\times2)+(60\\times3)+(70\\times8)+(80\\times5)+(90\\times6)+(100\\times1)}{25} = \\frac{1.880}{25} = 75{,}2$, bukan 75."
   },
   {
     "no": 5,
@@ -278,13 +278,7 @@ const latihanDasarSumber: LatihanSoal[] = [
   },
   {
     "no": 6,
-    "soal": "Dalam sebuah kelas, nilai rata-rata siswa putra adalah 7,2, sedangkan rata-rata kelompok putri adalah 8,1. Jika nilai rata-rata kelas adalah 7,5, maka perbandingan banyak putra dan siswa putri adalah ...",
-    "options": [
-      "A. 2 : 1",
-      "B. 1 : 2",
-      "C. 1 : 3",
-      "D. 2 : 3"
-    ],
+    "soal": "Dalam sebuah kelas, nilai rata-rata siswa putra adalah 7,2, sedangkan rata-rata kelompok putri adalah 8,1. Jika nilai rata-rata kelas adalah 7,5, tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     "type": "pgkbs",
     "pernyataan": [
       "Perbandingan banyak siswa putra dan putri adalah 2 : 1.",
@@ -296,18 +290,11 @@ const latihanDasarSumber: LatihanSoal[] = [
       "B",
       "S"
     ],
-    "jawaban": "A",
     "pembahasan": "Gunakan rumus rata-rata gabungan: $\\bar{x}_{gab} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}$. Buat persamaan dan cari perbandingan $n_1 : n_2$.\n\nMisal banyak putra = $x$, putri = $y$\n$\\frac{7{,}2x + 8{,}1y}{x+y} = 7{,}5$\n$7{,}2x + 8{,}1y = 7{,}5x + 7{,}5y$\n$0{,}6y = 0{,}3x \\Rightarrow \\frac{x}{y} = 2$\nRasio putra : putri = 2 : 1\n\nPada masalah rata-rata gabungan, jika rata-rata gabungan lebih dekat ke salah satu kelompok, kelompok itu lebih banyak.\n\nPerbandingan siswa putra dan putri = 2 : 1."
   },
   {
     "no": 7,
-    "soal": "Rata-rata nilai remedial 20 siswa adalah 7, rata-rata nilai siswa laki-laki adalah 6 dan rata-rata nilai siswa perempuan adalah 8,5. Selisih banyak siswa laki-laki dan perempuan adalah ...",
-    "options": [
-      "A. 8",
-      "B. 6",
-      "C. 4",
-      "D. 3"
-    ],
+    "soal": "Rata-rata nilai remedial 20 siswa adalah 7, rata-rata nilai siswa laki-laki adalah 6 dan rata-rata nilai siswa perempuan adalah 8,5. Pilih semua pernyataan yang benar.",
     "type": "pgk",
     "pernyataan": [
       "Banyak siswa laki-laki adalah 12 orang.",
@@ -320,7 +307,6 @@ const latihanDasarSumber: LatihanSoal[] = [
       1,
       2
     ],
-    "jawaban": "C",
     "pembahasan": "Buat sistem persamaan: L + P = 20 dan persamaan rata-rata gabungan. Cari masing-masing, lalu hitung selisihnya.\n\nL + P = 20, rata-rata gabungan 7\n$6L + 8{,}5P = 20 \\times 7 = 140$\nSubstitusi $L = 20 - P$:\n$6(20-P) + 8{,}5P = 140$\n$2{,}5P = 20 \\Rightarrow P = 8$, $L = 12$\nSelisih = 12 − 8 = 4\n\nSelisih L − P = 4. Periksa: rata-rata gabungan mendekati 6 (rata-rata laki-laki) → laki-laki lebih banyak.\n\nSelisih banyak siswa laki-laki dan perempuan = 4 orang."
   },
   {
@@ -429,12 +415,6 @@ const latihanDasarSumber: LatihanSoal[] = [
   {
     "no": 16,
     "soal": "Diagram garis menunjukkan harga sebuah mobil dari tahun 2015 sampai 2019 dalam juta rupiah.\n[DIAGRAM]\nPilih semua pernyataan yang benar.",
-    "options": [
-      "A. Rp 2.500.000,00",
-      "B. Rp 5.000.000,00",
-      "C. Rp 5.500.000,00",
-      "D. Rp 7.500.000,00"
-    ],
     "type": "pgk",
     "pernyataan": [
       "Penyusutan harga antara tahun 2015 dan 2016 adalah Rp7.500.000,00.",
@@ -445,10 +425,10 @@ const latihanDasarSumber: LatihanSoal[] = [
     "jawabanPGK": [
       0,
       1,
+      2,
       3
     ],
-    "jawaban": "D",
-    "pembahasan": "Dari diagram, harga pada 2015 adalah Rp110.000.000 dan pada 2016 Rp102.500.000.\n\nPenyusutan = $110-102{,}5=7{,}5$ juta rupiah. Persentasenya terhadap harga 2015 = $\\frac{7{,}5}{110}\\times100\\%\\approx6{,}8\\%$.\n\nJadi pernyataan 1, 2, dan 4 benar; pernyataan 3 salah."
+    "pembahasan": "Dari diagram, harga pada 2015 adalah Rp110.000.000 dan pada 2016 Rp102.500.000.\n\nPenyusutan = $110-102{,}5=7{,}5$ juta rupiah. Persentasenya terhadap harga 2015 = $\\frac{7{,}5}{110}\\times100\\%\\approx6{,}8\\%$.\n\nJadi pernyataan 1, 2, 3, dan 4 benar."
   },
   {
     "no": 17,

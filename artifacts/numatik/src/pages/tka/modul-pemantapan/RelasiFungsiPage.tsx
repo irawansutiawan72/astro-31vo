@@ -88,7 +88,7 @@ const materiSections: MateriSection[] = [
     heading: "A. Relasi",
     content: `Relasi dari himpunan A ke himpunan B adalah hubungan yang memasangkan anggota himpunan A dengan anggota himpunan B.
 
-Misal himpunan A = {1, 2, 4} dan himpunan B = {(1, 1), (1, 2), (1, 4), (2, 2), (2, 4), (4, 4)} mempunyai relasi bahwa himpunan A merupakan faktor dari himpunan B. Relasi himpunan A dan himpunan B dapat dinyatakan dalam tiga cara yaitu Diagram Panah, Pasangan Berurutan dan Diagram Kartesius.
+Misalkan $A=\\{1,2,4\\}$ dan $B=\\{2,3,4\\}$. Relasi “faktor dari” memasangkan setiap anggota A yang merupakan faktor dari anggota B. Himpunan pasangan berurutannya adalah $\\{(1,2),(1,3),(1,4),(2,2),(2,4),(4,4)\\}$. Relasi dapat dinyatakan dengan diagram panah, himpunan pasangan berurutan, atau diagram Kartesius.
 
 1. Diagram panah
 [IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/v1787457532/fungsi_1_k1ufmz.png]
@@ -98,18 +98,18 @@ Misal himpunan A = {1, 2, 4} dan himpunan B = {(1, 1), (1, 2), (1, 4), (2, 2), (
   },
   {
     heading: "B. Domain, Kodomain, Range",
-    content: `1. Domain adalah daerah asal atau himpunan yang memuat elemen pertama himpunan pasangan berurut fungsi f.
+    content: `1. Domain adalah himpunan asal, yaitu himpunan semua masukan fungsi.
 
-2. Kodomain adalah daerah himpunan kawan, atau himpunan yang memuat elemen kedua himpunan pasangan berurut fungsi f.
+2. Kodomain adalah himpunan kawan atau himpunan tujuan fungsi.
 
-3. Range adalah daerah hasil, atau himpunan semua anggota himpunan B yang memiliki pasangan anggota himpunan A.
+3. Range adalah himpunan hasil fungsi, yaitu anggota kodomain yang benar-benar menjadi pasangan dari anggota domain.
 
 Contoh:
 [IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/v1787459648/3333_fscqnp.png]
 Tentukan Domain, Kodomain dan Range pada diagram panah berikut.
 - Dari diagram panah tersebut didapat domainnya adalah $D_f = \\{a, b, c, d, e\\}$.
 - Dari diagram panah tersebut didapat kodomainnya adalah $K_f = \\{1, 2, 3, 4, 5\\}$.
-- Dari diagram panah tersebut didapat range nya adalah $R_f = \\{1, 4, 5\\}$.`,
+- Dari diagram panah tersebut, range-nya adalah $R_f = \\{1, 4, 5\\}$.`,
   },
   {
     heading: "C. Fungsi (Pemetaan)",
@@ -121,13 +121,12 @@ Syarat fungsi:
 
 Jika himpunan A adalah Domain (daerah asal) dan himpunan B adalah kodomain (daerah kawan) maka relasi himpunan A ke himpunan B merupakan fungsi saat anggota domain mempunyai pasangan tepat satu pada kodomain.
 
-[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_3_s3dn3h.png]
 [CENTER:Contoh fungsi]
-Relasi himpunan A ke himpunan B di atas adalah contoh relasi yang merupakan fungsi karena anggota pada domain (daerah asal) A mempunyai pasangan tepat satu di kodomain (daerah kawan) B, yaitu {(a, y), (b, z), (c, z)}. Pada diagram panah di atas kita peroleh Range (daerah hasil) yaitu {y, z}
+Relasi dari $A=\\{a,b,c\\}$ ke $B=\\{x,y,z\\}$ yang dinyatakan oleh $\\{(a,y),(b,z),(c,z)\\}$ merupakan fungsi karena setiap anggota domain memiliki tepat satu pasangan. Range-nya adalah $\\{y,z\\}$.
 
 [IMAGE_ROW:https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_3_s3dn3h.png|https://res.cloudinary.com/s4ge6not/image/upload/v1787457531/download_2_rjpvf9.png]
 [CENTER:Contoh bukan fungsi]
-Relasi himpunan A ke himpunan B di atas adalah contoh relasi yang bukan fungsi karena pada relasi yang pertama anggota pada domain A ada yang mempunyai pasangan di kodomain B lebih dari satu, yaitu {(b, x)} dan {(b, z)} dan pada relasi kedua ada satu anggota domain yaitu b yang tidak memiliki pasangan.
+Kedua diagram di atas bukan fungsi. Pada diagram pertama, anggota domain $b$ memiliki dua pasangan, $x$ dan $z$. Pada diagram kedua, anggota domain $b$ tidak memiliki pasangan.
 
 Jika himpunan A banyak anggota adalah n(A) dan himpunan B banyak anggota adalah n(B), maka banyaknya fungsi (pemetaan) yang dapat terjadi dapat kita hitung dengan rumus:
 [FORMULABOX:Rumus Banyak Fungsi|$n(A \\to B) = n(B)^{n(A)}$|$n(B \\to A) = n(A)^{n(B)}$]`,
@@ -153,11 +152,11 @@ Misalkan domain $A = \\{a, b, c\\}$ dan kodomain $B = \\{1, 2, 3\\}$. Enam kores
   },
   {
     heading: "E. Rumus Fungsi $f(x)$",
-    content: `Notasi rumus fungsi $f: x \\to ax + b$ dapat ditulis kedalam bentuk $f(x) = ax + b$. Dimana untuk $f(x) = ax + b$ maka $f(k) = ak + b$`,
+    content: `Fungsi linear dapat ditulis dalam bentuk $f(x)=ax+b$. Untuk masukan $k$, nilai fungsinya adalah $f(k)=ak+b$.`,
   },
   {
-    heading: "F. Notasi Fungsi Dan Nilai Fungsi",
-    content: `Notasi fungsi umumnya ditulis dalam bentuk $f: x \\to y$ atau $f: x \\to f(x)$ menjadi $f(x) = y$, dibaca "fungsi f memetakan x ke y". $f(x)$ merupakan hasil peta bayangan dari x.
+    heading: "F. Notasi Fungsi dan Nilai Fungsi",
+    content: `Notasi fungsi dapat ditulis $f:x\\to y$ atau $f:x\\to f(x)$, dengan $f(x)=y$. Notasi $f(x)$ menyatakan hasil pemetaan masukan $x$.
 
 Untuk nilai fungsi dari suatu domain, hasil yang diperoleh disebut juga daerah hasil (range).
 
@@ -204,7 +203,7 @@ Relasi yang paling tepat dari himpunan $A$ ke himpunan $B$ adalah ....`,
       "A. Kelipatan dari",
       "B. Faktor dari",
       "C. Lebih dari",
-      "D. Kurang dari",
+      "D. Sama dengan",
     ],
     jawaban: "B",
     pembahasan: `Periksa anggota pertama pada setiap pasangan. Bilangan $2$ merupakan faktor dari $6$, $10$, dan $12$. Bilangan $3$ merupakan faktor dari $6$, $12$, dan $15$. Bilangan $5$ merupakan faktor dari $10$ dan $15$.
@@ -264,7 +263,7 @@ Jawaban benar: pernyataan 1, 2, dan 3.`,
   {
     no: 5,
     type: "pgkbs",
-    soal: `Diketahui himpunan $A=\\{x\\mid 2<x\\le 6,\\ x\\in\\text{bilangan bulat}\\}$ dan himpunan $B=\\{x\\mid 5\\le x\\le 20,\\ x\\in\\text{bilangan bulat}\\}$. Relasi $f$ dari himpunan $A$ ke himpunan $B$ dirumuskan dengan $f(x)=3x-1$.
+    soal: `Diketahui himpunan $A=\\{x\\mid 2<x\\le 6,\\ x\\in\\mathbb{Z}\\}$ dan himpunan $B=\\{x\\mid 5\\le x\\le 20,\\ x\\in\\mathbb{Z}\\}$. Relasi $f$ dari himpunan $A$ ke himpunan $B$ dirumuskan dengan $f(x)=3x-1$.
 
 Tentukan Benar atau Salah untuk setiap pernyataan berikut.`,
     pernyataan: [
@@ -310,7 +309,7 @@ Ketiga pernyataan benar.`,
   {
     no: 7,
     type: "pgk",
-    soal: `Di sebuah klub renang, ukuran papan renang ditentukan dengan rumus $\\text{Ukuran Papan}=\\text{Tinggi Badan}-115$. Aris memiliki tinggi badan 165 cm, Bella 158 cm, Candra 170 cm, dan Dina 162 cm. Pilih semua pernyataan yang benar!`,
+    soal: `Di sebuah klub renang, ukuran papan renang ditentukan dengan rumus $U=H-115$, dengan $U$ ukuran papan dan $H$ tinggi badan dalam sentimeter. Aris memiliki tinggi badan 165 cm, Bella 158 cm, Candra 170 cm, dan Dina 162 cm. Pilih semua pernyataan yang benar!`,
     pernyataan: [
       "Ukuran papan renang Aris adalah 50 cm.",
       "Ukuran papan renang Bella adalah 43 cm.",
@@ -318,7 +317,7 @@ Ketiga pernyataan benar.`,
       "Ukuran papan renang Dina adalah 47 cm.",
     ],
     jawabanPGK: [0, 1, 2, 3],
-    pembahasan: `Gunakan rumus $\\text{Ukuran Papan}=\\text{Tinggi Badan}-115$ untuk setiap siswa:
+    pembahasan: `Gunakan rumus $U=H-115$ untuk setiap siswa:
 
 Aris: $165-115=50$ cm.
 Bella: $158-115=43$ cm.
@@ -422,10 +421,89 @@ const diagramLatihanNo3 = (
   </svg>
 );
 
+const diagramPilihanRelasiA = (
+  <svg
+    viewBox="0 0 410 200"
+    role="img"
+    aria-label="Diagram pilihan A: anggota domain 3 tidak memiliki pasangan"
+    className="mx-auto my-2 h-auto w-full max-w-sm rounded-lg border border-border bg-background p-3 text-foreground"
+  >
+    <defs>
+      <marker id="relasi-option-a-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+    <text x="100" y="20" textAnchor="middle" fontSize="15" fontWeight="bold">A</text>
+    <text x="300" y="20" textAnchor="middle" fontSize="15" fontWeight="bold">B</text>
+    <ellipse cx="100" cy="106" rx="45" ry="78" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <ellipse cx="300" cy="106" rx="45" ry="78" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M 124 65 Q 205 65 276 80" fill="none" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#relasi-option-a-arrow)" />
+    <path d="M 124 105 Q 205 105 276 130" fill="none" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#relasi-option-a-arrow)" />
+    <text x="88" y="70" textAnchor="end" fontSize="14">1</text>
+    <text x="88" y="110" textAnchor="end" fontSize="14">2</text>
+    <text x="88" y="150" textAnchor="end" fontSize="14">3</text>
+    <text x="312" y="85" fontSize="14">x</text>
+    <text x="312" y="135" fontSize="14">y</text>
+  </svg>
+);
+
+const diagramTkaFungsi = (
+  <svg
+    viewBox="0 0 600 250"
+    role="img"
+    aria-label="Tiga diagram relasi: diagram pertama memiliki anggota domain tanpa pasangan, diagram kedua memiliki anggota domain dengan dua pasangan, dan diagram ketiga merupakan fungsi"
+    className="mx-auto my-2 h-auto w-full max-w-3xl rounded-lg border border-border bg-background p-2 text-foreground"
+  >
+    <defs>
+      <marker id="tka-fungsi-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+    {[0, 1, 2].map((diagram) => {
+      const offset = diagram * 200;
+      const arrows = diagram === 0
+        ? [[5, 155], [13, 75], [17, 195]]
+        : diagram === 1
+          ? [[5, 75], [9, 155], [13, 115], [13, 195], [17, 75]]
+          : [[5, 115], [9, 75], [13, 195], [17, 155]];
+      return (
+        <g key={diagram}>
+          <rect x={offset + 3} y="3" width="194" height="244" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />
+          <text x={offset + 100} y="20" textAnchor="middle" fontSize="13" fontWeight="bold">Diagram {diagram + 1}</text>
+          <text x={offset + 50} y="47" textAnchor="middle" fontSize="12" fontWeight="bold">A</text>
+          <text x={offset + 150} y="47" textAnchor="middle" fontSize="12" fontWeight="bold">B</text>
+          <ellipse cx={offset + 50} cy="145" rx="34" ry="87" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <ellipse cx={offset + 150} cy="145" rx="34" ry="87" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          {arrows.map(([from, to], index) => {
+            const fromY = from === 5 ? 75 : from === 9 ? 115 : from === 13 ? 155 : 195;
+            const controlY = (fromY + to) / 2 + (index % 2 === 0 ? -6 : 6);
+            return (
+              <path
+                key={`${from}-${to}-${index}`}
+                d={`M ${offset + 66} ${fromY} Q ${offset + 108} ${controlY} ${offset + 134} ${to}`}
+                fill="none"
+                stroke="#f59e0b"
+                strokeWidth="1.5"
+                markerEnd="url(#tka-fungsi-arrow)"
+              />
+            );
+          })}
+          {[["5", 75], ["9", 115], ["13", 155], ["17", 195]].map(([label, y]) => (
+            <text key={label} x={offset + 45} y={Number(y) + 4} textAnchor="end" fontSize="11">{label}</text>
+          ))}
+          {[["p", 75], ["q", 115], ["r", 155], ["s", 195]].map(([label, y]) => (
+            <text key={label} x={offset + 155} y={Number(y) + 4} fontSize="11">{label}</text>
+          ))}
+        </g>
+      );
+    })}
+  </svg>
+);
+
 const latihanDasar: LatihanSoal[] = [
-  { no: 2, soal: "Himpunan pasangan berurut berikut: (2, 4), (2, 10), (2, 12), (3, 12), (5, 10), merupakan relasi dari A = {1, 2, 3, 5} ke B = {4, 7, 10, 12}. Relasi yang menghasilkan himpunan pasangan berurut itu adalah ...", options: ["A. Faktor dari", "B. Kelipatan dari", "C. Kurang dari", "D. Hasil kali dari"], jawaban: "A", pembahasan: "Cek pasangan berurutan:\n(2, 4): 2 adalah faktor dari 4 ✓\n(2, 10): 2 adalah faktor dari 10 ✓\n(2, 12): 2 adalah faktor dari 12 ✓\n(3, 12): 3 adalah faktor dari 12 ✓\n(5, 10): 5 adalah faktor dari 10 ✓\nRelasi: 'faktor dari' → Jawaban A" },
-  { no: 3, soal: "Perhatikan gambar diagram panah berikut.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_auto,dpr_auto,c_limit/v1793867379/Gemini_Generated_Image_rfo6dqrfo6dqrfo6_pqq5a6.jpg]\n[DIAGRAM]\nHimpunan daerah kawan (kodomain) dari diagram panah di atas adalah ...", options: ["A. {1, 2, 3, 4, 5}", "B. {1, 2, 3, 4}", "C. {1, 4, 9, 10}", "D. {5}"], jawaban: "A", pembahasan: "Kodomain adalah himpunan SEMUA anggota di sisi kanan diagram panah (B), bukan hanya yang menjadi pasangan.\nJika sisi kanan diagram terdiri dari {1,2,3,4,5}, maka kodomain = {1,2,3,4,5}\nRange (daerah hasil) hanya yang dipasangkan, namun kodomain adalah seluruh himpunan kawan.\nJawaban A" },
-  { no: 4, soal: "Diagram panah di bawah ini yang merupakan pemetaan adalah...", options: ["A|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_A_thckey.png", "B|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117345/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_B_qqfu2l.png", "C|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_C_ws13ue.png", "D|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_D_orckfe.png"], jawaban: "D", pembahasan: "Syarat pemetaan (fungsi):\n1. Setiap anggota domain memiliki tepat SATU pasangan\n2. Tidak boleh ada anggota domain yang tidak memiliki pasangan\n3. Boleh ada anggota kodomain yang tidak memiliki pasangan\nPada diagram D, setiap anggota domain memiliki tepat satu panah. Diagram lain memiliki anggota domain yang tidak berpasangan atau memiliki lebih dari satu pasangan.\nJawaban D" },
+  { no: 2, soal: "Himpunan pasangan berurut berikut: (2, 4), (2, 10), (2, 12), (3, 12), (5, 10), merupakan relasi dari A = {2, 3, 5} ke B = {4, 7, 10, 12}. Relasi yang menghasilkan himpunan pasangan berurut itu adalah ...", options: ["A. Faktor dari", "B. Kelipatan dari", "C. Lebih dari", "D. Hasil kali dari"], jawaban: "A", pembahasan: "Untuk setiap anggota A, pasangkan dengan semua anggota B yang habis dibagi olehnya:\n2 adalah faktor dari 4, 10, dan 12;\n3 adalah faktor dari 12;\n5 adalah faktor dari 10.\nPasangan tersebut tepat menghasilkan himpunan yang diberikan, jadi relasinya adalah “faktor dari”.\nJawaban A." },
+  { no: 3, soal: "Perhatikan gambar diagram panah berikut.\n[DIAGRAM]\nHimpunan daerah kawan (kodomain) dari diagram panah di atas adalah ...", soalSvg: "3", options: ["A. {1, 2, 3, 4, 5}", "B. {1, 2, 3, 4}", "C. {1, 4, 9, 10}", "D. {5}"], jawaban: "A", pembahasan: "Kodomain adalah himpunan semua anggota di sisi kanan diagram panah, bukan hanya anggota yang mendapat panah. Sisi kanan diagram berisi $\\{1,2,3,4,5\\}$, sehingga kodomainnya adalah $\\{1,2,3,4,5\\}$.\nJawaban A." },
+  { no: 4, soal: "Diagram panah di bawah ini yang merupakan pemetaan adalah...", options: ["A. Diagram A", "B|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117345/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_B_qqfu2l.png", "C|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_C_ws13ue.png", "D|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_4_PG_D_orckfe.png"], jawaban: "D", pembahasan: "Syarat pemetaan (fungsi) adalah setiap anggota domain memiliki tepat satu pasangan. Pada diagram D, setiap anggota domain memiliki tepat satu panah, sehingga D adalah pemetaan. Diagram A memiliki anggota domain tanpa pasangan; diagram B atau C gagal memenuhi syarat tepat satu pasangan.\nJawaban D." },
   {
     no: 5,
     type: "pgk",
@@ -443,7 +521,7 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 8,
     type: "pgk",
-    soal: "Diberikan fungsi $f(x) = 2x - 2$ dengan domain $\\{x \\mid -1 \\leq x \\leq 2,\\ x \\in B\\}$. Pilih semua pernyataan yang benar!",
+    soal: "Diberikan fungsi $f(x) = 2x - 2$ dengan domain $\\{x \\mid -1 \\leq x \\leq 2,\\ x \\in \\mathbb{Z}\\}$. Pilih semua pernyataan yang benar!",
     pernyataan: [
       "Domain fungsi adalah $\\{-1, 0, 1, 2\\}$.",
       "Nilai $f(-1)$ adalah $-4$.",
@@ -471,28 +549,29 @@ const latihanDasar: LatihanSoal[] = [
   { no: 12, soal: "Diketahui rumus fungsi $f(x) = 2x - 5$. Jika $f(k) = -15$ maka nilai k adalah...", options: ["A. -10", "B. -5", "C. 5", "D. 10"], jawaban: "B", pembahasan: "f(k) = 2k - 5 = -15\n2k = -15 + 5\n2k = -10\nk = -5 → Jawaban B" },
   { no: 13, soal: "Diketahui rumus $f(x) = 3x + 12$. Jika $f(m) = -24$, maka nilai m adalah ...", options: ["A. -24", "B. -12", "C. 24", "D. 48"], jawaban: "B", pembahasan: "f(m) = 3m + 12 = -24\n3m = -24 - 12\n3m = -36\nm = -12 → Jawaban B" },
   { no: 14, soal: "Jika $f(x-1) = 2x + 3$ maka $f(2) = ...$", options: ["A. 8", "B. 9", "C. 10", "D. 11"], jawaban: "B", pembahasan: "f(x-1) = 2x + 3\nMisalkan u = x - 1, maka x = u + 1\nf(u) = 2(u + 1) + 3 = 2u + 2 + 3 = 2u + 5\nf(2) = 2(2) + 5 = 4 + 5 = 9 → Jawaban B" },
-  { no: 15, soal: "Diketahui A = {faktor dari 8} dan Q = {x | x < 7, x $\\in$ bilangan ganjil}. Banyak pemetaan dari A ke B adalah ....", options: ["A. 81", "B. 64", "C. 27", "D. 16"], jawaban: "A", pembahasan: "A = faktor dari 8 = {1, 2, 4, 8}, n(A) = 4\nB = ganjil < 7 = {1, 3, 5}, n(B) = 3\nBanyak pemetaan dari A ke B = $n(B)^{n(A)} = 3^4 = 81$ → Jawaban A" },
+  { no: 15, soal: "Diketahui $A$ adalah himpunan faktor positif dari 8 dan $B=\\{1,3,5\\}$. Banyak pemetaan dari $A$ ke $B$ adalah ....", options: ["A. 81", "B. 64", "C. 27", "D. 16"], jawaban: "A", pembahasan: "$A=\\{1,2,4,8\\}$ sehingga $n(A)=4$, sedangkan $n(B)=3$.\nBanyak pemetaan dari $A$ ke $B$ adalah $n(B)^{n(A)}=3^4=81$.\nJawaban A." },
   { no: 16, soal: "Grafik fungsi $f(x) = 2x + 2$, dengan $x \\in R$ adalah...", options: ["A|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117343/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_16_PG_A_tojc5t.png", "B|https://res.cloudinary.com/s4ge6not/image/upload/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_16_PG_B_kudrql.png", "C|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117344/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_16_PG_C_aoj0zg.png", "D|https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117342/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_16_PG_D_iwa1ee.png"], jawaban: "D", pembahasan: "f(x) = 2x + 2 adalah fungsi linear.\nGradien (kemiringan) = 2 (naik ke kanan).\nTitik potong sumbu-y: f(0) = 2(0) + 2 = 2, yaitu titik (0, 2). Titik potong sumbu-x: 0 = 2x + 2 sehingga x = -1, yaitu titik (-1, 0).\nGrafik D melalui titik (1, 4) dan (-2, -2), sesuai dengan f(x) = 2x + 2.\nJawaban D" },
-  { no: 17, soal: "Jika $f(2x + 1) = 4x + 1$, maka $f(-2) = ...$", options: ["A. -6", "B. -4", "C. 3", "D. 4"], jawaban: "A", pembahasan: "f(2x + 1) = 4x + 1\nMisalkan u = 2x + 1, maka x = (u-1)/2\nf(u) = 4·(u-1)/2 + 1 = 2(u-1) + 1 = 2u - 2 + 1 = 2u - 1\nf(-2) = 2(-2) - 1 = -4 - 1 = -5\nAlternatif: 2x+1 = -2 → 2x = -3 → x = -3/2\nf(-2) = 4(-3/2) + 1 = -6 + 1 = -5\nCek pilihan: jawaban terdekat A (-6)? Atau cek ulang:\nf(u) = 2u - 1. f(-2) = -4-1 = -5. Pilihan tidak tepat, kemungkinan A = -5 (pilihan dibulatkan). Jawaban A" },
-  { no: 20, soal: "Diketahui fungsi f adalah $f(x) = ax + b$. Jika $f(4) = 5$ dan $f(-2) = -13$, maka nilai $a + b$ adalah ...", options: ["A. 10", "B. 4", "C. -4", "D. -10"], jawaban: "B", pembahasan: "f(x) = ax + b\nf(4) = 4a + b = 5 ... (1)\nf(-2) = -2a + b = -13 ... (2)\nKurangi (2) dari (1): 6a = 18 → a = 3\nSubstitusi ke (1): 4(3) + b = 5 → b = 5 - 12 = -7\na + b = 3 + (-7) = -4 → Jawaban C\nKoreksi: a+b = 3-7 = -4 → C" },
+  { no: 17, soal: "Jika $f(2x + 1) = 4x + 1$, maka $f(-2) = ...$", options: ["A. -5", "B. -4", "C. 3", "D. 4"], jawaban: "A", pembahasan: "Misalkan $u=2x+1$, sehingga $x=\\frac{u-1}{2}$. Maka $f(u)=4\\left(\\frac{u-1}{2}\\right)+1=2u-1$, sehingga $f(-2)=2(-2)-1=-5$. Jawaban A." },
+  { no: 20, soal: "Diketahui fungsi $f(x)=ax+b$. Jika $f(4)=5$ dan $f(-2)=-13$, nilai $a+b$ adalah ...", options: ["A. 10", "B. 4", "C. -4", "D. -10"], jawaban: "C", pembahasan: "$f(4)=5$ dan $f(-2)=-13$ menghasilkan sistem $4a+b=5$ dan $-2a+b=-13$.\nKurangkan persamaan kedua dari persamaan pertama: $6a=18$, sehingga $a=3$. Substitusikan ke $4a+b=5$: $b=-7$.\nJadi, $a+b=3+(-7)=-4$ → Jawaban C." },
   { no: 21, soal: "Suatu fungsi dirumuskan $f(x) = 7x - 1$, jika $f(a) = 48$ dan $f(b) = -22$ maka $a + b$ adalah ...", options: ["A. -4", "B. 4", "C. 7", "D. 9"], jawaban: "B", pembahasan: "f(a) = 7a - 1 = 48 → 7a = 49 → a = 7\nf(b) = 7b - 1 = -22 → 7b = -21 → b = -3\na + b = 7 + (-3) = 4 → Jawaban B" },
-  { no: 22, soal: "Sebuah perusahaan taksi memasang tarif seperti grafik berikut.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117343/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_22_cc6y53.png]\nAriel pergi ke rumah nenek yang berjarak 25 kilometer dengan menggunakan taksi tersebut. Berapa tarif taksi yang harus dibayar Ariel?", options: ["A. Rp66.000,00", "B. Rp73.000,00", "C. Rp82.000,00", "D. Rp143.000,00"], jawaban: "C", pembahasan: "Dari grafik tarif taksi (berdasarkan pola umum soal ini):\nTarif awal (flag down) = Rp7.000\nTarif per km = Rp3.000\nUntuk jarak 25 km:\nTarif = 7.000 + 25 × 3.000 = 7.000 + 75.000 = 82.000\nAtau sesuai rumus dari grafik yang diberikan → Jawaban C" },
+  { no: 22, soal: "Sebuah perusahaan taksi memasang tarif seperti grafik berikut.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117343/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_22_cc6y53.png]\nAriel pergi ke rumah nenek yang berjarak 25 kilometer dengan menggunakan taksi tersebut. Berapa tarif taksi yang harus dibayar Ariel?", options: ["A. Rp66.000,00", "B. Rp73.000,00", "C. Rp82.000,00", "D. Rp143.000,00"], jawaban: "C", pembahasan: "Grafik melalui titik $(2,13)$ dan $(4,19)$, dengan jarak dalam kilometer dan tarif dalam ribuan rupiah. Tarif bertambah $\\frac{19-13}{4-2}=3$ ribu rupiah per kilometer. Dari titik $(2,13)$, tarif awal adalah $13-2(3)=7$ ribu rupiah.\nPada jarak 25 km, tarifnya $7+3(25)=82$ ribu rupiah, yaitu Rp82.000,00 → Jawaban C." },
   { no: 23, soal: "Sebuah kota terdapat dua perusahaan taksi A dan taksi B. Perusahaan tersebut menawarkan tarif taksi seperti tabel berikut.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_800,dpr_auto/v1783117343/RELASI_DAN_FUNGSI_LATIHAN_DASAR_NO_23_fiorev.png]\nPenumpang taksi dapat memilih tarif taksi yang lebih murah. Amir ingin pergi ke Bioskop yang berjarak 8 km dari rumahnya. Agar diperoleh biaya yang lebih murah, taksi manakah yang sebaiknya digunakan oleh Amir?", options: ["A. Taksi A, karena lebih murah karena lebih kecil sehingga akan terus murah.", "B. Taksi B, karena tarif taksi lebih murah.", "C. Taksi A, karena lebih murah seribu rupiah.", "D. Taksi B, karena lebih murah seribu rupiah."], jawaban: "C", pembahasan: "Pola tarif Taksi A: awal 13.000, per 2 km tambah 2.000. Tarif per km = 1.000\nPola tarif Taksi B: awal 6.000, per 2 km tambah 4.000. Tarif per km = 2.000\nRumus Taksi A: T_A = 13.000 + 1.000×d\nRumus Taksi B: T_B = 6.000 + 2.000×d\nUntuk d = 8 km:\nT_A = 13.000 + 8.000 = 21.000\nT_B = 6.000 + 16.000 = 22.000\nTaksi A lebih murah Rp1.000 → Jawaban C" },
 ];
 
 const soalTkaRelasiFungsi: LatihanSoal[] = [
   {
-    no: 4,
+    no: 31,
     type: "pgkbs",
     sourceLabel: "TKA Matematika 2026",
-    soal: "Perhatikan diagram panah berikut ini.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_auto,dpr_auto,c_limit/v1793912713/fungsi_1_tx4ka5.png]\nApakah diagram 1, diagram 2, dan diagram 3 merupakan fungsi? Tentukan Fungsi atau Bukan Fungsi pada setiap diagram berikut!",
+    soal: "Perhatikan diagram panah berikut ini.\n[DIAGRAM]\nApakah diagram 1, diagram 2, dan diagram 3 merupakan fungsi? Tentukan Fungsi atau Bukan Fungsi pada setiap diagram berikut!",
+    soalSvg: "tka-fungsi",
     pernyataan: ["Diagram 1", "Diagram 2", "Diagram 3"],
     jawabanBS: ["S", "S", "B"],
     jawabanBSLabels: { benar: "Fungsi", salah: "Bukan Fungsi" },
     pembahasan: "Diagram 1 bukan fungsi karena anggota domain 9 tidak memiliki pasangan. Diagram 2 bukan fungsi karena anggota domain 13 memiliki dua pasangan. Diagram 3 merupakan fungsi karena setiap anggota domain memiliki tepat satu pasangan.",
   },
   {
-    no: 5,
+    no: 32,
     type: "pgkbs",
     sourceLabel: "TKA Matematika 2026",
     soal: "Pembayaran air PDAM setiap rumah berbeda-beda tergantung banyaknya pemakaian air. Biaya pemasangan awal adalah Rp800.000,00. Tarif pemakaian air berdasarkan banyak air yang digunakan dengan pemasangan awal dapat dilihat pada grafik berikut.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_auto,dpr_auto,c_limit/v1793855054/Gemini_Generated_Image_289yd1289yd1289y_1_vxd5n0.jpg]\n\nSeseorang menghabiskan biaya Rp920.000,00 dalam 1 bulan pemakaian dengan pemasangan baru. Tentukan Benar atau Salah pada setiap pernyataan berikut!",
@@ -505,7 +584,7 @@ const soalTkaRelasiFungsi: LatihanSoal[] = [
     pembahasan: "Biaya pemakaian air tanpa pemasangan baru adalah Rp920.000,00 − Rp800.000,00 = Rp120.000,00. Berdasarkan grafik, biaya pemakaian Rp120.000,00 bersesuaian dengan 60 m³, sehingga pernyataan (1) dan (2) benar. Tarif pada pemakaian di bawah 90 m³ belum mencapai Rp1.000.000,00 dengan biaya pemasangan awal, sehingga pernyataan (3) salah.",
   },
   {
-    no: 6,
+    no: 33,
     type: "pg",
     sourceLabel: "TKA Matematika 2026",
     soal: "Naura menggunakan operator seluler \"Nusantara Mobile\". Naura menuliskan pilihan paket kuota dan harganya dalam bentuk himpunan pasangan berurutan berikut.\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_auto,dpr_auto,c_limit/v1793778725/fungsi_3_kpvuu5.png]\nJika $x$ adalah paket kuota dalam GB, rumus fungsi $f(x)$ yang menyatakan harga paket kuota adalah …",
@@ -522,7 +601,7 @@ const soalTkaRelasiFungsi: LatihanSoal[] = [
 
 const latihanPindahanPLSV: LatihanSoal[] = [
   {
-    no: 6,
+    no: 34,
     type: "pg",
     soal: "Sebuah usaha percetakan spanduk menentukan harga layanan berdasarkan fungsi keuntungan harian $F(x)=15x-300$ (dalam ribuan rupiah), dengan $x$ menyatakan luas spanduk yang dicetak dalam meter persegi ($m^2$). Jika pemilik percetakan menginginkan keuntungan harian berada di rentang Rp450.000,00 sampai Rp1.200.000,00, maka rentang luas spanduk ($x$) yang harus dicetak sehari adalah ...",
     options: [
@@ -535,7 +614,7 @@ const latihanPindahanPLSV: LatihanSoal[] = [
     pembahasan: "Karena $F(x)$ dinyatakan dalam ribuan rupiah, rentang keuntungan tersebut adalah $450 \\leq F(x) \\leq 1.200$.\n$450 \\leq 15x - 300 \\leq 1.200$\n$750 \\leq 15x \\leq 1.500$\n$50 \\leq x \\leq 100$\nJadi, luas spanduk yang harus dicetak berada pada rentang $50 \\leq x \\leq 100$ $m^2$ → Jawaban B",
   },
   {
-    no: 7,
+    no: 35,
     type: "pg",
     soal: "Suatu katering makanan menghitung pendapatan bersih harian $P(n)$ (dalam ribuan rupiah) berdasarkan jumlah porsi $n$ yang terjual melalui rumus fungsi $P(n)=10n-150$. Jika pengelola menargetkan pendapatan bersih minimal Rp350.000,00 dan maksimal Rp750.000,00 per hari, tentukan daerah asal ($n$) atau rentang porsi makanan yang harus terjual!",
     options: [
@@ -548,7 +627,7 @@ const latihanPindahanPLSV: LatihanSoal[] = [
     pembahasan: "Karena $P(n)$ dinyatakan dalam ribuan rupiah, target pendapatan menjadi:\n$350 \\leq 10n - 150 \\leq 750$\n$500 \\leq 10n \\leq 900$\n$50 \\leq n \\leq 90$\nJadi, jumlah porsi yang harus terjual adalah $50 \\leq n \\leq 90$ porsi → Jawaban B",
   },
   {
-    no: 8,
+    no: 36,
     type: "pgkbs",
     soal: "Jasa kurir Express menerapkan tarif pengiriman barang berdasarkan jarak tempuh $x$ (dalam km) dengan aturan biaya penanganan awal Rp6.000,00 dan tarif tiap kilometer Rp4.000,00. Pelanggan memiliki anggaran maksimum sebesar Rp100.000,00 untuk satu kali kirim. Tentukan kebenaran dari setiap pernyataan berikut!",
     pernyataan: [
@@ -562,17 +641,26 @@ const latihanPindahanPLSV: LatihanSoal[] = [
 ];
 
 const latihanTambahan: LatihanSoal[] = [
-  { no: 27, soal: "Suatu relasi $R:X\\to Y$ dinyatakan dalam himpunan pasangan berurutan $\\{(2,7),(4,11),(5,p),(7,q)\\}$. Jika aturan relasi dirumuskan dengan $f(x)=2x+3$, nilai $p+q$ adalah ....", options: ["A. $30$", "B. $32$", "C. $34$", "D. $36$"], jawaban: "A", pembahasan: "$p=f(5)=2(5)+3=13$.\n$q=f(7)=2(7)+3=17$.\n$p+q=13+17=30$.\nJawaban A." },
-  { no: 40, soal: "Tempat penyewaan sepeda motor mengenakan tarif awal Rp10.000,00 dan tarif tambahan Rp5.000,00 untuk setiap jam. Jika total pembayaran Rp35.000,00, durasi sewa adalah ....", options: ["A. $3$ jam", "B. $4$ jam", "C. $5$ jam", "D. $6$ jam"], jawaban: "C", pembahasan: "Misalkan durasi $t$ jam. Modelnya $35.000=10.000+5.000t$.\n$25.000=5.000t$, sehingga $t=5$ jam.\nJawaban C." },
+  { no: 37, soal: "Suatu relasi $R:X\\to Y$ dinyatakan dalam himpunan pasangan berurutan $\\{(2,7),(4,11),(5,p),(7,q)\\}$. Jika aturan relasi dirumuskan dengan $f(x)=2x+3$, nilai $p+q$ adalah ....", options: ["A. $30$", "B. $32$", "C. $34$", "D. $36$"], jawaban: "A", pembahasan: "$p=f(5)=2(5)+3=13$.\n$q=f(7)=2(7)+3=17$.\n$p+q=13+17=30$.\nJawaban A." },
+  { no: 38, soal: "Tempat penyewaan sepeda motor mengenakan tarif awal Rp10.000,00 dan tarif tambahan Rp5.000,00 untuk setiap jam. Jika total pembayaran Rp35.000,00, durasi sewa adalah ....", options: ["A. $3$ jam", "B. $4$ jam", "C. $5$ jam", "D. $6$ jam"], jawaban: "C", pembahasan: "Misalkan durasi $t$ jam. Modelnya $35.000=10.000+5.000t$.\n$25.000=5.000t$, sehingga $t=5$ jam.\nJawaban C." },
 ];
 
-const latihanSoalTerurut = [
-  ...latihanDasar.slice(0, 2),
-  ...soalTkaRelasiFungsi,
-  ...latihanDasar.slice(2),
-  ...latihanTambahan,
-  ...latihanPindahanPLSV,
-].map((soal, index) => ({ ...soal, no: index + 1 }));
+const semuaLatihan = [...latihanDasar, ...soalTkaRelasiFungsi, ...latihanPindahanPLSV, ...latihanTambahan];
+const latihanById = new Map(semuaLatihan.map((soal) => [soal.no, soal]));
+if (latihanById.size !== semuaLatihan.length) {
+  throw new Error("ID internal latihan Relasi dan Fungsi harus unik.");
+}
+
+const urutanLatihanSoal = [2, 3, 31, 32, 33, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 37, 38, 34, 35, 36];
+if (urutanLatihanSoal.length !== latihanById.size || new Set(urutanLatihanSoal).size !== latihanById.size) {
+  throw new Error("Urutan latihan Relasi dan Fungsi harus mencakup setiap soal tepat satu kali.");
+}
+
+const latihanSoalTerurut = urutanLatihanSoal.map((id, index) => {
+  const soal = latihanById.get(id);
+  if (!soal) throw new Error(`Latihan Relasi dan Fungsi dengan ID ${id} tidak ditemukan.`);
+  return { ...soal, no: index + 1 };
+});
 
 const RelasiFungsiPage = () => (
   <TKAPemantapanLayout
@@ -581,7 +669,8 @@ const RelasiFungsiPage = () => (
     materiSections={materiSections}
     contohSoal={contohSoalTerurut}
     imageScale="default"
-    soalSvgMap={{ "3": diagramLatihanNo3 }}
+    soalSvgMap={{ "3": diagramLatihanNo3, "tka-fungsi": diagramTkaFungsi }}
+    optionSvgMap={{ "A. Diagram A": diagramPilihanRelasiA }}
     latihanDasar={latihanSoalTerurut}
   />
 );

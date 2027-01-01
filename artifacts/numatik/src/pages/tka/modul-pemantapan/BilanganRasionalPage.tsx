@@ -49,7 +49,7 @@ const materiSections: MateriSection[] = [
   },
   {
     heading: "B. Operasi Pecahan",
-    content: `1. Penjumlahan/Pengurangan:\n$\\dfrac{a}{b} \\pm \\dfrac{c}{d} = \\dfrac{ad \\pm bc}{bd}$\n(samakan penyebut terlebih dahulu dengan KPK penyebut)\n\n2. Perkalian:\n$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{ac}{bd}$\n(atas kali atas, bawah kali bawah)\n\n3. Pembagian:\n$\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c} = \\dfrac{ad}{bc}$\n(dikali kebalikan pecahan yang kanan)`,
+    content: `Untuk pecahan $\\dfrac{a}{b}$ dan $\\dfrac{c}{d}$, penyebut $b$ dan $d$ tidak boleh nol. Pada pembagian, pecahan pembagi juga tidak boleh nol, jadi $c \\neq 0$.\n\n1. Penjumlahan/Pengurangan:\n$\\dfrac{a}{b} \\pm \\dfrac{c}{d} = \\dfrac{ad \\pm bc}{bd}$\n(samakan penyebut terlebih dahulu dengan KPK penyebut)\n\n2. Perkalian:\n$\\dfrac{a}{b} \\times \\dfrac{c}{d} = \\dfrac{ac}{bd}$\n(atas kali atas, bawah kali bawah)\n\n3. Pembagian:\n$\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c} = \\dfrac{ad}{bc}$\n(dikali kebalikan pecahan yang kanan)`,
   },
   {
     heading: "C. Bentuk Pecahan",
@@ -66,7 +66,7 @@ const materiSections: MateriSection[] = [
   },
   {
     heading: "F. Menentukan Penyelesaian yang Berkaitan dengan Bilangan Rasional",
-    content: `Langkah-langkah menyelesaikan soal yang berkaitan dengan bilangan rasional:\n\n1. Baca soal dengan cermat dan identifikasi semua data bilangan rasional yang diketahui.\n2. Ubah semua bilangan ke bentuk yang seragam (pecahan biasa, desimal, atau persen) agar mudah dioprasikan.\n3. Tentukan operasi yang diperlukan (penjumlahan, pengurangan, perkalian, atau pembagian).\n4. Lakukan operasi sesuai aturan, kemudian sederhanakan hasilnya.\n5. Nyatakan jawaban dalam satuan atau bentuk yang diminta soal.\n\nContoh:\nSebuah tali panjang $3\\frac{1}{4}$ m. Dipotong $\\frac{2}{5}$ bagiannya. Sisa tali = ?\n$3\\frac{1}{4} \\times \\left(1 - \\frac{2}{5}\\right) = \\frac{13}{4} \\times \\frac{3}{5} = \\frac{39}{20} = 1\\frac{19}{20}$ m`,
+    content: `Langkah-langkah menyelesaikan soal yang berkaitan dengan bilangan rasional:\n\n1. Baca soal dengan cermat dan identifikasi semua data bilangan rasional yang diketahui.\n2. Ubah semua bilangan ke bentuk yang seragam (pecahan biasa, desimal, atau persen) agar mudah dioperasikan.\n3. Tentukan operasi yang diperlukan (penjumlahan, pengurangan, perkalian, atau pembagian).\n4. Lakukan operasi sesuai aturan, kemudian sederhanakan hasilnya.\n5. Nyatakan jawaban dalam satuan atau bentuk yang diminta soal.\n\nContoh:\nSebuah tali panjang $3\\frac{1}{4}$ m. Dipotong $\\frac{2}{5}$ bagiannya. Sisa tali = ?\n$3\\frac{1}{4} \\times \\left(1 - \\frac{2}{5}\\right) = \\frac{13}{4} \\times \\frac{3}{5} = \\frac{39}{20} = 1\\frac{19}{20}$ m`,
   },
   {
     heading: "G. Estimasi/Pembulatan Bilangan Rasional",
@@ -367,7 +367,7 @@ const latihanDasar: LatihanSoal[] = [
 soal: "Hasil dari $\\dfrac{\\frac{3}{4}-\\frac{1}{2}}{\\frac{1}{3}+\\frac{1}{2}}$ adalah ...",
     options: ["$\\dfrac{3}{10}$", "$\\dfrac{1}{5}$", "$\\dfrac{5}{3}$", "$\\dfrac{2}{5}$"],
     jawaban: "A",
-    pembahasan: "Pembilang $=\\frac{3}{4}-\\frac{1}{2}=\\frac{1}{4}$. Penyebut $=\\frac{1}{3}+\\frac{1}{2}=\\frac{5}{6}$. Jadi hasilnya $\\frac{1}{4}\\div\\frac{5}{6}=\\frac{3}{10}$; opsi perlu disesuaikan dengan hasil ini."
+    pembahasan: "Pembilang $=\\frac{3}{4}-\\frac{1}{2}=\\frac{1}{4}$. Penyebut $=\\frac{1}{3}+\\frac{1}{2}=\\frac{5}{6}$. Jadi hasilnya $\\frac{1}{4}\\div\\frac{5}{6}=\\frac{3}{10}$. Hasil tersebut sesuai dengan pilihan A."
   },
 
   // ─── 8 · PGK ──────────────────────────────────────────────────────────────
@@ -457,16 +457,6 @@ soal: "Ibu Nayra menerima gaji kotor Rp15.000.000 setiap bulan. Ia menggunakan $
       "(3) Hijau $=250-50-75=125$ buah, bukan $150$ buah ✗ SALAH",
   },
 
-  // ─── 13 · PG ──────────────────────────────────────────────────────────────
-  {
-    no: 13,
-    type: "pg",
-    soal: "Hasil dari $\\dfrac{3}{4}+0{,}35$ adalah ....",
-    options: ["A. $0{,}95$", "B. $1{,}05$", "C. $1{,}10$", "D. $1{,}25$"],
-    jawaban: "C",
-    pembahasan: "$\\frac{3}{4}=0{,}75$, sehingga $0{,}75+0{,}35=1{,}10$, bukan $1{,}05$. Jawaban yang benar adalah C.",
-  },
-
   // ─── 14 · PGK ─────────────────────────────────────────────────────────────
   {
     no: 14,
@@ -484,15 +474,15 @@ soal: "Ibu Nayra menerima gaji kotor Rp15.000.000 setiap bulan. Ia menggunakan $
       "(1), (3), dan (4)",
       "(2), (3), dan (4)",
     ],
-    jawaban: "B",
-    jawabanPGK: [0, 1, 3],
+    jawaban: "A",
+    jawabanPGK: [0, 1],
     pembahasan:
       "Ubah ke desimal jika diperlukan: $A=-0{,}75$, $B=-0{,}7$, $C\\approx0{,}667$, dan $D=0{,}65$.\n\n" +
       "(1) $-0{,}75<-0{,}7$ ✓ BENAR\n" +
       "(2) $-0{,}7<0{,}667$ ✓ BENAR\n" +
       "(3) $0{,}65<0{,}667$, sehingga $D>C$ ✗ SALAH\n" +
-      "(4) $A+D=-\\frac{3}{4}+\\frac{13}{20}=-\\frac{15}{20}+\\frac{13}{20}=-\\frac{1}{10}$ ✓ BENAR\n\n" +
-      "Pernyataan yang benar adalah (1), (2), dan (4) → B.",
+      "(4) $A=-0{,}75$ dan $D=0{,}65$, sehingga $A>D$ adalah SALAH ✗\n\n" +
+      "Pernyataan yang benar adalah (1) dan (2) → A.",
   },
 
   // ─── 15 · PGKBS ───────────────────────────────────────────────────────────
@@ -512,127 +502,6 @@ soal: "Ibu Nayra menerima gaji kotor Rp15.000.000 setiap bulan. Ia menggunakan $
       "(3) Perbandingan sisa terhadap kapasitas $=6\\frac{3}{4}\\div15=\\frac{27}{60}=\\frac{9}{20}$, bukan $\\frac{3}{4}$ ✗ SALAH",
   },
 
-  // ─── 16 · PG ──────────────────────────────────────────────────────────────
-  {
-    no: 16,
-    type: "pg",
-    soal: "Bentuk persen dari $0{,}875$ adalah ....",
-    options: ["A. $0{,}875\\%$", "B. $8{,}75\\%$", "C. $87{,}5\\%$", "D. $875\\%$"],
-    jawaban: "C",
-    pembahasan: "$0{,}875\\times100\\%=87{,}5\\%$. Jadi jawabannya C.",
-  },
-
-  // ─── 17 · PGK ─────────────────────────────────────────────────────────────
-  {
-    no: 17,
-    type: "pgk",
-    soal: "Seutas tali panjangnya $6\\dfrac{1}{2}$ m. Tali itu dipotong menjadi dua bagian, masing-masing sepanjang $\\dfrac{3}{4}$ m dan $\\dfrac{2}{5}$ m. Pilihlah semua pernyataan yang benar.",
-    pernyataan: [
-      "Panjang tali mula-mula adalah $\\dfrac{13}{2}$ m.",
-      "Total panjang tali yang dipotong adalah $\\dfrac{23}{20}$ m.",
-      "Sisa tali adalah $5\\dfrac{7}{20}$ m.",
-      "Sisa tali kurang dari $5$ m.",
-    ],
-    options: [
-      "(1) dan (2)",
-      "(1), (2), dan (3)",
-      "(1), (3), dan (4)",
-      "(2), (3), dan (4)",
-    ],
-    jawaban: "B",
-    jawabanPGK: [0, 1, 2],
-    pembahasan:
-      "$6\\frac{1}{2}=\\frac{13}{2}$ m.\n" +
-      "Total yang dipotong $=\\frac{3}{4}+\\frac{2}{5}=\\frac{15}{20}+\\frac{8}{20}=\\frac{23}{20}$ m.\n" +
-      "Sisa $=\\frac{13}{2}-\\frac{23}{20}=\\frac{130-23}{20}=\\frac{107}{20}=5\\frac{7}{20}$ m.\n\n" +
-      "Jadi (1), (2), dan (3) BENAR, sedangkan sisa lebih dari $5$ m sehingga (4) SALAH → B.",
-  },
-
-  // ─── 18 · PGKBS ───────────────────────────────────────────────────────────
-  {
-    no: 18,
-    type: "pgkbs",
-    soal: "Sebuah wadah berkapasitas $15$ liter diisi sampai $\\dfrac{3}{5}$ bagian. Kemudian $\\dfrac{1}{4}$ dari isi wadah digunakan. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    pernyataan: [
-      "Isi wadah mula-mula adalah $9$ liter.",
-      "Sisa isi wadah adalah $6\\dfrac{3}{4}$ liter.",
-      "Sisa isi wadah adalah $\\dfrac{3}{4}$ dari kapasitas wadah.",
-    ],
-    jawabanBS: ["B", "B", "S"],
-    pembahasan:
-      "Isi mula-mula $=\\frac{3}{5}\\times15=9$ liter.\n" +
-      "Yang digunakan $=\\frac{1}{4}\\times9=\\frac{9}{4}=2\\frac{1}{4}$ liter, sehingga sisa $=9-\\frac{9}{4}=\\frac{27}{4}=6\\frac{3}{4}$ liter.\n\n" +
-      "(1) BENAR. (2) BENAR. Untuk (3), sisa dibanding kapasitas $=\\frac{27/4}{15}=\\frac{9}{20}$, bukan $\\frac{3}{4}$, sehingga SALAH.",
-  },
-
-  // ─── 19 · PG ──────────────────────────────────────────────────────────────
-  {
-    no: 19,
-    type: "pg",
-    soal: "Hasil dari $\\dfrac{5}{6}-\\dfrac{3}{8}$ adalah ....",
-    options: ["A. $\\dfrac{7}{24}$", "B. $\\dfrac{11}{24}$", "C. $\\dfrac{13}{24}$", "D. $\\dfrac{19}{24}$"],
-    jawaban: "B",
-    pembahasan: "$\\frac{5}{6}-\\frac{3}{8}=\\frac{20}{24}-\\frac{9}{24}=\\frac{11}{24}$. Jadi jawaban yang benar adalah B.",
-  },
-
-  // ─── 20 · PG ──────────────────────────────────────────────────────────────
-  {
-    no: 20,
-    type: "pg",
-    soal: "Dina akan mengemas tepung beras ke dalam kantong plastik berukuran $\\dfrac{1}{2}\\text{ kg}$ dan $\\dfrac{1}{4}\\text{ kg}$. Berat tepung beras yang akan dikemas adalah $24{,}3\\text{ kg}$. Kemasan $\\dfrac{1}{2}\\text{ kg}$ akan digunakan terlebih dahulu. Berat sisa tepung beras yang tidak dapat dikemas sesuai ukuran kantong adalah ....",
-    options: [
-      "A. $\\dfrac{1}{20}\\text{ kg}$",
-      "B. $\\dfrac{1}{10}\\text{ kg}$",
-      "C. $\\dfrac{3}{20}\\text{ kg}$",
-      "D. $\\dfrac{1}{5}\\text{ kg}$",
-    ],
-    jawaban: "A",
-    pembahasan:
-      "Gunakan kantong $\\frac{1}{2}$ kg terlebih dahulu:\n" +
-      "$24{,}3 \\div \\frac{1}{2} = 48{,}6$ → 48 kantong penuh\n" +
-      "Tepung terpakai: $48 \\times \\frac{1}{2} = 24\\text{ kg}$\n" +
-      "Sisa: $24{,}3 - 24 = 0{,}3\\text{ kg}$\n\n" +
-      "Gunakan kantong $\\frac{1}{4}$ kg:\n" +
-      "$0{,}3 \\div \\frac{1}{4} = 1{,}2$ → hanya 1 kantong penuh\n" +
-      "Tepung terpakai: $1 \\times \\frac{1}{4} = 0{,}25\\text{ kg}$\n" +
-      "Sisa akhir: $0{,}3 - 0{,}25 = 0{,}05\\text{ kg} = \\dfrac{1}{20}\\text{ kg}$\n\n" +
-      "Jawaban: A",
-  },
-
-  // ─── 21 · PGKBS ───────────────────────────────────────────────────────────
-  {
-    no: 21,
-    type: "pgkbs",
-    soal: "Diketahui sekarung kedelai dengan berat $36\\text{ kg}$. Kedelai tersebut akan dijual dalam kemasan plastik kecil. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
-    pernyataan: [
-      "Jika terdapat 24 kemasan plastik, setiap kemasan berisi $1{,}5\\text{ kg}$ kedelai.",
-      "Jika setiap kemasan berisi $5\\text{ kg}$ kedelai, sisa kedelai yang tidak dikemas adalah $2\\text{ kg}$.",
-      "Jika setiap kemasan berisi $2\\dfrac{1}{4}\\text{ kg}$ kedelai, banyak kemasan plastik adalah 16 buah.",
-    ],
-    jawabanBS: ["B", "S", "B"],
-    pembahasan:
-      "(1) $36 \\div 24 = 1{,}5\\text{ kg}$ per kemasan ✓ BENAR\n\n" +
-      "(2) $36 \\div 5 = 7{,}2$ → 7 kemasan penuh → terpakai $7 \\times 5 = 35\\text{ kg}$\n" +
-      "Sisa: $36 - 35 = 1\\text{ kg} \\neq 2\\text{ kg}$ ✗ SALAH\n\n" +
-      "(3) $36 \\div 2\\frac{1}{4} = 36 \\div \\frac{9}{4} = 36 \\times \\frac{4}{9} = 16$ kemasan ✓ BENAR",
-  },
-
-  // ─── 22 · PG (estimasi) ────────────────────────────────────────────────────
-  {
-    no: 22,
-    type: "pg",
-    soal: "Diketahui operasi bilangan $4{,}2 \\times 19{,}7 + 13{,}81 - 32{,}47 = m$. Perkiraan hasil dari $(m - 20)$ adalah ....",
-    options: ["A. 20", "B. 40", "C. 80", "D. 100"],
-    jawaban: "B",
-    pembahasan:
-      "Gunakan pembulatan ke bilangan yang nyaman:\n" +
-      "$4{,}2 \\approx 4,\\quad 19{,}7 \\approx 20,\\quad 13{,}81 \\approx 14,\\quad 32{,}47 \\approx 32$\n\n" +
-      "$m \\approx 4 \\times 20 + 14 - 32 = 80 + 14 - 32 = 62$\n\n" +
-      "$m - 20 \\approx 62 - 20 = 42 \\approx 40$\n\n" +
-      "(Nilai sejati: $4{,}2 \\times 19{,}7 = 82{,}74$; $m = 82{,}74 + 13{,}81 - 32{,}47 = 64{,}08$; $m-20 = 44{,}08$)\n" +
-      "Jawaban: B",
-  },
-
   // ─── 23 · PG (urutan → kode) ───────────────────────────────────────────────
   {
     no: 23,
@@ -648,80 +517,6 @@ soal: "Ibu Nayra menerima gaji kotor Rp15.000.000 setiap bulan. Ia menggunakan $
       "$U = 7\\% = 0{,}070$\n\n" +
       "Urutan dari terbesar ke terkecil: $B > I > R > U$\n\n" +
       "Kode warna: **BIRU** → A",
-  },
-
-  // ─── 24 · PG ──────────────────────────────────────────────────────────────
-  {
-    no: 24,
-    type: "pg",
-    soal: "Hasil dari $\\dfrac{2}{5} \\times \\dfrac{5}{6} - \\dfrac{3}{4} \\div \\dfrac{9}{2}$ adalah ....",
-    options: [
-      "A. $-\\dfrac{1}{6}$",
-      "B. $\\dfrac{1}{6}$",
-      "C. $\\dfrac{1}{3}$",
-      "D. $\\dfrac{5}{6}$",
-    ],
-    jawaban: "B",
-    pembahasan:
-      "Perkalian dan pembagian dikerjakan lebih dulu (kiri ke kanan):\n" +
-      "$\\frac{2}{5} \\times \\frac{5}{6} = \\frac{10}{30} = \\frac{1}{3}$\n\n" +
-      "$\\frac{3}{4} \\div \\frac{9}{2} = \\frac{3}{4} \\times \\frac{2}{9} = \\frac{6}{36} = \\frac{1}{6}$\n\n" +
-      "Sekarang pengurangan:\n" +
-      "$\\frac{1}{3} - \\frac{1}{6} = \\frac{2}{6} - \\frac{1}{6} = \\frac{1}{6}$\n\n" +
-      "Jawaban: B",
-  },
-
-  // ─── 25 & 26 · Konteks Kaveling ────────────────────────────────────────────
-  // ─── 25 · PGKBS ───────────────────────────────────────────────────────────
-  {
-    no: 25,
-    type: "pgkbs",
-    soal: `Perhatikan teks berikut untuk menjawab soal nomor 25 dan 26.
-
-Tanah Kaveling
-Seorang pengembang memiliki sebidang tanah berbentuk persegi panjang berukuran $80\\text{ m} \\times 40\\text{ m}$ yang dibagi menjadi kaveling rumah berukuran sama, masing-masing $8\\text{ m} \\times 4\\text{ m}$. Kaveling-kaveling tersebut diberi nomor urut 1, 2, 3, dan seterusnya hingga semuanya bernomor.
-
-Berdasarkan teks tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut.`,
-    pernyataan: [
-      "Kaveling bernomor ganjil merupakan $\\dfrac{1}{2}$ bagian dari total kaveling.",
-      "Kaveling bernomor prima merupakan $\\dfrac{1}{5}$ bagian dari total kaveling.",
-      "Kaveling bernomor lebih dari 12 merupakan $\\dfrac{22}{25}$ bagian dari total kaveling.",
-    ],
-    jawabanBS: ["B", "S", "B"],
-    pembahasan:
-      "Total kaveling: $\\dfrac{80 \\times 40}{8 \\times 4} = \\dfrac{3200}{32} = 100$ kaveling\n\n" +
-      "(1) Ganjil: nomor 1, 3, 5, …, 99 → 50 kaveling = $\\dfrac{50}{100} = \\dfrac{1}{2}$ ✓ BENAR\n\n" +
-      "(2) Bilangan prima ≤ 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97 → 25 bilangan prima\n" +
-      "$\\dfrac{25}{100} = \\dfrac{1}{4} \\neq \\dfrac{1}{5}$ ✗ SALAH\n\n" +
-      "(3) Bernomor > 12 → kaveling 13 s.d. 100 = 88 kaveling = $\\dfrac{88}{100} = \\dfrac{22}{25}$ ✓ BENAR",
-  },
-
-  // ─── 26 · PGK ─────────────────────────────────────────────────────────────
-  {
-    no: 26,
-    type: "pgk",
-    soal: "Berdasarkan teks Tanah Kaveling pada soal nomor 25, pilihlah semua pernyataan yang benar.",
-    pernyataan: [
-      "Kaveling bernomor kelipatan 4 merupakan $\\dfrac{1}{4}$ bagian dari total kaveling.",
-      "Kaveling bernomor kelipatan 5 merupakan $\\dfrac{1}{5}$ bagian dari total kaveling.",
-      "Kaveling bernomor paling banyak 10 merupakan $\\dfrac{1}{10}$ bagian dari total kaveling.",
-      "Kaveling bernomor genap merupakan $\\dfrac{2}{5}$ bagian dari total kaveling.",
-    ],
-    options: [
-      "(1) dan (2)",
-      "(1), (2), dan (3)",
-      "(1), (3), dan (4)",
-      "(1), (2), (3), dan (4)",
-    ],
-    jawaban: "B",
-    jawabanPGK: [0, 1, 2],
-    pembahasan:
-      "Total kaveling adalah $100$.\n" +
-      "(1) Kelipatan 4 dari 1 sampai 100 ada $100\\div4=25$, jadi bagiannya $\\frac{25}{100}=\\frac{1}{4}$ ✓ BENAR\n" +
-      "(2) Kelipatan 5 ada $100\\div5=20$, jadi bagiannya $\\frac{20}{100}=\\frac{1}{5}$ ✓ BENAR\n" +
-      "(3) Nomor 1 sampai 10 berjumlah $10$, jadi bagiannya $\\frac{10}{100}=\\frac{1}{10}$ ✓ BENAR\n" +
-      "(4) Bilangan genap ada $50$, sehingga bagiannya $\\frac{50}{100}=\\frac{1}{2}$, bukan $\\frac{2}{5}$ ✗ SALAH\n\n" +
-      "Pernyataan yang benar adalah (1), (2), dan (3) → B.",
   },
 
   // ─── 27 · PGK ─────────────────────────────────────────────────────────────
@@ -751,7 +546,6 @@ Berdasarkan teks tersebut, tentukan Benar atau Salah untuk setiap pernyataan ber
       "Pernyataan yang benar: (2) dan (3) → B",
   },
 
-  // ─── 28 & 29 · Konteks Persediaan Beras ────────────────────────────────────
   // ─── 28 · PGK ─────────────────────────────────────────────────────────────
   {
     no: 28,
@@ -781,34 +575,12 @@ Berdasarkan teks tersebut, pilihlah semua pernyataan yang benar.`,
       "(4) Jika membeli 10 kg, sisa setelah menyediakan 9 kg adalah $10-9=1$ kg, bukan 2 kg ✗ SALAH\n\n" +
       "Pernyataan yang benar adalah (1), (2), dan (3) → B.",
   },
-
-  // ─── 29 · PG ──────────────────────────────────────────────────────────────
-  {
-    no: 29,
-    type: "pg",
-    soal: "Berdasarkan teks Persediaan Beras Bu Alya (soal 28), biaya pembelian beras tambahan untuk acara syukuran adalah ....",
-    options: [
-      "A. Rp96.000",
-      "B. Rp108.000",
-      "C. Rp120.000",
-      "D. Rp216.000",
-    ],
-    jawaban: "B",
-    pembahasan:
-      "Kebutuhan beras untuk acara:\n" +
-      "$75 \\text{ tamu} \\times 0{,}12\\text{ kg} = 9\\text{ kg}$\n\n" +
-      "Harga beras per kg:\n" +
-      "$\\text{Rp}1.200.000 \\div 100\\text{ kg} = \\text{Rp}12.000\\text{/kg}$\n\n" +
-      "Total biaya:\n" +
-      "$9 \\times \\text{Rp}12.000 = \\text{Rp}108.000$\n\n" +
-      "Jawaban: B",
-  },
 ];
 
-const nomorDihapus = new Set([13, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 29]);
-const latihanDasarTampil = latihanDasar
-  .filter((soal) => !nomorDihapus.has(soal.no))
-  .map((soal, index) => ({ ...soal, displayNo: index + 1 }));
+const latihanDasarTampil = latihanDasar.map((soal, index) => ({
+  ...soal,
+  displayNo: index + 1,
+}));
 
 const BilanganRasionalPage = () => (
   <TKAPemantapanLayout

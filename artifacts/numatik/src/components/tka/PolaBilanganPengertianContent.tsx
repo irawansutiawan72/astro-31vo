@@ -528,7 +528,7 @@ const PolaBilanganPengertianContent = () => {
                           <p className="font-body text-xs text-white/70">{t.pascalRowSum} <strong className="text-pink-300">1, 2, 4, 8, 16, 32, ...</strong></p>
                           <p className="font-body text-xs text-white/70">{t.pascalDoubles}</p>
                           <div className="bg-pink-500/10 border border-pink-500/30 rounded-lg p-2 mt-2">
-                            <BlockMath math="\text{Sum of row }n = 2^{n-1}" />
+                            <BlockMath math="\sum_{k=0}^{n-1}\binom{n-1}{k}=2^{n-1}" />
                           </div>
                         </div>
                       </>
@@ -549,7 +549,7 @@ const PolaBilanganPengertianContent = () => {
                     {idx === 2 && <BlockMath math="U_n = n^2 \quad \Rightarrow \quad 1, 4, 9, 16, 25, \ldots" />}
                     {idx === 3 && <BlockMath math="U_n = n(n+1) \quad \Rightarrow \quad 2, 6, 12, 20, 30, \ldots" />}
                     {idx === 4 && <BlockMath math="U_n = \frac{n(n+1)}{2} \quad \Rightarrow \quad 1, 3, 6, 10, 15, \ldots" />}
-                    {idx === 5 && <BlockMath math="\text{Sum of row }n = 2^{n-1}" />}
+                    {idx === 5 && <BlockMath math="\sum_{k=0}^{n-1}\binom{n-1}{k}=2^{n-1}" />}
                     {idx === 6 && <BlockMath math="U_n = U_{n-1} + U_{n-2} \quad (U_1 = U_2 = 1)" />}
                   </div>
                 );

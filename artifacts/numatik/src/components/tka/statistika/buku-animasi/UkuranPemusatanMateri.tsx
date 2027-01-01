@@ -304,9 +304,9 @@ const UkuranPemusatanMateri = () => {
 
               <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
                 <p className="font-body text-sm text-yellow-200">
-                  {language === "id" ? <><strong>Perhatikan:</strong> Rata-rata gabungan <em>tidak sama dengan</em> rata-rata dari dua rata-rata (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) kecuali <InlineMath math="n_1 = n_2" />. Selalu gunakan rumus dengan bobot <InlineMath math="n_1" /> dan <InlineMath math="n_2" />!</>
-                  : language === "en" ? <><strong>Note:</strong> The combined mean is <em>not the same as</em> the average of two means (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) unless <InlineMath math="n_1 = n_2" />. Always use the weighted formula with <InlineMath math="n_1" /> and <InlineMath math="n_2" />!</>
-                  : <><strong>注意：</strong>合成平均は<InlineMath math="n_1 = n_2" />の場合を除き、2つの平均の平均（<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />）とは<em>異なります</em>。常に<InlineMath math="n_1" />と<InlineMath math="n_2" />を使った加重公式を使いましょう！</>}
+                  {language === "id" ? <><strong>Perhatikan:</strong> Rata-rata gabungan sama dengan rata-rata sederhana dari kedua rata-rata kelompok (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) jika <InlineMath math="n_1 = n_2" /> atau kedua rata-rata kelompok sama. Selain kondisi itu, gunakan rumus rata-rata berbobot dengan <InlineMath math="n_1" /> dan <InlineMath math="n_2" />.</>
+                  : language === "en" ? <><strong>Note:</strong> The combined mean equals the simple average of the two group means (<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />) if <InlineMath math="n_1 = n_2" /> or if the two group means are equal. Otherwise, use the weighted mean formula with <InlineMath math="n_1" /> and <InlineMath math="n_2" />.</>
+                  : <><strong>注意：</strong>合成平均は、<InlineMath math="n_1 = n_2" />の場合、または2つのグループ平均が等しい場合に、2つの平均の単純平均（<InlineMath math="\frac{\bar{x}_1 + \bar{x}_2}{2}" />）と一致します。それ以外の場合は、<InlineMath math="n_1" />と<InlineMath math="n_2" />を用いた加重平均の公式を使いましょう。</>}
                 </p>
               </div>
             </div>

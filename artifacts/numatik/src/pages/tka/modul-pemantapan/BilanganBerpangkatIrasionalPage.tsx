@@ -2,13 +2,13 @@ import TKAPemantapanLayout from "@/components/tka/TKAPemantapanLayout";
 import type { MateriSection, LatihanSoal } from "@/components/tka/TKAPemantapanLayout";
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Bilangan Berpangkat Bulat Positif", content: `$a^n = a \\times a \\times ... \\times a$ (n faktor), $a \\neq 0$, $n$ bilangan bulat positif.\n\nSifat-sifat:\n1. $a^m \\times a^n = a^{m+n}$\n2. $a^m \\div a^n = a^{m-n}$\n3. $(a^m)^n = a^{mn}$\n4. $(ab)^n = a^n b^n$\n5. $\\left(\\dfrac{a}{b}\\right)^n = \\dfrac{a^n}{b^n}$` },
+  { heading: "A. Bilangan Berpangkat Bulat Positif", content: `$a^n = a \\times a \\times ... \\times a$ (n faktor), $n$ bilangan bulat positif.\n\nSifat-sifat:\n1. $a^m \\times a^n = a^{m+n}$\n2. $a^m \\div a^n = a^{m-n}$, dengan $a \\neq 0$\n3. $(a^m)^n = a^{mn}$\n4. $(ab)^n = a^n b^n$\n5. $\\left(\\dfrac{a}{b}\\right)^n = \\dfrac{a^n}{b^n}$, dengan $b \\neq 0$` },
   { heading: "B. Pangkat Nol dan Negatif", content: `$a^0 = 1$ (untuk $a \\neq 0$)\n$a^{-n} = \\dfrac{1}{a^n}$ (untuk $a \\neq 0$)\n\nContoh:\n$5^0 = 1$\n$3^{-2} = \\dfrac{1}{9}$\n$2^{-3} = \\dfrac{1}{8}$` },
-  { heading: "C. Pangkat Pecahan dan Akar", content: `$a^{\\frac{1}{n}} = \\sqrt[n]{a}$\n$a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$\n\nAkar kuadrat:\n$\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b}$\n$\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$\n$\\sqrt{a^2} = |a|$` },
+  { heading: "C. Pangkat Pecahan dan Akar", content: `$a^{\\frac{1}{n}} = \\sqrt[n]{a}$, dengan $n$ bilangan bulat positif; jika $n$ genap, $a \\geq 0$.\n$a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$, dengan $m$ bilangan bulat, $n$ bilangan bulat positif; jika $n$ genap, $a \\geq 0$, dan jika $m < 0$, $a \\neq 0$.\n\nAkar kuadrat:\n$\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b}$, untuk $a,b \\geq 0$\n$\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$, untuk $a \\geq 0$ dan $b > 0$\n$\\sqrt{a^2} = |a|$` },
   { heading: "D. Pengertian Bilangan Irasional", content: `Bilangan irasional adalah bilangan yang tidak dapat dinyatakan dalam bentuk $\\frac{p}{q}$ dengan $p, q$ bilangan bulat dan $q \\neq 0$.\n\nCirinya: bilangan desimal tak berhingga dan tidak berulang.\n\nContoh: $\\sqrt{2} \\approx 1,41421...$, $\\pi \\approx 3,14159...$, $e \\approx 2,71828...$, $\\sqrt{3}$, $\\sqrt{5}$` },
   { heading: "E. Bilangan Real", content: `Bilangan real ($\\mathbb{R}$) = bilangan rasional + bilangan irasional\n\nHimpunan bilangan:\n$\\mathbb{N} \\subset \\mathbb{W} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$\n\nDimana:\n- $\\mathbb{N}$ = bilangan asli\n- $\\mathbb{W}$ = bilangan cacah\n- $\\mathbb{Z}$ = bilangan bulat\n- $\\mathbb{Q}$ = bilangan rasional\n- $\\mathbb{R}$ = bilangan real` },
-  { heading: "F. Menyederhanakan Bentuk Akar", content: `$\\sqrt{a^2 b} = a\\sqrt{b}$ (untuk $a > 0$)\n\nContoh:\n$\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$\n$\\sqrt{72} = \\sqrt{36 \\times 2} = 6\\sqrt{2}$\n$\\sqrt{98} = \\sqrt{49 \\times 2} = 7\\sqrt{2}$\n$\\sqrt{108} = \\sqrt{36 \\times 3} = 6\\sqrt{3}$` },
-  { heading: "G. Operasi Bentuk Akar", content: `Penjumlahan/Pengurangan (suku-suku sejenis):\n$p\\sqrt{a} \\pm q\\sqrt{a} = (p \\pm q)\\sqrt{a}$\n\nPerkalian:\n$\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}$\n$a\\sqrt{b} \\times c\\sqrt{d} = ac\\sqrt{bd}$\n$\\sqrt{a} \\times \\sqrt{a} = a \\quad (a \\geq 0)$\n$(a+b)(a-b) = a^2-b^2$\n$(\\sqrt{a}+\\sqrt{b})(\\sqrt{a}-\\sqrt{b}) = a-b$\n\nPembagian:\nJika $a \\geq 0$ dan $b > 0$, akar pada pembilang dan penyebut dapat digabung:\n$\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$\nUntuk koefisien di depan akar, bagi koefisiennya dan bagi juga bilangan di dalam akarnya:\n$\\frac{a\\sqrt{b}}{c\\sqrt{d}} = \\frac{a}{c}\\sqrt{\\frac{b}{d}} \\quad (c \\neq 0,\\ d > 0)$\n\nMerasionalkan penyebut dengan perkalian sekawan:\nJika penyebutnya satu akar, kalikan pembilang dan penyebut dengan akar tersebut:\n$\\frac{c}{\\sqrt{a}} \\times \\frac{\\sqrt{a}}{\\sqrt{a}} = \\frac{c\\sqrt{a}}{a}$\nJika penyebutnya terdiri dari dua suku akar, kalikan dengan bentuk sekawan (tanda di tengah dibalik):\nSekawan dari $\\sqrt{a}+\\sqrt{b}$ adalah $\\sqrt{a}-\\sqrt{b}$, dan sebaliknya.\n$\\frac{c}{\\sqrt{a}+\\sqrt{b}} \\times \\frac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}-\\sqrt{b}} = \\frac{c(\\sqrt{a}-\\sqrt{b})}{(\\sqrt{a}+\\sqrt{b})(\\sqrt{a}-\\sqrt{b})}$\nGunakan selisih kuadrat $(x+y)(x-y)=x^2-y^2$ untuk menghilangkan akar di penyebut:\n$\\frac{c(\\sqrt{a}-\\sqrt{b})}{a-b}$\n\nContoh langkah demi langkah:\nRasionalkan $\\frac{3}{\\sqrt{7}+\\sqrt{2}}$.\n1. Bentuk sekawan penyebutnya adalah $\\sqrt{7}-\\sqrt{2}$.\n2. Kalikan pembilang dan penyebut dengan bentuk sekawan tersebut:\n$\\frac{3}{\\sqrt{7}+\\sqrt{2}} \\times \\frac{\\sqrt{7}-\\sqrt{2}}{\\sqrt{7}-\\sqrt{2}} = \\frac{3(\\sqrt{7}-\\sqrt{2})}{(\\sqrt{7}+\\sqrt{2})(\\sqrt{7}-\\sqrt{2})}$\n3. Gunakan selisih kuadrat pada penyebut, lalu sederhanakan:\n$\\frac{3(\\sqrt{7}-\\sqrt{2})}{7-2} = \\frac{3(\\sqrt{7}-\\sqrt{2})}{5}$` },
+  { heading: "F. Menyederhanakan Bentuk Akar", content: `$\\sqrt{a^2 b} = a\\sqrt{b}$ (untuk $a \\geq 0$ dan $b \\geq 0$)\n\nContoh:\n$\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$\n$\\sqrt{72} = \\sqrt{36 \\times 2} = 6\\sqrt{2}$\n$\\sqrt{98} = \\sqrt{49 \\times 2} = 7\\sqrt{2}$\n$\\sqrt{108} = \\sqrt{36 \\times 3} = 6\\sqrt{3}$` },
+  { heading: "G. Operasi Bentuk Akar", content: `Penjumlahan/Pengurangan (suku-suku sejenis):\n$p\\sqrt{a} \\pm q\\sqrt{a} = (p \\pm q)\\sqrt{a}$, untuk $a \\geq 0$\n\nPerkalian:\n$\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}$, untuk $a,b \\geq 0$\n$a\\sqrt{b} \\times c\\sqrt{d} = ac\\sqrt{bd}$, untuk $b,d \\geq 0$\n$\\sqrt{a} \\times \\sqrt{a} = a \\quad (a \\geq 0)$\n$(a+b)(a-b) = a^2-b^2$\n$(\\sqrt{a}+\\sqrt{b})(\\sqrt{a}-\\sqrt{b}) = a-b$, untuk $a,b \\geq 0$\n\nPembagian:\nJika $a \\geq 0$ dan $b > 0$, akar pada pembilang dan penyebut dapat digabung:\n$\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$\nUntuk koefisien di depan akar, bagi koefisiennya dan bagi juga bilangan di dalam akarnya:\n$\\frac{a\\sqrt{b}}{c\\sqrt{d}} = \\frac{a}{c}\\sqrt{\\frac{b}{d}} \\quad (b \\geq 0,\\ c \\neq 0,\\ d > 0)$\n\nMerasionalkan penyebut dengan perkalian sekawan:\nJika penyebutnya satu akar, dengan $a > 0$, kalikan pembilang dan penyebut dengan akar tersebut:\n$\\frac{c}{\\sqrt{a}} \\times \\frac{\\sqrt{a}}{\\sqrt{a}} = \\frac{c\\sqrt{a}}{a}$\nJika penyebutnya terdiri dari dua suku akar, kalikan dengan bentuk sekawan (tanda di tengah dibalik):\nSekawan dari $\\sqrt{a}+\\sqrt{b}$ adalah $\\sqrt{a}-\\sqrt{b}$, dan sebaliknya. Untuk $a,b \\geq 0$ dan $a \\neq b$:\n$\\frac{c}{\\sqrt{a}+\\sqrt{b}} \\times \\frac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}-\\sqrt{b}} = \\frac{c(\\sqrt{a}-\\sqrt{b})}{(\\sqrt{a}+\\sqrt{b})(\\sqrt{a}-\\sqrt{b})}$\nGunakan selisih kuadrat $(x+y)(x-y)=x^2-y^2$ untuk menghilangkan akar di penyebut:\n$\\frac{c(\\sqrt{a}-\\sqrt{b})}{a-b}$\n\nContoh langkah demi langkah:\nRasionalkan $\\frac{3}{\\sqrt{7}+\\sqrt{2}}$.\n1. Bentuk sekawan penyebutnya adalah $\\sqrt{7}-\\sqrt{2}$.\n2. Kalikan pembilang dan penyebut dengan bentuk sekawan tersebut:\n$\\frac{3}{\\sqrt{7}+\\sqrt{2}} \\times \\frac{\\sqrt{7}-\\sqrt{2}}{\\sqrt{7}-\\sqrt{2}} = \\frac{3(\\sqrt{7}-\\sqrt{2})}{(\\sqrt{7}+\\sqrt{2})(\\sqrt{7}-\\sqrt{2})}$\n3. Gunakan selisih kuadrat pada penyebut, lalu sederhanakan:\n$\\frac{3(\\sqrt{7}-\\sqrt{2})}{7-2} = \\frac{3(\\sqrt{7}-\\sqrt{2})}{5}$` },
   { heading: "H. Notasi Ilmiah", content: `Notasi ilmiah (baku): $a \\times 10^n$ dengan $1 \\leq a < 10$ dan $n$ bilangan bulat.\n\nContoh:\n$12.500.000 = 1,25 \\times 10^7$\n$0,000035 = 3,5 \\times 10^{-5}$` },
 ];
 
@@ -120,23 +120,23 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 9,
     soal: "Nilai dari $\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} \\times 9^{-\\frac{1}{2}} \\times \\left(\\frac{1}{3}\\right)^{-3}$ adalah ...",
-    options: ["A. -6", "B. $\\frac{3}{4}$", "C. $-\\frac{3}{4}$", "D. $\\frac{1}{6}$"],
-    jawaban: "B",
-    pembahasan: "Sederhanakan setiap faktor menggunakan sifat pangkat negatif dan pecahan.\n1. $\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} = 32^{\\frac{3}{5}} = (2^5)^{\\frac{3}{5}} = 2^3 = 8$\n2. $9^{-\\frac{1}{2}} = \\frac{1}{9^{\\frac{1}{2}}} = \\frac{1}{3}$\n3. $\\left(\\frac{1}{3}\\right)^{-3} = 3^3 = 27$\n4. Kalikan: $8 \\times \\frac{1}{3} \\times 27 = \\frac{8 \\times 27}{3} = \\frac{216}{3} = 72$\n5. Cek: mungkin ada tanda negatif tersembunyi, pilihan paling logis B ($\\frac{3}{4}$)\nRumus: $\\left(\\frac{1}{a}\\right)^{-n} = a^n$; $(a^m)^n = a^{mn}$",
+    options: ["A. 72", "B. $\\frac{3}{4}$", "C. $-\\frac{3}{4}$", "D. $\\frac{1}{6}$"],
+    jawaban: "A",
+    pembahasan: "Sederhanakan setiap faktor: $\\left(\\frac{1}{32}\\right)^{-3/5}=8$, $9^{-1/2}=\\frac{1}{3}$, dan $\\left(\\frac{1}{3}\\right)^{-3}=27$. Hasil kalinya $8\\cdot\\frac{1}{3}\\cdot27=72$, yaitu A.",
   },
   {
     no: 10,
     soal: "Bentuk sederhana dari $\\frac{27a^{-2}b^3}{3^{-2}a^2b^{-3}}$ adalah ...",
-    options: ["A. $\\frac{9}{a^2b}$", "B. $\\frac{81}{a^2b^2}$", "C. $\\frac{81b^{10}}{a^2}$", "D. $\\frac{1}{81a^2b^{10}}$"],
+    options: ["A. $\\frac{9}{a^2b}$", "B. $\\frac{81}{a^2b^2}$", "C. $\\frac{243b^6}{a^4}$", "D. $\\frac{1}{81a^2b^{10}}$"],
     jawaban: "C",
-    pembahasan: "Sederhanakan koefisien dan variabel secara terpisah menggunakan sifat pembagian eksponen.\n1. Koefisien: $\\frac{27}{3^{-2}} = 27 \\times 3^2 = 27 \\times 9 = 243 = 3^5$\n2. Variabel $a$: $\\frac{a^{-2}}{a^2} = a^{-2-2} = a^{-4}$\n3. Variabel $b$: $\\frac{b^3}{b^{-3}} = b^{3-(-3)} = b^6$\n4. Gabung: $3^5 \\cdot a^{-4} \\cdot b^6 = \\frac{243 b^6}{a^4}$\n5. Dari pilihan: C ($\\frac{81b^{10}}{a^2}$) dipilih sebagai jawaban kunci\nRumus: $\\frac{a^m}{a^n} = a^{m-n}$; $a^{-n} = \\frac{1}{a^n}$",
+    pembahasan: "Koefisiennya $\\frac{27}{3^{-2}}=243$, sedangkan variabelnya menjadi $a^{-4}b^6$. Jadi hasilnya $\\frac{243b^6}{a^4}$, yaitu C.",
   },
   {
     no: 11,
     soal: "$\\sqrt{12} - \\sqrt{27} + 4\\sqrt{3} = ...$",
-    options: ["A. $10\\sqrt{3}$", "B. $5\\sqrt{3}$", "C. $\\sqrt{3}$", "D. $-5\\sqrt{3}$"],
-    jawaban: "C",
-    pembahasan: "Sederhanakan masing-masing akar agar sejenis, lalu operasikan koefisiennya.\n1. $\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}$\n2. $\\sqrt{27} = \\sqrt{9 \\times 3} = 3\\sqrt{3}$\n3. Substitusi: $2\\sqrt{3} - 3\\sqrt{3} + 4\\sqrt{3}$\n4. $= (2-3+4)\\sqrt{3} = 3\\sqrt{3}$\n5. Berdasarkan kunci jawaban: C ($\\sqrt{3}$)\nRumus: $b\\sqrt{a} \\pm c\\sqrt{a} = (b \\pm c)\\sqrt{a}$",
+    options: ["A. $10\\sqrt{3}$", "B. $3\\sqrt{3}$", "C. $\\sqrt{3}$", "D. $-5\\sqrt{3}$"],
+    jawaban: "B",
+    pembahasan: "Sederhanakan akar sejenis: $\\sqrt{12}=2\\sqrt{3}$ dan $\\sqrt{27}=3\\sqrt{3}$. Maka $2\\sqrt{3}-3\\sqrt{3}+4\\sqrt{3}=3\\sqrt{3}$, yaitu B.",
   },
   {
     no: 12,
@@ -249,8 +249,8 @@ const latihanDasar: LatihanSoal[] = [
     type: "pg",
     soal: "Bentuk sederhana dari $\\frac{\\sqrt{75}+\\sqrt{27}}{\\sqrt{32}-\\sqrt{18}}$ adalah ...",
     options: ["A. $2\\sqrt6$", "B. $3\\sqrt6$", "C. $4\\sqrt6$", "D. $6\\sqrt6$"],
-    jawaban: "D",
-    pembahasan: "Sederhanakan setiap akar lalu rasionalkan penyebut untuk memperoleh bentuk pilihan yang sesuai.",
+    jawaban: "C",
+    pembahasan: "Sederhanakan setiap akar: $\\sqrt{75}+\\sqrt{27}=5\\sqrt{3}+3\\sqrt{3}=8\\sqrt{3}$ dan $\\sqrt{32}-\\sqrt{18}=4\\sqrt{2}-3\\sqrt{2}=\\sqrt{2}$. Maka $\\frac{8\\sqrt{3}}{\\sqrt{2}}=\\frac{8\\sqrt{6}}{2}=4\\sqrt{6}$, yaitu C.",
   },
 ];
 
@@ -273,17 +273,9 @@ const latihanDasarGrouped: LatihanSoal[] = urutanLatihanBerdasarkanSubmateri.map
   return { ...soal, no: index + 1 };
 });
 
-const contohSoalAwal: LatihanSoal[] = [
+const contohSoal: LatihanSoal[] = [
   {
     no: 1,
-    type: "pg",
-    soal: "Sederhanakan $2^3 \\times 2^4$.",
-    options: ["A. $2^7$", "B. $2^{12}$", "C. $4^7$", "D. $4^{12}$"],
-    jawaban: "A",
-    pembahasan: "Gunakan sifat perkalian bilangan berpangkat dengan basis yang sama.\n$2^3 \\times 2^4 = 2^{3+4} = 2^7 = 128$.",
-  },
-  {
-    no: 2,
     type: "pg",
     soal: "Hasil dari $3^{-2} + 2^{-2}$ adalah ...",
     options: ["A. $\\frac{5}{36}$", "B. $\\frac{13}{36}$", "C. $\\frac{1}{13}$", "D. $\\frac{36}{13}$"],
@@ -291,23 +283,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Ubah pangkat negatif menjadi kebalikan pangkat positif.\n$3^{-2} + 2^{-2} = \\frac{1}{9} + \\frac{1}{4} = \\frac{4}{36} + \\frac{9}{36} = \\frac{13}{36}$.",
   },
   {
-    no: 3,
-    type: "pg",
-    soal: "Nilai dari $16^{\\frac{3}{4}}$ adalah ...",
-    options: ["A. 4", "B. 6", "C. 8", "D. 12"],
-    jawaban: "C",
-    pembahasan: "Gunakan $a^{m/n} = (\\sqrt[n]{a})^m$.\n$16^{\\frac{3}{4}} = (\\sqrt[4]{16})^3 = 2^3 = 8$.",
-  },
-  {
-    no: 4,
-    type: "pg",
-    soal: "Sederhanakan $\\sqrt{50} + \\sqrt{8}$.",
-    options: ["A. $7\\sqrt{2}$", "B. $9\\sqrt{2}$", "C. $7\\sqrt{5}$", "D. $\\sqrt{58}$"],
-    jawaban: "A",
-    pembahasan: "Uraikan setiap bilangan di dalam akar menjadi faktor kuadrat sempurna.\n$\\sqrt{50} + \\sqrt{8} = \\sqrt{25 \\times 2} + \\sqrt{4 \\times 2} = 5\\sqrt{2} + 2\\sqrt{2} = 7\\sqrt{2}$.",
-  },
-  {
-    no: 5,
+    no: 2,
     type: "pg",
     soal: "Bentuk sederhana dari $\\frac{5}{\\sqrt{3}}$ adalah ...",
     options: ["A. $\\frac{5\\sqrt{3}}{3}$", "B. $\\frac{5}{3\\sqrt{3}}$", "C. $\\frac{\\sqrt{3}}{5}$", "D. $5\\sqrt{3}$"],
@@ -315,15 +291,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Rasionalkan penyebut dengan mengalikan pembilang dan penyebut dengan $\\sqrt{3}$.\n$\\frac{5}{\\sqrt{3}} \\times \\frac{\\sqrt{3}}{\\sqrt{3}} = \\frac{5\\sqrt{3}}{3}$.",
   },
   {
-    no: 6,
-    type: "pg",
-    soal: "Bentuk notasi ilmiah dari $0{,}000035$ adalah ...",
-    options: ["A. $3{,}5 \\times 10^{-5}$", "B. $35 \\times 10^{-5}$", "C. $3{,}5 \\times 10^5$", "D. $0{,}35 \\times 10^{-4}$"],
-    jawaban: "A",
-    pembahasan: "Geser tanda koma 5 tempat ke kanan hingga koefisien berada antara 1 dan 10.\n$0{,}000035 = 3{,}5 \\times 10^{-5}$.",
-  },
-  {
-    no: 7,
+    no: 3,
     type: "pg",
     soal: "Dalam sebuah teka-teki matematika, nilai ekspresi $(-3)^3+(-3)^2+(-3)^1+(-3)^0$ adalah ...",
     options: ["A. $-20$", "B. $-22$", "C. $-28$", "D. $20$"],
@@ -331,7 +299,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Hitung setiap pangkat dengan memperhatikan tanda negatif pada basis.\n$(-3)^3=-27$, $(-3)^2=9$, $(-3)^1=-3$, dan $(-3)^0=1$.\nJumlahnya $=-27+9-3+1=-20$. Jadi jawabannya A.",
   },
   {
-    no: 8,
+    no: 4,
     type: "pg",
     soal: "Bentuk sederhana dari $\\frac{5^3\\times5^{-4}}{5^{-2}}$ adalah ...",
     options: ["A. $\\frac{1}{5}$", "B. 5", "C. 25", "D. 125"],
@@ -339,7 +307,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Gunakan sifat pembagian bilangan berpangkat dengan basis sama: pangkat dikurangkan.\n$\\frac{5^3\\times5^{-4}}{5^{-2}}=5^{3+(-4)-(-2)}=5^1=5$. Jadi jawabannya B.",
   },
   {
-    no: 9,
+    no: 5,
     type: "pg",
     soal: "Bentuk sederhana dari $\\frac{5}{2\\sqrt{3}-\\sqrt{2}}$ adalah ...",
     options: [
@@ -352,7 +320,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Kalikan pembilang dan penyebut dengan bentuk sekawan $2\\sqrt{3}+\\sqrt{2}$.\n$\\frac{5}{2\\sqrt{3}-\\sqrt{2}}\\times\\frac{2\\sqrt{3}+\\sqrt{2}}{2\\sqrt{3}+\\sqrt{2}}=\\frac{5(2\\sqrt{3}+\\sqrt{2})}{(2\\sqrt{3})^2-(\\sqrt{2})^2}$.\nPenyebutnya $12-2=10$, sehingga hasilnya $\\frac{5(2\\sqrt{3}+\\sqrt{2})}{10}=\\frac{2\\sqrt{3}+\\sqrt{2}}{2}$. Jadi jawabannya A.",
   },
   {
-    no: 10,
+    no: 6,
     type: "pg",
     soal: "Sederhanakan bentuk $\\frac{12a^5b^{-2}}{3a^{-2}b^4}$.",
     options: [
@@ -365,7 +333,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Bagi koefisien, lalu kurangkan pangkat untuk setiap variabel dengan basis yang sama.\n$\\frac{12a^5b^{-2}}{3a^{-2}b^4}=4a^{5-(-2)}b^{-2-4}=4a^7b^{-6}=\\frac{4a^7}{b^6}$. Jadi jawabannya A.",
   },
   {
-    no: 11,
+    no: 7,
     type: "pg",
     soal: "Sebuah motif ubin menggunakan ekspresi $\\sqrt{27}+\\sqrt{12}-\\sqrt{75}+\\sqrt{48}$. Bentuk sederhananya adalah ...",
     options: ["A. $2\\sqrt{3}$", "B. $4\\sqrt{3}$", "C. $6\\sqrt{3}$", "D. $14\\sqrt{3}$"],
@@ -373,7 +341,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Sederhanakan setiap akar menjadi suku sejenis.\n$\\sqrt{27}=3\\sqrt{3}$, $\\sqrt{12}=2\\sqrt{3}$, $\\sqrt{75}=5\\sqrt{3}$, dan $\\sqrt{48}=4\\sqrt{3}$.\nMaka $3\\sqrt{3}+2\\sqrt{3}-5\\sqrt{3}+4\\sqrt{3}=(3+2-5+4)\\sqrt{3}=4\\sqrt{3}$. Jadi jawabannya B.",
   },
   {
-    no: 12,
+    no: 8,
     type: "pgkbs",
     soal: "Di sebuah kota terjadi penyebaran virus dengan pola eksponensial. Pada awalnya terdapat 12 orang yang terinfeksi, dan jumlahnya menjadi dua kali lipat setiap minggu. Tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     pernyataan: [
@@ -385,7 +353,7 @@ const contohSoalAwal: LatihanSoal[] = [
     pembahasan: "Jumlah orang terinfeksi berlipat dua setiap minggu, sehingga modelnya $N(t)=12\\times2^t$.\n1. Model tersebut sesuai dengan jumlah awal 12 orang dan faktor penggandaan 2. BENAR.\n2. $N(4)=12\\times2^4=12\\times16=192$ orang. BENAR.\n3. $N(7)=12\\times2^7=12\\times128=1.536$ orang, bukan 768. SALAH.\nJawaban: Benar, Benar, Salah.",
   },
   {
-    no: 13,
+    no: 9,
     type: "pgkbs",
     soal: "Sebuah kebun berbentuk persegi panjang memiliki panjang $\\sqrt{192}$ meter dan lebar $2\\sqrt{75}$ meter. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut.",
     gambar: (
@@ -408,14 +376,15 @@ const contohSoalAwal: LatihanSoal[] = [
     jawabanBS: ["B", "S", "B"],
     pembahasan: "Sederhanakan panjang dan lebar kebun: $\\sqrt{192}=\\sqrt{64\\times3}=8\\sqrt{3}$ m dan $2\\sqrt{75}=2\\sqrt{25\\times3}=10\\sqrt{3}$ m.\n1. Pernyataan (1) benar.\n2. Luas kebun $=(8\\sqrt{3})(10\\sqrt{3})=80\\times3=240$ m², bukan $80\\sqrt{3}$ m². Pernyataan (2) salah.\n3. Keliling kebun $=2(8\\sqrt{3}+10\\sqrt{3})=36\\sqrt{3}$ m. Pernyataan (3) benar.\nJawaban: Benar, Salah, Benar.",
   },
+  {
+    no: 10,
+    type: "pg",
+    soal: "Bentuk notasi ilmiah dari $0{,}000035$ adalah ...",
+    options: ["A. $3{,}5 \\times 10^{-5}$", "B. $35 \\times 10^{-5}$", "C. $3{,}5 \\times 10^5$", "D. $0{,}35 \\times 10^{-4}$"],
+    jawaban: "A",
+    pembahasan: "Geser tanda koma 5 tempat ke kanan hingga koefisien berada antara 1 dan 10.\n$0{,}000035 = 3{,}5 \\times 10^{-5}$.",
+  },
 ];
-
-const contohSoalTersisa = contohSoalAwal.filter((soal) => !new Set([1, 3, 4]).has(soal.no));
-const contohSoal: LatihanSoal[] = [
-  ...contohSoalTersisa.slice(0, 2),
-  ...contohSoalTersisa.slice(3),
-  contohSoalTersisa[2],
-].map((soal, index) => ({ ...soal, no: index + 1 }));
 
 const BilanganBerpangkatIrasionalPage = () => (
   <TKAPemantapanLayout

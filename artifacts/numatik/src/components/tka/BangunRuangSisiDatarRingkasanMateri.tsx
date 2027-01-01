@@ -85,7 +85,7 @@ const BangunRuangSisiDatarRingkasanMateri = () => (
               <li>✦ Kubus = balok istimewa dengan p = l = t = r (semua rusuk sama)</li>
               <li>✦ Jumlah panjang semua rusuk = 12r</li>
               <li>✦ Jaring-jaring kubus: ada <b>11 jenis</b> jaring-jaring berbeda yang bisa membentuk kubus</li>
-              <li>✦ Simetri: kubus memiliki 48 simetri rotasi dan 3 sumbu simetri utama</li>
+              <li>✦ Simetri: kubus memiliki 24 simetri rotasi; tiga sumbu utama melewati pusat pasangan sisi yang berhadapan.</li>
             </ul>
           </Rangkuman>
         </div>
@@ -101,7 +101,7 @@ const BangunRuangSisiDatarRingkasanMateri = () => (
             <b>Balok</b> adalah bangun ruang tiga dimensi yang dibentuk oleh <b>3 pasang persegi panjang yang saling berhadapan dan kongruen</b>, dengan panjang (p), lebar (l), dan tinggi (t).
           </DefBox>
           <UnsurGrid items={[
-            { label: "Sisi", value: "6 buah (3 pasang persegi panjang berbeda)", color: "bg-emerald-500/10 border-emerald-400/20" },
+            { label: "Sisi", value: "6 buah (3 pasang persegi panjang yang berhadapan dan kongruen)", color: "bg-emerald-500/10 border-emerald-400/20" },
             { label: "Rusuk", value: "12 buah (4p + 4l + 4t)", color: "bg-teal-500/10 border-teal-400/20" },
             { label: "Titik Sudut", value: "8 buah", color: "bg-green-500/10 border-green-400/20" },
             { label: "Diagonal Bidang ABCD/EFGH", value: <M math="\sqrt{p^2+l^2}" />, color: "bg-cyan-500/10 border-cyan-400/20" },

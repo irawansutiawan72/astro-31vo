@@ -211,6 +211,15 @@ const contohSoal: LatihanSoal[] = [
 
 const urutanContohSoal = [1, 2, 8, 5, 9, 6, 3, 4, 7, 10];
 const contohSoalByNomor = new Map(contohSoal.map((soal) => [soal.no, soal]));
+const nomorContohSoalTerurut = new Set(urutanContohSoal);
+if (
+  contohSoalByNomor.size !== contohSoal.length
+  || urutanContohSoal.length !== contohSoal.length
+  || nomorContohSoalTerurut.size !== urutanContohSoal.length
+  || contohSoal.some((soal) => !nomorContohSoalTerurut.has(soal.no))
+) {
+  throw new Error("Urutan contoh soal SPLDV harus mencakup setiap soal tepat satu kali.");
+}
 const contohSoalTerurut = urutanContohSoal.map((nomorAsal, index) => {
   const soal = contohSoalByNomor.get(nomorAsal);
   if (!soal) throw new Error(`Contoh soal nomor ${nomorAsal} tidak ditemukan.`);
@@ -218,7 +227,7 @@ const contohSoalTerurut = urutanContohSoal.map((nomorAsal, index) => {
 });
 
 const materiSections: MateriSection[] = [
-  { heading: "A. Persamaan Linear Dua Variabel (PLDV)", content: `Bentuk umum PLDV: $ax + by = c$ dengan $a, b \\neq 0$, variabel x dan y.` },
+  { heading: "A. Persamaan Linear Dua Variabel (PLDV)", content: `Bentuk umum PLDV: $ax + by = c$, dengan $a, b, c \\in \\mathbb{R}$ dan $a$ serta $b$ tidak keduanya nol. Variabelnya adalah $x$ dan $y$.` },
   { heading: "B. Sistem Persamaan Linear Dua Variabel (SPLDV)", content: `$a_1x + b_1y = c_1$\n$a_2x + b_2y = c_2$` },
   { heading: "C. Penyelesaian SPLDV", content: `Penyelesaian SPLDV digunakan untuk menentukan nilai (x, y) yang memenuhi kedua persamaan melalui metode sebagai berikut:\na. Metode Grafik\nb. Metode Substitusi\nc. Metode Eliminasi\nd. Metode Campuran` },
   {
@@ -226,9 +235,9 @@ const materiSections: MateriSection[] = [
     content: `$x + 3y = 2$ (persamaan 1)\n$2x + y = 9$ (persamaan 2)\n\nLangkah berikutnya adalah menyamakan koefisien salah satu variabel untuk dihilangkan (dieliminasi). Pada kasus ini, koefisien x disamakan dengan mengalikan persamaan 1 dengan 2 dan persamaan 2 dengan 1.`,
     jsxAfter: <EliminationTable />,
   },
-  { heading: "E. SPLDV Memiliki Penyelesaian Tak Hingga", content: `Pada kasus SPLDV dimana memiliki penyelesaian tak hingga adalah ketika sistem persamaan yang ada membentuk PLDV.\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n[BLOCKMATH:x+y=5 \\\\ 2x+2y=10]\nKedua persamaan tersebut sebenarnya adalah persamaan yang sama (persamaan kedua adalah 2 kali persamaan pertama), sehingga memiliki tak hingga penyelesaian.` },
-  { heading: "F. SPLDV Tidak Memiliki Himpunan Penyelesaian", content: `Pada kasus SPLDV dimana kedua persamaan memiliki persamaan yang sama namun dengan hasil yang berbeda (tidak konsisten).\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n[BLOCKMATH:x+y=5 \\\\ x+y=-3]\nKedua persamaan tersebut tidak konsisten karena sisi kiri sama tetapi sisi kanan berbeda, sehingga tidak memiliki penyelesaian.` },
-  { heading: "G. SPLDV Memiliki 1 Himpunan Penyelesaian", content: `Pada kasus SPLDV dimana kedua persamaan tidak membentuk PLDV dan tidak terdapat 2 persamaan yang sama dengan menghasilkan nilai yang berbeda.\n\nIni adalah kasus yang paling umum dijumpai dalam soal-soal SPLDV.` },
+  { heading: "E. SPLDV Memiliki Penyelesaian Tak Hingga", content: `SPLDV memiliki tak hingga banyak penyelesaian jika kedua persamaan ekuivalen, yaitu salah satunya merupakan kelipatan tak nol dari yang lain. Grafik kedua persamaan berimpit.\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n[BLOCKMATH:x+y=5 \\\\ 2x+2y=10]\nPersamaan kedua adalah 2 kali persamaan pertama, sehingga setiap pasangan yang memenuhi persamaan pertama juga memenuhi persamaan kedua.` },
+  { heading: "F. SPLDV Tidak Memiliki Himpunan Penyelesaian", content: `SPLDV tidak memiliki penyelesaian jika koefisien variabel pada kedua persamaan sebanding, tetapi konstantanya tidak sebanding. Grafiknya berupa dua garis sejajar yang berbeda.\n\nContoh:\nTentukan penyelesaian SPLDV berikut:\n[BLOCKMATH:x+y=5 \\\\ x+y=-3]\nKedua persamaan memiliki ruas kiri yang sama tetapi konstanta berbeda, sehingga tidak ada pasangan $(x,y)$ yang memenuhi keduanya.` },
+  { heading: "G. SPLDV Memiliki Satu Himpunan Penyelesaian", content: `SPLDV memiliki tepat satu penyelesaian jika grafik kedua persamaan berpotongan di satu titik. Artinya, koefisien variabel kedua persamaan tidak sebanding; kedua garis tidak sejajar dan tidak berimpit.\n\nIni adalah kasus yang paling umum dijumpai dalam soal-soal SPLDV.` },
   {
     heading: "H. Membuat Model SPLDV",
     content: `Model SPLDV mengubah informasi dalam soal menjadi dua persamaan linear dengan dua variabel.\n\n[SUBHEADING:Trik menyusun model]\n1. Tentukan dua besaran yang belum diketahui dan beri nama variabel, misalnya x dan y. Tuliskan arti serta satuannya.\n2. Ubah setiap informasi atau kondisi berbeda dalam soal menjadi satu persamaan.\n3. Perhatikan kata kunci: jumlah berarti dijumlahkan, selisih berarti dikurangkan, “kali lipat” berarti dikalikan, dan harga total berarti banyak barang dikali harga satuan.\n4. Cek kembali: setiap persamaan harus sesuai dengan informasi soal dan urutan variabelnya harus konsisten.\n\n[SUBHEADING:Contoh]\nDua roti dan tiga susu berharga Rp27.000,00. Tiga roti dan dua susu berharga Rp28.000,00.\nMisalkan x = harga satu roti dan y = harga satu susu, dalam rupiah.\n[BLOCKMATH:2x+3y&=27.000 \\\\ 3x+2y&=28.000]\nPersamaan pertama mewakili pembelian pertama, sedangkan persamaan kedua mewakili pembelian kedua.`,
@@ -271,14 +280,14 @@ const latihanDasar: LatihanSoal[] = [
     pembahasan: "Dari (2): $x = y + 2$. Sub ke (1): $2(y+2)+3y=19 \\Rightarrow 5y=15 \\Rightarrow y=3=q,\\; x=5=p$\nPernyataan (1): $p=5$ → BENAR\nPernyataan (2): $q=3$ → BENAR\nPernyataan (3): $p+q=8 \\neq 7$ → SALAH\nPernyataan (4): $2(5)-3=7$ → BENAR\nBenar: 1, 2, dan 4 → Jawaban D",
   },
 
-  // ── No. 3 — PGKBS ───────────────────────────────────────────────────────────
+  // ── No. 3 — PG ──────────────────────────────────────────────────────────────
   {
     no: 3, type: "pg",
     sourceLabel: "TKA Matematika 2026",
     soal: "Jajanan Tradisional. Harga 2 kotak kue putu mayang dan 3 kotak kue pancong adalah Rp58.000,00, sedangkan 3 kotak putu mayang dan 2 kotak pancong adalah Rp62.000,00. Berapa harga 3 kotak kue putu mayang dan 1 kotak kue pancong?\n[IMAGE:https://res.cloudinary.com/s4ge6not/image/upload/f_auto,q_auto,w_auto,dpr_auto,c_limit/v1793749997/spldv1_mg7xrl.png]",
     options: ["A. Rp10.000,00", "B. Rp14.000,00", "C. Rp44.000,00", "D. Rp52.000,00"],
     jawaban: "D",
-    pembahasan: "Misalkan putu mayang $=p$ dan pancong $=q$. Selesaikan SPLDV dari informasi pada soal, lalu substitusikan ke $3p+q$.",
+    pembahasan: "Misalkan harga satu kotak putu mayang $=p$ dan pancong $=q$ (dalam ribuan rupiah). Modelnya $2p+3q=58$ dan $3p+2q=62$.\nKalikan persamaan pertama dengan 3 dan persamaan kedua dengan 2:\n$6p+9q=174$ dan $6p+4q=124$.\nKurangkan persamaan kedua dari yang pertama: $5q=50$, sehingga $q=10$. Substitusikan ke $2p+3q=58$: $2p+30=58$, maka $p=14$.\nHarga yang ditanyakan adalah $3p+q=3(14)+10=52$ ribu rupiah, yaitu Rp52.000,00 → Jawaban D.",
   },
 
   // ── No. 4 — PG ──────────────────────────────────────────────────────────────
@@ -289,39 +298,6 @@ const latihanDasar: LatihanSoal[] = [
     options: ["A. $24x+18y$", "B. $20x+15y$", "C. $12x+9y$", "D. $4x+3y$"],
     jawaban: "A",
     pembahasan: "Total buku $=(4+8+12)=24$ dan total pulpen $=(3+6+9)=18$, sehingga total harga $24x+18y$.",
-  },
-
-  // ── No. 5 — PGK ─────────────────────────────────────────────────────────────
-  {
-    no: 5, type: "pgk",
-    soal: "Diketahui $\\dfrac{1}{x} + \\dfrac{1}{y} = 5$ dan $\\dfrac{2}{x} - \\dfrac{1}{y} = 4$. Misalkan $a = \\dfrac{1}{x}$ dan $b = \\dfrac{1}{y}$. Pernyataan-pernyataan berikut berkaitan dengan penyelesaiannya.",
-    pernyataan: [
-      "Nilai $a = \\dfrac{1}{x} = 3$.",
-      "Nilai $b = \\dfrac{1}{y} = 2$.",
-      "Nilai $x + y = \\dfrac{5}{6}$.",
-      "Nilai $x \\cdot y = \\dfrac{1}{3}$.",
-    ],
-    options: [
-      "A. 1 dan 2",
-      "B. 2 dan 4",
-      "C. 1 dan 4",
-      "D. 1, 2, dan 3",
-    ],
-    jawaban: "D",
-    pembahasan: "Sistem: $a+b=5$ dan $2a-b=4$. Jumlahkan: $3a=9 \\Rightarrow a=3,\\; b=2$\nJadi $x=\\frac{1}{3}$ dan $y=\\frac{1}{2}$\nPernyataan (1): $a=3$ → BENAR\nPernyataan (2): $b=2$ → BENAR\nPernyataan (3): $x+y=\\frac{1}{3}+\\frac{1}{2}=\\frac{5}{6}$ → BENAR\nPernyataan (4): $xy=\\frac{1}{6}\\neq\\frac{1}{3}$ → SALAH\nBenar: 1, 2, dan 3 → Jawaban D",
-  },
-
-  // ── No. 6 — PGKBS ───────────────────────────────────────────────────────────
-  {
-    no: 6, type: "pgkbs",
-    soal: "Harga 4 mangga dan 1 jeruk adalah Rp22.000,00. Harga 2 mangga dan 3 jeruk adalah Rp26.000,00. Tentukan kebenaran setiap pernyataan berikut!",
-    pernyataan: [
-      "Harga 1 mangga adalah Rp4.000,00.",
-      "Harga 1 jeruk adalah Rp5.000,00.",
-      "Harga 2 mangga dan 1 jeruk adalah Rp14.000,00.",
-    ],
-    jawabanBS: ["B", "S", "B"],
-    pembahasan: "Misalkan $m$ = mangga, $j$ = jeruk.\n$4m+j=22.000$ dan $2m+3j=26.000$\nKalikan (1) dengan 3: $12m+3j=66.000$. Kurangi (2): $10m=40.000 \\Rightarrow m=4.000$\n$j=22.000-16.000=6.000$\nPernyataan (1): $m=4.000$ → BENAR\nPernyataan (2): $j=6.000 \\neq 5.000$ → SALAH\nPernyataan (3): $2(4.000)+6.000=14.000$ → BENAR",
   },
 
   // ── No. 7 — PG ──────────────────────────────────────────────────────────────
@@ -353,48 +329,6 @@ const latihanDasar: LatihanSoal[] = [
     pembahasan: "Misalkan motor $= m$, mobil $= b$.\n$m+b=60$ dan $2m+4b=180 \\Rightarrow m+2b=90$\nKurangi: $b=30,\\; m=30$\nPernyataan (1): motor = 30 → BENAR\nPernyataan (2): mobil = 30 → BENAR\nPernyataan (3): selisih = 0 → BENAR\nPernyataan (4): mobil sama dengan motor, tidak lebih banyak → SALAH\nBenar: 1, 2, dan 3 → Jawaban D",
   },
 
-  // ── No. 9 — PGKBS ───────────────────────────────────────────────────────────
-  {
-    no: 9, type: "pgkbs",
-    soal: "Umur Adi tiga kali umur Bela. Tiga tahun yang akan datang, jumlah umur keduanya adalah 42 tahun. Tentukan kebenaran setiap pernyataan berikut!",
-    pernyataan: [
-      "Umur Bela saat ini adalah 9 tahun.",
-      "Umur Adi saat ini adalah 27 tahun.",
-      "Lima tahun yang akan datang, jumlah umur keduanya adalah 47 tahun.",
-    ],
-    jawabanBS: ["B", "B", "S"],
-    pembahasan: "Misalkan umur Adi $= a$, Bela $= b$.\n$a=3b$ dan $(a+3)+(b+3)=42 \\Rightarrow a+b=36$\nSubstitusi: $3b+b=36 \\Rightarrow b=9,\\; a=27$\nPernyataan (1): $b=9$ → BENAR\nPernyataan (2): $a=27$ → BENAR\nPernyataan (3): $(27+5)+(9+5)=46 \\neq 47$ → SALAH",
-  },
-
-  // ── No. 10 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 10, type: "pg",
-    soal: "Harga 5 buku dan 2 penghapus adalah Rp19.000,00. Harga 3 buku dan 4 penghapus adalah Rp17.000,00. Harga 1 buku adalah ...",
-    options: ["A. Rp2.000,00", "B. Rp2.500,00", "C. Rp3.000,00", "D. Rp3.500,00"],
-    jawaban: "C",
-    pembahasan: "Misalkan $b$ = harga 1 buku, $p$ = harga 1 penghapus.\n$5b+2p=19.000$ dan $3b+4p=17.000$\nKalikan (1) dengan 2: $10b+4p=38.000$. Kurangi (2): $7b=21.000 \\Rightarrow b=3.000$\nHarga 1 buku = Rp3.000,00 → Jawaban C",
-  },
-
-  // ── No. 11 — PGK ────────────────────────────────────────────────────────────
-  {
-    no: 11, type: "pgk",
-    soal: "Sebuah persegi panjang memiliki ukuran panjang $(3x + 2)$ cm dan lebar $(x + 4)$ cm. Keliling persegi panjang tersebut adalah 52 cm. Pernyataan-pernyataan berikut berkaitan dengan situasi tersebut.",
-    pernyataan: [
-      "Nilai $x$ yang memenuhi adalah $x = 5$.",
-      "Panjang persegi panjang tersebut adalah 17 cm.",
-      "Lebar persegi panjang tersebut adalah 9 cm.",
-      "Luas persegi panjang tersebut adalah 160 cm².",
-    ],
-    options: [
-      "A. 1 dan 2",
-      "B. 2 dan 4",
-      "C. 1 dan 4",
-      "D. 1, 2, dan 3",
-    ],
-    jawaban: "D",
-    pembahasan: "$2[(3x+2)+(x+4)]=52 \\Rightarrow 2(4x+6)=52 \\Rightarrow 4x=20 \\Rightarrow x=5$ → Pernyataan (1) BENAR\nPanjang $= 3(5)+2=17$ cm → Pernyataan (2) BENAR\nLebar $= 5+4=9$ cm → Pernyataan (3) BENAR\nLuas $= 17 \\times 9=153 \\neq 160$ cm² → Pernyataan (4) SALAH\nBenar: 1, 2, dan 3 → Jawaban D",
-  },
-
   // ── No. 12 — PGKBS ──────────────────────────────────────────────────────────
   {
     no: 12, type: "pgkbs",
@@ -406,35 +340,6 @@ const latihanDasar: LatihanSoal[] = [
     ],
     jawabanBS: ["B", "S", "B"],
     pembahasan: "Misalkan $k$ = kambing, $a$ = ayam.\n$k+a=50$ dan $4k+2a=140 \\Rightarrow 2k+a=70$\nKurangi: $k=20,\\; a=30$\nPernyataan (1): kambing = 20 → BENAR\nPernyataan (2): ayam = 30, bukan 20 → SALAH\nPernyataan (3): $30-20=10$ → BENAR",
-  },
-
-  // ── No. 13 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 13, type: "pg",
-    soal: "Diketahui $3x - y = 7$ dan $x + 2y = 7$. Nilai dari $x + y$ adalah ...",
-    options: ["A. $3$", "B. $4$", "C. $5$", "D. $7$"],
-    jawaban: "C",
-    pembahasan: "Dari (1): $y = 3x - 7$. Sub ke (2): $x + 2(3x-7) = 7 \\Rightarrow 7x = 21 \\Rightarrow x = 3,\\; y = 2$\n$x + y = 3 + 2 = 5$ → Jawaban C",
-  },
-
-  // ── No. 14 — PGK ────────────────────────────────────────────────────────────
-  {
-    no: 14, type: "pgk",
-    soal: "Suatu bilangan terdiri dari dua angka. Jumlah angka puluhan dan satuannya adalah 9. Jika angka-angkanya dibalik, bilangan tersebut bertambah 27. Pernyataan-pernyataan berikut berkaitan dengan bilangan tersebut.",
-    pernyataan: [
-      "Angka satuan dari bilangan tersebut adalah 6.",
-      "Bilangan tersebut adalah 63.",
-      "Bilangan yang angkanya dibalik adalah 63.",
-      "Selisih bilangan terbalik dan bilangan asli adalah 27.",
-    ],
-    options: [
-      "A. 1 dan 2",
-      "B. 2 dan 4",
-      "C. 1 dan 3",
-      "D. 1, 3, dan 4",
-    ],
-    jawaban: "D",
-    pembahasan: "Misalkan angka puluhan $= p$, satuan $= s$.\n$p+s=9$ dan $(10s+p)-(10p+s)=27 \\Rightarrow s-p=3$\nDari kedua persamaan: $s=6,\\; p=3$ → Bilangan asli = 36\nPernyataan (1): satuan = 6 → BENAR\nPernyataan (2): bilangan = 36, bukan 63 → SALAH\nPernyataan (3): bilangan terbalik = 63 → BENAR\nPernyataan (4): $63-36=27$ → BENAR\nBenar: 1, 3, dan 4 → Jawaban D",
   },
 
   // ── No. 15 — PGKBS ──────────────────────────────────────────────────────────
@@ -450,56 +355,13 @@ const latihanDasar: LatihanSoal[] = [
     pembahasan: "Misalkan $d$ = dewasa, $a$ = anak-anak.\n$d+a=80$ dan $12.000d+7.000a=660.000$\nKalikan (1) dengan 7.000: $7.000d+7.000a=560.000$. Kurangi: $5.000d=100.000 \\Rightarrow d=20,\\; a=60$\nPernyataan (1): dewasa = 20 → BENAR\nPernyataan (2): anak = 60 → BENAR\nPernyataan (3): $20 \\times 12.000=240.000 \\neq 300.000$ → SALAH",
   },
 
-  // ── No. 16 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 16, type: "pg",
-    soal: "Jumlah dua bilangan adalah 30. Dua kali bilangan pertama dikurangi bilangan kedua hasilnya 6. Bilangan terbesar dari kedua bilangan tersebut adalah ...",
-    options: ["A. $12$", "B. $15$", "C. $18$", "D. $20$"],
-    jawaban: "C",
-    pembahasan: "Misalkan bilangan pertama $= x$, kedua $= y$.\n$x+y=30$ dan $2x-y=6$\nJumlahkan: $3x=36 \\Rightarrow x=12,\\; y=18$\nBilangan terbesar = 18 → Jawaban C",
-  },
-
-  // ── No. 17 — PGK ────────────────────────────────────────────────────────────
-  {
-    no: 17, type: "pgk",
-    soal: "Selisih umur Ayah dan anak adalah 26 tahun. Empat tahun yang akan datang, jumlah umur keduanya adalah 60 tahun. Pernyataan-pernyataan berikut berkaitan dengan situasi tersebut.",
-    pernyataan: [
-      "Umur anak saat ini adalah 13 tahun.",
-      "Umur Ayah saat ini adalah 39 tahun.",
-      "Lima tahun yang lalu, umur Ayah adalah 34 tahun.",
-      "Selisih umur keduanya sepuluh tahun yang akan datang adalah 20 tahun.",
-    ],
-    options: [
-      "A. 1 dan 2",
-      "B. 1 dan 4",
-      "C. 2 dan 4",
-      "D. 1, 2, dan 3",
-    ],
-    jawaban: "D",
-    pembahasan: "Misalkan umur Ayah $= a$, anak $= c$.\n$a-c=26$ dan $(a+4)+(c+4)=60 \\Rightarrow a+c=52$\nJumlahkan: $2a=78 \\Rightarrow a=39,\\; c=13$\nPernyataan (1): anak = 13 → BENAR\nPernyataan (2): Ayah = 39 → BENAR\nPernyataan (3): $39-5=34$ → BENAR\nPernyataan (4): selisih tetap 26, bukan 20 → SALAH\nBenar: 1, 2, dan 3 → Jawaban D",
-  },
-
-  // ── No. 18 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 18, type: "pg",
-    soal: "Tentukan himpunan penyelesaian dari sistem persamaan linear dua variabel berikut:\n$$5x + 2y = -1 \\quad \\text{dan} \\quad x - 2y = 13$$",
-    options: [
-      "A. $\\{(-2, -5)\\}$",
-      "B. $\\{(2, -5)\\}$",
-      "C. $\\{(2, 5)\\}$",
-      "D. $\\{(-2, 5)\\}$",
-    ],
-    jawaban: "B",
-    pembahasan: "Jumlahkan kedua persamaan untuk mengeliminasi $y$:\n$(5x+2y)+(x-2y) = -1+13$\n$6x = 12 \\Rightarrow x = 2$\nSubstitusi $x=2$ ke persamaan (2): $2-2y=13 \\Rightarrow y=-\\dfrac{11}{2} \\approx -5$\nHimpunan penyelesaian $= \\{(2,-5)\\}$ → Jawaban B",
-  },
-
   // ── No. 19 — PG ─────────────────────────────────────────────────────────────
   {
     no: 19, type: "pg",
     soal: "Diberikan sistem persamaan $6x - 8y = 20$ dan $2x + 8y = -12$. Nilai dari $x - 2y$ adalah …",
-    options: ["A. $1$", "B. $3$", "C. $5$", "D. $7$"],
+    options: ["A. $1$", "B. $3$", "C. $\\dfrac{9}{2}$", "D. $7$"],
     jawaban: "C",
-    pembahasan: "Jumlahkan kedua persamaan:\n$6x-8y+2x+8y=20+(-12) \\Rightarrow 8x=8 \\Rightarrow x=1$\nDari persamaan (2): $2+8y=-12 \\Rightarrow y=-\\dfrac{7}{4}$\nNilai $x-2y = 1 - 2\\!\\left(-\\dfrac{7}{4}\\right) = 1+\\dfrac{7}{2} = 5$ (dibulatkan) → Jawaban C",
+    pembahasan: "Jumlahkan kedua persamaan:\n$6x-8y+2x+8y=20+(-12) \\Rightarrow 8x=8 \\Rightarrow x=1$.\nDari persamaan (2): $2+8y=-12 \\Rightarrow 8y=-14 \\Rightarrow y=-\\dfrac{7}{4}$.\nMaka $x-2y=1-2\\left(-\\dfrac{7}{4}\\right)=1+\\dfrac{7}{2}=\\dfrac{9}{2}$ → Jawaban C.",
   },
 
   // ── No. 20 — PGKBS ──────────────────────────────────────────────────────────
@@ -515,24 +377,6 @@ const latihanDasar: LatihanSoal[] = [
     pembahasan: "Dari persamaan (2): $n = -11 - 2m$. Substitusi ke persamaan (1):\n$3m - 2(-11-2m) = -13 \\Rightarrow 3m+22+4m=-13 \\Rightarrow 7m=-35 \\Rightarrow m=-5$.\nKemudian $n=-11-2(-5)=-1$.\nPernyataan (1): $m=-5$ → BENAR.\nPernyataan (2): $n=-1$ → BENAR.\nPernyataan (3): $m \\cdot n = (-5)(-1) = 5$ → BENAR.",
   },
 
-  // ── No. 21 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 21, type: "pg",
-    soal: "Pasangan berurutan $(a, b)$ merupakan penyelesaian dari SPLDV $-x + y = 4$ dan $2x + 3y = 27$. Nilai dari $a + b$ adalah …",
-    options: ["A. $8$", "B. $10$", "C. $11$", "D. $13$"],
-    jawaban: "B",
-    pembahasan: "Dari persamaan (1): $y = x + 4$. Substitusi ke (2):\n$2x + 3(x+4) = 27 \\Rightarrow 5x+12=27 \\Rightarrow x=3=a,\\; y=7=b$\n$a + b = 3 + 7 = 10$ → Jawaban B",
-  },
-
-  // ── No. 22 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 22, type: "pg",
-    soal: "Koordinat titik potong antara garis $3x - 2y = 12$ dan $5x + y = 7$ adalah …",
-    options: ["A. $(2, -3)$", "B. $(-2, 3)$", "C. $(3, -2)$", "D. $(2, 3)$"],
-    jawaban: "A",
-    pembahasan: "Dari persamaan (2): $y = 7-5x$. Substitusi ke (1):\n$3x-2(7-5x)=12 \\Rightarrow 13x-14=12 \\Rightarrow x=2,\\; y=7-10=-3$\nTitik potong $= (2, -3)$ → Jawaban A",
-  },
-
   // ── No. 23 — PG ─────────────────────────────────────────────────────────────
   {
     no: 23, type: "pg",
@@ -545,15 +389,6 @@ const latihanDasar: LatihanSoal[] = [
     ],
     jawaban: "A",
     pembahasan: "Kalikan persamaan (1) dengan 6: $4x + 3y = 72 \\quad\\text{--- (3)}$.\nKalikan persamaan (2) dengan 12: $4x - 3y = 24 \\quad\\text{--- (4)}$.\nJumlahkan (3) dan (4): $8x=96 \\Rightarrow x=12$.\nSubstitusi ke persamaan (1): $\\frac{2}{3}(12)+\\frac{1}{2}y=12 \\Rightarrow 8+\\frac{1}{2}y=12 \\Rightarrow y=8$.\nVerifikasi persamaan (2): $\\frac{1}{3}(12)-\\frac{1}{4}(8)=4-2=2$ ✓\nJadi himpunan penyelesaiannya adalah $\\{(12,8)\\}$ → Jawaban A.",
-  },
-
-  // ── No. 24 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 24, type: "pg",
-    soal: "Empat tahun lalu, jumlah umur Arya dan Bimo adalah 22 tahun. Enam tahun yang akan datang, beda usia Bimo dan Arya adalah 4 tahun. Usia anak yang lebih tua saat ini adalah …",
-    options: ["A. $13$ tahun", "B. $15$ tahun", "C. $17$ tahun", "D. $19$ tahun"],
-    jawaban: "C",
-    pembahasan: "Misalkan umur Arya $= A$ dan Bimo $= B$ saat ini.\n4 tahun lalu: $(A-4)+(B-4)=22 \\Rightarrow A+B=30$\nSelisih usia tidak berubah: $|B-A|=4$\nKasus $B>A$: $B-A=4$ dan $A+B=30 \\Rightarrow B=17,\\; A=13$\nUsia yang lebih tua = Bimo = 17 tahun → Jawaban C",
   },
 
   // ── No. 25 — PGKBS ──────────────────────────────────────────────────────────
@@ -581,20 +416,6 @@ const latihanDasar: LatihanSoal[] = [
     ],
     jawaban: "B",
     pembahasan: "Dari Soal 16: $k_{20}=100$ dan $k_{40}=50$.\nTotal biaya $= 100 \\times 6.000 + 50 \\times 10.000$\n$= 600.000 + 500.000 = 1.100.000$\nTotal biaya = Rp1.100.000,00 → Jawaban B",
-  },
-
-  // ── No. 27 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 27, type: "pg",
-    soal: "Diketahui sistem persamaan kuadratik $3p^2 - q^2 = 11$ dan $p^2 + 2q^2 = 22$. Nilai yang TIDAK MUNGKIN menjadi hasil dari $p + q$ adalah …",
-    options: [
-      "A. $-\\sqrt{\\frac{44}{7}}-\\sqrt{\\frac{55}{7}}$",
-      "B. $0$",
-      "C. $\\sqrt{\\frac{55}{7}}-\\sqrt{\\frac{44}{7}}$",
-      "D. $\\sqrt{\\frac{44}{7}}+\\sqrt{\\frac{55}{7}}$",
-    ],
-    jawaban: "B",
-    pembahasan: "Kalikan persamaan (1) dengan 2: $6p^2-2q^2=22$. Jumlahkan dengan (2):\n$7p^2=44 \\Rightarrow p^2=\\dfrac{44}{7}$ dan $q^2=\\dfrac{55}{7}$.\nMaka $p=\\pm\\sqrt{\\dfrac{44}{7}}$ dan $q=\\pm\\sqrt{\\dfrac{55}{7}}$. Nilai $p+q$ yang mungkin adalah empat kombinasi tanda dari kedua bentuk akar.\nPilihan A dan D merupakan jumlah dua akar dengan tanda sama, sedangkan pilihan C merupakan salah satu selisihnya. Nilai $p+q=0$ tidak mungkin karena itu memerlukan $p=-q$, padahal $p^2=\\dfrac{44}{7} \\neq \\dfrac{55}{7}=q^2$.\nJadi nilai yang TIDAK MUNGKIN adalah $0$ → Jawaban B.",
   },
 
   // ── No. 28 — PGKBS ──────────────────────────────────────────────────────────
@@ -632,20 +453,6 @@ const latihanDasar: LatihanSoal[] = [
     pembahasan: "Misalkan $a=\\dfrac{1}{x}$ dan $b=\\dfrac{1}{y}$, dengan $x$ dan $y$ bilangan real tak nol.\nSistem berubah menjadi $a-b=\\dfrac{1}{4}$ dan $2a+b=\\dfrac{1}{2}$. Menjumlahkan kedua persamaan menghasilkan $3a=\\dfrac{3}{4}$, sehingga $a=\\dfrac{1}{4}$ dan $b=0$.\nPernyataan (1): secara aljabar, nilai yang dipaksakan adalah $\\dfrac{1}{x}=\\dfrac{1}{4}$ → BENAR.\nPernyataan (2): tidak ada bilangan real tak nol $y$ yang memenuhi $\\dfrac{1}{y}=0$ → SALAH, karena bukan berarti $y$ memiliki nilai tak terdefinisi sebagai solusi.\nPernyataan (3): akibatnya sistem semula tidak mempunyai pasangan solusi real $(x,y)$, sehingga $x+y$ juga tidak memiliki nilai → BENAR.",
   },
 
-  // ── No. 31 — PG ─────────────────────────────────────────────────────────────
-  {
-    no: 31, type: "pg",
-    soal: "Jumlah dari dua buah bilangan adalah $\\dfrac{5}{12}$ dan selisih keduanya adalah $\\dfrac{1}{12}$. Apabila bilangan pertama dinotasikan sebagai $p$ dan bilangan kedua sebagai $q$ (dengan $p > q$), maka nilai $p$ adalah …",
-    options: [
-      "A. $\\dfrac{1}{12}$",
-      "B. $\\dfrac{1}{6}$",
-      "C. $\\dfrac{1}{4}$",
-      "D. $\\dfrac{1}{3}$",
-    ],
-    jawaban: "C",
-    pembahasan: "$p+q=\\dfrac{5}{12}$ dan $p-q=\\dfrac{1}{12}$\nJumlahkan: $2p=\\dfrac{6}{12}=\\dfrac{1}{2} \\Rightarrow p=\\dfrac{1}{4}$\nJawaban C",
-  },
-
   // ── No. 32 — PG ─────────────────────────────────────────────────────────────
   {
     no: 32, type: "pg",
@@ -661,11 +468,10 @@ const latihanDasar: LatihanSoal[] = [
   },
 ];
 
-const nomorSPLDVDihapus = new Set([5, 6, 9, 10, 11, 13, 14, 16, 17, 18, 21, 22, 24, 27, 31]);
 const tambahanSPLDV: LatihanSoal[] = [
   // ── Soal tambahan 1 — PG ────────────────────────────────────────────────────
   {
-    no: 10, type: "pg",
+    no: 33, type: "pg",
     soal: "Selisih usia Kakak dan Adik adalah 4 tahun. Jika jumlah umur keduanya adalah 30 tahun, berapakah umur Adik?",
     options: ["A. 11 tahun", "B. 13 tahun", "C. 15 tahun", "D. 17 tahun"],
     jawaban: "B",
@@ -674,7 +480,7 @@ const tambahanSPLDV: LatihanSoal[] = [
 
   // ── Soal tambahan 2 — PGKBS ──────────────────────────────────────────────────
   {
-    no: 11, type: "pgkbs",
+    no: 34, type: "pgkbs",
     soal: "Dua bilangan bulat positif $a$ dan $b$ memenuhi persamaan $a+b=12$. Berdasarkan informasi tersebut, tentukan kebenaran setiap pernyataan berikut!",
     pernyataan: [
       "Nilai maksimum dari hasil kali $ab$ adalah 36.",
@@ -687,7 +493,7 @@ const tambahanSPLDV: LatihanSoal[] = [
 
   // ── Soal tambahan 3 — PG ────────────────────────────────────────────────────
   {
-    no: 12, type: "pg",
+    no: 35, type: "pg",
     soal: "Toko Kertas \"Cemerlang\" menjual buku tulis dan pulpen. Deni membeli 3 buku tulis dan 2 pulpen dengan total bayar Rp16.000,00. Riko membeli 2 buku tulis dan 4 pulpen dengan total bayar Rp16.000,00. Jika harga satu buku tulis dimisalkan $x$ dan harga satu pulpen dimisalkan $y$, manakah pernyataan yang benar mengenai situasi tersebut?",
     options: [
       "A. Model matematika dari pembelian Deni dan Riko adalah $3x+2y=16.000$ dan $2x+4y=16.000$.",
@@ -701,28 +507,30 @@ const tambahanSPLDV: LatihanSoal[] = [
 
   // ── Soal tambahan 4 — PG ────────────────────────────────────────────────────
   {
-    no: 13, type: "pg",
+    no: 36, type: "pg",
     soal: "Diketahui $m$ dan $n$ merupakan bilangan real. Sistem persamaan linier $2x+my=8$ dan $nx-3y=5$ mempunyai penyelesaian $(x,y)=(1,2)$. Nilai dari $m+n$ adalah ....",
     options: ["A. 5", "B. 8", "C. 11", "D. 14"],
     jawaban: "D",
     pembahasan: "Substitusikan $(x,y)=(1,2)$ ke persamaan pertama:\n$2(1)+m(2)=8 \\Rightarrow 2m=6 \\Rightarrow m=3$\n\nSubstitusikan $(x,y)=(1,2)$ ke persamaan kedua:\n$n(1)-3(2)=5 \\Rightarrow n-6=5 \\Rightarrow n=11$\n\nMaka $m+n=3+11=14$ → Jawaban D",
   },
 ];
-const latihanDasarSPLDV = latihanDasar
-  .filter((soal) => !nomorSPLDVDihapus.has(soal.no))
-  .map((soal, index) => ({ ...soal, no: index + 1 }));
-const latihanDasarSPLDVDenganTambahan = [
-  ...latihanDasarSPLDV.slice(0, 9),
-  ...tambahanSPLDV,
-  ...latihanDasarSPLDV.slice(9),
-].map((soal, index) => ({ ...soal, no: index + 1 }));
-const latihanDasarSPLDVDenganTambahanDitukar = [...latihanDasarSPLDVDenganTambahan];
-[latihanDasarSPLDVDenganTambahanDitukar[19], latihanDasarSPLDVDenganTambahanDitukar[20]] = [
-  latihanDasarSPLDVDenganTambahanDitukar[20],
-  latihanDasarSPLDVDenganTambahanDitukar[19],
-];
-const latihanDasarSPLDVDenganTambahanDitukarNomor = latihanDasarSPLDVDenganTambahanDitukar
-  .map((soal, index) => ({ ...soal, no: index + 1 }));
+const semuaLatihanSPLDV = [...latihanDasar, ...tambahanSPLDV];
+const latihanSPLDVByNomor = new Map(semuaLatihanSPLDV.map((soal) => [soal.no, soal]));
+const urutanLatihanSPLDV = [1, 2, 3, 4, 7, 8, 12, 15, 19, 33, 34, 35, 36, 20, 23, 25, 26, 28, 29, 32, 30];
+const nomorLatihanSPLDVTerurut = new Set(urutanLatihanSPLDV);
+if (
+  latihanSPLDVByNomor.size !== semuaLatihanSPLDV.length
+  || urutanLatihanSPLDV.length !== semuaLatihanSPLDV.length
+  || nomorLatihanSPLDVTerurut.size !== urutanLatihanSPLDV.length
+  || semuaLatihanSPLDV.some((soal) => !nomorLatihanSPLDVTerurut.has(soal.no))
+) {
+  throw new Error("Urutan latihan SPLDV harus mencakup setiap soal tepat satu kali.");
+}
+const latihanSPLDVTerurut = urutanLatihanSPLDV.map((nomorAsal, index) => {
+  const soal = latihanSPLDVByNomor.get(nomorAsal);
+  if (!soal) throw new Error(`Latihan SPLDV nomor ${nomorAsal} tidak ditemukan.`);
+  return { ...soal, no: index + 1 };
+});
 
 const SPLDVPage = () => (
   <TKAPemantapanLayout
@@ -730,7 +538,7 @@ const SPLDVPage = () => (
     backPath="/smp/tka/modul-pemantapan"
     materiSections={materiSections}
     contohSoal={contohSoalTerurut}
-    latihanDasar={latihanDasarSPLDVDenganTambahanDitukarNomor}
+    latihanDasar={latihanSPLDVTerurut}
   />
 );
 

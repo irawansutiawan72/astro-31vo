@@ -81,7 +81,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
         "Cek A: B∪C = {1,2,3,5,6,7,8,9} ≠ {1,2,3,4,5,6,8} → SALAH ✗",
         "Cek B: B∩C = {2, 6, 7} ≠ {2,6,7,9} → SALAH ✗",
         "Cek C: B - C = anggota B yang tidak ada di C = {1, 3, 9} → BENAR ✓",
-        "Cek D: C - B = anggota C yang tidak ada di B = {5, 8} — sesuai diagram → perlu cek soal asli"
+        "Cek D: C - B = anggota C yang tidak ada di B = {5, 8} — sesuai diagram"
       ],
       rumus: "B - C = {x | x ∈ B dan x ∉ C}"
     }
@@ -191,7 +191,6 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
         "I. A∩B = {3,5,7}; $(A∩B)^c$ = {1,2,4,6,8,9,10} — soal tulis {1,2,4,6,8,9} (kurang 10) → SALAH ✗",
         "II. A∪B = {1,2,3,5,7,9}; $(A∪B)^c$ = {4,6,8,10} → BENAR ✓",
         "III. A-B = {1,9}; $(A-B)^c$ = {2,3,4,5,6,7,8,10} → BENAR ✓",
-        "IV. B-A = {2}; $(B-A)^c$ = {1,3,4,5,6,7,8,9,10} — soal bilang {2,11} dan 11∉S → SALAH ✗",
         "Yang benar: II dan III"
       ],
       rumus: "Komplemen selalu dihitung terhadap himpunan semesta S."
@@ -234,7 +233,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
   },
   {
     no: 13,
-    soal: "Diketahui {x | 4 $\\leq$ x $\\leq$ 15, x $\\in$ bilangan prima}. Banyak himpunan bagian dari A adalah ...",
+    soal: "Diketahui A = {x | 4 $\\leq$ x $\\leq$ 15, x $\\in$ bilangan prima}. Banyak himpunan bagian dari A adalah ...",
     options: ["A. 8","B. 16","C. 25","D. 32"],
     jawaban: "B",
     pembahasan: {
@@ -313,7 +312,7 @@ export const latihanDasarHimpunanTka: TkaHimpunanSoal[] = [
   },
   {
     no: 18,
-    soal: "Peserta tes dinyatakan diterima masuk sekolah jika lulus tes wawancara dan psikotes. Dari 50 peserta tes diketahui jumlah siswa yang lulus tes psikotes dua kali dari jumlah yang lulus tes wawancara. Jika akhirnya peserta yang diterima sebanyak 10 orang, maka banyaknya peserta yang lulus psikotes adalah...",
+    soal: "Peserta tes dinyatakan diterima masuk sekolah jika lulus tes wawancara dan psikotes. Dari 50 peserta tes, setiap peserta lulus setidaknya salah satu dari kedua tes tersebut. Jumlah peserta yang lulus tes psikotes dua kali jumlah yang lulus tes wawancara. Jika 10 peserta lulus kedua tes, berapa banyak peserta yang lulus psikotes?",
     options: ["A. 20","B. 30","C. 40","D. 45"],
     jawaban: "C",
     pembahasan: {

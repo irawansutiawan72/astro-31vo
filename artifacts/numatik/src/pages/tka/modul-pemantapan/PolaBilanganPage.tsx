@@ -8,11 +8,16 @@ import {
   polaBilanganSoalSvgMap,
 } from "@/data/tka/polaBilanganLatihan";
 
-const kunciJawaban = [
-  "B", "C", "A", "D", "C", "B", "B", "A", "D", "C", "C", "D", "D", "A",
-  "C", "D", "B", "C", "A", "A", "D", "C", "B", "C", "C", "C", "C", "B",
-  "D", "D", "D", "B", "C", "D", "A", "B", "B", "A", "B", "A", "A", "A",
-] as const;
+const kunciJawaban: Record<number, string> = {
+  1: "B",
+  5: "C",
+  7: "B",
+  13: "D",
+  16: "D",
+  19: "A",
+  22: "C",
+  25: "C",
+};
 
 type ComplexVariant = {
   soal: string;
@@ -204,7 +209,9 @@ const toPembahasanText = (soalNo: number) => {
     ].join("\n\n");
   }
   const pembahasan = polaBilanganDasarPembahasan[soalNo];
-  if (!pembahasan) return undefined;
+  if (!pembahasan) {
+    throw new Error(`Pembahasan soal Pola Bilangan nomor ${soalNo} tidak ditemukan.`);
+  }
   return [
     `Konsep & Trik: ${pembahasan.konsepTrik}`,
     `Langkah Penyelesaian:\n${pembahasan.stepByStep}`,
@@ -221,67 +228,71 @@ const materiSections: MateriSection[] = [
   ...polaBilanganMateriSections,
 ];
 
-const tambahanSoal = latihanDasarPolaBilanganTka.filter((soal) => soal.no <= 26 && ![6, 12, 18].includes(soal.no));
+const latihanDasarSebelumDipindahkan: LatihanSoal[] = latihanDasarPolaBilanganTka.map((soal) => {
+  const sourceNo = soal.no;
+  const pgk = pgkVariants[sourceNo];
+  const pgkbs = pgkbsVariants[sourceNo];
+  const soalSvg = polaBilanganSoalSvgMap[String(sourceNo)] ? String(sourceNo) : undefined;
 
-const latihanDasarSebelumDipindahkan: LatihanSoal[] = tambahanSoal
-  .sort((a, b) => a.no - b.no)
-  .map((soal, index) => {
-    const sourceNo = soal.no;
-    const displayNo = index + 1;
-    const pgk = pgkVariants[sourceNo];
-    const pgkbs = pgkbsVariants[sourceNo];
-    const type = pgkbs ? "pgkbs" : pgk ? "pgk" : sourceNo % 3 === 1 ? "pg" : sourceNo % 3 === 2 ? "pgk" : "pgkbs";
-
-    if (type === "pgk" && pgk) {
-      return {
-        ...soal,
-        no: displayNo,
-        type,
-        soal: pgk.soal,
-        options: undefined,
-        pernyataan: pgk.pernyataan,
-        jawabanPGK: pgk.jawabanPGK,
-        jawaban: undefined,
-        pembahasan: pgk.pembahasan,
-        soalSvg: polaBilanganSoalSvgMap[String(sourceNo)] ? String(sourceNo) : undefined,
-      };
-    }
-
-    if (type === "pgkbs" && pgkbs) {
-      return {
-        ...soal,
-        no: displayNo,
-        type,
-        soal: pgkbs.soal,
-        options: undefined,
-        pernyataan: pgkbs.pernyataan,
-        jawabanBS: pgkbs.jawabanBS,
-        jawaban: undefined,
-        pembahasan: pgkbs.pembahasan,
-        soalSvg: polaBilanganSoalSvgMap[String(sourceNo)] ? String(sourceNo) : undefined,
-      };
-    }
-
+  if (pgk) {
     return {
       ...soal,
-      no: displayNo,
-      type: "pg" as const,
-      jawaban: kunciJawaban[sourceNo - 1],
-      pembahasan: toPembahasanText(sourceNo),
-      soalSvg: polaBilanganSoalSvgMap[String(sourceNo)] ? String(sourceNo) : undefined,
+      type: "pgk",
+      soal: pgk.soal,
+      options: undefined,
+      pernyataan: pgk.pernyataan,
+      jawabanPGK: pgk.jawabanPGK,
+      jawaban: undefined,
+      pembahasan: pgk.pembahasan,
+      soalSvg,
     };
-  });
+  }
 
-const urutanNomorSebelumnya = [
-  1, 3, 4, 5, 22, 6, 7, 8, 9, 10, 14, 15, 16, 19, 20, 23, 18, 17, 11, 12, 13, 2, 21,
+  if (pgkbs) {
+    return {
+      ...soal,
+      type: "pgkbs",
+      soal: pgkbs.soal,
+      options: undefined,
+      pernyataan: pgkbs.pernyataan,
+      jawabanBS: pgkbs.jawabanBS,
+      jawaban: undefined,
+      pembahasan: pgkbs.pembahasan,
+      soalSvg,
+    };
+  }
+
+  const jawaban = kunciJawaban[sourceNo];
+  if (!jawaban) {
+    throw new Error(`Kunci jawaban soal Pola Bilangan nomor ${sourceNo} tidak ditemukan.`);
+  }
+
+  return {
+    ...soal,
+    type: "pg",
+    jawaban,
+    pembahasan: toPembahasanText(sourceNo),
+    soalSvg,
+  };
+});
+
+const urutanNomorAsal = [
+  1, 3, 4, 5, 25, 7, 8, 9, 10, 11, 16, 17, 19, 22, 23, 26, 21, 20, 13, 14, 15, 2, 24,
 ];
-const latihanDasarByNomorSebelumnya = new Map<number, LatihanSoal>(
+const latihanDasarByNomorAsal = new Map<number, LatihanSoal>(
   latihanDasarSebelumDipindahkan.map((soal): [number, LatihanSoal] => [soal.no, soal]),
 );
-const latihanDasar: LatihanSoal[] = urutanNomorSebelumnya.map((nomorSebelumnya, index) => {
-  const soal = latihanDasarByNomorSebelumnya.get(nomorSebelumnya);
+if (latihanDasarByNomorAsal.size !== latihanDasarSebelumDipindahkan.length) {
+  throw new Error("Nomor sumber latihan Pola Bilangan harus unik.");
+}
+if (urutanNomorAsal.length !== latihanDasarByNomorAsal.size || new Set(urutanNomorAsal).size !== latihanDasarByNomorAsal.size) {
+  throw new Error("Urutan latihan Pola Bilangan harus mencakup setiap soal tepat satu kali.");
+}
+
+const latihanDasar: LatihanSoal[] = urutanNomorAsal.map((nomorAsal, index) => {
+  const soal = latihanDasarByNomorAsal.get(nomorAsal);
   if (!soal) {
-    throw new Error(`Soal Pola Bilangan nomor ${nomorSebelumnya} tidak ditemukan untuk pengurutan.`);
+    throw new Error(`Soal Pola Bilangan nomor ${nomorAsal} tidak ditemukan untuk pengurutan.`);
   }
   return { ...soal, no: index + 1 };
 });

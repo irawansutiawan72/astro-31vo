@@ -55,8 +55,8 @@ $r = \\frac{U_n}{U_{n-1}}$
 $U_n = ar^{n-1}$
 
 Deret geometri:
-$S_n = \\frac{a(r^n - 1)}{r - 1}$ untuk $r > 1$
-$S_n = \\frac{a(1 - r^n)}{1 - r}$ untuk $r < 1$
+$S_n = \\frac{a(1-r^n)}{1-r}$ untuk $r \\ne 1$
+$S_n = na$ untuk $r=1$
 
 Keterangan:
 a = $U_1$ = Suku pertama
@@ -67,12 +67,10 @@ $S_n$ = Jumlah n suku pertama`,
   },
   {
     heading: "D. Menentukan Rumus Suku Ke-n dengan Prosedur Matematika",
-    content: `Prosedur matematika dapat dilakukan dengan cara mengamati pola selisih suku-suku yang berurutan pada barisan bilangan yang bersangkutan.
-
-Secara umum, jika selisih tetapnya ditemukan pada:
-- Satu Tingkat penyelidikan, maka $U_n$ berupa polinom berderajat 1: $U_n = an + b$
-- Dua Tingkat penyelidikan, maka $U_n$ berupa polinom berderajat 2: $U_n = an^2 + bn + c$
-- Tiga Tingkat penyelidikan, maka $U_n$ berupa polinom berderajat 3: $U_n = an^3 + bn^2 + cn + d$
+    content: `Untuk barisan yang mengikuti pola polinomial, tingkat selisih pertama yang konstan menunjukkan derajat polinomnya:
+- Selisih tingkat pertama konstan: $U_n$ berderajat paling tinggi 1, yaitu $U_n = an + b$.
+- Selisih tingkat kedua konstan: $U_n$ berderajat paling tinggi 2, yaitu $U_n = an^2 + bn + c$.
+- Selisih tingkat ketiga konstan: $U_n$ berderajat paling tinggi 3, yaitu $U_n = an^3 + bn^2 + cn + d$.
 
 Contoh:
 Tentukan rumus ke-n dari barisan 0, 1, 3, 6, 10, 15
@@ -91,24 +89,19 @@ export const latihanDasarPolaBilanganTka: TkaPolaBilanganSoal[] = [
   { no: 9, soal: "Permintaan suatu produk barang diperkirakan mengalami kenaikan 5.000 unit setiap bulan. Jika jumlah produk pertamanya 100.000, maka jumlah produk selama satu tahun pertama adalah ....", options: ["A. 1.205.000 unit", "B. 1.255.000 unit", "C. 1.260.000 unit", "D. 1.530.000 unit", "E. 1.560.000 unit"] },
   { no: 10, soal: "BACAAN 1 — Susunan batu bata persegi panjang dan segitiga. [IMAGE:https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-OVf676JRNFoPJoPmK4fpN2pfEIFTXU.png]\n(Perhatikan Bacaan 1) Jika ingin dibuat pagar dengan 10 tingkat susunan batu bata, berapakah jumlah total batu bata pada tingkat ke-10?", options: ["A. 10 batu bata", "B. 11 batu bata", "C. 20 batu bata", "D. 21 batu bata"] },
   { no: 11, soal: "(Perhatikan Bacaan 1) Dua pagar yang sama persis dengan masing-masing memiliki 9 tingkat akan dibangun. Persediaan 60 batu bata segitiga dan 80 batu bata persegi panjang. Apakah persediaan tersebut cukup?", options: ["A. Benar, semua persediaan cukup", "B. Salah, diperlukan tambahan 15 segitiga", "C. Salah, diperlukan tambahan 28 persegi panjang", "D. Salah, diperlukan tambahan total 43 batu bata"] },
-  { no: 13, soal: "Tentukan jumlah semua bilangan asli antara 100 dan 300 yang habis dibagi 7 tetapi tidak habis dibagi 5.", options: ["A. 3.424", "B. 3.696", "C. 4.060", "D. 4.200"] },
+  { no: 13, soal: "Tentukan jumlah semua bilangan asli antara 100 dan 300 yang habis dibagi 7 tetapi tidak habis dibagi 5.", options: ["A. 3.424", "B. 3.696", "C. 4.060", "D. 4.431"] },
   { no: 14, soal: "Diberikan deret bilangan bulat positif: 1, 2, 3, …, 200. Tentukan jumlah bilangan dalam deret tersebut yang habis dibagi 4 tetapi tidak habis dibagi 10.", options: ["A. 4.000", "B. 4.200", "C. 4.400", "D. 4.800"] },
   { no: 15, soal: "Diketahui barisan bilangan 8, 4, 2, 1, …. Rumus suku ke-n barisan tersebut adalah ....", options: ["A. $2^{n+2}$", "B. $2^{n-4}$", "C. $2^{-n+4}$", "D. $2^{n-1}$"] },
   { no: 16, soal: "Suku pertama dan kelima suatu barisan geometri berturut-turut 5 dan 80. Suku ke-9 barisan geometri tersebut adalah ....", options: ["A. 90", "B. 405", "C. 940", "D. 1.280"] },
   { no: 17, soal: "Suku ke-2 dan ke-4 barisan geometri adalah 384 dan 96. Suku ke-8 barisan tersebut adalah ....", options: ["A. 3", "B. 6", "C. 9", "D. 12"] },
   { no: 19, soal: "Kaisan melipat-lipat kertas berkali-kali. Jika ketebalan kertas mula-mula 2 mm, maka butuh berapa kali lipatan sehingga ketebalan kertas menjadi 256 mm?", options: ["A. 7 kali", "B. 8 kali", "C. 9 kali", "D. 10 kali"] },
   { no: 20, soal: "Seutas tali dibagi menjadi enam bagian, sehingga bagian-bagiannya membentuk barisan geometri. Jika panjang tali terpendek 9 cm dan panjang tali terpanjang 288 cm, maka panjang tali mula-mula adalah ....", options: ["A. 567 cm", "B. 576 cm", "C. 586 cm", "D. 596 cm"] },
-  { no: 21, soal: "Setiap bakteri akan membelah diri menjadi 2 setiap 15 menit. Jika banyak bakteri pada pukul 10.00 ada 25 buah, maka banyak bakteri pada pukul 12.15 adalah ....", options: ["A. 800", "B. 1600", "C. 3200", "D. 6400"] },
+  { no: 21, soal: "Setiap bakteri akan membelah diri menjadi 2 setiap 15 menit. Jika banyak bakteri pada pukul 10.00 ada 25 buah, maka banyak bakteri pada pukul 12.15 adalah ....", options: ["A. 800", "B. 1.600", "C. 3.200", "D. 12.800"] },
   { no: 22, soal: "Diketahui barisan $15, 24, 35, 48, \\ldots$. Suku ke-14 barisan tersebut adalah ....", options: ["A. 280", "B. 286", "C. 288", "D. 290"] },
   { no: 23, soal: "Diketahui barisan $3, 5, 9, 15, 23, \\ldots$. Suku ke-40 barisan tersebut adalah ....", options: ["A. 1.560", "B. 1.563", "C. 1.584", "D. 1.603"] },
   { no: 24, soal: "Perhatikan pola bilangan berselang-seling berikut.\n$1, 3, 6, 7, 11, 11, \\ldots$\nTiga suku berikutnya adalah ....", options: ["A. 15, 16, 20", "B. 16, 15, 21", "C. 16, 16, 21", "D. 17, 15, 22"] },
   { no: 25, soal: "Rumus suku ke-n barisan adalah $U_n = 2n(n-1)$. Hasil dari $U_9 - U_7$ adalah ....", options: ["A. 80", "B. 70", "C. 60", "D. 50"] },
   { no: 26, soal: "Rumus suku ke-n dari barisan bilangan 0, 4, 10, 18, … adalah ....", options: ["A. $\\frac{1}{2}n(n+1)$", "B. $2n(n+1)$", "C. $(n-1)(n+2)$", "D. $(n+1)(n+2)$"] },
-  { no: 27, soal: "Perhatikan gambar berikut!\nBanyak persegi satuan pada pola ke-19 adalah ....", options: ["A. 36", "B. 38", "C. 40", "D. 42"] },
-  { no: 28, soal: "Perhatikan gambar pola berikut.\nBanyak lingkaran pada pola ke-15 adalah ....", options: ["A. 105", "B. 120", "C. 210", "D. 240"] },
-  { no: 29, soal: "Gambar berikut adalah pola segitiga.\nBanyak segitiga satu-satuan pada pola ke-7 adalah ....", options: ["A. 28", "B. 36", "C. 42", "D. 49"] },
-  { no: 30, soal: "Perhatikan gambar pola berikut!\nBanyak lingkaran pada pola ke-10 adalah ....", options: ["A. 99 buah", "B. 104 buah", "C. 115 buah", "D. 120 buah"] },
-  { no: 31, soal: "Perhatikanlah pola berikut.\nBanyak lingkaran pada pola ke-30 adalah ....", options: ["A. 39", "B. 41", "C. 57", "D. 59"] },
 ];
 
 const Soal7Svg = () => {
@@ -268,195 +261,8 @@ const Soal9Svg = () => {
   );
 };
 
-const Soal27Svg = () => {
-  const square = 18;
-  const gap = 22;
-  const patterns = [{ columns: 2 }, { columns: 3 }, { columns: 4 }];
-  let currentX = 8;
-  const positions: number[] = [];
-  for (const pattern of patterns) {
-    positions.push(currentX);
-    currentX += pattern.columns * square + gap;
-  }
-  return (
-    <svg width={currentX - gap + 8} height={2 * square + 12}>
-      {patterns.map((pattern, index) => {
-        const x = positions[index];
-        const rectangles: ReactNode[] = [];
-        for (let row = 0; row < 2; row++) {
-          for (let column = 0; column < pattern.columns; column++) {
-            rectangles.push(
-              <rect
-                key={`${row}-${column}`}
-                x={x + column * square}
-                y={6 + row * square}
-                width={square}
-                height={square}
-                fill="#5b9ec9"
-                stroke="var(--icon-stroke)"
-                strokeWidth="1.5"
-                rx="1"
-              />,
-            );
-          }
-        }
-        return <g key={index}>{rectangles}</g>;
-      })}
-    </svg>
-  );
-};
-
-const Soal28Svg = () => {
-  const radius = 7;
-  const spacing = 17;
-  const patterns = [1, 2, 3, 4];
-  const gap = 22;
-  let currentX = 8;
-  const positions: number[] = [];
-  for (const pattern of patterns) {
-    positions.push(currentX);
-    currentX += pattern * spacing + gap;
-  }
-  const maxHeight = 4 * spacing;
-  return (
-    <svg width={currentX - gap + 8} height={maxHeight + 30}>
-      {patterns.map((pattern, index) => {
-        const x = positions[index];
-        const patternWidth = pattern * spacing;
-        const circles: ReactNode[] = [];
-        for (let row = 0; row < pattern; row++) {
-          const number = pattern - row;
-          const rowOffset = (patternWidth - number * spacing) / 2;
-          const y = 8 + maxHeight - (row + 1) * spacing + spacing / 2;
-          for (let column = 0; column < number; column++) {
-            circles.push(
-              <circle
-                key={`${row}-${column}`}
-                cx={x + rowOffset + column * spacing + spacing / 2}
-                cy={y}
-                r={radius}
-                fill="none"
-                stroke="#5b9ec9"
-                strokeWidth="1.5"
-              />,
-            );
-          }
-        }
-        return (
-          <g key={index}>
-            {circles}
-            <text x={x + patternWidth / 2} y={8 + maxHeight + 20} textAnchor="middle" fill="#ffffffcc" fontSize="12" fontFamily="sans-serif">
-              {pattern}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-};
-
-const Soal30Svg = () => {
-  const dotRadius = 5;
-  const spacing = 13;
-  const patterns = [
-    { rows: 1, columns: 3 },
-    { rows: 2, columns: 4 },
-    { rows: 3, columns: 5 },
-    { rows: 4, columns: 6 },
-  ];
-  const gap = 18;
-  let currentX = 8;
-  const positions: number[] = [];
-  for (const pattern of patterns) {
-    positions.push(currentX);
-    currentX += pattern.columns * spacing + gap;
-  }
-  const maxHeight = 4 * spacing;
-  return (
-    <svg width={currentX - gap + 8} height={maxHeight + 12}>
-      {patterns.map((pattern, index) => {
-        const x = positions[index];
-        const height = pattern.rows * spacing;
-        const offsetY = 6 + maxHeight - height;
-        const dots: ReactNode[] = [];
-        for (let row = 0; row < pattern.rows; row++) {
-          for (let column = 0; column < pattern.columns; column++) {
-            dots.push(
-              <circle
-                key={`${row}-${column}`}
-                cx={x + column * spacing + dotRadius}
-                cy={offsetY + row * spacing + dotRadius}
-                r={dotRadius}
-                fill="var(--icon-stroke)"
-              />,
-            );
-          }
-        }
-        return <g key={index}>{dots}</g>;
-      })}
-    </svg>
-  );
-};
-
-const Soal31Svg = () => {
-  const dotRadius = 5;
-  const spacing = 14;
-  const patterns = [1, 2, 3, 4];
-  const gap = 22;
-  let currentX = 8;
-  const positions: number[] = [];
-  for (const pattern of patterns) {
-    positions.push(currentX);
-    currentX += pattern * spacing + gap;
-  }
-  const maxHeight = 4 * spacing;
-  return (
-    <svg width={currentX - gap + 8} height={maxHeight + 12}>
-      {patterns.map((pattern, index) => {
-        const x = positions[index];
-        const baseY = 6 + maxHeight;
-        const dots: ReactNode[] = [];
-        for (let column = 0; column < pattern; column++) {
-          dots.push(
-            <circle
-              key={`bottom-${column}`}
-              cx={x + column * spacing + dotRadius}
-              cy={baseY - dotRadius}
-              r={dotRadius}
-              fill="var(--icon-stroke)"
-            />,
-          );
-        }
-        for (let row = 1; row < pattern; row++) {
-          dots.push(
-            <circle
-              key={`right-${row}`}
-              cx={x + (pattern - 1) * spacing + dotRadius}
-              cy={baseY - row * spacing - dotRadius}
-              r={dotRadius}
-              fill="var(--icon-stroke)"
-            />,
-          );
-        }
-        return <g key={index}>{dots}</g>;
-      })}
-    </svg>
-  );
-};
-
 export const polaBilanganSoalSvgMap: Record<string, ReactNode> = {
   "1": <Soal1Svg />,
   "7": <Soal7Svg />,
   "9": <Soal9Svg />,
-  "27": <Soal27Svg />,
-  "28": <Soal28Svg />,
-  "29": (
-    <img
-      src="https://drive.google.com/thumbnail?id=1f-EBr1I4CaOwcZbixjEMgb5NxepLfmoM&sz=w800"
-      alt="Pola segitiga"
-      className="my-2 max-w-xs w-full rounded"
-    />
-  ),
-  "30": <Soal30Svg />,
-  "31": <Soal31Svg />,
 };

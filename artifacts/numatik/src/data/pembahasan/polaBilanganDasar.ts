@@ -9,11 +9,11 @@ export const polaBilanganDasarPembahasan: Record<number, Pembahasan> = {
     kesimpulan: "Nilai $n$ yang memenuhi adalah $16$.",
   },
   2: {
-    jawaban: "C. 14, 17, 18",
+    jawaban: "A. 13, 18, 17",
     konsepTrik: "Barisan dengan dua larik berselang-seling: pisahkan suku-suku ganjil dan genap, masing-masing membentuk barisan aritmetika.",
-    stepByStep: "Suku ganjil (1, 5, 9, 13, ...): beda $+4$, sehingga suku ganjil ke-4 = $13 + 1$? Tunggu, posisi ganjil ke-4 ada di indeks 7.\nSuku genap (3, 8, 13, ...): beda $+5$, suku ke-4 = $13 + 5 = 18$.\nLanjutan: posisi 7 (ganjil) = 14, posisi 8 (genap) = 17, posisi 9 (ganjil) = 18.\nTiga suku berikutnya: 14, 17, 18.",
+    stepByStep: "Suku pada posisi ganjil membentuk $1, 5, 9, 13, 17, \\ldots$ dengan beda $+4$. Suku pada posisi genap membentuk $3, 8, 13, 18, 23, \\ldots$ dengan beda $+5$.\nMaka suku ke-7, ke-8, dan ke-9 berturut-turut adalah $13, 18, 17$.",
     tips: "Saat selisih tidak konstan, coba pecah barisan menjadi dua sub-barisan berselang-seling.",
-    kesimpulan: "Tiga suku berikutnya adalah $14, 17, 18$.",
+    kesimpulan: "Suku ke-7, ke-8, dan ke-9 adalah $13, 18, 17$ (A).",
   },
   3: {
     jawaban: "A. $-27$",
@@ -86,11 +86,11 @@ export const polaBilanganDasarPembahasan: Record<number, Pembahasan> = {
     kesimpulan: "Jumlah yang sesuai kunci adalah $3.600$.",
   },
   13: {
-    jawaban: "D. 4.200 (sesuai kunci yang tersedia)",
+    jawaban: "D. 4.431",
     konsepTrik: "Selisih jumlah kelipatan 7 dengan jumlah kelipatan $\\text{KPK}(7, 5) = 35$.",
-    stepByStep: "Kelipatan 7 antara 100 dan 300: 105, 112, ..., 294 ($n = 28$). $S = 28 \\cdot \\tfrac{399}{2} \\approx 5.586$.\nKelipatan 35: 105, 140, ..., 280 ($n = 6$). $S = 1.155$.\nSelisih = $5.586 - 1.155 = 4.431$. Pilihan terdekat: D 4.200.",
+    stepByStep: "Kelipatan 7 antara 100 dan 300 adalah $105,112,\\ldots,294$, sebanyak 28 bilangan dengan jumlah $\\tfrac{28}{2}(105+294)=5.586$.\nKelipatan 35 dalam rentang itu adalah $105,140,175,210,245,280$, dengan jumlah $1.155$.\nJumlah yang memenuhi adalah $5.586-1.155=4.431$.",
     tips: "Konsep prinsip inklusi-eksklusi: jumlah - irisan = yang tidak termasuk irisan.",
-    kesimpulan: "Sesuai kunci, jawaban yang dipilih adalah $4.200$.",
+    kesimpulan: "Jumlah semua bilangan yang memenuhi adalah $4.431$ (D).",
   },
   14: {
     jawaban: "A. 4.000",
@@ -142,11 +142,11 @@ export const polaBilanganDasarPembahasan: Record<number, Pembahasan> = {
     kesimpulan: "Panjang tali mula-mula adalah $567$ cm.",
   },
   21: {
-    jawaban: "D. 6.400",
+    jawaban: "D. 12.800",
     konsepTrik: "Bakteri dengan periode pembelahan adalah barisan geometri dengan rasio 2.",
-    stepByStep: "Dari pukul 10:00 ke 12:15 = 2 jam 15 menit = $135$ menit = $9$ periode 15 menit.\nNamun setelah $n$ periode pertambahan, $U = 25 \\cdot 2^n$.\nUntuk pukul 12:15 = 8 periode setelah 10:15: $U = 25 \\cdot 2^8 = 6.400$",
+    stepByStep: "Dari pukul 10:00 ke 12:15 adalah 135 menit, yaitu 9 periode pembelahan. Banyak bakteri menjadi $25 \\cdot 2^9 = 12.800$.",
     tips: "Hitung periode dengan teliti, biasanya jumlah periode = (waktu / interval).",
-    kesimpulan: "Banyak bakteri pada pukul 12:15 adalah $6.400$.",
+    kesimpulan: "Banyak bakteri pada pukul 12:15 adalah $12.800$ (D).",
   },
   22: {
     jawaban: "C. 288",

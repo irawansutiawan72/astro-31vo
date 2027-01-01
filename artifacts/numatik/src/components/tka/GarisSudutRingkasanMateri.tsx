@@ -86,11 +86,7 @@ const materiSections: MaterialSection[] = [
       { type: "svg", caption: "Gambar 1: Pengukuran Sudut Positif dan Sudut Negatif" },
       {
         type: "text",
-        value: `Untuk mengukur sudut dilakukan berlawanan dengan arah jarum jam yang disebut dengan sudut positif, sedangkan jika pengukuran dilakukan searah jarum jam maka dituliskan sudut negatif.
-
-Jadi besar sudut itu selalu positif, jika ada sudut yang dituliskan negatif, itu bukan besar sudut yang sebenarnya, hanya cara mengukurnya yang dilakukan berbeda.
-
-Misalnya tertulis sudut $\\angle AOB = -30^\\circ$, sudut sebenarnya adalah $\\angle AOB = 360^\\circ - 30^\\circ = 330^\\circ$.`
+        value: `        Rotasi berlawanan arah jarum jam dinyatakan sebagai sudut positif, sedangkan rotasi searah jarum jam dinyatakan sebagai sudut negatif. Sudut bertanda $-30^\\circ$ menyatakan rotasi searah jarum jam sebesar $30^\\circ$; sudut itu ekuivalen dengan $330^\\circ$ jika dinyatakan sebagai besar sudut nonnegatif dalam rentang $0^\\circ$ sampai $360^\\circ$.`
       }
     ]
   },
@@ -116,7 +112,7 @@ Misalnya tertulis sudut $\\angle AOB = -30^\\circ$, sudut sebenarnya adalah $\\a
     items: [
       {
         type: "text",
-        value: `Sudut yang bersebelahan adalah sudut yang memiliki titik pusat sama dan memiliki salah satu sisi yang sama.`
+        value: `Sudut yang bersebelahan adalah sudut yang memiliki titik sudut dan satu sisi yang sama.`
       },
       { type: "image", src: gambar2, caption: "Gambar 2: Sudut Bersebelahan" }
     ]
@@ -141,7 +137,7 @@ Misalnya tertulis sudut $\\angle AOB = -30^\\circ$, sudut sebenarnya adalah $\\a
       { type: "image", src: gambar4, caption: "Gambar 4: Sudut Saling Berpelurus" },
       {
         type: "text",
-        value: `Pada gambar kedua ini sudut $a^\\circ$ dan sudut $c^\\circ$ atau sudut $b^\\circ$ dan sudut $d^\\circ$ adalah sudut-sudut yang berlawanan pada tali busur sebuah bangun segi empat dikatakan saling berpelurus, sehingga $a^\\circ + c^\\circ = 180^\\circ$ atau $b^\\circ + d^\\circ = 180^\\circ$.`
+        value: `Pada segi empat tali busur (segi empat siklik), sudut-sudut yang berhadapan saling berpelurus. Jadi, $a^\\circ + c^\\circ = 180^\\circ$ atau $b^\\circ + d^\\circ = 180^\\circ$.`
       },
       { type: "image", src: gambar6, caption: "Gambar 6: Sudut Saling Berpelurus 3" },
       {

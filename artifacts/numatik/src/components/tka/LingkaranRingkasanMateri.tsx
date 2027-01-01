@@ -86,7 +86,7 @@ const SudutDiameterSVG = () => (
     <text x="16" y="88" fill="#f59e0b" fontSize="12" fontWeight="bold">A</text>
     <text x="174" y="88" fill="#f59e0b" fontSize="12" fontWeight="bold">B</text>
     <text x="104" y="82" fill="var(--icon-color)" fontSize="11" fontWeight="bold">O</text>
-    <text x="30" y="140" fill="#34d399" fontSize="10">∠BAC = 90° (menghadap diameter)</text>
+    <text x="30" y="140" fill="#34d399" fontSize="10">∠ACB = 90° (menghadap diameter)</text>
   </svg>
 );
 
@@ -267,7 +267,7 @@ const LingkaranRingkasanMateri = () => (
         <div className="space-y-3 rounded-2xl border border-teal-500/25 bg-teal-500/10 px-4 py-3">
           <p className="font-body text-xs font-bold text-teal-300">2. Sudut Keliling yang Menghadap Diameter</p>
           <SudutDiameterSVG />
-          <div className="rounded-lg bg-white/5 px-3 py-2 text-center text-xs"><M math="\angle BAC = 90°" /> (sudut siku-siku)</div>
+          <div className="rounded-lg bg-white/5 px-3 py-2 text-center text-xs"><M math="\angle ACB = 90°" /> (sudut siku-siku)</div>
         </div>
         <div className="rounded-2xl border border-green-500/25 bg-green-500/10 px-4 py-3">
           <p className="mb-2 font-body text-xs font-bold text-green-300">3. Sudut Keliling di Busur yang Sama</p>

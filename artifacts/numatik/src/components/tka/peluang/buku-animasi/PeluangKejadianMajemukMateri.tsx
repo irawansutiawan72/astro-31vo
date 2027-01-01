@@ -87,7 +87,6 @@ const PeluangKejadianMajemukPage = () => {
           indNoList: [
             "• Mengambil sebiji bola tanpa pengembalian",
             "• Peristiwa yang saling mempengaruhi",
-            "• Peristiwa bersyarat (A | B)",
           ],
           formulaInd: "📐 Rumus – Petua Pendaraban (Peristiwa Tak Bersandar)",
           formulaIndN: "Bagi n peristiwa tak bersandar:",
@@ -229,7 +228,6 @@ const PeluangKejadianMajemukPage = () => {
           indNoList: [
             "• 不放回地抽球",
             "• 相互影响的事件",
-            "• 条件事件 (A | B)",
           ],
           formulaInd: "📐 公式——乘法公式(独立事件)",
           formulaIndN: "对于 n 个独立事件:",
@@ -371,7 +369,6 @@ const PeluangKejadianMajemukPage = () => {
           indNoList: [
             "• Вытаскивание шара без возвращения",
             "• События, влияющие друг на друга",
-            "• Условные события (A | B)",
           ],
           formulaInd: "📐 Формула – правило умножения (независимые события)",
           formulaIndN: "Для n независимых событий:",
@@ -514,7 +511,6 @@ const PeluangKejadianMajemukPage = () => {
           indNoList: [
             "• Drawing a ball without replacement",
             "• Events that influence each other",
-            "• Conditional events (A | B)",
           ],
           formulaInd: "📐 Formula – Multiplication Rule (Independent Events)",
           formulaIndN: "For n independent events:",
@@ -658,7 +654,6 @@ const PeluangKejadianMajemukPage = () => {
           indNoList: [
             "• 元に戻さずボールを取り出す",
             "• 互いに影響し合う事象",
-            "• 条件付き事象（A | B）",
           ],
           formulaInd: "📐 公式 — 乗法定理（独立事象）",
           formulaIndN: "n個の独立な事象の場合：",
@@ -801,7 +796,6 @@ const PeluangKejadianMajemukPage = () => {
           indNoList: [
             "• Mengambil bola tanpa pengembalian",
             "• Peristiwa yang saling mempengaruhi",
-            "• Kejadian bersyarat (A | B)",
           ],
           formulaInd: "📐 Rumus – Aturan Perkalian (Kejadian Saling Bebas)",
           formulaIndN: "Untuk n kejadian saling bebas:",

@@ -114,8 +114,8 @@ const contohSoal: LatihanSoal[] = [
       "C. $\\{\\dots, -14, -13, -12, -11\\}$",
       "D. $\\{-11, -10, -9, \\dots\\}$",
     ],
-    jawaban: "A",
-    pembahasan: "Pindahkan variabel ke ruas kiri dan konstanta ke ruas kanan:\n$6x - 4 \\ge 20 + 8x$\n$6x - 8x \\ge 20 + 4$\n$-2x \\ge 24$\nBagi kedua ruas dengan $-2$ (ingat: tanda pertidaksamaan akan berbalik jika dibagi/dikalikan bilangan negatif):\n$x \\le -12$\nAnggota himpunan penyelesaian untuk $x \\le -12$ adalah $\\{\\dots, -15, -14, -13, -12\\}$.\nJawaban: A",
+    jawaban: "B",
+    pembahasan: "Pindahkan variabel ke ruas kiri dan konstanta ke ruas kanan:\n$6x - 4 \\ge 20 + 8x$\n$6x - 8x \\ge 20 + 4$\n$-2x \\ge 24$\nBagi kedua ruas dengan $-2$ (ingat: tanda pertidaksamaan akan berbalik jika dibagi/dikalikan bilangan negatif):\n$x \\le -12$\nAnggota bilangan bulat yang memenuhi adalah $\\{\\dots, -15, -14, -13, -12\\}$, sesuai pilihan B.\nJawaban: B",
   },
   {
     no: 3,
@@ -422,27 +422,6 @@ const latihanDasar: LatihanSoal[] = [
 
 
 
-const latihanDasarDiurutkan = [...latihanDasar];
-const [soalNomor2] = latihanDasarDiurutkan.splice(1, 1);
-const [soalNomor16] = latihanDasarDiurutkan.splice(14, 1);
-
-if (!soalNomor2 || !soalNomor16) {
-  throw new Error("Soal PLSV yang akan dipindahkan tidak ditemukan.");
-}
-
-latihanDasarDiurutkan.splice(3, 0, soalNomor2);
-latihanDasarDiurutkan.splice(5, 0, soalNomor16);
-
-const [soalNomor17] = latihanDasarDiurutkan.splice(16, 1);
-const [soalNomor13] = latihanDasarDiurutkan.splice(12, 1);
-const [soalNomor14] = latihanDasarDiurutkan.splice(12, 1);
-
-if (!soalNomor17 || !soalNomor13 || !soalNomor14) {
-  throw new Error("Soal PLSV yang akan dipindahkan tidak ditemukan.");
-}
-
-latihanDasarDiurutkan.splice(2, 0, soalNomor17, soalNomor13, soalNomor14);
-
 const soalTkaGarisBilangan: LatihanSoal = {
   no: 3,
   type: "pg",
@@ -474,8 +453,8 @@ const soalTkaGarisBilangan: LatihanSoal = {
   pembahasan: "$3x + 17 \\leq 7 - 2x$\n$5x \\leq -10$\n$x \\leq -2$\nJadi, himpunan penyelesaiannya ditunjukkan oleh garis bilangan dengan titik penuh di $-2$ dan arsiran ke kiri, yaitu pilihan A.",
   sourceLabel: "TKA Matematika 2026",
 };
-latihanDasarDiurutkan.splice(9, 0, soalTkaGarisBilangan);
-latihanDasarDiurutkan.push({
+
+const soalAnggaranRafi: LatihanSoal = {
   no: 20,
   type: "pgk",
   soal: "Rafi memiliki uang Rp180.000,00 untuk membeli buku tulis. Harga satu buku tulis Rp12.000,00. Misalkan $x$ adalah banyak buku tulis yang dibeli. Pernyataan yang BENAR adalah ...",
@@ -487,12 +466,32 @@ latihanDasarDiurutkan.push({
   ],
   jawabanPGK: [0, 1, 3],
   pembahasan: "Misalkan $x$ adalah banyak buku tulis. Harga totalnya $12.000x$ dan tidak boleh melebihi uang Rafi, sehingga $12.000x\\leq180.000$. Bagi kedua ruas dengan 12.000, diperoleh $x\\leq15$. Karena jumlah buku harus bilangan bulat, Rafi dapat membeli paling banyak 15 buku.\n\n1. Model pertidaksamaan $12.000x\\leq180.000$ benar.\n2. Jumlah maksimum 15 buku benar.\n3. Harga 16 buku $=16\\times12.000=192.000$, lebih besar dari uang Rafi, jadi pernyataan salah.\n4. Harga 10 buku $=10\\times12.000=120.000$, sehingga sisa uang $=180.000-120.000=60.000$. Pernyataan benar.\n\nJawaban: Pernyataan (1), (2), dan (4).",
+};
+
+const latihanLengkap = [...latihanDasar, soalTkaGarisBilangan, soalAnggaranRafi];
+const urutanNomorLatihan = [1, 4, 36, 24, 25, 5, 2, 10, 33, 3, 11, 12, 14, 15, 16, 17, 26, 30, 38, 20];
+const latihanByNomor = new Map<number, LatihanSoal>();
+
+latihanLengkap.forEach((soal) => {
+  if (latihanByNomor.has(soal.no)) {
+    throw new Error(`Nomor sumber soal PLSV ${soal.no} tidak unik.`);
+  }
+  latihanByNomor.set(soal.no, soal);
 });
 
-const latihanDasarBernomor: LatihanSoal[] = latihanDasarDiurutkan.map((soal, index) => ({
-  ...soal,
-  no: index + 1,
-}));
+if (
+  urutanNomorLatihan.length !== latihanLengkap.length ||
+  new Set(urutanNomorLatihan).size !== urutanNomorLatihan.length ||
+  urutanNomorLatihan.some((nomor) => !latihanByNomor.has(nomor))
+) {
+  throw new Error("Urutan latihan PLSV harus mencakup setiap soal tepat satu kali.");
+}
+
+const latihanDasarBernomor: LatihanSoal[] = urutanNomorLatihan.map((nomor, index) => {
+  const soal = latihanByNomor.get(nomor);
+  if (!soal) throw new Error(`Soal latihan PLSV nomor ${nomor} tidak ditemukan.`);
+  return { ...soal, no: index + 1 };
+});
 
 const PLSVPage = () => (
   <TKAPemantapanLayout

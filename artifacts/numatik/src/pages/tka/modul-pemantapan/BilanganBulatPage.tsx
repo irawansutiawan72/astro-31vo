@@ -352,8 +352,6 @@ const BilanganBulatPage = () => {
       tipe === "PGS"  ? "Pilihan Ganda" :
       tipe === "MCMA" ? "Multiple Choice – lebih dari 1 jawaban" :
                         "Pernyataan Benar / Salah";
-    const deletedTelaahNumbers = new Set([1, 4, 12]);
-    if (deletedTelaahNumbers.has(num)) return null;
     const telaahOrder: Record<number, number> = { 2: 1, 3: 2, 5: 6, 6: 4, 7: 5, 8: 3, 9: 7, 10: 8, 11: 9, 13: 10 };
     return (
       <div style={{ order: telaahOrder[num] ?? 99 }} className={`rounded-xl p-5 ${
@@ -376,8 +374,7 @@ const BilanganBulatPage = () => {
     29: 17, 30: 18, 31: 19, 32: 20, 35: 21, 36: 22,
   };
   const Soal = ({ n, tipe, children }: { n: number; tipe: "PGS" | "MCMA" | "BS"; children: React.ReactNode }) => {
-    const displayNumber = displayNumberByQuestion[n];
-    if (displayNumber === undefined) return null;
+    const displayNumber = displayNumberByQuestion[n] ?? n;
     const tipeColor =
       tipe === "PGS"  ? (isDark ? "bg-sky-500/20 text-sky-300 border-sky-500/40"       : "bg-sky-100 text-sky-700 border-sky-300") :
       tipe === "MCMA" ? (isDark ? "bg-amber-500/20 text-amber-300 border-amber-500/40"  : "bg-amber-100 text-amber-700 border-amber-300") :
@@ -877,8 +874,7 @@ const BilanganBulatPage = () => {
                   "Estimasi dianggap baik jika hasil perkiraan mendekati hasil yang sebenarnya.",
                   "",
                   "Contoh:",
-                  "Harga sebuah baju Rp83.600. Lebih dekat dibulatkan menjadi Rp84.000 daripada Rp80.000.",
-                  "Pembulatan ini dilakukan untuk mempermudah perhitungan.",
+                  "Harga sebuah baju Rp83.600 dibulatkan ke ribuan terdekat menjadi Rp84.000 karena angka ratusannya 6.",
                 ],
                 jsxContent: (
                   <div className="space-y-2 mt-2">
@@ -890,7 +886,7 @@ const BilanganBulatPage = () => {
                           Angka ≥ 5 → Bulatkan ke atas
                         </p>
                         <div className={`text-xs font-body space-y-0.5 ${isDark ? "text-white/70" : "text-gray-700"}`}>
-                          <div>83.6<span className={`font-bold ${isDark ? "text-emerald-300" : "text-emerald-600"}`}>7</span>00 → 83.700</div>
+                          <div>83.670 → 83.700 (ratusan terdekat)</div>
                           <div>2.<span className={`font-bold ${isDark ? "text-emerald-300" : "text-emerald-600"}`}>8</span> → 3</div>
                           <div>3<span className={`font-bold ${isDark ? "text-emerald-300" : "text-emerald-600"}`}>5</span> → 40</div>
                         </div>
@@ -900,7 +896,7 @@ const BilanganBulatPage = () => {
                           Angka &lt; 5 → Tetap (bulatkan ke bawah)
                         </p>
                         <div className={`text-xs font-body space-y-0.5 ${isDark ? "text-white/70" : "text-gray-700"}`}>
-                          <div>83.<span className={`font-bold ${isDark ? "text-sky-300" : "text-sky-600"}`}>3</span>00 → 83.000</div>
+                          <div>83.<span className={`font-bold ${isDark ? "text-sky-300" : "text-sky-600"}`}>3</span>00 → 83.000 (ribuan terdekat)</div>
                           <div>2.<span className={`font-bold ${isDark ? "text-sky-300" : "text-sky-600"}`}>2</span> → 2</div>
                           <div>4<span className={`font-bold ${isDark ? "text-sky-300" : "text-sky-600"}`}>1</span> → 40</div>
                         </div>
@@ -969,33 +965,6 @@ const BilanganBulatPage = () => {
                 Soal-soal berikut disertai pembahasan lengkap untuk membantumu memahami pola soal TKA.
               </p>
             </div>
-
-            {/* ══ TELAAH 1 — PGS ══ */}
-            <TelaahSoal num={1} tipe="PGS">
-              <p className={qText}>
-                Perhatikan garis bilangan berikut. Garis bilangan dimulai dari 0, dilanjutkan ke kanan sejauh 9 satuan, kemudian ke kiri sejauh 13 satuan.
-                Operasi bilangan bulat yang digambarkan pada garis bilangan tersebut adalah ....
-              </p>
-              <MCQ qn={51} correct={2} options={[
-                <span key="a">A. <InlineMath math="-9 - 4 = -4" /></span>,
-                <span key="b">B. <InlineMath math="-4 - 2 = -4" /></span>,
-                <span key="c">C. <InlineMath math="9 - 13 = -4" /></span>,
-                <span key="d">D. <InlineMath math="9 - 4 = 5" /></span>,
-              ]} />
-              <div className="mt-3 space-y-2">
-                <PBJawaban>C. 9 − 13 = −4</PBJawaban>
-                <PBKonsep>
-                  <p>Garis bilangan dimulai dari 0, lalu ke kanan 9 satuan (posisi 9), kemudian ke kiri 13 satuan.</p>
-                  <p>Gerakan ke kanan = penjumlahan (+), gerakan ke kiri = pengurangan (−).</p>
-                  <p className={`text-[10px] italic ${isDark ? "text-violet-300/70" : "text-violet-500"}`}>💡 Trik: perhatikan arah panah dari titik awal sampai titik akhir, bukan hanya titik akhirnya.</p>
-                </PBKonsep>
-                <PBSteps>
-                  <S n={1}><p>Mulai dari 0, ke kanan 9 satuan → posisi 9.</p></S>
-                  <S n={2}><p>Dari posisi 9, ke kiri 13 satuan → posisi <InlineMath math="9 - 13 = -4" />.</p></S>
-                  <S n={3}><p>Titik akhir di −4 pada garis bilangan. Operasi yang digambarkan: <InlineMath math="9 - 13 = -4" /> ✓</p></S>
-                </PBSteps>
-              </div>
-            </TelaahSoal>
 
             {/* ══ TELAAH 2 — MCMA ══ */}
             <TelaahSoal num={2} tipe="MCMA">
@@ -1077,31 +1046,6 @@ const BilanganBulatPage = () => {
                   <S n={2}><p>Singa Biru: <InlineMath math="(1\times3)+(0\times0)+(2\times1)=3+0+2=5" /> → bukan 6 → <span className={`font-bold ${isDark?"text-red-300":"text-red-600"}`}>SALAH ✗</span></p></S>
                   <S n={3}><p>Merpati Hijau: <InlineMath math="(0\times3)+(1\times0)+(2\times1)=2" />, Kancil Emas: <InlineMath math="(0\times3)+(2\times0)+(1\times1)=1" /> → tidak sama → <span className={`font-bold ${isDark?"text-red-300":"text-red-600"}`}>SALAH ✗</span></p></S>
                   <S n={4}><p>Skor tertinggi: Elang Merah (7) dan Singa Biru (5) → maju ke final → <span className={`font-bold ${isDark?"text-green-300":"text-green-700"}`}>BENAR ✓</span></p></S>
-                </PBSteps>
-              </div>
-            </TelaahSoal>
-
-            {/* ══ TELAAH 4 — PGS ══ */}
-            <TelaahSoal num={4} tipe="PGS">
-              <p className={qText}>
-                Diketahui <InlineMath math="-2 \times (5 + a) - 18 : 3 = 4" />. Nilai <InlineMath math="a" /> adalah ....
-              </p>
-              <MCQ qn={54} correct={0} options={[
-                "A. −10", "B. −7", "C. −3", "D. 2"
-              ]} />
-              <div className="mt-3 space-y-2">
-                <PBJawaban>A. −10</PBJawaban>
-                <PBKonsep>
-                  <p>Selesaikan urutan operasi: dahulukan tanda kurung, lalu bagi, kemudian kerjakan persamaan.</p>
-                  <p>Isolasi variabel <InlineMath math="a" /> langkah demi langkah.</p>
-                  <p className={`text-[10px] italic ${isDark ? "text-violet-300/70" : "text-violet-500"}`}>💡 Trik: hitung dulu bagian yang tidak mengandung variabel, baru isolasi variabel-nya.</p>
-                </PBKonsep>
-                <PBSteps>
-                  <S n={1}><p>Hitung bagian pembagian terlebih dahulu: <InlineMath math="18 : 3 = 6" /></p></S>
-                  <S n={2}><p>Persamaan menjadi: <InlineMath math="-2 \times (5+a) - 6 = 4" /></p></S>
-                  <S n={3}><p>Pindahkan: <InlineMath math="-2 \times (5+a) = 4 + 6 = 10" /></p></S>
-                  <S n={4}><p>Bagi kedua ruas: <InlineMath math="5 + a = 10 \div (-2) = -5" /></p></S>
-                  <S n={5}><div><BlockMath math="a = -5 - 5 = -10" /></div></S>
                 </PBSteps>
               </div>
             </TelaahSoal>
@@ -1193,53 +1137,60 @@ const BilanganBulatPage = () => {
             <TelaahSoal num={5} tipe="MCMA">
               <p className={qText}>
                 <span className="font-bold">Studi Kasus Alur Pelayanan Samsat</span><br />
-                Pada layanan Samsat, Eko mulai melakukan proses cek fisik tepat pukul 10.00 dan selesai pada menit ke-15 (pukul 10.15). Rina dan Gilang tiba di tempat dan mengantre di urutan berikutnya secara berurutan seperti pada ilustrasi berikut.
+                Pada layanan Samsat, Eko mulai cek fisik pukul 10.00. Cek fisik berlangsung 15 menit, pembayaran 10 menit, pencetakan STNK 5 menit, dan pengambilan plat nomor 5 menit. Rina dan Gilang mengantre setelah Eko, secara berurutan.
               </p>
-              <div className="mb-4 overflow-hidden rounded-xl border border-sky-200 bg-sky-50 p-2">
-                <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_t240pht240pht240-DwcFf5qLDEj1ZQW8MzoyWTocVrVsaP.jpg"
-                  alt="Ilustrasi alur pelayanan Samsat dari cek fisik, pembayaran, pencetakan STNK, hingga pengambilan plat nomor"
-                  className="h-auto w-full rounded-lg"
-                />
+              <div className={`mb-4 grid grid-cols-2 gap-2 rounded-xl border p-3 sm:grid-cols-4 ${isDark ? "border-sky-500/25 bg-sky-950/30" : "border-sky-200 bg-sky-50"}`}>
+                {[
+                  { title: "Cek fisik", duration: "15 menit", time: "10.00–10.15" },
+                  { title: "Pembayaran", duration: "10 menit", time: "10.15–10.25" },
+                  { title: "Cetak STNK", duration: "5 menit", time: "10.25–10.30" },
+                  { title: "Ambil plat", duration: "5 menit", time: "10.30–10.35" },
+                ].map((step, index) => (
+                  <div key={step.title} className={`rounded-lg border p-2 text-center ${isDark ? "border-white/10 bg-white/5" : "border-sky-100 bg-white"}`}>
+                    <p className={`text-[10px] font-bold ${isDark ? "text-sky-300" : "text-sky-800"}`}>{index + 1}. {step.title}</p>
+                    <p className={`mt-1 text-[10px] ${isDark ? "text-white/65" : "text-gray-600"}`}>{step.duration}</p>
+                    <p className={`text-[10px] font-semibold ${isDark ? "text-white/85" : "text-gray-800"}`}>{step.time}</p>
+                  </div>
+                ))}
               </div>
               <p className={qText}>Berdasarkan ilustrasi alur pelayanan dan ketentuan durasi di atas, tentukan pernyataan yang <span className="font-bold">PASTI BENAR</span>! Pilih lebih dari satu jawaban.</p>
               <MCMA qn={58} items={[
                 { text: "Eko menyelesaikan seluruh rangkaian proses layanan hingga mengambil plat nomor pada pukul 10.35.", benar: true },
-                { text: "Rina baru dapat memulai pemrosesan Tahap 2 (Pembayaran) pada pukul 10.25, tepat ketika Eko selesai melakukan pembayaran.", benar: true },
+                { text: "Rina baru dapat memulai pembayaran pada pukul 10.30.", benar: true },
                 { text: "Gilang dapat menyelesaikan pencetakan STNK sebelum Eko mengambil plat nomor.", benar: false },
                 { text: "Gilang baru bisa memulai cek fisik pada pukul 10.15.", benar: false },
               ]} />
               <div className="mt-3 space-y-2">
                 <PBJawaban>Pernyataan (1) dan (2) benar</PBJawaban>
                 <PBKonsep>
-                  <p>Setiap tahap layanan dikerjakan berurutan. Cek fisik berlangsung 15 menit, pembayaran 10 menit, pencetakan STNK 5 menit, dan pengambilan plat nomor berlangsung setelahnya.</p>
+                  <p>Setiap tahap layanan dikerjakan berurutan dengan durasi yang tercantum pada diagram.</p>
                   <p>Karena Rina dan Gilang mengantre berurutan, waktu mulai mereka ditentukan oleh antrean pada Tahap 1.</p>
                 </PBKonsep>
                 <PBSteps>
                   <S n={1}><p>Eko: cek fisik 10.00–10.15, pembayaran 10.15–10.25, pencetakan STNK 10.25–10.30, lalu mengambil plat nomor pukul 10.35. Pernyataan (1) <span className="font-bold">BENAR</span>.</p></S>
-                  <S n={2}><p>Rina mulai cek fisik pukul 10.15 dan selesai 10.25. Jadi, ia mulai pembayaran pukul 10.25. Pernyataan (2) <span className="font-bold">BENAR</span>.</p></S>
-                  <S n={3}><p>Gilang baru mulai cek fisik setelah Rina, yaitu pukul 10.30. Ia tidak mungkin mencetak STNK sebelum Eko mengambil plat pada 10.35. Pernyataan (3) <span className="font-bold">SALAH</span>.</p></S>
-                  <S n={4}><p>Gilang tidak dapat mulai cek fisik pukul 10.15 karena Rina berada di urutan antrean sebelumnya. Pernyataan (4) <span className="font-bold">SALAH</span>.</p></S>
+                  <S n={2}><p>Rina mulai cek fisik pukul 10.15 dan selesai pukul 10.30, sehingga ia mulai pembayaran pukul 10.30. Pernyataan (2) <span className="font-bold">BENAR</span>.</p></S>
+                  <S n={3}><p>Gilang mulai cek fisik setelah Rina selesai, yaitu pukul 10.30. Ia paling cepat menyelesaikan pencetakan STNK pukul 11.00, setelah Eko mengambil plat pada 10.35. Pernyataan (3) <span className="font-bold">SALAH</span>.</p></S>
+                  <S n={4}><p>Gilang mulai cek fisik pukul 10.30, bukan 10.15, karena Rina berada di urutan antrean sebelumnya. Pernyataan (4) <span className="font-bold">SALAH</span>.</p></S>
                 </PBSteps>
               </div>
             </TelaahSoal>
             <TelaahSoal num={9} tipe="BS">
-              <p className={qText}>Siti memasukkan air hangat bersuhu <InlineMath math="30°C" /> ke kulkas pukul 14.00. Tentukan Benar atau Salah!</p>
+              <p className={qText}>Siti memasukkan air hangat bersuhu <InlineMath math="30°C" /> ke kulkas pukul 14.00. Anggap suhu air turun tetap <InlineMath math="3°C" /> setiap 2 jam. Tentukan Benar atau Salah!</p>
               <TFTable qn={59} rows={[
                 { key: "a", text: <span>Suhu turun <InlineMath math="3°C" /> tiap 2 jam, sehingga pukul 18.00 menjadi <InlineMath math="24°C" />.</span>, correct: "Benar" },
-                { key: "b", text: <span>Dalam 5 jam suhu berkurang <InlineMath math="8°C" />, sehingga pukul 19.00 menjadi <InlineMath math="22°C" />.</span>, correct: "Salah" },
+                { key: "b", text: <span>Dalam 6 jam suhu berkurang <InlineMath math="8°C" />, sehingga pukul 20.00 menjadi <InlineMath math="22°C" />.</span>, correct: "Salah" },
                 { key: "c", text: <span>Suhu turun <InlineMath math="2°C" /> tiap jam sampai pukul 20.00, sehingga suhunya <InlineMath math="16°C" />.</span>, correct: "Salah" },
               ]} />
               <div className="mt-3 space-y-2">
                 <PBJawaban>(a) Benar &nbsp;|&nbsp; (b) Salah &nbsp;|&nbsp; (c) Salah</PBJawaban>
                 <PBKonsep>
-                  <p>Gunakan waktu berlalu untuk menentukan banyaknya penurunan suhu, lalu kurangkan dari suhu awal.</p>
+                  <p>Gunakan laju penurunan yang diberikan pada soal dan hitung banyak interval waktu sebelum menentukan suhu akhir.</p>
                   <p className={`text-[10px] italic ${isDark ? "text-violet-300/70" : "text-violet-500"}`}>💡 Trik: ubah selisih waktu menjadi banyak interval sebelum menghitung perubahan suhu.</p>
                 </PBKonsep>
                 <PBSteps>
                   <S n={1}><p>Dari pukul 14.00 ke 18.00 ada 4 jam = 2 interval. Penurunan suhu <InlineMath math="2\times3=6°C" />, sehingga <InlineMath math="30-6=24°C" /> → <span className={`font-bold ${isDark ? "text-green-300" : "text-green-700"}`}>BENAR ✓</span></p></S>
-                  <S n={2}><p>Penurunan <InlineMath math="8°C" /> dalam 5 jam tidak mengikuti laju <InlineMath math="3°C" /> tiap 2 jam; pernyataan pukul 19.00 menjadi <InlineMath math="22°C" /> tidak dapat dibenarkan → <span className={`font-bold ${isDark ? "text-red-300" : "text-red-600"}`}>SALAH ✗</span></p></S>
-                  <S n={3}><p>Dari pukul 14.00 ke 20.00 ada 6 jam. Jika turun <InlineMath math="2°C" /> tiap jam, penurunan <InlineMath math="6\times2=12°C" />, sehingga suhu <InlineMath math="30-12=18°C" />, bukan <InlineMath math="16°C" /> → <span className={`font-bold ${isDark ? "text-red-300" : "text-red-600"}`}>SALAH ✗</span></p></S>
+                  <S n={2}><p>Dari pukul 14.00 ke 20.00 ada 6 jam = 3 interval. Penurunan sebenarnya <InlineMath math="3\times3=9°C" />, sehingga suhu <InlineMath math="30-9=21°C" />, bukan 22°C → <span className={`font-bold ${isDark ? "text-red-300" : "text-red-600"}`}>SALAH ✗</span></p></S>
+                  <S n={3}><p>Dengan laju tetap pada soal, setelah 6 jam suhu menjadi <InlineMath math="21°C" />, bukan 16°C → <span className={`font-bold ${isDark ? "text-red-300" : "text-red-600"}`}>SALAH ✗</span></p></S>
                 </PBSteps>
               </div>
             </TelaahSoal>
@@ -1344,17 +1295,17 @@ const BilanganBulatPage = () => {
           {/* ══ SOAL 2 — PGS ══ */}
           <Soal n={5} tipe="PGS">
             <span className="mb-2 inline-flex rounded-full bg-cyan-500/15 px-2 py-1 text-[10px] font-bold text-cyan-300">TKA Matematika 2026</span>
-            <p className={qText}>Pada beberapa jenis makanan, suhu penyimpanan yang terlalu tinggi dapat menyebabkan makanan tersebut menjadi cepat basi. Gambar di bawah ini menunjukkan berbagai suhu penyimpanan makanan di dalam lemari pendingin menurut Departemen Pertanian Amerika Serikat (FDA).</p>
+            <p className={qText}>Suhu penyimpanan yang tepat membantu menjaga kualitas makanan. Infografik berikut menunjukkan rekomendasi suhu penyimpanan untuk beberapa jenis makanan.</p>
             <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fJwYwaZpNUCRgwrCm39TBx4QykJI6d.png" alt="Rekomendasi suhu menyimpan makanan" className="my-3 w-1/2 mx-auto rounded-xl" />
             <p className={qText}><strong>Catatan:</strong> daging unggas adalah daging yang berasal dari burung ternak seperti ayam, merpati dan sebagainya. Daging merah adalah daging yang berasal dari mamalia ternak seperti sapi, kambing dan sebagainya.</p>
-            <p className={qText}>Pada beberapa jenis makanan, suhu penyimpanan yang terlalu tinggi dapat menyebabkan makanan cepat basi. Berdasarkan saran FDA, berapa suhu lemari pendingin yang direkomendasikan untuk menyimpan daging ayam?</p>
+            <p className={qText}>Berdasarkan infografik, berapa suhu penyimpanan beku (freezer) yang direkomendasikan untuk daging unggas?</p>
             <MCQ qn={5} correct={2} cols={1} options={["A. 18 derajat di bawah 0 °C", "B. 18 derajat di atas 0 °C", "C. 19 derajat di bawah 0 °C", "D. 19 derajat di atas 0 °C"]} />
             <PembahasanBtn n={5} />
             {expandedPembahasan.has(5) && (
               <div className="mt-3 space-y-2">
                 <PBJawaban>C. 19 derajat di bawah 0 °C</PBJawaban>
                 <PBKonsep>
-                  <p>Pada gambar, suhu rekomendasi untuk menyimpan daging unggas adalah <InlineMath math="-19^\circ C" />.</p>
+                  <p>Pada infografik, suhu penyimpanan beku untuk daging unggas tercantum <InlineMath math="-19^\circ C" />.</p>
                 </PBKonsep>
                 <PBSteps>
                   <S n={1}><p>Perhatikan baris “Daging Unggas” pada gambar.</p></S>
@@ -1373,26 +1324,24 @@ const BilanganBulatPage = () => {
             </p>
             <p className={`${hint} ${isDark?"text-amber-300":"text-amber-600"}`}>Jawaban benar lebih dari satu.</p>
             <MCMA qn={6} items={[
-              { text: "Rafasha menjawab 30 soal dan benar 20 soal, sehingga skornya adalah 50.", benar: false },
-              { text: "Risqi menjawab 25 soal dan benar 18 soal, sehingga skornya adalah 48.", benar: true },
-              { text: "Callista menjawab 28 soal dan benar 19 soal, sehingga skornya adalah 52.", benar: true },
-              { text: "Nayla menjawab 20 soal dan benar 19 soal, sehingga skornya adalah 54.", benar: false },
+              { text: "Rafasha menjawab 30 soal dan benar 20 soal, sehingga skornya adalah 50.", benar: true },
+              { text: "Risqi menjawab 25 soal dan benar 18 soal, sehingga skornya adalah 48.", benar: false },
+              { text: "Callista menjawab 28 soal dan benar 19 soal, sehingga skornya adalah 52.", benar: false },
+              { text: "Nayla menjawab 20 soal dan benar 19 soal, sehingga skornya adalah 54.", benar: true },
             ]} />
             <PembahasanBtn n={6} />
             {expandedPembahasan.has(6) && (
               <div className="mt-3 space-y-2">
-                <PBJawaban>Pernyataan (1), (3), dan (4) benar</PBJawaban>
+                <PBJawaban>Pernyataan (1) dan (4) benar</PBJawaban>
                 <PBKonsep>
-                  <p>• (−) × (−) = (+) → negatif × negatif = positif ✓</p>
-                  <p>• Penjumlahan positif + negatif hasilnya tergantung besar masing-masing, bisa positif/negatif/nol</p>
-                  <p>• Pada garis bilangan, semua bilangan positif berada di kanan nol, sedangkan semua bilangan negatif di kiri nol — positif selalu lebih besar</p>
-                  <p>• Bilangan cacah = {"{0,1,2,3,...}"} ⊂ Bilangan Bulat</p>
+                  <p>Skor = (jawaban benar × 4) + (jawaban salah × −2) + (tidak dijawab × −1).</p>
+                  <p>Banyak jawaban tidak dijawab = 40 − banyak soal yang dijawab.</p>
                 </PBKonsep>
                 <PBSteps>
-                  <S n={1}><p>(1) <InlineMath math="(-2)\times(-3)=6>0" /> → <span className={`font-bold ${isDark?"text-green-300":"text-green-700"}`}>BENAR ���</span></p></S>
-                  <S n={2}><p>(2) Contoh: <InlineMath math="10+(-3)=7>0" /> → hasilnya positif, bukan negatif → <span className={`font-bold ${isDark?"text-red-300":"text-red-600"}`}>SALAH ✗</span></p></S>
-                  <S n={3}><p>(3) Contoh: <InlineMath math="1 > -100" />, <InlineMath math="5 > -1" /> — setiap bilangan positif selalu di kanan setiap bilangan negatif pada garis bilangan → <span className={`font-bold ${isDark?"text-green-300":"text-green-700"}`}>BENAR ✓</span></p></S>
-                  <S n={4}><p>(4) Bilangan bulat = {"{…,−2,−1,0,1,2,…}"} mencakup 0,1,2,… → <span className={`font-bold ${isDark?"text-green-300":"text-green-700"}`}>BENAR ✓</span></p></S>
+                  <S n={1}><p>Rafasha: <InlineMath math="20(4)+10(-2)+10(-1)=80-20-10=50" /> → <span className={`font-bold ${isDark?"text-green-300":"text-green-700"}`}>BENAR ✓</span></p></S>
+                  <S n={2}><p>Risqi: <InlineMath math="18(4)+7(-2)+15(-1)=72-14-15=43" />, bukan 48 → <span className={`font-bold ${isDark?"text-red-300":"text-red-600"}`}>SALAH ✗</span></p></S>
+                  <S n={3}><p>Callista: <InlineMath math="19(4)+9(-2)+12(-1)=76-18-12=46" />, bukan 52 → <span className={`font-bold ${isDark?"text-red-300":"text-red-600"}`}>SALAH ✗</span></p></S>
+                  <S n={4}><p>Nayla: <InlineMath math="19(4)+1(-2)+20(-1)=76-2-20=54" /> → <span className={`font-bold ${isDark?"text-green-300":"text-green-700"}`}>BENAR ✓</span></p></S>
                 </PBSteps>
               </div>
             )}
@@ -1828,8 +1777,8 @@ const BilanganBulatPage = () => {
                   <S n={1}><p>Buku ≈ Rp8.000/buah, pensil ≈ Rp3.000/buah (pembulatan ke atas)</p></S>
                   <S n={2}><p>Estimasi total: <InlineMath math="3 \times 8.000 + 2 \times 3.000 = 24.000 + 6.000 = 30.000" /></p></S>
                   <S n={3}><p>Estimasi kembalian: <InlineMath math="40.000 - 30.000 = 10.000" /></p></S>
-                  <S n={4}><p>Total sebenarnya: <InlineMath math="3\times7.800+2\times3.200=23.400+6.400=29.800" /></p></S>
-                  <S n={5}><p>Kembalian nyata <InlineMath math="40.000-29.800=10.200" /> ≈ Rp10.000 ✓</p></S>
+                  <S n={4}><p>Total sebenarnya: <InlineMath math="3\times7.800+2\times2.700=23.400+5.400=28.800" />.</p></S>
+                  <S n={5}><p>Kembalian nyata <InlineMath math="40.000-28.800=11.200" />, sehingga taksiran sekitar Rp10.000 masih sesuai.</p></S>
                 </PBSteps>
               </div>
             )}
@@ -1901,24 +1850,26 @@ const BilanganBulatPage = () => {
 
 
           <Soal n={35} tipe="MCMA">
-            <p className={qText}>Pilih semua estimasi yang benar untuk pembelian <InlineMath math="12{,}3" /> kg beras seharga Rp19.750 per kg.</p>
+            <p className={qText}>Pada pagi hari suhu udara adalah <InlineMath math="-8°C" />. Siang hari suhu naik <InlineMath math="5°C" />, malam hari turun <InlineMath math="9°C" />, lalu menjelang pagi naik kembali <InlineMath math="4°C" />. Pilih semua pernyataan yang benar.</p>
             <MCMA qn={35} items={[
-              { text: "Biaya lebih dari Rp220.000,00", benar: true }, { text: "Biaya kurang dari Rp260.000,00", benar: true },
-              { text: <span><InlineMath math="12\times Rp20.000" /> adalah estimasi yang masuk akal.</span>, benar: true }, { text: "Biaya mendekati Rp300.000,00", benar: false },
+              { text: "Perubahan suhu bersih selama rangkaian tersebut adalah 0°C.", benar: true },
+              { text: "Suhu akhir kembali menjadi −8°C.", benar: true },
+              { text: "Suhu terendah selama rangkaian tersebut adalah −12°C.", benar: true },
+              { text: "Suhu tertinggi selama rangkaian tersebut adalah 1°C.", benar: false },
             ]} />
             <PembahasanBtn n={35} />
             {expandedPembahasan.has(35) && (
               <div id="pembahasan-35" className="mt-3 space-y-2">
                 <PBJawaban>Pernyataan (1), (2), dan (3) benar</PBJawaban>
                 <PBKonsep>
-                  <p>Gunakan estimasi dengan membulatkan harga dan berat ke bilangan yang mudah dihitung.</p>
-                  <p>Harga sebenarnya tetap dapat digunakan untuk memeriksa apakah hasil estimasi masuk akal.</p>
+                  <p>Kenaikan suhu dinyatakan dengan bilangan positif dan penurunan suhu dengan bilangan negatif.</p>
+                  <p>Hitung suhu setelah setiap perubahan untuk mengetahui suhu akhir dan suhu ekstrem.</p>
                 </PBKonsep>
                 <PBSteps>
-                  <S n={1}><p>Biaya sebenarnya: <InlineMath math="12{,}3\times19.750=Rp242.925" />, sehingga lebih dari Rp220.000 dan kurang dari Rp260.000.</p></S>
-                  <S n={2}><p>Estimasi: bulatkan <InlineMath math="12{,}3" /> kg menjadi 12 kg dan Rp19.750 menjadi Rp20.000.</p></S>
-                  <S n={3}><div><BlockMath math="12\times Rp20.000=Rp240.000" /></div></S>
-                  <S n={4}><p>Rp240.000 mendekati biaya sebenarnya Rp242.925, bukan Rp300.000.</p></S>
+                  <S n={1}><p>Setelah suhu naik: <InlineMath math="-8+5=-3°C" />.</p></S>
+                  <S n={2}><p>Setelah turun: <InlineMath math="-3-9=-12°C" />. Ini suhu terendah.</p></S>
+                  <S n={3}><p>Setelah naik kembali: <InlineMath math="-12+4=-8°C" />. Ini sama dengan suhu awal.</p></S>
+                  <S n={4}><p>Perubahan bersih: <InlineMath math="5-9+4=0°C" />. Suhu tertinggi adalah −3°C, bukan 1°C.</p></S>
                 </PBSteps>
               </div>
             )}
