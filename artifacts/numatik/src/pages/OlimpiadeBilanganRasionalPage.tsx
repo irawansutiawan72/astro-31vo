@@ -230,32 +230,32 @@ interface LatihanSoal {
 const latihanDasar: LatihanSoal[] = [
   {
     no: 1,
-    soal: "Hasil dari $1\\frac{1}{2} + 2\\frac{2}{3} \\times 1\\frac{2}{5}$ adalah ...",
-    options: ["A. $2\\frac{5}{5}$", "B. $5\\frac{7}{30}$", "C. $4\\frac{6}{25}$", "D. $6\\frac{23}{20}$"],
-    jawaban: "B. $5\\frac{7}{30}$",
+    soal: "Hasil dari $2\\frac{1}{3} + 2\\frac{1}{2} \\times 1\\frac{2}{5}$ adalah ...",
+    options: ["A. $5\\frac{2}{5}$", "B. $5\\frac{5}{6}$", "C. $6\\frac{4}{25}$", "D. $7\\frac{3}{20}$"],
+    jawaban: "B. $5\\frac{5}{6}$",
     pembahasan: {
       konsep: "Operasi hitung campuran pecahan: perkalian dikerjakan terlebih dahulu sebelum penjumlahan.",
       langkah: [
-        "Ubah pecahan campuran: $1\\frac{1}{2} = \\frac{3}{2}$, $2\\frac{2}{3} = \\frac{8}{3}$, $1\\frac{2}{5} = \\frac{7}{5}$",
-        "Kerjakan perkalian terlebih dahulu: $\\frac{8}{3} \\times \\frac{7}{5} = \\frac{56}{15}$",
-        "Kemudian penjumlahan: $\\frac{3}{2} + \\frac{56}{15} = \\frac{45}{30} + \\frac{112}{30} = \\frac{157}{30}$",
-        "Sederhanakan: $\\frac{157}{30} = 5\\frac{7}{30}$"
+        "Ubah pecahan campuran: $2\\frac{1}{3}=\\frac{7}{3}$, $2\\frac{1}{2}=\\frac{5}{2}$, dan $1\\frac{2}{5}=\\frac{7}{5}$.",
+        "Kerjakan perkalian terlebih dahulu: $\\frac{5}{2}\\times\\frac{7}{5}=\\frac{7}{2}$.",
+        "Jumlahkan: $\\frac{7}{3}+\\frac{7}{2}=\\frac{14}{6}+\\frac{21}{6}=\\frac{35}{6}=5\\frac{5}{6}$.",
+        "Jadi, jawabannya adalah pilihan B."
       ],
       rumus: "Urutan operasi: kali/bagi $\\rightarrow$ tambah/kurang"
     }
   },
   {
     no: 2,
-    soal: "Hasil dari $2\\frac{2}{4} : 1\\frac{1}{3} - 2\\frac{3}{5}$ adalah ...",
-    options: ["A. $-1\\frac{3}{4}$", "B. $-\\frac{29}{40}$", "C. $4\\frac{5}{5}$", "D. $8\\frac{11}{45}$"],
-    jawaban: "B. $-\\frac{29}{40}$",
+    soal: "Hasil dari $2\\frac{2}{3} : 1\\frac{2}{3} - 4\\frac{1}{5}$ adalah ...",
+    options: ["A. $-3\\frac{1}{4}$", "B. $-2\\frac{3}{5}$", "C. $5\\frac{4}{5}$", "D. $8\\frac{11}{45}$"],
+    jawaban: "B. $-2\\frac{3}{5}$",
     pembahasan: {
       konsep: "Operasi campuran pecahan: pembagian dikerjakan lebih dahulu sebelum pengurangan.",
       langkah: [
-        "Ubah pecahan campuran: $2\\frac{2}{4} = \\frac{10}{4} = \\frac{5}{2}$, $1\\frac{1}{3} = \\frac{4}{3}$, $2\\frac{3}{5} = \\frac{13}{5}$",
-        "Kerjakan pembagian: $\\frac{5}{2} : \\frac{4}{3} = \\frac{5}{2} \\times \\frac{3}{4} = \\frac{15}{8}$",
-        "Lakukan pengurangan: $\\frac{15}{8} - \\frac{13}{5} = \\frac{75}{40} - \\frac{104}{40} = -\\frac{29}{40}$",
-        "Hasil: $-\\frac{29}{40}$"
+        "Ubah pecahan campuran: $2\\frac{2}{3}=\\frac{8}{3}$, $1\\frac{2}{3}=\\frac{5}{3}$, dan $4\\frac{1}{5}=\\frac{21}{5}$.",
+        "Kerjakan pembagian: $\\frac{8}{3}:\\frac{5}{3}=\\frac{8}{3}\\times\\frac{3}{5}=\\frac{8}{5}$.",
+        "Kurangkan: $\\frac{8}{5}-\\frac{21}{5}=-\\frac{13}{5}=-2\\frac{3}{5}$.",
+        "Jadi, jawabannya adalah pilihan B."
       ],
       rumus: "$\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}$"
     }
@@ -314,31 +314,31 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 6,
-    soal: "Bentuk paling sederhana dari $\\frac{1}{1 - \\frac{3}{11}} + \\frac{2}{4}$ adalah ....",
-    options: ["A. $\\frac{3}{11}$", "B. $\\frac{3}{16}$", "C. $\\frac{11}{3}$", "D. $\\frac{15}{8}$"],
-    jawaban: "D. $\\frac{15}{8}$",
+    soal: "Bentuk paling sederhana dari $\\frac{1+\\frac{1}{3}}{\\frac{1}{2}-\\frac{1}{4}}$ adalah ...",
+    options: ["A. $\\frac{3}{11}$", "B. $\\frac{3}{16}$", "C. $\\frac{11}{3}$", "D. $\\frac{16}{3}$"],
+    jawaban: "D. $\\frac{16}{3}$",
     pembahasan: {
       konsep: "Penyederhanaan pecahan bertingkat: selesaikan penyebut bagian dalam terlebih dahulu.",
       langkah: [
-        "Hitung penyebut dalam: $1 - \\frac{3}{11} = \\frac{11}{11} - \\frac{3}{11} = \\frac{8}{11}$",
-        "Hitung pecahan pertama: $\\frac{1}{\\frac{8}{11}} = 1 \\times \\frac{11}{8} = \\frac{11}{8}$",
-        "Hitung pecahan kedua: $\\frac{2}{4} = \\frac{1}{2}$",
-        "Jumlahkan: $\\frac{11}{8} + \\frac{1}{2} = \\frac{11}{8} + \\frac{4}{8} = \\frac{15}{8}$"
+        "Pembilang: $1+\\frac{1}{3}=\\frac{4}{3}$.",
+        "Penyebut: $\\frac{1}{2}-\\frac{1}{4}=\\frac{2}{4}-\\frac{1}{4}=\\frac{1}{4}$.",
+        "Bagi pembilang dengan penyebut: $\\frac{4}{3}:\\frac{1}{4}=\\frac{4}{3}\\times4=\\frac{16}{3}$.",
+        "Jadi, jawabannya adalah pilihan D."
       ],
       rumus: "$\\frac{1}{\\frac{a}{b}} = \\frac{b}{a}$"
     }
   },
   {
     no: 7,
-    soal: "Bentuk paling sederhana dari $\\frac{\\frac{2}{1} - \\frac{3}{4}}{\\frac{1}{1} + \\frac{4}{2}}$ adalah ...",
-    options: ["A. $\\frac{5}{12}$", "B. $\\frac{7}{9}$", "C. $\\frac{9}{7}$", "D. $\\frac{9}{5}$"],
-    jawaban: "A. $\\frac{5}{12}$",
+    soal: "Bentuk paling sederhana dari $\\frac{\\frac{2}{3}-\\frac{1}{4}}{\\frac{1}{4}+\\frac{1}{2}}$ adalah ...",
+    options: ["A. $\\frac{5}{9}$", "B. $\\frac{7}{9}$", "C. $\\frac{9}{7}$", "D. $\\frac{9}{5}$"],
+    jawaban: "A. $\\frac{5}{9}$",
     pembahasan: {
       konsep: "Hitung pembilang dan penyebut terpisah, lalu bagi hasilnya.",
       langkah: [
-        "Hitung pembilang: $\\frac{2}{1} - \\frac{3}{4} = 2 - \\frac{3}{4} = \\frac{8}{4} - \\frac{3}{4} = \\frac{5}{4}$",
-        "Hitung penyebut: $\\frac{1}{1} + \\frac{4}{2} = 1 + 2 = 3$",
-        "Hasil: $\\frac{5/4}{3} = \\frac{5}{4} \\times \\frac{1}{3} = \\frac{5}{12}$"
+        "Pembilang: $\\frac{2}{3}-\\frac{1}{4}=\\frac{8}{12}-\\frac{3}{12}=\\frac{5}{12}$.",
+        "Penyebut: $\\frac{1}{4}+\\frac{1}{2}=\\frac{1}{4}+\\frac{2}{4}=\\frac{3}{4}$.",
+        "Hasil: $\\frac{5}{12}:\\frac{3}{4}=\\frac{5}{12}\\times\\frac{4}{3}=\\frac{5}{9}$, pilihan A."
       ],
       rumus: "$\\frac{\\frac{a}{b}}{c} = \\frac{a}{b} \\times \\frac{1}{c} = \\frac{a}{bc}$"
     }
@@ -392,72 +392,6 @@ const latihanDasar: LatihanSoal[] = [
     }
   },
   {
-    no: 11,
-    soal: "Jamie membeli $6\\frac{2}{5}$ lot saham di sebuah bank dengan harga total Rp7.200.000. Harga 1 lot saham di bank tersebut adalah ...",
-    options: ["A. Rp 1.000.000", "B. Rp1.125.000", "C. Rp1.200.000", "D. Rp1.350.000"],
-    jawaban: "B. Rp1.125.000",
-    pembahasan: {
-      konsep: "Bagi total harga dengan banyaknya lot untuk mendapatkan harga per lot.",
-      langkah: [
-        "Banyak lot: $6\\frac{2}{5} = \\frac{32}{5}$ lot",
-        "Total harga: Rp7.200.000",
-        "Harga 1 lot: $7.200.000 \\div \\frac{32}{5} = 7.200.000 \\times \\frac{5}{32}$",
-        "$= \\frac{7.200.000 \\times 5}{32} = \\frac{36.000.000}{32} = 1.125.000$"
-      ],
-      rumus: "Harga per lot $= \\text{total harga} \\div \\text{banyak lot}$"
-    }
-  },
-  {
-    no: 12,
-    soal: "Husein mampu mengecat tembok sebuah bangunan dalam waktu 3 hari, sedangkan Amir dalam waktu 6 hari. Jika Husen dan Amir bekerja bersama-sama melakukan pengecatan, maka waktu yang diperlukan adalah ...",
-    options: ["A. 1 hari", "B. 2 hari", "C. 3 hari", "D. 4 hari"],
-    jawaban: "B. 2 hari",
-    pembahasan: {
-      konsep: "Soal kerja bersama: jumlahkan kecepatan kerja masing-masing orang.",
-      langkah: [
-        "Kecepatan Husein: $\\frac{1}{3}$ pekerjaan per hari",
-        "Kecepatan Amir: $\\frac{1}{6}$ pekerjaan per hari",
-        "Kecepatan bersama: $\\frac{1}{3} + \\frac{1}{6} = \\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$ per hari",
-        "Waktu yang dibutuhkan: $1 \\div \\frac{1}{2} = 2$ hari"
-      ],
-      rumus: "Waktu bersama $= \\dfrac{1}{\\frac{1}{t_1} + \\frac{1}{t_2}}$"
-    }
-  },
-  {
-    no: 13,
-    soal: "Jika satu stel seragam dikerjakan oleh Anida sendiri akan selesai selama 9 jam sedangkan satu stel seragam yang sama dikerjakan oleh Anisa sendiri akan selesai selama 6 jam, maka waktu yang dibutuhkan oleh Anida bersama Anisa untuk menyelesaikan satu stel seragam sekolah tersebut adalah ...",
-    options: ["A. 3 jam 30 menit", "B. 3 jam 36 menit", "C. 7 jam 30 menit", "D. 7 jam 50 menit"],
-    jawaban: "B. 3 jam 36 menit",
-    pembahasan: {
-      konsep: "Soal kerja bersama dengan satuan waktu jam dan menit.",
-      langkah: [
-        "Kecepatan Anida: $\\frac{1}{9}$ seragam per jam",
-        "Kecepatan Anisa: $\\frac{1}{6}$ seragam per jam",
-        "Kecepatan bersama: $\\frac{1}{9} + \\frac{1}{6} = \\frac{2}{18} + \\frac{3}{18} = \\frac{5}{18}$ per jam",
-        "Waktu = $\\frac{18}{5} = 3\\frac{3}{5}$ jam",
-        "$\\frac{3}{5} \\times 60 = 36$ menit, jadi $3$ jam $36$ menit"
-      ],
-      rumus: "$\\frac{3}{5}$ jam $= \\frac{3}{5} \\times 60 = 36$ menit"
-    }
-  },
-  {
-    no: 14,
-    soal: "Pompa air \"A\" dapat mengisi kolam sampai penuh dalam waktu 3 jam. Jika menggunakan pompa air \"B\" akan penuh dalam waktu 4 jam, sedangkan jika menggunakan pompa air \"C\" akan penuh dalam waktu 6 jam. Jika ketiga pompa air digunakan bersama, maka waktu yang diperlukan untuk mengisi kolam sampai penuh adalah ...",
-    options: ["A. 1 jam 15 menit", "B. 1 jam 20 menit", "C. 2 jam 15 menit", "D. 2 jam 20 menit"],
-    jawaban: "B. 1 jam 20 menit",
-    pembahasan: {
-      konsep: "Tiga pompa bekerja bersama: jumlahkan semua kecepatan pengisian.",
-      langkah: [
-        "Kecepatan A: $\\frac{1}{3}$ per jam",
-        "Kecepatan B: $\\frac{1}{4}$ per jam",
-        "Kecepatan C: $\\frac{1}{6}$ per jam",
-        "Kecepatan bersama: $\\frac{1}{3} + \\frac{1}{4} + \\frac{1}{6} = \\frac{4}{12} + \\frac{3}{12} + \\frac{2}{12} = \\frac{9}{12} = \\frac{3}{4}$ per jam",
-        "Waktu = $\\frac{4}{3} = 1\\frac{1}{3}$ jam $= 1$ jam $20$ menit"
-      ],
-      rumus: "$\\frac{1}{3}$ jam $= 20$ menit"
-    }
-  },
-  {
     no: 15,
     soal: "Jika desimal $0,\\overline{36}$, diubah kedalam bentuk pecahan $\\frac{a}{b}$ maka hasil dari $a + b$ adalah....",
     options: ["A. 13", "B. 14", "C. 15", "D. 16"],
@@ -476,17 +410,17 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 16,
-    soal: "Jika $P = 0,\\overline{123}$ maka nilai dari $\\frac{333}{P}$ = ...",
-    options: ["A. 33", "B. 41", "C. 44", "D. $\\frac{110889}{41}$"],
-    jawaban: "D. $\\frac{110889}{41}$",
+    soal: "Jika $P=0,123123123\\ldots$, maka nilai dari $333\\times P$ adalah ...",
+    options: ["A. 33", "B. 41", "C. 44", "D. 51"],
+    jawaban: "B. 41",
     pembahasan: {
       konsep: "Mengubah desimal berulang 3 digit menjadi pecahan.",
       langkah: [
         "Misalkan $P = 0,\\overline{123} = 0,123123123...$",
         "Kalikan dengan 1000: $1000P = 123,123123...$",
         "Kurangkan: $999P = 123$, sehingga $P = \\frac{123}{999} = \\frac{41}{333}$",
-        "Hitung: $\\frac{333}{P} = 333 \\div \\frac{41}{333} = 333 \\times \\frac{333}{41} = \\frac{110889}{41}$",
-        "Sederhanakan: $\\frac{333}{P} = \\frac{333 \\times 333}{41} = \\frac{110889}{41}$"
+        "Karena $P=\\frac{123}{999}=\\frac{41}{333}$, maka $333\\times P=333\\times\\frac{41}{333}=41$.",
+        "Jadi, jawabannya adalah pilihan B."
       ],
       rumus: "$0,\\overline{xyz} = \\frac{xyz}{999}$"
     }
@@ -509,20 +443,19 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 18,
-    soal: "Jika $x = 3 + \\frac{2}{3 + \\frac{2}{3 + \\frac{2}{3 + \\frac{2}{x}}}}$\nMaka nilai $x$ adalah ...",
-    options: ["A. 3", "B. 4", "C. 5", "D. $\\frac{3+\\sqrt{17}}{2}$"],
-    jawaban: "D. $\\frac{3+\\sqrt{17}}{2}$",
+    soal: "Jika $x=2+\\frac{3}{2+\\frac{3}{2+\\frac{3}{2+\\frac{3}{x}}}}$, maka nilai $x$ adalah ...",
+    options: ["A. 3", "B. 4", "C. 5", "D. 6"],
+    jawaban: "A. 3",
     pembahasan: {
-      konsep: "Pecahan kontinu berulang: karena pola tak terhingga, asumsikan $x$ muncul di bagian dalam.",
+      konsep: "Sederhanakan pecahan bertingkat dan selesaikan persamaan yang dihasilkan.",
       langkah: [
-        "Karena pola berulang, ekspresi dalam bisa diganti $x$:",
-        "$x = 3 + \\frac{2}{x}$",
-        "Kalikan kedua sisi dengan $x$: $x^2 = 3x + 2$",
-        "$x^2 - 3x - 2 = 0$",
-        "Akar-akarnya $x = \\frac{3\\pm\\sqrt{17}}{2}$",
-        "Karena ekspresi pecahan kontinu bernilai positif, nilai yang memenuhi adalah $x = \\frac{3+\\sqrt{17}}{2}$"
+        "Tulis $g(t)=2+\\frac{3}{t}$. Pecahan bertingkat pada soal adalah $g(g(g(g(x))))$.",
+        "Dengan menyederhanakan berturut-turut, $g(g(g(g(x))))=\\frac{61x+60}{20x+21}$.",
+        "Maka $x=\\frac{61x+60}{20x+21}$, sehingga $20x^2-40x-60=0$.",
+        "$(x-3)(x+1)=0$, jadi $x=3$ atau $x=-1$.",
+        "Dari pilihan yang tersedia, nilai yang sesuai adalah $x=3$, pilihan A."
       ],
-      rumus: "$x = 3 + \\frac{2}{x} \\Rightarrow x^2 - 3x - 2 = 0$"
+      rumus: "$g(t)=2+\\frac{3}{t}$; $g^{\\circ4}(x)=\\frac{61x+60}{20x+21}$"
     }
   },
   {
@@ -809,21 +742,18 @@ export const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 16,
-    soal: "OSN Matematika 2010 Tingkat Kota\nJika $x = 3$ dan $y = 4$, maka nilai $\\frac{x^2 - x}{x^2 - xy + y^2}$ adalah ...",
-    options: ["A. $-\\frac{84}{25}$", "B. $-\\frac{66}{25}$", "C. $\\frac{6}{13}$", "D. $\\frac{84}{25}$", "E. $\\frac{115}{25}$"],
-    jawaban: "C. $\\frac{6}{13}$",
+    soal: "OSN Matematika 2010 Tingkat Kota\nJika $x:y=3:4$, maka nilai $\\frac{x}{x-y}-\\frac{x^2}{x^2+y^2}$ adalah ...",
+    options: ["A. $-\\frac{84}{25}$", "B. $-\\frac{66}{25}$", "C. $\\frac{66}{25}$", "D. $\\frac{84}{25}$", "E. $\\frac{115}{25}$"],
+    jawaban: "A. $-\\frac{84}{25}$",
     pembahasan: {
-      konsep: "Gunakan nilai perbandingan untuk substitusi langsung.",
+      konsep: "Gunakan perbandingan untuk menyatakan $x$ dan $y$ dalam satu variabel yang sama.",
       langkah: [
-        "Misal $x = 3k$ dan $y = 4k$ untuk suatu $k$",
-        "Pembilang: $x^2 - x = 9k^2 - 3k = 3k(3k-1)$",
-        "Penyebut: $x^2 - xy + y^2 = 9k^2 - 12k^2 + 16k^2 = 13k^2$",
-        "Untuk memperoleh nilai tunggal, ambil $k=1$, sehingga $x=3$ dan $y=4$",
-        "Pembilang: $9 - 3 = 6$",
-        "Penyebut: $9 - 12 + 16 = 13$",
-        "Hasil: $\\frac{6}{13}$"
+        "Misalkan $x=3k$ dan $y=4k$.",
+        "$\\frac{x}{x-y}=\\frac{3k}{3k-4k}=-3$.",
+        "$\\frac{x^2}{x^2+y^2}=\\frac{9k^2}{9k^2+16k^2}=\\frac{9}{25}$.",
+        "Maka $-3-\\frac{9}{25}=-\\frac{75}{25}-\\frac{9}{25}=-\\frac{84}{25}$, pilihan A."
       ],
-      rumus: "Substitusi $x = 3k, y = 4k$ ke dalam ekspresi"
+      rumus: "$x:y=3:4\\Rightarrow x=3k,\\ y=4k$"
     }
   },
   {
@@ -842,21 +772,20 @@ export const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 18,
-    soal: "OSN Matematika 2010 Tingkat Kota\nDiketahui $\\frac{x}{3}$, $\\frac{x}{5}$, $\\frac{x}{15}$ adalah bilangan bulat. Manakah dari ketiga bentuk di bawah ini yang juga merupakan bilangan bulat untuk nilai-nilai $x$ yang memenuhi ketiga bentuk di atas?\nI. $\\frac{x + 1}{3^2}$\nII. $\\frac{x}{2}$\nIII. $\\frac{x}{6}$",
-    options: ["A. I", "B. II", "C. Tidak ada", "D. I dan III", "E. II dan III"],
-    jawaban: "C. Tidak ada",
+    soal: "OSN Matematika 2010 Tingkat Kota\nDiketahui $3x$, $\\frac{3}{x}$, dan $\\frac{15}{x}$ adalah bilangan bulat. Manakah bentuk yang juga selalu merupakan bilangan bulat untuk nilai $x$ yang memenuhi ketiga syarat tersebut?\nI. $\\frac{x^2+1}{3}$\nII. $2x$\nIII. $6x$",
+    options: ["A. I", "B. II", "C. III", "D. I dan III", "E. II dan III"],
+    jawaban: "C. III",
     pembahasan: {
-      konsep: "Cari nilai $x$ yang memenuhi ketiga syarat, lalu cek mana yang bulat.",
+      konsep: "Gunakan syarat $3x$ dan $3/x$ bilangan bulat untuk membatasi nilai $x$.",
       langkah: [
-        "Agar $\\frac{x}{3}$, $\\frac{x}{5}$, $\\frac{x}{15}$ semuanya bulat, maka $x$ harus kelipatan $\\text{lcm}(3, 5, 15) = 15$",
-        "Jadi $x = 15k$ untuk suatu bilangan bulat $k$",
-        "Cek I: $\\frac{15k + 1}{9}$ → tidak selalu bulat ✗",
-        "Cek II: $\\frac{15k}{2}$ → tidak selalu bulat (misal $k=1$: $\\frac{15}{2}$ bukan bulat) ✗",
-        "Cek III: $\\frac{15k}{6} = \\frac{5k}{2}$ → tidak selalu bulat",
-        "Untuk $k=1$, nilai $x/6$ bukan bilangan bulat",
-        "Tidak ada pernyataan yang selalu benar untuk semua nilai $x$"
+        "Misalkan $n=3x$, sehingga $n$ bulat dan $x=\\frac{n}{3}$.",
+        "Karena $\\frac{3}{x}=\\frac{9}{n}$ bulat, $n$ harus membagi 9. Maka $n\\in\\{\\pm1,\\pm3,\\pm9\\}$ dan $x\\in\\{\\pm\\frac13,\\pm1,\\pm3\\}$.",
+        "Syarat $\\frac{15}{x}$ otomatis terpenuhi karena $\\frac{15}{x}=5\\left(\\frac{3}{x}\\right)$.",
+        "I tidak selalu bulat: untuk $x=\\frac13$, $\\frac{x^2+1}{3}=\\frac{10}{27}$.",
+        "II tidak selalu bulat: untuk $x=\\frac13$, $2x=\\frac23$.",
+        "Untuk seluruh nilai $x$ tersebut, $6x\\in\\{\\pm2,\\pm6,\\pm18\\}$ selalu bulat. Jadi hanya III, pilihan C."
       ],
-      rumus: "$\\text{lcm}(3, 5, 15) = 15$"
+      rumus: "$n=3x\\in\\mathbb Z,\\quad \\frac{9}{n}\\in\\mathbb Z\\Rightarrow n\\mid9$"
     }
   },
   {
@@ -877,22 +806,22 @@ export const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 20,
-    soal: "OSN Matematika 2012 Tingkat Kota\nMisalkan $\\overline{ab}$ adalah bilangan terdiri dari dua angka. Jika bilangan itu ditambah 45, maka diperoleh bilangan $\\overline{ba}$. Pada bilangan $\\overline{ab}$, jika diantara $a$ dan $b$ disisipkan angka 0, maka diperoleh bilangan yang nilainya $7\\frac{2}{3}$ kali bilangan $\\overline{ab}$. Bilangan $\\overline{ab}$ tersebut adalah ...",
+    soal: "OSN Matematika 2012 Tingkat Kota\nMisalkan suatu bilangan dua digit memiliki angka puluhan $a$ dan angka satuan $b$. Jika bilangan itu ditambah 45, diperoleh bilangan dengan angka puluhan $b$ dan angka satuan $a$. Jika angka 0 disisipkan di antara $a$ dan $b$ pada bilangan semula, hasilnya bernilai $7\\frac{2}{3}$ kali bilangan semula. Bilangan semula adalah ...",
     options: [],
     jawaban: "27",
     pembahasan: {
       konsep: "Susun persamaan berdasarkan nilai tempat angka.",
       langkah: [
-        "$\\overline{ab} = 10a + b$ dan $\\overline{ba} = 10b + a$",
+        "Nilai bilangan semula $=10a+b$, sedangkan setelah digit dibalik nilainya $=10b+a$.",
         "Syarat 1: $(10a + b) + 45 = 10b + a \\Rightarrow 9a - 9b = -45 \\Rightarrow b - a = 5$",
-        "$\\overline{a0b} = 100a + b$ (menyisipkan 0 di tengah)",
+        "Setelah 0 disisipkan, nilai bilangan menjadi $100a+b$.",
         "Syarat 2: $100a + b = 7\\frac{2}{3}(10a + b) = \\frac{23}{3}(10a + b)$",
         "$3(100a + b) = 23(10a + b) \\Rightarrow 300a + 3b = 230a + 23b$",
         "$70a = 20b \\Rightarrow 7a = 2b$",
         "Dari $b - a = 5$ dan $7a = 2b$: $b = \\frac{7a}{2}$, maka $\\frac{7a}{2} - a = 5 \\Rightarrow \\frac{5a}{2} = 5 \\Rightarrow a = 2, b = 7$",
-        "$\\overline{ab} = 27$"
+        "Jadi bilangan semula adalah $10a+b=27$."
       ],
-      rumus: "$\\overline{ab} = 10a + b$; $\\overline{a0b} = 100a + b$"
+      rumus: "Nilai bilangan dua digit $=10a+b$; nilai setelah menyisipkan 0 $=100a+b$"
     }
   },
   {
@@ -967,20 +896,19 @@ export const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 25,
-    soal: "OSN Matematika Tingkat Kota 2013\nBanyak bilangan positif $n$ sehingga $\\frac{2013 - n^2}{3}$ berupa bilangan bulat positif adalah ...",
+    soal: "OSN Matematika Tingkat Kota 2013\nBanyak bilangan positif $n$ sehingga $\\frac{2013}{n^2-3}$ berupa bilangan bulat positif adalah ...",
     options: [],
-    jawaban: "14",
+    jawaban: "3",
     pembahasan: {
-      konsep: "Syarat bilangan bulat positif: pembilang habis dibagi 3 dan hasilnya positif.",
+      konsep: "Penyebut positif harus merupakan pembagi 2013, dan ditambah 3 harus menjadi kuadrat sempurna.",
       langkah: [
-        "Syarat bulat: $\\frac{2013 - n^2}{3}$ bulat $\\Rightarrow 2013 - n^2 \\equiv 0 \\pmod{3}$",
-        "$2013 = 3 \\times 671$, jadi $2013 \\equiv 0 \\pmod{3}$",
-        "Maka $n^2 \\equiv 0 \\pmod{3} \\Rightarrow n \\equiv 0 \\pmod{3}$",
-        "Syarat positif: $2013 - n^2 > 0 \\Rightarrow n^2 < 2013 \\Rightarrow n < 45$",
-        "Bilangan positif $n$ kelipatan 3 kurang dari 45: $n = 3, 6, 9, ..., 42$",
-        "Banyaknya: $\\frac{42}{3} = 14$ bilangan"
+        "Agar hasilnya positif, $n^2-3>0$, sehingga $n\\geq2$.",
+        "Karena hasilnya bilangan bulat, $n^2-3$ harus merupakan pembagi positif dari $2013=3\\times11\\times61$.",
+        "Pembagi positif 2013 adalah $1,3,11,33,61,183,671,2013$. Untuk setiap pembagi $d$, perlu $n^2=d+3$.",
+        "Yang menghasilkan kuadrat sempurna adalah $d=1,33,61$, sehingga $n=2,6,8$.",
+        "Ketiganya memberi hasil positif: $2013/1$, $2013/33$, dan $2013/61$. Jadi ada 3 nilai $n$."
       ],
-      rumus: "$n < \\sqrt{2013} \\approx 44,8$"
+      rumus: "$n^2-3\\mid2013$ dan $n^2=(n^2-3)+3$"
     }
   },
   {
@@ -1021,16 +949,16 @@ export const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 28,
-    soal: "OSN Matematika 2016 Tingkat Kota\nNilai dari $\\frac{2017^2 \\times (2016^2 - 16) \\times 2015}{2020^2 \\times (2016^2 - 1)}$ adalah ...",
+    soal: "OSN Matematika 2016 Tingkat Kota\nNilai dari $\\frac{2017\\times(2016^2-16)\\times2015}{2020\\times(2016^2-1)}$ adalah ...",
     options: ["A. 2012", "B. 2013", "C. 2014", "D. 2015"],
-    jawaban: "$\\frac{1014551}{505}$",
+    jawaban: "A. 2012",
     pembahasan: {
       konsep: "Faktorkan pembilang dan penyebut menggunakan selisih kuadrat.",
       langkah: [
         "Faktorkan: $2016^2 - 16 = (2016-4)(2016+4) = 2012 \\times 2020$",
         "Faktorkan: $2016^2 - 1 = (2016-1)(2016+1) = 2015 \\times 2017$",
-        "Substitusi: $\\frac{2017^2 \\times 2012 \\times 2020 \\times 2015}{2020^2 \\times 2015 \\times 2017}$",
-        "Sederhanakan: $\\frac{2017 \\times 2012}{2020} = \\frac{2017 \\times 503}{505} = \\frac{1014551}{505}$"
+        "Substitusi: $\\frac{2017\\times2012\\times2020\\times2015}{2020\\times2015\\times2017}$.",
+        "Faktor yang sama saling menghapus, tersisa $2012$, yaitu pilihan A."
       ],
       rumus: "$a^2 - b^2 = (a-b)(a+b)$"
     }
@@ -1151,8 +1079,8 @@ export const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 35,
     soal: "OSN Matematika 2023 Tingkat Kota\nMisalkan populasi ikan A semula adalah $x$ dan populasi ikan B semula adalah $y$. Sekarang populasi ikan A meningkat 28% dan populasi B berkurang 28%, sehingga rasio populasi ikan A dan B menjadi $\\frac{y}{x}$. Persentase perubahan populasi keseluruhan ikan sekarang dibandingkan total populasi ikan semula adalah ...",
-    options: ["A. $-4\\%$", "B. 4%", "C. 28%", "D. 33%"],
-    jawaban: "A. $-4\\%$",
+    options: ["A. 0%", "B. 4%", "C. 28%", "D. 33%"],
+    jawaban: "B. 4%",
     pembahasan: {
       konsep: "Buat persamaan dari kondisi rasio, lalu hitung total perubahan.",
       langkah: [
@@ -1163,24 +1091,24 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "$\\frac{y}{x} = \\frac{4}{3}$, jadi $y = \\frac{4x}{3}$",
         "Total semula: $x + y = x + \\frac{4x}{3} = \\frac{7x}{3}$",
         "Total sekarang: $1,28x + 0,72 \\times \\frac{4x}{3} = 1,28x + 0,96x = 2,24x$",
-        "$\\frac{7x}{3} = 2,\\overline{3}x$",
-        "Persentase perubahan: $\\frac{2,24 - 2,333}{2,333} \\times 100\\% \\approx -4\\%$"
+        "Perbandingan total baru dan total awal: $\\frac{2,24x}{7x/3}=\\frac{24}{25}$.",
+        "Jadi total populasi turun sebesar $1-\\frac{24}{25}=\\frac{1}{25}=4\\%$, pilihan B."
       ],
       rumus: "$\\frac{1,28x}{0,72y} = \\frac{y}{x} \\Rightarrow 1,28x^2 = 0,72y^2$"
     }
   },
   {
     no: 36,
-    soal: "OSN Matematika 2023 Tingkat Kota\nJika $M = \\frac{\\sum_{k=1}^{1012}\\frac{1}{2k-1}}{\\sum_{k=1}^{1012}\\frac{1}{(2k-1)(2024-(2k-1))}}$\nMaka hasil penjumlahan semua faktor prima dari $M$ adalah ...",
-    options: ["A. 10", "B. 17", "C. 36", "D. 30"],
-    jawaban: "C. 36",
+    soal: "OSN Matematika 2023 Tingkat Kota\nJika $M=\\frac{1+\\frac{1}{3}+\\frac{1}{5}+\\cdots+\\frac{1}{2023}}{\\frac{1}{1\\times2023}+\\frac{1}{3\\times2021}+\\frac{1}{5\\times2019}+\\cdots+\\frac{1}{2023\\times1}}$, maka hasil penjumlahan semua faktor prima dari $M$ adalah ...",
+    options: ["A. 10", "B. 17", "C. 30", "D. 36"],
+    jawaban: "D. 36",
     pembahasan: {
       konsep: "Sederhanakan pembilang dan penyebut menggunakan sifat simetri deret.",
       langkah: [
         "Pembilang adalah jumlah semua kebalikan bilangan ganjil dari 1 sampai 2023.",
         "Penyebut dapat ditulis sebagai $\\frac{1}{a(2024-a)}$ untuk $a=1,3,5,\ldots,2023$.",
         "Gunakan $\\frac{1}{a(2024-a)}=\\frac{1}{2024}\\left(\\frac{1}{a}+\\frac{1}{2024-a}\\right)$.",
-        "Penjumlahan setiap pasangan menghasilkan penyebut $\\frac{S}{1012}$, sedangkan pembilang adalah $S$, sehingga $M=1012$",
+        "Saat $a$ menjelajahi bilangan ganjil dari 1 sampai 2023, $2024-a$ menjelajahi kumpulan yang sama dalam urutan terbalik. Jika pembilangnya $S$, penyebutnya $\\frac{2S}{2024}=\\frac{S}{1012}$, sehingga $M=1012$.",
         "Faktorkan: $1012 = 4 \\times 253 = 4 \\times 11 \\times 23 = 2^2 \\times 11 \\times 23$",
         "Faktor prima: $2, 11, 23$",
         "Jumlah faktor prima: $2 + 11 + 23 = 36$"
