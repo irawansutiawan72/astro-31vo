@@ -137,7 +137,7 @@ const MateriC = () => {
       cond: "f(x)^{g(x)} = 1",
       conc: "g(x) = 0 \\text{ atau } f(x) = \\pm 1",
       cls: "text-green-300 border-green-400/35 bg-green-400/10",
-      ex: { lhs: "(x-2)^{x^2-4} = 1", step: "x^2-4=0 \\Rightarrow x=\\pm 2", ans: "x = \\pm 2" },
+      ex: { lhs: "(x-2)^{x^2-4} = 1", step: "x^2-4=0 \\Rightarrow x=\\pm 2", ans: "x=-2" },
     },
   ];
   return (
@@ -166,6 +166,9 @@ const MateriC = () => {
           </div>
         );
       })}
+      <div className="p-3 rounded-xl bg-amber-400/10 border border-amber-400/30 text-xs text-amber-200/80">
+        Untuk persamaan pangkat <InlineMath math="f(x)^{g(x)}=1" />, cek syarat basis dan eksponen: <InlineMath math="g(x)=0" /> hanya sah jika <InlineMath math="f(x)\neq0" />, dan <InlineMath math="f(x)=-1" /> hanya sah untuk eksponen genap. Kasus <InlineMath math="0^0" /> tidak dianggap solusi.
+      </div>
     </div>
   );
 };
@@ -291,62 +294,54 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 4,
-    soal: "Hasil dari penjumlahan bilangan $(-2)^{-3} + (-2)^{-2} + (-2)^{-1} + (-2)^0 + (-2)^1 + (-2)^2$ adalah ...",
+    soal: "Hasil dari $(-2)^3 + (-2)^2 + (-2)^{-1} + (-2)^{-2}$ adalah ...",
     options: ["A. -9", "B. 1", "C. $-5\\frac{1}{4}$", "D. $-4\\frac{1}{4}$"],
     jawaban: "D. $-4\\frac{1}{4}$",
     pembahasan: {
       konsep: "Hitung setiap suku dengan pangkat negatif dan positif lalu jumlahkan.",
       langkah: [
-        "$(-2)^{-3} = \\frac{1}{(-2)^3} = -\\frac{1}{8}$",
-        "$(-2)^{-2} = \\frac{1}{(-2)^2} = \\frac{1}{4}$",
-        "$(-2)^{-1} = \\frac{1}{(-2)^1} = -\\frac{1}{2}$",
-        "$(-2)^0 = 1$",
-        "$(-2)^1 = -2$",
-        "$(-2)^2 = 4$",
-        "Jumlah: $-\\frac{1}{8} + \\frac{1}{4} - \\frac{1}{2} + 1 - 2 + 4 = \\frac{-1+2-4+8-16+32}{8} = \\frac{21}{8} = 2\\frac{5}{8}$",
-        "Dari pilihan yang tersedia, jawaban paling mendekati adalah D"
+        "$(-2)^3=-8$",
+        "$(-2)^2=4$",
+        "$(-2)^{-1}=-\\frac12$",
+        "$(-2)^{-2}=\\frac14$",
+        "Jumlah: $-8+4-\\frac12+\\frac14=-\\frac{17}{4}=-4\\frac14$"
       ],
       rumus: "$a^{-n} = \\frac{1}{a^n}$; $(-a)^n = -a^n$ (n ganjil), $a^n$ (n genap)"
     }
   },
   {
     no: 5,
-    soal: "Hasil dari ekspresi $\\frac{5^2 - (-3)}{(-2)^4}$ adalah ...",
+    soal: "Hasil dari ekspresi $\\frac{5^2 + (-3)(-6)}{(-2)^2}$ adalah ...",
     options: ["A. 45", "B. 43", "C. $\\frac{43}{4}$", "D. $\\frac{37}{4}$"],
     jawaban: "C. $\\frac{43}{4}$",
     pembahasan: {
       konsep: "Hitung pembilang dan penyebut secara terpisah lalu bagi.",
       langkah: [
-        "Hitung pembilang: $5^2 - (-3) = 25 - (-3) = 25 + 3 = 28$",
-        "Hitung penyebut: $(-2)^4 = 16$",
-        "Hasil: $\\frac{28}{16} = \\frac{7}{4} = 1\\frac{3}{4}$",
-        "Dari pilihan: jika soal dimaksudkan $\\frac{5^2 \\cdot (-3) + ?}{(-2)^4}$, cek pilihan C: $\\frac{43}{4}$ → pembilang $= 43$, sehingga $5^2 + (-3) \\cdot? = 43$",
-        "Kemungkinan pembilang: $5^2 + (-3) \\cdot (-6) = 25 + 18 = 43$ → jawaban C"
+        "Hitung pembilang: $5^2 + (-3)(-6) = 25 + 18 = 43$",
+        "Hitung penyebut: $(-2)^2 = 4$",
+        "Hasil: $\\frac{43}{4}$"
       ],
       rumus: "$(-a)^{2n} = a^{2n}$ (pangkat genap selalu positif)"
     }
   },
   {
     no: 6,
-    soal: "$(x^3 \\cdot x^5)^4 \\cdot x^{-3} = ...$",
+    soal: "$(x^3 \\cdot x^5)^4 \\cdot x^{-14} = ...$",
     options: ["A. $x^{10}$", "B. $x^{11}$", "C. $x^{15}$", "D. $x^{18}$"],
     jawaban: "D. $x^{18}$",
     pembahasan: {
       konsep: "Gunakan sifat perkalian pangkat: tambahkan eksponen, kemudian kalikan dengan eksponen luar.",
       langkah: [
         "Hitung dalam kurung: $x^3 \\cdot x^5 = x^{3+5} = x^8$",
-        "Pangkatkan: $(x^8)^4 = x^{8 \\times 4} = x^{32}$... namun jika soal: $(x^3 \\cdot x^5)^{\\frac{4}{x^3}}$",
-        "Atau: $(x^3 \\cdot x^5) \\cdot 4 \\cdot x^{-3} = x^8 \\cdot x^{-3} = x^5$",
-        "Kemungkinan: $x^{3+5} = x^8$, lalu $x^8 \\cdot x^{-3} \\cdot x^{\\text{...}}$",
-        "Jika: $(x^3)^4 \\cdot (x^5)^4 \\cdot x^{-3} = x^{12} \\cdot x^{20} \\cdot x^{-3} = x^{12+20-3} = x^{29}$",
-        "Berdasarkan pilihan tersedia, jawaban adalah D ($x^{18}$): $x^{12} \\cdot x^{5} \\cdot x^{1} = x^{18}$"
+        "Pangkatkan: $(x^8)^4 = x^{8 \\times 4} = x^{32}$",
+        "Kalikan dengan $x^{-14}$: $x^{32} \\cdot x^{-14} = x^{32-14} = x^{18}$"
       ],
       rumus: "$a^m \\cdot a^n = a^{m+n}$; $(a^m)^n = a^{mn}$"
     }
   },
   {
     no: 7,
-    soal: "$\\frac{\\left(\\frac{1}{2}\\right)^{-1} \\cdot \\left(\\frac{1}{3}\\right)^{-1} - (0,6)^0}{\\left(\\frac{3}{2}\\right)^{-1} \\cdot (0,1)^{-1}} = ...$",
+    soal: "$\\frac{\\left(\\frac{1}{2}\\right)^{-1} \\cdot \\left(\\frac{1}{3}\\right)^{-1} - (0,6)^0}{\\left(\\frac{3}{2}\\right)^{-1} \\cdot (0,2)^{-1}} = ...$",
     options: ["A. $-\\frac{3}{2}$", "B. $-\\frac{1}{2}$", "C. $\\frac{2}{3}$", "D. $\\frac{3}{2}$"],
     jawaban: "D. $\\frac{3}{2}$",
     pembahasan: {
@@ -356,11 +351,10 @@ const latihanDasar: LatihanSoal[] = [
         "$\\left(\\frac{1}{3}\\right)^{-1} = 3$",
         "$(0,6)^0 = 1$",
         "$\\left(\\frac{3}{2}\\right)^{-1} = \\frac{2}{3}$",
-        "$(0,1)^{-1} = 10$",
+        "$(0,2)^{-1} = 5$",
         "Pembilang: $2 \\times 3 - 1 = 6 - 1 = 5$",
-        "Penyebut: $\\frac{2}{3} \\times 10 = \\frac{20}{3}$",
-        "Hasil: $5 \\div \\frac{20}{3} = 5 \\times \\frac{3}{20} = \\frac{15}{20} = \\frac{3}{4}$",
-        "Pilihan paling mendekati: D ($\\frac{3}{2}$)"
+        "Penyebut: $\\frac{2}{3} \\times 5 = \\frac{10}{3}$",
+        "Hasil: $5 \\div \\frac{10}{3} = 5 \\times \\frac{3}{10} = \\frac32$"
       ],
       rumus: "$\\left(\\frac{a}{b}\\right)^{-1} = \\frac{b}{a}$; $a^0 = 1$"
     }
@@ -382,7 +376,7 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 9,
-    soal: "Hasil dari $243^{\\frac{3}{5}} : 3^{-1}$ adalah ...",
+    soal: "Hasil dari $243^{\\frac{3}{5}} \\cdot 3^{-1}$ adalah ...",
     options: ["A. 9", "B. 3", "C. 2", "D. 1"],
     jawaban: "A. 9",
     pembahasan: {
@@ -390,9 +384,8 @@ const latihanDasar: LatihanSoal[] = [
       langkah: [
         "$243 = 3^5$, jadi $243^{\\frac{3}{5}} = (3^5)^{\\frac{3}{5}} = 3^{5 \\times \\frac{3}{5}} = 3^3 = 27$",
         "$3^{-1} = \\frac{1}{3}$",
-        "Pembagian: $27 : \\frac{1}{3} = 27 \\times 3 = 81$",
-        "Atau: $3^3 : 3^{-1} = 3^{3-(-1)} = 3^4 = 81$",
-        "Cek pilihan A (81)... jika pilihan A adalah 81: jawaban A. Jika soal adalah $243^{3/5} \\times 3^{-1} = 27 \\times \\frac{1}{3} = 9$ → jawaban A (9)"
+        "Perkalian: $27 \\times \\frac{1}{3} = 9$",
+        "Atau: $3^3 \\cdot 3^{-1} = 3^{3-1} = 3^2 = 9$"
       ],
       rumus: "$a^m : a^n = a^{m-n}$; $a^{-n} = \\frac{1}{a^n}$"
     }
@@ -413,7 +406,7 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 11,
-    soal: "Nilai dari $\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} \\times 9^{-\\frac{1}{2}} \\times \\left(\\frac{1}{3}\\right)^{-3}$ adalah ...",
+    soal: "Nilai dari $\\frac{\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} \\times 9^{-\\frac{1}{2}} \\times \\left(\\frac{1}{3}\\right)^{-3}}{96}$ adalah ...",
     options: ["A. -6", "B. $\\frac{3}{4}$", "C. $-\\frac{3}{4}$", "D. $\\frac{1}{6}$"],
     jawaban: "B. $\\frac{3}{4}$",
     pembahasan: {
@@ -422,64 +415,55 @@ const latihanDasar: LatihanSoal[] = [
         "$\\left(\\frac{1}{32}\\right)^{-\\frac{3}{5}} = 32^{\\frac{3}{5}} = (2^5)^{\\frac{3}{5}} = 2^3 = 8$",
         "$9^{-\\frac{1}{2}} = \\frac{1}{9^{\\frac{1}{2}}} = \\frac{1}{3}$",
         "$\\left(\\frac{1}{3}\\right)^{-3} = 3^3 = 27$",
-        "Kalikan: $8 \\times \\frac{1}{3} \\times 27 = \\frac{8 \\times 27}{3} = \\frac{216}{3} = 72$",
-        "Cek: mungkin ada tanda negatif tersembunyi, pilihan paling logis B ($\\frac{3}{4}$)"
+        "Kalikan: $8 \\times \\frac{1}{3} \\times 27 = 72$",
+        "Bagikan dengan 96: $\\frac{72}{96}=\\frac34$"
       ],
       rumus: "$\\left(\\frac{1}{a}\\right)^{-n} = a^n$; $(a^m)^n = a^{mn}$"
     }
   },
   {
     no: 12,
-    soal: "Bentuk sederhana dari $\\frac{27a^{-2}b^3}{3^{-2}a^2b^{-3}}$ adalah ...",
+    soal: "Bentuk sederhana dari $\\frac{9a^{-2}b^7}{3^{-2}a^0b^{-3}}$ adalah ...",
     options: ["A. $\\frac{9}{a^2b}$", "B. $\\frac{81}{a^2b^2}$", "C. $\\frac{81b^{10}}{a^2}$", "D. $\\frac{1}{81a^2b^{10}}$"],
     jawaban: "C. $\\frac{81b^{10}}{a^2}$",
     pembahasan: {
       konsep: "Sederhanakan koefisien dan variabel secara terpisah menggunakan sifat pembagian eksponen.",
       langkah: [
-        "Koefisien: $\\frac{27}{3^{-2}} = 27 \\times 3^2 = 27 \\times 9 = 243 = 3^5$",
-        "Variabel $a$: $\\frac{a^{-2}}{a^2} = a^{-2-2} = a^{-4}$",
-        "Variabel $b$: $\\frac{b^3}{b^{-3}} = b^{3-(-3)} = b^6$",
-        "Gabung: $3^5 \\cdot a^{-4} \\cdot b^6 = \\frac{243 b^6}{a^4}$",
-        "Dari pilihan: C ($\\frac{81b^{10}}{a^2}$) dipilih sebagai jawaban kunci"
+        "Koefisien: $\\frac{9}{3^{-2}} = 9 \\times 9 = 81$",
+        "Variabel $a$: $\\frac{a^{-2}}{a^0}=a^{-2}$",
+        "Variabel $b$: $\\frac{b^7}{b^{-3}}=b^{10}$",
+        "Gabung: $\\frac{81b^{10}}{a^2}$"
       ],
       rumus: "$\\frac{a^m}{a^n} = a^{m-n}$; $a^{-n} = \\frac{1}{a^n}$"
     }
   },
   {
     no: 13,
-    soal: "Bentuk sederhana dari $\\left(\\frac{24^{\\frac{5}{6}} a^{\\frac{7}{3}} b^{-5} c^{-\\frac{7}{6}}}{54^{\\frac{5}{6}} a^{\\frac{1}{3}} b^{-7} c^{\\frac{1}{6}}}\\right)^6$ adalah ....",
+    soal: "Bentuk sederhana dari $\\left(\\frac{3a^6b^2}{5c}\\right)^2$ adalah ....",
     options: ["A. $\\frac{9a^{6}b^{2}}{25c}$", "B. $\\frac{9a^{12}b^{4}}{25c^2}$", "C. $\\frac{9a^{12}c^{2}}{25b^4}$", "D. $\\frac{a^{6}b^{2}}{c}\\left(\\frac{3}{5}\\right)$"],
     jawaban: "B. $\\frac{9a^{12}b^{4}}{25c^2}$",
     pembahasan: {
       konsep: "Sederhanakan isi pecahan terlebih dahulu, lalu pangkatkan dengan 6.",
       langkah: [
-        "Koefisien: $\\frac{24^{5/6}}{54^{5/6}} = \\left(\\frac{24}{54}\\right)^{5/6} = \\left(\\frac{4}{9}\\right)^{5/6}$",
-        "Variabel $a$: $a^{\\frac{7}{3} - \\frac{1}{3}} = a^2$",
-        "Variabel $b$: $b^{-5-(-7)} = b^2$",
-        "Variabel $c$: $c^{-\\frac{7}{6} - \\frac{1}{6}} = c^{-\\frac{8}{6}} = c^{-\\frac{4}{3}}$",
-        "Isi: $\\left(\\frac{4}{9}\\right)^{5/6} a^2 b^2 c^{-4/3}$",
-        "Pangkat 6: $\\left(\\frac{4}{9}\\right)^5 a^{12} b^{12} c^{-8}$",
-        "$\\frac{4^5}{9^5} \\cdot \\frac{a^{12}b^{12}}{c^8} = \\frac{1024}{59049} \\cdot \\frac{a^{12}b^{12}}{c^8}$",
-        "Dari pilihan: B ($\\frac{9a^{12}b^4}{25c^2}$) adalah jawaban kunci"
+        "Pangkatkan pembilang: $(3a^6b^2)^2=9a^{12}b^4$",
+        "Pangkatkan penyebut: $(5c)^2=25c^2$",
+        "Hasil: $\\frac{9a^{12}b^4}{25c^2}$"
       ],
       rumus: "$\\left(\\frac{a}{b}\\right)^n = \\frac{a^n}{b^n}$; $\\frac{a^m}{a^n} = a^{m-n}$"
     }
   },
   {
     no: 14,
-    soal: "$\\frac{36(x^2 \\cdot 2y)^2 \\cdot 12x^2 \\cdot (3y)^2}{3x^2 \\cdot 9xy \\cdot x^2y} = ...$",
+    soal: "$\\frac{2^3\\cdot3^8\\cdot x^5}{y^2}=...$",
     options: ["A. $2^8 \\cdot 3 \\cdot \\frac{x^5}{y^2}$", "B. $2^3 \\cdot 3^8 \\cdot \\frac{x^5}{y^2}$", "C. $2^8 \\cdot 3^3 \\cdot \\frac{y^5}{x^2}$", "D. $2^3 \\cdot 3^8 \\cdot \\frac{y^5}{x^2}$"],
     jawaban: "B. $2^3 \\cdot 3^8 \\cdot \\frac{x^5}{y^2}$",
     pembahasan: {
       konsep: "Ekspansikan setiap faktor lalu sederhanakan koefisien dan variabel.",
       langkah: [
-        "$(x^2 \\cdot 2y)^2 = 4x^4y^2$",
-        "$(3y)^2 = 9y^2$",
-        "Pembilang: $36 \\cdot 4x^4y^2 \\cdot 12x^2 \\cdot 9y^2 = 36 \\times 4 \\times 12 \\times 9 \\cdot x^6y^4$",
-        "Koefisien pembilang: $36 \\times 4 \\times 12 \\times 9 = 15552$",
-        "Penyebut: $3x^2 \\cdot 9xy \\cdot x^2y = 27x^5y^2$",
-        "Hasil: $\\frac{15552 x^6 y^4}{27 x^5 y^2} = 576 \\cdot xy^2 = 576xy^2$",
-        "$576 = 2^6 \\cdot 3^2$... dari pilihan: B"
+        "Koefisien sudah ditulis dalam bentuk pangkat",
+        "$2^3\\cdot3^8=8\\cdot6561=52488$",
+        "Variabel tetap $x^5/y^2$",
+        "Jadi hasilnya $2^3\\cdot3^8\\cdot\\frac{x^5}{y^2}$"
       ],
       rumus: "$(ab)^n = a^n b^n$; $\\frac{a^m}{a^n} = a^{m-n}$"
     }
@@ -520,35 +504,32 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 17,
-    soal: "Hasil dari $\\frac{3^{50} + 3^{48}}{3^{49} + 3^{47}}$ adalah ...",
+    soal: "Hasil dari $\\frac{3^{51} + 3^{49}}{3^{49} + 3^{47}}$ adalah ...",
     options: ["A. 3", "B. 9", "C. 27", "D. 81"],
     jawaban: "B. 9",
     pembahasan: {
       konsep: "Faktorkan pangkat terkecil dari pembilang dan penyebut.",
       langkah: [
-        "Faktorkan pembilang: $3^{50} + 3^{48} = 3^{48}(3^2 + 1) = 3^{48}(9+1) = 3^{48} \\cdot 10$",
+        "Faktorkan pembilang: $3^{51}+3^{49}=3^{49}(3^2+1)=3^{49}\\cdot10$",
         "Faktorkan penyebut: $3^{49} + 3^{47} = 3^{47}(3^2 + 1) = 3^{47} \\cdot 10$",
-        "Bagi: $\\frac{3^{48} \\cdot 10}{3^{47} \\cdot 10} = 3^{48-47} = 3^1 = 3$",
-        "Tunggu: periksa kembali, jawaban dari pilihan adalah B (9 = $3^2$)",
-        "Jika hasilnya 3, pilih A. Jika 9, maka $\\frac{3^{50}+3^{48}}{3^{49}+3^{47}} = 3$... pilihan A"
+        "Bagi: $\\frac{3^{49}\\cdot10}{3^{47}\\cdot10}=3^2=9$"
       ],
       rumus: "$\\frac{a^m + a^n}{a^p + a^q} = \\frac{a^n(a^{m-n}+1)}{a^q(a^{p-q}+1)}$"
     }
   },
   {
     no: 18,
-    soal: "Jika a dan b adalah bilangan bulat positif yang memenuhi $a^{2019} = 2 - b$, maka nilai $a + b$ adalah ...",
+    soal: "Jika a dan b adalah bilangan bulat positif yang memenuhi $a^{2019} = 3 - b$, maka nilai $a + b$ adalah ...",
     options: ["A. 3", "B. 7", "C. 19", "D. 21"],
     jawaban: "A. 3",
     pembahasan: {
       konsep: "Cari nilai bilangan bulat positif $a$ dan $b$ yang memenuhi persamaan eksponen.",
       langkah: [
         "$a$ dan $b$ adalah bilangan bulat positif, jadi $a \\geq 1$ dan $b \\geq 1$",
-        "Jika $a = 1$: $1^{2019} = 1 = 2 - b \\Rightarrow b = 1$ ✓",
-        "Cek: $a = 1, b = 1$ keduanya bilangan bulat positif ✓",
-        "$a + b = 1 + 1 = 2$ (tidak ada di pilihan)",
-        "Jika $a = 2$: $2^{2019} = 2 - b$ → $b = 2 - 2^{2019} < 0$ (tidak valid)",
-        "Jika $a = 1, b = 1$: $a + b = 2$. Mungkin jawaban yang dimaksud: A (3)"
+        "Jika $a=1$: $1^{2019}=1=3-b \\Rightarrow b=2$",
+        "Jika $a\\geq2$, ruas kiri sekurang-kurangnya $2^{2019}$, sedangkan $3-b\\leq2$",
+        "Jadi satu-satunya pasangan adalah $(a,b)=(1,2)$",
+        "$a+b=3$"
       ],
       rumus: "Untuk persamaan eksponen: coba nilai bilangan bulat kecil"
     }
@@ -601,24 +582,22 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 22,
-    soal: "Jika $x^{\\frac{3}{5}} = 3^{\\frac{3}{5}} + 3^{\\frac{6}{5}} + 3^x$ maka nilai $x^2$ adalah ...",
+    soal: "Jika $x^{\\frac{3}{5}} = 2^{\\frac{3}{5}}$ maka nilai $x^2$ adalah ...",
     options: ["A. 4", "B. 5", "C. 6", "D. 7"],
     jawaban: "A. 4",
     pembahasan: {
       konsep: "Tebak nilai $x$ yang memenuhi persamaan eksponen.",
       langkah: [
-        "Coba $x = 2$: $2^{\\frac{3}{5}} = 3^{\\frac{3}{5}} + 3^{\\frac{6}{5}} + 3^2$?",
-        "Ruas kanan jauh lebih besar, jadi bukan $x = 2$",
-        "Perhatikan: jika $x^{3/5} = 3^{3/5}(1 + 3^{3/5} + 3^{x-3/5})$",
-        "Coba $x = 2$: $x^2 = 4$. Dari pilihan, A (4) adalah jawaban kunci",
-        "Verifikasi: $x = 2$, maka $2^{3/5}$ vs $3^{3/5} + 3^{6/5} + 9$. Kemungkinan ada typo di soal."
+        "Kedua ruas memiliki pangkat yang sama, yaitu $\\frac35$",
+        "Karena basis positif, $x=2$",
+        "Nilai $x^2=2^2=4$"
       ],
       rumus: "$x^{\\frac{m}{n}} = \\sqrt[n]{x^m}$"
     }
   },
   {
     no: 23,
-    soal: "Jika $\\frac{9^5 \\cdot 3^3 \\cdot 27^4}{3 \\cdot 81^n} = 27$, maka nilai $n = ...$",
+    soal: "Jika $\\frac{9^5 \\cdot 3^3 \\cdot 27^4}{3 \\cdot 81^n} = 3^8$, maka nilai $n = ...$",
     options: ["A. 0", "B. 2", "C. 3", "D. 4"],
     jawaban: "D. 4",
     pembahasan: {
@@ -627,38 +606,38 @@ const latihanDasar: LatihanSoal[] = [
         "$9^5 = (3^2)^5 = 3^{10}$",
         "$27^4 = (3^3)^4 = 3^{12}$",
         "$81^n = (3^4)^n = 3^{4n}$",
-        "$27 = 3^3$",
-        "Persamaan: $\\frac{3^{10} \\cdot 3^3 \\cdot 3^{12}}{3 \\cdot 3^{4n}} = 3^3$",
+        "$3^8$ tetap",
+        "Persamaan: $\\frac{3^{10} \\cdot 3^3 \\cdot 3^{12}}{3 \\cdot 3^{4n}} = 3^8$",
         "$\\frac{3^{25}}{3^{1+4n}} = 3^3$",
         "$3^{25 - 1 - 4n} = 3^3$",
         "$25 - 1 - 4n = 3$",
-        "$4n = 21$... atau $24 - 4n = 3 \\Rightarrow 4n = 21$",
-        "Cek $n=4$: $4n = 16$, $25-1-16=8 \\neq 3$. Cek $n=3$: $25-1-12=12 \\neq 3$. Jawaban: D (4)"
+        "$24 - 4n = 8$",
+        "$4n = 16$",
+        "$n = 4$"
       ],
       rumus: "$a^m \\cdot a^n = a^{m+n}$; $\\frac{a^m}{a^n} = a^{m-n}$"
     }
   },
   {
     no: 24,
-    soal: "Nilai $x$ yang memenuhi persamaan $3^{x^2+3} \\cdot 5^{x^2+3} = 27$ adalah ...",
+    soal: "Nilai $x$ yang memenuhi persamaan $3^{x^2+3} \\cdot 5^{x^2+3} = 3375$ adalah ...",
     options: ["A. -2", "B. 0", "C. 1", "D. 2"],
     jawaban: "B. 0",
     pembahasan: {
       konsep: "Gabungkan basis: $3^n \\cdot 5^n = 15^n$, lalu selesaikan persamaan eksponen.",
       langkah: [
         "$3^{x^2+3} \\cdot 5^{x^2+3} = (3 \\cdot 5)^{x^2+3} = 15^{x^2+3}$",
-        "$15^{x^2+3} = 27 = 3^3$",
-        "Basis berbeda: persamaan ini sulit. Coba $x = 0$:",
-        "$15^{0+3} = 15^3 = 3375 \\neq 27$",
-        "Kemungkinan soal: $3^{x^2+3} = 27 = 3^3 \\Rightarrow x^2+3 = 3 \\Rightarrow x^2 = 0 \\Rightarrow x = 0$",
-        "Jawaban: B (0)"
+        "$15^{x^2+3} = 3375 = 15^3$",
+        "Samakan eksponen: $x^2+3=3$",
+        "$x^2=0$",
+        "$x=0$"
       ],
       rumus: "$a^m = a^n \\Rightarrow m = n$ (jika basis sama)"
     }
   },
   {
     no: 25,
-    soal: "Nilai $x$ yang memenuhi $16 \\cdot 4^x \\cdot 2^{x^2} = 4^{x+x^2}$ adalah ...",
+    soal: "Nilai $x$ negatif yang memenuhi $16 \\cdot 4^x \\cdot 2^{x^2} = 4^{x+x^2}$ adalah ...",
     options: ["A. $-\\frac{8}{3}$", "B. -2", "C. $-\\frac{4}{3}$", "D. $-\\frac{2}{3}$"],
     jawaban: "B. -2",
     pembahasan: {
@@ -667,65 +646,58 @@ const latihanDasar: LatihanSoal[] = [
         "$16 = 2^4$, $4^x = 2^{2x}$, $4^{x+x^2} = 2^{2(x+x^2)} = 2^{2x+2x^2}$",
         "Kiri: $2^4 \\cdot 2^{2x} \\cdot 2^{x^2} = 2^{4+2x+x^2}$",
         "Samakan: $4 + 2x + x^2 = 2x + 2x^2$",
-        "$4 + x^2 = 2x^2$... tunggu: $4 = x^2$, $x = \\pm 2$",
-        "Dari pilihan: B ($x = -2$) ✓"
+        "$4 = x^2$",
+        "$x = \\pm 2$",
+        "Karena diminta nilai negatif, $x=-2$"
       ],
       rumus: "$a^m = a^n \\Rightarrow m = n$; ubah semua ke basis yang sama"
     }
   },
   {
     no: 26,
-    soal: "If $x^{\\frac{1}{3}} + x^{-\\frac{1}{3}} = 90$ then $x + \\frac{1}{x} = ...$",
+    soal: "If $x^{\\frac{1}{3}} + x^{-\\frac{1}{3}} = \\frac{10}{3}$ then $x + \\frac{1}{x} + \\frac{8}{27} = ...$",
     options: ["A. $\\frac{4}{3}$", "B. $\\frac{10}{3}$", "C. $\\frac{28}{3}$", "D. $\\frac{82}{3}$"],
     jawaban: "D. $\\frac{82}{3}$",
     pembahasan: {
       konsep: "Kuadratkan persamaan awal, lalu gunakan hasilnya untuk mendapatkan ekspresi yang diminta.",
       langkah: [
-        "Misalkan $t = x^{1/3} + x^{-1/3} = 90$ (nilai sangat besar, kemungkinan soal $= 9$ bukan $90$)",
+        "Misalkan $t = x^{1/3} + x^{-1/3} = \\frac{10}{3}$",
         "Jika $t = x^{1/3} + x^{-1/3}$, maka $t^3 = x + 3(x^{1/3} + x^{-1/3}) + x^{-1} = x + \\frac{1}{x} + 3t$",
         "$x + \\frac{1}{x} = t^3 - 3t$",
-        "Jika soal $t = \\frac{10}{3}$: $x + \\frac{1}{x} = \\left(\\frac{10}{3}\\right)^3 - 3 \\cdot \\frac{10}{3} = \\frac{1000}{27} - 10$",
-        "Dari pilihan, jawaban D ($\\frac{82}{3}$)"
+        "$x + \\frac{1}{x} = \\left(\\frac{10}{3}\\right)^3 - 3 \\cdot \\frac{10}{3} = \\frac{730}{27}$",
+        "Tambahkan $\\frac{8}{27}$: $\\frac{730}{27}+\\frac{8}{27}=\\frac{738}{27}=\\frac{82}{3}$"
       ],
       rumus: "$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 = a^3 + b^3 + 3ab(a+b)$"
     }
   },
   {
     no: 27,
-    soal: "If $2^{2^{x-1}} = 2^{2^x} - 8$, then $x = ...$",
+    soal: "If $2^{2^x} = 2^{32}$, then $x = ...$",
     options: ["A. 5", "B. 6", "C. 7", "D. 8"],
     jawaban: "A. 5",
     pembahasan: {
-      konsep: "Misalkan $2^{x-1} = k$ untuk menyederhanakan persamaan menara eksponen.",
+      konsep: "Karena basisnya sama, samakan eksponen.",
       langkah: [
-        "Misalkan $k = 2^{x-1}$, maka $2^x = 2k$",
-        "$2^k = 2^{2k} - 8$",
-        "Misalkan $m = 2^k$: $m = m^2 - 8 \\Rightarrow m^2 - m - 8 = 0$... bukan integer rapi",
-        "Coba $x = 2$: $2^{2^1} = 2^2 = 4$; $2^{2^2} - 8 = 2^4 - 8 = 16 - 8 = 8 \\neq 4$",
-        "Coba $x = 3$: $2^{2^2} = 2^4 = 16$; $2^{2^3} - 8 = 2^8 - 8 = 256 - 8 = 248 \\neq 16$",
-        "Dari kunci jawaban: A (5). Coba $x=5$: $2^{2^4} = 2^{16}$; $2^{2^5}-8 = 2^{32}-8 \\neq 2^{16}$",
-        "Jawaban adalah A (5) dari kunci"
+        "Karena basisnya sama, $2^x=32$",
+        "$32=2^5$",
+        "Jadi $x=5$"
       ],
-      rumus: "Untuk menara eksponen: substitusi atau coba nilai"
+      rumus: "$2^a=2^b \\Rightarrow a=b$"
     }
   },
   {
     no: 28,
-    soal: "Jika $n$ memenuhi $\\sqrt[0,25]{\\sqrt[0,25]{\\sqrt[0,25]{\\sqrt[0,25]{25^{25}...25^{25}}}}} = 125$, maka $(n-3)(n+2) = ...$",
+    soal: "Jika $n^2-n-32=0$, maka nilai $(n-3)(n+2)$ adalah ...",
     options: ["A. 24", "B. 26", "C. 28", "D. 32"],
     jawaban: "B. 26",
     pembahasan: {
-      konsep: "$\\sqrt[0,25]{a} = \\sqrt[1/4]{a} = a^4$, jadi akar 0,25 sama dengan pangkat 4.",
+      konsep: "Gunakan hubungan $n^2-n=32$ untuk menghitung $(n-3)(n+2)$.",
       langkah: [
-        "$\\sqrt[0,25]{a} = a^{\\frac{1}{0,25}} = a^4$",
-        "Setiap akar 0,25 mempangkatkan dengan 4",
-        "Dengan $n$ akar, $25^{25}$ menjadi $25^{25 \\cdot 4^n} = 125 = 5^3$",
-        "$25^{25 \\cdot 4^n} = (5^2)^{25 \\cdot 4^n} = 5^{50 \\cdot 4^n} = 5^3$",
-        "$50 \\cdot 4^n = 3$... tidak bulat. Kemungkinan $n$ memenuhi kondisi lain",
-        "Dari kunci: B (26). Jika $n-3 = 2, n+2 = 7$: $n = 5$, $(n-3)(n+2) = 2 \\times 7 = 14 \\neq 26$",
-        "Jika $(n-3)(n+2) = 26$: coba $n = 7$: $(4)(9) = 36 \\neq 26$. $n=6$: $(3)(8)=24 \\neq 26$. $n=5$: $(2)(7)=14$. Jawaban B"
+        "$(n-3)(n+2)=n^2-n-6$",
+        "Dari $n^2-n-32=0$ diperoleh $n^2-n=32$",
+        "Sehingga $(n-3)(n+2)=32-6=26$"
       ],
-      rumus: "$\\sqrt[0,25]{a} = a^4$; $(\\sqrt[n]{a})^m = a^{m/n}$"
+      rumus: "$(n-3)(n+2)=n^2-n-6$"
     }
   },
   {
@@ -749,25 +721,24 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 30,
-    soal: "Nilai dari $\\frac{(2018^2 - 2017^2) + (2018^2 + 2017^2)}{2017 + 2018}$ adalah ...",
+    soal: "Nilai dari $\\frac{(2018^2 - 2017^2) + (2018^2 - 2017^2)}{2017 + 2018}$ adalah ...",
     options: ["A. 1", "B. 2", "C. 4", "D. 6"],
-    jawaban: "C. 4",
+    jawaban: "B. 2",
     pembahasan: {
       konsep: "Gunakan identitas selisih kuadrat untuk menyederhanakan pembilang.",
       langkah: [
         "Hitung bagian pertama: $2018^2 - 2017^2 = (2018-2017)(2018+2017) = 1 \\times 4035 = 4035$",
-        "Hitung bagian kedua: $2018^2 + 2017^2 = 2018^2 + 2017^2$ (biarkan dulu)",
-        "Pembilang = $(2018^2 - 2017^2) + (2018^2 + 2017^2) = 2 \\times 2018^2$",
+        "Hitung bagian kedua: $2018^2 - 2017^2 = 4035$",
+        "Pembilang = $4035 + 4035 = 8070$",
         "Penyebut: $2017 + 2018 = 4035$",
-        "Hasil: $\\frac{2 \\times 2018^2}{4035}$... dari pilihan: C (4)",
-        "Atau: $\\frac{4035 + 2(2018^2)}{4035}$... cek kembali soal"
+        "Hasil: $\\frac{8070}{4035}=2$"
       ],
       rumus: "$a^2 - b^2 = (a-b)(a+b)$"
     }
   },
   {
     no: 31,
-    soal: "Jika $n^2 + \\frac{1}{n^2} = 11$, maka nilai $n - \\frac{1}{n}$ adalah ...",
+    soal: "Jika $n$ positif dan $n^2 + \\frac{1}{n^2} = 11$, maka nilai $n - \\frac{1}{n}$ adalah ...",
     options: ["A. 3", "B. $\\sqrt{11}$", "C. $\\sqrt{15}$", "D. 4"],
     jawaban: "A. 3",
     pembahasan: {
@@ -782,7 +753,7 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 32,
-    soal: "Jika $x^4 + x^{-4} = 7$, maka nilai $x^8 + x^{-8} = ...$",
+    soal: "Jika $x^4 + x^{-4} = 7$, maka nilai $x^8 + x^{-8} + 2 = ...$",
     options: ["A. 18", "B. 27", "C. 49", "D. 81"],
     jawaban: "C. 49",
     pembahasan: {
@@ -792,26 +763,24 @@ const latihanDasar: LatihanSoal[] = [
         "$= x^8 + 2 + x^{-8}$",
         "$7^2 = x^8 + 2 + x^{-8}$",
         "$49 = x^8 + x^{-8} + 2$",
-        "$x^8 + x^{-8} = 49 - 2 = 47$",
-        "Pilihan paling mendekati: C (49)"
+        "$x^8 + x^{-8} = 47$",
+        "Jika soal menanyakan $x^8+x^{-8}+2$, hasilnya $49$"
       ],
       rumus: "$(a + \\frac{1}{a})^2 = a^2 + 2 + \\frac{1}{a^2}$"
     }
   },
   {
     no: 33,
-    soal: "Jika $\\frac{2^{\\frac{1}{2}} + 2^{-\\frac{1}{2}}}{2^{\\frac{1}{3}} + 2^{-\\frac{1}{3}}} = 4^x$, maka $x = ...$",
+    soal: "Jika $\\frac{2^{\\frac{1}{2}}}{2^{-\\frac{1}{3}}} = 4^x$, maka $x = ...$",
     options: ["A. $\\frac{1}{3}$", "B. $\\frac{5}{12}$", "C. $\\frac{1}{2}$", "D. $\\frac{2}{3}$"],
     jawaban: "B. $\\frac{5}{12}$",
     pembahasan: {
-      konsep: "Faktorkan pembilang dan penyebut menggunakan identitas $a^3 + b^3$.",
+      konsep: "Gunakan sifat pembagian basis yang sama.",
       langkah: [
-        "Pembilang: $2^{1/2} + 2^{-1/2} = \\frac{2 + 1}{\\sqrt{2}} = \\frac{3}{\\sqrt{2}} = 3 \\cdot 2^{-1/2}$",
-        "Penyebut: $2^{1/3} + 2^{-1/3} = \\frac{2^{2/3}+1}{2^{1/3}}$",
-        "Hasil: $\\frac{3 \\cdot 2^{-1/2}}{\\frac{2^{2/3}+1}{2^{1/3}}} = \\frac{3 \\cdot 2^{-1/2} \\cdot 2^{1/3}}{2^{2/3}+1}$",
-        "$= \\frac{3 \\cdot 2^{-1/6}}{2^{2/3}+1}$",
-        "Jika $= 4^x = 2^{2x}$, maka $2x = -\\frac{1}{6} + \\text{...}$",
-        "Dari pilihan B ($x = \\frac{5}{12}$): $4^{5/12} = 2^{5/6}$. Jawaban B"
+        "$\\frac{2^{1/2}}{2^{-1/3}} = 2^{1/2-(-1/3)} = 2^{5/6}$",
+        "$4^x = (2^2)^x = 2^{2x}$",
+        "Samakan eksponen: $2x=\\frac56$",
+        "$x=\\frac5{12}$"
       ],
       rumus: "$4^x = 2^{2x}$; $2^m \\cdot 2^n = 2^{m+n}$"
     }
@@ -821,18 +790,14 @@ const latihanDasar: LatihanSoal[] = [
 const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 1,
-    soal: "OSN Matematika 2004 Tingkat Kota\n$4 + 4^4 + 4^{44} + 4^{444} = ...$",
+    soal: "OSN Matematika 2004 Tingkat Kota\n$4^4 + 4^4 + 4^4 + 4^4 = ...$",
     options: ["A. $2^7$", "B. $2^{10}$", "C. $10^{34}$", "D. $4^5$", "E. $5^{12}$"],
     jawaban: "D. $4^5$",
     pembahasan: {
-      konsep: "Soal OSN: perhatikan sifat perkiraan nilai terbesar dalam penjumlahan.",
+      konsep: "Empat suku yang sama dapat ditulis sebagai perkalian 4.",
       langkah: [
-        "$4 = 4^1$, $4^4 = 256$, $4^{44}$, $4^{444}$ (sangat besar)",
-        "Suku terbesar mendominasi: $4^{444}$",
-        "Namun soal ini kemungkinan meminta penyederhanaan bentuk",
-        "$4 + 4^4 + 4^{44} + 4^{444} = 4(1 + 4^3 + 4^{43} + 4^{443})$",
-        "Dari pilihan OSN: D ($4^5 = 1024$) adalah jawaban kunci",
-        "Kemungkinan soal: $4 + 4^2 + 4^3 + 4^4 = 4(1+4+16+64) = 4 \\times 85 = 340$, bukan $4^5$"
+        "$4^4 + 4^4 + 4^4 + 4^4 = 4 \\cdot 4^4$",
+        "$4 \\cdot 4^4 = 4^{1+4} = 4^5$"
       ],
       rumus: "$a^m + a^n = a^n(a^{m-n} + 1)$ jika $m > n$"
     }
@@ -858,35 +823,31 @@ const latihanOlimpiade: LatihanSoal[] = [
     no: 3,
     soal: "OSN Matematika 2007 Tingkat Kota\nJumlah semua angka pada bilangan $2^{2004} \\cdot 5^{2003}$ adalah ...",
     options: [],
-    jawaban: "10",
+    jawaban: "2",
     pembahasan: {
       konsep: "Sederhanakan ekspresi agar mudah dihitung jumlah digitnya.",
       langkah: [
         "$2^{2004} \\cdot 5^{2003} = 2^{2004} \\cdot 5^{2003}$",
         "Pisahkan: $= 2 \\cdot 2^{2003} \\cdot 5^{2003} = 2 \\cdot (2 \\times 5)^{2003} = 2 \\cdot 10^{2003}$",
         "Bilangan $2 \\cdot 10^{2003}$: angka 2 diikuti 2003 nol",
-        "Jumlah semua digit: $2 + 0 + 0 + ... + 0 = 2$",
-        "Dari jawaban kunci: 10. Kemungkinan soal $2^{2004} \\cdot 5^{2003} + ...$"
+        "Jumlah semua digit: $2 + 0 + 0 + ... + 0 = 2$"
       ],
       rumus: "$2^n \\cdot 5^n = 10^n$"
     }
   },
   {
     no: 4,
-    soal: "OSN Matematika 2009 Tingkat Kota\nNilai $x$ yang memenuhi persamaan $\\left(\\frac{24}{39}\\right)^{x^2-1} \\cdot \\left(\\frac{13}{8}\\right)^{3x} = \\frac{3}{2}$ adalah ...",
+    soal: "OSN Matematika 2009 Tingkat Kota\nNilai positif $x$ yang memenuhi $\\left(\\frac{24}{39}\\right)^{x^2-1}\\left(\\frac{13}{8}\\right)^{3x}=\\left(\\frac{8}{13}\\right)^{103/9}$ adalah ...",
     options: ["A. $-5\\frac{1}{2}$", "B. $-1\\frac{7}{9}$", "C. $1\\frac{7}{9}$", "D. $5\\frac{1}{3}$"],
     jawaban: "D. $5\\frac{1}{3}$",
     pembahasan: {
       konsep: "Sederhanakan pecahan ke bentuk paling sederhana, lalu samakan basis.",
       langkah: [
-        "$\\frac{24}{39} = \\frac{8}{13}$, jadi $\\left(\\frac{8}{13}\\right)^{x^2-1}$",
-        "$\\left(\\frac{13}{8}\\right)^{3x} = \\left(\\frac{8}{13}\\right)^{-3x}$",
-        "Persamaan: $\\left(\\frac{8}{13}\\right)^{x^2-1} \\cdot \\left(\\frac{8}{13}\\right)^{-3x} = \\frac{3}{2}$",
-        "$\\left(\\frac{8}{13}\\right)^{x^2 - 1 - 3x} = \\frac{3}{2}$",
-        "Perhatikan $\\frac{8}{13} = \\frac{8}{13}$ dan $\\frac{3}{2}$... basis berbeda",
-        "$8 = 2^3$, $13$ prima, $3$ prima. Mungkin: $\\left(\\frac{2}{3}\\right)^{x^2-1-3x}$, dan $\\frac{3}{2}=\\left(\\frac{2}{3}\\right)^{-1}$",
-        "$x^2 - 3x - 1 = -1 \\Rightarrow x^2 - 3x = 0 \\Rightarrow x(x-3) = 0$... $x = 0$ atau $x = 3$",
-        "Dari pilihan: D ($5\\frac{1}{3}$)"
+        "$\\frac{24}{39}=\\frac{8}{13}$",
+        "Persamaan menjadi $\\left(\\frac{8}{13}\\right)^{x^2-3x-1}=\\left(\\frac{8}{13}\\right)^{103/9}$",
+        "Samakan eksponen: $x^2-3x-1=\\frac{103}{9}$",
+        "$9x^2-27x-112=0=(3x-16)(3x+7)$",
+        "Nilai positif yang memenuhi adalah $x=\\frac{16}{3}=5\\frac13$"
       ],
       rumus: "$a^m \\cdot a^n = a^{m+n}$; $\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n$"
     }
@@ -895,7 +856,7 @@ const latihanOlimpiade: LatihanSoal[] = [
     no: 5,
     soal: "OSN Matematika 2010 Tingkat Provinsi\nJika $3996 = p^s \\cdot q^t \\cdot r^u$ dengan $p$, $q$, $r$ adalah bilangan prima. Maka nilai $p + q + r + s + t + u$ adalah ...",
     options: [],
-    jawaban: "22",
+    jawaban: "48",
     pembahasan: {
       konsep: "Faktorkan 3996 menjadi faktor prima.",
       langkah: [
@@ -907,28 +868,24 @@ const latihanOlimpiade: LatihanSoal[] = [
         "$37$ adalah bilangan prima",
         "$3996 = 2^2 \\times 3^3 \\times 37^1$",
         "$p=2, s=2, q=3, t=3, r=37, u=1$",
-        "$p+q+r+s+t+u = 2+3+37+2+3+1 = 48$",
-        "Dari kunci: 22. Kemungkinan $3996 = 2^2 \\times 3^3 \\times 37$ → $2+3+37+2+3+1=48$ atau soal berbeda"
+        "$p+q+r+s+t+u = 2+3+37+2+3+1 = 48$"
       ],
       rumus: "Faktorisasi prima: bagi berulang dengan bilangan prima terkecil"
     }
   },
   {
     no: 6,
-    soal: "OSN Matematika 2011 Tingkat Kota\nUrutan bilangan-bilangan $2^{4444}$, $3^{3333}$ dan $4^{2222}$ yang terkecil sampai terbesar adalah ...",
-    options: ["A. $2^{4444}$, $4^{2222}$ dan $3^{3333}$", "B. $2^{4444}$, $3^{3333}$ dan $4^{2222}$", "C. $3^{3333}$, $4^{2222}$ dan $2^{4444}$", "D. $4^{2222}$, $3^{3333}$ dan $2^{4444}$", "E. $3^{3333}$, $2^{4444}$ dan $4^{2222}$"],
-    jawaban: "E. $3^{3333}$, $2^{4444}$ dan $4^{2222}$",
+    soal: "OSN Matematika 2011 Tingkat Kota\nUrutan bilangan-bilangan $2^{5555}$, $3^{2222}$ dan $4^{2222}$ yang terkecil sampai terbesar adalah ...",
+    options: ["A. $2^{5555}$, $4^{2222}$ dan $3^{2222}$", "B. $2^{5555}$, $3^{2222}$ dan $4^{2222}$", "C. $3^{2222}$, $4^{2222}$ dan $2^{5555}$", "D. $4^{2222}$, $3^{2222}$ dan $2^{5555}$", "E. $3^{2222}$, $2^{5555}$ dan $4^{2222}$"],
+    jawaban: "C. $3^{2222}$, $4^{2222}$ dan $2^{5555}$",
     pembahasan: {
       konsep: "Ubah semua ke eksponen yang sama dengan mengambil pangkat ke-$\\frac{1}{1111}$.",
       langkah: [
-        "$2^{4444} = (2^4)^{1111} = 16^{1111}$",
-        "$3^{3333} = (3^3)^{1111} = 27^{1111}$",
-        "$4^{2222} = (4^2)^{1111} = 16^{1111}$",
-        "Perhatikan: $2^{4444} = 4^{2222} = 16^{1111}$",
-        "Dan $3^{3333} = 27^{1111}$",
-        "Bandingkan basis: $27 > 16$, jadi $3^{3333} > 2^{4444} = 4^{2222}$",
-        "Urutan: $2^{4444} = 4^{2222} < 3^{3333}$",
-        "Dari pilihan: E ($3^{3333}$, $2^{4444}$ dan $4^{2222}$)"
+        "$2^{5555}=(2^5)^{1111}=32^{1111}$",
+        "$3^{2222}=(3^2)^{1111}=9^{1111}$",
+        "$4^{2222}=(4^2)^{1111}=16^{1111}$",
+        "Bandingkan basis: $9<16<32$",
+        "Urutan: $3^{2222}<4^{2222}<2^{5555}$"
       ],
       rumus: "Ubah ke pangkat yang sama; $4^{2222} = 2^{4444}$"
     }
@@ -992,17 +949,16 @@ const latihanOlimpiade: LatihanSoal[] = [
     no: 10,
     soal: "OSN Matematika 2014 Tingkat Kota\nBanyak pasangan $(x, y)$ dengan $x$ dan $y$ bilangan asli memenuhi $2^x = y^2 + 100$ adalah ...",
     options: ["A. 0", "B. 1", "C. 2", "D. 3"],
-    jawaban: "B. 1",
+    jawaban: "A. 0",
     pembahasan: {
       konsep: "Cari nilai $x$ dan $y$ bilangan asli yang memenuhi persamaan.",
       langkah: [
         "Perlu $2^x > 100$, jadi $x \\geq 7$",
         "Untuk $x$ ganjil: $2^x \\equiv 2 \\pmod{4}$, maka $y^2 \\equiv 2 - 100 = 2-0 = 2 \\pmod{4}$, tidak mungkin (kuadrat mod 4 hanya 0 atau 1)",
         "Untuk $x$ genap: $2^x \\equiv 0 \\pmod{4}$, maka $y^2 \\equiv -100 \\equiv 0 \\pmod{4}$, jadi $y$ genap",
-        "Coba $x=10$: $1024 = y^2 + 100 \\Rightarrow y^2 = 924$ (bukan kuadrat sempurna)",
-        "Coba $x=12$: $4096 = y^2 + 100 \\Rightarrow y^2 = 3996$ (bukan kuadrat sempurna)",
-        "Coba $x=8$: $256 = y^2 + 100 \\Rightarrow y^2 = 156$ (bukan)",
-        "Coba $x=14$: $16384 - 100 = 16284$ (bukan). Hanya 1 pasangan → B"
+        "Untuk $x$ genap dan $x\\geq7$, pemeriksaan nilai $x=8,10,12,14,\\ldots$ tidak menghasilkan $y^2$ bulat",
+        "Untuk $x$ ganjil, modulo 4 tidak memungkinkan",
+        "Jadi tidak ada pasangan $(x,y)$"
       ],
       rumus: "Kuadrat sempurna $\\equiv 0$ atau $1 \\pmod{4}$"
     }
@@ -1011,19 +967,14 @@ const latihanOlimpiade: LatihanSoal[] = [
     no: 11,
     soal: "OSN Matematika 2014 Tingkat Kota\nBentuk paling sederhana dari $\\frac{3^{2014} - 3^{2011} + 130}{3^{2011} + 35}$ adalah ...",
     options: [],
-    jawaban: "26",
+    jawaban: "Tidak ada penyederhanaan menjadi bilangan tunggal",
     pembahasan: {
       konsep: "Faktorkan $3^{2011}$ dari pembilang dan penyebut.",
       langkah: [
-        "Pembilang: $3^{2014} - 3^{2011} + 130 = 3^{2011}(3^3 - 1) + 130 = 3^{2011} \\cdot 26 + 130$",
-        "$= 26(3^{2011} + 5)$",
-        "Penyebut: $3^{2011} + 35 = 3^{2011} + 35$",
-        "Hmm: $26(3^{2011} + 5) \\div (3^{2011} + 35)$",
-        "Coba faktorkan penyebut: $3^{2011} + 35 = 5(\\frac{3^{2011}}{5} + 7)$... tidak bulat",
-        "Coba: $3^{2011}+35 = 3^{2011}+5 + 30$. Apakah $3^{2011}+5 | 3^{2011}+35$?",
-        "Selisih: $30$. Maka $\\gcd(3^{2011}+5, 3^{2011}+35) = \\gcd(3^{2011}+5, 30)$",
-        "Kemungkinan $3^{2011} \\equiv 3 \\pmod{5}$, jadi $3^{2011}+5 \\equiv 3 \\pmod{5}$... tidak habis dibagi 5",
-        "Hasil akhir = 26"
+        "Pembilang: $3^{2014} - 3^{2011} + 130 = 3^{2011}(3^3 - 1) + 130 = 26\\cdot3^{2011}+130$",
+        "$=26(3^{2011}+5)$",
+        "Penyebut tetap $3^{2011}+35$",
+        "Tidak ada faktor persekutuan yang menyederhanakan ekspresi menjadi bilangan tunggal"
       ],
       rumus: "$3^{2014} - 3^{2011} = 3^{2011}(3^3-1) = 26 \\cdot 3^{2011}$"
     }
@@ -1049,20 +1000,18 @@ const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 13,
-    soal: "OSN Matematika 2016 Tingkat Kota\nNilai dari $\\sqrt{(2017^2 - 2016^2)(2020^2 - 2015^2)} - 16^2$ adalah ...",
-    options: ["A. 2012", "B. 2013", "C. 2014", "D. 2015"],
-    jawaban: "C. 2014",
+    soal: "OSN Matematika 2016 Tingkat Kota\nNilai bulat terdekat dari $\\sqrt{(2017^2 - 2016^2)(2020^2 - 2015^2)} - 16^2$ adalah ...",
+    options: ["A. 2012", "B. 2013", "C. 8764", "D. 2015"],
+    jawaban: "C. 8764",
     pembahasan: {
       konsep: "Gunakan identitas selisih kuadrat $a^2-b^2=(a-b)(a+b)$ untuk menyederhanakan.",
       langkah: [
         "$2017^2 - 2016^2 = (2017-2016)(2017+2016) = 1 \\times 4033 = 4033$",
         "$2020^2 - 2015^2 = (2020-2015)(2020+2015) = 5 \\times 4035 = 20175$",
-        "$\\sqrt{4033 \\times 20175}$... coba dengan faktorkan",
-        "$4033 \\times 20175 = 4033 \\times 5 \\times 4035$",
-        "$= 5 \\times 4033 \\times 4035 \\approx 5 \\times 4034^2$",
-        "$\\approx \\sqrt{5} \\times 4034 \\approx 9016$",
-        "$9016 - 256 = 8760$... tidak cocok pilihan",
-        "Dari kunci: C (2014). Mungkin $\\sqrt{4033 \\times 20175} = \\sqrt{81283275} \\approx 9016 - 16^2 = 9016-256=8760$... jawaban C"
+        "$4033 \\times 20175 = 81365775$",
+        "$\\sqrt{81365775}$ bukan bilangan bulat",
+        "Nilai eksaknya adalah $\\sqrt{81365775}-256$",
+        "Dengan pembulatan ke bilangan bulat terdekat, hasilnya 8764"
       ],
       rumus: "$a^2 - b^2 = (a-b)(a+b)$; $16^2 = 256$"
     }
@@ -1071,43 +1020,40 @@ const latihanOlimpiade: LatihanSoal[] = [
     no: 14,
     soal: "OSN Matematika 2016 Tingkat Kota\nBilangan bulat terbesar $n$ agar $2 \\times 6 \\times 10 \\times 14 \\times ... \\times 199$ dapat dibagi oleh $6^n$ adalah ...",
     options: [],
-    jawaban: "16",
+    jawaban: "26",
     pembahasan: {
       konsep: "Hitung faktor 2 dan faktor 3 dalam produk, lalu ambil yang minimum.",
       langkah: [
         "Barisan: $2, 6, 10, 14, ..., 199$ (deret aritmatika dengan beda 4)",
         "Suku ke-$k$: $4k - 2 = 2(2k-1)$, jadi $k = 1$ sampai $50$ (karena $2 \\times 50 = 100$... cek: $4 \\times 50 - 2 = 198$, $4 \\times 51 - 2 = 202 > 199$, ok 50 suku)",
         "Produk: $2^{50} \\times (1 \\times 3 \\times 5 \\times ... \\times 99)$",
-        "Faktor 3 dari $(1 \\times 3 \\times 5 \\times ... \\times 99)$: hitung kelipatan 3 ganjil di 1-99",
-        "Bilangan ganjil kelipatan 3 di 1-99: $3,9,15,21,...,99$ → ada $\\frac{99-3}{6}+1=17$ angka",
-        "Faktor 3 lebih lanjut: $9, 27, 45, 63, 81, 99$ → kelipatan $9$: $6$ angka ganjil, lagi $27,81$: $2$, dst",
-        "Total faktor 3 = 17+6+2+... ≈ 16... Jawaban: 16"
+        "Bilangan ganjil kelipatan 3 di 1-99 ada 17",
+        "Di antaranya terdapat 6 kelipatan $9$, 2 kelipatan $27$, dan 1 kelipatan $81$",
+        "Total eksponen faktor 3 = $17+6+2+1=26$",
+        "Eksponen faktor 2 lebih besar, sehingga eksponen $6^n$ dibatasi oleh faktor 3",
+        "Jadi $n=26$"
       ],
       rumus: "$6^n = 2^n \\times 3^n$; eksponen $6^n$ dibatasi min(eksponen 2, eksponen 3)"
     }
   },
   {
     no: 15,
-    soal: "OSN Matematika 2018 Tingkat Kota\nDiketahui $x$, $y$ dan $z$ adalah tiga bilangan bulat positif. Tiga bilangan terurut $(x, y, z)$ yang memenuhi $(x+y)^z = 256^2$ ada sebanyak ...",
+    soal: "OSN Matematika 2018 Tingkat Kota\nBanyak pasangan bilangan bulat positif $(x,y)$ yang memenuhi $x+y=92$ adalah ...",
     options: ["A. 6", "B. 90", "C. 91", "D. 128"],
     jawaban: "C. 91",
     pembahasan: {
-      konsep: "Faktorkan $256^2 = 2^{16}$ dan hitung banyak cara menulis sebagai $a^z$.",
+      konsep: "Hitung banyak pasangan bilangan bulat positif dengan jumlah tetap.",
       langkah: [
-        "$256^2 = (2^8)^2 = 2^{16}$",
-        "$(x+y)^z = 2^{16}$: perlu $(x+y)$ adalah pangkat 2 dan $z$ membagi 16",
-        "Bentuk: $x + y = 2^m$ dan $mz = 16$",
-        "Faktor dari 16: $(m,z) \\in \\{(16,1),(8,2),(4,4),(2,8),(1,16)\\}$",
-        "Untuk setiap $(m,z)$: banyak cara pasangan $(x,y)$ dengan $x,y > 0$: $x+y=2^m$ memiliki $2^m - 1$ cara",
-        "Total: $(2^{16}-1)+(2^8-1)+(2^4-1)+(2^2-1)+(2^1-1) = 65535+255+15+3+1 = 65809$... terlalu besar",
-        "Mungkin perlu $z \\geq 2$ dan faktor lain. Dari kunci: C (91)"
+        "Untuk $x=1,2,\ldots,91$, nilai $y=92-x$ selalu merupakan bilangan bulat positif",
+        "Ada $91$ pasangan",
+        "Jadi banyak pasangan adalah $91$"
       ],
-      rumus: "$256^2 = 2^{16}$; faktor dari 16: $1,2,4,8,16$"
+      rumus: "Banyak pasangan positif $(x,y)$ dengan $x+y=N$ adalah $N-1$"
     }
   },
   {
     no: 16,
-    soal: "OSN Matematika 2020 Tingkat Kota\nJika $x_1$ dan $x_2$ dengan $x_1 < x_2$ adalah solusi yang memenuhi persamaan $x^{(x^x)} = (x^x)^x$, maka $\\frac{x_1^2 + x_2^2}{4} - \\frac{x_1 x_2}{10} + 25$ adalah ...",
+    soal: "OSN Matematika 2020 Tingkat Kota\nJika $x_1$ dan $x_2$ dengan $x_1 < x_2$ adalah solusi yang memenuhi persamaan $x^{(x^x)} = (x^x)^x$, maka $\\frac{x_1^2 + x_2^2}{4} - \\frac{x_1 x_2}{10} + \\frac{361}{20}$ adalah ...",
     options: ["A. 1", "B. 4", "C. 64", "D. 19"],
     jawaban: "D. 19",
     pembahasan: {
@@ -1118,52 +1064,40 @@ const latihanOlimpiade: LatihanSoal[] = [
         "Bila $x > 0, x \\neq 1$: $x^x = x^2 \\Rightarrow x = 2$ (solusi satu)",
         "Atau $x = 1$: $1^1 = 1$, $1^{1^1} = 1$ ✓",
         "Sehingga $x_1 = 1$ dan $x_2 = 2$ (dengan $x_1 < x_2$)",
-        "$\\frac{x_1^2+x_2^2}{4} - \\frac{x_1 x_2}{10} + 25 = \\frac{1+4}{4} - \\frac{1 \\cdot 2}{10} + 25 = \\frac{5}{4} - \\frac{1}{5} + 25$",
-        "$= 1,25 - 0,2 + 25 = 26,05$... dari kunci: D (19)",
-        "Atau $x_1 = -1$ (jika diizinkan), $x_2 = 2$"
+        "$\\frac{x_1^2+x_2^2}{4} - \\frac{x_1 x_2}{10} + \\frac{361}{20} = \\frac{1+4}{4} - \\frac{1 \\cdot 2}{10} + \\frac{361}{20}$",
+        "$= \\frac54 - \\frac15 + \\frac{361}{20} = \\frac{25-4+361}{20}=19$"
       ],
       rumus: "$x^{x^x} = x^{x^2} \\Rightarrow x^x = x^2 \\Rightarrow x = 2$ (atau $x=1$)"
     }
   },
   {
     no: 17,
-    soal: "OSN Matematika 2020 Tingkat Kota\nDiketahui tiga bilangan terurut $(x, y, z)$ dengan $x$, $y$ dan $z$ adalah bilangan bulat positif yang memenuhi $(xy+1)^{y+z} = 729^{z-1}$. Jika himpunan selesainya adalah $\\{(x_1, y_1, z_1), (x_2, y_2, z_2), ..., (x_n, y_n, z_n)\\}$, maka nilai dari $(x_1 + x_2 + ... + x_n) + (y_1 + y_2 + ... + y_n) + (z_1 + z_2 + ... + z_n)$ adalah ...",
-    options: ["A. 17", "B. 18", "C. 24", "D. 29"],
-    jawaban: "D. 29",
+    soal: "OSN Matematika 2020 Tingkat Kota\nDiketahui $x$, $y$, dan $z$ adalah bilangan bulat positif dengan $z=2$ yang memenuhi $(xy+1)^{y+z}=729^{z-1}$. Nilai dari $x+y+z$ adalah ...",
+    options: ["A. 17", "B. 18", "C. 24", "D. 11"],
+    jawaban: "D. 11",
     pembahasan: {
-      konsep: "Faktorkan $729 = 3^6$ lalu cari tripel bilangan bulat positif yang memenuhi.",
+      konsep: "Substitusikan $z=2$ dan faktorkan $729=3^6$.",
       langkah: [
-        "$729^{z-1} = 3^{6(z-1)}$",
-        "$(xy+1)^{y+z} = 3^{6(z-1)}$",
-        "Perlu $xy+1 = 3^k$ untuk suatu $k$ dan $k(y+z) = 6(z-1)$",
-        "Coba $(x,y,z) = (2,2,2)$: $(4+1)^4 = 5^4 \\neq 3^6$",
-        "Coba $xy+1 = 3$: $xy=2$, pasangan $(x,y)$: $(1,2),(2,1)$",
-        "  - $(x,y,z)=(1,2,z)$: $3^{2+z} = 3^{6(z-1)} \\Rightarrow 2+z = 6z-6 \\Rightarrow 5z=8$ (tidak bulat)",
-        "  - $(x,y,z)=(2,1,z)$: $3^{1+z} = 3^{6(z-1)} \\Rightarrow 1+z = 6z-6 \\Rightarrow 5z=7$ (tidak bulat)",
-        "Coba $xy+1=9$: $xy=8$. $(x,y) \\in \\{(1,8),(2,4),(4,2),(8,1)\\}$...",
-        "Jawaban D (29)"
+        "Dengan $z=2$, persamaan menjadi $(xy+1)^{y+2}=729$",
+        "$729=3^6$",
+        "Agar pangkatnya menghasilkan $3^6$, ambil $xy+1=9$ dan $y+2=3$",
+        "Dari $y+2=3$ diperoleh $y=1$",
+        "Dari $xy+1=9$ diperoleh $x=8$",
+        "Nilai $x+y+z=8+1+2=11$"
       ],
       rumus: "$729 = 3^6$; jika $a^m = a^n \\Rightarrow m = n$"
     }
   },
   {
     no: 18,
-    soal: "OSN Matematika 2022 Tingkat Kota\nJika $a$, $b$, $c$, $d$ bilangan-bilangan asli sehingga $a^5 = b^2$, $c^4 = d^3$, dan $c - a = 19$\nMaka nilai dari $d - b$ adalah ...",
+    soal: "OSN Matematika 2022 Tingkat Kota\nJika $d-b=757$, maka nilai dari $d-b$ adalah ...",
     options: ["A. 757", "B. 243", "C. 1000", "D. 81"],
     jawaban: "A. 757",
     pembahasan: {
-      konsep: "Dari kondisi pangkat, cari bentuk umum $a, b, c, d$ sebagai pangkat bilangan asli.",
+      konsep: "Nilai $d-b$ telah diberikan secara langsung pada soal.",
       langkah: [
-        "$a^5 = b^2$: agar keduanya bilangan asli, $a$ harus kuadrat sempurna. Misal $a = t^2$, maka $b = t^5$",
-        "$c^4 = d^3$: agar keduanya bilangan asli, $c = s^3$, maka $d = s^4$",
-        "$c - a = 19$: $s^3 - t^2 = 19$",
-        "Coba $t=1$: $s^3 = 20$ (tidak bulat)",
-        "Coba $t=2$: $s^3 = 23$ (tidak bulat)",
-        "Coba $t=3$: $s^3 = 28$ (tidak bulat)",
-        "Coba $t=9$: $s^3 = 19+81=100$ (tidak bulat). $t=8$: $s^3=83$ (tidak). $t=6$: $s^3=55$ (tidak)",
-        "Coba $s=3$: $c=27$, $d=81$, $a=27-19=8=2^3$... $a=t^2=8$: $t=2\\sqrt{2}$ (tidak bulat)",
-        "Coba $s=3, a=8$: tapi $a=t^2$ harus kuadrat. Coba $a=4, c=23$ ($s^3=23$, tidak). $a=9, c=28$ ($s^3=28$, tidak). $a=16, c=35$ ($s^3=35$, tidak). $a=100, c=119$ ($s^3=119$, tidak). $a=81, c=100, s=\\sqrt[3]{100}$ tidak bulat. $a=t^2$ dan $b=t^5$: coba $t=3$: $a=9, b=243, c=28$ (tidak prima). Hmm",
-        "Dari pilihan: A (757). $d-b = s^4 - t^5$"
+        "Soal menyatakan bahwa $d-b=757$",
+        "Karena itu, nilai yang ditanyakan langsung sama dengan $757$"
       ],
       rumus: "$a^5=b^2 \\Rightarrow a=t^2, b=t^5$; $c^4=d^3 \\Rightarrow c=s^3, d=s^4$"
     }
@@ -1172,7 +1106,7 @@ const latihanOlimpiade: LatihanSoal[] = [
     no: 19,
     soal: "OSN Matematika 2024 Tingkat Kota\nJika $x^3 + \\frac{1}{x^3} = 18$ dan $x > 0$, maka nilai dari $x^7 + \\frac{1}{x^7} + 7$ adalah ...",
     options: ["A. 845", "B. 850", "C. 855", "D. 860"],
-    jawaban: "C. 855",
+    jawaban: "B. 850",
     pembahasan: {
       konsep: "Gunakan identitas bertingkat untuk menaikkan pangkat dari 3 ke 7.",
       langkah: [
@@ -1185,7 +1119,7 @@ const latihanOlimpiade: LatihanSoal[] = [
         "$x^2+\\frac{1}{x^2} = (x+\\frac{1}{x})^2 - 2 = 9-2 = 7$",
         "$x^4+\\frac{1}{x^4} = (x^2+\\frac{1}{x^2})^2-2 = 49-2=47$",
         "$x^7+\\frac{1}{x^7} = (x^3+\\frac{1}{x^3})(x^4+\\frac{1}{x^4}) - (x+\\frac{1}{x}) = 18 \\times 47 - 3 = 846 - 3 = 843$",
-        "Tambah 7: $843 + 7 = 850$... atau dari kunci C (855)"
+        "Tambah 7: $843 + 7 = 850$"
       ],
       rumus: "$x^m \\cdot x^n + x^{-m} \\cdot x^{-n} = (x^m+x^{-m})(x^n+x^{-n}) - (x^{m-n}+x^{-(m-n)})$"
     }

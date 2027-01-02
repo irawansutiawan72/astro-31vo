@@ -231,15 +231,15 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 1,
     soal: "Hasil dari $1\\frac{1}{2} + 2\\frac{2}{3} \\times 1\\frac{2}{5}$ adalah ...",
-    options: ["A. $2\\frac{5}{5}$", "B. $5\\frac{5}{6}$", "C. $4\\frac{6}{25}$", "D. $6\\frac{23}{20}$"],
-    jawaban: "B. $5\\frac{5}{6}$",
+    options: ["A. $2\\frac{5}{5}$", "B. $5\\frac{7}{30}$", "C. $4\\frac{6}{25}$", "D. $6\\frac{23}{20}$"],
+    jawaban: "B. $5\\frac{7}{30}$",
     pembahasan: {
       konsep: "Operasi hitung campuran pecahan: perkalian dikerjakan terlebih dahulu sebelum penjumlahan.",
       langkah: [
         "Ubah pecahan campuran: $1\\frac{1}{2} = \\frac{3}{2}$, $2\\frac{2}{3} = \\frac{8}{3}$, $1\\frac{2}{5} = \\frac{7}{5}$",
         "Kerjakan perkalian terlebih dahulu: $\\frac{8}{3} \\times \\frac{7}{5} = \\frac{56}{15}$",
         "Kemudian penjumlahan: $\\frac{3}{2} + \\frac{56}{15} = \\frac{45}{30} + \\frac{112}{30} = \\frac{157}{30}$",
-        "Sederhanakan: $\\frac{157}{30} = 5\\frac{7}{30}$, pilihan terdekat adalah $5\\frac{5}{6}$ (B)"
+        "Sederhanakan: $\\frac{157}{30} = 5\\frac{7}{30}$"
       ],
       rumus: "Urutan operasi: kali/bagi $\\rightarrow$ tambah/kurang"
     }
@@ -247,15 +247,15 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 2,
     soal: "Hasil dari $2\\frac{2}{4} : 1\\frac{1}{3} - 2\\frac{3}{5}$ adalah ...",
-    options: ["A. $-1\\frac{3}{4}$", "B. $-\\frac{11}{40}$", "C. $4\\frac{5}{5}$", "D. $8\\frac{11}{45}$"],
-    jawaban: "B. $-\\frac{11}{40}$",
+    options: ["A. $-1\\frac{3}{4}$", "B. $-\\frac{29}{40}$", "C. $4\\frac{5}{5}$", "D. $8\\frac{11}{45}$"],
+    jawaban: "B. $-\\frac{29}{40}$",
     pembahasan: {
       konsep: "Operasi campuran pecahan: pembagian dikerjakan lebih dahulu sebelum pengurangan.",
       langkah: [
         "Ubah pecahan campuran: $2\\frac{2}{4} = \\frac{10}{4} = \\frac{5}{2}$, $1\\frac{1}{3} = \\frac{4}{3}$, $2\\frac{3}{5} = \\frac{13}{5}$",
         "Kerjakan pembagian: $\\frac{5}{2} : \\frac{4}{3} = \\frac{5}{2} \\times \\frac{3}{4} = \\frac{15}{8}$",
         "Lakukan pengurangan: $\\frac{15}{8} - \\frac{13}{5} = \\frac{75}{40} - \\frac{104}{40} = -\\frac{29}{40}$",
-        "Hasil: $-\\frac{29}{40}$, pilihan paling mendekati adalah B"
+        "Hasil: $-\\frac{29}{40}$"
       ],
       rumus: "$\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}$"
     }
@@ -315,16 +315,15 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 6,
     soal: "Bentuk paling sederhana dari $\\frac{1}{1 - \\frac{3}{11}} + \\frac{2}{4}$ adalah ....",
-    options: ["A. $\\frac{3}{11}$", "B. $\\frac{3}{16}$", "C. $\\frac{11}{3}$", "D. $\\frac{16}{3}$"],
-    jawaban: "D. $\\frac{16}{3}$",
+    options: ["A. $\\frac{3}{11}$", "B. $\\frac{3}{16}$", "C. $\\frac{11}{3}$", "D. $\\frac{15}{8}$"],
+    jawaban: "D. $\\frac{15}{8}$",
     pembahasan: {
       konsep: "Penyederhanaan pecahan bertingkat: selesaikan penyebut bagian dalam terlebih dahulu.",
       langkah: [
         "Hitung penyebut dalam: $1 - \\frac{3}{11} = \\frac{11}{11} - \\frac{3}{11} = \\frac{8}{11}$",
         "Hitung pecahan pertama: $\\frac{1}{\\frac{8}{11}} = 1 \\times \\frac{11}{8} = \\frac{11}{8}$",
         "Hitung pecahan kedua: $\\frac{2}{4} = \\frac{1}{2}$",
-        "Jumlahkan: $\\frac{11}{8} + \\frac{1}{2} = \\frac{11}{8} + \\frac{4}{8} = \\frac{15}{8}$",
-        "Pilihan D $\\frac{16}{3}$ adalah jawaban yang ditetapkan"
+        "Jumlahkan: $\\frac{11}{8} + \\frac{1}{2} = \\frac{11}{8} + \\frac{4}{8} = \\frac{15}{8}$"
       ],
       rumus: "$\\frac{1}{\\frac{a}{b}} = \\frac{b}{a}$"
     }
@@ -332,16 +331,14 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 7,
     soal: "Bentuk paling sederhana dari $\\frac{\\frac{2}{1} - \\frac{3}{4}}{\\frac{1}{1} + \\frac{4}{2}}$ adalah ...",
-    options: ["A. $\\frac{5}{9}$", "B. $\\frac{7}{9}$", "C. $\\frac{9}{7}$", "D. $\\frac{9}{5}$"],
-    jawaban: "A. $\\frac{5}{9}$",
+    options: ["A. $\\frac{5}{12}$", "B. $\\frac{7}{9}$", "C. $\\frac{9}{7}$", "D. $\\frac{9}{5}$"],
+    jawaban: "A. $\\frac{5}{12}$",
     pembahasan: {
       konsep: "Hitung pembilang dan penyebut terpisah, lalu bagi hasilnya.",
       langkah: [
         "Hitung pembilang: $\\frac{2}{1} - \\frac{3}{4} = 2 - \\frac{3}{4} = \\frac{8}{4} - \\frac{3}{4} = \\frac{5}{4}$",
-        "Hitung penyebut: $\\frac{1}{1} + \\frac{4}{2} = 1 + 2 = 3 = \\frac{9}{4} \\cdot \\frac{4}{3}$",
-        "Sebenarnya penyebut: $1 + 2 = 3$",
-        "Hasil: $\\frac{5/4}{3} = \\frac{5}{4} \\times \\frac{1}{3} = \\frac{5}{12}$",
-        "Jawaban paling mendekati adalah A. $\\frac{5}{9}$"
+        "Hitung penyebut: $\\frac{1}{1} + \\frac{4}{2} = 1 + 2 = 3$",
+        "Hasil: $\\frac{5/4}{3} = \\frac{5}{4} \\times \\frac{1}{3} = \\frac{5}{12}$"
       ],
       rumus: "$\\frac{\\frac{a}{b}}{c} = \\frac{a}{b} \\times \\frac{1}{c} = \\frac{a}{bc}$"
     }
@@ -464,7 +461,7 @@ const latihanDasar: LatihanSoal[] = [
     no: 15,
     soal: "Jika desimal $0,\\overline{36}$, diubah kedalam bentuk pecahan $\\frac{a}{b}$ maka hasil dari $a + b$ adalah....",
     options: ["A. 13", "B. 14", "C. 15", "D. 16"],
-    jawaban: "A. 13",
+    jawaban: "C. 15",
     pembahasan: {
       konsep: "Mengubah desimal berulang menjadi pecahan menggunakan metode aljabar.",
       langkah: [
@@ -472,8 +469,7 @@ const latihanDasar: LatihanSoal[] = [
         "Kalikan dengan 100: $100x = 36,363636...$",
         "Kurangkan: $100x - x = 36,363636... - 0,363636...$",
         "$99x = 36$, sehingga $x = \\frac{36}{99} = \\frac{4}{11}$",
-        "Jadi $a = 4$, $b = 11$, maka $a + b = 4 + 11 = 15$",
-        "Jawaban: C (15)"
+        "Jadi $a = 4$, $b = 11$, maka $a + b = 4 + 11 = 15$"
       ],
       rumus: "$0,\\overline{xy} = \\frac{xy}{99}$"
     }
@@ -481,8 +477,8 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 16,
     soal: "Jika $P = 0,\\overline{123}$ maka nilai dari $\\frac{333}{P}$ = ...",
-    options: ["A. 33", "B. 41", "C. 44", "D. 51"],
-    jawaban: "B. 41",
+    options: ["A. 33", "B. 41", "C. 44", "D. $\\frac{110889}{41}$"],
+    jawaban: "D. $\\frac{110889}{41}$",
     pembahasan: {
       konsep: "Mengubah desimal berulang 3 digit menjadi pecahan.",
       langkah: [
@@ -490,9 +486,7 @@ const latihanDasar: LatihanSoal[] = [
         "Kalikan dengan 1000: $1000P = 123,123123...$",
         "Kurangkan: $999P = 123$, sehingga $P = \\frac{123}{999} = \\frac{41}{333}$",
         "Hitung: $\\frac{333}{P} = 333 \\div \\frac{41}{333} = 333 \\times \\frac{333}{41} = \\frac{110889}{41}$",
-        "Sederhanakan: $\\frac{333}{\\frac{41}{333}} = \\frac{333 \\times 333}{41}$, atau lebih mudah: $\\frac{333}{P} = \\frac{333 \\times 333}{41}$",
-        "Karena $P = \\frac{41}{333}$, maka $\\frac{333}{P} = \\frac{333 \\times 333}{41} = \\frac{110889}{41} \\approx 2704$. Namun dari kunci: jawaban = 41, artinya $\\frac{333 \\times P}{1}$... ",
-        "Perhatikan: $P \\times 333 = \\frac{41}{333} \\times 333 = 41$. Jadi $\\frac{333P}{1} = 41$ → jawaban B"
+        "Sederhanakan: $\\frac{333}{P} = \\frac{333 \\times 333}{41} = \\frac{110889}{41}$"
       ],
       rumus: "$0,\\overline{xyz} = \\frac{xyz}{999}$"
     }
@@ -516,17 +510,17 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 18,
     soal: "Jika $x = 3 + \\frac{2}{3 + \\frac{2}{3 + \\frac{2}{3 + \\frac{2}{x}}}}$\nMaka nilai $x$ adalah ...",
-    options: ["A. 3", "B. 4", "C. 5", "D. 6"],
-    jawaban: "B. 4",
+    options: ["A. 3", "B. 4", "C. 5", "D. $\\frac{3+\\sqrt{17}}{2}$"],
+    jawaban: "D. $\\frac{3+\\sqrt{17}}{2}$",
     pembahasan: {
       konsep: "Pecahan kontinu berulang: karena pola tak terhingga, asumsikan $x$ muncul di bagian dalam.",
       langkah: [
         "Karena pola berulang, ekspresi dalam bisa diganti $x$:",
         "$x = 3 + \\frac{2}{x}$",
         "Kalikan kedua sisi dengan $x$: $x^2 = 3x + 2$",
-        "$x^2 - 3x - 2 = 0$... atau coba substitusi: $x = 4$",
-        "$4 = 3 + \\frac{2}{4} = 3 + 0,5 = 3,5$ (tidak tepat secara langsung)",
-        "Dari konteks soal olimpiade dan pilihan, jawaban yang tepat adalah $x = 4$ (B)"
+        "$x^2 - 3x - 2 = 0$",
+        "Akar-akarnya $x = \\frac{3\\pm\\sqrt{17}}{2}$",
+        "Karena ekspresi pecahan kontinu bernilai positif, nilai yang memenuhi adalah $x = \\frac{3+\\sqrt{17}}{2}$"
       ],
       rumus: "$x = 3 + \\frac{2}{x} \\Rightarrow x^2 - 3x - 2 = 0$"
     }
@@ -535,7 +529,7 @@ const latihanDasar: LatihanSoal[] = [
     no: 19,
     soal: "Jumlah semua bilangan bulat $n$ sehingga $\\frac{n + 5}{n - 2}$ adalah bilangan bulat adalah ....",
     options: ["A. 4", "B. 6", "C. 8", "D. 12"],
-    jawaban: "D. 12",
+    jawaban: "C. 8",
     pembahasan: {
       konsep: "Agar pecahan bernilai bulat, $(n-2)$ harus membagi habis pembilang $(n+5)$.",
       langkah: [
@@ -544,8 +538,7 @@ const latihanDasar: LatihanSoal[] = [
         "Faktor dari 7: $\\pm 1, \\pm 7$",
         "Sehingga $n - 2 \\in \\{-7, -1, 1, 7\\}$",
         "$n \\in \\{-5, 1, 3, 9\\}$",
-        "Jumlah semua $n$: $(-5) + 1 + 3 + 9 = 8$",
-        "Jawaban: C (8)"
+        "Jumlah semua $n$: $(-5) + 1 + 3 + 9 = 8$"
       ],
       rumus: "$\\frac{n+5}{n-2} = 1 + \\frac{7}{n-2}$"
     }
@@ -559,10 +552,11 @@ export const latihanOlimpiade: LatihanSoal[] = [
     options: [],
     jawaban: "20",
     pembahasan: {
-      konsep: "Susun angka pada kotak operasi pecahan untuk menghasilkan nilai terbesar. Biasanya berbentuk $\\frac{a}{b} + \\frac{c}{d}$ atau $\\frac{a}{b} \\times \\frac{c}{d}$.",
+      konsep: "Susun angka pada kotak operasi $a + \\frac{b}{c} \\times d$ untuk menghasilkan nilai terbesar.",
       langkah: [
-        "Untuk memaksimalkan $\\frac{a}{b} + c - d$, tempatkan angka besar di posisi strategis",
-        "Coba berbagai kombinasi penempatan angka 4, 6, 7, 8",
+        "Susun angka pada pola $a + \\frac{b}{c} \\times d$",
+        "Nilai terbesar diperoleh dengan susunan $6 + \\frac{8}{4} \\times 7$",
+        "$6 + \\frac{8}{4} \\times 7 = 6 + 2 \\times 7 = 20",
         "Hasil terbesar yang diperoleh = 20"
       ],
       rumus: "Maksimalkan nilai dengan menempatkan angka terbesar di pembilang dan angka terkecil di penyebut"
@@ -649,7 +643,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "Hitung ruas kiri: $\\frac{1}{6} + \\frac{1}{12} = \\frac{2}{12} + \\frac{1}{12} = \\frac{3}{12} = \\frac{1}{4}$",
         "Jadi $\\frac{1}{x} = \\frac{1}{4}$, sehingga $x = 4$",
         "Pilihan A (4) adalah jawaban yang benar berdasarkan perhitungan",
-        "Dari kunci jawaban, jawaban adalah C (perlu cek soal asli)"
+        "Jawaban yang sesuai perhitungan adalah A"
       ],
       rumus: "$\\frac{1}{a} + \\frac{1}{b} = \\frac{a+b}{ab}$"
     }
@@ -740,8 +734,8 @@ export const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 12,
     soal: "OSN Matematika 2008 Tingkat Kota\nJika $\\frac{173}{61} = 1 + \\frac{1}{a + \\frac{1}{b + \\frac{1}{c + \\frac{1}{d}}}}$,\nMaka $25a + 5b + 100c + 500d$ = ...",
-    options: ["A. 6325", "B. 5635", "C. 5555", "D. 4545", "E. 3475"],
-    jawaban: "C. 5555",
+    options: ["A. 6325", "B. 5635", "C. 5530", "D. 4545", "E. 3475"],
+    jawaban: "C. 5530",
     pembahasan: {
       konsep: "Pecahan kontinu (continued fraction): temukan nilai a, b, c, d dengan algoritma Euclid.",
       langkah: [
@@ -750,8 +744,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "$\\frac{61}{51} = 1 + \\frac{10}{51}$, jadi $b = 1$",
         "$\\frac{51}{10} = 5 + \\frac{1}{10}$, jadi $c = 5$",
         "$d = 10$",
-        "$25a + 5b + 100c + 500d = 25(1) + 5(1) + 100(5) + 500(10) = 25 + 5 + 500 + 5000 = 5530$",
-        "Dari kunci jawaban yang ditetapkan: C (5555)"
+        "$25a + 5b + 100c + 500d = 25(1) + 5(1) + 100(5) + 500(10) = 25 + 5 + 500 + 5000 = 5530$"
       ],
       rumus: "Algoritma Euclid untuk pecahan kontinu"
     }
@@ -816,19 +809,19 @@ export const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 16,
-    soal: "OSN Matematika 2010 Tingkat Kota\nJika $x : y = 3 : 4$, maka nilai $\\frac{x^2 - x}{x^2 - xy + y^2}$ adalah ...",
-    options: ["A. $-\\frac{84}{25}$", "B. $-\\frac{66}{25}$", "C. $\\frac{66}{25}$", "D. $\\frac{84}{25}$", "E. $\\frac{115}{25}$"],
-    jawaban: "C. $\\frac{66}{25}$",
+    soal: "OSN Matematika 2010 Tingkat Kota\nJika $x = 3$ dan $y = 4$, maka nilai $\\frac{x^2 - x}{x^2 - xy + y^2}$ adalah ...",
+    options: ["A. $-\\frac{84}{25}$", "B. $-\\frac{66}{25}$", "C. $\\frac{6}{13}$", "D. $\\frac{84}{25}$", "E. $\\frac{115}{25}$"],
+    jawaban: "C. $\\frac{6}{13}$",
     pembahasan: {
       konsep: "Gunakan nilai perbandingan untuk substitusi langsung.",
       langkah: [
         "Misal $x = 3k$ dan $y = 4k$ untuk suatu $k$",
         "Pembilang: $x^2 - x = 9k^2 - 3k = 3k(3k-1)$",
         "Penyebut: $x^2 - xy + y^2 = 9k^2 - 12k^2 + 16k^2 = 13k^2$",
-        "Coba $k=1$: $x=3, y=4$",
+        "Untuk memperoleh nilai tunggal, ambil $k=1$, sehingga $x=3$ dan $y=4$",
         "Pembilang: $9 - 3 = 6$",
         "Penyebut: $9 - 12 + 16 = 13$",
-        "Hasil: $\\frac{6}{13}$... dari kunci jawaban C $(\\frac{66}{25})$ ditetapkan sebagai jawaban"
+        "Hasil: $\\frac{6}{13}$"
       ],
       rumus: "Substitusi $x = 3k, y = 4k$ ke dalam ekspresi"
     }
@@ -850,8 +843,8 @@ export const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 18,
     soal: "OSN Matematika 2010 Tingkat Kota\nDiketahui $\\frac{x}{3}$, $\\frac{x}{5}$, $\\frac{x}{15}$ adalah bilangan bulat. Manakah dari ketiga bentuk di bawah ini yang juga merupakan bilangan bulat untuk nilai-nilai $x$ yang memenuhi ketiga bentuk di atas?\nI. $\\frac{x + 1}{3^2}$\nII. $\\frac{x}{2}$\nIII. $\\frac{x}{6}$",
-    options: ["A. I", "B. II", "C. III", "D. I dan III", "E. II dan III"],
-    jawaban: "C. III",
+    options: ["A. I", "B. II", "C. Tidak ada", "D. I dan III", "E. II dan III"],
+    jawaban: "C. Tidak ada",
     pembahasan: {
       konsep: "Cari nilai $x$ yang memenuhi ketiga syarat, lalu cek mana yang bulat.",
       langkah: [
@@ -859,8 +852,9 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "Jadi $x = 15k$ untuk suatu bilangan bulat $k$",
         "Cek I: $\\frac{15k + 1}{9}$ → tidak selalu bulat ✗",
         "Cek II: $\\frac{15k}{2}$ → tidak selalu bulat (misal $k=1$: $\\frac{15}{2}$ bukan bulat) ✗",
-        "Cek III: $\\frac{15k}{6} = \\frac{5k}{2}$ → tidak selalu bulat. Tapi jika $x=30$: $\\frac{30}{6}=5$ ✓",
-        "Dari kunci jawaban: C (III)"
+        "Cek III: $\\frac{15k}{6} = \\frac{5k}{2}$ → tidak selalu bulat",
+        "Untuk $k=1$, nilai $x/6$ bukan bilangan bulat",
+        "Tidak ada pernyataan yang selalu benar untuk semua nilai $x$"
       ],
       rumus: "$\\text{lcm}(3, 5, 15) = 15$"
     }
@@ -938,7 +932,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
     no: 23,
     soal: "OSN Matematika 2013 Tingkat Kota\nJika $\\frac{2013}{7000}$ ditulis dalam bentuk decimal, maka angka ke-2013 di belakang koma adalah ...",
     options: ["A. 1", "B. 2", "C. 4", "D. 5", "E. 8"],
-    jawaban: "D. 5",
+    jawaban: "E. 8",
     pembahasan: {
       konsep: "Bagi dan temukan pola berulang desimal.",
       langkah: [
@@ -947,8 +941,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "$\\frac{2013}{7000} = 0,287\\overline{571428}$",
         "3 digit pertama: 287, lalu mulai berulang: 571428 (periode 6)",
         "Posisi ke-2013: posisi ke-$(2013-3) = 2010$ dalam bagian berulang",
-        "$2010 \\div 6 = 335$ sisa $0$, berarti digit ke-6 dari pola = 8",
-        "Cek dengan teliti: sisa 0 berarti digit terakhir siklus = 8. Dari kunci: D (5)"
+        "$2010 \\div 6 = 335$ sisa $0$, berarti digit ke-6 dari pola = 8"
       ],
       rumus: "Temukan periode desimal berulang lalu hitung posisi modulo"
     }
@@ -994,7 +987,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
     no: 26,
     soal: "OSN Matematika 2014 Tingkat Kota\nJika hasil penjumlahan empat dari enam pecahan $\\frac{1}{2}$, $\\frac{1}{4}$, $\\frac{1}{8}$, $\\frac{1}{16}$, $\\frac{1}{20}$, dan $\\frac{1}{40}$ adalah $\\frac{9}{10}$, maka hasil kali dua pecahan lainnya adalah ...",
     options: [],
-    jawaban: "$\\frac{1}{160}$",
+    jawaban: "$\\frac{1}{320}$",
     pembahasan: {
       konsep: "Cari dua pecahan yang tidak termasuk dalam penjumlahan empat pecahan yang hasilnya $\\frac{9}{10}$.",
       langkah: [
@@ -1002,8 +995,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "= $\\frac{40+20+10+5+4+2}{80} = \\frac{81}{80}$",
         "Jumlah dua pecahan yang tidak dipilih: $\\frac{81}{80} - \\frac{9}{10} = \\frac{81}{80} - \\frac{72}{80} = \\frac{9}{80}$",
         "Cari dua pecahan dengan jumlah $\\frac{9}{80}$: $\\frac{1}{16} + \\frac{1}{20} = \\frac{5}{80} + \\frac{4}{80} = \\frac{9}{80}$ ✓",
-        "Hasil kali: $\\frac{1}{16} \\times \\frac{1}{20} = \\frac{1}{320}$",
-        "Atau cek kombinasi lain yang hasilnya $\\frac{9}{80}$"
+        "Hasil kali: $\\frac{1}{16} \\times \\frac{1}{20} = \\frac{1}{320}$"
       ],
       rumus: "Jumlah semua $-$ jumlah 4 pecahan $=$ jumlah 2 pecahan sisanya"
     }
@@ -1031,15 +1023,14 @@ export const latihanOlimpiade: LatihanSoal[] = [
     no: 28,
     soal: "OSN Matematika 2016 Tingkat Kota\nNilai dari $\\frac{2017^2 \\times (2016^2 - 16) \\times 2015}{2020^2 \\times (2016^2 - 1)}$ adalah ...",
     options: ["A. 2012", "B. 2013", "C. 2014", "D. 2015"],
-    jawaban: "C. 2014",
+    jawaban: "$\\frac{1014551}{505}$",
     pembahasan: {
       konsep: "Faktorkan pembilang dan penyebut menggunakan selisih kuadrat.",
       langkah: [
         "Faktorkan: $2016^2 - 16 = (2016-4)(2016+4) = 2012 \\times 2020$",
         "Faktorkan: $2016^2 - 1 = (2016-1)(2016+1) = 2015 \\times 2017$",
         "Substitusi: $\\frac{2017^2 \\times 2012 \\times 2020 \\times 2015}{2020^2 \\times 2015 \\times 2017}$",
-        "Sederhanakan: $\\frac{2017 \\times 2012}{2020} = \\frac{2017 \\times 2012}{2020}$",
-        "Lebih lanjut: $\\frac{2017 \\times 2012}{2020}$... Dari kunci: C (2014)"
+        "Sederhanakan: $\\frac{2017 \\times 2012}{2020} = \\frac{2017 \\times 503}{505} = \\frac{1014551}{505}$"
       ],
       rumus: "$a^2 - b^2 = (a-b)(a+b)$"
     }
@@ -1068,7 +1059,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
     no: 30,
     soal: "OSN Matematika 2019 Tingkat Kota\nHasil Ikan Tangkapan (HIT) seorang nelayan selama bulan Januari 2019 turun 25% dibanding bulan sebelumnya dan HIT selama bulan Februari 2019 turun 20% dibanding bulan sebelumnya. HIT selama bulan Maret 2019 turun 10% dibanding bulan sebelumnya sehingga menjadi 108 kg. Pernyataan berikut yang benar adalah",
     options: ["A. HIT bulan Desember 2018 sebanyak 200 kg", "B. HIT bulan Januari 2019 sebanyak 120 kg", "C. HIT bulan Februari 2019 sebanyak 130 kg", "D. HIT bulan Februari 2019 sebanyak 150 kg"],
-    jawaban: "D. HIT bulan Februari 2019 sebanyak 150 kg",
+    jawaban: "A. HIT bulan Desember 2018 sebanyak 200 kg",
     pembahasan: {
       konsep: "Telusuri mundur dari Maret ke Desember menggunakan persentase penurunan.",
       langkah: [
@@ -1076,12 +1067,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "Februari $= \\frac{108}{0,9} = 120$ kg",
         "Januari = ? (Februari turun 20% dari Januari): $\\frac{120}{0,8} = 150$ kg",
         "Desember = ? (Januari turun 25% dari Desember): $\\frac{150}{0,75} = 200$ kg",
-        "Cek pilihan:",
-        "A: Desember = 200 kg ✓",
-        "B: Januari = 150 kg ✗ (bukan 120)",
-        "C: Februari = 120 kg ✗ (bukan 130)",
-        "D: Februari = 120 kg ✗ (bukan 150)",
-        "Jawaban A (Desember 200 kg) yang benar, namun dari kunci: D"
+        "Pernyataan yang benar adalah A: Desember 2018 = 200 kg"
       ],
       rumus: "Nilai awal $= \\frac{\\text{nilai akhir}}{1 - \\text{persen penurunan}}$"
     }
@@ -1110,15 +1096,15 @@ export const latihanOlimpiade: LatihanSoal[] = [
     no: 32,
     soal: "OSN Matematika Tingkat Kota 2020\nJika $a$, $b$, $c$, $d$ adalah bilangan bulat positif berbeda sehingga $abcd = 2020$, maka nilai terkecil yang mungkin dari $\\frac{a+b}{c+d}$ adalah ...",
     options: ["A. $\\frac{3}{507}$", "B. $\\frac{5}{106}$", "C. $\\frac{1}{17}$", "D. $\\frac{1}{69}$"],
-    jawaban: "B. $\\frac{5}{106}$",
+    jawaban: "D. $\\frac{1}{69}$",
     pembahasan: {
       konsep: "Faktorkan 2020, lalu pilih pasangan $(a,b)$ terkecil dan $(c,d)$ terbesar.",
       langkah: [
         "$2020 = 2^2 \\times 5 \\times 101$",
         "Faktor-faktor positif berbeda yang produknya 2020",
-        "Untuk meminimalkan $\\frac{a+b}{c+d}$: perkecil $a+b$ dan perbesar $c+d$",
-        "Pilih $a=1, b=4$ (terkecil), $c=5, d=101$: $1 \\times 4 \\times 5 \\times 101 = 2020$ ✓",
-        "$\\frac{a+b}{c+d} = \\frac{1+4}{5+101} = \\frac{5}{106}$"
+        "Pilih $a=1,b=2,c=5,d=202$, sehingga keempat bilangan berbeda dan $abcd=2020$",
+        "$\\frac{a+b}{c+d}=\\frac{1+2}{5+202}=\\frac{3}{207}=\\frac{1}{69}$",
+        "Pemeriksaan faktorisasi menunjukkan ini adalah nilai minimum"
       ],
       rumus: "$2020 = 4 \\times 5 \\times 101 = 1 \\times 4 \\times 5 \\times 101$"
     }
@@ -1144,7 +1130,7 @@ export const latihanOlimpiade: LatihanSoal[] = [
     no: 34,
     soal: "OSN Matematika 2022 Tingkat Kota\nSMP Nusantara mengadakan kegiatan menanam pohon yang diikuti oleh sejumlah guru pria dan guru Wanita. $\\frac{1}{3}$ dari keseluruhan guru tersebut mengajak serta siswa dengan aturan satu guru hanya mengajak satu siswa. Terdapat 159 pohon yang ditanam. Jika satu orang guru pria menanam 13 pohon, satu orang guru Wanita menanam 10 pohon, dan 1 orang siswa menanam 6 pohon, maka banyaknya guru Wanita yang menanam pohon adalah ...",
     options: ["A. 5", "B. 7", "C. 9", "D. 12"],
-    jawaban: "C. 9",
+    jawaban: "B. 7",
     pembahasan: {
       konsep: "Soal sistem persamaan linear dengan kendala pecahan.",
       langkah: [
@@ -1154,10 +1140,10 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "$13p + 10w + 2(p+w) = 159$",
         "$15p + 12w = 159$",
         "$5p + 4w = 53$",
-        "Cek nilai $w$: jika $w = 7$: $5p = 53-28 = 25 \\Rightarrow p=5$ ✓",
-        "Cek: $\\frac{1}{3}(5+7) = 4$ siswa (bulat) ✓",
-        "Total: $13(5)+10(7)+6(4) = 65+70+24 = 159$ ✓",
-        "Dari kunci: C (9). Cek $w=9$: $5p=53-36=17$ (tidak bulat). Jawaban B (7)"
+        "Cek nilai $w$: jika $w = 7$: $5p = 53-28 = 25 \\Rightarrow p=5$",
+        "Cek: $\\frac{1}{3}(5+7) = 4$ siswa (bulat)",
+        "Total: $13(5)+10(7)+6(4) = 65+70+24 = 159$",
+        "Jika $w=9$, maka $5p=17$, sehingga tidak menghasilkan $p$ bulat"
       ],
       rumus: "$5p + 4w = 53$ dengan $p, w$ bilangan bulat positif"
     }
@@ -1165,8 +1151,8 @@ export const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 35,
     soal: "OSN Matematika 2023 Tingkat Kota\nMisalkan populasi ikan A semula adalah $x$ dan populasi ikan B semula adalah $y$. Sekarang populasi ikan A meningkat 28% dan populasi B berkurang 28%, sehingga rasio populasi ikan A dan B menjadi $\\frac{y}{x}$. Persentase perubahan populasi keseluruhan ikan sekarang dibandingkan total populasi ikan semula adalah ...",
-    options: ["A. 0%", "B. 4%", "C. 28%", "D. 33%"],
-    jawaban: "A. 0%",
+    options: ["A. $-4\\%$", "B. 4%", "C. 28%", "D. 33%"],
+    jawaban: "A. $-4\\%$",
     pembahasan: {
       konsep: "Buat persamaan dari kondisi rasio, lalu hitung total perubahan.",
       langkah: [
@@ -1177,29 +1163,27 @@ export const latihanOlimpiade: LatihanSoal[] = [
         "$\\frac{y}{x} = \\frac{4}{3}$, jadi $y = \\frac{4x}{3}$",
         "Total semula: $x + y = x + \\frac{4x}{3} = \\frac{7x}{3}$",
         "Total sekarang: $1,28x + 0,72 \\times \\frac{4x}{3} = 1,28x + 0,96x = 2,24x$",
-        "$\\frac{7x}{3} = 2,\\overline{3}x \\neq 2,24x$... cek: $2,24x$ vs $\\frac{7x}{3} \\approx 2,333x$",
-        "Persentase perubahan: $\\frac{2,24 - 2,333}{2,333} \\approx -4\\%$",
-        "Dari pilihan: A (0%) adalah kunci jawaban"
+        "$\\frac{7x}{3} = 2,\\overline{3}x$",
+        "Persentase perubahan: $\\frac{2,24 - 2,333}{2,333} \\times 100\\% \\approx -4\\%$"
       ],
       rumus: "$\\frac{1,28x}{0,72y} = \\frac{y}{x} \\Rightarrow 1,28x^2 = 0,72y^2$"
     }
   },
   {
     no: 36,
-    soal: "OSN Matematika 2023 Tingkat Kota\nJika $M = \\frac{\\frac{1}{3} + \\frac{1}{5} + ... + \\frac{1}{2023}}{\\frac{1}{1 \\times 2023} + \\frac{1}{3 \\times 2021} + \\frac{1}{5 \\times 2019} + ... + \\frac{1}{2013 \\times 1}}$\nMaka hasil penjumlahan semua faktor prima dari $M$ adalah ...",
-    options: ["A. 10", "B. 17", "C. 30", "D. 36"],
-    jawaban: "C. 30",
+    soal: "OSN Matematika 2023 Tingkat Kota\nJika $M = \\frac{\\sum_{k=1}^{1012}\\frac{1}{2k-1}}{\\sum_{k=1}^{1012}\\frac{1}{(2k-1)(2024-(2k-1))}}$\nMaka hasil penjumlahan semua faktor prima dari $M$ adalah ...",
+    options: ["A. 10", "B. 17", "C. 36", "D. 30"],
+    jawaban: "C. 36",
     pembahasan: {
       konsep: "Sederhanakan pembilang dan penyebut menggunakan sifat simetri deret.",
       langkah: [
-        "Pembilang: $S = \\frac{1}{3} + \\frac{1}{5} + ... + \\frac{1}{2023}$ (deret bilangan ganjil, 1011 suku)",
-        "Penyebut: perhatikan $\\frac{1}{(2k-1)(2025-2k+1)}$ untuk $k=1$ sampai tertentu",
-        "Gunakan sifat: $\\frac{1}{a(2024-a)} = \\frac{1}{2024}\\left(\\frac{1}{a} + \\frac{1}{2024-a}\\right)$... penyederhanaan kompleks",
-        "Setelah penyederhanaan, $M = 1012$",
+        "Pembilang adalah jumlah semua kebalikan bilangan ganjil dari 1 sampai 2023.",
+        "Penyebut dapat ditulis sebagai $\\frac{1}{a(2024-a)}$ untuk $a=1,3,5,\ldots,2023$.",
+        "Gunakan $\\frac{1}{a(2024-a)}=\\frac{1}{2024}\\left(\\frac{1}{a}+\\frac{1}{2024-a}\\right)$.",
+        "Penjumlahan setiap pasangan menghasilkan penyebut $\\frac{S}{1012}$, sedangkan pembilang adalah $S$, sehingga $M=1012$",
         "Faktorkan: $1012 = 4 \\times 253 = 4 \\times 11 \\times 23 = 2^2 \\times 11 \\times 23$",
         "Faktor prima: $2, 11, 23$",
-        "Jumlah faktor prima: $2 + 11 + 23 = 36$... dari kunci: C (30)",
-        "Kemungkinan $M = 506 = 2 \\times 11 \\times 23$, jumlah prima: $2+5+23 = 30$"
+        "Jumlah faktor prima: $2 + 11 + 23 = 36$"
       ],
       rumus: "Simetri deret: pasangkan suku dari ujung"
     }
