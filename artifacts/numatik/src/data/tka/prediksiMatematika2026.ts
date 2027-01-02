@@ -60,7 +60,7 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
         ["Raka", "48 − 3×6 + 72/8 = 45×6 + 9 = 270 + 9 = 279"],
         ["Sinta", "48 − 3×6 + 72/8 = 48 − 18 + 9 = 30 + 9 = 39"],
         ["Tono", "48 − 3×6 + 72/8 = 48 − 18 + 9 = 48 − 27 = 21"],
-        ["Wulan", "48 − 3×6 + 72/8 = 48 − 18 + 72/8 = 30 + 72/8 = 12,75"],
+        ["Wulan", "48 − 3×6 + 72/8 = 48 − 18 + 72/8 = 30 + 9 = 39"],
       ],
     },
   },
@@ -246,7 +246,7 @@ export const tkaPrediksiMatematika2026Questions: TkaPredictionQuestion[] = [
       "Nilai a = −3.",
       "Nilai b = −4.",
       "Rumus fungsi f(x) = 3x + 4.",
-      "Nilai m = −5.",
+      "Nilai m (gradien) = −5.",
     ],
     answer: 1,
     explanation:
