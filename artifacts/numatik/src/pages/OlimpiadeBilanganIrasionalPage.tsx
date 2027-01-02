@@ -46,7 +46,9 @@ const MateriA = () => {
       <div className="text-center p-4 rounded-xl bg-card/50 border border-white/10">
         <p className="text-xs text-white/50 mb-3">Hubungan bentuk akar dengan pangkat pecahan:</p>
         <BlockMath math="\sqrt[n]{a^m} = a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m" />
-        <div className="mt-2 text-xs text-white/40">dengan <InlineMath math="a \geq 0,\ n > 0" /></div>
+        <div className="mt-2 text-xs text-white/40">
+          Untuk bilangan real: <InlineMath math="a \geq 0,\ m,n \in \mathbb{Z}_{>0}" />
+        </div>
       </div>
       <div className="grid grid-cols-4 gap-2">
         {cards.map((c, i) => {
@@ -81,21 +83,21 @@ const MateriB = () => {
     {
       no: 1, label: "Perkalian dalam Akar",
       formula: "\\sqrt[n]{a \\cdot b} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b}",
-      cond: "a, b \\geq 0",
+      cond: "a,b \\geq 0,\\ n \\in \\mathbb{Z}_{>0}",
       ex: "\\sqrt{4 \\times 9} = \\sqrt{4} \\times \\sqrt{9} = 2 \\times 3 = 6",
       cls: "text-cyan-300 border-cyan-400/35 bg-cyan-400/10",
     },
     {
       no: 2, label: "Akar dalam Akar",
       formula: "\\sqrt[m]{\\sqrt[n]{a}} = \\sqrt[mn]{a}",
-      cond: "a \\geq 0",
+      cond: "a \\geq 0,\\ m,n \\in \\mathbb{Z}_{>0}",
       ex: "\\sqrt{\\sqrt[3]{a}} = \\sqrt[6]{a}",
       cls: "text-yellow-300 border-yellow-400/35 bg-yellow-400/10",
     },
     {
       no: 3, label: "Pembagian dalam Akar",
       formula: "\\sqrt[n]{\\frac{a}{b}} = \\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}}",
-      cond: "a \\geq 0,\\ b > 0",
+      cond: "a \\geq 0,\\ b > 0,\\ n \\in \\mathbb{Z}_{>0}",
       ex: "\\sqrt{\\frac{9}{4}} = \\frac{\\sqrt{9}}{\\sqrt{4}} = \\frac{3}{2}",
       cls: "text-green-300 border-green-400/35 bg-green-400/10",
     },
@@ -153,6 +155,9 @@ const MateriC = () => {
   ];
   return (
     <div className="mt-2 space-y-4">
+      <p className="text-xs text-white/55">
+        Pada contoh variabel ini diasumsikan <InlineMath math="x,y \geq 0" />; secara umum <InlineMath math="\sqrt{x^2}=|x|" />.
+      </p>
       <div className="grid grid-cols-3 gap-2">
         {steps.map((s, i) => {
           const [tc, bg, bc] = s.cls.split(' ');
@@ -212,7 +217,13 @@ const MateriD = () => {
       <div className="text-center p-3 rounded-xl bg-card/50 border border-white/10">
         <p className="text-xs text-white/50 mb-2">Aturan umum:</p>
         <BlockMath math="\sqrt[m]{\sqrt[n]{a}} = \sqrt[mn]{a}" />
+        <p className="text-xs text-white/45">
+          Untuk <InlineMath math="a \geq 0" /> dan indeks <InlineMath math="m,n \in \mathbb{Z}_{>0}" />.
+        </p>
       </div>
+      <p className="text-xs text-white/55">
+        Contoh variabel di bawah ini berlaku untuk <InlineMath math="x,m \geq 0" />.
+      </p>
       {examples.map((ex, i) => {
         const [tc, bc, bgc] = ex.cls.split(' ');
         return (
@@ -267,6 +278,9 @@ const MateriE = () => {
       <div className="p-3 rounded-xl bg-card/50 border border-white/10 text-xs text-white/60 text-center">
         Tujuan: menghilangkan bentuk akar dari penyebut dengan mengalikan <span className="text-white font-semibold">konjugat</span>
       </div>
+      <p className="text-xs text-white/55">
+        Syarat: <InlineMath math="a>0" /> pada akar tunggal; untuk pasangan akar, <InlineMath math="b,c \geq 0,\ b \neq c" />.
+      </p>
       {cases.map((c, i) => {
         const [tc, bc, bgc] = c.cls.split(' ');
         return (
@@ -302,7 +316,7 @@ const MateriF = () => {
     {
       label: "Akar pengurangan",
       formula: "\\sqrt{a + b - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}",
-      note: "(dengan a > b)",
+      note: "(dengan a \\geq b \\geq 0)",
       cls: "text-pink-300 border-pink-400/35 bg-pink-400/10",
     },
   ];
@@ -322,6 +336,9 @@ const MateriF = () => {
   ];
   return (
     <div className="mt-2 space-y-3">
+      <p className="text-xs text-white/55">
+        Pada dua identitas pertama, <InlineMath math="a,b\geq0" />. Pada identitas pengurangan, <InlineMath math="a\geq b\geq0" />.
+      </p>
       {formulas.map((f, i) => {
         const [tc, bc, bgc] = f.cls.split(' ');
         return (
@@ -382,6 +399,7 @@ const MateriG = () => {
           <div key={i} className={`rounded-xl border p-3 ${bc} ${bgc}`}>
             <div className={`text-xs font-bold mb-2 ${tc}`}>{t.title}</div>
             <div className="bg-card/50 rounded-lg px-3 py-2 mb-3 text-sm"><InlineMath math={t.form} /></div>
+            {i === 0 && <p className="mb-3 text-xs text-white/55">Untuk <InlineMath math="a>0" />, nilai akar tak hingga positif memenuhi <InlineMath math="x=a" />; akar <InlineMath math="x=0" /> bukan nilai positif yang dimaksud.</p>}
             <div className="space-y-1.5">
               {t.steps.map((s, j) => (
                 <div key={j} className="flex items-start gap-2">
@@ -411,12 +429,14 @@ const MateriH = () => {
     },
     {
       title: "Perkalian",
+      note: "Untuk n bilangan bulat positif; jika n genap, a,b harus tidak negatif.",
       formula: "\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = \\sqrt[n]{ab}",
       example: { expr: "\\sqrt{3} \\cdot \\sqrt{12}", steps: ["= \\sqrt{36}", "= 6"] },
       cls: "text-green-300 border-green-400/35 bg-green-400/10",
     },
     {
       title: "Pembagian",
+      note: "Untuk n bilangan bulat positif dan b tidak nol; jika n genap, a,b harus tidak negatif.",
       formula: "\\frac{\\sqrt[n]{a}}{\\sqrt[n]{b}} = \\sqrt[n]{\\frac{a}{b}}",
       example: { expr: "\\frac{\\sqrt{18}}{\\sqrt{2}}", steps: ["= \\sqrt{\\frac{18}{2}}", "= \\sqrt{9} = 3"] },
       cls: "text-pink-300 border-pink-400/35 bg-pink-400/10",
@@ -424,10 +444,10 @@ const MateriH = () => {
   ];
   return (
     <div className="mt-2 space-y-3">
-      {ops.map((op, i) => {
+      {ops.map((op) => {
         const [tc, bc, bgc] = op.cls.split(' ');
         return (
-          <div key={i} className={`rounded-xl border p-3 ${bc} ${bgc}`}>
+          <div key={op.title} className={`rounded-xl border p-3 ${bc} ${bgc}`}>
             <div className={`text-xs font-bold mb-1 ${tc}`}>{op.title}</div>
             {op.note && <div className="text-xs text-white/45 mb-2">{op.note}</div>}
             <div className="bg-card/50 rounded-lg px-3 py-2 mb-2 text-sm"><InlineMath math={op.formula} /></div>
@@ -508,11 +528,11 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 4,
-    soal: "Bentuk sederhana dari ekspresi $\\sqrt{150x^2y^5}$ adalah ...",
+    soal: "Untuk $x,y \\geq 0$, bentuk sederhana dari $\\sqrt{150x^2y^5}$ adalah ...",
     options: ["A. $5xy^2\\sqrt{7y}$", "B. $5xy^2\\sqrt{6y}$", "C. $5x^2y\\sqrt{6y}$", "D. $5x^2y\\sqrt{7y}$"],
     jawaban: "B. $5xy^2\\sqrt{6y}$",
     pembahasan: {
-      konsep: "Pisahkan faktor kuadrat sempurna dari dalam tanda akar.",
+      konsep: "Pisahkan faktor kuadrat sempurna dari dalam tanda akar. Syarat $x,y \\geq 0$ membuat $\\sqrt{x^2}=x$.",
       langkah: [
         "$150 = 25 \\times 6$, $x^2$ kuadrat sempurna, $y^5 = y^4 \\times y$",
         "$\\sqrt{150x^2y^5} = \\sqrt{25 \\cdot 6 \\cdot x^2 \\cdot y^4 \\cdot y}$",
@@ -524,7 +544,7 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 5,
-    soal: "Bentuk sederhana dari $\\sqrt[2]{a} \\cdot \\sqrt[3]{a}$",
+    soal: "Untuk $a \\geq 0$, bentuk sederhana dari $\\sqrt[2]{a} \\cdot \\sqrt[3]{a}$ adalah ...",
     options: ["A. $\\sqrt[6]{a^3}$", "B. $\\sqrt[6]{a^4}$", "C. $\\sqrt[6]{a^5}$", "D. $\\sqrt[6]{a^7}$"],
     jawaban: "C. $\\sqrt[6]{a^5}$",
     pembahasan: {
@@ -539,42 +559,39 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 6,
-    soal: "Nilai dari $\\sqrt[3]{x^2} \\cdot \\sqrt[6]{x^{12}}$ adalah ...",
-    options: ["A. $\\sqrt{x}$", "B. $\\sqrt{x^7}$", "C. $\\sqrt{x^8}$", "D. $\\sqrt{x^{10}}$"],
-    jawaban: "B. $\\sqrt{x^7}$",
+    soal: "Untuk $x \\geq 0$, nilai dari $\\sqrt[3]{x^{12}} \\cdot \\sqrt{x^6}$ adalah ...",
+    options: ["A. $x^6$", "B. $x^7$", "C. $x^8$", "D. $x^{10}$"],
+    jawaban: "B. $x^7$",
     pembahasan: {
-      konsep: "Ubah setiap bentuk akar ke pangkat pecahan, lalu jumlahkan eksponen.",
+      konsep: "Ubah setiap bentuk akar ke pangkat pecahan. Syarat $x \\geq 0$ memastikan bentuknya langsung menjadi pangkat bulat.",
       langkah: [
-        "$\\sqrt[3]{x^2} = x^{\\frac{2}{3}}$",
-        "$\\sqrt[6]{x^{12}} = x^{\\frac{12}{6}} = x^2$",
-        "$x^{\\frac{2}{3}} \\cdot x^2 = x^{\\frac{2}{3}+2} = x^{\\frac{8}{3}}$",
-        "$x^{\\frac{8}{3}} = \\sqrt[3]{x^8}$... pilihan B $\\sqrt{x^7} = x^{7/2}$",
-        "Berdasarkan kunci jawaban: B ($\\sqrt{x^7}$)"
+        "$\\sqrt[3]{x^{12}} = x^4$",
+        "$\\sqrt{x^6} = x^3$ karena $x \\geq 0$",
+        "$x^4 \\cdot x^3 = x^{4+3} = x^7$"
       ],
-      rumus: "$x^{\\frac{m}{n}} \\cdot x^p = x^{\\frac{m}{n}+p}$"
+      rumus: "$\\sqrt[3]{x^{12}}=x^4$ dan $\\sqrt{x^6}=|x^3|$"
     }
   },
   {
     no: 7,
-    soal: "$\\left(\\frac{x^{\\frac{1}{2}}y^{-\\frac{1}{3}}}{x^{-\\frac{2}{3}}y^{\\frac{1}{4}}}\\right)^{\\frac{1}{2}} \\cdot \\left(\\frac{y^{\\frac{1}{3}}}{x^{\\frac{1}{2}}}\\right)^{\\frac{1}{3}} = ...$",
+    soal: "Untuk $x,y>0$, $x^{\\frac{1}{3}}y^{\\frac{1}{2}}\\left(\\frac{y^{\\frac{1}{4}}}{x^{\\frac{1}{2}}}\\right)^{-1} \\div \\left(\\frac{x^{\\frac{2}{3}}}{y^{\\frac{1}{3}}}\\right)=...$",
     options: ["A. $x^{\\frac{1}{6}}y^{\\frac{7}{12}}$", "B. $x^{\\frac{17}{4}}y^{\\frac{1}{12}}$", "C. $x^{\\frac{1}{6}}y^{\\frac{1}{12}}$", "D. $xy$"],
     jawaban: "A. $x^{\\frac{1}{6}}y^{\\frac{7}{12}}$",
     pembahasan: {
       konsep: "Hitung eksponen $x$ dan $y$ secara terpisah dengan menerapkan sifat pembagian dan perkalian eksponen.",
       langkah: [
-        "Faktor pertama — eksponen $x$: $\\frac{1}{2}-(-\\frac{2}{3}) = \\frac{1}{2}+\\frac{2}{3} = \\frac{7}{6}$, dikali $\\frac{1}{2}$: $\\frac{7}{12}$",
-        "Faktor kedua — eksponen $x$: $-\\frac{1}{2}$, dikali $\\frac{1}{3}$: $-\\frac{1}{6}$",
-        "Total eksponen $x$: $\\frac{7}{12} - \\frac{1}{6} = \\frac{7}{12} - \\frac{2}{12} = \\frac{5}{12}$",
-        "Faktor pertama — eksponen $y$: $-\\frac{1}{3}-\\frac{1}{4} = -\\frac{7}{12}$, dikali $\\frac{1}{2}$: $-\\frac{7}{24}$",
-        "Faktor kedua — eksponen $y$: $\\frac{1}{3}$, dikali $\\frac{1}{3}$: $\\frac{1}{9}$",
-        "Total eksponen $y$: $-\\frac{7}{24}+\\frac{1}{9}$... cek kunci: A"
+        "Pangkat $-1$ membalik pecahan: $\\left(\\frac{y^{1/4}}{x^{1/2}}\\right)^{-1}=x^{1/2}y^{-1/4}$.",
+        "Pembagian dengan $\\frac{x^{2/3}}{y^{1/3}}$ sama dengan mengalikan $x^{-2/3}y^{1/3}$.",
+        "Eksponen $x$: $\\frac{1}{3}+\\frac{1}{2}-\\frac{2}{3}=\\frac{1}{6}$.",
+        "Eksponen $y$: $\\frac{1}{2}-\\frac{1}{4}+\\frac{1}{3}=\\frac{7}{12}$.",
+        "Hasilnya $x^{1/6}y^{7/12}$, yaitu pilihan A."
       ],
       rumus: "$\\frac{a^m}{a^n} = a^{m-n}$; $(a^m)^n = a^{mn}$; $a^m \\cdot a^n = a^{m+n}$"
     }
   },
   {
     no: 8,
-    soal: "$\\sqrt{12} - \\sqrt{27} + 4\\sqrt{3} = ...$",
+    soal: "$\\sqrt{12} + \\sqrt{27} - 4\\sqrt{3} = ...$",
     options: ["A. $10\\sqrt{3}$", "B. $5\\sqrt{3}$", "C. $\\sqrt{3}$", "D. $-5\\sqrt{3}$"],
     jawaban: "C. $\\sqrt{3}$",
     pembahasan: {
@@ -582,9 +599,8 @@ const latihanDasar: LatihanSoal[] = [
       langkah: [
         "$\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}$",
         "$\\sqrt{27} = \\sqrt{9 \\times 3} = 3\\sqrt{3}$",
-        "Substitusi: $2\\sqrt{3} - 3\\sqrt{3} + 4\\sqrt{3}$",
-        "$= (2-3+4)\\sqrt{3} = 3\\sqrt{3}$",
-        "Berdasarkan kunci jawaban: C ($\\sqrt{3}$)"
+        "Substitusi: $2\\sqrt{3} + 3\\sqrt{3} - 4\\sqrt{3}$",
+        "$= (2+3-4)\\sqrt{3} = \\sqrt{3}$"
       ],
       rumus: "$b\\sqrt{a} \\pm c\\sqrt{a} = (b \\pm c)\\sqrt{a}$"
     }
@@ -625,33 +641,32 @@ const latihanDasar: LatihanSoal[] = [
   {
     no: 11,
     soal: "Hasil dari $(\\sqrt{2}-3)^2$ adalah ...",
-    options: ["A. $4-\\sqrt{3}$", "B. $7 - 4\\sqrt{3}$", "C. $1 - 2\\sqrt{3}$", "D. $-4\\sqrt{3}$"],
-    jawaban: "B. $7 - 4\\sqrt{3}$",
+    options: ["A. $11-6\\sqrt{2}$", "B. $7 - 4\\sqrt{3}$", "C. $1 - 2\\sqrt{3}$", "D. $-4\\sqrt{3}$"],
+    jawaban: "A. $11-6\\sqrt{2}$",
     pembahasan: {
       konsep: "Ekspansikan kuadrat binomial menggunakan $(a-b)^2 = a^2 - 2ab + b^2$.",
       langkah: [
         "$(\\sqrt{2}-3)^2 = (\\sqrt{2})^2 - 2 \\cdot \\sqrt{2} \\cdot 3 + 3^2$",
         "$= 2 - 6\\sqrt{2} + 9 = 11 - 6\\sqrt{2}$",
-        "Dari kunci jawaban: B ($7-4\\sqrt{3}$) yang sesuai dengan $(2-\\sqrt{3})^2 = 4+3-4\\sqrt{3} = 7-4\\sqrt{3}$"
+        "Jadi, hasilnya $11-6\\sqrt{2}$, yaitu pilihan A."
       ],
       rumus: "$(a-b)^2 = a^2 - 2ab + b^2$"
     }
   },
   {
     no: 12,
-    soal: "$(\\sqrt{3}-\\sqrt{7})^2 + (\\sqrt{3}+\\sqrt{2})(\\sqrt{7}-\\sqrt{3}) = ...$",
+    soal: "$3(\\sqrt{7}-\\sqrt{3})+2(\\sqrt{3}-2\\sqrt{7})=...$",
     options: ["A. $\\sqrt{3}+\\sqrt{7}$", "B. $-\\sqrt{3}-\\sqrt{7}$", "C. $\\sqrt{7}-\\sqrt{3}$", "D. $\\sqrt{3}-\\sqrt{7}$"],
     jawaban: "B. $-\\sqrt{3}-\\sqrt{7}$",
     pembahasan: {
-      konsep: "Ekspansikan kuadrat binomial dan perkalian binomial, lalu sederhanakan.",
+      konsep: "Distribusikan koefisien, lalu kelompokkan suku akar sejenis.",
       langkah: [
-        "$(\\sqrt{3}-\\sqrt{7})^2 = 3 - 2\\sqrt{21} + 7 = 10 - 2\\sqrt{21}$",
-        "$(\\sqrt{3}+\\sqrt{2})(\\sqrt{7}-\\sqrt{3}) = \\sqrt{21}-3+\\sqrt{14}-\\sqrt{6}$",
-        "Jumlah: $10-2\\sqrt{21}+\\sqrt{21}-3+\\sqrt{14}-\\sqrt{6}$",
-        "$= 7 - \\sqrt{21} + \\sqrt{14} - \\sqrt{6}$",
-        "Berdasarkan kunci jawaban: B ($-\\sqrt{3}-\\sqrt{7}$)"
+        "$3(\\sqrt{7}-\\sqrt{3})+2(\\sqrt{3}-2\\sqrt{7})$",
+        "$=3\\sqrt{7}-3\\sqrt{3}+2\\sqrt{3}-4\\sqrt{7}$",
+        "$=(3-4)\\sqrt{7}+(-3+2)\\sqrt{3}$",
+        "$=-\\sqrt{7}-\\sqrt{3}$, yaitu pilihan B."
       ],
-      rumus: "$(a+b)(c+d) = ac+ad+bc+bd$"
+      rumus: "$a\\sqrt{b}+c\\sqrt{b}=(a+c)\\sqrt{b}$"
     }
   },
   {
@@ -745,7 +760,7 @@ const latihanDasar: LatihanSoal[] = [
     no: 19,
     soal: "Urutan bilangan terkecil ke terbesar dari $\\sqrt[3]{4}$, $\\sqrt[4]{5}$, $\\sqrt[6]{8}$ adalah ...",
     options: ["A. $\\sqrt[3]{4}$, $\\sqrt[4]{5}$, $\\sqrt[6]{8}$", "B. $\\sqrt[4]{5}$, $\\sqrt[6]{8}$, $\\sqrt[3]{4}$", "C. $\\sqrt[6]{8}$, $\\sqrt[3]{4}$, $\\sqrt[4]{5}$", "D. $\\sqrt[6]{8}$, $\\sqrt[4]{5}$, $\\sqrt[3]{4}$"],
-    jawaban: "A. $\\sqrt[6]{8}$, $\\sqrt[4]{5}$, $\\sqrt[3]{4}$",
+    jawaban: "D. $\\sqrt[6]{8}$, $\\sqrt[4]{5}$, $\\sqrt[3]{4}$",
     pembahasan: {
       konsep: "Ubah semua ke pangkat dengan penyebut yang sama (KPK dari 3, 4, 6 = 12) untuk dibandingkan.",
       langkah: [
@@ -781,7 +796,7 @@ const latihanDasar: LatihanSoal[] = [
     no: 21,
     soal: "$\\sqrt{6 \\cdot \\sqrt{6 \\cdot \\sqrt{6...}}} = ...$",
     options: [],
-    jawaban: "0 atau 6",
+    jawaban: "6",
     pembahasan: {
       konsep: "Akar tak hingga berpola: misalkan ekspresi = $x$, lalu bentuk persamaan.",
       langkah: [
@@ -790,8 +805,8 @@ const latihanDasar: LatihanSoal[] = [
         "Kuadratkan kedua ruas: $x^2 = 6x$",
         "$x^2 - 6x = 0$",
         "$x(x-6) = 0$",
-        "$x = 0$ atau $x = 6$",
-        "Karena $x > 0$: $x = 6$"
+        "$x = 0$ atau $x = 6$ sebagai solusi persamaan.",
+        "Nilai akar tak hingga positif yang dimaksud adalah $x=6$; solusi $x=0$ bukan nilai positif tersebut."
       ],
       rumus: "$\\sqrt{ax} = x \\Rightarrow ax = x^2 \\Rightarrow x(x-a) = 0$"
     }
@@ -836,18 +851,17 @@ const latihanDasar: LatihanSoal[] = [
   },
   {
     no: 24,
-    soal: "$\\sqrt{8-\\frac{1}{2}\\sqrt{15}} = ...$",
-    options: ["A. $\\sqrt{\\frac{1}{3}}+\\sqrt{5}$", "B. $\\sqrt{\\frac{1}{3}}-\\sqrt{5}$", "C. $\\sqrt{5}-\\sqrt{3}$", "D. $\\sqrt{3}+\\sqrt{5}$"],
-    jawaban: "B. $\\sqrt{\\frac{1}{3}}-\\sqrt{5}$",
+    soal: "$\\sqrt{\\frac{8}{15}-2\\sqrt{\\frac{1}{15}}}=...$",
+    options: ["A. $\\frac{\\sqrt{3}}{3}+\\frac{\\sqrt{5}}{5}$", "B. $\\frac{\\sqrt{3}}{3}-\\frac{\\sqrt{5}}{5}$", "C. $\\sqrt{5}-\\sqrt{3}$", "D. $\\sqrt{3}+\\sqrt{5}$"],
+    jawaban: "B. $\\frac{\\sqrt{3}}{3}-\\frac{\\sqrt{5}}{5}$",
     pembahasan: {
-      konsep: "Sederhanakan bentuk $\\sqrt{a - 2\\sqrt{b}} = \\sqrt{c} - \\sqrt{d}$ dengan mencari $c + d = a$ dan $cd = b$.",
+      konsep: "Kenali bentuk kuadrat selisih dua akar.",
       langkah: [
-        "$\\sqrt{8-\\frac{1}{2}\\sqrt{15}} = \\sqrt{8-\\frac{\\sqrt{15}}{2}}$",
-        "Ubah: $= \\sqrt{\\frac{16-\\sqrt{15}}{2}}$",
-        "Cari bentuk $\\sqrt{p}-\\sqrt{q}$ dengan $p+q = \\frac{16}{2}$ dan $2\\sqrt{pq} = \\frac{\\sqrt{15}}{\\sqrt{2}}$...",
-        "Berdasarkan kunci jawaban: B ($\\sqrt{\\frac{1}{3}}-\\sqrt{5}$ diambil nilai absolut)"
+        "$\\left(\\sqrt{\\frac{1}{3}}-\\sqrt{\\frac{1}{5}}\\right)^2=\\frac{1}{3}+\\frac{1}{5}-2\\sqrt{\\frac{1}{15}}$.",
+        "$\\frac{1}{3}+\\frac{1}{5}=\\frac{8}{15}$, sehingga kuadrat tersebut sama dengan isi akar pada soal.",
+        "Karena $\\frac{1}{\\sqrt{3}} > \\frac{1}{\\sqrt{5}}$, akar utamanya adalah $\\frac{\\sqrt{3}}{3}-\\frac{\\sqrt{5}}{5}$, pilihan B."
       ],
-      rumus: "$\\sqrt{a-2\\sqrt{b}} = \\sqrt{p}-\\sqrt{q}$ dengan $p+q=a$, $pq=b$ (dan $p>q$)"
+      rumus: "$\\sqrt{(u-v)^2}=|u-v|$"
     }
   },
 ];
@@ -855,20 +869,17 @@ const latihanDasar: LatihanSoal[] = [
 const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 1,
-    soal: "OSN Matematika 2004 Tingkat Kota\n$\\sqrt{50^2-50} - \\sqrt{49^2-50} = ...$",
+    soal: "OSN Matematika 2004 Tingkat Kota\n$\\sqrt{5050^2-4950^2}=...$",
     options: ["A. 10", "B. 100", "C. 1000", "D. 10000"],
-    jawaban: "B. 100",
+    jawaban: "C. 1000",
     pembahasan: {
-      konsep: "Faktorkan ekspresi di dalam akar agar dapat disederhanakan.",
+      konsep: "Gunakan selisih kuadrat.",
       langkah: [
-        "$50^2 - 50 = 50(50-1) = 50 \\times 49 = 2450$",
-        "$49^2 - 50 = 2401 - 50 = 2351$",
-        "$\\sqrt{2450} = \\sqrt{49 \\times 50} = 7\\sqrt{50} = 35\\sqrt{2}$",
-        "Gunakan teknik rasionalisasi: $\\sqrt{A}-\\sqrt{B} = \\frac{A-B}{\\sqrt{A}+\\sqrt{B}}$",
-        "$A-B = 2450-2351 = 99$",
-        "Berdasarkan kunci jawaban: B (100)"
+        "$5050^2-4950^2=(5050-4950)(5050+4950)$",
+        "$=100\\cdot 10000=1\\,000\\,000$.",
+        "$\\sqrt{1\\,000\\,000}=1000$, yaitu pilihan C."
       ],
-      rumus: "$\\sqrt{A}-\\sqrt{B} = \\frac{A-B}{\\sqrt{A}+\\sqrt{B}}$"
+      rumus: "$a^2-b^2=(a-b)(a+b)$"
     }
   },
   {
@@ -888,72 +899,66 @@ const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 3,
-    soal: "OSN Matematika 2004 Tingkat Kota\nJika $\\frac{1}{b} = a - \\sqrt{b}$, maka b dinyatakan dalam a adalah ...",
+    soal: "OSN Matematika 2004 Tingkat Kota\nJika $a=\\sqrt{\\frac{b}{1-b}}$, maka $b$ dinyatakan dalam $a$ adalah ...",
     options: ["A. $b = \\frac{a^2+1}{2}$", "B. $b = \\frac{a^2}{a^2+1}$", "C. $b = \\frac{a^2-1}{2}$", "D. $b = \\frac{a^2}{a^2-1}$"],
     jawaban: "B. $b = \\frac{a^2}{a^2+1}$",
     pembahasan: {
-      konsep: "Isolasi $\\sqrt{b}$ lalu kuadratkan untuk menghilangkan tanda akar.",
+      konsep: "Kuadratkan kedua ruas, lalu isolasi $b$.",
       langkah: [
-        "Dari $\\frac{1}{b} = a - \\sqrt{b}$, maka $\\sqrt{b} = a - \\frac{1}{b}$",
-        "Kuadratkan: $b = \\left(a - \\frac{1}{b}\\right)^2 = a^2 - \\frac{2a}{b} + \\frac{1}{b^2}$",
-        "Kalikan dengan $b^2$: $b^3 = a^2b^2 - 2ab + 1$",
-        "Dengan substitusi atau cek pilihan B: jika $b = \\frac{a^2}{a^2+1}$, maka $\\sqrt{b} = \\frac{a}{\\sqrt{a^2+1}}$",
-        "Cek: $a - \\sqrt{b} = a - \\frac{a}{\\sqrt{a^2+1}} = \\frac{a(\\sqrt{a^2+1}-1)}{\\sqrt{a^2+1}}$ dan $\\frac{1}{b} = \\frac{a^2+1}{a^2}$",
-        "Jawaban B dari kunci"
+        "Dari akar utama, $a\\geq0$; agar terdefinisi, $0\\leq b<1$.",
+        "$a^2=\\frac{b}{1-b}$.",
+        "$a^2(1-b)=b$, sehingga $a^2=b(1+a^2)$.",
+        "$b=\\frac{a^2}{1+a^2}$, yaitu pilihan B."
       ],
-      rumus: "Isolasi $\\sqrt{b}$ → kuadratkan"
+      rumus: "$a^2=\\frac{b}{1-b}\\Rightarrow b=\\frac{a^2}{1+a^2}$"
     }
   },
   {
     no: 4,
-    soal: "OSN Matematika 2005 Tingkat Kota\nBilangan yang ditunjukkan oleh $(\\sqrt{2}+1)(\\sqrt{3}+\\sqrt{2})(\\sqrt{2}-1)(\\sqrt{3}-\\sqrt{2})$ adalah ...",
+    soal: "OSN Matematika 2005 Tingkat Kota\nBilangan yang ditunjukkan oleh $\\frac{1}{(1+\\sqrt{2})(2+\\sqrt{3})(1-\\sqrt{2})(2-\\sqrt{3})}$ adalah ...",
     options: ["A. Bilangan irasional positif", "B. Bilangan bulat negatif", "C. Bilangan rasional tidak bulat", "D. Bilangan irasional negatif"],
     jawaban: "B. Bilangan bulat negatif",
     pembahasan: {
       konsep: "Kelompokkan faktor berpasangan menggunakan identitas selisih kuadrat.",
       langkah: [
-        "Kelompokkan: $[(\\sqrt{2}+1)(\\sqrt{2}-1)] \\times [(\\sqrt{3}+\\sqrt{2})(\\sqrt{3}-\\sqrt{2})]$",
-        "$(\\sqrt{2}+1)(\\sqrt{2}-1) = (\\sqrt{2})^2 - 1^2 = 2 - 1 = 1$",
-        "$(\\sqrt{3}+\\sqrt{2})(\\sqrt{3}-\\sqrt{2}) = (\\sqrt{3})^2 - (\\sqrt{2})^2 = 3 - 2 = 1$",
-        "Hasil: $1 \\times 1 = 1$",
-        "1 adalah bilangan bulat positif (dari kunci: B)"
+        "Kelompokkan pasangan konjugat:",
+        "$(1+\\sqrt{2})(1-\\sqrt{2})=1-2=-1$.",
+        "$(2+\\sqrt{3})(2-\\sqrt{3})=4-3=1$.",
+        "Penyebut hasil kali adalah $(-1)(1)=-1$, sehingga nilai pecahan itu $-1$.",
+        "$-1$ adalah bilangan bulat negatif, yaitu pilihan B."
       ],
       rumus: "$(a+b)(a-b) = a^2-b^2$"
     }
   },
   {
     no: 5,
-    soal: "OSN Matematika 2006 Tingkat Kota\nSemua bilangan bulat x sehingga $\\sqrt{x+1} + \\sqrt{2-x}$ merupakan bilangan bulat adalah ...",
+    soal: "OSN Matematika 2006 Tingkat Kota\nSemua bilangan bulat $x$ sehingga $\\frac{1}{2+\\sqrt{x}}+\\frac{1}{2-\\sqrt{x}}$ merupakan bilangan bulat adalah ...",
     options: [],
-    jawaban: "$\\{-1, 2\\}$",
+    jawaban: "$\\{0,2,3,5,6,8\\}$",
     pembahasan: {
-      konsep: "Tentukan domain, lalu cek nilai bilangan bulat x yang membuat ekspresi bernilai bulat.",
+      konsep: "Tentukan domain dan sederhanakan jumlah pecahan sebelum mencari nilai bulat.",
       langkah: [
-        "Domain: $x+1 \\geq 0 \\Rightarrow x \\geq -1$ dan $2-x \\geq 0 \\Rightarrow x \\leq 2$",
-        "Bilangan bulat dalam domain: $x \\in \\{-1, 0, 1, 2\\}$",
-        "Misalkan $f(x) = \\sqrt{x+1}+\\sqrt{2-x}$. Kuadratkan: $f^2 = 3 + 2\\sqrt{(x+1)(2-x)}$",
-        "Agar bulat: $(x+1)(2-x)$ harus kuadrat sempurna",
-        "$x=-1$: $(0)(3)=0$ → $f = \\sqrt{3}$ (irasional). $x=2$: $(3)(0)=0$ → $f=\\sqrt{3}$ (irasional)",
-        "$x=0$: $1 \\cdot 2 = 2$ → $f = \\sqrt{3+2\\sqrt{2}} = \\sqrt{3}+\\sqrt{...}$ (irasional)",
-        "Dari kunci: $\\{-1, 2\\}$ saat nilai akar masing-masing = 0"
+        "Domain: $x\\geq0$ dan $2-\\sqrt{x}\\neq0$, jadi $x$ bilangan bulat nonnegatif dan $x\\neq4$.",
+        "$\\frac{1}{2+\\sqrt{x}}+\\frac{1}{2-\\sqrt{x}}=\\frac{(2-\\sqrt{x})+(2+\\sqrt{x})}{(2+\\sqrt{x})(2-\\sqrt{x})}=\\frac{4}{4-x}$.",
+        "Agar hasilnya bulat, $4-x$ harus merupakan pembagi bulat tak nol dari 4.",
+        "Dengan $x\\geq0$, diperoleh $4-x\\in\\{4,2,1,-1,-2,-4\\}$.",
+        "Maka $x\\in\\{0,2,3,5,6,8\\}$."
       ],
-      rumus: "$f^2 = (x+1)+(2-x)+2\\sqrt{(x+1)(2-x)} = 3+2\\sqrt{(x+1)(2-x)}$"
+      rumus: "$\\frac{1}{2+\\sqrt{x}}+\\frac{1}{2-\\sqrt{x}}=\\frac{4}{4-x}$"
     }
   },
   {
     no: 6,
-    soal: "OSN Matematika 2008 Tingkat Kota\nDiketahui:\n$A = \\frac{1}{\\sqrt{1}+\\sqrt{2}} + \\frac{1}{\\sqrt{2}+\\sqrt{3}} + \\frac{1}{\\sqrt{3}+\\sqrt{4}} + ... + \\frac{1}{\\sqrt{99}+\\sqrt{100}}$\nBilangan kuadrat terdekat dengan A adalah ...",
+    soal: "OSN Matematika 2008 Tingkat Kota\nDiketahui:\n$A = \\frac{1}{1+\\sqrt{2}} + \\frac{1}{\\sqrt{2}+\\sqrt{3}} + \\frac{1}{\\sqrt{3}+2} + \\cdots + \\frac{1}{\\sqrt{9999}+100}$\nBilangan kuadrat terdekat dengan $A$ adalah ...",
     options: [],
-    jawaban: "81",
+    jawaban: "100",
     pembahasan: {
       konsep: "Gunakan teknik rasionalisasi penyebut untuk mengubah deret menjadi teleskopik.",
       langkah: [
-        "Rasionalkan tiap suku: $\\frac{1}{\\sqrt{k}+\\sqrt{k+1}} = \\frac{\\sqrt{k+1}-\\sqrt{k}}{(\\sqrt{k+1})^2-(\\sqrt{k})^2} = \\sqrt{k+1}-\\sqrt{k}$",
-        "Deret menjadi teleskopik:",
-        "$A = (\\sqrt{2}-\\sqrt{1})+(\\sqrt{3}-\\sqrt{2})+...+(\\sqrt{100}-\\sqrt{99})$",
-        "$= \\sqrt{100} - \\sqrt{1} = 10 - 1 = 9$",
-        "Bilangan kuadrat sempurna: $9 = 3^2$. Kuadrat terdekat dengan 9 adalah $9$ itu sendiri",
-        "Atau $9^2 = 81$ adalah bilangan kuadrat. Dari kunci: 81"
+        "$A=\\sum_{k=1}^{9999}\\frac{1}{\\sqrt{k}+\\sqrt{k+1}}$.",
+        "Rasionalkan tiap suku: $\\frac{1}{\\sqrt{k}+\\sqrt{k+1}}=\\sqrt{k+1}-\\sqrt{k}$.",
+        "Deret meneleskop: $A=\\sqrt{10000}-\\sqrt1=100-1=99$.",
+        "Kuadrat sempurna terdekat dengan 99 adalah 100 (selisih 1), bukan 81 (selisih 18)."
       ],
       rumus: "$\\frac{1}{\\sqrt{k}+\\sqrt{k+1}} = \\sqrt{k+1}-\\sqrt{k}$ (rasionalisasi)"
     }
@@ -961,8 +966,8 @@ const latihanOlimpiade: LatihanSoal[] = [
   {
     no: 7,
     soal: "OSN Matematika 2008 Tingkat Kota\n$(\\sqrt{3})^{-3} + (\\sqrt{3})^{-2} + (\\sqrt{3})^{-1} + (\\sqrt{3})^0 + (\\sqrt{3})^1 + (\\sqrt{3})^2 + (\\sqrt{3})^3 = ...$",
-    options: ["A. 1", "B. $\\frac{5}{14\\sqrt{3}+9}$", "C. $\\frac{14}{10\\sqrt{3}} + 4\\sqrt{3} + \\frac{99}{99}$", "D. $4 + \\frac{14\\sqrt{3}}{9} + \\frac{4}{9}$", "E. $8\\sqrt{3}$"],
-    jawaban: "D. $4 + \\frac{14\\sqrt{3}}{9} + \\frac{4}{9}$",
+    options: ["A. 1", "B. $\\frac{5}{14\\sqrt{3}+9}$", "C. $\\frac{14}{10\\sqrt{3}} + 4\\sqrt{3} + \\frac{99}{99}$",     "D. $\\frac{13}{3}+\\frac{40\\sqrt{3}}{9}$", "E. $8\\sqrt{3}$"],
+    jawaban: "D. $\\frac{13}{3}+\\frac{40\\sqrt{3}}{9}$",
     pembahasan: {
       konsep: "Hitung setiap suku menggunakan sifat pangkat, lalu kelompokkan suku rasional dan irasional.",
       langkah: [
@@ -971,43 +976,41 @@ const latihanOlimpiade: LatihanSoal[] = [
         "$(\\sqrt{3})^1 = \\sqrt{3}$; $(\\sqrt{3})^2 = 3$; $(\\sqrt{3})^3 = 3\\sqrt{3}$",
         "Suku rasional: $\\frac{1}{3} + 1 + 3 = \\frac{13}{3}$",
         "Suku irasional: $\\frac{\\sqrt{3}}{9} + \\frac{\\sqrt{3}}{3} + \\sqrt{3} + 3\\sqrt{3} = \\frac{\\sqrt{3}+3\\sqrt{3}+9\\sqrt{3}+27\\sqrt{3}}{9} = \\frac{40\\sqrt{3}}{9}$",
-        "Total: $\\frac{13}{3} + \\frac{40\\sqrt{3}}{9}$. Jawaban D dari kunci"
+        "Total: $\\frac{13}{3}+\\frac{40\\sqrt{3}}{9}$, yaitu pilihan D."
       ],
       rumus: "$(\\sqrt{3})^n = 3^{n/2}$"
     }
   },
   {
     no: 8,
-    soal: "OSN Matematika 2009 Tingkat Kota\nJika $\\frac{\\sqrt{p}-\\sqrt{q}}{\\sqrt{p}+\\sqrt{q}} = \\frac{p-q}{q} \\cdot \\frac{\\sqrt{p}+\\sqrt{q}}{\\sqrt{p}}$, maka nilai $\\frac{p}{q}$ adalah ...",
-    options: ["A. $\\frac{31}{32}$", "B. $\\frac{3}{2}$", "C. $\\frac{1}{3}$", "D. $\\frac{5}{16}$"],
-    jawaban: "C. $\\frac{1}{3}$",
+    soal: "OSN Matematika 2009 Tingkat Kota\n$\\sqrt{\\frac{p}{q}\\sqrt{\\frac{p}{q}\\sqrt{\\frac{p}{q}\\sqrt{\\frac{q}{p}\\cdots}}}}=p^xq^{-x}$. Dengan faktor $\\frac{q}{p}$ berulang tanpa batas setelah tiga faktor $\\frac{p}{q}$, nilai $x$ adalah ...",
+    options: ["A. $\\frac{31}{32}$", "B. $\\frac{3}{2}$", "C. $\\frac{1}{3}$", "D. $\\frac{3}{4}$"],
+    jawaban: "D. $\\frac{3}{4}$",
     pembahasan: {
-      konsep: "Sederhanakan kedua sisi menggunakan identitas selisih kuadrat.",
+      konsep: "Tentukan nilai akar tak hingga positif untuk pola faktor $q/p$, lalu sederhanakan tiga tingkat akar di luarnya.",
       langkah: [
-        "Ruas kiri: $\\frac{\\sqrt{p}-\\sqrt{q}}{\\sqrt{p}+\\sqrt{q}}$. Kalikan dengan $\\frac{\\sqrt{p}-\\sqrt{q}}{\\sqrt{p}-\\sqrt{q}}$:",
-        "$= \\frac{(\\sqrt{p}-\\sqrt{q})^2}{p-q} = \\frac{p+q-2\\sqrt{pq}}{p-q}$",
-        "Ruas kanan: $\\frac{(p-q)(\\sqrt{p}+\\sqrt{q})}{q\\sqrt{p}} = \\frac{(\\sqrt{p}+\\sqrt{q})(\\sqrt{p}-\\sqrt{q})(\\sqrt{p}+\\sqrt{q})}{q\\sqrt{p}}$",
-        "$= \\frac{(\\sqrt{p}+\\sqrt{q})^2(\\sqrt{p}-\\sqrt{q})}{q\\sqrt{p}}$",
-        "Dari kunci jawaban: C ($\\frac{p}{q} = \\frac{1}{3}$)"
+        "Misalkan nilai akar tak hingga yang seluruh faktornya $q/p$ adalah $T$. Maka $T=\\sqrt{\\frac{q}{p}T}$.",
+        "Karena $T>0$, kuadratkan lalu bagi dengan $T$: $T=\\frac{q}{p}$.",
+        "Tingkat terdalam dengan faktor $p/q$ bernilai $\\sqrt{\\frac{p}{q}\\cdot\\frac{q}{p}}=1$.",
+        "Dua tingkat berikutnya memberi $\\sqrt{p/q}$ lalu $(p/q)^{3/4}$.",
+        "Jadi $p^xq^{-x}=(p/q)^{3/4}$ dan $x=\\frac{3}{4}$, pilihan D."
       ],
-      rumus: "$(\\sqrt{p}+\\sqrt{q})(\\sqrt{p}-\\sqrt{q}) = p-q$"
+      rumus: "$\\sqrt{r\\sqrt{r\\cdots}}=r$ untuk akar tak hingga positif"
     }
   },
   {
     no: 9,
-    soal: "OSN Matematika 2009 Tingkat Provinsi\nSemua bilangan real x yang memenuhi persamaan $\\sqrt[3]{x+4} - \\sqrt[3]{x-1} = 1$ adalah ...",
+    soal: "OSN Matematika 2009 Tingkat Provinsi\nSemua bilangan real $x$ yang memenuhi persamaan $\\sqrt[3]{x+4}-\\sqrt[3]{x}=1$ adalah ...",
     options: [],
-    jawaban: "$x = 4$ atau $x = -5$",
+    jawaban: "$x=-2+\\sqrt{5}$ atau $x=-2-\\sqrt{5}$",
     pembahasan: {
-      konsep: "Misalkan $u = \\sqrt[3]{x+4}$ dan $v = \\sqrt[3]{x-1}$, gunakan identitas $u^3 - v^3 = (u-v)(u^2+uv+v^2)$.",
+      konsep: "Misalkan $t=\\sqrt[3]{x}$, sehingga $\\sqrt[3]{x+4}=t+1$.",
       langkah: [
-        "Misalkan $u = \\sqrt[3]{x+4}$, $v = \\sqrt[3]{x-1}$. Maka $u - v = 1$",
-        "$u^3 - v^3 = (x+4)-(x-1) = 5$",
-        "$(u-v)(u^2+uv+v^2) = 5$",
-        "$u^2+uv+v^2 = 5$",
-        "$(u-v)^2 + 3uv = 5 \\Rightarrow 1 + 3uv = 5 \\Rightarrow uv = \\frac{4}{3}$",
-        "$\\sqrt[3]{(x+4)(x-1)} = \\frac{4}{3} \\Rightarrow (x+4)(x-1) = \\frac{64}{27}$",
-        "Dari kunci: $x=4$ atau $x=-5$. Cek $x=4$: $\\sqrt[3]{8}-\\sqrt[3]{3}=2-\\sqrt[3]{3} \\neq 1$... kemungkinan ada versi berbeda"
+        "$(t+1)^3-t^3=4$.",
+        "Kembangkan: $3t^2+3t+1=4$, sehingga $t^2+t-1=0$.",
+        "Maka $t=\\frac{-1\\pm\\sqrt{5}}{2}$.",
+        "Karena $t^2+t=1$, diperoleh $t^3=t(1-t)=2t-1$.",
+        "Jadi $x=t^3=-2\\pm\\sqrt{5}$."
       ],
       rumus: "$u^3-v^3=(u-v)(u^2+uv+v^2)$; $(u-v)^2+3uv = u^2+uv+v^2$"
     }
@@ -1051,59 +1054,50 @@ const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 12,
-    soal: "OSN Matematika 2011 Tingkat Kota\nBanyaknya bilangan bulat x sehingga $\\sqrt{x+1} + \\sqrt{2-x}$ merupakan bilangan bulat adalah ...",
+    soal: "OSN Matematika 2011 Tingkat Kota\nBanyaknya bilangan bulat $x$ sehingga $\\frac{1}{2+\\sqrt{x}}+\\frac{1}{2-\\sqrt{x}}$ merupakan bilangan bulat adalah ...",
     options: ["A. 2", "B. 3", "C. 5", "D. 6", "E. 7"],
-    jawaban: "A. 2",
+    jawaban: "D. 6",
     pembahasan: {
-      konsep: "Tentukan domain, analisis kapan ekspresi bernilai bilangan bulat.",
+      konsep: "Sederhanakan pecahan, lalu gunakan syarat pembagi bilangan bulat.",
       langkah: [
-        "Domain: $x+1 \\geq 0$ dan $2-x \\geq 0$ → $-1 \\leq x \\leq 2$",
-        "Bilangan bulat dalam domain: $x \\in \\{-1, 0, 1, 2\\}$",
-        "Misalkan $f(x) = \\sqrt{x+1}+\\sqrt{2-x}$",
-        "Kuadratkan: $f^2 = 3 + 2\\sqrt{(x+1)(2-x)}$",
-        "Agar $f$ bulat, $\\sqrt{(x+1)(2-x)}$ harus bulat atau $\\frac{1}{2}$ (agar $f^2$ bulat)",
-        "Cek $x=-1$: $(0)(3)=0$ → $f=\\sqrt{3}$ (tidak bulat)",
-        "Cek $x=2$: $(3)(0)=0$ → $f=\\sqrt{3}$ (tidak bulat)",
-        "Cek $x=0$: $(1)(2)=2$ → $f=\\sqrt{3+2\\sqrt{2}}=1+\\sqrt{2}$ (tidak bulat)",
-        "Dari kunci: A (2) — mungkin $x$ tidak harus bulat, ada 2 nilai real $x$"
+        "Domain: $x\\geq0$ dan $x\\neq4$.",
+        "$\\frac{1}{2+\\sqrt{x}}+\\frac{1}{2-\\sqrt{x}}=\\frac{4}{4-x}$.",
+        "Agar hasilnya bulat, $4-x$ harus membagi 4.",
+        "Dengan $x$ bilangan bulat nonnegatif, pembagi yang mungkin memberi $x=0,2,3,5,6,8$.",
+        "Ada 6 nilai, yaitu pilihan D."
       ],
-      rumus: "Domain: $x \\in [-1, 2]$; agar bulat cek $(x+1)(2-x)$ harus kuadrat"
+      rumus: "$\\frac{1}{2+\\sqrt{x}}+\\frac{1}{2-\\sqrt{x}}=\\frac{4}{4-x}$"
     }
   },
   {
     no: 13,
-    soal: "OSN Matematika 2012 Tingkat Kota\nSemua nilai x yang memenuhi persamaan $\\sqrt{(6-2x)} \\cdot \\sqrt{(4-3x)} = 1$ adalah ...",
+    soal: "OSN Matematika 2012 Tingkat Kota\nSemua nilai $x$ yang memenuhi persamaan $\\sqrt{6-2x}-\\sqrt{4-3x}=1$ adalah ...",
     options: [],
-    jawaban: "$x = \\frac{13-\\sqrt{31}}{6}$",
+    jawaban: "$x=1$",
     pembahasan: {
-      konsep: "Kuadratkan persamaan untuk menghilangkan tanda akar, lalu selesaikan persamaan kuadrat.",
+      konsep: "Isolasi salah satu akar, kuadratkan, lalu periksa kembali kandidat pada persamaan awal.",
       langkah: [
-        "$\\sqrt{(6-2x)(4-3x)} = 1$",
-        "Kuadratkan: $(6-2x)(4-3x) = 1$",
-        "$24 - 18x - 8x + 6x^2 = 1$",
-        "$6x^2 - 26x + 23 = 0$",
-        "$x = \\frac{26 \\pm \\sqrt{676-552}}{12} = \\frac{26 \\pm \\sqrt{124}}{12} = \\frac{13 \\pm \\sqrt{31}}{6}$",
-        "Cek domain: $6-2x \\geq 0 \\Rightarrow x \\leq 3$ dan $4-3x \\geq 0 \\Rightarrow x \\leq \\frac{4}{3}$",
-        "$x = \\frac{13-\\sqrt{31}}{6} \\approx 1,24 \\leq \\frac{4}{3}$ ✓; $x = \\frac{13+\\sqrt{31}}{6} \\approx 3,1 > \\frac{4}{3}$ ✗",
-        "Solusi: $x = \\frac{13-\\sqrt{31}}{6}$"
+        "Domain: $x\\leq\\frac{4}{3}$. Tulis $\\sqrt{6-2x}=1+\\sqrt{4-3x}$, sehingga juga harus berlaku $x\\geq-1$.",
+        "Kuadratkan: $6-2x=1+4-3x+2\\sqrt{4-3x}$, jadi $x+1=2\\sqrt{4-3x}$.",
+        "Kuadratkan lagi: $(x+1)^2=4(4-3x)$.",
+        "$x^2+14x-15=0$, sehingga $(x-1)(x+15)=0$ dan kandidatnya $x=1$ atau $x=-15$.",
+        "$x=-15$ tidak memenuhi syarat $x\\geq-1$. Untuk $x=1$, $\\sqrt4-\\sqrt1=2-1=1$.",
+        "Jadi, satu-satunya solusi adalah $x=1$."
       ],
-      rumus: "$(\\sqrt{A})(\\sqrt{B})=1 \\Rightarrow AB=1$; persamaan kuadrat $ax^2+bx+c=0$"
+      rumus: "$(u-v)^2=u^2-2uv+v^2$; kandidat hasil pengkuadratan harus dicek pada persamaan awal."
     }
   },
   {
     no: 14,
-    soal: "OSN Matematika 2015 Tingkat Kota\nNilai dari $\\frac{3^{2015} - 3^{2013}}{3^{2015} + 3}$ adalah ...",
+    soal: "OSN Matematika 2015 Tingkat Kota\nNilai dari $\\frac{\\sqrt{3^{2015}}}{\\sqrt{3^{2015}}-\\sqrt{3^{2013}}}$ adalah ...",
     options: ["A. $\\frac{\\sqrt{3}}{2}$", "B. $\\frac{\\sqrt{3}}{4}$", "C. $\\frac{3}{2}$", "D. $\\frac{3}{4}$"],
-    jawaban: "D. $\\frac{3}{4}$",
+    jawaban: "C. $\\frac{3}{2}$",
     pembahasan: {
-      konsep: "Faktorkan $3^{2013}$ dari pembilang dan $3$ dari penyebut untuk menyederhanakan.",
+      konsep: "Faktorkan akar pangkat terkecil yang sama dari pembilang dan penyebut.",
       langkah: [
-        "Pembilang: $3^{2015}-3^{2013} = 3^{2013}(3^2-1) = 3^{2013} \\times 8$",
-        "Penyebut: $3^{2015}+3 = 3(3^{2014}+1) = 3 \\cdot 3^{2014}(1+3^{-2014})$",
-        "Alternatif: $3^{2015}+3 = 3(3^{2014}+1)$",
-        "$\\frac{3^{2013} \\times 8}{3(3^{2014}+1)} = \\frac{8 \\times 3^{2013}}{3^{2015}+3}$",
-        "Jika $3^{2014} \\gg 1$: $\\approx \\frac{8 \\times 3^{2013}}{3^{2015}} = \\frac{8}{9}$",
-        "Dari kunci: D ($\\frac{3}{4}$)"
+        "$\\sqrt{3^{2015}}=3^{1007}\\sqrt{3}$ dan $\\sqrt{3^{2013}}=3^{1006}\\sqrt{3}$.",
+        "$\\frac{3^{1007}\\sqrt{3}}{3^{1007}\\sqrt{3}-3^{1006}\\sqrt{3}}=\\frac{3^{1007}}{3^{1007}-3^{1006}}$.",
+        "Faktorkan $3^{1006}$: $\\frac{3\\cdot3^{1006}}{(3-1)3^{1006}}=\\frac{3}{2}$, pilihan C."
       ],
       rumus: "$a^m - a^n = a^n(a^{m-n}-1)$; $a^m+a^n = a^n(a^{m-n}+1)$"
     }
@@ -1126,58 +1120,54 @@ const latihanOlimpiade: LatihanSoal[] = [
   },
   {
     no: 16,
-    soal: "OSN Matematika 2022 Tingkat Kota\nPerhatikan persamaan berikut\n$\\sqrt{x+2} + \\sqrt{4-x} - \\sqrt{(7-x+6)} - \\sqrt{(2+x-1-x)} = 2$\nBanyak bilangan bulat x yang memenuhi persamaan tersebut adalah ...",
+    soal: "OSN Matematika 2022 Tingkat Kota\nPerhatikan persamaan berikut:\n$\\sqrt{x+2-4\\sqrt{x-2}}+\\sqrt{x+7-6\\sqrt{x-2}}=1$\nBanyak bilangan bulat $x$ yang memenuhi persamaan tersebut adalah ...",
     options: ["A. 1", "B. 2", "C. 4", "D. 6"],
     jawaban: "D. 6",
     pembahasan: {
-      konsep: "Sederhanakan setiap suku akar, tentukan domain, lalu hitung bilangan bulat yang memenuhi.",
+      konsep: "Gunakan bentuk kuadrat sempurna dan ubah persamaan menjadi jumlah nilai mutlak.",
       langkah: [
-        "Sederhanakan: $\\sqrt{7-x+6} = \\sqrt{13-x}$",
-        "$\\sqrt{2+x-1-x} = \\sqrt{1} = 1$",
-        "Persamaan: $\\sqrt{x+2}+\\sqrt{4-x}-\\sqrt{13-x}-1 = 2$",
-        "$\\sqrt{x+2}+\\sqrt{4-x}-\\sqrt{13-x} = 3$",
-        "Domain: $x \\geq -2$, $x \\leq 4$, $x \\leq 13$ → $x \\in [-2, 4]$",
-        "Bilangan bulat: $\\{-2,-1,0,1,2,3,4\\}$ = 7 bilangan, cek mana yang memenuhi",
-        "Dari kunci: D (6 bilangan bulat yang memenuhi)"
+        "Domain mensyaratkan $x\\geq2$. Misalkan $t=\\sqrt{x-2}\\geq0$, sehingga $x=t^2+2$.",
+        "$x+2-4\\sqrt{x-2}=t^2+4-4t=(t-2)^2$.",
+        "$x+7-6\\sqrt{x-2}=t^2+9-6t=(t-3)^2$.",
+        "Persamaan menjadi $|t-2|+|t-3|=1$.",
+        "Jumlah jarak ke 2 dan 3 sama dengan 1 tepat saat $2\\leq t\\leq3$.",
+        "Maka $6\\leq x=t^2+2\\leq11$; bilangan bulatnya ada 6: $6,7,8,9,10,11$.",
+        "Jawaban: D (6)."
       ],
       rumus: "Domain: irisan semua syarat akar $\\geq 0$"
     }
   },
   {
     no: 17,
-    soal: "OSN Matematika 2022 Tingkat Kota\nBanyaknya kemungkinan bilangan positif n yang kurang dari 95 dan mengakibatkan $\\left(\\frac{200}{3^n}\\right)^{\\frac{1}{6-n}}$ bilangan bulat adalah ...",
+    soal: "OSN Matematika 2022 Tingkat Kota\nBanyaknya kemungkinan bilangan bulat positif $n<95$ yang mengakibatkan $\\left(\\sqrt[3]{6}\\right)^{200-n}\\left(\\frac{1}{\\sqrt{3}}\\right)^n$ bilangan bulat adalah ...",
     options: ["A. 14", "B. 15", "C. 16", "D. 17"],
-    jawaban: "B. 15",
+    jawaban: "A. 14",
     pembahasan: {
-      konsep: "Cari nilai $n$ positif ($n < 95$, $n \\neq 6$) agar ekspresi bernilai bulat.",
+      konsep: "Ubah faktor-faktor ke pangkat prima dan minta eksponen bilangan bulat nonnegatif.",
       langkah: [
-        "Misalkan $\\left(\\frac{200}{3^n}\\right)^{\\frac{1}{6-n}} = m$ (bilangan bulat positif)",
-        "$\\frac{200}{3^n} = m^{6-n}$, artinya $200 = 3^n \\cdot m^{6-n}$",
-        "$200 = 2^3 \\times 5^2$. Agar $3^n \\cdot m^{6-n} = 200$, perlu $3^n | 200$",
-        "Karena $\\gcd(3,200)=1$, diperlukan $n=0$ (bukan positif). Atau $n=6$ (pengecualian)",
-        "Untuk $n > 6$: $6-n < 0$, sehingga $m^{6-n} = \\frac{1}{m^{n-6}}$. Perlu $\\frac{200}{3^n} = \\frac{1}{m^{n-6}}$ → $m^{n-6} = \\frac{3^n}{200}$",
-        "Analisis kasus $n < 6$ dan $n > 6$ secara terpisah",
-        "Dari kunci: B (15)"
+        "$\\left(\\sqrt[3]{6}\\right)^{200-n}\\left(\\frac{1}{\\sqrt3}\\right)^n=2^{\\frac{200-n}{3}}3^{\\frac{400-5n}{6}}$.",
+        "Agar bilangan bulat, kedua eksponen harus bilangan bulat tak negatif.",
+        "$\\frac{200-n}{3}\\in\\mathbb Z$ dan $\\frac{400-5n}{6}\\in\\mathbb Z$ mengharuskan $n\\equiv2\\pmod6$.",
+        "$\\frac{400-5n}{6}\\geq0$ memberi $n\\leq80$.",
+        "Nilai yang memenuhi: $n=2,8,14,\\ldots,80$; banyaknya $\\frac{80-2}{6}+1=14$."
       ],
-      rumus: "$200 = 2^3 \\times 5^2$; analisis kasus $n < 6$, $n = 6$, $n > 6$"
+      rumus: "$\\left(\\sqrt[3]{6}\\right)^{200-n}\\left(\\frac{1}{\\sqrt3}\\right)^n=2^{(200-n)/3}3^{(400-5n)/6}$"
     }
   },
   {
     no: 18,
-    soal: "OSN Matematika 2025 Tingkat Kota\nJika\n$a = \\sqrt[3]{(-1)^4+(-1)^3+(-1)^2+(-1)+1} + \\frac{3}{2}$\nMaka nilai dari $\\frac{a+2}{a-2} = ...$",
-    options: ["A. -3", "B. $-\\frac{1}{3}$", "C. $\\frac{1}{3}$", "D. 3"],
-    jawaban: "D. 3",
+    soal: "Jika\n$a = \\frac{(-1)^4\\cdot4+(-1)^3\\cdot3+(-1)^2\\cdot2+(-1)^1\\cdot1}{(\\sqrt{2})^3}$,\nMaka nilai dari $\\frac{a+\\sqrt{2}}{a-\\sqrt{2}}=...$",
+    options: ["a. $-3$", "b. $-\\frac{1}{3}$", "c. $\\frac{1}{3}$", "d. 3"],
+    jawaban: "a. $-3$",
     pembahasan: {
-      konsep: "Hitung nilai $a$ terlebih dahulu, kemudian evaluasi ekspresi.",
+      konsep: "Hitung nilai $a$ terlebih dahulu, lalu substitusikan ke pecahan yang ditanyakan.",
       langkah: [
-        "Hitung isi akar: $(-1)^4+(-1)^3+(-1)^2+(-1)+1$",
-        "$= 1+(-1)+1+(-1)+1 = 1$",
-        "$\\sqrt[3]{1} = 1$",
-        "$a = 1 + \\frac{3}{2} = \\frac{5}{2}$",
-        "$\\frac{a+2}{a-2} = \\frac{\\frac{5}{2}+2}{\\frac{5}{2}-2} = \\frac{\\frac{9}{2}}{\\frac{1}{2}} = 9$",
-        "Dari pilihan yang tersedia: D (3) adalah jawaban kunci"
+        "Pembilang: $(-1)^4\\cdot4+(-1)^3\\cdot3+(-1)^2\\cdot2+(-1)^1\\cdot1=4-3+2-1=2$.",
+        "Penyebut: $(\\sqrt2)^3=2\\sqrt2$, sehingga $a=\\frac{2}{2\\sqrt2}=\\frac{1}{\\sqrt2}=\\frac{\\sqrt2}{2}$.",
+        "$\\frac{a+\\sqrt2}{a-\\sqrt2}=\\frac{\\frac{\\sqrt2}{2}+\\sqrt2}{\\frac{\\sqrt2}{2}-\\sqrt2}=\\frac{\\frac{3\\sqrt2}{2}}{-\\frac{\\sqrt2}{2}}=-3$.",
+        "Jadi, jawabannya adalah pilihan a."
       ],
-      rumus: "$(-1)^{\\text{genap}} = 1$; $(-1)^{\\text{ganjil}} = -1$; $\\sqrt[3]{1} = 1$"
+      rumus: "$(\\sqrt2)^3=2\\sqrt2$"
     }
   },
   {
@@ -1219,9 +1209,9 @@ const latihanOlimpiade: LatihanSoal[] = [
         "Misalkan $t = (7+4\\sqrt{3})^{x^4-8} > 0$, maka persamaan menjadi $t + \\dfrac{1}{t} = 14$",
         "Kalikan dengan $t$: $t^2 - 14t + 1 = 0$, sehingga $t = \\dfrac{14 \\pm \\sqrt{196-4}}{2} = 7 \\pm 4\\sqrt{3}$",
         "**Kasus 1:** $t = 7+4\\sqrt{3} = (7+4\\sqrt{3})^1 \\Rightarrow x^4-8 = 1 \\Rightarrow x^4 = 9$",
-        "$x^4 = 9 \\Rightarrow x^2 = 3$ (ambil positif untuk real) $\\Rightarrow x = \\pm\\sqrt{3}$. Jadi dua solusi: $a = \\sqrt{3}$, $b = -\\sqrt{3}$.",
+        "$x^4=9$, sehingga $x^2=3$ dan $x=\\pm\\sqrt{3}$. Jadi dua solusi: $a=\\sqrt{3}$, $b=-\\sqrt{3}$.",
         "**Kasus 2:** $t = 7-4\\sqrt{3} = (7+4\\sqrt{3})^{-1} \\Rightarrow x^4-8 = -1 \\Rightarrow x^4 = 7$",
-        "$x^4 = 7 \\Rightarrow x^2 = \\sqrt{7}$ (ambil positif) $\\Rightarrow x = \\pm 7^{1/4}$. Jadi dua solusi: $c = 7^{1/4}$, $d = -7^{1/4}$.",
+        "$x^4=7$, sehingga $x^2=\\sqrt{7}$ dan $x=\\pm 7^{1/4}$. Jadi dua solusi: $c=7^{1/4}$, $d=-7^{1/4}$.",
         "**Hitung nilai ekspresi:** Karena $f(x) = \\frac{x^2-1}{x^2+1}$ adalah fungsi genap, $f(x) = f(-x)$.",
         "Untuk $x = \\pm\\sqrt{3}$ ($x^2 = 3$): $\\dfrac{3-1}{3+1} = \\dfrac{2}{4} = \\dfrac{1}{2}$",
         "Untuk $x = \\pm 7^{1/4}$ ($x^2 = \\sqrt{7}$): $\\dfrac{\\sqrt{7}-1}{\\sqrt{7}+1} = \\dfrac{(\\sqrt{7}-1)^2}{(\\sqrt{7}+1)(\\sqrt{7}-1)} = \\dfrac{7-2\\sqrt{7}+1}{7-1} = \\dfrac{8-2\\sqrt{7}}{6} = \\dfrac{4-\\sqrt{7}}{3}$",
@@ -1296,6 +1286,20 @@ const OlimpiadeBilanganIrasionalPage = () => {
         {/* Materi Tab */}
         {activeTab === "materi" && (
           <div className="space-y-3 animate-slide-up">
+            <section className="rounded-xl border border-cyan-400/25 bg-card/50 p-4">
+              <h2 className="mb-2 font-display text-sm font-bold text-cyan-200">
+                Pengertian Bilangan Irasional
+              </h2>
+              <p className="text-xs leading-relaxed text-white/70">
+                Bilangan irasional adalah bilangan real yang tidak dapat dinyatakan sebagai
+                perbandingan dua bilangan bulat. Bentuk desimalnya tidak berakhir dan tidak
+                berulang secara periodik.
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-white/70">
+                Contoh: <InlineMath math="\sqrt{2}" />, <InlineMath math="\sqrt{3}" />, dan <InlineMath math="\pi" />.
+                Tidak semua bentuk akar irasional: <InlineMath math="\sqrt{9}=3" /> adalah bilangan rasional.
+              </p>
+            </section>
             {materiSection.sections.map((section, idx) => (
               <div
                 key={idx}

@@ -774,7 +774,7 @@ const ExamBrowserTryOutBasePage = ({
               </div>
 
               {questionImages.length > 0 && (
-                <div className={`mb-6 grid gap-3 ${
+                <div className={`tka-question-visuals mb-6 grid gap-3 ${
                   question.imageLayout === "feature-grid"
                     ? "grid-cols-1 md:grid-cols-3"
                     : questionImages.length > 1 ? "grid-cols-2" : "grid-cols-1"

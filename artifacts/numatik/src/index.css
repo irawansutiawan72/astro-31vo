@@ -13042,6 +13042,71 @@ html.light-mode .pola-geometri-materi-route .katex {
   }
 }
 
+@media (orientation: portrait) {
+  .tka-pemantapan .tka-pemantapan-content,
+  .tka-prediction-page > main,
+  .tka-exam-page > main {
+    width: 100%;
+    max-width: none;
+  }
+
+  .tka-pemantapan .tka-pemantapan-content svg:not(.lucide),
+  .tka-prediction-page section svg:not(.lucide),
+  .tka-exam-page article svg:not(.lucide) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .tka-pemantapan .tka-pemantapan-content .katex svg,
+  .tka-prediction-page section .katex svg,
+  .tka-exam-page article .katex svg {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    height: inherit;
+  }
+
+  .tka-prediction-page > main {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .tka-prediction-page main > .flex.flex-col > section {
+    padding: 0.75rem;
+  }
+
+  .tka-prediction-page .tka-question-visual-wrapper,
+  .tka-prediction-page .tka-question-visual {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
+  .tka-exam-page > main {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .tka-exam-page article {
+    padding: 0.75rem;
+  }
+
+  .tka-exam-page .tka-question-visuals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tka-exam-page .tka-question-visuals img,
+  .tka-exam-page article button img {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    height: auto;
+  }
+}
+
 /* SMA book lessons with legacy space-theme colors stay bright in light themes,
    while dark and ocean modes retain their original appearance. */
 

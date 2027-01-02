@@ -365,13 +365,13 @@ export const TKAPrediksiMatematikaPage = ({
                 question.number === 18 ? (
                   <div
                     key={src}
-                    className="relative mx-auto mb-4 w-fit max-w-[85%]"
+                    className="tka-question-visual-wrapper relative mx-auto mb-4 w-fit max-w-[85%]"
                   >
                     <img
                       src={src}
                       alt={`Ilustrasi soal ${question.number} dengan label A pada titik sudut kiri atas`}
                       loading="lazy"
-                      className="block max-h-64 w-auto max-w-full rounded-lg border border-border bg-white p-2 object-contain"
+                      className="tka-question-visual block max-h-64 w-auto max-w-full rounded-lg border border-border bg-white p-2 object-contain"
                     />
                     <span
                       aria-hidden="true"
@@ -405,7 +405,7 @@ export const TKAPrediksiMatematikaPage = ({
                     src={src}
                     alt={`Ilustrasi soal ${question.number}, gambar ${index + 1}`}
                     loading="lazy"
-                    className={`mx-auto mb-4 rounded-lg border border-border bg-white p-2 object-contain ${
+                    className={`tka-question-visual mx-auto mb-4 rounded-lg border border-border bg-white p-2 object-contain ${
                       question.number === 18 && packageNumber === 9
                         ? "max-h-64 w-auto max-w-[85%]"
                         : question.number === 8
@@ -434,7 +434,7 @@ export const TKAPrediksiMatematikaPage = ({
                         src={question.passage.image}
                         alt={question.passage.title}
                         loading="lazy"
-                        className="mx-auto mb-3 max-h-[28rem] w-full rounded-lg border border-border bg-white p-2 object-contain"
+                        className="tka-question-visual mx-auto mb-3 max-h-[28rem] w-full rounded-lg border border-border bg-white p-2 object-contain"
                       />
                     )}
                     <p className="whitespace-pre-line text-sm leading-relaxed text-white/85">
@@ -496,7 +496,7 @@ export const TKAPrediksiMatematikaPage = ({
                             <img
                               src={question.optionImages[index]}
                               alt={`${String.fromCharCode(65 + index)}. ${option}`}
-                              className={`mx-auto ${
+                              className={`tka-question-visual mx-auto ${
                                 question.number === 49 ? "max-h-48" : "max-h-14"
                               } max-w-full object-contain`}
                             />
@@ -545,7 +545,7 @@ export const TKAPrediksiMatematikaPage = ({
                               <img
                                 src={question.optionImages[index]}
                                 alt={`${String.fromCharCode(65 + index)}. ${option}`}
-                                className="mx-auto max-h-14 max-w-full object-contain"
+                                className="tka-question-visual mx-auto max-h-14 max-w-full object-contain"
                               />
                             ) : (
                               <MathText text={option} />
