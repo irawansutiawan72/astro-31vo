@@ -157,7 +157,7 @@ export const tryOut1Explanations: Record<number, TkaPredictionDiscussion> = {
   20: {
     concept: "Translasi menggeser bangun tanpa mengubah bentuk, ukuran, dan arah.",
     trick: "Cukup translasikan satu atau dua titik, lalu bandingkan posisinya dengan DEF.",
-    steps: ["A(−6, 7) menjadi A’(−8, 4).", "B(0, 5) menjadi B’(−2, 2) dan C(−3, 1) menjadi C’(−5, −2).", "A’B’C’ adalah DEF yang tergeser 7 satuan ke kiri.", "Sisi-sisi bersesuaiannya sejajar dan kedua segitiga tidak berhimpit."],
+    steps: ["A(−6, 7) menjadi A’(−8, 4).", "B(0, 5) menjadi B’(−2, 2) dan C(−3, 1) menjadi C’(−5, −2).", "Segitiga A’B’C’ tidak berhimpit dengan DEF, tetapi sisi-sisi bersesuaiannya sejajar.", "Translasi tidak mengubah arah atau ukuran, sehingga hubungan kedua segitiga adalah sejajar."],
   },
   21: {
     concept: "Pada lingkaran yang sama, luas juring sebanding dengan sudut pusatnya.",
@@ -177,7 +177,7 @@ export const tryOut1Explanations: Record<number, TkaPredictionDiscussion> = {
   24: {
     concept: "Pembagian mungkin jika volume sisa bisa diisi ke jeriken penuh dalam jumlah bulat positif.",
     trick: "Kurangi volume tangki dengan bagian yang diketahui, lalu cek apakah habis dibagi ukuran jeriken orang lain.",
-    steps: ["Tangki A = 900 liter, tangki B = 1.200 liter.", "Bu Susi 28 dan 36: sisa A = 900 − 700 = 200 (10 jeriken Pak Angga), sisa B = 1.200 − 900 = 300 (15 jeriken). Mungkin.", "Pak Angga 45 jeriken A: 45 × 20 = 900, Bu Susi tidak mendapat minyak A. Tidak Mungkin.", "Bu Susi 20 jeriken A = 500, sisa 400 (20 jeriken). Pak Angga 45 jeriken B = 900, sisa 300 (12 jeriken). Mungkin."],
+    steps: ["Tangki A = 900 liter, tangki B = 1.200 liter.", "Bu Susi 28 jeriken A dan 36 jeriken B: sisa A = 900 − 28 × 25 = 200 liter (10 jeriken Pak Angga), sisa B = 1.200 − 36 × 25 = 300 liter (15 jeriken Pak Angga). Mungkin.", "Pak Angga 45 jeriken A: 45 × 20 = 900 liter, Bu Susi tidak mendapat minyak A. Tidak Mungkin.", "Bu Susi 20 jeriken A = 20 × 25 = 500 liter, sisa A = 400 liter (20 jeriken Pak Angga). Pak Angga 45 jeriken B = 45 × 20 = 900 liter, sisa B = 300 liter (12 jeriken Bu Susi). Mungkin."],
   },
   25: {
     concept: "Diagram garis yang benar harus sesuai dengan setiap nilai dan urutan tahun pada tabel.",
